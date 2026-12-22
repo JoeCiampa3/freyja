@@ -1,0 +1,15 @@
+# Response to review 1 (dg-008-spine-drive)
+
+Every finding is accepted. Nothing is argued. What changed, by finding:
+
+1. **Side shaft (C11, refuted).** Right: `room.py` fitted a 20 mm shaft with no bearings, the helper's stand-in, and I did not catch it. `room.py` now models both shafts as 25 mm on two 6905, the side pair 30 mm apart, and adds the link's input sector to each shaft as a full 12 mm disc at the tendon sector's radius. Rerun: A1 still fits (3.0 mm at 60 mm forward-back spacing, 2.2 mm at 30), but the side shaft moves to 70 mm forward and 50 mm below, and its tendons turn 62 degrees to reach it. `--no-link` writes the motor-on-shaft case (4.4 mm, 10.6 degree turn). C11 rewritten. `room.py` still does not run from an export (repo meshes, dg-007's `meshlib`); the claim says so.
+2. **Link pull on the bearings (C12, refuted).** Added `bearings_with_link` in `interface.py`: 8.97 / 1.11 / 0.78 forward-back and 99 / 1.45 / 1.03 side for a link opposing, square to and adding to the tendons. C12 rewritten; the draft record now requires the link to leave on the side away from the column, or bearings of 8.7 and 6.6 kN static.
+3. **Side fall order (C23, refuted).** `score.py` now scores each axis; the side tendon is the fuse at 278 N m. The shaft's allowable torque is corrected (304 N m at 60 mm spacing; I had divided the rated torque by a ratio computed at another torque). C23 and D6 rewritten.
+4. **Walking cycles (C14).** Not done and now said so: the spine is locked in gait, so walking cycles tension without bending; no cycle count or tension-fatigue data were read. Marked untested. The front step (the worst site) and the dropped core factor are in the claim. The link cable's own life on idlers is new claim C27.
+5. **S1(a) (C24, refuted).** `score.py` now counts slack tendon strands over the recurring rows (new claim C25: side slack in 22 of 58 holds, 10 of 12 walking rows) and the hardcoded flags are gone. The link's preload is now sized on worst-case pivot friction, which takes three 3.18 mm cables a strand instead of two (C17).
+6. **Compliance (C18).** New claim C26 gives the link's elastic give (0.51 and 0.28 mm of tendon travel) beside the bar and says a link does not lock the spine for walking. C18 says the runs count friction wind-up only and spend the whole budget.
+7. **Frozen 6905.** The twist sector's place is below the bearing sleeve and does not depend on the bearing; `room.json`'s note and C22 say so.
+
+Others: C3 six levels; C5 costs the left-out twisted bends as untested; C7 gives the as-built 26.2 N m beside the model-pose 30.2; C9 uses record 0049's peak speeds (2.23 and 0.90 rad/s) and gives a power bound; C19 is reworded to "disproven for a conduit at worst-case friction, untested for an open route"; C21 withdrawn as a ruling (creep sources disagree); C22 no longer calls 319 mm a measured chest run and limits the sector to R 30 to 50; C24 now says the ticket's Promising wording is not met by the bend axes.
+
+Not changed: the 24.99 mm friction radius and the 0.05 / 0.20 degree bars stay cited to adr-0056, which is accepted on another branch and not in this tree.

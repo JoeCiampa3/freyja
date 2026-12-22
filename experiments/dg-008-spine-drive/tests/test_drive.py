@@ -91,3 +91,30 @@ def test_score_verdicts():
     assert sc["axes"]["forward-back"]["max_distance_open_bound_mm"] > need
     assert sc["axes"]["side"]["max_distance_open_bound_mm"] > need
     assert sc["axes"]["forward-back"]["max_distance_bowden_90_bound_mm"] < need
+
+
+def test_link_pull_on_the_bearings_and_the_fall_order():
+    a = data("interface")["modules"]["A1"]
+    b = a["fe"]["bearings_with_link"]
+    assert b["link_adds_to_tendons"]["radial_n"] == pytest.approx(b["tendon_pull_n"] + b["link_pull_n"])
+    assert b["link_opposes_tendons"]["radial_n"] == pytest.approx(abs(b["tendon_pull_n"] - b["link_pull_n"]))
+    assert b["link_adds_to_tendons"]["static_factor_6905"] < 1.5 < b["link_opposes_tendons"]["static_factor_6905"]
+    assert a["side"]["tendon_break_torque_nm"] == pytest.approx(8340.0 * 33.35 / 1000.0, rel=1e-3)
+    s7 = data("score")["modules"]["A1"]["S7_fall"]
+    assert s7["side"]["pass"] is False and s7["side"]["weak_point"] == "side tendon breaks"
+    assert s7["shaft_at_allowable_nm"] == pytest.approx(a["fe"]["torque_nm"]["x1_5_move_nominal"] / a["fe"]["shaft"]["span_60"]["ratio_to_allowable"])
+
+
+def test_link_preload_keeps_strands_taut_at_worst_case_friction():
+    for ax in ("forward-back", "side"):
+        for l in data("routes")["axes"][ax]["links"]:
+            assert l["preload_n"] >= l["force_recurring_bound_n"] / 2.0
+            assert l["cable_factor_at_rated"] <= l["cable_factor"]
+
+
+def test_tendon_slack_count_and_ticket_verdict():
+    sc = data("score")
+    sl = sc["S1a_tendon_slack"]["side"]
+    assert sl["slack_in_hold"] > 0 and sl["preload_for_no_slack_recurring_n"] > sl["preload_now_n"]
+    assert sc["ticket_tests"]["forward-back"]["promising_as_ticket_words_it"] is False
+    assert sc["ticket_tests"]["side"]["promising_as_ticket_words_it"] is False

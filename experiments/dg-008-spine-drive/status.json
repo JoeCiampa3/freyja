@@ -84,7 +84,7 @@
  ],
  "findings": [
   {
-   "text": "A drive shaft with pre-tensioned cables works on all three axes, but the motor can sit anywhere only for the twist. Bend motors must ride on the pelvis, joined by an open steel cable pair (reach 223 mm forward-back, 160 mm side at worst-case friction; 119 to 129 mm needed).",
+   "text": "A drive shaft with pre-tensioned cables works on all three axes, but the motor can sit anywhere only for the twist. Bend motors must ride on the pelvis, joined by an open steel cable pair (reach 313 mm forward-back, 192 mm side at worst-case friction; 130 to 147 mm needed) that leaves the shaft on the side away from the column.",
    "verdict": null,
    "links": [
     "experiments/dg-008-spine-drive/package/claims.md",
@@ -92,7 +92,7 @@
    ]
   },
   {
-   "text": "Bend motors in the chest fail: the route crosses nine moving levels and misses the 0.05 deg lost-motion bar by about nine times.",
+   "text": "A bend motor in the chest is not shown to work: a conduit misses the 0.05 deg lost-motion bar 3 to 11 times; an open route through the column was not laid out.",
    "verdict": null,
    "links": [
     "experiments/dg-008-spine-drive/package/claims.md"
@@ -107,7 +107,7 @@
    ]
   },
   {
-   "text": "Open: the tendons bending on any sector that fits last months to a year by the one formula available (outside its range for 4 mm cable); bearing factor 1.44 against 1.5; tendon factor 3.76 and 2.56 against 4.0 in moving cases.",
+   "text": "The ticket's Promising wording is not met by the bend axes yet: 6905 bearings pass only if the link opposes the tendons, tendon factor 3.76 and 2.56 against 4.0 in moving cases, one side tendon is the fuse (278 N m), side tendons go slack at round 3's 300 N preload, and cable bending life on any sector that fits is months to a year by the one formula available.",
    "verdict": null,
    "links": [
     "experiments/dg-008-spine-drive/package/claims.md",
@@ -123,7 +123,7 @@
   }
  ],
  "questions": [],
- "rounds": 0,
+ "rounds": 1,
  "clock": {
   "p1-explore": {
    "minutes": 13,
@@ -132,7 +132,11 @@
   "p2-execute": {
    "minutes": 60,
    "turns": 1
+  },
+  "p3-review": {
+   "minutes": 45,
+   "turns": 1
   }
  },
- "updated_commit": "7e9cbe2edd59"
+ "updated_commit": "e5a73b0c483a"
 }

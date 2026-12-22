@@ -60,6 +60,7 @@ def main():
     n_bends = DESIGN["bends_per_day"]["value"] * 365 * DESIGN["years"]["value"]
     fey = {"set_a_8x19": S["feyrer_set_a_warrington_8x19"]["value"], "set_b_8x36_discard": S["feyrer_set_b_ws_8x36_na10"]["value"]}
     pk = DESIGN["min_jerk_peak_factor"]["value"]
+    spd = dl.val(k["speeds_rad_s"])
 
     def sector_module(name, r_b, r_s):
         r_f = rho * r_b
@@ -69,21 +70,25 @@ def main():
         tq = {f"{fac}_{m}": max(fe[fac][m]["F_n"], ex[fac][m]["F_n"]) * r_b / 1000.0 for fac in ("x1", "x1_5") for m in ("hold", "move_nominal", "move_bound")}
         tq_back = {f"{fac}_{m}": ex[fac][m]["F_n"] * r_b / 1000.0 for fac in ("x1", "x1_5") for m in ("move_nominal", "move_bound")}
         stroke = [tr["back_flex"] / r_b / dl.RAD, -tr["back_ext"] / r_b / dl.RAD]
-        v_t = pk * tr["back_flex"] / 1.0                      # mm/s: the brisk 1 s forward bend over the column's whole forward travel
+        v_mj = pk * tr["back_flex"] / 1.0                     # mm/s: a brisk 1 s minimum-jerk forward bend over the column's whole forward travel
+        v_t = max(v_mj, spd["fe"] * tr["back_flex"] / (tr["total_flex_deg"] * dl.RAD))   # record 0049 D3's peak joint speed, spread over the column's travel
         fz = fe["x1_5"]["move_nominal"]
         radial = fz["T_loaded_group_n"] + fz["T_other_group_n"]   # both pairs pull the shaft the same way (up)
         out["fe"] = {"sector_radius_back_mm": r_b, "sector_radius_front_mm": r_f, "D_over_d_back": 2 * r_b / ten["d_mm"], "D_over_d_front": 2 * r_f / ten["d_mm"],
                      "torque_nm": tq, "torque_back_bend_nm": tq_back, "stroke_deg": stroke, "tendon_speed_mm_s": v_t, "shaft_speed_rad_s": v_t / r_b,
-                     "peak_power_w": everyday["fe_flexing"]["F_n"] * v_t / 1000.0,
+                     "shaft_speed_min_jerk_rad_s": v_mj / r_b,
+                     "peak_power_w": everyday["fe_flexing"]["F_n"] * v_mj / 1000.0, "power_bound_w": fe["x1"]["move_nominal"]["F_n"] * v_t / 1000.0,
                      "walk_hold_torque_nm": {"p95": sm["fe_flexing"]["walk_p95"]["x1"]["hold"]["F_n"] * r_b / 1000.0, "max": sm["fe_flexing"]["walk_max"]["x1"]["hold"]["F_n"] * r_b / 1000.0},
                      "standing_torque_nm": abs(2 * dl.val(k["preload_n"])["back"] - rho * 2 * dl.val(k["preload_n"])["front"]) * r_b / 1000.0,
                      "radial_load_factored_n": radial}
         # ---- side shaft
         tqs = {f"{fac}_{m}": sd[fac][m]["F_n"] * r_s / 1000.0 for fac in ("x1", "x1_5") for m in ("hold", "move_nominal", "move_bound")}
-        v_s = pk * tr["side_each_way"] / 1.0
+        v_smj = pk * tr["side_each_way"] / 1.0
+        v_s = max(v_smj, spd["side"] * tr["side_each_way"] / (tr["total_side_deg"] * dl.RAD))
         sz = sd["x1_5"]["move_nominal"]
         out["side"] = {"sector_radius_mm": r_s, "D_over_d": 2 * r_s / ten["d_mm"], "torque_nm": tqs, "stroke_each_way_deg": tr["side_each_way"] / r_s / dl.RAD,
-                       "tendon_speed_mm_s": v_s, "shaft_speed_rad_s": v_s / r_s, "peak_power_w": everyday["side"]["F_n"] * v_s / 1000.0,
+                       "tendon_speed_mm_s": v_s, "shaft_speed_rad_s": v_s / r_s, "shaft_speed_min_jerk_rad_s": v_smj / r_s,
+                       "peak_power_w": everyday["side"]["F_n"] * v_smj / 1000.0, "power_bound_w": sd["x1"]["move_nominal"]["F_n"] * v_s / 1000.0,
                        "walk_hold_torque_nm": {"p95": sm["side"]["walk_p95"]["x1"]["hold"]["F_n"] * r_s / 1000.0, "max": sm["side"]["walk_max"]["x1"]["hold"]["F_n"] * r_s / 1000.0},
                        "radial_load_factored_n": sz["T_loaded_group_n"] + sz["T_other_group_n"]}
         # ---- shaft and bearings, per axis, at the factored nominal load, for the bearing spacings room.py scanned
@@ -99,6 +104,19 @@ def main():
                 vm = math.sqrt(sig * sig + 3 * tau * tau)
                 a["shaft"][f"span_{span:g}"] = {"bend_mpa": sig, "shear_mpa": tau, "von_mises_mpa": vm, "ratio_to_allowable": vm / sh["allowable_mpa"],
                                                "bearing_radial_n": w / 2.0, "static_factor_6905": brg["c0_n"] / (w / 2.0), "static_factor_6805": brg["alt"]["c0_n"] / (w / 2.0)}
+            # the link's pull on the same shaft (routes.py's preload rule at the sector's own radius): both strands taut carry 2 P,
+            # and past that the one taut strand carries the factored force. Its direction is the motor's, so the bearing load runs from
+            # tendons less link (motor on the far side of the shaft from the column) to tendons plus link (motor on the column's side).
+            r_in = r_b if ax == "fe" else r_s
+            f_rec = a["torque_nm"]["x1_move_nominal"] * 1000.0 / r_in
+            f_fac = a["torque_nm"]["x1_5_move_nominal"] * 1000.0 / r_in
+            link = max(f_rec / 0.95, f_fac)
+            w = a["radial_load_factored_n"]
+            a["bearings_with_link"] = {"link_pull_n": link, "tendon_pull_n": w}
+            for nm_, tot in (("link_opposes_tendons", abs(w - link)), ("link_square_to_tendons", math.hypot(w, link)), ("link_adds_to_tendons", w + link)):
+                a["bearings_with_link"][nm_] = {"radial_n": tot, "static_factor_6905": min(99.0, brg["c0_n"] / max(tot / 2.0, 1e-9)), "c0_needed_n": DESIGN["static_factor"]["value"] * tot / 2.0}
+            a["tendon_break_torque_nm"] = ten["mbl_n"] * (2 * r_b if ax == "fe" else r_s) / 1000.0
+            a["shaft_allowable_torque_nm"] = min(a["torque_nm"][key] / a["shaft"][sp]["ratio_to_allowable"] for sp in ("span_30", "span_60"))   # stress is linear in the load
             hubs = {"trantorque_gt_25": S["hub_torque_trantorque_gt_25"]["value"], "ruland_25_20": S["hub_torque_ruland_25_20"]["value"]}
             a["coupling"] = {n_: {"rated_nm": v, "ratio": a["torque_nm"]["x1_5_move_bound"] / v} for n_, v in hubs.items()}
         # ---- tendon factor on the breaking load, at the unfactored moving load, and the cable count that restores 4.0
@@ -151,7 +169,7 @@ def main():
     mot = T["motion"]["joint"]
     twist = {"torque_nm": {"sizing_x1": max(hd["single_axis_hold_nm"], hd["moves_nm"]), "corner_check_x1": hd["all_holds_nm"],
                            "sizing_x1_5": max(hd["single_axis_hold_nm"], hd["moves_nm"]) * f, "corner_check_x1_5": hd["all_holds_nm"] * f,
-                           "round3_x1": hd["r3_twist_nm"], "walk_bound_p95": T["walking"]["worst_p95_nm"], "walk_bound_max": T["walking"]["worst_max_nm"]},
+                           "round3_x1": hd["r3_twist_nm"], "as_built_axis_all_holds_x1": hd["all_holds_nm"] + T["difference_from_r3_nm"]["axis_carried_by_pelvis_side"], "walk_bound_p95": T["walking"]["worst_p95_nm"], "walk_bound_max": T["walking"]["worst_max_nm"]},
              "stroke_each_way_deg": dl.load(dl.INP / "r3" / "twist_t89.json")["range_each_way_deg"], "stop_deg": dl.load(dl.INP / "r3" / "twist_t89.json")["stop_deg"],
              "speed_rad_s": mot["peak_speed_rad_s"], "peak_power_w": mot["peak_power_w"], "torque_at_peak_speed_nm": mot["at_peak_speed"]["twist_nm"],
              "rated_nm": hd["all_holds_nm"] * f, "rated_note": "[design] the interface is rated at the corner check x 1.5 because the corner costs 19 % and the twist sector has the room",

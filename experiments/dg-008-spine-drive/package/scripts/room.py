@@ -3,6 +3,7 @@
     python experiments/dg-008-spine-drive/package/scripts/room.py
 
 Writes package/data/room.json and package/figures/room_{pelvis_side,pelvis_front,twist_top}.png. numpy, scipy, matplotlib only.
+With --no-link it leaves the link's input sectors off both bend shafts and writes package/data/room_nolink.json only.
 
 Meshes: package/inputs/meshes (gitignored; 2 mm decimated fits from analysis/torso_skeleton_fit.py and analysis/ribcage_fit.py, see
 experiments/dg-006-spine-column-r2/package/data/levels_note.md section 1 for the commands). The script stops unless their sha256 match
@@ -52,9 +53,11 @@ K = {
     "anchor_deg": 10.0,                 # [design] arc past the last wrap for the tendon terminal
     "rim": 2.0,                         # [design] sector metal stands half a cable outside the pitch radius
     "fb_shaft_d": 25.0, "fb_t": 30.0, "brg_od": 42.0, "brg_w": 9.0,          # [ticket]
-    "side_shaft_d": 20.0, "side_shaft_l": 60.0, "side_t": 12.0,               # [ticket]; no bearing size given, so none modelled
+    "side_shaft_d": 25.0, "side_span": 30.0, "side_t": 12.0,                  # the same 25 mm shaft and 6905 pair as forward-back (interface.py); span [design]: sector 12 + link disc 12 + 6
+    "link_t": 12.0,                     # [design] the link's input sector: four 3.18 mm grooves at 3 mm pitch; modelled as a full disc at the tendon sector's radius, so any link direction is covered
     "hip_can": (107.5, 43.5), "hip_ball_r": 45.0,   # bodyplan/splits/jnt.hip.yaml; the 45 mm joint sphere is dg-001's [design]
 }
+LINK = "--no-link" not in sys.argv      # default: the link's input sector is on each bend shaft; --no-link writes data/room_nolink.json and no figures
 CASES = {"A1": {"Rb": 45.4, "Rf": 25.88, "stroke": (55.4, 18.8), "Rs": 33.35, "side_stroke": 23.9},
          "A2": {"Rb": 87.7, "Rf": 50.0, "stroke": (28.7, 9.7), "Rs": 50.0, "side_stroke": 15.9}}
 # dg-001 (branch exp/daedalus-dg-001-hip-arch, package/results/fit_packs.json; cited by record 0010, proposed, not on main). Frame H: origin
@@ -248,6 +251,12 @@ def fb_module(f, case, shift, drop, span, split=False):
     out.append(rod(ctr, f.z, K["fb_shaft_d"], span + 2 * K["brg_w"], "shaft"))
     for sg in (-1, 1):
         out.append(rod(ctr + sg * (span + K["brg_w"]) / 2 * f.z, f.z, K["brg_od"], K["brg_w"], "bearing"))
+    if LINK:
+        # between the bearings beside the tendon sectors where the spacing allows, else outboard of one bearing (overhung)
+        inboard = span / 2 >= K["fb_t"] / 2 + K["link_t"]
+        zc = K["fb_t"] / 2 + K["link_t"] / 2 if inboard else span / 2 + K["brg_w"] + K["link_t"] / 2
+        out.append(rod(ctr + zc * f.z, f.z, 2 * (c["Rb"] + K["rim"]), K["link_t"], "link input sector"))
+        info["link_sector"] = "inboard" if inboard else "overhung"
     return out, info
 
 
@@ -269,7 +278,13 @@ def side_module(f, case, shift, drop):
         v = T - np.array([0.0, f.u_plate, sg * K["side"]])
         turns.append(math.degrees(math.acos(np.clip(-v[1] / np.linalg.norm(v), -1, 1))))
         out[-1].T = T
-    out.append(rod(ctr, f.a, K["side_shaft_d"], K["side_shaft_l"], "side shaft"))
+    # tendon sector at a = shift (the tendons' plane); the link disc beside it; a bearing at each end
+    lo, hi = -(K["side_t"] / 2 + 3.0), -(K["side_t"] / 2 + 3.0) + K["side_span"]
+    out.append(rod(ctr + (lo + hi) / 2 * f.a, f.a, K["side_shaft_d"], K["side_span"] + 2 * K["brg_w"], "side shaft"))
+    for e in (lo - K["brg_w"] / 2, hi + K["brg_w"] / 2):
+        out.append(rod(ctr + e * f.a, f.a, K["brg_od"], K["brg_w"], "side bearing"))
+    if LINK:
+        out.append(rod(ctr + (K["side_t"] / 2 + K["link_t"] / 2) * f.a, f.a, 2 * (c["Rs"] + K["rim"]), K["link_t"], "side link input sector"))
     return out, {"turn_deg": max(turns), "T": [o.T for o in out[:2]]}
 
 
@@ -669,9 +684,13 @@ def main():
                     "body": "sector covers +/-32.9 deg plus 5 deg each side for the terminal; swept over +/-32.9 deg, so +/-70.8 deg about its middle direction; metal 2 mm outside the pitch radius", "rows": TW,
                     "notes": ["ribs 9 and 10 ride with the chest, ribs 11 and 12 with the lower piece (dg-007 C38); rib heads are taken uncut, so dg-007's head cuts are not credited", "rib_bone_cut and upper_vertebra_cut are the bone within 1 mm of the swept sector",
                               "Harmonia lists the thorax tenants as volumes with no positions. The one placement found is memo 75/86's chest shoulder roll unit (AKE90-8, data/shoulder/packaging.json, candidate only); it is placed here from the C7/T1 disc centre with the thorax frame taken upright, good to about 15 mm, both sides.",
-                              "bearings here are two 6805 in a 43 mm sleeve (twist_choice.json recommended), not 6905"]}
+                              "the sleeve positions are dg-007's (two 6805); the 6905 pair Joe accepted is 2 mm wider each, so the shaft-top place moves up about 4 mm. The lower-piece place is below the sleeve and does not depend on the bearing"]}
     print("twist done")
 
+    out["link_input_sectors_modelled"] = LINK
+    if not LINK:
+        dl.dump(PKG / "data" / "room_nolink.json", out)
+        return
     figures(f, out, M, skin, chosen, hipsol, hjc, HN, piv, dict(O=O, u=u, fwd=fwd, right=right, places=places, stop=tw["stop_deg"], cans=cans))
     dl.dump(PKG / "data" / "room.json", out)
 

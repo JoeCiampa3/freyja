@@ -5,19 +5,24 @@
 | Item | A1 lever-matched sectors | A2 25 d sectors |
 |---|---|---|
 | S3 cable life on the sector (Feyrer, order of magnitude) | FAIL: back 2.58e+04 to 6.65e+04 bends (0.35 to 0.91 y), side 6.94e+03 to 1.86e+04 (0.10 to 0.25 y), against 730000 | FAIL: back 1.36e+05 to 3.69e+05 bends (1.87 to 5.05 y), side 1.76e+04 to 4.64e+04 (0.24 to 0.64 y), against 730000 |
-| S4 room for both shafts | pass: span_30, span_60; clearance 2.9 mm, sacrum cut 19.5 mL | FAIL: best pair overlaps by 8.9 mm with the front pair turned 111.8 deg |
+| S4 room for both shafts with bearings and the link's input sectors (least clearance; bar > 0, about 1 mm accuracy) | pass: span 30 2.2 mm; span 60 3.0 mm; span 90 no position | FAIL: span 30 no position; span 60 no position; span 90 no position |
+| S4 the same without the link's input sectors (a motor directly on each shaft; the motor itself is not modelled) | span 30 4.4 mm; span 60 2.7 mm; span 90 no position | span 30 -9.1 mm; span 60 no position; span 90 -11.5 mm |
+| S8 6905 static factor, forward-back, with the link's pull: opposing / square / adding (bar 1.5) | 8.97 / 1.11 / 0.78 | 8.97 / 1.11 / 0.78 |
+| S8 6905 static factor, side, with the link's pull: opposing / square / adding (bar 1.5) | 99.00 / 1.45 / 1.03 | 99.00 / 1.45 / 1.03 |
+| S8 6905 static factor, side, tendons alone | 2.05 | 2.05 |
+| S7 fall, side: first to give | side tendon breaks (one tendon 278 N m, shaft 297, hub 390; rated 179): FAIL | shaft reaches its allowable (one tendon 417 N m, shaft 316, hub 390; rated 268): pass |
 | S8 shaft stress / allowable, forward-back | 0.74 | 1.40 |
 | S8 6905 static factor, forward-back (bar 1.5) | 1.44 | 1.44 |
 | S8 clamp hub: rated torque / hub rating | 0.63 | 1.22 |
 | S8 tendon factor, back pair (bar 4.0) | 3.76 | 3.76 |
 | S8 tendon factor, side (bar 4.0) | 2.56 | 2.56 |
-| S7 fall: first to give, forward-back | shaft passes its allowable at 343 N m, clamp hub slips at 390 (1.54 x rated), back tendons break at 757: pass | hub 390 N m is 0.80 x rated, so it slips in service: FAIL |
+| S7 fall: first to give, forward-back | shaft passes its allowable at 304 N m, clamp hub slips at 390 (1.54 x rated), back tendons break at 757: pass | hub 390 N m is 0.80 x rated, so it slips in service: FAIL |
 | Forward-back: rated torque, N m | 253 | 489 |
 | Forward-back: recurring torque, N m | 167 | 322 |
-| Forward-back: speed, rad/s | 1.81 | 0.94 |
+| Forward-back: speed, rad/s | 2.23 | 1.15 |
 | Side: rated torque, N m | 179 | 268 |
 | Side: stroke each way, deg | 23.9 | 15.9 |
-| Side: speed, rad/s | 0.78 | 0.52 |
+| Side: speed, rad/s | 0.90 | 0.60 |
 | Forward-back: stroke, deg | +55.5 / -18.8 | +28.7 / -9.7 |
 
 A3 rocker: killed. Tendon end side shift 19.7 mm at A1's radii and 10.8 mm at A2's, against 1 mm.
@@ -29,23 +34,34 @@ Input sector at the tendon sector's own radius (forward-back 45.4, side 33.35 mm
 | Route | Forward-back nominal / bound | Side nominal / bound | Twist nominal / bound |
 |---|---|---|---|
 | open, 0 idlers | no limit / no limit | no limit / no limit | no limit / no limit |
-| open, 1 idlers | 4779 / 892 | 3424 / 639 | 57585 / 10752 |
-| open, 2 idlers | 2390 / 446 | 1712 / 320 | 28792 / 5376 |
-| open, 4 idlers | 1195 / 223 | 856 / 160 | 14396 / 2687 |
+| open, 1 idlers | 6702 / 1251 | 4115 / 768 | 57585 / 10752 |
+| open, 2 idlers | 3351 / 626 | 2057 / 384 | 28792 / 5376 |
+| open, 4 idlers | 1675 / 313 | 1029 / 192 | 14396 / 2687 |
 | bowden, 0 deg of bend | no limit / no limit | no limit / no limit | no limit / no limit |
-| bowden, 45 deg of bend | 145 / 73 | 104 / 52 | 1751 / 874 |
-| bowden, 90 deg of bend | 73 / 36 | 52 / 26 | 874 / 434 |
-| bowden, 180 deg of bend | 36 / 18 | 26 / 13 | 434 / 212 |
-| bowden, 270 deg of bend | 24 / 11 | 17 / 8 | 287 / 136 |
+| bowden, 45 deg of bend | 204 / 102 | 125 / 62 | 1751 / 874 |
+| bowden, 90 deg of bend | 102 / 51 | 62 / 31 | 874 / 434 |
+| bowden, 180 deg of bend | 51 / 25 | 31 / 15 | 434 / 212 |
+| bowden, 270 deg of bend | 33 / 16 | 20 / 10 | 287 / 136 |
 
-Needed (routed, room.json): pelvis cavity 119 mm; abdomen, on a frame carried by the pelvis 129 mm; chest (bend axes) 319 mm.
+Needed (routed, room.json): pelvis cavity 130 mm; abdomen, on a frame carried by the pelvis 147 mm; chest (bend axes) 338 mm.
 
 Play budget for anything coupled to a shaft: forward-back 2.2 arcmin, side 1.9 arcmin, twist 12.0 arcmin.
+
+The bound column sizes the link's preload and force on worst-case pivot friction. These runs count friction wind-up only and spend the whole budget; half the budget gives half the run. Elastic give is separate: forward-back 0.51 mm of tendon travel at the recurring peak over the 4-idler bound run; side 0.28 mm of tendon travel at the recurring peak over the 4-idler bound run; twist 3.24 mm of tendon travel at the recurring peak over the 4-idler bound run.
+
+## S1(a) tendon strands over the recurring rows (round 3's preloads)
+
+| Axis | Recurring rows | Opposite strand slack, hold | Slack, moving | Walk rows slack |
+|---|---|---|---|---|
+| forward-back | 58 | 2 | 4 | 2 of 12 |
+| side | 58 | 22 | 58 | 10 of 12 |
+
+Side preload now 300 N; none slack in walking needs 540 N, in every recurring row 1632 N. a slack opposite tendon halves the axis's stiffness at that load; it is not a dead zone at zero load, where both tendons are back at their preload. The preloads are round 3's (dg-007); raising the side preload raises the squeeze on the pivots and so the friction share of the drive pull.
 
 ## The ticket's tests (module A1)
 
 | Axis | Carries x1.5 loads | Longest open run, bound, mm | Reaches pelvis and abdomen | Reaches the chest | Scorer items still failing |
 |---|---|---|---|---|---|
-| forward-back | pass | 223 | pass | FAIL | S3 cable life on the sector; S8 bearing static factor; S8 tendon factor 4.0 |
-| side | pass | 160 | pass | FAIL | S3 cable life on the sector; S8 bearing static factor; S8 tendon factor 4.0 |
-| twist | pass | 2687 | n/a | pass | S8: sector, shaft-top collar and cable anchor not sized |
+| forward-back | FAIL: bearings tendons alone, bearings with link adding, tendon factor 4 in moving cases | 313 | pass | FAIL | S1 tendon strand goes slack in recurring rows; S3 cable life on the sector; S8 bearing static factor, tendons alone; S8 bearing static factor with the link's pull added; S8 tendon factor 4.0 in moving cases |
+| side | FAIL: bearings with link adding, tendon factor 4 in moving cases | 192 | pass | FAIL | S1 tendon strand goes slack in recurring rows; S3 cable life on the sector; S7 fall order; S8 bearing static factor with the link's pull added; S8 tendon factor 4.0 in moving cases |
+| twist | pass; not sized: sector collar anchor | 2687 | n/a | pass | S8: sector, shaft-top collar and cable anchor not sized (None above) |

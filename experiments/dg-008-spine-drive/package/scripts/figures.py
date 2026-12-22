@@ -18,6 +18,9 @@ FIG = dl.PKG / "figures"
 INK, STEEL, CABLE, LINK, BONE, NOTE = "#1f2933", "#7b8794", "#c0392b", "#1f6fb2", "#e8dcc4", "#52606d"
 
 
+NEED = {}       # motor-zone distances from score.json, filled by main
+
+
 def setup(ax, title, xl, yl):
     ax.set_aspect("equal")
     ax.set_xlim(*xl)
@@ -31,7 +34,7 @@ def setup(ax, title, xl, yl):
 
 def draw_fe(ax, I, Rm, Sc):
     m = I["modules"]["A1"]["fe"]
-    g = Rm["pair_scan"]["A1 span 30 | hip: none"]["straight_below"]["gentlest"]
+    g = Rm["pair_scan"]["A1 span 60 | hip: none"]["straight_below"]["gentlest"]
     drop = g["fb"][1]
     rb, rf = m["sector_radius_back_mm"], m["sector_radius_front_mm"]
     setup(ax, "Forward-back drive: side view (front of body to the right)", (-110, 190), (-150, 45))
@@ -51,14 +54,14 @@ def draw_fe(ax, I, Rm, Sc):
     ax.text(-rb - 4, 36, "back pair", fontsize=7, color=CABLE, ha="right")
     ax.text(rf + 3, 22, "front\npair", fontsize=7, color=CABLE)
     # link to a pelvis motor
-    mx, my = 119.0, -drop + 25
+    mx, my = NEED["pelvis cavity"], -drop + 25
     ax.add_patch(Circle((mx, my), 18, fc="white", ec=LINK, lw=1.2))
     ax.plot([0, mx], [-drop + rb, my + 18], color=LINK, lw=1.3)
     ax.plot([0, mx], [-drop - rb, my - 18], color=LINK, lw=1.3)
     ax.text(mx, my, "motor\ndrum", fontsize=7, ha="center", va="center", color=LINK)
     ax.annotate("", xy=(mx, -142), xytext=(0, -142), arrowprops=dict(arrowstyle="<->", color=LINK, lw=0.8))
     lim = Sc["axes"]["forward-back"]["max_distance_open_bound_mm"]
-    ax.text(mx / 2, -139, f"open cable pair: up to {lim:.0f} mm (pelvis cavity is 119 mm away)", fontsize=7, ha="center", color=LINK)
+    ax.text(mx / 2, -139, f"open cable pair: up to {lim:.0f} mm (pelvis cavity is {NEED['pelvis cavity']:.0f} mm away)", fontsize=7, ha="center", color=LINK)
     ax.annotate("", xy=(-rb - 22, -drop), xytext=(-rb - 22, 0), arrowprops=dict(arrowstyle="<->", color=NOTE, lw=0.8))
     ax.text(-rb - 25, -drop / 2, f"{drop:.0f}", fontsize=7, ha="right", color=NOTE)
     sc = Sc["modules"]["A1"]["interface"]
@@ -71,7 +74,7 @@ def draw_fe(ax, I, Rm, Sc):
 
 def draw_side(ax, I, Rm, Sc):
     m = I["modules"]["A1"]["side"]
-    g = Rm["pair_scan"]["A1 span 30 | hip: none"]["straight_below"]["gentlest"]
+    g = Rm["pair_scan"]["A1 span 60 | hip: none"]["straight_below"]["gentlest"]
     drop = g["side"][1]
     r = m["sector_radius_mm"]
     st = m["stroke_each_way_deg"]
@@ -86,7 +89,7 @@ def draw_side(ax, I, Rm, Sc):
     ax.text(-r - 4, 34, "side tendons", fontsize=7, color=CABLE, ha="right")
     ax.add_patch(Circle((0, -g["fb"][1]), 12.5, fc="#f0f4f8", ec=STEEL, lw=0.8, ls="--"))
     ax.text(16, -g["fb"][1], "forward-back shaft (end on is across; shown for height)", fontsize=6.5, color=NOTE, va="center")
-    mx, my = 119.0, -drop + 30
+    mx, my = NEED["pelvis cavity"], -drop + 30
     ax.add_patch(Circle((mx, my), 16, fc="white", ec=LINK, lw=1.2))
     ax.plot([0, mx], [-drop + r, my + 16], color=LINK, lw=1.3)
     ax.plot([0, mx], [-drop - r, my - 16], color=LINK, lw=1.3)
@@ -94,7 +97,7 @@ def draw_side(ax, I, Rm, Sc):
     sc = Sc["modules"]["A1"]["interface"]
     lim = Sc["axes"]["side"]["max_distance_open_bound_mm"]
     ax.text(60, 40, f"sector radius {r:.2f} (the L5/S1 side lever)\nrated {sc['side_torque_rated_nm']:.0f} N m, everyday peak {sc['side_torque_recurring_nm']:.0f} N m\n"
-                    f"stroke +/-{st:.1f} deg, {sc['side_speed_rad_s']:.2f} rad/s\n20 mm shaft, fore-aft, {drop:.0f} mm below the pivot\n"
+                    f"stroke +/-{st:.1f} deg, {sc['side_speed_rad_s']:.2f} rad/s\n25 × 16 shaft on two 6905, fore-aft, {drop:.0f} mm below and {g['side'][0]:.0f} mm forward\nof the pivot; the side tendons turn {g['turn_side_deg']:.0f} deg to reach it\n"
                     f"play allowed: {Sc['links']['side']['play_budget_arcmin']:.1f} arcmin; open cable up to {lim:.0f} mm", fontsize=7.5, va="top", color=INK)
 
 
@@ -140,9 +143,10 @@ def draw_reach(ax, Sc):
         ax.text(min(r[2], cap) + 6, i, f"{r[1]:.0f} to {r[2]:.0f}" + (" (off the chart)" if r[2] > cap else ""), fontsize=6.5, va="center", color=INK)
     ax.set_yticks(list(y))
     ax.set_yticklabels([r[0] for r in rows], fontsize=7)
-    for d, lab in ((119, "pelvis cavity 119"), (129, "abdomen frame 129 mm"), (319, "chest 319 mm")):
+    nd = Sc["links"]["forward-back"]["needed_mm"]
+    for i, (d, lab) in enumerate(((nd["pelvis cavity"], "pelvis cavity"), (nd["abdomen, on a frame carried by the pelvis"], "abdomen frame"), (nd["chest (bend axes)"], "chest"))):
         ax.axvline(d, color=CABLE, lw=0.9, ls="--")
-        ax.text(d + (3 if d != 119 else -3), -1.15, lab, fontsize=6.5, color=CABLE, ha="left" if d != 119 else "right", va="center")
+        ax.text(d + (3 if i else -3), -1.15, f"{lab} {d:.0f} mm", fontsize=6.5, color=CABLE, ha="left" if i else "right", va="center")
     ax.set_xlim(0, cap + 130)
     ax.set_ylim(-1.6, len(rows) - 0.4)
     ax.set_xlabel("longest cable run that keeps the slack-free bar, mm", fontsize=8, color=NOTE)
@@ -157,6 +161,7 @@ def main():
     I = dl.load(dl.DATA / "interface.json")
     Rm = dl.load(dl.DATA / "room.json")
     Sc = dl.load(dl.DATA / "score.json")
+    NEED.update(Sc["links"]["forward-back"]["needed_mm"])
     FIG.mkdir(exist_ok=True)
     for name, fn in (("drive_forward_back", draw_fe), ("drive_side", draw_side), ("drive_twist", draw_twist)):
         fig, ax = plt.subplots(figsize=(8, 5.4), dpi=150)

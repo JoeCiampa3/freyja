@@ -163,6 +163,25 @@
    "fe": {
     "D_over_d_back": 22.7,
     "D_over_d_front": 12.938999999999998,
+    "bearings_with_link": {
+     "link_adds_to_tendons": {
+      "c0_needed_n": 8698.846184751395,
+      "radial_n": 11598.461579668527,
+      "static_factor_6905": 0.7845868124400055
+     },
+     "link_opposes_tendons": {
+      "c0_needed_n": 760.9759982141309,
+      "radial_n": 1014.6346642855078,
+      "static_factor_6905": 8.968745421691361
+     },
+     "link_pull_n": 5291.913457691509,
+     "link_square_to_tendons": {
+      "c0_needed_n": 6174.504409902947,
+      "radial_n": 8232.672546537264,
+      "static_factor_6905": 1.105351870678683
+     },
+     "tendon_pull_n": 6306.548121977017
+    },
     "coupling": {
      "ruland_25_20": {
       "rated_nm": 400,
@@ -174,6 +193,7 @@
      }
     },
     "peak_power_w": 276.0098315615677,
+    "power_bound_w": 371.2077012948155,
     "radial_load_factored_n": 6306.548121977017,
     "sector_radius_back_mm": 45.4,
     "sector_radius_front_mm": 25.877999999999997,
@@ -206,13 +226,16 @@
       "von_mises_mpa": 197.27464805417304
      }
     },
-    "shaft_speed_rad_s": 1.8147215300623696,
+    "shaft_allowable_torque_nm": 304.21531718987404,
+    "shaft_speed_min_jerk_rad_s": 1.8147215300623696,
+    "shaft_speed_rad_s": 2.225054734041038,
     "standing_torque_nm": 12.975320000000007,
     "stroke_deg": [
      55.45380515418502,
      -18.784410704845815
     ],
-    "tendon_speed_mm_s": 82.38835746483157,
+    "tendon_break_torque_nm": 757.272,
+    "tendon_speed_mm_s": 101.01748492546311,
     "torque_back_bend_nm": {
      "x1_5_move_bound": 130.77023499700948,
      "x1_5_move_nominal": 119.20569882038846,
@@ -235,6 +258,25 @@
    "name": "A1",
    "side": {
     "D_over_d": 16.675,
+    "bearings_with_link": {
+     "link_adds_to_tendons": {
+      "c0_needed_n": 6646.257158208535,
+      "radial_n": 8861.676210944714,
+      "static_factor_6905": 1.0268937595306113
+     },
+     "link_opposes_tendons": {
+      "c0_needed_n": 0.0,
+      "radial_n": 0.0,
+      "static_factor_6905": 99.0
+     },
+     "link_pull_n": 4430.838105472357,
+     "link_square_to_tendons": {
+      "c0_needed_n": 4699.613506078887,
+      "radial_n": 6266.151341438517,
+      "static_factor_6905": 1.4522470818444864
+     },
+     "tendon_pull_n": 4430.838105472357
+    },
     "coupling": {
      "ruland_25_20": {
       "rated_nm": 400,
@@ -246,6 +288,7 @@
      }
     },
     "peak_power_w": 74.02384932861104,
+    "power_bound_w": 98.46363160544347,
     "radial_load_factored_n": 4430.838105472357,
     "sector_radius_mm": 33.35,
     "shaft": {
@@ -277,9 +320,12 @@
       "von_mises_mpa": 127.07018584249847
      }
     },
-    "shaft_speed_rad_s": 0.7811934768280353,
+    "shaft_allowable_torque_nm": 296.57007273157126,
+    "shaft_speed_min_jerk_rad_s": 0.7811934768280353,
+    "shaft_speed_rad_s": 0.9046847754466715,
     "stroke_each_way_deg": 23.871514242878558,
-    "tendon_speed_mm_s": 26.05280245221498,
+    "tendon_break_torque_nm": 278.139,
+    "tendon_speed_mm_s": 30.171237261146494,
     "torque_nm": {
      "x1_5_hold": 100.41646233639777,
      "x1_5_move_bound": 178.77472533199412,
@@ -431,6 +477,25 @@
    "fe": {
     "D_over_d_back": 43.85964912280702,
     "D_over_d_front": 25.0,
+    "bearings_with_link": {
+     "link_adds_to_tendons": {
+      "c0_needed_n": 8698.846184751395,
+      "radial_n": 11598.461579668527,
+      "static_factor_6905": 0.7845868124400055
+     },
+     "link_opposes_tendons": {
+      "c0_needed_n": 760.9759982141309,
+      "radial_n": 1014.6346642855078,
+      "static_factor_6905": 8.968745421691361
+     },
+     "link_pull_n": 5291.913457691509,
+     "link_square_to_tendons": {
+      "c0_needed_n": 6174.504409902947,
+      "radial_n": 8232.672546537264,
+      "static_factor_6905": 1.105351870678683
+     },
+     "tendon_pull_n": 6306.548121977017
+    },
     "coupling": {
      "ruland_25_20": {
       "rated_nm": 400,
@@ -442,6 +507,7 @@
      }
     },
     "peak_power_w": 276.0098315615677,
+    "power_bound_w": 371.2077012948155,
     "radial_load_factored_n": 6306.548121977017,
     "sector_radius_back_mm": 87.71929824561404,
     "sector_radius_front_mm": 50.0,
@@ -474,13 +540,16 @@
       "von_mises_mpa": 333.943358989504
      }
     },
-    "shaft_speed_rad_s": 0.9392272750990799,
+    "shaft_allowable_torque_nm": 325.2971802268238,
+    "shaft_speed_min_jerk_rad_s": 0.9392272750990799,
+    "shaft_speed_rad_s": 1.1515993281502794,
     "standing_torque_nm": 25.07017543859651,
     "stroke_deg": [
      28.700671395599997,
      -9.722059604399998
     ],
-    "tendon_speed_mm_s": 82.38835746483157,
+    "tendon_break_torque_nm": 1463.1578947368423,
+    "tendon_speed_mm_s": 101.01748492546311,
     "torque_back_bend_nm": {
      "x1_5_move_bound": 252.6668115716236,
      "x1_5_move_nominal": 230.32247240974667,
@@ -503,6 +572,25 @@
    "name": "A2",
    "side": {
     "D_over_d": 25.0,
+    "bearings_with_link": {
+     "link_adds_to_tendons": {
+      "c0_needed_n": 6646.257158208535,
+      "radial_n": 8861.676210944714,
+      "static_factor_6905": 1.0268937595306113
+     },
+     "link_opposes_tendons": {
+      "c0_needed_n": 0.0,
+      "radial_n": 0.0,
+      "static_factor_6905": 99.0
+     },
+     "link_pull_n": 4430.838105472357,
+     "link_square_to_tendons": {
+      "c0_needed_n": 4699.613506078887,
+      "radial_n": 6266.151341438517,
+      "static_factor_6905": 1.4522470818444864
+     },
+     "tendon_pull_n": 4430.838105472357
+    },
     "coupling": {
      "ruland_25_20": {
       "rated_nm": 400,
@@ -514,6 +602,7 @@
      }
     },
     "peak_power_w": 74.02384932861104,
+    "power_bound_w": 98.46363160544347,
     "radial_load_factored_n": 4430.838105472357,
     "sector_radius_mm": 50.0,
     "shaft": {
@@ -545,9 +634,12 @@
       "von_mises_mpa": 169.3659951439396
      }
     },
-    "shaft_speed_rad_s": 0.5210560490442996,
+    "shaft_allowable_torque_nm": 315.7723050619322,
+    "shaft_speed_min_jerk_rad_s": 0.5210560490442996,
+    "shaft_speed_rad_s": 0.6034247452229299,
     "stroke_each_way_deg": 15.9223,
-    "tendon_speed_mm_s": 26.05280245221498,
+    "tendon_break_torque_nm": 417.0,
+    "tendon_speed_mm_s": 30.171237261146494,
     "torque_nm": {
      "x1_5_hold": 150.54941879519907,
      "x1_5_move_bound": 268.02807396101065,
@@ -662,6 +754,7 @@
   "stroke_each_way_deg": 30.9,
   "torque_at_peak_speed_nm": 9.2429,
   "torque_nm": {
+   "as_built_axis_all_holds_x1": 26.2007,
    "corner_check_x1": 30.2462,
    "corner_check_x1_5": 45.3693,
    "round3_x1": 29.3115,

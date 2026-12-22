@@ -68,23 +68,32 @@ def main():
         s8 = {"shaft_fe_ratio": fe_sh["ratio_to_allowable"], "shaft_side_ratio": sd_sh["ratio_to_allowable"],
               "bearing_fe_6905": fe_sh["static_factor_6905"], "bearing_side_6905": sd_sh["static_factor_6905"],
               "c0_needed_fe_n": fe_sh["bearing_radial_n"] * sf,
+              "bearing_with_link": {ax_: {kk: {"static_factor_6905": v["static_factor_6905"], "c0_needed_n": v["c0_needed_n"]} for kk, v in m[ax_]["bearings_with_link"].items() if isinstance(v, dict)} for ax_ in ("fe", "side")},
               "coupling_fe_ratio": min(v["ratio"] for v in m["fe"]["coupling"].values()), "coupling_side_ratio": min(v["ratio"] for v in m["side"]["coupling"].values()),
               "tendon_factor_back": m["tendon_factor_x1"]["back_pair_nominal"]["factor"], "tendon_factor_side": m["tendon_factor_x1"]["side_nominal"]["factor"],
               "tendon_factor_bar": dl.val(k["cable_factor"])}
         s8["pass_shaft"] = s8["shaft_fe_ratio"] <= 1 and s8["shaft_side_ratio"] <= 1
-        s8["pass_bearing"] = s8["bearing_fe_6905"] >= sf and s8["bearing_side_6905"] >= sf
+        s8["pass_bearing"] = s8["bearing_fe_6905"] >= sf and s8["bearing_side_6905"] >= sf      # tendons alone (a motor directly on the shaft)
+        s8["pass_bearing_by_axis"] = {"fe": s8["bearing_fe_6905"] >= sf, "side": s8["bearing_side_6905"] >= sf}
+        s8["pass_bearing_with_link_by_axis"] = {ax_: {kk: v["static_factor_6905"] >= sf for kk, v in s8["bearing_with_link"][ax_].items()} for ax_ in ("fe", "side")}
+        s8["pass_tendon_factor_by_axis"] = {"fe": s8["tendon_factor_back"] >= dl.val(k["cable_factor"]), "side": s8["tendon_factor_side"] >= dl.val(k["cable_factor"])}
         s8["pass_coupling"] = s8["coupling_fe_ratio"] <= 1 and s8["coupling_side_ratio"] <= 1
         s8["pass_tendon_factor"] = s8["tendon_factor_back"] >= s8["tendon_factor_bar"] and s8["tendon_factor_side"] >= s8["tendon_factor_bar"]
         # S7 fall: the order in which things give as the shaft torque rises past the rating (forward-back shaft)
         r_b = m["fe"]["sector_radius_back_mm"]
         rated = m["fe"]["torque_nm"]["x1_5_move_bound"]
         hub = min(S["hub_torque_trantorque_gt_25"]["value"], S["hub_torque_ruland_25_20"]["value"])
-        tendon_break = 2 * ten["mbl_n"] * r_b / 1000.0          # both back cables at their breaking load, front slack
-        shaft_allow = rated / fe_sh["ratio_to_allowable"] if fe_sh["ratio_to_allowable"] > 0 else None   # linear scaling of the combined stress
+        tendon_break = m["fe"]["tendon_break_torque_nm"]         # both back cables at their breaking load, front slack
+        shaft_allow = m["fe"]["shaft_allowable_torque_nm"]
         s7 = {"rated_nm": rated, "hub_slips_nm": hub, "shaft_at_allowable_nm": shaft_allow, "back_pair_breaks_nm": tendon_break,
               "weak_point": min((("clamp hub slips", hub), ("shaft reaches its allowable", shaft_allow), ("back tendons break", tendon_break)), key=lambda x: x[1])[0],
               "hub_over_rated": hub / rated, "tendon_break_over_hub": tendon_break / hub}
         s7["pass"] = s7["weak_point"] != "back tendons break" and hub >= rated
+        sr, sb, sa = m["side"]["torque_nm"]["x1_5_move_bound"], m["side"]["tendon_break_torque_nm"], m["side"]["shaft_allowable_torque_nm"]
+        s7["side"] = {"rated_nm": sr, "hub_slips_nm": hub, "shaft_at_allowable_nm": sa, "one_side_tendon_breaks_nm": sb, "two_side_tendons_break_nm": 2 * sb,
+                      "weak_point": min((("clamp hub slips", hub), ("shaft reaches its allowable", sa), ("side tendon breaks", sb)), key=lambda x: x[1])[0],
+                      "tendon_break_over_rated": sb / sr, "pass": sb > hub,
+                      "note": "with one cable a side the tendon gives before a 390 N m hub slips; a limiter set between the rating and the tendon's break, or two cables a side, restores the order"}
         out["modules"][nm] = {
             "S3_cable_life": {"pass_10_year_count": s3, "bend_count": n_bends, "rows": life_rows},
             "S4_room": {"fits": fits, "pass": bool(spans_ok), "spans_that_fit": spans_ok},
@@ -96,6 +105,32 @@ def main():
             "interface": {"fe_torque_rated_nm": rated, "fe_torque_recurring_nm": m["fe"]["torque_nm"]["x1_move_nominal"], "fe_stroke_deg": m["fe"]["stroke_deg"], "fe_speed_rad_s": m["fe"]["shaft_speed_rad_s"],
                           "side_torque_rated_nm": m["side"]["torque_nm"]["x1_5_move_bound"], "side_torque_recurring_nm": m["side"]["torque_nm"]["x1_move_nominal"],
                           "side_stroke_each_way_deg": m["side"]["stroke_each_way_deg"], "side_speed_rad_s": m["side"]["shaft_speed_rad_s"]}}
+    # S1(a) as proposal.md words it: no strand slack over every recurring sample. The link is covered by its preload rule (routes.py);
+    # the spine's own tendons carry round 3's preloads, which this goal does not set.
+    pre = dl.val(k["preload_n"])
+    rec = [r for r in L["rows"] if not r["twisted"] and (r["sizing"] or r["kind"] == "walk")]
+    slack = {}
+    for axn, key in (("forward-back", "fe"), ("side", "side")):
+        rows_ = [r for r in rec if key in r]
+        n_hold = sum(1 for r in rows_ if r[key]["x1"]["hold"]["T_other_group_n"] <= 0)
+        n_move = sum(1 for r in rows_ if r[key]["x1"]["move_nominal"]["T_other_group_n"] <= 0)
+        walk = [r for r in rows_ if r["kind"] == "walk"]
+        slack[axn] = {"recurring_rows": len(rows_), "slack_in_hold": n_hold, "slack_in_move_nominal": n_move,
+                      "walk_rows": len(walk), "walk_rows_slack_in_hold": sum(1 for r in walk if r[key]["x1"]["hold"]["T_other_group_n"] <= 0), "pass": n_hold == 0 and n_move == 0}
+    f_side = max(r["side"]["x1"]["move_nominal"]["F_n"] for r in rec)
+    f_walk = max(r["side"]["x1"]["hold"]["F_n"] for r in rec if r["kind"] == "walk")
+    slack["side"].update({"preload_now_n": pre["side"], "preload_for_no_slack_walking_n": f_walk / 2.0, "preload_for_no_slack_recurring_n": f_side / 2.0})
+    slack["note"] = ("a slack opposite tendon halves the axis's stiffness at that load; it is not a dead zone at zero load, where both tendons are back at their preload. "
+                     "The preloads are round 3's (dg-007); raising the side preload raises the squeeze on the pivots and so the friction share of the drive pull")
+    out["S1a_tendon_slack"] = slack
+    nlp = dl.DATA / "room_nolink.json"
+    if nlp.exists():
+        nps = dl.load(nlp)["pair_scan"]
+        def best_m(r):
+            cands = [c for grp in ("straight_below", "anywhere") for c in ((r.get(grp) or {}).get("gentlest"), (r.get(grp) or {}).get("best")) if c] if "straight_below" in r or "anywhere" in r else []
+            return max((c["m"] for c in cands), default=None)
+        out["S4_room_without_link_sectors"] = {"A1": {f"span_{sp}": (lambda g: g["m"] if g else None)((nps[f"A1 span {sp} | hip: none"]["straight_below"].get("gentlest") or nps[f"A1 span {sp} | hip: none"]["straight_below"].get("best"))) for sp in (30, 60, 90)},
+                                               "A2": {f"span_{sp}": best_m(nps[f"A2 span {sp} | hip: none"]) for sp in (30, 60, 90)}}
     out["modules"]["A3"] = {"killed": True, "why": I["rocker_A3"], "note": "tendon end side shift at the stroke end against the 1 mm kill bar of proposal.md"}
 
     # ------------------------------------------------------------------ links per axis and zone
@@ -109,7 +144,11 @@ def main():
         for route in [r["route"] for r in a["links"][0]["routes"]]:
             rows[route] = {tag: best_lmax(a["links"], route, tag, base_r[ax]) for tag in ("nominal", "bound")}
             big[route] = {tag: best_lmax(a["links"], route, tag, big_r[ax]) for tag in ("nominal", "bound")}
-        out["links"][ax] = {"input_radius_mm": base_r[ax], "L_max_by_route": rows, "larger_input_radius_mm": big_r[ax], "L_max_by_route_larger_radius": big, "needed_mm": need[ax], "play_budget_arcmin": a["bar_as_shaft_play_arcmin"]}
+        b4 = rows["open, 4 idlers"]["bound"]
+        lk_ = next(l for l in a["links"] if l["link"] == b4["link"] and abs(l["R_in_mm"] - base_r[ax]) < 1e-6)
+        give = lk_["elastic_give_tendon_mm_per_100mm_at_recurring"] * (b4["L_max_mm"] or 0.0) / 100.0
+        out["links"][ax] = {"elastic_give_at_bound_run_mm": give, "bar_mm": a.get("bar_tendon_travel_mm"), "link_at_bound_run": b4["link"],
+                            "input_radius_mm": base_r[ax], "L_max_by_route": rows, "larger_input_radius_mm": big_r[ax], "L_max_by_route_larger_radius": big, "needed_mm": need[ax], "play_budget_arcmin": a["bar_as_shaft_play_arcmin"]}
     # verdict per axis and zone
     def reach(ax, route, tag):
         r = out["links"][ax]["L_max_by_route"][route][tag]
@@ -120,7 +159,8 @@ def main():
             if zone.startswith("chest"):
                 # the route crosses nine moving levels: it must be a conduit, and the column's own bend adds to the conduit's bend
                 tot = (L["travel_mm"]["total_flex_deg"])
-                z[zone] = {"distance_mm": dist, "route": "bowden only (path length changes by up to 59 mm over the range, room.json)", "least_bend_deg": tot,
+                z[zone] = {"distance_mm": dist, "route": "conduit (20 to 60 mm in front of the pivots the path length changes by 20 to 59 mm over the range, room.json). An open route along the pivot line itself was not laid out: the pivots, their centre tubes and the twist joint's shaft occupy it. Not shown possible, not shown impossible",
+                           "reach_nominal_45_mm": reach(ax, "bowden, 45 deg of bend", "nominal"), "bar_multiple_needed_nominal": dist / reach(ax, "bowden, 90 deg of bend", "nominal"), "least_bend_deg": tot,
                            "reach_nominal_mm": reach(ax, "bowden, 90 deg of bend", "nominal"), "reach_bound_mm": reach(ax, "bowden, 90 deg of bend", "bound"),
                            "pass": reach(ax, "bowden, 90 deg of bend", "bound") >= dist,
                            "bar_multiple_needed_bound": dist / reach(ax, "bowden, 90 deg of bend", "bound"), "note": "scored at 90 deg of bend, more than the 57 deg the column itself adds; 45 deg is the next lower row"}
@@ -144,15 +184,27 @@ def main():
     prom = {}
     for ax in ("forward-back", "side"):
         z = out["axes"][ax]["zones"]
-        prom[ax] = {"carries_loads_x1_5": a1["S8_strength"]["pass_shaft"] and a1["S8_strength"]["pass_coupling"], "no_strand_slack_by_preload_rule": True,
+        axk = "fe" if ax == "forward-back" else "side"
+        s8_ = a1["S8_strength"]
+        brg_link = s8_["pass_bearing_with_link_by_axis"][axk]
+        fall_ok = a1["S7_fall"]["pass"] if axk == "fe" else a1["S7_fall"]["side"]["pass"]
+        prom[ax] = {"carries_loads_x1_5": {"shaft": s8_["pass_shaft"], "coupling": s8_["pass_coupling"], "bearings_tendons_alone": s8_["pass_bearing_by_axis"][axk],
+                                           "bearings_with_link_opposing": brg_link["link_opposes_tendons"], "bearings_with_link_adding": brg_link["link_adds_to_tendons"],
+                                           "tendon_factor_4_in_moving_cases": s8_["pass_tendon_factor_by_axis"][axk]},
+                    "link_strands_taut_by_preload_rule": True, "tendon_strands_taut_over_recurring_rows": out["S1a_tendon_slack"][ax]["pass"],
                     "max_distance_more_than_zero": out["axes"][ax]["max_distance_open_bound_mm"] > 0, "max_distance_mm": out["axes"][ax]["max_distance_open_bound_mm"],
                     "reaches_pelvis_and_abdomen_open": all(v.get("pass_open", True) for zn, v in z.items() if not zn.startswith("chest")),
                     "reaches_chest": z["chest (bend axes)"]["pass"],
-                    "open_scorer_fails": [n for n, ok in (("S3 cable life on the sector", a1["S3_cable_life"]["pass_10_year_count"]), ("S8 bearing static factor", a1["S8_strength"]["pass_bearing"]),
-                                                          ("S8 tendon factor 4.0", a1["S8_strength"]["pass_tendon_factor"])) if not ok]}
-        prom[ax]["promising_as_ticket_words_it"] = prom[ax]["carries_loads_x1_5"] and prom[ax]["max_distance_more_than_zero"]
-    prom["twist"] = {"carries_loads_x1_5": True, "max_distance_more_than_zero": True, "max_distance_mm": out["axes"]["twist"]["max_distance_open_bound_mm"],
-                     "reaches_chest": out["axes"]["twist"]["zones"]["chest"]["pass_open"], "open_scorer_fails": ["S8: sector, shaft-top collar and cable anchor not sized"], "promising_as_ticket_words_it": True}
+                    "open_scorer_fails": [n for n, ok in (("S1 tendon strand goes slack in recurring rows", out["S1a_tendon_slack"][ax]["pass"]),
+                                                          ("S3 cable life on the sector", a1["S3_cable_life"]["pass_10_year_count"]),
+                                                          ("S7 fall order", fall_ok),
+                                                          ("S8 bearing static factor, tendons alone", s8_["pass_bearing_by_axis"][axk]),
+                                                          ("S8 bearing static factor with the link's pull added", brg_link["link_adds_to_tendons"]),
+                                                          ("S8 tendon factor 4.0 in moving cases", s8_["pass_tendon_factor_by_axis"][axk])) if not ok]}
+        prom[ax]["promising_as_ticket_words_it"] = all(prom[ax]["carries_loads_x1_5"].values()) and prom[ax]["max_distance_more_than_zero"]
+    twl = next(l for l in Rt["axes"]["twist"]["links"] if l["link"].startswith("steel 7x19 2.38") and abs(l["R_in_mm"] - 50.0) < 1e-6)
+    prom["twist"] = {"carries_loads_x1_5": {"cable_factor_4_at_rated": twl["cable_factor_at_rated"] >= 4.0, "sector_collar_anchor": None}, "max_distance_more_than_zero": True, "max_distance_mm": out["axes"]["twist"]["max_distance_open_bound_mm"],
+                     "reaches_chest": out["axes"]["twist"]["zones"]["chest"]["pass_open"], "open_scorer_fails": ["S8: sector, shaft-top collar and cable anchor not sized (None above)"], "promising_as_ticket_words_it": None}
     out["ticket_tests"] = prom
     dl.dump(OUT, out)
 
@@ -167,7 +219,17 @@ def main():
         s_ = m_["S3_cable_life"]["rows"]["side"]["everyday_empty"]
         return f"{yn(m_['S3_cable_life']['pass_10_year_count'])}: back {b['cycles_b']:.3g} to {b['cycles_a']:.3g} bends ({b['years_b']:.2f} to {b['years_a']:.2f} y), side {s_['cycles_b']:.3g} to {s_['cycles_a']:.3g} ({s_['years_b']:.2f} to {s_['years_a']:.2f} y), against {n_bends}"
     M.append(f"| S3 cable life on the sector (Feyrer, order of magnitude) | {lifecell(A1)} | {lifecell(A2)} |")
-    M.append(f"| S4 room for both shafts | {yn(A1['S4_room']['pass'])}: {', '.join(A1['S4_room']['spans_that_fit']) or 'none'}; clearance {A1['S4_room']['fits']['span_30']['least_clearance_mm']} mm, sacrum cut {A1['S4_room']['fits']['span_30']['sacrum_replaced_ml']} mL | {yn(A2['S4_room']['pass'])}: best pair overlaps by {-A2['S4_room']['fits']['span_30']['least_clearance_mm']} mm with the front pair turned {A2['S4_room']['fits']['span_30']['front_tendon_turn_deg']} deg |")
+    def roomcell(m_):
+        return f"{yn(m_['S4_room']['pass'])}: " + "; ".join(f"{sp_.replace('_', ' ')} {v['least_clearance_mm']} mm" if v["least_clearance_mm"] is not None else f"{sp_.replace('_', ' ')} no position" for sp_, v in m_["S4_room"]["fits"].items())
+    M.append(f"| S4 room for both shafts with bearings and the link's input sectors (least clearance; bar > 0, about 1 mm accuracy) | {roomcell(A1)} | {roomcell(A2)} |")
+    nl = out.get("S4_room_without_link_sectors")
+    if nl:
+        M.append("| S4 the same without the link's input sectors (a motor directly on each shaft; the motor itself is not modelled) | " + " | ".join("; ".join(f"{sp_.replace('_', ' ')} {v} mm" if v is not None else f"{sp_.replace('_', ' ')} no position" for sp_, v in nl[n_].items()) for n_ in ("A1", "A2")) + " |")
+    bw = {n_: m_["S8_strength"]["bearing_with_link"] for n_, m_ in (("A1", A1), ("A2", A2))}
+    for axk, lab in (("fe", "forward-back"), ("side", "side")):
+        M.append(f"| S8 6905 static factor, {lab}, with the link's pull: opposing / square / adding (bar 1.5) | " + " | ".join(f"{bw[n_][axk]['link_opposes_tendons']['static_factor_6905']:.2f} / {bw[n_][axk]['link_square_to_tendons']['static_factor_6905']:.2f} / {bw[n_][axk]['link_adds_to_tendons']['static_factor_6905']:.2f}" for n_ in ("A1", "A2")) + " |")
+    M.append(f"| S8 6905 static factor, side, tendons alone | {A1['S8_strength']['bearing_side_6905']:.2f} | {A2['S8_strength']['bearing_side_6905']:.2f} |")
+    M.append("| S7 fall, side: first to give | " + " | ".join(f"{m_['S7_fall']['side']['weak_point']} (one tendon {m_['S7_fall']['side']['one_side_tendon_breaks_nm']:.0f} N m, shaft {m_['S7_fall']['side']['shaft_at_allowable_nm']:.0f}, hub {m_['S7_fall']['side']['hub_slips_nm']:.0f}; rated {m_['S7_fall']['side']['rated_nm']:.0f}): {yn(m_['S7_fall']['side']['pass'])}" for m_ in (A1, A2)) + " |")
     for lab, key in (("S8 shaft stress / allowable, forward-back", "shaft_fe_ratio"), ("S8 6905 static factor, forward-back (bar 1.5)", "bearing_fe_6905"), ("S8 clamp hub: rated torque / hub rating", "coupling_fe_ratio"),
                      ("S8 tendon factor, back pair (bar 4.0)", "tendon_factor_back"), ("S8 tendon factor, side (bar 4.0)", "tendon_factor_side")):
         M.append(f"| {lab} | {A1['S8_strength'][key]:.2f} | {A2['S8_strength'][key]:.2f} |")
@@ -190,9 +252,19 @@ def main():
         M.append(f"| {route} | {cell('forward-back', route)} | {cell('side', route)} | {cell('twist', route)} |")
     M += ["", "Needed (routed, room.json): " + "; ".join(f"{z} {v:.0f} mm" for z, v in need["forward-back"].items()) + ".", "",
           "Play budget for anything coupled to a shaft: " + ", ".join(f"{ax} {v['play_budget_arcmin']:.1f} arcmin" for ax, v in out["links"].items()) + ".", "",
+          "The bound column sizes the link's preload and force on worst-case pivot friction. These runs count friction wind-up only and spend the whole budget; half the budget gives half the run. "
+          "Elastic give is separate: " + "; ".join(f"{ax} {v['elastic_give_at_bound_run_mm']:.2f} mm of tendon travel at the recurring peak over the 4-idler bound run" for ax, v in out["links"].items() if "elastic_give_at_bound_run_mm" in v) + ".", "",
+          "## S1(a) tendon strands over the recurring rows (round 3's preloads)", "",
+          "| Axis | Recurring rows | Opposite strand slack, hold | Slack, moving | Walk rows slack |", "|---|---|---|---|---|"] + [
+          f"| {ax} | {v['recurring_rows']} | {v['slack_in_hold']} | {v['slack_in_move_nominal']} | {v['walk_rows_slack_in_hold']} of {v['walk_rows']} |" for ax, v in out["S1a_tendon_slack"].items() if isinstance(v, dict)] + [
+          "", f"Side preload now {out['S1a_tendon_slack']['side']['preload_now_n']:.0f} N; none slack in walking needs {out['S1a_tendon_slack']['side']['preload_for_no_slack_walking_n']:.0f} N, in every recurring row {out['S1a_tendon_slack']['side']['preload_for_no_slack_recurring_n']:.0f} N. {out['S1a_tendon_slack']['note']}.", "",
           "## The ticket's tests (module A1)", "", "| Axis | Carries x1.5 loads | Longest open run, bound, mm | Reaches pelvis and abdomen | Reaches the chest | Scorer items still failing |", "|---|---|---|---|---|---|"]
+    def carr(c):
+        bad = [k_.replace("_", " ") for k_, v in c.items() if v is False]
+        unk = [k_.replace("_", " ") for k_, v in c.items() if v is None]
+        return ("pass" if not bad else "FAIL: " + ", ".join(bad)) + (("; not sized: " + ", ".join(unk)) if unk else "")
     for ax, p in prom.items():
-        M.append(f"| {ax} | {yn(p['carries_loads_x1_5'])} | {p['max_distance_mm']:.0f} | {yn(p.get('reaches_pelvis_and_abdomen_open', True)) if ax != 'twist' else 'n/a'} | {yn(p['reaches_chest'])} | {'; '.join(p['open_scorer_fails']) or 'none'} |")
+        M.append(f"| {ax} | {carr(p['carries_loads_x1_5'])} | {p['max_distance_mm']:.0f} | {yn(p.get('reaches_pelvis_and_abdomen_open', True)) if ax != 'twist' else 'n/a'} | {yn(p['reaches_chest'])} | {'; '.join(p['open_scorer_fails']) or 'none'} |")
     MD.write_text("\n".join(M) + "\n", encoding="utf-8")
     print("\n".join(M))
 
