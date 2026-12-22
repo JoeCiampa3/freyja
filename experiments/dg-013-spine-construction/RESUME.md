@@ -1,14 +1,8 @@
 # dg-013 resume note
 
-State (update at each push): P2 done, P3 (Athena rounds) next. All scripts, data, claims (25) and tests (105 pass) are pushed on `claude/project-thread-zmmssi`.
+State: FINISHED. Three referee rounds done (cap), report.md and docs/memos/memo144-spine-construction.md written, status.json at j2-awaiting-joe, everything pushed on `claude/project-thread-zmmssi`. No pull request (overnight rules). The one page for Joe is /mnt/project-files/holiday-window/review-shelf/memo144.md.
 
-Left to do, in order:
-1. `python tools/fy agents package dg-013-spine-construction --include <the five mesh files>`; pass the printed prompt verbatim to a fresh Sonnet subagent; `fy agents collect --round N`; write `responses/response-N.md`; `fy agents verdicts`. Up to 3 rounds.
-2. `report.md`, `docs/memos/memo144-spine-construction.md`, status.json phase `j2-awaiting-joe`, `fy agents status-check`, push. No pull request.
-3. One page for Joe: `/mnt/project-files/holiday-window/review-shelf/memo144.md` with `package/figures/column_views.png`. Write it only after the last referee round.
-4. Cancel the self wake-up (trigger id in the thread), post the result, save the memory note `/channel_private/spine-construction.md`.
-
-Result so far: see `package/claims.md` C25.
+If picked up again: the open items are in report.md under "Limits" and in responses/response-3.md (corrections stated but not refereed; claims.md is as review 3 saw it).
 
 Environment after a container restart:
 - `pip install --ignore-installed pyparsing -r requirements.txt` (system Python 3.13, no .venv).

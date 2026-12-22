@@ -2,7 +2,7 @@
  "schema": "agent-status/1",
  "goal": "dg-013-spine-construction",
  "title": "Fix the spine's known construction problems, starting with the cable bosses",
- "phase": "p3-review",
+ "phase": "j2-awaiting-joe",
  "placement": "cloud",
  "models": {
   "daedalus": "fable",
@@ -142,9 +142,45 @@
    ]
   }
  ],
- "findings": [],
+ "findings": [
+  {
+   "text": "Cable bosses fit inside 10 mm only with a 1.0 mm-wall metal ear or no bush, at 1 % cable margin; a 1.5 mm-wall ear or the printed boss needs 11 to 12 mm",
+   "verdict": "weakened",
+   "links": [
+    "experiments/dg-013-spine-construction/report.md"
+   ]
+  },
+  {
+   "text": "No boss or cable meets the skin: 11.3 mm round 3, 12.9 to 15.9 mm on the options",
+   "verdict": "upheld",
+   "links": [
+    "experiments/dg-013-spine-construction/report.md"
+   ]
+  },
+  {
+   "text": "Stop pad overlap goes away with the back pair at 13 mm instead of 9",
+   "verdict": "upheld",
+   "links": [
+    "experiments/dg-013-spine-construction/report.md"
+   ]
+  },
+  {
+   "text": "A vertebra passes about 39 to 43 N m in bending, not 121 to 214; four M3 do not fit from T9 to L2",
+   "verdict": "weakened",
+   "links": [
+    "experiments/dg-013-spine-construction/report.md"
+   ]
+  },
+  {
+   "text": "Flare room, the flare's bell, the T9 to L2 joint and the back ear arms are unsolved on every layout",
+   "verdict": "upheld",
+   "links": [
+    "experiments/dg-013-spine-construction/report.md"
+   ]
+  }
+ ],
  "questions": [],
- "rounds": 2,
+ "rounds": 3,
  "clock": {
   "p1-explore": {
    "minutes": 25,
@@ -153,6 +189,10 @@
   "p2-execute": {
    "minutes": 60,
    "turns": 60
+  },
+  "p3-review": {
+   "minutes": 150,
+   "turns": 90
   }
  },
  "updated_commit": "d7b9bac5ae3e"
