@@ -6,7 +6,7 @@ View a scenario live in the MuJoCo viewer (no run record is written).
 The scenario is set up exactly as the runner sets it up (timestep and integrator overrides, the solved pose, the
 controller), after the same model and snapshot hash check. Stepping is paced against the wall clock; at the 0.0002 s
 timestep hold_pose needs 5000 steps per second, so on a slow machine it runs slower than real time (see --speed).
-Close the window to stop.
+Close the window to stop. --look draws the human-looking figure (tools/look) in place of the primitive geoms; the physics is the same.
 """
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ import time
 import simrun
 
 
-def build(scn: dict, model_path=None, snapshot_path=None, meta_path=None, controllers_dir=None):
+def build(scn: dict, model_path=None, snapshot_path=None, meta_path=None, controllers_dir=None, look=False):
     """-> (model, data, controller) ready to step; raises the runner's errors for a stale model or a bad scenario."""
     import mujoco as mj
     simrun.check_scenario(scn)
@@ -25,7 +25,12 @@ def build(scn: dict, model_path=None, snapshot_path=None, meta_path=None, contro
     simrun.verify_inputs(model_path, snapshot_path or simrun.SNAPSHOT_FILE, meta_path or simrun.META_FILE)
     ctrl = simrun.load_controller(scn.get("controller"), controllers_dir)
     options = scn.get("options") or {}
-    model = mj.MjModel.from_xml_path(str(model_path))
+    if look:
+        sys.path.insert(0, str(simrun.MODEL_FILE.parents[2] / "tools"))
+        from look import model as lookmodel
+        model = lookmodel.display_model(model_path=model_path)
+    else:
+        model = mj.MjModel.from_xml_path(str(model_path))
     if "timestep_s" in options:
         model.opt.timestep = float(options["timestep_s"])
     model.opt.integrator = simrun.INTEGRATORS[options.get("integrator", "euler")]
@@ -57,10 +62,11 @@ def main(argv=None) -> int:
     ap.add_argument("scenario")
     ap.add_argument("--set", action="append", default=[], metavar="KEY=VALUE")
     ap.add_argument("--speed", type=float, default=1.0, help="wall-clock speed target (0.5 = half speed)")
+    ap.add_argument("--look", action="store_true", help="draw the human-looking figure (display only; key 3 shows the primitive geoms)")
     args = ap.parse_args(argv)
     try:
         scn = simrun.apply_overrides(simrun.load_scenario(args.scenario), args.set)
-        model, data, ctrl = build(scn)
+        model, data, ctrl = build(scn, look=args.look)
     except (simrun.ScenarioError, simrun.StaleModelError) as e:
         print(f"view: {e}", file=sys.stderr)
         return 2
