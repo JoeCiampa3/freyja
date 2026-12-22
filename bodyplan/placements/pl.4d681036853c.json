@@ -1,0 +1,900 @@
+{
+ "binding": [
+  {
+   "a": "hip-unit-1 (right)",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -5.94,
+   "rule": "skin"
+  },
+  {
+   "a": "cable-stages (left)",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -5.9,
+   "rule": "skin"
+  },
+  {
+   "a": "hip-unit-1 (left)",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -5.86,
+   "rule": "skin"
+  },
+  {
+   "a": "hip-unit-1 (right)",
+   "asks_slack": true,
+   "b": "spine-actuator 1",
+   "margin_mm": -5.73,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip-unit-1 (left)",
+   "asks_slack": true,
+   "b": "spine-actuator 1",
+   "margin_mm": -5.72,
+   "rule": "part to part"
+  },
+  {
+   "a": "cable-stages (left)",
+   "asks_slack": true,
+   "b": "joint-spheres 2",
+   "margin_mm": -5.72,
+   "rule": "part to part"
+  },
+  {
+   "a": "cable-stages (right)",
+   "asks_slack": true,
+   "b": "joint-spheres 1",
+   "margin_mm": -5.72,
+   "rule": "part to part"
+  },
+  {
+   "a": "cable-stages (left)",
+   "asks_slack": true,
+   "b": "spine-actuator 3",
+   "margin_mm": -5.69,
+   "rule": "part to part"
+  },
+  {
+   "a": "cable-stages (right)",
+   "asks_slack": true,
+   "b": "spine-actuator 3",
+   "margin_mm": -5.69,
+   "rule": "part to part"
+  },
+  {
+   "a": "cable-stages (right)",
+   "asks_slack": true,
+   "b": "spine-actuator 2",
+   "margin_mm": -5.69,
+   "rule": "part to part"
+  },
+  {
+   "a": "cable-stages (left)",
+   "asks_slack": true,
+   "b": "spine-actuator 2",
+   "margin_mm": -5.69,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip-unit-1 (left)",
+   "asks_slack": true,
+   "b": "cable-stages (left)",
+   "margin_mm": -5.68,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip-unit-1 (right)",
+   "asks_slack": true,
+   "b": "cable-stages (right)",
+   "margin_mm": -5.68,
+   "rule": "part to part"
+  },
+  {
+   "a": "spine-actuator 2",
+   "asks_slack": true,
+   "b": "spine-actuator 3",
+   "margin_mm": -5.68,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip-unit-1 (right)",
+   "asks_slack": true,
+   "b": "spine-actuator 2",
+   "margin_mm": -5.68,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip-unit-1 (left)",
+   "asks_slack": true,
+   "b": "spine-actuator 2",
+   "margin_mm": -5.67,
+   "rule": "part to part"
+  },
+  {
+   "a": "spine-actuator 1",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -5.67,
+   "rule": "skin"
+  },
+  {
+   "a": "cable-stages (right)",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -5.65,
+   "rule": "skin"
+  },
+  {
+   "a": "hip-unit-1 (left)",
+   "asks_slack": true,
+   "b": "spine-actuator 3",
+   "margin_mm": -5.42,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip-unit-1 (right)",
+   "asks_slack": true,
+   "b": "spine-actuator 3",
+   "margin_mm": -5.42,
+   "rule": "part to part"
+  }
+ ],
+ "converged": false,
+ "estimates": [
+  "cable-stages"
+ ],
+ "fixed": [
+  {
+   "centre_mm": [
+    -114.41,
+    -46.74,
+    -70.71
+   ],
+   "part": "fall-zones 1",
+   "rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape": {
+    "half": [
+     14.5,
+     29.36,
+     29.36
+    ],
+    "type": "box"
+   }
+  },
+  {
+   "centre_mm": [
+    -114.41,
+    46.74,
+    -70.71
+   ],
+   "part": "fall-zones 2",
+   "rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape": {
+    "half": [
+     14.5,
+     29.36,
+     29.36
+    ],
+    "type": "box"
+   }
+  },
+  {
+   "centre_mm": [
+    -4.96,
+    -143.76,
+    -88.49
+   ],
+   "part": "fall-zones 3",
+   "rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape": {
+    "half": [
+     29.36,
+     14.5,
+     29.36
+    ],
+    "type": "box"
+   }
+  },
+  {
+   "centre_mm": [
+    -4.96,
+    143.76,
+    -88.49
+   ],
+   "part": "fall-zones 4",
+   "rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape": {
+    "half": [
+     29.36,
+     14.5,
+     29.36
+    ],
+    "type": "box"
+   }
+  },
+  {
+   "centre_mm": [
+    0.0,
+    -87.8,
+    -97.75
+   ],
+   "part": "joint-spheres 1",
+   "rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape": {
+    "length": 0.0,
+    "radius": 45.0,
+    "type": "capsule"
+   }
+  },
+  {
+   "centre_mm": [
+    0.0,
+    87.8,
+    -97.75
+   ],
+   "part": "joint-spheres 2",
+   "rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape": {
+    "length": 0.0,
+    "radius": 45.0,
+    "type": "capsule"
+   }
+  }
+ ],
+ "generated_by": "fy bodyplan place (tools/placement/runs.py)",
+ "id": "pl.4d681036853c",
+ "inputs": {
+  "envelope": "1fc6d23c4c8f",
+  "ledger": "pelvis",
+  "shell_mm": 5.0
+ },
+ "margins": [
+  {
+   "a": "hip-unit-1 (right)",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -5.94,
+   "rule": "skin"
+  },
+  {
+   "a": "cable-stages (left)",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -5.9,
+   "rule": "skin"
+  },
+  {
+   "a": "hip-unit-1 (left)",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -5.86,
+   "rule": "skin"
+  },
+  {
+   "a": "hip-unit-1 (right)",
+   "asks_slack": true,
+   "b": "spine-actuator 1",
+   "margin_mm": -5.73,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip-unit-1 (left)",
+   "asks_slack": true,
+   "b": "spine-actuator 1",
+   "margin_mm": -5.72,
+   "rule": "part to part"
+  },
+  {
+   "a": "spine-actuator 1",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -5.72,
+   "rule": "end planes"
+  },
+  {
+   "a": "spine-actuator 1",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -5.72,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "spine-actuator 2",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -5.72,
+   "rule": "end planes"
+  },
+  {
+   "a": "spine-actuator 2",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -5.72,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "spine-actuator 3",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -5.72,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "spine-actuator 3",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -5.72,
+   "rule": "end planes"
+  },
+  {
+   "a": "cable-stages (left)",
+   "asks_slack": true,
+   "b": "joint-spheres 2",
+   "margin_mm": -5.72,
+   "rule": "part to part"
+  },
+  {
+   "a": "cable-stages (right)",
+   "asks_slack": true,
+   "b": "joint-spheres 1",
+   "margin_mm": -5.72,
+   "rule": "part to part"
+  },
+  {
+   "a": "cable-stages (left)",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -5.69,
+   "rule": "end planes"
+  },
+  {
+   "a": "cable-stages (right)",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -5.69,
+   "rule": "end planes"
+  },
+  {
+   "a": "cable-stages (left)",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -5.69,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "cable-stages (right)",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -5.69,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "cable-stages (left)",
+   "asks_slack": true,
+   "b": "spine-actuator 3",
+   "margin_mm": -5.69,
+   "rule": "part to part"
+  },
+  {
+   "a": "cable-stages (right)",
+   "asks_slack": true,
+   "b": "spine-actuator 3",
+   "margin_mm": -5.69,
+   "rule": "part to part"
+  },
+  {
+   "a": "cable-stages (right)",
+   "asks_slack": true,
+   "b": "spine-actuator 2",
+   "margin_mm": -5.69,
+   "rule": "part to part"
+  },
+  {
+   "a": "cable-stages (left)",
+   "asks_slack": true,
+   "b": "spine-actuator 2",
+   "margin_mm": -5.69,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip-unit-1 (left)",
+   "asks_slack": true,
+   "b": "cable-stages (left)",
+   "margin_mm": -5.68,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip-unit-1 (right)",
+   "asks_slack": true,
+   "b": "cable-stages (right)",
+   "margin_mm": -5.68,
+   "rule": "part to part"
+  },
+  {
+   "a": "spine-actuator 2",
+   "asks_slack": true,
+   "b": "spine-actuator 3",
+   "margin_mm": -5.68,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip-unit-1 (right)",
+   "asks_slack": true,
+   "b": "spine-actuator 2",
+   "margin_mm": -5.68,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip-unit-1 (left)",
+   "asks_slack": true,
+   "b": "spine-actuator 2",
+   "margin_mm": -5.67,
+   "rule": "part to part"
+  },
+  {
+   "a": "spine-actuator 1",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -5.67,
+   "rule": "skin"
+  },
+  {
+   "a": "cable-stages (right)",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -5.65,
+   "rule": "skin"
+  },
+  {
+   "a": "hip-unit-1 (left)",
+   "asks_slack": true,
+   "b": "spine-actuator 3",
+   "margin_mm": -5.42,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip-unit-1 (right)",
+   "asks_slack": true,
+   "b": "spine-actuator 3",
+   "margin_mm": -5.42,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip-unit-1 (left)",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -5.17,
+   "rule": "end planes"
+  },
+  {
+   "a": "hip-unit-1 (right)",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -5.17,
+   "rule": "end planes"
+  },
+  {
+   "a": "hip-unit-1 (left)",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -5.17,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "hip-unit-1 (right)",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -5.17,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "spine-actuator 1",
+   "asks_slack": true,
+   "b": "spine-actuator 2",
+   "margin_mm": -3.69,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip-unit-1 (right)",
+   "asks_slack": true,
+   "b": "joint-spheres 1",
+   "margin_mm": -3.27,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip-unit-1 (left)",
+   "asks_slack": true,
+   "b": "joint-spheres 2",
+   "margin_mm": -3.27,
+   "rule": "part to part"
+  },
+  {
+   "a": "spine-actuator 1",
+   "asks_slack": true,
+   "b": "spine-actuator 3",
+   "margin_mm": -3.01,
+   "rule": "part to part"
+  },
+  {
+   "a": "spine-actuator 1",
+   "asks_slack": true,
+   "b": "joint-spheres 2",
+   "margin_mm": 1.19,
+   "rule": "part to part"
+  },
+  {
+   "a": "spine-actuator 1",
+   "asks_slack": true,
+   "b": "joint-spheres 1",
+   "margin_mm": 1.19,
+   "rule": "part to part"
+  },
+  {
+   "a": "cable-stages (right)",
+   "asks_slack": true,
+   "b": "fall-zones 3",
+   "margin_mm": 4.4,
+   "rule": "part to part"
+  },
+  {
+   "a": "cable-stages (left)",
+   "asks_slack": true,
+   "b": "fall-zones 4",
+   "margin_mm": 4.4,
+   "rule": "part to part"
+  },
+  {
+   "a": "spine-actuator 3",
+   "asks_slack": true,
+   "b": "fall-zones 1",
+   "margin_mm": 7.55,
+   "rule": "part to part"
+  },
+  {
+   "a": "spine-actuator 3",
+   "asks_slack": true,
+   "b": "fall-zones 2",
+   "margin_mm": 7.55,
+   "rule": "part to part"
+  },
+  {
+   "a": "spine-actuator 2",
+   "asks_slack": true,
+   "b": "fall-zones 1",
+   "margin_mm": 8.22,
+   "rule": "part to part"
+  },
+  {
+   "a": "spine-actuator 2",
+   "asks_slack": true,
+   "b": "fall-zones 2",
+   "margin_mm": 8.22,
+   "rule": "part to part"
+  },
+  {
+   "a": "spine-actuator 3",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": 8.58,
+   "rule": "skin"
+  },
+  {
+   "a": "spine-actuator 2",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": 9.18,
+   "rule": "skin"
+  }
+ ],
+ "not_placed": [
+  {
+   "tenant": "hip-unit-1",
+   "what": "its cables to the hip"
+  },
+  {
+   "tenant": "cable-stages",
+   "what": "its cables"
+  },
+  {
+   "tenant": "spine-actuator",
+   "what": "its tendons, pulleys and brake"
+  }
+ ],
+ "outcome": "no fit found",
+ "parts": [
+  {
+   "axis": [
+    0.011,
+    0.1991,
+    0.9799
+   ],
+   "centre_mm": [
+    14.65,
+    -93.6,
+    -26.86
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": true,
+   "part": "hip-unit-1",
+   "region": "any",
+   "rpy_deg": [
+    9.634,
+    -6.316,
+    -150.223
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "along_mm": 0.0,
+     "diameter": 107.5,
+     "length": 43.5,
+     "type": "cylinder"
+    }
+   ],
+   "tenant": "hip-unit-1"
+  },
+  {
+   "axis": [
+    -0.9999,
+    -0.0024,
+    0.0118
+   ],
+   "centre_mm": [
+    -62.42,
+    -87.3,
+    -58.17
+   ],
+   "clearance_mm": 0.0,
+   "mirrored": true,
+   "part": "cable-stages",
+   "region": "any",
+   "rpy_deg": [
+    -88.988,
+    47.972,
+    90.89
+   ],
+   "shape_names": {
+    "cable-stages": "drum"
+   },
+   "shapes": [
+    {
+     "along_mm": 0.0,
+     "diameter": 90,
+     "length": 47.2,
+     "type": "cylinder"
+    }
+   ],
+   "tenant": "cable-stages"
+  },
+  {
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "centre_mm": [
+    36.87,
+    -0.0,
+    -58.48
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": false,
+   "part": "spine-actuator 1",
+   "region": "any",
+   "rpy_deg": [
+    90.0,
+    21.549,
+    -90.001
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "along_mm": 0.0,
+     "diameter": 90,
+     "length": 81.5,
+     "type": "cylinder"
+    }
+   ],
+   "tenant": "spine-actuator"
+  },
+  {
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "centre_mm": [
+    -45.94,
+    -0.0,
+    -39.28
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": false,
+   "part": "spine-actuator 2",
+   "region": "any",
+   "rpy_deg": [
+    90.0,
+    64.648,
+    -90.0
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "along_mm": 0.0,
+     "diameter": 90,
+     "length": 81.5,
+     "type": "cylinder"
+    }
+   ],
+   "tenant": "spine-actuator"
+  },
+  {
+   "axis": [
+    1.0,
+    -0.0,
+    0.0
+   ],
+   "centre_mm": [
+    -46.61,
+    0.0,
+    -39.28
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": false,
+   "part": "spine-actuator 3",
+   "region": "any",
+   "rpy_deg": [
+    90.0,
+    69.718,
+    90.0
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "along_mm": 0.0,
+     "diameter": 90,
+     "length": 81.5,
+     "type": "cylinder"
+    }
+   ],
+   "tenant": "spine-actuator"
+  }
+ ],
+ "proofs": [],
+ "room_alone": [
+  {
+   "best_mm": 4.25,
+   "part": "hip-unit-1"
+  },
+  {
+   "best_mm": 7.95,
+   "part": "cable-stages"
+  },
+  {
+   "best_mm": 7.67,
+   "part": "spine-actuator 1"
+  },
+  {
+   "best_mm": 7.67,
+   "part": "spine-actuator 2"
+  },
+  {
+   "best_mm": 7.67,
+   "part": "spine-actuator 3"
+  }
+ ],
+ "sampled_slack_mm": -5.68,
+ "schema": "placement-run/1",
+ "seeds": [
+  -5.94,
+  -7.22
+ ],
+ "segment": "seg.pelvis",
+ "settings": {
+  "coarse_mm": 12.0,
+  "elite": 4,
+  "fine_mm": 4.0,
+  "lps": 60,
+  "more": 60,
+  "push": 60,
+  "refine": 4,
+  "rethrow": 12,
+  "starts": 16,
+  "throws": 24,
+  "tries": 48
+ },
+ "slack_mm": -5.94,
+ "solver": "1",
+ "spread": {
+  "segment": {
+   "left_l": 1.6,
+   "need_l": 1.4,
+   "ok": true
+  }
+ },
+ "starts_used": 16,
+ "tenants": [
+  {
+   "count": 1,
+   "id": "torque-box",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "fall-zones",
+   "role": "reserve"
+  },
+  {
+   "count": 1,
+   "id": "harness",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "comms-imu",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "shell-skin",
+   "role": "wall"
+  },
+  {
+   "count": 2,
+   "id": "hip-unit-1",
+   "role": "near"
+  },
+  {
+   "count": 1,
+   "id": "cable-stages",
+   "role": "near"
+  },
+  {
+   "count": 1,
+   "id": "joint-spheres",
+   "role": "fixed"
+  },
+  {
+   "count": 3,
+   "id": "spine-actuator",
+   "role": "float"
+  },
+  {
+   "count": 1,
+   "id": "spine-drivetrain",
+   "role": "spread"
+  }
+ ],
+ "variant": {
+  "shape": [
+   "cable-stages",
+   "drum"
+  ]
+ }
+}

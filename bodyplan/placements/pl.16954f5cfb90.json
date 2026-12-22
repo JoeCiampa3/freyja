@@ -1,0 +1,326 @@
+{
+ "binding": [
+  {
+   "a": "hip-unit-2",
+   "asks_slack": true,
+   "b": "rotation-unit",
+   "margin_mm": 5.65,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip-unit-2",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": 5.66,
+   "rule": "skin"
+  },
+  {
+   "a": "rotation-unit",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": 5.66,
+   "rule": "skin"
+  },
+  {
+   "a": "hip-unit-2",
+   "asks_slack": true,
+   "b": "knee-motor",
+   "margin_mm": 5.75,
+   "rule": "part to part"
+  },
+  {
+   "a": "knee-motor",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": 5.76,
+   "rule": "skin"
+  }
+ ],
+ "converged": true,
+ "estimates": [],
+ "fixed": [
+  {
+   "centre_mm": [
+    43.6,
+    0.0,
+    -358.4
+   ],
+   "part": "knee-fall-zone",
+   "rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape": {
+    "half": [
+     7.8,
+     40.0,
+     40.0
+    ],
+    "type": "box"
+   }
+  },
+  {
+   "centre_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "part": "hip joint ball",
+   "rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape": {
+    "length": 0.0,
+    "radius": 45.0,
+    "type": "capsule"
+   }
+  }
+ ],
+ "generated_by": "fy bodyplan place (tools/placement/runs.py)",
+ "id": "pl.16954f5cfb90",
+ "inputs": {
+  "envelope": "b6236086cb62",
+  "ledger": "thigh_R",
+  "shell_mm": 5.0
+ },
+ "margins": [
+  {
+   "a": "hip-unit-2",
+   "asks_slack": true,
+   "b": "rotation-unit",
+   "margin_mm": 5.65,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip-unit-2",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": 5.66,
+   "rule": "skin"
+  },
+  {
+   "a": "rotation-unit",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": 5.66,
+   "rule": "skin"
+  },
+  {
+   "a": "hip-unit-2",
+   "asks_slack": true,
+   "b": "knee-motor",
+   "margin_mm": 5.75,
+   "rule": "part to part"
+  },
+  {
+   "a": "knee-motor",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": 5.76,
+   "rule": "skin"
+  },
+  {
+   "a": "rotation-unit",
+   "asks_slack": true,
+   "b": "hip joint ball",
+   "margin_mm": 8.25,
+   "rule": "part to part"
+  }
+ ],
+ "not_placed": [
+  {
+   "tenant": "hip-unit-2",
+   "what": "its cables to the hip"
+  },
+  {
+   "tenant": "rotation-unit",
+   "what": "its ratio stage"
+  },
+  {
+   "tenant": "knee-motor",
+   "what": "its rod linkage"
+  }
+ ],
+ "outcome": "fits",
+ "parts": [
+  {
+   "axis": [
+    0.0001,
+    0.0001,
+    -1.0
+   ],
+   "centre_mm": [
+    -5.55,
+    -2.68,
+    -134.16
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": false,
+   "part": "hip-unit-2",
+   "region": "any",
+   "rpy_deg": [
+    -179.997,
+    0.006,
+    -116.027
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "along_mm": 0.0,
+     "diameter": 107.5,
+     "length": 43.5,
+     "type": "cylinder"
+    }
+   ],
+   "tenant": "hip-unit-2"
+  },
+  {
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "centre_mm": [
+    0.0,
+    0.0,
+    -80.0
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": false,
+   "part": "rotation-unit",
+   "region": "any",
+   "rpy_deg": [
+    180.0,
+    0.0,
+    0.0
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "along_mm": 0.0,
+     "diameter": 107.5,
+     "length": 43.5,
+     "type": "cylinder"
+    }
+   ],
+   "tenant": "rotation-unit"
+  },
+  {
+   "axis": [
+    -0.0963,
+    -0.9347,
+    -0.342
+   ],
+   "centre_mm": [
+    4.99,
+    -1.6,
+    -224.6
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": false,
+   "part": "knee-motor",
+   "region": "any",
+   "rpy_deg": [
+    -121.761,
+    -49.477,
+    -160.681
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "along_mm": 0.0,
+     "diameter": 107.5,
+     "length": 43.5,
+     "type": "cylinder"
+    }
+   ],
+   "tenant": "knee-motor"
+  }
+ ],
+ "proofs": [],
+ "room_alone": [
+  {
+   "best_mm": 15.37,
+   "part": "hip-unit-2"
+  },
+  {
+   "best_mm": 5.65,
+   "part": "rotation-unit"
+  },
+  {
+   "best_mm": 9.44,
+   "part": "knee-motor"
+  }
+ ],
+ "sampled_slack_mm": 5.65,
+ "schema": "placement-run/1",
+ "seeds": [
+  5.65,
+  5.65
+ ],
+ "segment": "seg.thigh",
+ "settings": {
+  "coarse_mm": 12.0,
+  "elite": 8,
+  "fine_mm": 4.0,
+  "lps": 60,
+  "more": 60,
+  "push": 60,
+  "refine": 6,
+  "rethrow": 12,
+  "starts": 32,
+  "throws": 24,
+  "tries": 48
+ },
+ "slack_mm": 5.65,
+ "solver": "1",
+ "spread": {
+  "segment": {
+   "left_l": 3.617,
+   "need_l": 0.08,
+   "ok": true
+  }
+ },
+ "starts_used": 32,
+ "tenants": [
+  {
+   "count": 1,
+   "id": "shell-skin",
+   "role": "wall"
+  },
+  {
+   "count": 1,
+   "id": "harness",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "knee-fall-zone",
+   "role": "reserve"
+  },
+  {
+   "count": 1,
+   "id": "hip-unit-2",
+   "role": "near"
+  },
+  {
+   "count": 1,
+   "id": "rotation-unit",
+   "role": "axis"
+  },
+  {
+   "count": 1,
+   "id": "knee-motor",
+   "role": "near"
+  },
+  {
+   "count": 1,
+   "id": "knee-rod",
+   "role": "spread"
+  }
+ ],
+ "variant": null
+}

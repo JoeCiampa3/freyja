@@ -1,0 +1,188 @@
+{
+ "binding": [
+  {
+   "a": "power-distribution",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": 2.33,
+   "rule": "skin"
+  },
+  {
+   "a": "power-distribution",
+   "asks_slack": true,
+   "b": "spine_l3",
+   "margin_mm": 2.47,
+   "rule": "spine"
+  }
+ ],
+ "converged": true,
+ "estimates": [
+  "power-distribution"
+ ],
+ "fixed": [],
+ "generated_by": "fy bodyplan place (tools/placement/runs.py)",
+ "id": "pl.e18662ff2963",
+ "inputs": {
+  "envelope": "1fc6d23c4c8f",
+  "ledger": "abdomen",
+  "shell_mm": 5.0,
+  "spine": "572cd53582d7"
+ },
+ "margins": [
+  {
+   "a": "power-distribution",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": 2.33,
+   "rule": "skin"
+  },
+  {
+   "a": "power-distribution",
+   "asks_slack": true,
+   "b": "spine_l3",
+   "margin_mm": 2.47,
+   "rule": "spine"
+  },
+  {
+   "a": "power-distribution",
+   "asks_slack": true,
+   "b": "spine_l2",
+   "margin_mm": 3.41,
+   "rule": "spine"
+  },
+  {
+   "a": "power-distribution",
+   "asks_slack": true,
+   "b": "spine_l4",
+   "margin_mm": 6.33,
+   "rule": "spine"
+  },
+  {
+   "a": "power-distribution",
+   "asks_slack": true,
+   "b": "spine_l5",
+   "margin_mm": 8.3,
+   "rule": "spine"
+  }
+ ],
+ "not_placed": [
+  {
+   "tenant": "power-distribution",
+   "what": "its cables"
+  }
+ ],
+ "outcome": "fits",
+ "parts": [
+  {
+   "axis": [
+    1.0,
+    -0.004,
+    0.0
+   ],
+   "centre_mm": [
+    47.53,
+    0.44,
+    -64.02
+   ],
+   "clearance_mm": 0.0,
+   "mirrored": false,
+   "part": "power-distribution",
+   "region": "any",
+   "rpy_deg": [
+    90.0,
+    -1.225,
+    89.773
+   ],
+   "shape_names": {
+    "power-distribution": "slab"
+   },
+   "shapes": [
+    {
+     "along_mm": 0.0,
+     "half": [
+      70,
+      47.6,
+      15
+     ],
+     "type": "box"
+    }
+   ],
+   "tenant": "power-distribution"
+  }
+ ],
+ "proofs": [],
+ "room_alone": [
+  {
+   "best_mm": 2.44,
+   "part": "power-distribution"
+  }
+ ],
+ "sampled_slack_mm": 2.46,
+ "schema": "placement-run/1",
+ "seeds": [
+  2.33,
+  2.33
+ ],
+ "segment": "seg.abdomen",
+ "settings": {
+  "coarse_mm": 12.0,
+  "elite": 4,
+  "fine_mm": 4.0,
+  "lps": 60,
+  "more": 60,
+  "push": 60,
+  "refine": 4,
+  "rethrow": 12,
+  "starts": 16,
+  "throws": 24,
+  "tries": 48
+ },
+ "slack_mm": 2.33,
+ "solver": "1",
+ "spread": {
+  "segment": {
+   "left_l": 2.599,
+   "need_l": 0.41,
+   "ok": true
+  }
+ },
+ "starts_used": 16,
+ "tenants": [
+  {
+   "count": 1,
+   "id": "waist-link",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "lower-ribs",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "harness",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "power-distribution",
+   "role": "float"
+  },
+  {
+   "count": 1,
+   "id": "shell-skin",
+   "role": "wall"
+  },
+  {
+   "count": 1,
+   "id": "spine-column-lumbar",
+   "role": "wall"
+  }
+ ],
+ "variant": {
+  "shape": [
+   "power-distribution",
+   "slab"
+  ]
+ }
+}
