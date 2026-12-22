@@ -1,7 +1,8 @@
 """
 The suite runner behind `fy test` and `fy state` (test economy brief 1, T5 to T7): each test file runs in a process of its own, traced
 (tools/testkit/trace.py), at most `workers()` at a time, longest first by its last recorded wall time; each file that ran whole leaves a record
-in .fy-cache/deps.json (tools/testkit/deps.py).
+in .fy-cache/deps.json (tools/testkit/deps.py), kept from the moment that file finishes (deps.finished), so a run stopped midway is resumed by
+the next one. A process that ends without a report (killed, or out of memory) is an error and leaves its file no record.
 
     changed   select the files whose record does not hold on this tree and run only those (the default of `fy test`)
     all       run every file fresh, ignore every record and rewrite them all; report a TRACE HOLE where a test that a record that held
@@ -83,11 +84,16 @@ class FileRun:
     wall: float = 0.0
     exitstatus: int = 0
     complete: bool = False
+    died: bool = False  # its process ended without writing its outcomes, or with another status than it wrote: killed, or crashed
     log: Path | None = None
 
     @property
     def failed(self) -> bool:
-        return any(o in deps.FAILED for o in self.outcomes.values()) or self.exitstatus not in (0, 1, 5)
+        return self.lost or any(o in deps.FAILED for o in self.outcomes.values())
+
+    @property
+    def lost(self) -> bool:
+        return self.died or self.exitstatus not in (0, 1, 5)
 
 
 @dataclass
@@ -111,7 +117,7 @@ class Result:
         for fr in self.ran.values():
             for k, v in counts(fr.outcomes).items():
                 c[k] += v
-            if fr.exitstatus not in (0, 1, 5) and not any(o in deps.FAILED for o in fr.outcomes.values()):
+            if fr.lost and not any(o in deps.FAILED for o in fr.outcomes.values()):
                 c["error"] += 1  # a process that died without reporting a failure
         return c
 
@@ -170,14 +176,29 @@ class Runner:
         out.close()
         fr = FileRun(rel=rel, wall=time.monotonic() - t0, exitstatus=proc.returncode, log=log)
         data = _read_json(result)
+        # The status alone does not tell: taskkill ends a process with 1, pytest's own status for failed tests (memo 119 finding 3).
+        fr.died = not data or data.get("exitstatus") != proc.returncode
         if data:
             fr.outcomes, fr.seconds = data.get("outcomes", {}), float(data.get("seconds", 0.0))
-            fr.complete = not data.get("stopped") and not data.get("narrowed") and data.get("exitstatus") in (0, 1, 5)
+            fr.complete = not fr.died and not data.get("stopped") and not data.get("narrowed") and data.get("exitstatus") in (0, 1, 5)
         if keep and fr.complete and self.trace:
             raw = deps.collect(trace_dir)
             ctx["records"][rel] = deps.record(self.root, raw, rel, ctx["hasher"], ctx["base"], ctx["env"], fr.outcomes, fr.seconds, fr.wall)
+            deps.finished(self.root, rel, ctx["records"][rel])
+            self._publish(rel, ctx["records"][rel])
+        elif keep and fr.lost and self.trace:  # an earlier pass must not stand for a file that did not finish
+            ctx["records"].pop(rel, None)
+            deps.finished(self.root, rel, None)
         shutil.rmtree(trace_dir, ignore_errors=True)
         return fr
+
+    def _publish(self, rel, rec):
+        """Share one record as its file finishes: another session reuses it, and so does this one after its container is replaced."""
+        if self.share:
+            try:
+                share.publish_record(self.share, rel, rec)
+            except OSError:
+                pass  # the run's end publishes again and says why it fails
 
     def _run(self, files, args, records, keep):
         hasher = deps.Hasher(self.root)
@@ -194,7 +215,10 @@ class Runner:
                     fr = self._finish(rel, *running.pop(rel), keep, ctx)
                     done[rel] = fr
                     c = counts(fr.outcomes)
-                    parts = [f"{c[k]} {k}" for k in COUNTED if c[k]] or ["no tests"]
+                    parts = [f"{c[k]} {k}" for k in COUNTED if c[k]]
+                    if fr.lost:
+                        parts.append(f"ended without a report (exit {fr.exitstatus})")
+                    parts = parts or ["no tests"]
                     self.say(f"{'FAIL' if fr.failed else 'ok':4} {rel}  {', '.join(parts)}  ({fr.wall:.1f} s)")
         except KeyboardInterrupt:
             for proc, out, *_ in running.values():
@@ -326,6 +350,8 @@ class Runner:
             for nodeid, o in sorted(fr.outcomes.items()):
                 if o in deps.FAILED:
                     self.say(f"FAILED {nodeid}")
+            if fr.lost:
+                self.say(f"FAILED {fr.rel}: its process ended without a report (exit {fr.exitstatus})")
         c, r = res.run_counts, res.reused_counts
         parts = [f"{c[k]} {k}" for k in COUNTED if c[k]] or ["nothing run"]
         reused = f"; reused {sum(r.values())} tests in {len(res.reused)} files" if res.reused else ""

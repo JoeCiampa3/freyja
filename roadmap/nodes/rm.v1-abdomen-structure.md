@@ -4,7 +4,7 @@ id: rm.v1-abdomen-structure
 title: "Abdomen structure between the thorax and the pelvis designed, fabricated and verified against its load envelope, around the lumbar spine"
 short: Abdomen
 parent: rm.v1-skeletal
-blocked_by: [rm.v1-upper-arm-validated, rm.v1-spine-concept, rm.v1-ariadne-task-loads, rm.v1-envelope-built, rm.v1-ariadne-body-plans]
+blocked_by: [rm.v1-provisional-design-rules, rm.v1-spine-concept, rm.v1-ariadne-task-loads, rm.v1-envelope-built, rm.v1-ariadne-body-plans]
 stub: true
 tags: ["region:torso"]
 ---

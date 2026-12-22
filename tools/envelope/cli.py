@@ -26,6 +26,9 @@
     landmarks [--write]
                     workbench brief 1, T10: read a landmarks/1 document from stdin and validate it; --write writes data/makehuman/landmarks.json.
                     Anything that does not validate is refused and nothing is written
+    skin [--check]
+                    body mesh brief 1, T3: MakeHuman's rig weights summed per model body (data/makehuman/skin_map.yaml) and the v3 mesh baked into the
+                    model's zero pose; writes sim/models/freyja_skin.json (body-skin/1), which the sim pane skins. --check exits 1 naming the inputs that moved
     column [--out DIR]
                     memo 115: the spine column (data/skeleton/spine_column.json, one cylinder per vertebra T1 to L5 from the fitted skeleton, analysis/spine_column.py) as reserved
                     components of each trunk body, cut at the body planes, in the model body frame; writes <out>/reserved/<body>.yaml and <out>/column_result.json. It replaced
@@ -154,13 +157,14 @@ def cmd_trunk_joints(args, root):
 
 def cmd_offsets(args, root):
     import json
-    from . import offsets
+    from . import field, offsets, provenance
     cache = Path(args.cache_dir) if args.cache_dir else root / "data/envelope/cache"
     rep = offsets.report(root, cache, args.tilt)
     print(offsets.format_report(rep))
     out = (Path(args.out) if args.out else root / "data/envelope") / "trunk_offsets.json"
     out.parent.mkdir(parents=True, exist_ok=True)
-    doc = {"generated_by": "fy envelope offsets from the built trunk bodies, the model and the snapshot; do not edit, rerun", **rep}
+    doc = {"generated_by": "fy envelope offsets from the built trunk bodies, the model and the snapshot; do not edit, rerun",
+           **provenance.keys(root, offsets.READS, {n: field.Segment.load(cache / f"{n}.npz") for n in offsets.BODY_ORDER}), **rep}
     out.write_text(json.dumps(doc, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
     print("wrote", _label(out, root))
     return 0
@@ -169,9 +173,10 @@ def cmd_offsets(args, root):
 def cmd_column(args, root):
     import json
     import yaml
-    from . import column
+    from . import column, provenance
     out = Path(args.out) if args.out else root / "data/envelope"
     regs, summary = column.build(root)
+    summary.update(provenance.keys(root, (*provenance.REGISTRATION, provenance.MESH, column.SPINE)))
     (out / "reserved").mkdir(parents=True, exist_ok=True)
     for b in column.BODIES:
         path = out / "reserved" / f"{b}.yaml"
@@ -190,7 +195,7 @@ def cmd_column(args, root):
 
 def cmd_hip(args, root):
     import json
-    from . import field, hipcheck, trial
+    from . import field, hipcheck, provenance, trial
     cache = Path(args.cache_dir) if args.cache_dir else root / "data/envelope/cache"
     out = Path(args.out) if args.out else root / "data/envelope"
     for n in ("thigh_R", "pelvis"):
@@ -200,11 +205,13 @@ def cmd_hip(args, root):
     sh = trial.register.sheet_nodes(root / "params/snapshot.csv")
     mesh = Path(args.mesh) if args.mesh else root / "data/makehuman/freyja-body-v3.obj"
     live = hipcheck.registration_numbers(root, mesh, rebuild_status_quo=not args.no_alternative)
-    res = hipcheck.frame_numbers(field.Segment.load(cache / "thigh_R.npz"), field.Segment.load(cache / "pelvis.npz"), sh.lateral_y, sh.hjc_x_mm, live["hip_section_centroid_y_mm"])
+    built = {n: field.Segment.load(cache / f"{n}.npz") for n in ("thigh_R", "pelvis")}
+    res = hipcheck.frame_numbers(built["thigh_R"], built["pelvis"], sh.lateral_y, sh.hjc_x_mm, live["hip_section_centroid_y_mm"])
     res["registration"] = {k: v for k, v in live.items() if k not in ("status_quo_shear_target", "hip_section_centroid_y_mm")}
     if "status_quo_shear_target" in live:
         res["status_quo_shear_target"] = live["status_quo_shear_target"]
-    res = {"generated_by": "fy envelope hip (report only: nothing is fixed); do not edit, rerun", **res}
+    res = {"generated_by": "fy envelope hip (report only: nothing is fixed); do not edit, rerun",
+           **provenance.keys(root, (*provenance.REGISTRATION, mesh), built), **res}
     s, lat, st, f = res["signed_skin_distance_at_hjc_mm"], res["lateral_skin_distance_at_hjc_plane_mm"], res["lateral_extent_right_half_pelvis_frame_mm"], res["flag"]
     print(f"model HJC: signed skin distance {s['thigh_frame']:.1f} mm in the thigh frame, {s['pelvis_frame']:.1f} mm in the pelvis frame (difference {s['difference']:+.1f})")
     print(f"lateral skin distance at the HJC plane: {lat['thigh_frame']:.1f} mm thigh frame, {lat['pelvis_frame']:.1f} mm pelvis frame (difference {lat['difference']:+.1f})")
@@ -488,10 +495,19 @@ def main(argv=None, default_root=None) -> int:
     ca = sub.add_parser("cache", help="move the envelope cache between machines through a GitHub release (tools/envelope/cachepub.py)")
     ca.add_argument("action", choices=("key", "push", "pull"))
     ca.add_argument("--cache-dir"), ca.add_argument("--repo", help="owner/name of the GitHub repo that holds the releases (default JoeCiampa3/freyja)")
+    sk = sub.add_parser("skin", help="write sim/models/freyja_skin.json, the body skin the sim pane draws (body mesh brief 1, T3); --check: exit 1 when it is stale")
+    sk.add_argument("--check", action="store_true")
     args = ap.parse_args(argv)
     if args.cmd == "landmarks":  # workbench brief 1, T10: needs no sheet and no cache
         from . import landmarks
         return landmarks.run(root, sys.stdin.read(), args.write, print)
+    if args.cmd == "skin":  # body mesh brief 1, T3: reads tracked files only, no sheet, no cache
+        from . import skin
+        try:
+            return skin.run(root, args.check, print)
+        except skin.SkinError as e:
+            print(f"fy envelope skin: {e}", file=sys.stderr)
+            return 1
     from . import sheet
     try:
         return {"build": cmd_build, "gates": cmd_gates, "check": cmd_check, "free": cmd_free, "foreign": cmd_foreign, "ratios": cmd_ratios, "trunk": cmd_trunk, "trunk-joints": cmd_trunk_joints, "offsets": cmd_offsets, "column": cmd_column, "hip": cmd_hip, "cache": cmd_cache}[args.cmd](args, root)

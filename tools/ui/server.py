@@ -26,9 +26,12 @@ Content-Security-Policy and security headers) are the roadmap server's, reused.
                             and the vendored three.min.js it loads from vendor/
     GET  /api/ui/pickers/...  the Pickers pane (T10; pickers.py): body (the tracked body OBJ and Joe's landmarks), inspect (the bundles in
                             data/envelope/cache/inspect/, gitignored, and whether each is older than the committed ledgers), inspect/file?bundle=&name=
-    GET  /api/ui/sim/...    the sim pane (workbench brief 1, T8; simview.py): runs, run?id=, model, frames?id=&hz= (float64 poses at
+    GET  /api/ui/sim/...    the sim pane (workbench brief 1, T8; simview.py): runs, run?id=, model, skin (body mesh brief 1), frames?id=&hz= (float64 poses at
                             display rate), trace?id=&ch=&bins= (each bin's minimum and maximum), value?id=&k=&ch= (the recorded value);
                             reads sim/runs/*/raw.npz, gitignored, read-only; records (T11: the tracked DIGEST.md, ENVELOPE.md, GAIT*.md paths)
+    GET  /api/ui/spine/...  the Spine pane (spine-model brief 1, T5; spineview.py): model (spine_model.json, spine_skin.json, spine_diff.json and
+                            the workbench body mesh, tracked), bones (the fitted bone meshes, read-only from the gitignored
+                            cad/workbench/mesh/ribcage/ and cad/workbench/mesh/skeleton/), solver.js (round 3's JS solver, verbatim, wrapped)
     POST /api/thread/impact T12: {address?, edits?} as `fy thread impact --json`, one at a time (429), within 30 s (504); writes nothing
     GET  /api/thread/...    the thread (T8): graph, status, record/<id>, why/<work id>, scene (T9a: what the graph page lays out and
                             lights by beyond those), lineage?path= (T13); each says whether the generated thread is behind
@@ -53,7 +56,7 @@ from urllib.parse import parse_qs, quote, unquote, urlsplit
 from roadmap import editor
 from roadmap import server as rmserver
 
-from . import actions, agentsview, body, cadview, harmoniaview, home, library, peek, pickers, repo, search, simview, testsview, threadview, trunkview, views
+from . import actions, agentsview, body, cadview, harmoniaview, home, library, peek, pickers, repo, search, simview, spineview, testsview, threadview, trunkview, views
 
 HOST = rmserver.HOST
 DEFAULT_PORT = rmserver.DEFAULT_PORT
@@ -161,11 +164,17 @@ class App:
             "/api/ui/sim/records": ("GET", lambda q, h: _json(200, simview.records_doc(self.repo().paths))),  # T11: the tracked digest, envelope, gait records
             "/api/ui/sim/run": ("GET", self._sim(lambda q: self.sim.run_doc(q))),
             "/api/ui/sim/model": ("GET", self._sim(lambda q: self.sim.model_doc())),
+            "/api/ui/sim/skin": ("GET", self._sim(lambda q: self.sim.skin_doc())),  # body mesh brief 1, T4
             "/api/ui/sim/frames": ("GET", self._sim(lambda q: self.sim.frames(q))),
             "/api/ui/sim/trace": ("GET", self._sim(lambda q: self.sim.trace(q))),
             "/api/ui/sim/value": ("GET", self._sim(lambda q: self.sim.value(q))),
+            # the Spine pane (spine-model brief 1, T5; spineview.py): the model, skin and pose table; the gitignored bones; round 3's solver
+            "/api/ui/spine/model": ("GET", self._spine(lambda q: self.spine.model_doc())),
+            "/api/ui/spine/bones": ("GET", self._spine(lambda q: self.spine.bones_doc())),
+            "/api/ui/spine/solver.js": ("GET", self._spine(lambda q: self.spine.solver_js())),
         })
         self.sim = simview.Sim(self.root)
+        self.spine = spineview.Spine(self.root)
         self.actions = actions.Actions(self.root, lambda: self.repo().paths)
         self._impact_lock = threading.Lock()  # T12: one impact request at a time
         self.impact_timeout_s = IMPACT_TIMEOUT_S
@@ -427,6 +436,18 @@ class App:
             if isinstance(out, tuple):
                 body, headers = out
                 return Response(200, {"Content-Type": "application/octet-stream", "Cache-Control": "no-store", **headers}, body)
+            return _json(200, out)
+        return handler
+
+    def _spine(self, fn):
+        """A Spine route (T5 of spine-model brief 1): a document as JSON, or JavaScript text (the solver); a refused request answers its status."""
+        def handler(query, h) -> Response:
+            try:
+                out = fn(query)
+            except spineview.SpineError as e:
+                return _error(e.status, str(e))
+            if isinstance(out, str):
+                return Response(200, {"Content-Type": "text/javascript; charset=utf-8", "Cache-Control": "no-store"}, out.encode("utf-8"))
             return _json(200, out)
         return handler
 

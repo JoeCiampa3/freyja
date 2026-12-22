@@ -9,5 +9,6 @@ estimate_days: 1.0
 tags: ["region:spine", "phase:spec"]
 done_when:
   type: manual
+signed_off: true
 ---
 Roadmap pass 2 (memo 125, approved by Joe 2026-12-15). Manual: Joe signs off once the round's PR has merged. Its report will be `experiments/dg-007-spine-column-r3/report.md`; an artifact criterion would warn until that folder reaches main, and this pass must not touch the running goal's folder.

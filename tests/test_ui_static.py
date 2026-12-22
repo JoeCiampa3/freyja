@@ -21,8 +21,9 @@ AGENTS = (STATIC / "agents.js").read_text(encoding="utf-8")  # agent team brief 
 HARMONIA = (STATIC / "harmonia.js").read_text(encoding="utf-8")  # body plans brief 1: the Harmonia tab
 GRAPH_CSS = (STATIC / "graph.css").read_text(encoding="utf-8")  # T9b: its look and the vendored fonts' faces
 # workbench brief 1: the Claude tab (T5), MuJoCo's page side (T6), the sim pane (T8), the CAD pane (T9) and the Pickers pane (T10);
-# posing-worker.js is the one file that runs under the worker policy (tests/test_workbench.py) and it evaluates nothing itself
-PANES = {n: (STATIC / n).read_text(encoding="utf-8") for n in ("claude.js", "posing.js", "posing-worker.js", "sim.js", "cad.js", "pickers.js")}
+# posing-worker.js is the one file that runs under the worker policy (tests/test_workbench.py) and it evaluates nothing itself; spine.js is
+# spine-model brief 1's Spine pane (T5, memo 130)
+PANES = {n: (STATIC / n).read_text(encoding="utf-8") for n in ("claude.js", "posing.js", "posing-worker.js", "sim.js", "cad.js", "pickers.js", "spine.js")}
 
 
 def test_t10_the_pickers_pane_talks_only_to_its_own_frame_on_this_origin():
@@ -45,7 +46,7 @@ def test_the_page_is_compatible_with_the_content_security_policy():
 
 def test_nothing_loads_from_outside_the_server():
     scripts = re.findall(r'<script[^>]*\bsrc="([^"]+)"', INDEX)
-    assert scripts == ["/vendor/marked.min.js", "/vendor/d3.min.js", "/static/logic.js", "/static/graph-render.js", "/static/body.js", "/static/tools.js", "/static/agents.js", "/static/harmonia.js", "/static/claude.js", "/static/posing.js", "/static/sim.js", "/static/cad.js", "/static/pickers.js", "/static/app.js"]  # d3: T13's lineage fan; body.js: T18; tools.js: record 0040; agents.js: brief 2 T8; harmonia.js: body plans brief 1; claude.js: workbench brief 1 T5; posing.js and sim.js: T6 and T8
+    assert scripts == ["/vendor/marked.min.js", "/vendor/d3.min.js", "/static/logic.js", "/static/graph-render.js", "/static/body.js", "/static/tools.js", "/static/agents.js", "/static/harmonia.js", "/static/claude.js", "/static/posing.js", "/static/sim.js", "/static/cad.js", "/static/pickers.js", "/static/spine.js", "/static/app.js"]  # spine.js: spine-model brief 1 T5; d3: T13's lineage fan; body.js: T18; tools.js: record 0040; agents.js: brief 2 T8; harmonia.js: body plans brief 1; claude.js: workbench brief 1 T5; posing.js and sim.js: T6 and T8
     assert re.findall(r"<link[^>]+href=\"([^\"]+)\"", INDEX) == ["/static/graph.css"] and not re.findall(r"@import|url\(", INDEX)
     assert not re.findall(r"@import", GRAPH_CSS) and all(u.startswith("/static/fonts/") for u in re.findall(r"url\(([^)]*)\)", GRAPH_CSS))
     for name, text in (("index.html", INDEX), ("app.js", APP), ("logic.js", LOGIC), ("graph-render.js", RENDER), ("body.js", BODY), ("tools.js", TOOLS), ("agents.js", AGENTS), ("harmonia.js", HARMONIA), ("graph.css", GRAPH_CSS), *PANES.items()):

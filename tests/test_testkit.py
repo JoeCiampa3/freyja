@@ -204,6 +204,8 @@ def test_the_tracer_records_reads_writes_listings_and_existence_probes(tmp_path,
 
 PATH_PROBES = ("isfile", "isdir", "exists", "lexists", "islink", "isjunction")
 PATHLIB_PROBES = ("exists", "is_file", "is_dir", "is_symlink", "is_junction", "lexists")  # lexists: exists(follow_symlinks=False)
+if sys.version_info < (3, 12):  # Path.exists(follow_symlinks=) and is_junction are 3.12's (memo 131 finding 5; memo 135)
+    PATHLIB_PROBES = tuple(n for n in PATHLIB_PROBES if n not in ("is_junction", "lexists"))
 
 
 def test_the_os_path_and_pathlib_existence_functions_are_probes_recorded_with_whether_the_path_exists(tmp_path):
@@ -656,6 +658,34 @@ def test_the_hash_cache_reads_a_file_again_only_when_its_size_or_mtime_changes(t
     assert h2.rel("nope") == "missing"
 
 
+@pytest.mark.skipif(not os.path.exists("/dev/null"), reason="POSIX: a device file")
+def test_a_device_is_keyed_by_what_it_is_and_a_real_file_still_by_size_and_time(tmp_path, monkeypatch):
+    """Memo 135: /dev is made afresh when a container starts, so /dev/null's modification time is the boot's, and keying it discarded
+    every record at each restart. A device is keyed by its kind and number; a real file keeps its size and time."""
+    real = os.stat
+
+    def later(path, *a, **k):
+        st = real(path, *a, **k)
+        fields = list(st)
+        fields[8] += 3600
+        return os.stat_result(fields, {"st_mtime_ns": st.st_mtime_ns + 3600 * 10 ** 9, "st_rdev": st.st_rdev})
+    f = tmp_path / "raw.csv"
+    f.write_text("r")
+    null, own = deps.external("/dev/null"), deps.external(str(f))
+    assert own == [1, real(f).st_mtime_ns] and null is not None and null != deps.external("/dev/zero")
+    monkeypatch.setattr(deps.os, "stat", later)  # a restart: every time an hour on
+    assert deps.external("/dev/null") == null
+    assert deps.external(str(f)) != own
+    monkeypatch.undo()
+    assert deps.external("/dev/no-such-device") is None  # its absence still shows
+
+
+@pytest.mark.skipif(not os.path.exists("/proc/cpuinfo"), reason="Linux: procfs")
+def test_a_proc_file_is_keyed_by_existence_only(tmp_path):
+    """/proc files report size 0 and the time the kernel made the entry, so [size, mtime] said nothing about them but the restart."""
+    assert deps.external("/proc/cpuinfo") == ["kernel"] and deps.external("/proc/no-such-entry") is None
+
+
 def test_an_existence_probe_that_flips_selects_the_file_and_one_that_holds_does_not(tmp_path, tree):
     (tree / "own.py").write_text("x")
     h = deps.Hasher(tree)
@@ -786,6 +816,76 @@ def test_a_file_whose_test_failed_runs_again_until_it_passes(suite):
     assert go(suite)[0].ok and go(suite)[0].ran == {}
 
 
+DIES = """import os
+
+
+def test_dies():
+    if os.environ.get("FY_UNKEYED_TEST_VAR", "").startswith("exit"):
+        os._exit(int(os.environ["FY_UNKEYED_TEST_VAR"][4:]))
+"""
+
+
+@pytest.mark.parametrize("code", [0, 1, 9])
+def test_a_file_whose_process_ends_without_a_report_is_an_error_and_runs_again(suite, monkeypatch, code):
+    """Memo 119 finding 3: a file killed from outside was printed as "ok ... no tests" (taskkill ends a process with status 1, which is
+    also pytest's status for failed tests). A process that wrote no outcomes is an error, whatever its status."""
+    (suite / "tests" / "test_dies.py").write_text(DIES)
+    go(suite)
+    assert "tests/test_dies.py" in deps.load(suite)
+    monkeypatch.setenv("FY_UNKEYED_TEST_VAR", f"exit{code}")
+    res, said = go(suite, mode="all")
+    assert not res.ok and res.ran["tests/test_dies.py"].failed and res.run_counts["error"] == 1
+    line = next(s for s in said if s.startswith(("ok ", "FAIL ")) and "tests/test_dies.py" in s)
+    assert line.startswith("FAIL") and f"ended without a report (exit {code})" in line and "no tests" not in line
+    assert f"FAILED tests/test_dies.py: its process ended without a report (exit {code})" in said
+    monkeypatch.delenv("FY_UNKEYED_TEST_VAR")
+    res, _ = go(suite)
+    assert res.selected == {"tests/test_dies.py": "no record"} and res.ok  # its earlier pass is not reused
+
+
+WAITS = """import os, time
+
+
+def test_waits():
+    for _ in range(1200):  # at most 60 s
+        if not os.path.exists(HOLD):
+            break
+        time.sleep(0.05)
+"""
+
+
+def _until(ready, seconds=60):
+    import time
+    end = time.monotonic() + seconds
+    while time.monotonic() < end:
+        if ready():
+            return True
+        time.sleep(0.05)
+    return False
+
+
+def test_a_run_killed_midway_keeps_the_records_of_the_files_that_had_finished(suite, tmp_path):
+    """Memo 122: the records were saved only when the whole run ended, so a stopped container lost every finished file."""
+    hold = tmp_path / "hold"
+    hold.write_text("")
+    (suite / "tests" / "test_waits.py").write_text(WAITS.replace("HOLD", repr(str(hold))))
+    code = (f"import sys\nsys.path.insert(0, {str(REPO / 'tools')!r})\nfrom testkit import runner\n"
+            f"runner.Runner({str(suite)!r}, jobs=2).run('changed')\n")
+    proc = subprocess.Popen([sys.executable, "-c", code], cwd=suite, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    done = {"tests/test_a.py", "tests/test_b.py", "checks/test_c.py"}
+    try:
+        assert _until(lambda: done <= set(deps.load(suite))), sorted(deps.load(suite))
+    finally:
+        proc.kill()
+        proc.wait()
+        hold.unlink()
+    assert _until((suite / ".fy-cache" / "run" / "tests__test_waits.py.json").exists)  # the killed run's child has ended
+    assert not (suite / ".fy-cache" / "deps.json").exists()  # the run never reached its end
+    res, _ = go(suite)
+    assert set(res.ran) == {"tests/test_waits.py"} and set(res.reused) == done
+    assert (suite / ".fy-cache" / "deps.json").exists() and not list((suite / ".fy-cache" / "deps.d").glob("*"))  # merged
+
+
 def test_its_own_file_a_new_file_and_a_deleted_file(suite):
     go(suite)
     (suite / "tests" / "test_a.py").write_text(READS.format(name="a") + "\n")
@@ -846,6 +946,31 @@ def test_a_path_that_differs_but_resolves_the_same_reuses_and_one_that_resolves_
     res, _ = go(suite)
     assert set(res.ran) == {"tests/test_a.py", "tests/test_b.py", "checks/test_c.py"}
     assert set(res.selected.values()) == {"environment variable PATH changed"}
+
+
+GUARDS = ("0" * 32, "f" * 32)
+
+
+def test_the_cloud_sessions_command_guards_leave_the_key_alone_whatever_their_random_directory(suite, monkeypatch, tmp_path):
+    """Memo 129 decision 4, done in memo 135: a cloud session puts <home>/.claude/rm-guard/<random> first on PATH, with a `git` in it, so
+    git resolved to a new path in every session and no record held."""
+    path, dirs = os.environ["PATH"], []
+    for g in GUARDS:
+        d = tmp_path / "home" / ".claude" / "rm-guard" / g
+        d.mkdir(parents=True)
+        (d / ("git.bat" if os.name == "nt" else "git")).write_text("#!/bin/sh\n")
+        (d / ("git.bat" if os.name == "nt" else "git")).chmod(0o755)
+        dirs.append(str(d))
+    plain = deps.env_key({"PATH": path})["PATH"]
+    assert [deps.env_key({"PATH": d + os.pathsep + path})["PATH"] for d in dirs] == [plain, plain]
+    elsewhere = tmp_path / "home" / "rm-guard"  # only the session's own directory is left out, not any directory of that name
+    elsewhere.mkdir()
+    (elsewhere / ("git.bat" if os.name == "nt" else "git")).write_text("#!/bin/sh\n")
+    (elsewhere / ("git.bat" if os.name == "nt" else "git")).chmod(0o755)
+    assert deps.env_key({"PATH": str(elsewhere) + os.pathsep + path})["PATH"] != plain
+    places = deps.Places(suite)
+    monkeypatch.setattr(places, "temp", os.path.join(os.path.abspath(os.sep), "no-such-temp") + os.sep)
+    assert not places.external(os.path.join(dirs[0], "git")) and places.external(str(elsewhere / "git"))  # shutil.which's probes there
 
 
 def test_the_path_key_covers_every_executable_the_allow_list_names():

@@ -304,6 +304,13 @@ def test_g1_frames_in_the_output(committed):
     assert g["f_unit_residual_max"] <= fa.UNIT_TOL and g["pass"]
 
 
+def test_g1_the_m4_lengths_are_room_jsons_and_not_a_typed_copy(committed):
+    """Memo 135 (Heimdall audits 3 to 5): the lengths move with k, and each change of k had them typed again."""
+    rows = {r["c_mm"]: r["length_mm"] for r in json.loads((ROOT / fa.ROOM).read_text(encoding="utf-8"))["m4"]["rows"]}
+    assert not hasattr(fa, "MEMO70_LENGTHS_MM")
+    assert all(n["memo70_length_mm"] == round(rows[n["c_mm"]], 1) for n in committed["gates"]["G1"]["nodes"])
+
+
 def test_g2_in_the_output(committed):
     g = committed["gates"]["G2"]
     assert g["radius_dev_max_mm"] <= fa.KINEMATIC_TOL_MM and g["s_dev_max_mm"] <= fa.KINEMATIC_TOL_MM and g["pass"]

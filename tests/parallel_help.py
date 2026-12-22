@@ -1,5 +1,6 @@
 """Worker functions for tests/test_parallel.py: importable by name, as a spawned worker needs them."""
 import math
+import os
 
 STATE = {}
 
@@ -20,4 +21,10 @@ def work(item):
 def fail_at_5(i):
     if i == 5:
         raise ValueError(f"item {i}")
+    return i
+
+
+def die_at_1(i):
+    if i == 1:
+        os._exit(1)  # as a worker the system kills: no result, no exception
     return i

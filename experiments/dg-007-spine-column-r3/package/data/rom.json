@@ -1,0 +1,2933 @@
+{
+ "ar_t1_s1": {
+  "column_v1_each_way_deg": 13.1,
+  "column_v1_each_way_high_deg": 19.2,
+  "direct_minus_per_level_t1_l1_deg": 3.5,
+  "fujimori_t1_l1_direct_deg": 24.9,
+  "fujimori_t1_l1_per_level_sum_deg": 21.4,
+  "pearcy_lumbar_left_deg": 5,
+  "pearcy_lumbar_per_level_sum_deg": 6.0,
+  "pearcy_lumbar_right_deg": 4,
+  "pearcy_lumbar_whole_each_way_deg": 4.0,
+  "round2_figure_deg": 33.0,
+  "round2_figure_pct_over_primary": [
+   6.7961,
+   14.1869
+  ],
+  "round2_t9_s1_deg": 14.8,
+  "round2_t9_s1_note": "round 2 spec section 2 (Fujimori 2012 T9/10..T12/L1 + Fujii 2007 lumbar, fetch-summary)",
+  "share_basis": "per-level sums (Fujimori 2012 Table 1 + Pearcy 1984 Table 2 / 2); see direct_minus_per_level_t1_l1_deg for the gap to the direct T1-L1 total",
+  "share_l1_s1": 0.219,
+  "share_t1_t9": 0.5219,
+  "share_t9_l1": 0.2591,
+  "share_t9_s1": 0.4781,
+  "t1_s1_each_way_deg": [
+   28.9,
+   30.9
+  ],
+  "t1_s1_each_way_note": "low = Fujimori T1-L1 measured whole (24.9) + Pearcy whole lumbar total / 2 (8 / 2); high = 24.9 + the sum of Pearcy's per-level totals / 2. Fujimori is supine with the pelvis belted, Pearcy standing: different subjects and postures, added.",
+  "t1_s1_per_level_sum_deg": 27.4,
+  "t1_t9_per_level_sum_deg": 14.3,
+  "t9_s1_per_level_sum_deg": 13.1,
+  "twist_joint_needs_each_way_deg": [
+   15.8,
+   17.8
+  ],
+  "twist_joint_needs_note": "T1-S1 each way (low, high) less the moving column's own V1 twist (spinelib ar_deg, the low targets); with T1 to T9 rigid the joint in the block carries the rest"
+ },
+ "basis_label": "literature shares (in vivo where it exists; junction forward/back from a mostly in-vitro compilation)",
+ "basis_labels": {
+  "in_vivo": "literature ranges per level: in vivo where an in vivo paper prints the level (thoracic side bend and twist: Fujimori; lumbar: Widmer, Pearcy & Tibrewal); thoracic forward-plus-back bend T1/2..T12/L1, including the junction T9/10..T12/L1, from White & Panjabi 1990 Table 2-3, a compilation of representative values, mostly in vitro (tag `compilation`); every flexion/extension split unsourced or [design] (tag `unsourced`)",
+  "invivo (share basis in springs.json, spring_fit2/3.json, lead_column.json, spring_set.json)": "literature shares (in vivo where it exists; junction forward/back from a mostly in-vitro compilation)",
+  "primary_value (differences_from_round2)": "the literature value in `in_vivo` at that level and axis; its tag there says whether it is primary or a compilation",
+  "shares": "literature shares (in vivo where it exists; junction forward/back from a mostly in-vitro compilation)"
+ },
+ "differences_from_round2": [
+  {
+   "axis": "fe_total_deg",
+   "level": "T9/10",
+   "literature_tag": "compilation",
+   "over_25pct": true,
+   "pct": -45.0,
+   "primary_value": 6,
+   "round2_value": 3.3
+  },
+  {
+   "axis": "lb_each_way_deg",
+   "level": "T9/10",
+   "literature_tag": "primary",
+   "over_25pct": false,
+   "pct": 0.0,
+   "primary_value": 1.6,
+   "round2_value": 1.6
+  },
+  {
+   "axis": "ar_each_way_deg",
+   "level": "T9/10",
+   "literature_tag": "primary",
+   "over_25pct": false,
+   "pct": 0.0,
+   "primary_value": 2.7,
+   "round2_value": 2.7
+  },
+  {
+   "axis": "fe_total_deg",
+   "level": "T10/11",
+   "literature_tag": "compilation",
+   "over_25pct": true,
+   "pct": -60.0,
+   "primary_value": 9,
+   "round2_value": 3.6
+  },
+  {
+   "axis": "lb_each_way_deg",
+   "level": "T10/11",
+   "literature_tag": "primary",
+   "over_25pct": false,
+   "pct": 0.0,
+   "primary_value": 1.8,
+   "round2_value": 1.8
+  },
+  {
+   "axis": "ar_each_way_deg",
+   "level": "T10/11",
+   "literature_tag": "primary",
+   "over_25pct": false,
+   "pct": 0.0,
+   "primary_value": 2.6,
+   "round2_value": 2.6
+  },
+  {
+   "axis": "fe_total_deg",
+   "level": "T11/12",
+   "literature_tag": "compilation",
+   "over_25pct": true,
+   "pct": -68.3333,
+   "primary_value": 12,
+   "round2_value": 3.8
+  },
+  {
+   "axis": "lb_each_way_deg",
+   "level": "T11/12",
+   "literature_tag": "primary",
+   "over_25pct": false,
+   "pct": 0.0,
+   "primary_value": 2.3,
+   "round2_value": 2.3
+  },
+  {
+   "axis": "ar_each_way_deg",
+   "level": "T11/12",
+   "literature_tag": "primary",
+   "over_25pct": false,
+   "pct": 0.0,
+   "primary_value": 1.3,
+   "round2_value": 1.3
+  },
+  {
+   "axis": "fe_total_deg",
+   "level": "T12/L1",
+   "literature_tag": "compilation",
+   "over_25pct": true,
+   "pct": -65.0,
+   "primary_value": 12,
+   "round2_value": 4.2
+  },
+  {
+   "axis": "lb_each_way_deg",
+   "level": "T12/L1",
+   "literature_tag": "primary",
+   "over_25pct": false,
+   "pct": 0.0,
+   "primary_value": 2.2,
+   "round2_value": 2.2
+  },
+  {
+   "axis": "ar_each_way_deg",
+   "level": "T12/L1",
+   "literature_tag": "primary",
+   "over_25pct": false,
+   "pct": 0.0,
+   "primary_value": 0.5,
+   "round2_value": 0.5
+  },
+  {
+   "axis": "fe_total_deg",
+   "level": "L1/2",
+   "literature_tag": "primary",
+   "over_25pct": false,
+   "pct": 0.0,
+   "primary_value": 9.9,
+   "round2_value": 9.9
+  },
+  {
+   "axis": "lb_each_way_deg",
+   "level": "L1/2",
+   "literature_tag": "primary",
+   "over_25pct": false,
+   "pct": 4.0,
+   "primary_value": 5.0,
+   "round2_value": 5.2
+  },
+  {
+   "axis": "ar_each_way_deg",
+   "level": "L1/2",
+   "literature_tag": "primary",
+   "over_25pct": false,
+   "pct": 0.0,
+   "primary_value": 1.0,
+   "round2_value": 1.0
+  },
+  {
+   "axis": "ar_each_way_deg_high",
+   "level": "L1/2",
+   "literature_tag": "primary",
+   "over_25pct": true,
+   "pct": 130.0,
+   "primary_value": 1.0,
+   "round2_value": 2.3
+  },
+  {
+   "axis": "ar_each_way_deg_twist_py_fujii",
+   "level": "L1/2",
+   "literature_tag": "primary",
+   "over_25pct": true,
+   "pct": 30.0,
+   "primary_value": 1.0,
+   "round2_value": 1.3
+  },
+  {
+   "axis": "fe_total_deg",
+   "level": "L2/3",
+   "literature_tag": "primary",
+   "over_25pct": false,
+   "pct": 0.0,
+   "primary_value": 11.5,
+   "round2_value": 11.5
+  },
+  {
+   "axis": "lb_each_way_deg",
+   "level": "L2/3",
+   "literature_tag": "primary",
+   "over_25pct": false,
+   "pct": 3.6364,
+   "primary_value": 5.5,
+   "round2_value": 5.7
+  },
+  {
+   "axis": "ar_each_way_deg",
+   "level": "L2/3",
+   "literature_tag": "primary",
+   "over_25pct": false,
+   "pct": 0.0,
+   "primary_value": 1.0,
+   "round2_value": 1.0
+  },
+  {
+   "axis": "ar_each_way_deg_high",
+   "level": "L2/3",
+   "literature_tag": "primary",
+   "over_25pct": true,
+   "pct": 120.0,
+   "primary_value": 1.0,
+   "round2_value": 2.2
+  },
+  {
+   "axis": "ar_each_way_deg_twist_py_fujii",
+   "level": "L2/3",
+   "literature_tag": "primary",
+   "over_25pct": true,
+   "pct": 40.0,
+   "primary_value": 1.0,
+   "round2_value": 1.4
+  },
+  {
+   "axis": "fe_total_deg",
+   "level": "L3/4",
+   "literature_tag": "primary",
+   "over_25pct": false,
+   "pct": 0.0,
+   "primary_value": 12.2,
+   "round2_value": 12.2
+  },
+  {
+   "axis": "lb_each_way_deg",
+   "level": "L3/4",
+   "literature_tag": "primary",
+   "over_25pct": false,
+   "pct": 14.0,
+   "primary_value": 5.0,
+   "round2_value": 5.7
+  },
+  {
+   "axis": "ar_each_way_deg",
+   "level": "L3/4",
+   "literature_tag": "primary",
+   "over_25pct": false,
+   "pct": 0.0,
+   "primary_value": 1.5,
+   "round2_value": 1.5
+  },
+  {
+   "axis": "ar_each_way_deg_high",
+   "level": "L3/4",
+   "literature_tag": "primary",
+   "over_25pct": true,
+   "pct": 46.6667,
+   "primary_value": 1.5,
+   "round2_value": 2.2
+  },
+  {
+   "axis": "ar_each_way_deg_twist_py_fujii",
+   "level": "L3/4",
+   "literature_tag": "primary",
+   "over_25pct": false,
+   "pct": 13.3333,
+   "primary_value": 1.5,
+   "round2_value": 1.7
+  },
+  {
+   "axis": "fe_total_deg",
+   "level": "L4/5",
+   "literature_tag": "primary",
+   "over_25pct": false,
+   "pct": 0.0,
+   "primary_value": 14.7,
+   "round2_value": 14.7
+  },
+  {
+   "axis": "lb_each_way_deg",
+   "level": "L4/5",
+   "literature_tag": "primary",
+   "over_25pct": true,
+   "pct": 43.3333,
+   "primary_value": 3.0,
+   "round2_value": 4.3
+  },
+  {
+   "axis": "ar_each_way_deg",
+   "level": "L4/5",
+   "literature_tag": "primary",
+   "over_25pct": false,
+   "pct": 0.0,
+   "primary_value": 1.5,
+   "round2_value": 1.5
+  },
+  {
+   "axis": "ar_each_way_deg_high",
+   "level": "L4/5",
+   "literature_tag": "primary",
+   "over_25pct": true,
+   "pct": 73.3333,
+   "primary_value": 1.5,
+   "round2_value": 2.6
+  },
+  {
+   "axis": "ar_each_way_deg_twist_py_fujii",
+   "level": "L4/5",
+   "literature_tag": "primary",
+   "over_25pct": false,
+   "pct": 13.3333,
+   "primary_value": 1.5,
+   "round2_value": 1.7
+  },
+  {
+   "axis": "fe_total_deg",
+   "level": "L5/S1",
+   "literature_tag": "primary",
+   "over_25pct": false,
+   "pct": 0.0,
+   "primary_value": 14.3,
+   "round2_value": 14.3
+  },
+  {
+   "axis": "lb_each_way_deg",
+   "level": "L5/S1",
+   "literature_tag": "primary",
+   "over_25pct": true,
+   "pct": 73.3333,
+   "primary_value": 1.5,
+   "round2_value": 2.6
+  },
+  {
+   "axis": "ar_each_way_deg",
+   "level": "L5/S1",
+   "literature_tag": "primary",
+   "over_25pct": false,
+   "pct": 0.0,
+   "primary_value": 1.0,
+   "round2_value": 1.0
+  },
+  {
+   "axis": "ar_each_way_deg_high",
+   "level": "L5/S1",
+   "literature_tag": "primary",
+   "over_25pct": true,
+   "pct": 180.0,
+   "primary_value": 1.0,
+   "round2_value": 2.8
+  },
+  {
+   "axis": "ar_each_way_deg_twist_py_fujii",
+   "level": "L5/S1",
+   "literature_tag": "primary",
+   "over_25pct": true,
+   "pct": 60.0,
+   "primary_value": 1.0,
+   "round2_value": 1.6
+  }
+ ],
+ "differences_rule": "pct = (round 2 - literature) / literature x 100 (the literature value is in the key primary_value; its tag, primary or compilation, in literature_tag); over_25pct when |pct| > 25. flex/ext rows are omitted: both sides use the same unsourced split, so their pct equals fe_total's.",
+ "gaps": [
+  "Thoracic flexion and extension per level: no in vivo source in the folder. The only per-level figures are White & Panjabi 1990 Table 2-3, combined flexion plus extension, 'representative' values, mostly in vitro, sources not given per value. Round 2's Morita 2013 values (fetch-summary) are not in the folder.",
+  "Flexion versus extension split, every level: unsourced. Lumbar: Pearcy, Portek & Shepherd 1984 (Spine 9:294) is not in the folder; White & Panjabi Table 2-5 and Widmer Fig. 3 print flexion plus extension only, so round 2's lumbar shares are kept, tagged unsourced. Thoracic: round 2's 60/40 [design] split is applied, unsourced.",
+  "Thoracic in vivo values are supine on a CT table (Fujimori 2012 with the pelvis belted; 2014 with no fixation stated), not standing; lumbar in vivo values (Pearcy & Tibrewal) are standing, whole degrees, n = 10 males.",
+  "Fujii 2007 and Morita 2013 (round 2's lumbar twist and thoracic bend sources) are not in the folder; their values stay fetch-summary.",
+  "Walking per level: no source. Crosbie 1997 gives peak-to-peak per region (lower thoracic, lumbar, pelvis) at 1.3 m/s only; no per-direction peaks, nothing at 1.4 m/s, nothing per level.",
+  "Walking thorax-to-pelvis twist (15.3 and 14.4 deg peak-to-peak) is round 2's fetch-summary S12 figure; no primary source in the folder.",
+  "The ticket's 'about 33 deg each way T1 to S1' twist figure has no source in round 2's package (searched); the primary sources give the range in ar_t1_s1.t1_s1_each_way_deg.",
+  "Fujimori's direct T1-L1 twist (24.9 deg) exceeds the sum of its own per-level values (21.4 deg); Pearcy's whole-lumbar twist total (8 deg) is below the sum of its per-level totals (12.0 deg). Neither paper resolves the gap; both bounds are carried."
+ ],
+ "in_vivo": {
+  "ar_each_way_deg": {
+   "L1/2": {
+    "alternatives": [
+     {
+      "sd_or_range": null,
+      "source": "Pearcy & Tibrewal 1984 Table 3, mean of |right| and |left| primary twists",
+      "value": 1.0
+     },
+     {
+      "sd_or_range": null,
+      "source": "Widmer 2019 Fig. 3 / 2 (pooled in vivo)",
+      "value": 2.25
+     },
+     {
+      "sd_or_range": {
+       "range": [
+        1,
+        3
+       ]
+      },
+      "source": "White & Panjabi 1990 Table 2-4, representative, mostly in vitro",
+      "value": 2
+     },
+     {
+      "sd_or_range": null,
+      "source": "Fujii 2007 via round 2 twist.py (fetch-summary)",
+      "value": 1.3
+     }
+    ],
+    "conditions": "in vivo, two groups of 10 normal males (AR aged 21-30, LB aged 22-37), standing, biplanar radiography, maximal voluntary movement; means and ranges in whole degrees, no SD; RMS error under 1.5 deg",
+    "sd_or_range": {
+     "range": [
+      0.0,
+      1.5
+     ]
+    },
+    "source": "Pearcy & Tibrewal 1984 pearcy-1984.md Table 2, p 584 (total = right plus left), total / 2",
+    "tag": "primary",
+    "value": 1.0
+   },
+   "L2/3": {
+    "alternatives": [
+     {
+      "sd_or_range": null,
+      "source": "Pearcy & Tibrewal 1984 Table 3, mean of |right| and |left| primary twists",
+      "value": 1.0
+     },
+     {
+      "sd_or_range": null,
+      "source": "Widmer 2019 Fig. 3 / 2 (pooled in vivo)",
+      "value": 2.2
+     },
+     {
+      "sd_or_range": {
+       "range": [
+        1,
+        3
+       ]
+      },
+      "source": "White & Panjabi 1990 Table 2-4, representative, mostly in vitro",
+      "value": 2
+     },
+     {
+      "sd_or_range": null,
+      "source": "Fujii 2007 via round 2 twist.py (fetch-summary)",
+      "value": 1.4
+     }
+    ],
+    "conditions": "in vivo, two groups of 10 normal males (AR aged 21-30, LB aged 22-37), standing, biplanar radiography, maximal voluntary movement; means and ranges in whole degrees, no SD; RMS error under 1.5 deg",
+    "sd_or_range": {
+     "range": [
+      0.5,
+      1.5
+     ]
+    },
+    "source": "Pearcy & Tibrewal 1984 pearcy-1984.md Table 2, p 584 (total = right plus left), total / 2",
+    "tag": "primary",
+    "value": 1.0
+   },
+   "L3/4": {
+    "alternatives": [
+     {
+      "sd_or_range": null,
+      "source": "Pearcy & Tibrewal 1984 Table 3, mean of |right| and |left| primary twists",
+      "value": 1.5
+     },
+     {
+      "sd_or_range": null,
+      "source": "Widmer 2019 Fig. 3 / 2 (pooled in vivo)",
+      "value": 2.15
+     },
+     {
+      "sd_or_range": {
+       "range": [
+        1,
+        3
+       ]
+      },
+      "source": "White & Panjabi 1990 Table 2-4, representative, mostly in vitro",
+      "value": 2
+     },
+     {
+      "sd_or_range": null,
+      "source": "Fujii 2007 via round 2 twist.py (fetch-summary)",
+      "value": 1.7
+     }
+    ],
+    "conditions": "in vivo, two groups of 10 normal males (AR aged 21-30, LB aged 22-37), standing, biplanar radiography, maximal voluntary movement; means and ranges in whole degrees, no SD; RMS error under 1.5 deg",
+    "sd_or_range": {
+     "range": [
+      0.5,
+      2.5
+     ]
+    },
+    "source": "Pearcy & Tibrewal 1984 pearcy-1984.md Table 2, p 584 (total = right plus left), total / 2",
+    "tag": "primary",
+    "value": 1.5
+   },
+   "L4/5": {
+    "alternatives": [
+     {
+      "sd_or_range": null,
+      "source": "Pearcy & Tibrewal 1984 Table 3, mean of |right| and |left| primary twists",
+      "value": 1.5
+     },
+     {
+      "sd_or_range": null,
+      "source": "Widmer 2019 Fig. 3 / 2 (pooled in vivo)",
+      "value": 2.55
+     },
+     {
+      "sd_or_range": {
+       "range": [
+        1,
+        3
+       ]
+      },
+      "source": "White & Panjabi 1990 Table 2-4, representative, mostly in vitro",
+      "value": 2
+     },
+     {
+      "sd_or_range": null,
+      "source": "Fujii 2007 via round 2 twist.py (fetch-summary)",
+      "value": 1.7
+     }
+    ],
+    "conditions": "in vivo, two groups of 10 normal males (AR aged 21-30, LB aged 22-37), standing, biplanar radiography, maximal voluntary movement; means and ranges in whole degrees, no SD; RMS error under 1.5 deg",
+    "sd_or_range": {
+     "range": [
+      0.5,
+      2.5
+     ]
+    },
+    "source": "Pearcy & Tibrewal 1984 pearcy-1984.md Table 2, p 584 (total = right plus left), total / 2",
+    "tag": "primary",
+    "value": 1.5
+   },
+   "L5/S1": {
+    "alternatives": [
+     {
+      "sd_or_range": null,
+      "source": "Pearcy & Tibrewal 1984 Table 3, mean of |right| and |left| primary twists",
+      "value": 0.5
+     },
+     {
+      "sd_or_range": null,
+      "source": "Widmer 2019 Fig. 3 / 2 (pooled in vivo)",
+      "value": 2.8
+     },
+     {
+      "sd_or_range": {
+       "range": [
+        0,
+        2
+       ]
+      },
+      "source": "White & Panjabi 1990 Table 2-4, representative, mostly in vitro",
+      "value": 1
+     },
+     {
+      "sd_or_range": null,
+      "source": "Fujii 2007 via round 2 twist.py (fetch-summary)",
+      "value": 1.6
+     }
+    ],
+    "conditions": "in vivo, two groups of 10 normal males (AR aged 21-30, LB aged 22-37), standing, biplanar radiography, maximal voluntary movement; means and ranges in whole degrees, no SD; RMS error under 1.5 deg",
+    "sd_or_range": {
+     "range": [
+      0.0,
+      1.5
+     ]
+    },
+    "source": "Pearcy & Tibrewal 1984 pearcy-1984.md Table 2, p 584 (total = right plus left), total / 2",
+    "tag": "primary",
+    "value": 1.0
+   },
+   "T1/2": {
+    "alternatives": [
+     {
+      "sd_or_range": {
+       "range": [
+        14,
+        14
+       ]
+      },
+      "source": "White & Panjabi 1990 Table 2-3, representative, mostly in vitro",
+      "value": 9
+     }
+    ],
+    "conditions": "in vivo, 13 healthy males aged 30-36, supine on a CT table, pelvis belted to the table, arms behind the head, maximum active trunk rotation; mean (SD) to one side, right and left pooled; each vertebra relative to the one below",
+    "sd_or_range": {
+     "sd": 0.8
+    },
+    "source": "Fujimori 2012 fujimori-2012.md Table 1, p E1321",
+    "tag": "primary",
+    "value": 1.2
+   },
+   "T10/11": {
+    "alternatives": [
+     {
+      "sd_or_range": {
+       "range": [
+        2,
+        3
+       ]
+      },
+      "source": "White & Panjabi 1990 Table 2-3, representative, mostly in vitro",
+      "value": 2
+     }
+    ],
+    "conditions": "in vivo, 13 healthy males aged 30-36, supine on a CT table, pelvis belted to the table, arms behind the head, maximum active trunk rotation; mean (SD) to one side, right and left pooled; each vertebra relative to the one below",
+    "sd_or_range": {
+     "sd": 0.8
+    },
+    "source": "Fujimori 2012 fujimori-2012.md Table 1, p E1321",
+    "tag": "primary",
+    "value": 2.6
+   },
+   "T11/12": {
+    "alternatives": [
+     {
+      "sd_or_range": {
+       "range": [
+        2,
+        3
+       ]
+      },
+      "source": "White & Panjabi 1990 Table 2-3, representative, mostly in vitro",
+      "value": 2
+     }
+    ],
+    "conditions": "in vivo, 13 healthy males aged 30-36, supine on a CT table, pelvis belted to the table, arms behind the head, maximum active trunk rotation; mean (SD) to one side, right and left pooled; each vertebra relative to the one below",
+    "sd_or_range": {
+     "sd": 0.7
+    },
+    "source": "Fujimori 2012 fujimori-2012.md Table 1, p E1321",
+    "tag": "primary",
+    "value": 1.3
+   },
+   "T12/L1": {
+    "alternatives": [
+     {
+      "sd_or_range": {
+       "range": [
+        2,
+        3
+       ]
+      },
+      "source": "White & Panjabi 1990 Table 2-3, representative, mostly in vitro",
+      "value": 2
+     },
+     {
+      "sd_or_range": null,
+      "source": "Fujii 2007 via round 2 twist.py (fetch-summary)",
+      "value": 1.2
+     }
+    ],
+    "conditions": "in vivo, 13 healthy males aged 30-36, supine on a CT table, pelvis belted to the table, arms behind the head, maximum active trunk rotation; mean (SD) to one side, right and left pooled; each vertebra relative to the one below",
+    "sd_or_range": {
+     "sd": 0.4
+    },
+    "source": "Fujimori 2012 fujimori-2012.md Table 1, p E1321",
+    "tag": "primary",
+    "value": 0.5
+   },
+   "T2/3": {
+    "alternatives": [
+     {
+      "sd_or_range": {
+       "range": [
+        4,
+        12
+       ]
+      },
+      "source": "White & Panjabi 1990 Table 2-3, representative, mostly in vitro",
+      "value": 8
+     }
+    ],
+    "conditions": "in vivo, 13 healthy males aged 30-36, supine on a CT table, pelvis belted to the table, arms behind the head, maximum active trunk rotation; mean (SD) to one side, right and left pooled; each vertebra relative to the one below",
+    "sd_or_range": {
+     "sd": 0.7
+    },
+    "source": "Fujimori 2012 fujimori-2012.md Table 1, p E1321",
+    "tag": "primary",
+    "value": 1.6
+   },
+   "T3/4": {
+    "alternatives": [
+     {
+      "sd_or_range": {
+       "range": [
+        5,
+        11
+       ]
+      },
+      "source": "White & Panjabi 1990 Table 2-3, representative, mostly in vitro",
+      "value": 8
+     }
+    ],
+    "conditions": "in vivo, 13 healthy males aged 30-36, supine on a CT table, pelvis belted to the table, arms behind the head, maximum active trunk rotation; mean (SD) to one side, right and left pooled; each vertebra relative to the one below",
+    "sd_or_range": {
+     "sd": 0.9
+    },
+    "source": "Fujimori 2012 fujimori-2012.md Table 1, p E1321",
+    "tag": "primary",
+    "value": 1.4
+   },
+   "T4/5": {
+    "alternatives": [
+     {
+      "sd_or_range": {
+       "range": [
+        5,
+        11
+       ]
+      },
+      "source": "White & Panjabi 1990 Table 2-3, representative, mostly in vitro",
+      "value": 8
+     }
+    ],
+    "conditions": "in vivo, 13 healthy males aged 30-36, supine on a CT table, pelvis belted to the table, arms behind the head, maximum active trunk rotation; mean (SD) to one side, right and left pooled; each vertebra relative to the one below",
+    "sd_or_range": {
+     "sd": 0.8
+    },
+    "source": "Fujimori 2012 fujimori-2012.md Table 1, p E1321",
+    "tag": "primary",
+    "value": 1.6
+   },
+   "T5/6": {
+    "alternatives": [
+     {
+      "sd_or_range": {
+       "range": [
+        5,
+        11
+       ]
+      },
+      "source": "White & Panjabi 1990 Table 2-3, representative, mostly in vitro",
+      "value": 8
+     }
+    ],
+    "conditions": "in vivo, 13 healthy males aged 30-36, supine on a CT table, pelvis belted to the table, arms behind the head, maximum active trunk rotation; mean (SD) to one side, right and left pooled; each vertebra relative to the one below",
+    "sd_or_range": {
+     "sd": 0.7
+    },
+    "source": "Fujimori 2012 fujimori-2012.md Table 1, p E1321",
+    "tag": "primary",
+    "value": 1.8
+   },
+   "T6/7": {
+    "alternatives": [
+     {
+      "sd_or_range": {
+       "range": [
+        4,
+        11
+       ]
+      },
+      "source": "White & Panjabi 1990 Table 2-3, representative, mostly in vitro",
+      "value": 7
+     }
+    ],
+    "conditions": "in vivo, 13 healthy males aged 30-36, supine on a CT table, pelvis belted to the table, arms behind the head, maximum active trunk rotation; mean (SD) to one side, right and left pooled; each vertebra relative to the one below",
+    "sd_or_range": {
+     "sd": 0.6
+    },
+    "source": "Fujimori 2012 fujimori-2012.md Table 1, p E1321",
+    "tag": "primary",
+    "value": 1.9
+   },
+   "T7/8": {
+    "alternatives": [
+     {
+      "sd_or_range": {
+       "range": [
+        4,
+        11
+       ]
+      },
+      "source": "White & Panjabi 1990 Table 2-3, representative, mostly in vitro",
+      "value": 7
+     }
+    ],
+    "conditions": "in vivo, 13 healthy males aged 30-36, supine on a CT table, pelvis belted to the table, arms behind the head, maximum active trunk rotation; mean (SD) to one side, right and left pooled; each vertebra relative to the one below",
+    "sd_or_range": {
+     "sd": 0.7
+    },
+    "source": "Fujimori 2012 fujimori-2012.md Table 1, p E1321",
+    "tag": "primary",
+    "value": 2.3
+   },
+   "T8/9": {
+    "alternatives": [
+     {
+      "sd_or_range": {
+       "range": [
+        6,
+        7
+       ]
+      },
+      "source": "White & Panjabi 1990 Table 2-3, representative, mostly in vitro",
+      "value": 6
+     }
+    ],
+    "conditions": "in vivo, 13 healthy males aged 30-36, supine on a CT table, pelvis belted to the table, arms behind the head, maximum active trunk rotation; mean (SD) to one side, right and left pooled; each vertebra relative to the one below",
+    "sd_or_range": {
+     "sd": 0.8
+    },
+    "source": "Fujimori 2012 fujimori-2012.md Table 1, p E1321",
+    "tag": "primary",
+    "value": 2.5
+   },
+   "T9/10": {
+    "alternatives": [
+     {
+      "sd_or_range": {
+       "range": [
+        3,
+        5
+       ]
+      },
+      "source": "White & Panjabi 1990 Table 2-3, representative, mostly in vitro",
+      "value": 4
+     }
+    ],
+    "conditions": "in vivo, 13 healthy males aged 30-36, supine on a CT table, pelvis belted to the table, arms behind the head, maximum active trunk rotation; mean (SD) to one side, right and left pooled; each vertebra relative to the one below",
+    "sd_or_range": {
+     "sd": 0.6
+    },
+    "source": "Fujimori 2012 fujimori-2012.md Table 1, p E1321",
+    "tag": "primary",
+    "value": 2.7
+   }
+  },
+  "ext_deg": {
+   "L1/2": {
+    "conditions": "systematic review, weighted mean (by subjects) of in vivo studies, end-to-end range (full flexion to full extension, left to right); FE pools 7 studies, LB 4, AR 5",
+    "sd_or_range": null,
+    "share": 0.385,
+    "source": "in vivo fe_total x extension share 0.385; the split is round 2 lumbar split (targets.json flexion_share_of_fe.lumbar): Pearcy, Portek & Shepherd 1984 as quoted through Bogduk, unsourced; that paper is not in the folder and no extract prints the split (White & Panjabi Table 2-5 and Widmer Fig. 3 give flexion plus extension only)",
+    "tag": "unsourced",
+    "value": 3.8115
+   },
+   "L2/3": {
+    "conditions": "systematic review, weighted mean (by subjects) of in vivo studies, end-to-end range (full flexion to full extension, left to right); FE pools 7 studies, LB 4, AR 5",
+    "sd_or_range": null,
+    "share": 0.231,
+    "source": "in vivo fe_total x extension share 0.231; the split is round 2 lumbar split (targets.json flexion_share_of_fe.lumbar): Pearcy, Portek & Shepherd 1984 as quoted through Bogduk, unsourced; that paper is not in the folder and no extract prints the split (White & Panjabi Table 2-5 and Widmer Fig. 3 give flexion plus extension only)",
+    "tag": "unsourced",
+    "value": 2.6565
+   },
+   "L3/4": {
+    "conditions": "systematic review, weighted mean (by subjects) of in vivo studies, end-to-end range (full flexion to full extension, left to right); FE pools 7 studies, LB 4, AR 5",
+    "sd_or_range": null,
+    "share": 0.077,
+    "source": "in vivo fe_total x extension share 0.077; the split is round 2 lumbar split (targets.json flexion_share_of_fe.lumbar): Pearcy, Portek & Shepherd 1984 as quoted through Bogduk, unsourced; that paper is not in the folder and no extract prints the split (White & Panjabi Table 2-5 and Widmer Fig. 3 give flexion plus extension only)",
+    "tag": "unsourced",
+    "value": 0.9394
+   },
+   "L4/5": {
+    "conditions": "systematic review, weighted mean (by subjects) of in vivo studies, end-to-end range (full flexion to full extension, left to right); FE pools 7 studies, LB 4, AR 5",
+    "sd_or_range": null,
+    "share": 0.133,
+    "source": "in vivo fe_total x extension share 0.133; the split is round 2 lumbar split (targets.json flexion_share_of_fe.lumbar): Pearcy, Portek & Shepherd 1984 as quoted through Bogduk, unsourced; that paper is not in the folder and no extract prints the split (White & Panjabi Table 2-5 and Widmer Fig. 3 give flexion plus extension only)",
+    "tag": "unsourced",
+    "value": 1.9551
+   },
+   "L5/S1": {
+    "conditions": "systematic review, weighted mean (by subjects) of in vivo studies, end-to-end range (full flexion to full extension, left to right); FE pools 7 studies, LB 4, AR 5",
+    "sd_or_range": null,
+    "share": 0.357,
+    "source": "in vivo fe_total x extension share 0.357; the split is round 2 lumbar split (targets.json flexion_share_of_fe.lumbar): Pearcy, Portek & Shepherd 1984 as quoted through Bogduk, unsourced; that paper is not in the folder and no extract prints the split (White & Panjabi Table 2-5 and Widmer Fig. 3 give flexion plus extension only)",
+    "tag": "unsourced",
+    "value": 5.1051
+   },
+   "T1/2": {
+    "conditions": "representative values, mostly in vitro, sources not given per value",
+    "sd_or_range": null,
+    "share": 0.4,
+    "source": "in vivo fe_total x extension share 0.400; the split is round 2 junction split 60/40, [design] (targets.json flexion_share_of_fe.junction), applied to every thoracic level",
+    "tag": "unsourced",
+    "value": 1.6
+   },
+   "T10/11": {
+    "conditions": "representative values, mostly in vitro, sources not given per value",
+    "sd_or_range": null,
+    "share": 0.4,
+    "source": "in vivo fe_total x extension share 0.400; the split is round 2 junction split 60/40, [design] (targets.json flexion_share_of_fe.junction), applied to every thoracic level",
+    "tag": "unsourced",
+    "value": 3.6
+   },
+   "T11/12": {
+    "conditions": "representative values, mostly in vitro, sources not given per value",
+    "sd_or_range": null,
+    "share": 0.4,
+    "source": "in vivo fe_total x extension share 0.400; the split is round 2 junction split 60/40, [design] (targets.json flexion_share_of_fe.junction), applied to every thoracic level",
+    "tag": "unsourced",
+    "value": 4.8
+   },
+   "T12/L1": {
+    "conditions": "representative values, mostly in vitro, sources not given per value",
+    "sd_or_range": null,
+    "share": 0.4,
+    "source": "in vivo fe_total x extension share 0.400; the split is round 2 junction split 60/40, [design] (targets.json flexion_share_of_fe.junction), applied to every thoracic level",
+    "tag": "unsourced",
+    "value": 4.8
+   },
+   "T2/3": {
+    "conditions": "representative values, mostly in vitro, sources not given per value",
+    "sd_or_range": null,
+    "share": 0.4,
+    "source": "in vivo fe_total x extension share 0.400; the split is round 2 junction split 60/40, [design] (targets.json flexion_share_of_fe.junction), applied to every thoracic level",
+    "tag": "unsourced",
+    "value": 1.6
+   },
+   "T3/4": {
+    "conditions": "representative values, mostly in vitro, sources not given per value",
+    "sd_or_range": null,
+    "share": 0.4,
+    "source": "in vivo fe_total x extension share 0.400; the split is round 2 junction split 60/40, [design] (targets.json flexion_share_of_fe.junction), applied to every thoracic level",
+    "tag": "unsourced",
+    "value": 1.6
+   },
+   "T4/5": {
+    "conditions": "representative values, mostly in vitro, sources not given per value",
+    "sd_or_range": null,
+    "share": 0.4,
+    "source": "in vivo fe_total x extension share 0.400; the split is round 2 junction split 60/40, [design] (targets.json flexion_share_of_fe.junction), applied to every thoracic level",
+    "tag": "unsourced",
+    "value": 1.6
+   },
+   "T5/6": {
+    "conditions": "representative values, mostly in vitro, sources not given per value",
+    "sd_or_range": null,
+    "share": 0.4,
+    "source": "in vivo fe_total x extension share 0.400; the split is round 2 junction split 60/40, [design] (targets.json flexion_share_of_fe.junction), applied to every thoracic level",
+    "tag": "unsourced",
+    "value": 1.6
+   },
+   "T6/7": {
+    "conditions": "representative values, mostly in vitro, sources not given per value",
+    "sd_or_range": null,
+    "share": 0.4,
+    "source": "in vivo fe_total x extension share 0.400; the split is round 2 junction split 60/40, [design] (targets.json flexion_share_of_fe.junction), applied to every thoracic level",
+    "tag": "unsourced",
+    "value": 2.0
+   },
+   "T7/8": {
+    "conditions": "representative values, mostly in vitro, sources not given per value",
+    "sd_or_range": null,
+    "share": 0.4,
+    "source": "in vivo fe_total x extension share 0.400; the split is round 2 junction split 60/40, [design] (targets.json flexion_share_of_fe.junction), applied to every thoracic level",
+    "tag": "unsourced",
+    "value": 2.4
+   },
+   "T8/9": {
+    "conditions": "representative values, mostly in vitro, sources not given per value",
+    "sd_or_range": null,
+    "share": 0.4,
+    "source": "in vivo fe_total x extension share 0.400; the split is round 2 junction split 60/40, [design] (targets.json flexion_share_of_fe.junction), applied to every thoracic level",
+    "tag": "unsourced",
+    "value": 2.4
+   },
+   "T9/10": {
+    "conditions": "representative values, mostly in vitro, sources not given per value",
+    "sd_or_range": null,
+    "share": 0.4,
+    "source": "in vivo fe_total x extension share 0.400; the split is round 2 junction split 60/40, [design] (targets.json flexion_share_of_fe.junction), applied to every thoracic level",
+    "tag": "unsourced",
+    "value": 2.4
+   }
+  },
+  "fe_total_deg": {
+   "L1/2": {
+    "alternatives": [
+     {
+      "sd_or_range": {
+       "range": [
+        3.0,
+        23.0
+       ]
+      },
+      "source": "Pearcy, Portek & Shepherd 1984 via White & Panjabi Table 2-5, in vivo active",
+      "value": 13.0
+     },
+     {
+      "sd_or_range": {
+       "range": [
+        1.0,
+        14.0
+       ]
+      },
+      "source": "Hayes 1989 via White & Panjabi Table 2-5, in vivo active",
+      "value": 7.0
+     },
+     {
+      "sd_or_range": {
+       "range": [
+        8.6,
+        17.9
+       ]
+      },
+      "source": "Dvorak 1989 via White & Panjabi Table 2-5, in vivo passive",
+      "value": 11.9
+     },
+     {
+      "sd_or_range": {
+       "range": [
+        5,
+        16
+       ]
+      },
+      "source": "White & Panjabi 1990 Table 2-4, representative, mostly in vitro",
+      "value": 12
+     }
+    ],
+    "conditions": "systematic review, weighted mean (by subjects) of in vivo studies, end-to-end range (full flexion to full extension, left to right); FE pools 7 studies, LB 4, AR 5",
+    "sd_or_range": null,
+    "source": "Widmer 2019 widmer-2019.md Fig. 3 printed means, PDF p 6; primary (review: weighted mean of 7 in vivo studies)",
+    "tag": "primary",
+    "value": 9.9
+   },
+   "L2/3": {
+    "alternatives": [
+     {
+      "sd_or_range": {
+       "range": [
+        10.0,
+        18.0
+       ]
+      },
+      "source": "Pearcy, Portek & Shepherd 1984 via White & Panjabi Table 2-5, in vivo active",
+      "value": 14.0
+     },
+     {
+      "sd_or_range": {
+       "range": [
+        2.0,
+        16.0
+       ]
+      },
+      "source": "Hayes 1989 via White & Panjabi Table 2-5, in vivo active",
+      "value": 9.0
+     },
+     {
+      "sd_or_range": {
+       "range": [
+        9.5,
+        19.1
+       ]
+      },
+      "source": "Dvorak 1989 via White & Panjabi Table 2-5, in vivo passive",
+      "value": 14.5
+     },
+     {
+      "sd_or_range": {
+       "range": [
+        8,
+        18
+       ]
+      },
+      "source": "White & Panjabi 1990 Table 2-4, representative, mostly in vitro",
+      "value": 14
+     }
+    ],
+    "conditions": "systematic review, weighted mean (by subjects) of in vivo studies, end-to-end range (full flexion to full extension, left to right); FE pools 7 studies, LB 4, AR 5",
+    "sd_or_range": null,
+    "source": "Widmer 2019 widmer-2019.md Fig. 3 printed means, PDF p 6; primary (review: weighted mean of 7 in vivo studies)",
+    "tag": "primary",
+    "value": 11.5
+   },
+   "L3/4": {
+    "alternatives": [
+     {
+      "sd_or_range": {
+       "range": [
+        9.0,
+        17.0
+       ]
+      },
+      "source": "Pearcy, Portek & Shepherd 1984 via White & Panjabi Table 2-5, in vivo active",
+      "value": 13.0
+     },
+     {
+      "sd_or_range": {
+       "range": [
+        2.0,
+        18.0
+       ]
+      },
+      "source": "Hayes 1989 via White & Panjabi Table 2-5, in vivo active",
+      "value": 10.0
+     },
+     {
+      "sd_or_range": {
+       "range": [
+        11.9,
+        21.0
+       ]
+      },
+      "source": "Dvorak 1989 via White & Panjabi Table 2-5, in vivo passive",
+      "value": 15.3
+     },
+     {
+      "sd_or_range": {
+       "range": [
+        6,
+        17
+       ]
+      },
+      "source": "White & Panjabi 1990 Table 2-4, representative, mostly in vitro",
+      "value": 15
+     }
+    ],
+    "conditions": "systematic review, weighted mean (by subjects) of in vivo studies, end-to-end range (full flexion to full extension, left to right); FE pools 7 studies, LB 4, AR 5",
+    "sd_or_range": null,
+    "source": "Widmer 2019 widmer-2019.md Fig. 3 printed means, PDF p 6; primary (review: weighted mean of 7 in vivo studies)",
+    "tag": "primary",
+    "value": 12.2
+   },
+   "L4/5": {
+    "alternatives": [
+     {
+      "sd_or_range": {
+       "range": [
+        8.0,
+        24.0
+       ]
+      },
+      "source": "Pearcy, Portek & Shepherd 1984 via White & Panjabi Table 2-5, in vivo active",
+      "value": 16.0
+     },
+     {
+      "sd_or_range": {
+       "range": [
+        2.0,
+        20.0
+       ]
+      },
+      "source": "Hayes 1989 via White & Panjabi Table 2-5, in vivo active",
+      "value": 13.0
+     },
+     {
+      "sd_or_range": {
+       "range": [
+        11.6,
+        25.6
+       ]
+      },
+      "source": "Dvorak 1989 via White & Panjabi Table 2-5, in vivo passive",
+      "value": 18.2
+     },
+     {
+      "sd_or_range": {
+       "range": [
+        9,
+        21
+       ]
+      },
+      "source": "White & Panjabi 1990 Table 2-4, representative, mostly in vitro",
+      "value": 16
+     }
+    ],
+    "conditions": "systematic review, weighted mean (by subjects) of in vivo studies, end-to-end range (full flexion to full extension, left to right); FE pools 7 studies, LB 4, AR 5",
+    "sd_or_range": null,
+    "source": "Widmer 2019 widmer-2019.md Fig. 3 printed means, PDF p 6; primary (review: weighted mean of 7 in vivo studies)",
+    "tag": "primary",
+    "value": 14.7
+   },
+   "L5/S1": {
+    "alternatives": [
+     {
+      "sd_or_range": {
+       "range": [
+        4.0,
+        24.0
+       ]
+      },
+      "source": "Pearcy, Portek & Shepherd 1984 via White & Panjabi Table 2-5, in vivo active",
+      "value": 14.0
+     },
+     {
+      "sd_or_range": {
+       "range": [
+        2.0,
+        27.0
+       ]
+      },
+      "source": "Hayes 1989 via White & Panjabi Table 2-5, in vivo active",
+      "value": 14.0
+     },
+     {
+      "sd_or_range": {
+       "range": [
+        6.3,
+        23.7
+       ]
+      },
+      "source": "Dvorak 1989 via White & Panjabi Table 2-5, in vivo passive",
+      "value": 17.0
+     },
+     {
+      "sd_or_range": {
+       "range": [
+        10,
+        24
+       ]
+      },
+      "source": "White & Panjabi 1990 Table 2-4, representative, mostly in vitro",
+      "value": 17
+     }
+    ],
+    "conditions": "systematic review, weighted mean (by subjects) of in vivo studies, end-to-end range (full flexion to full extension, left to right); FE pools 7 studies, LB 4, AR 5",
+    "sd_or_range": null,
+    "source": "Widmer 2019 widmer-2019.md Fig. 3 printed means, PDF p 6; primary (review: weighted mean of 7 in vivo studies)",
+    "tag": "primary",
+    "value": 14.3
+   },
+   "T1/2": {
+    "alternatives": [],
+    "conditions": "representative values, mostly in vitro, sources not given per value",
+    "conditions_detail": "compilation of cited studies, 'representative values' with 'limits of ranges', sources not given per value, mostly in vitro (the text says the AR column 'coincides somewhat' with in vivo pins of Gregersen and Lucas)",
+    "sd_or_range": {
+     "range": [
+      3,
+      5
+     ]
+    },
+    "source": "White & Panjabi 1990 white-panjabi-1990.md Table 2-3, p 103 (PDF p 125), combined flexion/extension, representative; a compilation, not an in vivo measurement; combined flexion plus extension; the only per-level thoracic flexion/extension in the folder",
+    "tag": "compilation",
+    "value": 4
+   },
+   "T10/11": {
+    "alternatives": [],
+    "conditions": "representative values, mostly in vitro, sources not given per value",
+    "conditions_detail": "compilation of cited studies, 'representative values' with 'limits of ranges', sources not given per value, mostly in vitro (the text says the AR column 'coincides somewhat' with in vivo pins of Gregersen and Lucas)",
+    "sd_or_range": {
+     "range": [
+      4,
+      14
+     ]
+    },
+    "source": "White & Panjabi 1990 white-panjabi-1990.md Table 2-3, p 103 (PDF p 125), combined flexion/extension, representative; a compilation, not an in vivo measurement; combined flexion plus extension; the only per-level thoracic flexion/extension in the folder",
+    "tag": "compilation",
+    "value": 9
+   },
+   "T11/12": {
+    "alternatives": [],
+    "conditions": "representative values, mostly in vitro, sources not given per value",
+    "conditions_detail": "compilation of cited studies, 'representative values' with 'limits of ranges', sources not given per value, mostly in vitro (the text says the AR column 'coincides somewhat' with in vivo pins of Gregersen and Lucas)",
+    "sd_or_range": {
+     "range": [
+      6,
+      20
+     ]
+    },
+    "source": "White & Panjabi 1990 white-panjabi-1990.md Table 2-3, p 103 (PDF p 125), combined flexion/extension, representative; a compilation, not an in vivo measurement; combined flexion plus extension; the only per-level thoracic flexion/extension in the folder",
+    "tag": "compilation",
+    "value": 12
+   },
+   "T12/L1": {
+    "alternatives": [],
+    "conditions": "representative values, mostly in vitro, sources not given per value",
+    "conditions_detail": "compilation of cited studies, 'representative values' with 'limits of ranges', sources not given per value, mostly in vitro (the text says the AR column 'coincides somewhat' with in vivo pins of Gregersen and Lucas)",
+    "sd_or_range": {
+     "range": [
+      6,
+      20
+     ]
+    },
+    "source": "White & Panjabi 1990 white-panjabi-1990.md Table 2-3, p 103 (PDF p 125), combined flexion/extension, representative; a compilation, not an in vivo measurement; combined flexion plus extension; the only per-level thoracic flexion/extension in the folder",
+    "tag": "compilation",
+    "value": 12
+   },
+   "T2/3": {
+    "alternatives": [],
+    "conditions": "representative values, mostly in vitro, sources not given per value",
+    "conditions_detail": "compilation of cited studies, 'representative values' with 'limits of ranges', sources not given per value, mostly in vitro (the text says the AR column 'coincides somewhat' with in vivo pins of Gregersen and Lucas)",
+    "sd_or_range": {
+     "range": [
+      3,
+      5
+     ]
+    },
+    "source": "White & Panjabi 1990 white-panjabi-1990.md Table 2-3, p 103 (PDF p 125), combined flexion/extension, representative; a compilation, not an in vivo measurement; combined flexion plus extension; the only per-level thoracic flexion/extension in the folder",
+    "tag": "compilation",
+    "value": 4
+   },
+   "T3/4": {
+    "alternatives": [],
+    "conditions": "representative values, mostly in vitro, sources not given per value",
+    "conditions_detail": "compilation of cited studies, 'representative values' with 'limits of ranges', sources not given per value, mostly in vitro (the text says the AR column 'coincides somewhat' with in vivo pins of Gregersen and Lucas)",
+    "sd_or_range": {
+     "range": [
+      2,
+      5
+     ]
+    },
+    "source": "White & Panjabi 1990 white-panjabi-1990.md Table 2-3, p 103 (PDF p 125), combined flexion/extension, representative; a compilation, not an in vivo measurement; combined flexion plus extension; the only per-level thoracic flexion/extension in the folder",
+    "tag": "compilation",
+    "value": 4
+   },
+   "T4/5": {
+    "alternatives": [],
+    "conditions": "representative values, mostly in vitro, sources not given per value",
+    "conditions_detail": "compilation of cited studies, 'representative values' with 'limits of ranges', sources not given per value, mostly in vitro (the text says the AR column 'coincides somewhat' with in vivo pins of Gregersen and Lucas)",
+    "sd_or_range": {
+     "range": [
+      2,
+      5
+     ]
+    },
+    "source": "White & Panjabi 1990 white-panjabi-1990.md Table 2-3, p 103 (PDF p 125), combined flexion/extension, representative; a compilation, not an in vivo measurement; combined flexion plus extension; the only per-level thoracic flexion/extension in the folder",
+    "tag": "compilation",
+    "value": 4
+   },
+   "T5/6": {
+    "alternatives": [],
+    "conditions": "representative values, mostly in vitro, sources not given per value",
+    "conditions_detail": "compilation of cited studies, 'representative values' with 'limits of ranges', sources not given per value, mostly in vitro (the text says the AR column 'coincides somewhat' with in vivo pins of Gregersen and Lucas)",
+    "sd_or_range": {
+     "range": [
+      3,
+      5
+     ]
+    },
+    "source": "White & Panjabi 1990 white-panjabi-1990.md Table 2-3, p 103 (PDF p 125), combined flexion/extension, representative; a compilation, not an in vivo measurement; combined flexion plus extension; the only per-level thoracic flexion/extension in the folder",
+    "tag": "compilation",
+    "value": 4
+   },
+   "T6/7": {
+    "alternatives": [],
+    "conditions": "representative values, mostly in vitro, sources not given per value",
+    "conditions_detail": "compilation of cited studies, 'representative values' with 'limits of ranges', sources not given per value, mostly in vitro (the text says the AR column 'coincides somewhat' with in vivo pins of Gregersen and Lucas)",
+    "sd_or_range": {
+     "range": [
+      2,
+      7
+     ]
+    },
+    "source": "White & Panjabi 1990 white-panjabi-1990.md Table 2-3, p 103 (PDF p 125), combined flexion/extension, representative; a compilation, not an in vivo measurement; combined flexion plus extension; the only per-level thoracic flexion/extension in the folder",
+    "tag": "compilation",
+    "value": 5
+   },
+   "T7/8": {
+    "alternatives": [],
+    "conditions": "representative values, mostly in vitro, sources not given per value",
+    "conditions_detail": "compilation of cited studies, 'representative values' with 'limits of ranges', sources not given per value, mostly in vitro (the text says the AR column 'coincides somewhat' with in vivo pins of Gregersen and Lucas)",
+    "sd_or_range": {
+     "range": [
+      3,
+      8
+     ]
+    },
+    "source": "White & Panjabi 1990 white-panjabi-1990.md Table 2-3, p 103 (PDF p 125), combined flexion/extension, representative; a compilation, not an in vivo measurement; combined flexion plus extension; the only per-level thoracic flexion/extension in the folder",
+    "tag": "compilation",
+    "value": 6
+   },
+   "T8/9": {
+    "alternatives": [],
+    "conditions": "representative values, mostly in vitro, sources not given per value",
+    "conditions_detail": "compilation of cited studies, 'representative values' with 'limits of ranges', sources not given per value, mostly in vitro (the text says the AR column 'coincides somewhat' with in vivo pins of Gregersen and Lucas)",
+    "sd_or_range": {
+     "range": [
+      3,
+      8
+     ]
+    },
+    "source": "White & Panjabi 1990 white-panjabi-1990.md Table 2-3, p 103 (PDF p 125), combined flexion/extension, representative; a compilation, not an in vivo measurement; combined flexion plus extension; the only per-level thoracic flexion/extension in the folder",
+    "tag": "compilation",
+    "value": 6
+   },
+   "T9/10": {
+    "alternatives": [],
+    "conditions": "representative values, mostly in vitro, sources not given per value",
+    "conditions_detail": "compilation of cited studies, 'representative values' with 'limits of ranges', sources not given per value, mostly in vitro (the text says the AR column 'coincides somewhat' with in vivo pins of Gregersen and Lucas)",
+    "sd_or_range": {
+     "range": [
+      3,
+      8
+     ]
+    },
+    "source": "White & Panjabi 1990 white-panjabi-1990.md Table 2-3, p 103 (PDF p 125), combined flexion/extension, representative; a compilation, not an in vivo measurement; combined flexion plus extension; the only per-level thoracic flexion/extension in the folder",
+    "tag": "compilation",
+    "value": 6
+   }
+  },
+  "flex_deg": {
+   "L1/2": {
+    "conditions": "systematic review, weighted mean (by subjects) of in vivo studies, end-to-end range (full flexion to full extension, left to right); FE pools 7 studies, LB 4, AR 5",
+    "sd_or_range": null,
+    "share": 0.615,
+    "source": "in vivo fe_total x flexion share 0.615; the split is round 2 lumbar split (targets.json flexion_share_of_fe.lumbar): Pearcy, Portek & Shepherd 1984 as quoted through Bogduk, unsourced; that paper is not in the folder and no extract prints the split (White & Panjabi Table 2-5 and Widmer Fig. 3 give flexion plus extension only)",
+    "tag": "unsourced",
+    "value": 6.0885
+   },
+   "L2/3": {
+    "conditions": "systematic review, weighted mean (by subjects) of in vivo studies, end-to-end range (full flexion to full extension, left to right); FE pools 7 studies, LB 4, AR 5",
+    "sd_or_range": null,
+    "share": 0.769,
+    "source": "in vivo fe_total x flexion share 0.769; the split is round 2 lumbar split (targets.json flexion_share_of_fe.lumbar): Pearcy, Portek & Shepherd 1984 as quoted through Bogduk, unsourced; that paper is not in the folder and no extract prints the split (White & Panjabi Table 2-5 and Widmer Fig. 3 give flexion plus extension only)",
+    "tag": "unsourced",
+    "value": 8.8435
+   },
+   "L3/4": {
+    "conditions": "systematic review, weighted mean (by subjects) of in vivo studies, end-to-end range (full flexion to full extension, left to right); FE pools 7 studies, LB 4, AR 5",
+    "sd_or_range": null,
+    "share": 0.923,
+    "source": "in vivo fe_total x flexion share 0.923; the split is round 2 lumbar split (targets.json flexion_share_of_fe.lumbar): Pearcy, Portek & Shepherd 1984 as quoted through Bogduk, unsourced; that paper is not in the folder and no extract prints the split (White & Panjabi Table 2-5 and Widmer Fig. 3 give flexion plus extension only)",
+    "tag": "unsourced",
+    "value": 11.2606
+   },
+   "L4/5": {
+    "conditions": "systematic review, weighted mean (by subjects) of in vivo studies, end-to-end range (full flexion to full extension, left to right); FE pools 7 studies, LB 4, AR 5",
+    "sd_or_range": null,
+    "share": 0.867,
+    "source": "in vivo fe_total x flexion share 0.867; the split is round 2 lumbar split (targets.json flexion_share_of_fe.lumbar): Pearcy, Portek & Shepherd 1984 as quoted through Bogduk, unsourced; that paper is not in the folder and no extract prints the split (White & Panjabi Table 2-5 and Widmer Fig. 3 give flexion plus extension only)",
+    "tag": "unsourced",
+    "value": 12.7449
+   },
+   "L5/S1": {
+    "conditions": "systematic review, weighted mean (by subjects) of in vivo studies, end-to-end range (full flexion to full extension, left to right); FE pools 7 studies, LB 4, AR 5",
+    "sd_or_range": null,
+    "share": 0.643,
+    "source": "in vivo fe_total x flexion share 0.643; the split is round 2 lumbar split (targets.json flexion_share_of_fe.lumbar): Pearcy, Portek & Shepherd 1984 as quoted through Bogduk, unsourced; that paper is not in the folder and no extract prints the split (White & Panjabi Table 2-5 and Widmer Fig. 3 give flexion plus extension only)",
+    "tag": "unsourced",
+    "value": 9.1949
+   },
+   "T1/2": {
+    "conditions": "representative values, mostly in vitro, sources not given per value",
+    "sd_or_range": null,
+    "share": 0.6,
+    "source": "in vivo fe_total x flexion share 0.600; the split is round 2 junction split 60/40, [design] (targets.json flexion_share_of_fe.junction), applied to every thoracic level",
+    "tag": "unsourced",
+    "value": 2.4
+   },
+   "T10/11": {
+    "conditions": "representative values, mostly in vitro, sources not given per value",
+    "sd_or_range": null,
+    "share": 0.6,
+    "source": "in vivo fe_total x flexion share 0.600; the split is round 2 junction split 60/40, [design] (targets.json flexion_share_of_fe.junction), applied to every thoracic level",
+    "tag": "unsourced",
+    "value": 5.4
+   },
+   "T11/12": {
+    "conditions": "representative values, mostly in vitro, sources not given per value",
+    "sd_or_range": null,
+    "share": 0.6,
+    "source": "in vivo fe_total x flexion share 0.600; the split is round 2 junction split 60/40, [design] (targets.json flexion_share_of_fe.junction), applied to every thoracic level",
+    "tag": "unsourced",
+    "value": 7.2
+   },
+   "T12/L1": {
+    "conditions": "representative values, mostly in vitro, sources not given per value",
+    "sd_or_range": null,
+    "share": 0.6,
+    "source": "in vivo fe_total x flexion share 0.600; the split is round 2 junction split 60/40, [design] (targets.json flexion_share_of_fe.junction), applied to every thoracic level",
+    "tag": "unsourced",
+    "value": 7.2
+   },
+   "T2/3": {
+    "conditions": "representative values, mostly in vitro, sources not given per value",
+    "sd_or_range": null,
+    "share": 0.6,
+    "source": "in vivo fe_total x flexion share 0.600; the split is round 2 junction split 60/40, [design] (targets.json flexion_share_of_fe.junction), applied to every thoracic level",
+    "tag": "unsourced",
+    "value": 2.4
+   },
+   "T3/4": {
+    "conditions": "representative values, mostly in vitro, sources not given per value",
+    "sd_or_range": null,
+    "share": 0.6,
+    "source": "in vivo fe_total x flexion share 0.600; the split is round 2 junction split 60/40, [design] (targets.json flexion_share_of_fe.junction), applied to every thoracic level",
+    "tag": "unsourced",
+    "value": 2.4
+   },
+   "T4/5": {
+    "conditions": "representative values, mostly in vitro, sources not given per value",
+    "sd_or_range": null,
+    "share": 0.6,
+    "source": "in vivo fe_total x flexion share 0.600; the split is round 2 junction split 60/40, [design] (targets.json flexion_share_of_fe.junction), applied to every thoracic level",
+    "tag": "unsourced",
+    "value": 2.4
+   },
+   "T5/6": {
+    "conditions": "representative values, mostly in vitro, sources not given per value",
+    "sd_or_range": null,
+    "share": 0.6,
+    "source": "in vivo fe_total x flexion share 0.600; the split is round 2 junction split 60/40, [design] (targets.json flexion_share_of_fe.junction), applied to every thoracic level",
+    "tag": "unsourced",
+    "value": 2.4
+   },
+   "T6/7": {
+    "conditions": "representative values, mostly in vitro, sources not given per value",
+    "sd_or_range": null,
+    "share": 0.6,
+    "source": "in vivo fe_total x flexion share 0.600; the split is round 2 junction split 60/40, [design] (targets.json flexion_share_of_fe.junction), applied to every thoracic level",
+    "tag": "unsourced",
+    "value": 3.0
+   },
+   "T7/8": {
+    "conditions": "representative values, mostly in vitro, sources not given per value",
+    "sd_or_range": null,
+    "share": 0.6,
+    "source": "in vivo fe_total x flexion share 0.600; the split is round 2 junction split 60/40, [design] (targets.json flexion_share_of_fe.junction), applied to every thoracic level",
+    "tag": "unsourced",
+    "value": 3.6
+   },
+   "T8/9": {
+    "conditions": "representative values, mostly in vitro, sources not given per value",
+    "sd_or_range": null,
+    "share": 0.6,
+    "source": "in vivo fe_total x flexion share 0.600; the split is round 2 junction split 60/40, [design] (targets.json flexion_share_of_fe.junction), applied to every thoracic level",
+    "tag": "unsourced",
+    "value": 3.6
+   },
+   "T9/10": {
+    "conditions": "representative values, mostly in vitro, sources not given per value",
+    "sd_or_range": null,
+    "share": 0.6,
+    "source": "in vivo fe_total x flexion share 0.600; the split is round 2 junction split 60/40, [design] (targets.json flexion_share_of_fe.junction), applied to every thoracic level",
+    "tag": "unsourced",
+    "value": 3.6
+   }
+  },
+  "lb_each_way_deg": {
+   "L1/2": {
+    "alternatives": [
+     {
+      "sd_or_range": null,
+      "source": "Pearcy & Tibrewal 1984 Table 4, mean of |right| and |left| primary bends (as White & Panjabi Table 2-5 reads the paper)",
+      "value": 5.5
+     },
+     {
+      "sd_or_range": null,
+      "source": "Widmer 2019 Fig. 3 / 2 (pooled in vivo)",
+      "value": 5.2
+     },
+     {
+      "sd_or_range": {
+       "range": [
+        3,
+        8
+       ]
+      },
+      "source": "White & Panjabi 1990 Table 2-4, representative, mostly in vitro",
+      "value": 6
+     }
+    ],
+    "conditions": "in vivo, two groups of 10 normal males (AR aged 21-30, LB aged 22-37), standing, biplanar radiography, maximal voluntary movement; means and ranges in whole degrees, no SD; RMS error under 1.5 deg",
+    "sd_or_range": {
+     "range": [
+      3.5,
+      7.5
+     ]
+    },
+    "source": "Pearcy & Tibrewal 1984 pearcy-1984.md Table 2, p 584 (total = right plus left), total / 2",
+    "tag": "primary",
+    "value": 5.0
+   },
+   "L2/3": {
+    "alternatives": [
+     {
+      "sd_or_range": null,
+      "source": "Pearcy & Tibrewal 1984 Table 4, mean of |right| and |left| primary bends (as White & Panjabi Table 2-5 reads the paper)",
+      "value": 5.5
+     },
+     {
+      "sd_or_range": null,
+      "source": "Widmer 2019 Fig. 3 / 2 (pooled in vivo)",
+      "value": 5.7
+     },
+     {
+      "sd_or_range": {
+       "range": [
+        3,
+        10
+       ]
+      },
+      "source": "White & Panjabi 1990 Table 2-4, representative, mostly in vitro",
+      "value": 6
+     }
+    ],
+    "conditions": "in vivo, two groups of 10 normal males (AR aged 21-30, LB aged 22-37), standing, biplanar radiography, maximal voluntary movement; means and ranges in whole degrees, no SD; RMS error under 1.5 deg",
+    "sd_or_range": {
+     "range": [
+      3.5,
+      9.0
+     ]
+    },
+    "source": "Pearcy & Tibrewal 1984 pearcy-1984.md Table 2, p 584 (total = right plus left), total / 2",
+    "tag": "primary",
+    "value": 5.5
+   },
+   "L3/4": {
+    "alternatives": [
+     {
+      "sd_or_range": null,
+      "source": "Pearcy & Tibrewal 1984 Table 4, mean of |right| and |left| primary bends (as White & Panjabi Table 2-5 reads the paper)",
+      "value": 5.0
+     },
+     {
+      "sd_or_range": null,
+      "source": "Widmer 2019 Fig. 3 / 2 (pooled in vivo)",
+      "value": 5.65
+     },
+     {
+      "sd_or_range": {
+       "range": [
+        4,
+        12
+       ]
+      },
+      "source": "White & Panjabi 1990 Table 2-4, representative, mostly in vitro",
+      "value": 8
+     }
+    ],
+    "conditions": "in vivo, two groups of 10 normal males (AR aged 21-30, LB aged 22-37), standing, biplanar radiography, maximal voluntary movement; means and ranges in whole degrees, no SD; RMS error under 1.5 deg",
+    "sd_or_range": {
+     "range": [
+      2.5,
+      6.0
+     ]
+    },
+    "source": "Pearcy & Tibrewal 1984 pearcy-1984.md Table 2, p 584 (total = right plus left), total / 2",
+    "tag": "primary",
+    "value": 5.0
+   },
+   "L4/5": {
+    "alternatives": [
+     {
+      "sd_or_range": null,
+      "source": "Pearcy & Tibrewal 1984 Table 4, mean of |right| and |left| primary bends (as White & Panjabi Table 2-5 reads the paper)",
+      "value": 2.5
+     },
+     {
+      "sd_or_range": null,
+      "source": "Widmer 2019 Fig. 3 / 2 (pooled in vivo)",
+      "value": 4.3
+     },
+     {
+      "sd_or_range": {
+       "range": [
+        3,
+        9
+       ]
+      },
+      "source": "White & Panjabi 1990 Table 2-4, representative, mostly in vitro",
+      "value": 6
+     }
+    ],
+    "conditions": "in vivo, two groups of 10 normal males (AR aged 21-30, LB aged 22-37), standing, biplanar radiography, maximal voluntary movement; means and ranges in whole degrees, no SD; RMS error under 1.5 deg",
+    "sd_or_range": {
+     "range": [
+      0.5,
+      4.5
+     ]
+    },
+    "source": "Pearcy & Tibrewal 1984 pearcy-1984.md Table 2, p 584 (total = right plus left), total / 2",
+    "tag": "primary",
+    "value": 3.0
+   },
+   "L5/S1": {
+    "alternatives": [
+     {
+      "sd_or_range": null,
+      "source": "Pearcy & Tibrewal 1984 Table 4, mean of |right| and |left| primary bends (as White & Panjabi Table 2-5 reads the paper)",
+      "value": 1.0
+     },
+     {
+      "sd_or_range": null,
+      "source": "Widmer 2019 Fig. 3 / 2 (pooled in vivo)",
+      "value": 2.6
+     },
+     {
+      "sd_or_range": {
+       "range": [
+        2,
+        6
+       ]
+      },
+      "source": "White & Panjabi 1990 Table 2-4, representative, mostly in vitro",
+      "value": 3
+     }
+    ],
+    "conditions": "in vivo, two groups of 10 normal males (AR aged 21-30, LB aged 22-37), standing, biplanar radiography, maximal voluntary movement; means and ranges in whole degrees, no SD; RMS error under 1.5 deg",
+    "sd_or_range": {
+     "range": [
+      0.5,
+      3.0
+     ]
+    },
+    "source": "Pearcy & Tibrewal 1984 pearcy-1984.md Table 2, p 584 (total = right plus left), total / 2",
+    "tag": "primary",
+    "value": 1.5
+   },
+   "T1/2": {
+    "alternatives": [
+     {
+      "sd_or_range": {
+       "range": [
+        5,
+        5
+       ]
+      },
+      "source": "White & Panjabi 1990 Table 2-3, representative, mostly in vitro",
+      "value": 5
+     }
+    ],
+    "conditions": "in vivo, 15 healthy males aged about 33, supine on a CT table, no pelvis fixation stated, maximum active lateral bending; mean (SD) of right and left, one side",
+    "sd_or_range": {
+     "sd": 1.3
+    },
+    "source": "Fujimori 2014 fujimori-2014.md Table 1, p 3",
+    "tag": "primary",
+    "value": 1.4
+   },
+   "T10/11": {
+    "alternatives": [
+     {
+      "sd_or_range": {
+       "range": [
+        3,
+        10
+       ]
+      },
+      "source": "White & Panjabi 1990 Table 2-3, representative, mostly in vitro",
+      "value": 7
+     }
+    ],
+    "conditions": "in vivo, 15 healthy males aged about 33, supine on a CT table, no pelvis fixation stated, maximum active lateral bending; mean (SD) of right and left, one side",
+    "sd_or_range": {
+     "sd": 0.8
+    },
+    "source": "Fujimori 2014 fujimori-2014.md Table 1, p 3",
+    "tag": "primary",
+    "value": 1.8
+   },
+   "T11/12": {
+    "alternatives": [
+     {
+      "sd_or_range": {
+       "range": [
+        4,
+        13
+       ]
+      },
+      "source": "White & Panjabi 1990 Table 2-3, representative, mostly in vitro",
+      "value": 9
+     }
+    ],
+    "conditions": "in vivo, 15 healthy males aged about 33, supine on a CT table, no pelvis fixation stated, maximum active lateral bending; mean (SD) of right and left, one side",
+    "sd_or_range": {
+     "sd": 1.0
+    },
+    "source": "Fujimori 2014 fujimori-2014.md Table 1, p 3",
+    "tag": "primary",
+    "value": 2.3
+   },
+   "T12/L1": {
+    "alternatives": [
+     {
+      "sd_or_range": {
+       "range": [
+        5,
+        10
+       ]
+      },
+      "source": "White & Panjabi 1990 Table 2-3, representative, mostly in vitro",
+      "value": 8
+     }
+    ],
+    "conditions": "in vivo, 15 healthy males aged about 33, supine on a CT table, no pelvis fixation stated, maximum active lateral bending; mean (SD) of right and left, one side",
+    "sd_or_range": {
+     "sd": 0.8
+    },
+    "source": "Fujimori 2014 fujimori-2014.md Table 1, p 3",
+    "tag": "primary",
+    "value": 2.2
+   },
+   "T2/3": {
+    "alternatives": [
+     {
+      "sd_or_range": {
+       "range": [
+        5,
+        7
+       ]
+      },
+      "source": "White & Panjabi 1990 Table 2-3, representative, mostly in vitro",
+      "value": 6
+     }
+    ],
+    "conditions": "in vivo, 15 healthy males aged about 33, supine on a CT table, no pelvis fixation stated, maximum active lateral bending; mean (SD) of right and left, one side",
+    "sd_or_range": {
+     "sd": 1.2
+    },
+    "source": "Fujimori 2014 fujimori-2014.md Table 1, p 3",
+    "tag": "primary",
+    "value": 1.3
+   },
+   "T3/4": {
+    "alternatives": [
+     {
+      "sd_or_range": {
+       "range": [
+        3,
+        7
+       ]
+      },
+      "source": "White & Panjabi 1990 Table 2-3, representative, mostly in vitro",
+      "value": 5
+     }
+    ],
+    "conditions": "in vivo, 15 healthy males aged about 33, supine on a CT table, no pelvis fixation stated, maximum active lateral bending; mean (SD) of right and left, one side",
+    "sd_or_range": {
+     "sd": 1.3
+    },
+    "source": "Fujimori 2014 fujimori-2014.md Table 1, p 3",
+    "tag": "primary",
+    "value": 1.4
+   },
+   "T4/5": {
+    "alternatives": [
+     {
+      "sd_or_range": {
+       "range": [
+        5,
+        6
+       ]
+      },
+      "source": "White & Panjabi 1990 Table 2-3, representative, mostly in vitro",
+      "value": 6
+     }
+    ],
+    "conditions": "in vivo, 15 healthy males aged about 33, supine on a CT table, no pelvis fixation stated, maximum active lateral bending; mean (SD) of right and left, one side",
+    "sd_or_range": {
+     "sd": 0.9
+    },
+    "source": "Fujimori 2014 fujimori-2014.md Table 1, p 3",
+    "tag": "primary",
+    "value": 0.9
+   },
+   "T5/6": {
+    "alternatives": [
+     {
+      "sd_or_range": {
+       "range": [
+        5,
+        6
+       ]
+      },
+      "source": "White & Panjabi 1990 Table 2-3, representative, mostly in vitro",
+      "value": 6
+     }
+    ],
+    "conditions": "in vivo, 15 healthy males aged about 33, supine on a CT table, no pelvis fixation stated, maximum active lateral bending; mean (SD) of right and left, one side",
+    "sd_or_range": {
+     "sd": 1.0
+    },
+    "source": "Fujimori 2014 fujimori-2014.md Table 1, p 3",
+    "tag": "primary",
+    "value": 0.8
+   },
+   "T6/7": {
+    "alternatives": [
+     {
+      "sd_or_range": {
+       "range": [
+        6,
+        6
+       ]
+      },
+      "source": "White & Panjabi 1990 Table 2-3, representative, mostly in vitro",
+      "value": 6
+     }
+    ],
+    "conditions": "in vivo, 15 healthy males aged about 33, supine on a CT table, no pelvis fixation stated, maximum active lateral bending; mean (SD) of right and left, one side",
+    "sd_or_range": {
+     "sd": 1.1
+    },
+    "source": "Fujimori 2014 fujimori-2014.md Table 1, p 3",
+    "tag": "primary",
+    "value": 1.1
+   },
+   "T7/8": {
+    "alternatives": [
+     {
+      "sd_or_range": {
+       "range": [
+        3,
+        8
+       ]
+      },
+      "source": "White & Panjabi 1990 Table 2-3, representative, mostly in vitro",
+      "value": 6
+     }
+    ],
+    "conditions": "in vivo, 15 healthy males aged about 33, supine on a CT table, no pelvis fixation stated, maximum active lateral bending; mean (SD) of right and left, one side",
+    "sd_or_range": {
+     "sd": 1.2
+    },
+    "source": "Fujimori 2014 fujimori-2014.md Table 1, p 3",
+    "tag": "primary",
+    "value": 1.7
+   },
+   "T8/9": {
+    "alternatives": [
+     {
+      "sd_or_range": {
+       "range": [
+        4,
+        7
+       ]
+      },
+      "source": "White & Panjabi 1990 Table 2-3, representative, mostly in vitro",
+      "value": 6
+     }
+    ],
+    "conditions": "in vivo, 15 healthy males aged about 33, supine on a CT table, no pelvis fixation stated, maximum active lateral bending; mean (SD) of right and left, one side",
+    "sd_or_range": {
+     "sd": 1.2
+    },
+    "source": "Fujimori 2014 fujimori-2014.md Table 1, p 3",
+    "tag": "primary",
+    "value": 1.3
+   },
+   "T9/10": {
+    "alternatives": [
+     {
+      "sd_or_range": {
+       "range": [
+        4,
+        7
+       ]
+      },
+      "source": "White & Panjabi 1990 Table 2-3, representative, mostly in vitro",
+      "value": 6
+     }
+    ],
+    "conditions": "in vivo, 15 healthy males aged about 33, supine on a CT table, no pelvis fixation stated, maximum active lateral bending; mean (SD) of right and left, one side",
+    "sd_or_range": {
+     "sd": 0.7
+    },
+    "source": "Fujimori 2014 fujimori-2014.md Table 1, p 3",
+    "tag": "primary",
+    "value": 1.6
+   }
+  }
+ },
+ "junction_fe_basis": {
+  "bases": {
+   "limit_high": {
+    "first_stop": {
+     "level": "T11/12",
+     "pose_fraction": 0.2841
+    },
+    "flex_shares_moving_column": {
+     "L1/2": 0.0714,
+     "L2/3": 0.1036,
+     "L3/4": 0.132,
+     "L4/5": 0.1494,
+     "L5/S1": 0.1078,
+     "T10/11": 0.0984,
+     "T11/12": 0.1406,
+     "T12/L1": 0.1406,
+     "T9/10": 0.0563
+    },
+    "junction_fe_total_deg": {
+     "T10/11": 14,
+     "T11/12": 20,
+     "T12/L1": 20,
+     "T9/10": 8
+    },
+    "junction_flex_share_sum": 0.4359,
+    "stop_floor_forward_deg": {
+     "forward 45 deg lean": 3.8723,
+     "forward 60 deg lean": 7.6452,
+     "forward 75 deg lean": 11.7915
+    }
+   },
+   "limit_low": {
+    "first_stop": {
+     "level": "T11/12",
+     "pose_fraction": 0.6603
+    },
+    "flex_shares_moving_column": {
+     "L1/2": 0.1023,
+     "L2/3": 0.1485,
+     "L3/4": 0.1892,
+     "L4/5": 0.2141,
+     "L5/S1": 0.1545,
+     "T10/11": 0.0403,
+     "T11/12": 0.0605,
+     "T12/L1": 0.0605,
+     "T9/10": 0.0302
+    },
+    "junction_fe_total_deg": {
+     "T10/11": 4,
+     "T11/12": 6,
+     "T12/L1": 6,
+     "T9/10": 3
+    },
+    "junction_flex_share_sum": 0.1915,
+    "stop_floor_forward_deg": {
+     "forward 45 deg lean": 0.0,
+     "forward 60 deg lean": 0.0219,
+     "forward 75 deg lean": 0.9548
+    }
+   },
+   "representative": {
+    "first_stop": {
+     "level": "T11/12",
+     "pose_fraction": 0.3967
+    },
+    "flex_shares_moving_column": {
+     "L1/2": 0.0851,
+     "L2/3": 0.1236,
+     "L3/4": 0.1574,
+     "L4/5": 0.1782,
+     "L5/S1": 0.1285,
+     "T10/11": 0.0755,
+     "T11/12": 0.1007,
+     "T12/L1": 0.1007,
+     "T9/10": 0.0503
+    },
+    "junction_fe_total_deg": {
+     "T10/11": 9,
+     "T11/12": 12,
+     "T12/L1": 12,
+     "T9/10": 6
+    },
+    "junction_flex_share_sum": 0.3272,
+    "stop_floor_forward_deg": {
+     "forward 45 deg lean": 0.9472,
+     "forward 60 deg lean": 3.5756,
+     "forward 75 deg lean": 6.6217
+    }
+   }
+  },
+  "conditions": "representative values, mostly in vitro, sources not given per value",
+  "flex_ext_split": {
+   "junction": 0.6,
+   "note": "round 2's 60/40 [design] split, applied to every thoracic level",
+   "tag": "unsourced"
+  },
+  "in_vivo_per_level_data_in_folder": false,
+  "rule": "flex share per moving level = fe_total x flexion share / sum over the moving column, rounded to 4 places as published; floor at a forward lean of x deg = sum over levels of max(0, share x (x / 90) x V1 total flexion - V1 flexion stop) (springs.py stop_floor); lumbar levels unchanged across bases",
+  "source": "white-panjabi-1990.md Table 2-3, p 103 (PDF p 125), combined flexion/extension, representative",
+  "statement": "No in vivo per-level forward/back range for T9/10 to T12/L1 is in the folder. The basis uses White & Panjabi 1990 Table 2-3's representative values, a compilation (representative values, mostly in vitro, sources not given per value). The sensitivity bases use the same table's printed limits of range; they are not in vivo either.",
+  "tag": "compilation"
+ },
+ "levels": [
+  "T1/2",
+  "T2/3",
+  "T3/4",
+  "T4/5",
+  "T5/6",
+  "T6/7",
+  "T7/8",
+  "T8/9",
+  "T9/10",
+  "T10/11",
+  "T11/12",
+  "T12/L1",
+  "L1/2",
+  "L2/3",
+  "L3/4",
+  "L4/5",
+  "L5/S1"
+ ],
+ "lumbar_fe_pps_over_widmer_pct": {
+  "L1/2": 31.3131,
+  "L2/3": 21.7391,
+  "L3/4": 6.5574,
+  "L4/5": 8.8435,
+  "L5/S1": -2.0979
+ },
+ "schema": "dg-007-rom/1",
+ "shares": {
+  "moving_column": {
+   "ar": {
+    "L1/2": 0.0763,
+    "L2/3": 0.0763,
+    "L3/4": 0.1145,
+    "L4/5": 0.1145,
+    "L5/S1": 0.0763,
+    "T10/11": 0.1985,
+    "T11/12": 0.0992,
+    "T12/L1": 0.0382,
+    "T9/10": 0.2061
+   },
+   "ext": {
+    "L1/2": 0.1268,
+    "L2/3": 0.0884,
+    "L3/4": 0.0312,
+    "L4/5": 0.065,
+    "L5/S1": 0.1698,
+    "T10/11": 0.1197,
+    "T11/12": 0.1596,
+    "T12/L1": 0.1596,
+    "T9/10": 0.0798
+   },
+   "flex": {
+    "L1/2": 0.0851,
+    "L2/3": 0.1236,
+    "L3/4": 0.1574,
+    "L4/5": 0.1782,
+    "L5/S1": 0.1285,
+    "T10/11": 0.0755,
+    "T11/12": 0.1007,
+    "T12/L1": 0.1007,
+    "T9/10": 0.0503
+   },
+   "lb": {
+    "L1/2": 0.1792,
+    "L2/3": 0.1971,
+    "L3/4": 0.1792,
+    "L4/5": 0.1075,
+    "L5/S1": 0.0538,
+    "T10/11": 0.0645,
+    "T11/12": 0.0824,
+    "T12/L1": 0.0789,
+    "T9/10": 0.0573
+   }
+  },
+  "whole_t1_s1": {
+   "ar": {
+    "L1/2": 0.0365,
+    "L2/3": 0.0365,
+    "L3/4": 0.0547,
+    "L4/5": 0.0547,
+    "L5/S1": 0.0365,
+    "T1/2": 0.0438,
+    "T10/11": 0.0949,
+    "T11/12": 0.0474,
+    "T12/L1": 0.0182,
+    "T2/3": 0.0584,
+    "T3/4": 0.0511,
+    "T4/5": 0.0584,
+    "T5/6": 0.0657,
+    "T6/7": 0.0693,
+    "T7/8": 0.0839,
+    "T8/9": 0.0912,
+    "T9/10": 0.0985
+   },
+   "ext": {
+    "L1/2": 0.0849,
+    "L2/3": 0.0592,
+    "L3/4": 0.0209,
+    "L4/5": 0.0436,
+    "L5/S1": 0.1138,
+    "T1/2": 0.0357,
+    "T10/11": 0.0802,
+    "T11/12": 0.107,
+    "T12/L1": 0.107,
+    "T2/3": 0.0357,
+    "T3/4": 0.0357,
+    "T4/5": 0.0357,
+    "T5/6": 0.0357,
+    "T6/7": 0.0446,
+    "T7/8": 0.0535,
+    "T8/9": 0.0535,
+    "T9/10": 0.0535
+   },
+   "flex": {
+    "L1/2": 0.065,
+    "L2/3": 0.0943,
+    "L3/4": 0.1201,
+    "L4/5": 0.136,
+    "L5/S1": 0.0981,
+    "T1/2": 0.0256,
+    "T10/11": 0.0576,
+    "T11/12": 0.0768,
+    "T12/L1": 0.0768,
+    "T2/3": 0.0256,
+    "T3/4": 0.0256,
+    "T4/5": 0.0256,
+    "T5/6": 0.0256,
+    "T6/7": 0.032,
+    "T7/8": 0.0384,
+    "T8/9": 0.0384,
+    "T9/10": 0.0384
+   },
+   "lb": {
+    "L1/2": 0.1323,
+    "L2/3": 0.1455,
+    "L3/4": 0.1323,
+    "L4/5": 0.0794,
+    "L5/S1": 0.0397,
+    "T1/2": 0.037,
+    "T10/11": 0.0476,
+    "T11/12": 0.0608,
+    "T12/L1": 0.0582,
+    "T2/3": 0.0344,
+    "T3/4": 0.037,
+    "T4/5": 0.0238,
+    "T5/6": 0.0212,
+    "T6/7": 0.0291,
+    "T7/8": 0.045,
+    "T8/9": 0.0344,
+    "T9/10": 0.0423
+   }
+  }
+ },
+ "v1_target": {
+  "ar_each_way_deg": {
+   "L1/2": {
+    "high": 2.3,
+    "source": "Pearcy 1984 low end, Widmer high end, via the design doc (targets.json ranges.ar_each_way [low, high]); spinelib ar_deg = low, ar_high_deg = high",
+    "tag": "fetch-summary",
+    "value": 1.0
+   },
+   "L2/3": {
+    "high": 2.2,
+    "source": "Pearcy 1984 low end, Widmer high end, via the design doc (targets.json ranges.ar_each_way [low, high]); spinelib ar_deg = low, ar_high_deg = high",
+    "tag": "fetch-summary",
+    "value": 1.0
+   },
+   "L3/4": {
+    "high": 2.2,
+    "source": "Pearcy 1984 low end, Widmer high end, via the design doc (targets.json ranges.ar_each_way [low, high]); spinelib ar_deg = low, ar_high_deg = high",
+    "tag": "fetch-summary",
+    "value": 1.5
+   },
+   "L4/5": {
+    "high": 2.6,
+    "source": "Pearcy 1984 low end, Widmer high end, via the design doc (targets.json ranges.ar_each_way [low, high]); spinelib ar_deg = low, ar_high_deg = high",
+    "tag": "fetch-summary",
+    "value": 1.5
+   },
+   "L5/S1": {
+    "high": 2.8,
+    "source": "Pearcy 1984 low end, Widmer high end, via the design doc (targets.json ranges.ar_each_way [low, high]); spinelib ar_deg = low, ar_high_deg = high",
+    "tag": "fetch-summary",
+    "value": 1.0
+   },
+   "T10/11": {
+    "high": 2.6,
+    "source": "Fujimori 2012, not re-read in round 2 (targets.json ranges.ar_each_way); spinelib ar_deg",
+    "tag": "fetch-summary",
+    "value": 2.6
+   },
+   "T11/12": {
+    "high": 1.3,
+    "source": "Fujimori 2012, not re-read in round 2 (targets.json ranges.ar_each_way); spinelib ar_deg",
+    "tag": "fetch-summary",
+    "value": 1.3
+   },
+   "T12/L1": {
+    "high": 0.5,
+    "source": "Fujimori 2012, not re-read in round 2 (targets.json ranges.ar_each_way); spinelib ar_deg",
+    "tag": "fetch-summary",
+    "value": 0.5
+   },
+   "T9/10": {
+    "high": 2.7,
+    "source": "Fujimori 2012, not re-read in round 2 (targets.json ranges.ar_each_way); spinelib ar_deg",
+    "tag": "fetch-summary",
+    "value": 2.7
+   }
+  },
+  "ext_deg": {
+   "L1/2": {
+    "source": "fe_total x (1 - flexion share) (lumbar split, Pearcy, Portek & Shepherd 1984 as quoted, unsourced); spinelib.levels() ext_deg",
+    "tag": "unsourced",
+    "value": 3.8115
+   },
+   "L2/3": {
+    "source": "fe_total x (1 - flexion share) (lumbar split, Pearcy, Portek & Shepherd 1984 as quoted, unsourced); spinelib.levels() ext_deg",
+    "tag": "unsourced",
+    "value": 2.6565
+   },
+   "L3/4": {
+    "source": "fe_total x (1 - flexion share) (lumbar split, Pearcy, Portek & Shepherd 1984 as quoted, unsourced); spinelib.levels() ext_deg",
+    "tag": "unsourced",
+    "value": 0.9394
+   },
+   "L4/5": {
+    "source": "fe_total x (1 - flexion share) (lumbar split, Pearcy, Portek & Shepherd 1984 as quoted, unsourced); spinelib.levels() ext_deg",
+    "tag": "unsourced",
+    "value": 1.9551
+   },
+   "L5/S1": {
+    "source": "fe_total x (1 - flexion share) (lumbar split, Pearcy, Portek & Shepherd 1984 as quoted, unsourced); spinelib.levels() ext_deg",
+    "tag": "unsourced",
+    "value": 5.1051
+   },
+   "T10/11": {
+    "source": "fe_total x (1 - flexion share) (junction 60/40 [design]); spinelib.levels() ext_deg",
+    "tag": "unsourced",
+    "value": 1.44
+   },
+   "T11/12": {
+    "source": "fe_total x (1 - flexion share) (junction 60/40 [design]); spinelib.levels() ext_deg",
+    "tag": "unsourced",
+    "value": 1.52
+   },
+   "T12/L1": {
+    "source": "fe_total x (1 - flexion share) (junction 60/40 [design]); spinelib.levels() ext_deg",
+    "tag": "unsourced",
+    "value": 1.68
+   },
+   "T9/10": {
+    "source": "fe_total x (1 - flexion share) (junction 60/40 [design]); spinelib.levels() ext_deg",
+    "tag": "unsourced",
+    "value": 1.32
+   }
+  },
+  "fe_total_deg": {
+   "L1/2": {
+    "source": "Widmer 2019 via the design doc (round 2 targets.json ranges.fe_total), not re-read in round 2",
+    "tag": "fetch-summary",
+    "value": 9.9
+   },
+   "L2/3": {
+    "source": "Widmer 2019 via the design doc (round 2 targets.json ranges.fe_total), not re-read in round 2",
+    "tag": "fetch-summary",
+    "value": 11.5
+   },
+   "L3/4": {
+    "source": "Widmer 2019 via the design doc (round 2 targets.json ranges.fe_total), not re-read in round 2",
+    "tag": "fetch-summary",
+    "value": 12.2
+   },
+   "L4/5": {
+    "source": "Widmer 2019 via the design doc (round 2 targets.json ranges.fe_total), not re-read in round 2",
+    "tag": "fetch-summary",
+    "value": 14.7
+   },
+   "L5/S1": {
+    "source": "Widmer 2019 via the design doc (round 2 targets.json ranges.fe_total), not re-read in round 2",
+    "tag": "fetch-summary",
+    "value": 14.3
+   },
+   "T10/11": {
+    "source": "Morita 2013 via the design doc (round 2 targets.json ranges.fe_total), not in the folder",
+    "tag": "fetch-summary",
+    "value": 3.6
+   },
+   "T11/12": {
+    "source": "Morita 2013 via the design doc (round 2 targets.json ranges.fe_total), not in the folder",
+    "tag": "fetch-summary",
+    "value": 3.8
+   },
+   "T12/L1": {
+    "source": "Morita 2013 via the design doc (round 2 targets.json ranges.fe_total), not in the folder",
+    "tag": "fetch-summary",
+    "value": 4.2
+   },
+   "T9/10": {
+    "source": "Morita 2013 via the design doc (round 2 targets.json ranges.fe_total), not in the folder",
+    "tag": "fetch-summary",
+    "value": 3.3
+   }
+  },
+  "flex_deg": {
+   "L1/2": {
+    "source": "fe_total x flexion share (lumbar split, Pearcy, Portek & Shepherd 1984 as quoted, unsourced); spinelib.levels() flex_deg",
+    "tag": "unsourced",
+    "value": 6.0885
+   },
+   "L2/3": {
+    "source": "fe_total x flexion share (lumbar split, Pearcy, Portek & Shepherd 1984 as quoted, unsourced); spinelib.levels() flex_deg",
+    "tag": "unsourced",
+    "value": 8.8435
+   },
+   "L3/4": {
+    "source": "fe_total x flexion share (lumbar split, Pearcy, Portek & Shepherd 1984 as quoted, unsourced); spinelib.levels() flex_deg",
+    "tag": "unsourced",
+    "value": 11.2606
+   },
+   "L4/5": {
+    "source": "fe_total x flexion share (lumbar split, Pearcy, Portek & Shepherd 1984 as quoted, unsourced); spinelib.levels() flex_deg",
+    "tag": "unsourced",
+    "value": 12.7449
+   },
+   "L5/S1": {
+    "source": "fe_total x flexion share (lumbar split, Pearcy, Portek & Shepherd 1984 as quoted, unsourced); spinelib.levels() flex_deg",
+    "tag": "unsourced",
+    "value": 9.1949
+   },
+   "T10/11": {
+    "source": "fe_total x flexion share (junction 60/40 [design]); spinelib.levels() flex_deg",
+    "tag": "unsourced",
+    "value": 2.16
+   },
+   "T11/12": {
+    "source": "fe_total x flexion share (junction 60/40 [design]); spinelib.levels() flex_deg",
+    "tag": "unsourced",
+    "value": 2.28
+   },
+   "T12/L1": {
+    "source": "fe_total x flexion share (junction 60/40 [design]); spinelib.levels() flex_deg",
+    "tag": "unsourced",
+    "value": 2.52
+   },
+   "T9/10": {
+    "source": "fe_total x flexion share (junction 60/40 [design]); spinelib.levels() flex_deg",
+    "tag": "unsourced",
+    "value": 1.98
+   }
+  },
+  "lb_each_way_deg": {
+   "L1/2": {
+    "source": "Widmer 2019 via the design doc (round 2 targets.json ranges.lb_each_way)",
+    "tag": "fetch-summary",
+    "value": 5.2
+   },
+   "L2/3": {
+    "source": "Widmer 2019 via the design doc (round 2 targets.json ranges.lb_each_way)",
+    "tag": "fetch-summary",
+    "value": 5.7
+   },
+   "L3/4": {
+    "source": "Widmer 2019 via the design doc (round 2 targets.json ranges.lb_each_way)",
+    "tag": "fetch-summary",
+    "value": 5.7
+   },
+   "L4/5": {
+    "source": "Widmer 2019 via the design doc (round 2 targets.json ranges.lb_each_way)",
+    "tag": "fetch-summary",
+    "value": 4.3
+   },
+   "L5/S1": {
+    "source": "Widmer 2019 via the design doc (round 2 targets.json ranges.lb_each_way)",
+    "tag": "fetch-summary",
+    "value": 2.6
+   },
+   "T10/11": {
+    "source": "Fujimori 2014 'confirmed from the abstract' (round 2 targets.json ranges.lb_each_way)",
+    "tag": "fetch-summary",
+    "value": 1.8
+   },
+   "T11/12": {
+    "source": "Fujimori 2014 'confirmed from the abstract' (round 2 targets.json ranges.lb_each_way)",
+    "tag": "fetch-summary",
+    "value": 2.3
+   },
+   "T12/L1": {
+    "source": "Fujimori 2014 'confirmed from the abstract' (round 2 targets.json ranges.lb_each_way)",
+    "tag": "fetch-summary",
+    "value": 2.2
+   },
+   "T9/10": {
+    "source": "Fujimori 2014 'confirmed from the abstract' (round 2 targets.json ranges.lb_each_way)",
+    "tag": "fetch-summary",
+    "value": 1.6
+   }
+  }
+ },
+ "v1_target_meta": {
+  "levels_used": "spinelib.levels('T9/10')",
+  "round2_ranges_source": "inputs/spine-design-doc.md, 'Per-level motion' table: thoracic bend Morita 2013 (PMC3940794 Table 1, confirmed in sources/anatomy-prior-art.md topic 2), side bend Fujimori 2014 (confirmed from the abstract), twist Fujimori 2012 (not re-read here); lumbar Widmer 2019 with Pearcy 1984 as the low end of twist (not re-read here: Springer unreachable)."
+ },
+ "walking": {
+  "in_vivo": {
+   "conditions": "in vivo, 108 adults (50 male, 58 female) aged 20-82, overground barefoot walking at self-selected speed 1.3 m/s (SD 0.19), skin markers, 60 Hz video; peak-to-peak range over the gait cycle, mean (SD); 'lower thoracic' = lumbar segment relative to the upper trunk (T1-T6 markers), 'lumbar' = lower trunk (caudal end T12) relative to the pelvis, pelvis relative to the lab",
+   "each_way_note": "each_way_if_symmetric = peak-to-peak / 2: an inference (the paper prints no per-direction peaks), not a measurement",
+   "regions": {
+    "lower_thoracic": {
+     "ar": {
+      "each_way_if_symmetric_deg": 2.0,
+      "peak_to_peak_deg": 4.0,
+      "sd_deg": 2.5
+     },
+     "fe": {
+      "each_way_if_symmetric_deg": 1.25,
+      "peak_to_peak_deg": 2.5,
+      "sd_deg": 1.5
+     },
+     "lb": {
+      "each_way_if_symmetric_deg": 3.5,
+      "peak_to_peak_deg": 7.0,
+      "sd_deg": 3.0
+     }
+    },
+    "lumbar": {
+     "ar": {
+      "each_way_if_symmetric_deg": 2.25,
+      "peak_to_peak_deg": 4.5,
+      "sd_deg": 2.0
+     },
+     "fe": {
+      "each_way_if_symmetric_deg": 1.75,
+      "peak_to_peak_deg": 3.5,
+      "sd_deg": 2.0
+     },
+     "lb": {
+      "each_way_if_symmetric_deg": 4.5,
+      "peak_to_peak_deg": 9.0,
+      "sd_deg": 3.5
+     }
+    },
+    "pelvis": {
+     "ar": {
+      "each_way_if_symmetric_deg": 2.0,
+      "peak_to_peak_deg": 4.0,
+      "sd_deg": 2.5
+     },
+     "fe": {
+      "each_way_if_symmetric_deg": 1.75,
+      "peak_to_peak_deg": 3.5,
+      "sd_deg": 1.5
+     },
+     "lb": {
+      "each_way_if_symmetric_deg": 3.0,
+      "peak_to_peak_deg": 6.0,
+      "sd_deg": 2.5
+     }
+    }
+   },
+   "source": "Crosbie, Vachalathiti & Smith 1997 Table 2, p 10 (crosbie-1997.md)",
+   "tag": "primary",
+   "thorax_pelvis_round2": {
+    "each_way_deg": {
+     "1.4 m/s": 7.65,
+     "1.41 m/s self-selected": 7.2
+    },
+    "peak_to_peak_deg": {
+     "1.4 m/s": 15.3,
+     "1.41 m/s self-selected": 14.4
+    },
+    "source": "experiments/dg-006-spine-column-r2/package/scripts/twist.py constant human_thorax_pelvis_each_way_deg (S12, round 2 anatomy-dynamics.md), stored there as each way 7.65 and 7.2",
+    "tag": "fetch-summary"
+   }
+  },
+  "model": {
+   "modes": {
+    "counter_rotate": {
+     "lsj_ax": {
+      "max": 16.36,
+      "median": 7.49,
+      "p95": 12.68
+     },
+     "lsj_fe": {
+      "max": 16.77,
+      "median": 14.39,
+      "p95": 16.77
+     },
+     "lsj_lat": {
+      "max": 8.9,
+      "median": 5.75,
+      "p95": 7.75
+     },
+     "matches_reversal_json": true,
+     "strides": 469,
+     "tj_ax": {
+      "max": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+     },
+     "tj_fe": {
+      "max": 0.4,
+      "median": 0.4,
+      "p95": 0.4
+     },
+     "tj_lat": {
+      "max": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+     }
+    },
+    "first_harmonic median": {
+     "lsj_ax": {
+      "max": 19.19,
+      "median": 8.01,
+      "p95": 13.87
+     },
+     "lsj_fe": {
+      "max": 16.77,
+      "median": 14.39,
+      "p95": 16.77
+     },
+     "lsj_lat": {
+      "max": 10.37,
+      "median": 6.72,
+      "p95": 8.92
+     },
+     "matches_reversal_json": true,
+     "strides": 469,
+     "tj_ax": {
+      "max": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+     },
+     "tj_fe": {
+      "max": 0.4,
+      "median": 0.4,
+      "p95": 0.4
+     },
+     "tj_lat": {
+      "max": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+     }
+    },
+    "hold_pitch": {
+     "lsj_ax": {
+      "max": 16.41,
+      "median": 7.51,
+      "p95": 12.69
+     },
+     "lsj_fe": {
+      "max": 19.53,
+      "median": 15.72,
+      "p95": 18.12
+     },
+     "lsj_lat": {
+      "max": 8.9,
+      "median": 5.73,
+      "p95": 7.79
+     },
+     "matches_reversal_json": true,
+     "strides": 469,
+     "tj_ax": {
+      "max": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+     },
+     "tj_fe": {
+      "max": 0.4,
+      "median": 0.4,
+      "p95": 0.4
+     },
+     "tj_lat": {
+      "max": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+     }
+    }
+   },
+   "note": "The model has two trunk joints: lsj (lumbosacral) and tj (thoracolumbar). tj barely moves (fe 0.4 deg, lat and ax 0), so lsj carries the whole trunk-to-pelvis motion. Peaks are one-way magnitudes over a stride; lsj fe may include a standing lean (leadcheck note).",
+   "source": "sim/benchmarks/spine_gait.json table['1.4'] (record 0050: 1.4 m/s is the only sizing walk); per subject-stride the peak over the stride; median, p95 and max across subject-strides (no exclusion)"
+  },
+  "v1": {
+   "back_deg": 7.9996,
+   "covers_model_side_p95": true,
+   "covers_model_twist_p95_with_free_levels_only": false,
+   "criterion": "covers = V1 range each way >= the gait model's largest p95 peak across the three modes at 1.4 m/s",
+   "forward_deg": 33.2004,
+   "free_levels": [
+    "L3/4",
+    "L4/5",
+    "L5/S1"
+   ],
+   "model_side_p95_max_deg": 8.92,
+   "model_twist_p95_range_deg": [
+    12.68,
+    13.87
+   ],
+   "sealed_levels": [
+    "T9/10",
+    "T10/11",
+    "T11/12",
+    "T12/L1",
+    "L1/2",
+    "L2/3"
+   ],
+   "side_each_way_deg": 12.6,
+   "source": "experiments/dg-006-spine-column-r2/package/data/leadcheck.json job1_walking_sealed.free_level_ranges",
+   "twist_each_way_free_levels_deg": 4.0,
+   "twist_each_way_free_levels_high_deg": 7.6,
+   "twist_note": "sum of the three free levels' V1 twist targets (spinelib ar_deg low, ar_high_deg high); the block twist joint of part B comes on top if it is left free in walking (not decided)"
+  }
+ },
+ "zones": {
+  "L1-S1 (lumbar)": {
+   "ar_each_way_deg": {
+    "given_up": 0.0,
+    "given_up_pct_of_t1_s1": 0.0,
+    "in_vivo": 6.0,
+    "in_vivo_pct_of_t1_s1": 21.8978,
+    "tags": [
+     "primary"
+    ],
+    "v1": 6.0
+   },
+   "ext_deg": {
+    "given_up": 0.0,
+    "given_up_pct_of_t1_s1": 0.0,
+    "in_vivo": 14.4676,
+    "in_vivo_pct_of_t1_s1": 32.2451,
+    "tags": [
+     "unsourced"
+    ],
+    "v1": 14.4676
+   },
+   "fe_total_deg": {
+    "given_up": 0.0,
+    "given_up_pct_of_t1_s1": 0.0,
+    "in_vivo": 62.6,
+    "in_vivo_pct_of_t1_s1": 45.1659,
+    "tags": [
+     "primary"
+    ],
+    "v1": 62.6
+   },
+   "flex_deg": {
+    "given_up": 0.0,
+    "given_up_pct_of_t1_s1": 0.0,
+    "in_vivo": 48.1324,
+    "in_vivo_pct_of_t1_s1": 51.3509,
+    "tags": [
+     "unsourced"
+    ],
+    "v1": 48.1324
+   },
+   "lb_each_way_deg": {
+    "given_up": -3.5,
+    "given_up_pct_of_t1_s1": -9.2593,
+    "in_vivo": 20.0,
+    "in_vivo_pct_of_t1_s1": 52.9101,
+    "tags": [
+     "primary"
+    ],
+    "v1": 23.5
+   },
+   "levels": [
+    "L1/2",
+    "L2/3",
+    "L3/4",
+    "L4/5",
+    "L5/S1"
+   ]
+  },
+  "T1-S1": {
+   "ar_each_way_deg": {
+    "given_up": 14.3,
+    "given_up_pct_of_t1_s1": 52.1898,
+    "in_vivo": 27.4,
+    "in_vivo_pct_of_t1_s1": 100.0,
+    "tags": [
+     "primary"
+    ],
+    "v1": 13.1
+   },
+   "ext_deg": {
+    "given_up": 24.44,
+    "given_up_pct_of_t1_s1": 54.4714,
+    "in_vivo": 44.8676,
+    "in_vivo_pct_of_t1_s1": 100.0,
+    "tags": [
+     "unsourced"
+    ],
+    "v1": 20.4276
+   },
+   "fe_total_deg": {
+    "given_up": 61.1,
+    "given_up_pct_of_t1_s1": 44.0837,
+    "in_vivo": 138.6,
+    "in_vivo_pct_of_t1_s1": 100.0,
+    "tags": [
+     "compilation",
+     "primary"
+    ],
+    "v1": 77.5
+   },
+   "flex_deg": {
+    "given_up": 36.66,
+    "given_up_pct_of_t1_s1": 39.1113,
+    "in_vivo": 93.7324,
+    "in_vivo_pct_of_t1_s1": 100.0,
+    "tags": [
+     "unsourced"
+    ],
+    "v1": 57.0724
+   },
+   "lb_each_way_deg": {
+    "given_up": 6.4,
+    "given_up_pct_of_t1_s1": 16.9312,
+    "in_vivo": 37.8,
+    "in_vivo_pct_of_t1_s1": 100.0,
+    "tags": [
+     "primary"
+    ],
+    "v1": 31.4
+   },
+   "levels": [
+    "T1/2",
+    "T2/3",
+    "T3/4",
+    "T4/5",
+    "T5/6",
+    "T6/7",
+    "T7/8",
+    "T8/9",
+    "T9/10",
+    "T10/11",
+    "T11/12",
+    "T12/L1",
+    "L1/2",
+    "L2/3",
+    "L3/4",
+    "L4/5",
+    "L5/S1"
+   ],
+   "note": "given_up here is the whole T1-S1 in vivo sum less V1's moving column sum on that axis (negative = V1 target above the in vivo sum)."
+  },
+  "T1-T9 (rigid block)": {
+   "ar_each_way_deg": {
+    "given_up": 14.3,
+    "given_up_pct_of_t1_s1": 52.1898,
+    "in_vivo": 14.3,
+    "in_vivo_pct_of_t1_s1": 52.1898,
+    "tags": [
+     "primary"
+    ],
+    "v1": 0
+   },
+   "ext_deg": {
+    "given_up": 14.8,
+    "given_up_pct_of_t1_s1": 32.9859,
+    "in_vivo": 14.8,
+    "in_vivo_pct_of_t1_s1": 32.9859,
+    "tags": [
+     "unsourced"
+    ],
+    "v1": 0
+   },
+   "fe_total_deg": {
+    "given_up": 37,
+    "given_up_pct_of_t1_s1": 26.6955,
+    "in_vivo": 37,
+    "in_vivo_pct_of_t1_s1": 26.6955,
+    "tags": [
+     "compilation"
+    ],
+    "v1": 0
+   },
+   "flex_deg": {
+    "given_up": 22.2,
+    "given_up_pct_of_t1_s1": 23.6844,
+    "in_vivo": 22.2,
+    "in_vivo_pct_of_t1_s1": 23.6844,
+    "tags": [
+     "unsourced"
+    ],
+    "v1": 0
+   },
+   "lb_each_way_deg": {
+    "given_up": 9.9,
+    "given_up_pct_of_t1_s1": 26.1905,
+    "in_vivo": 9.9,
+    "in_vivo_pct_of_t1_s1": 26.1905,
+    "tags": [
+     "primary"
+    ],
+    "v1": 0
+   },
+   "levels": [
+    "T1/2",
+    "T2/3",
+    "T3/4",
+    "T4/5",
+    "T5/6",
+    "T6/7",
+    "T7/8",
+    "T8/9"
+   ],
+   "note": "V1 holds T1 to T9 rigid, so v1 = 0 on every axis. Part B of the ticket puts one twist joint inside the block; ar_t1_s1.twist_joint_needs_each_way_deg says how much twist it must add."
+  },
+  "T9-L1 (junction)": {
+   "ar_each_way_deg": {
+    "given_up": 0.0,
+    "given_up_pct_of_t1_s1": 0.0,
+    "in_vivo": 7.1,
+    "in_vivo_pct_of_t1_s1": 25.9124,
+    "tags": [
+     "primary"
+    ],
+    "v1": 7.1
+   },
+   "ext_deg": {
+    "given_up": 9.64,
+    "given_up_pct_of_t1_s1": 21.4854,
+    "in_vivo": 15.6,
+    "in_vivo_pct_of_t1_s1": 34.769,
+    "tags": [
+     "unsourced"
+    ],
+    "v1": 5.96
+   },
+   "fe_total_deg": {
+    "given_up": 24.1,
+    "given_up_pct_of_t1_s1": 17.3882,
+    "in_vivo": 39,
+    "in_vivo_pct_of_t1_s1": 28.1385,
+    "tags": [
+     "compilation"
+    ],
+    "v1": 14.9
+   },
+   "flex_deg": {
+    "given_up": 14.46,
+    "given_up_pct_of_t1_s1": 15.4269,
+    "in_vivo": 23.4,
+    "in_vivo_pct_of_t1_s1": 24.9647,
+    "tags": [
+     "unsourced"
+    ],
+    "v1": 8.94
+   },
+   "lb_each_way_deg": {
+    "given_up": 0.0,
+    "given_up_pct_of_t1_s1": 0.0,
+    "in_vivo": 7.9,
+    "in_vivo_pct_of_t1_s1": 20.8995,
+    "tags": [
+     "primary"
+    ],
+    "v1": 7.9
+   },
+   "levels": [
+    "T9/10",
+    "T10/11",
+    "T11/12",
+    "T12/L1"
+   ]
+  }
+ }
+}

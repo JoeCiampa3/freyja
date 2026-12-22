@@ -18,6 +18,8 @@ CONVENTIONS.md, so it works from any directory.
     fy state [--no-run | --rerun] [--no-build]   write docs/STATE.md: the exact state of this copy of the repo; the roadmap and thread
                                          builds first, then the suite, which is not run again when the tree is unchanged since the last full run
     fy gait <spec>                       walking joint loads from the Camargo dataset (sim/scenarios/gait/)
+    fy gait replay <spec> --speed S [--subject ID] [--strides N]
+                                         a stride for the sim pane (body mesh brief 1, T5): sim/gait/<id>/replay/, gitignored
     fy view <scenario> [--set k=v] [--speed x]   watch a scenario live in the MuJoCo viewer; fy view --replay FILE [--speed x] plays a
                                          replay file of `fy proto record`
     fy proto gate|case|status|record|numerics   the controller prototype's gates (sim/scripts/protogate.py, controller prototype
@@ -39,6 +41,8 @@ CONVENTIONS.md, so it works from any directory.
                                          reads them; nothing else fetches)
     fy bodyplan validate|build|show      Harmonia, the body plans (tools/bodyplan, body plans brief 1): fit-outs and splits joined into
                                          body plans and screened by volume and mass; build writes bodyplan/derived/level0.json and STATUS.md
+    fy skeleton spine-model [--check]    the spine model (tools/skeleton, spine-model brief 1): writes data/skeleton/spine_model.json
+    fy skeleton spine-diff [--check]     the pose table, human against machine: writes data/skeleton/spine_diff.json
 """
 from __future__ import annotations
 
@@ -144,7 +148,27 @@ def run_suite(root: Path, mode: str, files, args: list) -> int:
     return 0 if runner.Runner(root).run(mode, files, args).ok else 1
 
 
+TEST_HELP = """usage: fy test [--changed | --all | --quick | --ui] [--serial] [--no-build] [pytest options]
+       fy test <file> ... [pytest options]
+
+Runs `fy roadmap build` and `fy thread build`, then the tests. With no file named, each test file runs in its own traced process.
+
+  --changed    the default: run the files whose recorded inputs changed, reuse the rest
+  --all        run every file fresh and rewrite the records (--rerun-cached is an alias)
+  --quick      only the CAD, thread, roadmap, UI, envelope registry and conventions files
+  --ui         only the app's, the roadmap viewer's, fy's and the conventions' files
+  --serial     one pytest in this process, untraced; so do a named file, -n and --pdb
+  --no-build   skip the two builds
+  -h, --help   print this and run nothing
+
+PYTEST_XDIST_AUTO_NUM_WORKERS sets how many files run at a time, FY_SHARE_DIR a folder of records shared between clones, and FY_NO_TRACE=1
+runs untraced and writes no record. pytest's own options: python -m pytest --help"""
+
+
 def run_tests(root: Path, args: list) -> int:
+    if "-h" in args or "--help" in args:
+        print(TEST_HELP)
+        return 0
     import pytest
     _use(root, "tools")
     import testkit
@@ -187,6 +211,9 @@ def run_sweep(root: Path, args: list):
 
 def run_gait(root: Path, args: list):
     _use(root, "sim/scripts")
+    if args[:1] == ["replay"]:  # body mesh brief 1, T5: a stride for the sim pane
+        import gait_replay
+        return gait_replay.main(args[1:])
     import gait
     return gait.main(args)
 
@@ -278,6 +305,12 @@ def run_bodyplan(root: Path, args: list):
     return bodyplan_cli.main(args, default_root=root)
 
 
+def run_skeleton(root: Path, args: list):
+    _use(root, "tools")
+    from skeleton import cli as skeleton_cli
+    return skeleton_cli.main(args, default_root=root)
+
+
 def run_check(root: Path, tier: str | None, say=print) -> int:
     """Run the checks on the committed model and snapshot. Exit code 1 only when a gate check fails."""
     _use(root, "checks")
@@ -318,6 +351,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("workbench", help="the app in a desktop window, with fy ui started and stopped by it", add_help=False)
     sub.add_parser("agents", help="the agent team: new, package, collect, verdicts, status-check, fetch", add_help=False)
     sub.add_parser("bodyplan", help="Harmonia, the body plans: validate, build, show", add_help=False)
+    sub.add_parser("skeleton", help="the spine model: spine-model, spine-diff", add_help=False)
     chk = sub.add_parser("check", help="run the model checks")
     chk.add_argument("--tier", choices=("gate", "advisory"), help="only results of this tier")
     return ap
@@ -327,7 +361,7 @@ def main(argv=None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     ap = build_parser()
     # build, watch, test, run and runs hand everything after the command to the tool that owns the options
-    if argv[:1] and argv[0] in ("build", "watch", "test", "run", "runs", "view", "sweep", "gait", "state", "roadmap", "thread", "envelope", "cad", "characterize", "drive", "ui", "workbench", "agents", "bodyplan", "proto"):
+    if argv[:1] and argv[0] in ("build", "watch", "test", "run", "runs", "view", "sweep", "gait", "state", "roadmap", "thread", "envelope", "cad", "characterize", "drive", "ui", "workbench", "agents", "bodyplan", "proto", "skeleton"):
         command, rest = argv[0], argv[1:]
         tier = None
     else:
@@ -376,4 +410,6 @@ def main(argv=None) -> int:
         return run_bodyplan(root, rest)
     if command == "proto":
         return run_proto(root, rest)
+    if command == "skeleton":
+        return run_skeleton(root, rest)
     return run_check(root, tier)

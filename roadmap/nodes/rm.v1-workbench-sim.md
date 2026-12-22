@@ -8,6 +8,7 @@ blocked_by: [rm.v1-workbench-window]
 estimate_days: 3.0
 done_when:
   type: manual
+signed_off: true
 ---
 Joe's preference (2026-12-15): an extension of the MuJoCo viewer inside the app, so Code's results are seen without leaving it. MuJoCo's WebAssembly build is the first candidate. A tracked, generated pose file per run, written by `fy` from the run's raw arrays, is the fallback if WebAssembly proves too complex. Either way, the run's data reaches the pane through a file the repo's rules admit: `raw.npz` is gitignored, and `tools/ui` reads tracked files and imports no `mujoco`.
 

@@ -1584,7 +1584,7 @@
   // The workbench's panes (workbench brief 1, T2; #panes) have g plus a letter only.
   const TABKEYS = [["1", "h", "/#/home"], ["2", "r", "/roadmap/"], ["3", "t", "/#/thread"], ["4", "b", "/#/body"], ["5", "l", "/#/library/decisions"],
     ["6", "f", "/#/files"], ["7", "a", "/#/agents"], ["8", "m", "/#/harmonia"], ["9", "o", null],
-    [null, "c", "/#/cad"], [null, "s", "/#/sim"], [null, "k", "/#/claude"], [null, "p", "/#/pickers"]];
+    [null, "c", "/#/cad"], [null, "s", "/#/sim"], [null, "k", "/#/claude"], [null, "p", "/#/pickers"], [null, "v", "/#/spine"]];
   const leave = (u) => (window.FreyjaLeave || ((x) => { location.href = x; }))(u); // a test sets FreyjaLeave to stay on the page
   let gAt = 0;
   document.querySelectorAll("#appbar nav a, #appbar #panes a").forEach((a) => {

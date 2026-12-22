@@ -4,7 +4,7 @@ id: rm.v1-spine-concept
 title: "Spine concept recorded as an accepted ADR: the column, its joints and their ranges, the actuators and how they drive it, the stops and blocks, and its fit in the torso shown in Harmonia"
 short: Spine concept
 parent: rm.v1-spine-actuation
-blocked_by: [rm.v1-envelope-method, rm.v1-trunk-offset-decided, rm.v1-spine-load-basis, rm.v1-spine-design-review, rm.v1-spine-pivot-bench]
+blocked_by: [rm.v1-envelope-method, rm.v1-trunk-offset-decided, rm.v1-spine-load-basis, rm.v1-spine-design-review, rm.v1-spine-pivot-bench, rm.v1-spine-drive-interface]
 estimate_days: 2.0
 tags: ["region:spine", "phase:spec"]
 done_when:

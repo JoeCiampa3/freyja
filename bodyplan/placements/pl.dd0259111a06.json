@@ -1,0 +1,80 @@
+{
+ "binding": [],
+ "converged": true,
+ "estimates": [],
+ "fixed": [],
+ "generated_by": "fy bodyplan place (tools/placement/runs.py)",
+ "id": "pl.dd0259111a06",
+ "inputs": {
+  "envelope": "1fc6d23c4c8f",
+  "ledger": "abdomen",
+  "shell_mm": 5.0,
+  "spine": "572cd53582d7"
+ },
+ "margins": [],
+ "not_placed": [],
+ "outcome": "fits",
+ "parts": [],
+ "proofs": [],
+ "room_alone": [],
+ "schema": "placement-run/1",
+ "seeds": [],
+ "segment": "seg.abdomen",
+ "settings": {
+  "coarse_mm": 12.0,
+  "elite": 4,
+  "fine_mm": 4.0,
+  "lps": 60,
+  "more": 60,
+  "push": 60,
+  "refine": 4,
+  "rethrow": 12,
+  "starts": 16,
+  "throws": 24,
+  "tries": 48
+ },
+ "slack_mm": null,
+ "solver": "1",
+ "spread": {
+  "segment": {
+   "left_l": 2.997,
+   "need_l": 0.41,
+   "ok": true
+  }
+ },
+ "tenants": [
+  {
+   "count": 1,
+   "id": "waist-link",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "lower-ribs",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "harness",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "power-distribution",
+   "role": "float"
+  },
+  {
+   "count": 1,
+   "id": "shell-skin",
+   "role": "wall"
+  },
+  {
+   "count": 1,
+   "id": "spine-column-lumbar",
+   "role": "wall"
+  }
+ ],
+ "variant": {
+  "without": "power-distribution"
+ }
+}

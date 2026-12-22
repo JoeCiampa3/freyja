@@ -1,0 +1,343 @@
+{
+ "frame": "mm; global x anterior, y up, z right",
+ "levels": {
+  "T7/8": {
+   "axis_dir": [
+    -0.1663,
+    0.986,
+    0.0107
+   ],
+   "axis_from": "line through the body centres of T8 and T7",
+   "axis_point_mm": [
+    -6.6784,
+    1285.8827,
+    -0.0067
+   ],
+   "axis_uncertainty_deg": 3.0,
+   "axis_uncertainty_mm": 3.0,
+   "joint_plane_point_mm": [
+    -7.2,
+    1285.8,
+    0.2
+   ],
+   "options": [
+    {
+     "bearings": [
+      {
+       "centre_above_joint_mm": 15.0,
+       "designation": "6805",
+       "id_mm": 25,
+       "od_mm": 37,
+       "width_mm": 7
+      },
+      {
+       "centre_above_joint_mm": 65.0,
+       "designation": "6805",
+       "id_mm": 25,
+       "od_mm": 37,
+       "width_mm": 7
+      }
+     ],
+     "id": "B1-6805x2-s50",
+     "kind": "two_bearing_shaft",
+     "shaft_bore_mm": 15,
+     "shaft_from_mm": -25.0,
+     "shaft_od_mm": 25,
+     "shaft_to_mm": 71.5,
+     "sleeve_od_mm": 43
+    },
+    {
+     "bearings": [
+      {
+       "centre_above_joint_mm": 15.0,
+       "designation": "6905",
+       "id_mm": 25,
+       "od_mm": 42,
+       "width_mm": 9
+      },
+      {
+       "centre_above_joint_mm": 65.0,
+       "designation": "6905",
+       "id_mm": 25,
+       "od_mm": 42,
+       "width_mm": 9
+      }
+     ],
+     "id": "B1-6905x2-s50",
+     "kind": "two_bearing_shaft",
+     "shaft_bore_mm": 15,
+     "shaft_from_mm": -25.0,
+     "shaft_od_mm": 25,
+     "shaft_to_mm": 72.5,
+     "sleeve_od_mm": 48
+    },
+    {
+     "bearings": [
+      {
+       "centre_above_joint_mm": 15.0,
+       "designation": "6806",
+       "id_mm": 30,
+       "od_mm": 42,
+       "width_mm": 7
+      },
+      {
+       "centre_above_joint_mm": 65.0,
+       "designation": "6806",
+       "id_mm": 30,
+       "od_mm": 42,
+       "width_mm": 7
+      }
+     ],
+     "id": "B1-6806x2-s50",
+     "kind": "two_bearing_shaft",
+     "shaft_bore_mm": 20,
+     "shaft_from_mm": -25.0,
+     "shaft_od_mm": 30,
+     "shaft_to_mm": 71.5,
+     "sleeve_od_mm": 48
+    },
+    {
+     "centre_above_joint_mm": 0.0,
+     "designation": "CSXA020",
+     "housing_od_mm": 70.0,
+     "id": "B2-CSXA020",
+     "id_mm": 50.8,
+     "kind": "thin_ring",
+     "od_mm": 63.5,
+     "width_mm": 6.35
+    }
+   ],
+   "range_each_way_deg": 33.0
+  },
+  "T8/9": {
+   "axis_dir": [
+    -0.2239,
+    0.9746,
+    -0.0035
+   ],
+   "axis_from": "line through the body centres of T9 and T8",
+   "axis_point_mm": [
+    -1.4196,
+    1261.233,
+    -0.0973
+   ],
+   "axis_uncertainty_deg": 3.0,
+   "axis_uncertainty_mm": 3.0,
+   "joint_plane_point_mm": [
+    -1.5,
+    1261.2,
+    0.7
+   ],
+   "options": [
+    {
+     "bearings": [
+      {
+       "centre_above_joint_mm": 15.0,
+       "designation": "6805",
+       "id_mm": 25,
+       "od_mm": 37,
+       "width_mm": 7
+      },
+      {
+       "centre_above_joint_mm": 65.0,
+       "designation": "6805",
+       "id_mm": 25,
+       "od_mm": 37,
+       "width_mm": 7
+      }
+     ],
+     "id": "B1-6805x2-s50",
+     "kind": "two_bearing_shaft",
+     "shaft_bore_mm": 15,
+     "shaft_from_mm": -25.0,
+     "shaft_od_mm": 25,
+     "shaft_to_mm": 71.5,
+     "sleeve_od_mm": 43
+    },
+    {
+     "bearings": [
+      {
+       "centre_above_joint_mm": 15.0,
+       "designation": "6905",
+       "id_mm": 25,
+       "od_mm": 42,
+       "width_mm": 9
+      },
+      {
+       "centre_above_joint_mm": 65.0,
+       "designation": "6905",
+       "id_mm": 25,
+       "od_mm": 42,
+       "width_mm": 9
+      }
+     ],
+     "id": "B1-6905x2-s50",
+     "kind": "two_bearing_shaft",
+     "shaft_bore_mm": 15,
+     "shaft_from_mm": -25.0,
+     "shaft_od_mm": 25,
+     "shaft_to_mm": 72.5,
+     "sleeve_od_mm": 48
+    },
+    {
+     "bearings": [
+      {
+       "centre_above_joint_mm": 15.0,
+       "designation": "6806",
+       "id_mm": 30,
+       "od_mm": 42,
+       "width_mm": 7
+      },
+      {
+       "centre_above_joint_mm": 65.0,
+       "designation": "6806",
+       "id_mm": 30,
+       "od_mm": 42,
+       "width_mm": 7
+      }
+     ],
+     "id": "B1-6806x2-s50",
+     "kind": "two_bearing_shaft",
+     "shaft_bore_mm": 20,
+     "shaft_from_mm": -25.0,
+     "shaft_od_mm": 30,
+     "shaft_to_mm": 71.5,
+     "sleeve_od_mm": 48
+    },
+    {
+     "centre_above_joint_mm": 0.0,
+     "designation": "CSXA020",
+     "housing_od_mm": 70.0,
+     "id": "B2-CSXA020",
+     "id_mm": 50.8,
+     "kind": "thin_ring",
+     "od_mm": 63.5,
+     "width_mm": 6.35
+    }
+   ],
+   "range_each_way_deg": 33.0
+  },
+  "T9/10": {
+   "axis_dir": [
+    -0.2542,
+    0.9671,
+    0.0127
+   ],
+   "axis_from": "line through the body centres of T10 and T9",
+   "axis_point_mm": [
+    4.5963,
+    1234.9764,
+    -0.2412
+   ],
+   "axis_uncertainty_deg": 3.0,
+   "axis_uncertainty_mm": 3.0,
+   "joint_plane_point_mm": [
+    4.7,
+    1235.0,
+    -0.8
+   ],
+   "options": [
+    {
+     "bearings": [
+      {
+       "centre_above_joint_mm": 15.0,
+       "designation": "6805",
+       "id_mm": 25,
+       "od_mm": 37,
+       "width_mm": 7
+      },
+      {
+       "centre_above_joint_mm": 65.0,
+       "designation": "6805",
+       "id_mm": 25,
+       "od_mm": 37,
+       "width_mm": 7
+      }
+     ],
+     "id": "B1-6805x2-s50",
+     "kind": "two_bearing_shaft",
+     "shaft_bore_mm": 15,
+     "shaft_from_mm": -25.0,
+     "shaft_od_mm": 25,
+     "shaft_to_mm": 71.5,
+     "sleeve_od_mm": 43
+    },
+    {
+     "bearings": [
+      {
+       "centre_above_joint_mm": 15.0,
+       "designation": "6905",
+       "id_mm": 25,
+       "od_mm": 42,
+       "width_mm": 9
+      },
+      {
+       "centre_above_joint_mm": 65.0,
+       "designation": "6905",
+       "id_mm": 25,
+       "od_mm": 42,
+       "width_mm": 9
+      }
+     ],
+     "id": "B1-6905x2-s50",
+     "kind": "two_bearing_shaft",
+     "shaft_bore_mm": 15,
+     "shaft_from_mm": -25.0,
+     "shaft_od_mm": 25,
+     "shaft_to_mm": 72.5,
+     "sleeve_od_mm": 48
+    },
+    {
+     "bearings": [
+      {
+       "centre_above_joint_mm": 15.0,
+       "designation": "6806",
+       "id_mm": 30,
+       "od_mm": 42,
+       "width_mm": 7
+      },
+      {
+       "centre_above_joint_mm": 65.0,
+       "designation": "6806",
+       "id_mm": 30,
+       "od_mm": 42,
+       "width_mm": 7
+      }
+     ],
+     "id": "B1-6806x2-s50",
+     "kind": "two_bearing_shaft",
+     "shaft_bore_mm": 20,
+     "shaft_from_mm": -25.0,
+     "shaft_od_mm": 30,
+     "shaft_to_mm": 71.5,
+     "sleeve_od_mm": 48
+    },
+    {
+     "centre_above_joint_mm": 0.0,
+     "designation": "CSXA020",
+     "housing_od_mm": 70.0,
+     "id": "B2-CSXA020",
+     "id_mm": 50.8,
+     "kind": "thin_ring",
+     "od_mm": 63.5,
+     "width_mm": 6.35
+    }
+   ],
+   "range_each_way_deg": 33.0
+  }
+ },
+ "made_by": "experiments/dg-007-spine-column-r3/package/scripts/twist_fit.py --make-provisional",
+ "notes": {
+  "axis": "[design] line through the vertebral body centres (voxel centroid of each body in front of the canal's front wall, 0.5 mm voxels) of the two vertebrae at the joint; axis_point where that line meets the disc mid-plane",
+  "bearings": "unsourced: ISO 15 dimension series 68 and 69 (6805 25x37x7, 6905 25x42x9, 6806 30x42x7) as recalled; CSXA020 50.8x63.5x6.35 from the ticket; positions 15 and 65 mm above the joint and sleeves = bearing OD + 6 mm [design] from the lead's brief; 6806 shaft bore 20 mm and sleeve 48 mm [design], same walls as the 6805/6905 sets",
+  "range": "33 deg each way: the ticket's round 2 figure for T1 to S1, all of it given to the joint [design, provisional]",
+  "uncertainty": "3 mm and 3 deg [design], the lead's default"
+ },
+ "recommended": {
+  "level": null,
+  "note": "provisional file: no recommendation; twist_fit ranks",
+  "option": null
+ },
+ "schema": "dg-007-twist-design/1",
+ "status": "provisional"
+}
