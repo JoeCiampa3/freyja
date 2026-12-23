@@ -59,6 +59,16 @@ Every control step while walking:
      Stop: when the command is zero at a step's decision, one more step lands beside the stance foot on the line, the plan
      ends between the feet, and at its touchdown the walk hands back to the standing controller.
 
+Faster than 0.7 m/s (M4). Each part is off without its own parameter, and the scenario's walk_overrides ({parameter: value}) holds
+what the whole controller uses while she walks only (wbc.Controller.act); standing and the catch steps never see it.
+  a. walk_command_lag_s: she walks that long behind the command, so that the plan knows the speeds ahead (v_in).
+  b. walk_miss_gain, walk_miss_max_m: the landing's prediction is corrected by what the last ones missed (learn).
+  c. walk_boost_gain, walk_boost_max: the planned steps lengthen while she is slower than a steady command (learn).
+  d. walk_late_gain: the foot's path is shortened by how late the last landings came (wbc_step.Stepper._learn_late).
+  e. walk_reach_m, walk_width_min_m: a walking step's own reach box.
+  f. walk_touchdown_from_swing: the touchdown rule's guard counts from the swing proper, not from the ball's lift.
+  g. walk_force_lean_w: the floor's push is shared between the feet along the legs (wbc.Controller._leg_lines).
+
 With a zero command the walker never starts and nothing in the controller changes.
 """
 from __future__ import annotations
@@ -127,14 +137,24 @@ class Walker:
         self.p = params
         self.dt = 1.0 / float(rate_hz)
         self.clip_reach = clip_reach
+        # M4: a walking step's reach box (clip_reach): the catch step's with walk_reach_m (0.45 m cut every step from 0.8 m/s on) and
+        # walk_width_min_m (0.15 m is the walk's own mean width, so every narrower step a sideways correction asked for was cut)
+        reach = float(params.get("walk_reach_m", params["step_reach_m"]))
+        self.reach_p = dict(params, step_reach_m=reach, step_reach_forward_m=max(reach, float(params["step_reach_forward_m"])),
+                            step_width_min_m=float(params.get("walk_width_min_m", params["step_width_min_m"])))
         self.active = False
         self.path = None                # (x, y, yaw) of the reference path
         self.start = None               # the stand point when the walk began (2,)
         self.t_start = None
         self.width = None               # the stance's width at the start (sole centres, across the heading)
         self.steps_taken = 0
+        self.miss, self.td_raw = 0.0, None           # learn(): what the landings' predictions miss (m); the last raw prediction
+        self.boost, self.last_td = 0.0, None         # learn(): the planned steps' extra length (a share); (t, capture point, speed)
         self.closing = False            # the step under way (or due) is the last one, beside the stance foot
         self.v = 0.0
+        # M4: the speeds asked for in the last walk_command_lag_s, oldest first: she walks that much behind the command, so that the
+        # plan knows the speeds ahead (v_in). Planned at the present speed while the command rose at 0.5 m/s2, each step came short
+        self.buf = [0.0] * int(round(float(params.get("walk_command_lag_s", 0.0)) * float(rate_hz)))
         self.delta0 = None              # the opening shift's offset of the measured capture point from the plan's (reference)
         self.trail_c = None             # the trailing foot's sole centre (2,) in the last double support (the plan's weight shift)
         self.ball_m = 0.0               # the sole's front edge ahead of its centre (the controller sets it from the model)
@@ -154,8 +174,11 @@ class Walker:
         standing controller's stand point."""
         cmd = tuple(float(c) for c in (command if command is not None else (0.0, 0.0, 0.0)))
         v = cmd[0]
+        self.buf.append(max(0.0, v))
+        v = self.buf.pop(0)
+        soon = v if not self.buf else self.v_soon()
         if not self.active:
-            if v > 0.0 and stepper.state == "stand":
+            if soon > 0.0 and stepper.state == "stand":
                 fwd = np.mean([np.asarray(sole[s][1])[:2, 0] for s in SIDES], axis=0)
                 yaw = math.atan2(fwd[1], fwd[0])
                 self.start = np.asarray(stand_xy, dtype=float)[:2].copy()
@@ -166,18 +189,18 @@ class Walker:
                 self.delta0 = None
             else:
                 return
-        self.v = max(0.0, v)
+        self.v = v
         x, y, yaw = self.path
         c, s = math.cos(yaw), math.sin(yaw)
         self.path = (x + (v * c - cmd[1] * s) * self.dt, y + (v * s + cmd[1] * c) * self.dt, yaw + cmd[2] * self.dt)
-        if self.steps_taken == 0 and self.v <= 0.0 and stepper.state == "stand":
+        if self.steps_taken == 0 and max(self.v, soon) <= 0.0 and stepper.state == "stand":
             self.active = False                        # the command went back to zero during the weight shift
 
     # -------------------------------------------------------------- footsteps
     def _footstep(self, after_xy, side, L):
         """The footstep of `side` L further along the line than the point after_xy, walk width / 2 to its side of the line."""
         P, f, n = self._frame()
-        u = float(np.dot(np.asarray(after_xy, dtype=float)[:2] - P, f)) + L
+        u = float(np.dot(np.asarray(after_xy, dtype=float)[:2] - P, f)) + L * (1.0 + self.boost)
         return P + u * f + LEFT_SIGN[side] * 0.5 * self.width * n
 
     @staticmethod
@@ -187,13 +210,24 @@ class Walker:
         u = 1.0 if D <= 1e-9 else min(1.0, max(0.0, 1.0 - rem / D))
         return a + u * (b - a)
 
-    def phases(self) -> tuple:
+    def v_soon(self) -> float:
+        """The speed asked for once a weight shift that began now were over (the walk starts by it)."""
+        return self.v_in(float(self.p["walk_start_shift_s"]))
+
+    def v_in(self, tau) -> float:
+        """The speed she will be asked for tau seconds from now, as far as the commands on their way tell."""
+        if not self.buf:
+            return self.v
+        i = int(round(float(tau) / self.dt)) - 1
+        return self.v if i < 0 else float(self.buf[min(i, len(self.buf) - 1)])
+
+    def phases(self, v=None) -> tuple:
         """(weight shift, unload, swing), s: the durations of a walking step's phases at the commanded speed, the one source of the
         walk's timing (M3 pass 3). The plan is built from them and the Stepper executes them (Stepper.unload_s and _swing_time ask
         here; a walking step lifts when its unload's time is over, wbc_step.Stepper.update). The double support of the human line
         is the weight shift plus the unload (walk_unload_s, the last part of it: the leaving foot's force ceiling falls to zero
         while the centre of pressure is already planned on the stance foot); the swing is the line's single support."""
-        T, T_ds, T_ss = step_timing(self.v, self.p)
+        T, T_ds, T_ss = step_timing(self.v if v is None else v, self.p)
         T_u = min(max(0.0, float(self.p["walk_unload_s"])), max(0.0, T_ds - float(self.p["walk_shift_min_s"])))
         return T_ds - T_u, T_u, T_ss
 
@@ -202,12 +236,12 @@ class Walker:
         walk_pushoff_from on (counted from 0; never the first, which lifts a flat foot)."""
         return bool(self.p["walk_pushoff"]) and self.steps_taken >= max(1, int(self.p["walk_pushoff_from"]))
 
-    def tip_s(self) -> float:
+    def tip_s(self, v=None) -> float:
         """The part of the double support, at its end, in which a pushing-off foot is on its toe's tip only (s): walk_tip_s, never
         so long that the weight shift before it is shorter than walk_shift_min_s; 0 without a push-off."""
         if not self.pushoff():
             return 0.0
-        return min(max(0.0, float(self.p["walk_tip_s"])), max(0.0, self.phases()[0] - float(self.p["walk_shift_min_s"])))
+        return min(max(0.0, float(self.p["walk_tip_s"])), max(0.0, self.phases(v)[0] - float(self.p["walk_shift_min_s"])))
 
     def unload_s(self):
         return self.phases()[1]
@@ -216,13 +250,13 @@ class Walker:
         """The Stepper's swing, s: the plan's single support, and the tip roll before it (the Stepper lifts the ball then)."""
         return self.phases()[2] + self.tip_s()
 
-    def _shift(self, a, b, rem) -> list:
+    def _shift(self, a, b, rem, v=None) -> list:
         """The plan's pieces of a weight shift from a (the trailing foot's ball) to b (the landed foot's centre) with rem seconds
         of it left. One piece, linear; with a tip roll two: the first ends when the ball lifts with walk_tip_share of the way still
         to go, the second takes the rest while the toe's tip still presses."""
-        T_r, T_u, _ = self.phases()
+        T_r, T_u, _ = self.phases(v)
         a, b = np.asarray(a, dtype=float)[:2], np.asarray(b, dtype=float)[:2]
-        tip = self.tip_s()
+        tip = self.tip_s(v)
         if tip <= 0.0:
             return [(self._along(a, b, T_r, rem), b, rem)]
         T1 = T_r - tip + T_u                               # the touchdown to the ball's lift
@@ -246,17 +280,23 @@ class Walker:
         """_plan's tail: after the pieces `segs` that end at the touchdown of `side` on nxt (the stance foot r0), `more` footsteps
         further along the line, each with its double support's weight shift (from the trailing foot's ball, _trail) and its single
         support (the unload and the swing: the foot's centre); a stopping plan ends between its last two feet."""
-        T_r, T_u, T_ss = self.phases()
-        L = self.v * (T_r + T_u + T_ss)
         i_td = len(segs) - 1
         feet = [np.asarray(r0, dtype=float)[:2], np.asarray(nxt, dtype=float)[:2]]
+        tau = sum(float(q[2]) for q in segs)               # now to the touchdown on nxt
+        vs = []
         for _ in range(more):
-            side = _other(side)
-            feet.append(self._footstep(feet[-1], side, 0.0 if (self.v <= 0.0) else L))
+            side, v = _other(side), self.v_in(tau)
+            T = sum(self.phases(v))
+            tau += T
+            vs.append(v)
+            feet.append(self._footstep(feet[-1], side, 0.0 if (self.v <= 0.0) else self.v_in(tau) * T))
+        vs.append(self.v_in(tau))
         for k in range(1, len(feet)):
-            segs.extend(self._shift(self._trail(feet[k - 1], feet[k]), feet[k], T_r))
+            T_r, T_u, T_ss = self.phases(vs[k - 1])
+            segs.extend(self._shift(self._trail(feet[k - 1], feet[k]), feet[k], T_r, vs[k - 1]))
             if k < len(feet) - 1:
                 segs.append((feet[k], feet[k], T_u + T_ss))
+        T_r = self.phases()[0]
         if stopping:
             end = 0.5 * (feet[-2] + feet[-1])
             segs.append((feet[-1], end, T_r))
@@ -270,7 +310,7 @@ class Walker:
         (_trail) to the landed foot's centre, the landed foot held through the unload and the swing, then the footsteps ahead. One
         computation for the plan after a touchdown (_plan) and for the landing spot before it (start_after_touchdown)."""
         T_r, T_u, T_ss = self.phases()
-        L = self.v * (T_r + T_u + T_ss)
+        L = self.v_in(rem + T_u + T_ss) * (T_r + T_u + T_ss)
         lead = np.asarray(lead, dtype=float)[:2]
         stop = self.v <= 0.0
         segs = self._shift(self._trail(trail, lead), lead, rem) + [(lead, lead, T_u + T_ss)]
@@ -299,6 +339,7 @@ class Walker:
                 trail = self.trail_c if self.trail_c is not None else centres[swing]
                 return self._after_touchdown(centres[stance], stance, trail, T_r - (t - stepper.t_touchdown))
             r0 = centres[stance]
+            L = self.v_in(stepper._remaining_s(t)) * (T_r + T_u + T_ss)
             nxt = self._footstep(r0, swing, 0.0 if self.closing else L)
             more = 0 if self.closing else (1 if self.v <= 0.0 else n_prev - 1)
             return self._ahead([(r0, r0, stepper._remaining_s(t))], r0, nxt, swing, more, self.closing or self.v <= 0.0)
@@ -309,6 +350,7 @@ class Walker:
             rem = max(0.0, D - (t - self.t_start))
             segs = [(self._along(self.start, r0, D, rem), r0, rem), (r0, r0, T_u + T_ss)]
             side = _other(stance)
+            L = self.v_in(rem + T_u + T_ss) * (T_r + T_u + T_ss)
             return self._ahead(segs, r0, self._footstep(r0, side, L), side, n_prev - 1, self.closing or self.v <= 0.0)
         stance = stepper.landed
         self.trail_c = np.asarray(centres[_other(stance)], dtype=float)[:2].copy()
@@ -334,6 +376,23 @@ class Walker:
         self.last = {"xi_ref": xi, "xi_ref_vel": vel, "p_ref": p_now, "next": nxt}
         return xi, vel
 
+    def learn(self, t, xi):
+        """M4, at a walking step's touchdown with the capture point xi. (a) walk_miss_gain of what the landing's prediction missed
+        along the heading goes into the next predictions (miss, held to walk_miss_max_m): at 1.1 m/s they ran 45 mm ahead of her,
+        each foot landed that much too far forward and she walked 14 % slow. (b) At a steady command walk_boost_gain of what the
+        last step was slower than it lengthens the planned steps (boost, a share, held to -0.1 .. walk_boost_max)."""
+        _, f, _ = self._frame()
+        x = float(np.dot(np.asarray(xi, dtype=float)[:2], f))
+        g = float(self.p.get("walk_miss_gain", 0.0))
+        if g > 0.0 and self.td_raw is not None:
+            cap = float(self.p["walk_miss_max_m"])
+            self.miss = min(max(self.miss + g * (x - float(np.dot(self.td_raw, f)) - self.miss), -cap), cap)
+        g = float(self.p.get("walk_boost_gain", 0.0))
+        old, self.last_td = self.last_td, (float(t), x, self.v)
+        if g > 0.0 and old is not None and self.v > 0.0 and old[2] == self.v == self.v_soon():
+            got = (x - old[1]) / max(float(t) - old[0], 1e-3)
+            self.boost = min(max(self.boost + g * (1.0 - got / self.v), -0.1), float(self.p["walk_boost_max"]))
+
     def landing(self, t, stepper, xi, w, centres, stance_R2, spin=None) -> np.ndarray:
         """The swing foot's landing spot (sole centre, world xy): module docstring, items 5 and 5c, clipped to the Stepper's reach
         box. spin: what the body's angular momentum adds to the capture point (2,), or None (nothing)."""
@@ -353,6 +412,8 @@ class Walker:
         e_td = law_carried_error(float(np.dot(now - xi_ref, f)), w, T_rem, float(self.p["dcm_gain_per_s"]),
                                  float(self.ball_m) - float(self.p["dcm_cop_margin_m"]))
         xi_td = xi_td + (float(np.dot(xi_td_plan - xi_td, f)) + e_td) * f
+        self.td_raw = xi_td.copy()
+        xi_td = xi_td + self.miss * f
         law = str(self.p.get("walk_landing", "mixed"))
         if self.closing or self.v <= 0.0 or law == "consistent":
             # the last step: the plan's own offset (its capture point ends between the feet side by side)
@@ -395,7 +456,7 @@ class Walker:
             _, f, n = self._frame()
             spot = xi_td - (self.v * T / (E - 1.0)) * f + float(np.dot(nxt - xi_td_plan, n)) * n
         local = stance_R2.T @ (spot - r0)
-        spot = r0 + stance_R2 @ self.clip_reach(local, stepper.swing, self.p)
+        spot = r0 + stance_R2 @ self.clip_reach(local, stepper.swing, self.reach_p)
         self.last.update({"xi_td": xi_td, "xi_td_plan": xi_td_plan, "landing": spot})
         return spot
 

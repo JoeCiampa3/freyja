@@ -116,6 +116,10 @@ class Controller:
     def __init__(self, model, params):
         p = dict(params)
         self.p = p
+        # M4: what a walk changes (walk_overrides); standing and the catch steps keep the scenario's own values
+        self.p_stand, self.p_walk = p, {**p, **dict(p.get("walk_overrides") or {})}
+        # which of the two is in use, changed only when she starts or stops walking
+        self._walk_set = False
         self.dt = float(p["dt"])
         self.rate_hz = float(p["rate_hz"])
         self.robot = r = wbc_model.Robot(model, p["actuated"])
@@ -132,7 +136,7 @@ class Controller:
         self.balance = wbc_balance.DCMBalance(p, r.g)
         self.stepper = wbc_step.Stepper(p, wbc_balance.convex_hull, wbc_balance.clip_to_polygon)
         # M3 pass 1: the walk's planner (wbc_walk.py); it starts only on a forward speed command
-        self.walker = wbc_walk.Walker(p, self.rate_hz, wbc_step.clip_reach)
+        self.walker = wbc_walk.Walker(self.p_walk, self.rate_hz, wbc_step.clip_reach)
         self.stepper.planner = self.walker
         self._sagittal_leg = np.array([_base(n) in ("hip_fe", "knee", "ankle_pdflex") for n in r.hinge_names])
         self.leg = {s: np.array([_base(n) in LEG and n.endswith("_" + s) for n in r.actuated]) for s in SIDES}
@@ -769,6 +773,9 @@ class Controller:
     # ---------------------------------------------------------------- one control step
     def act(self, obs) -> np.ndarray:
         t0 = time.perf_counter()
+        if self.stepper.walking() != self._walk_set:
+            self._walk_set = not self._walk_set
+            self.p = self.stepper.p = self.p_walk if self._walk_set else self.p_stand
         r, p = self.robot, self.p
         t = float(obs["t"])
         self.t = t
@@ -1229,7 +1236,7 @@ class Controller:
         ts = time.perf_counter()
         res = self._solve(Jc, [(J, b, wt) for _, J, b, wt in tasks], foot_eq, sup_pts, fz_scale, self._range_bounds(self._landing_knee(t, push)),
                           min_load, max_load, fz_min_scale=fz_min_scale, passive_acc=self._passive_acc(),
-                          mu_scale=mu_scale, reg_t=self._friction_reg())
+                          mu_scale=mu_scale, reg_t=self._friction_reg(), lean=self._leg_lines(all_pts))
         self.solve_s.append(time.perf_counter() - ts)
         self.planned = [*self.planned, np.array(res["qdd"], dtype=float)][-self.n_ahead:] if self.n_ahead else []    # as long as the delay
         tau = np.clip(res["tau"][r.act_dofs], -self.tau_max, self.tau_max)
@@ -1311,14 +1318,31 @@ class Controller:
         u = min((u for u, d in zip(us, depth) if d >= best - 1e-9), key=lambda u: abs(u - 0.5))
         return a + u * (b - a)
 
+    def _leg_lines(self, pts):
+        """M4: while she walks with walk_force_lean_w > 0, per foot (that weight, the slope (fore-aft, sideways) per metre of height
+        of the line from the foot's planned centre of pressure to its hip): the QP then shares the floor's push between the two
+        feet along the legs. With the tangential forces only kept small (friction_use_reg, reg_force) the two hips worked against
+        each other after every touchdown, 200 to 260 N m each way at 0.9 m/s. pts: (n_points, 3). -> [(w, (2,)), ...] or None."""
+        w = float(self.p.get("walk_force_lean_w", 0.0))
+        if w <= 0.0 or not self.stepper.walking() or "res" not in self.last:
+            return None
+        r, out = self.robot, []
+        for i, side in enumerate(SIDES):
+            f, q = self.last["res"]["f"][4 * i:4 * i + 4, 2], pts[4 * i:4 * i + 4]
+            cop = (f @ q) / f.sum() if f.sum() > float(self.p["step_touchdown_n"]) else q.mean(axis=0)
+            d = r.body_pos(r.body[f"thigh_{side}"]) - cop
+            out.append((w, d[:2] / d[2]))
+        return out
+
     def _friction_reg(self):
         """M2 session 3 pass 9 (kept in pass 10): per contact point, the QP's extra weight on its tangential force: friction_use_reg
-        over its foot's last planned share of her weight (at least 0.05), so that a light foot is asked for little friction. The plan
+        over its foot's last planned share of her weight (at least 0.05), so that a light foot is asked for little friction (not where
+        _leg_lines gives the forces their direction). The plan
         squeezed the feet against each other in a split stance (0.15 of her weight forward on the light rear foot rolling on its
         ball, the opposite on the front one) at 0.5 to 0.8 of the floor's friction there, and the foot crept 10 to 15 mm over 6 s
         (push-000-1p00 seeds 1 and 2). -> (n_points,) or None."""
         c = float(self.p.get("friction_use_reg", 0.0))
-        if c <= 0.0 or "res" not in self.last:
+        if c <= 0.0 or "res" not in self.last or (self.stepper.walking() and float(self.p.get("walk_force_lean_w", 0.0)) > 0.0):
             return None
         r = self.robot
         out = np.zeros(self.n_points)
