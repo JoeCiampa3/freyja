@@ -34,3 +34,10 @@ Daedalus's attempt log. Athena never reads it.
 
 ## P3 round 2 (from 21:00Z)
 - claims.md rewritten as round 2 (C1 to C25 corrected, C26 to C31 new); fig_layout.py moved to the new keys; layout.png redrawn and looked at.
+- Athena round 2 (Sonnet, 54 min): 21 upheld, 6 weakened, 4 refuted (C5, C15, C24, C31). All accepted (responses/response-2.md).
+- My mistakes it caught: the baseline screened at one drum while my own layouts had a free ratio; the screw ledger run at one pulley radius; the upper-arm miss taken against the whole joint-to-elbow length; the 0.70 efficiency row left out for the small motor; yaw's 24 V rating not stated.
+- `closures.py` written for those checks (about 11 min). It also runs a test I should have run in P2: a motor beside the fall reservation instead of in it. Result: a place behind the shoulder, 4.0 mm short for the AKE60-8 today, +0.1 mm with the ribs in 15 mm; it moves by about 9 mm the wrong way if the joint centre is at the body mesh's shoulder.
+- From round 2's answer on, the session runs on Opus 5.6 (P1 to the round 2 package ran on Fable).
+
+## P3 round 3 (from 22:30Z)
+- claims.md corrected as round 3 (C32 new); picture 3 of layout.png now shows the place behind the shoulder.

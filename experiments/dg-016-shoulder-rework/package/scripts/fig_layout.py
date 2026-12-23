@@ -29,6 +29,8 @@ from matplotlib.patches import Polygon  # noqa: E402
 
 OUT = HERE.parent / "figures" / "layout.png"
 DATA = HERE.parent / "data" / "layout.json"
+CLOSURES = HERE.parent / "data" / "closures.json"
+SMALL = {"id": "cubemars-ake60-8-kv80", "od": 69.0, "L": 25.0}
 C_PITCH, C_ROLL, C_FALL, C_RIB, C_BALL, C_BAD = "#d1800b", "#2a7f62", "#7a3fa0", "#b0402c", "#1f6fb2", "#c0392b"
 
 
@@ -82,6 +84,10 @@ def main():
         cases.append(dict(title=head + "\n(side-fall travel left for the joint: %.0f mm of today's 45)" % (row["fall"]["chest_fixed_pitch_motor_mm"] or 0.0), relief=float(key),
                           pitch=(np.array(pa["centre_mm"], float), np.array(pa["axis_vector"], float), pa["margin_mm"]),
                           roll=(np.array(ra["centre_mm"], float), np.array(ra["axis_vector"], float), ra["margin_mm"]), paths=False, fall=row["fall"]["chest_fixed_pitch_motor_mm"] or 0.0))
+    clos = json.loads(CLOSURES.read_text())["outside_the_ribs"][SMALL["id"]]["15"]["clear_of_the_fall_reservation"]
+    cases[2] = dict(title="3. Behind the shoulder, beside the fall path: a smaller motor (69 mm)\nfits only with the ribs moved in 15 mm (today %.1f mm short);\nthe joint keeps its full side-fall travel" % -json.loads(CLOSURES.read_text())["outside_the_ribs"][SMALL["id"]]["0"]["clear_of_the_fall_reservation"]["margin_mm"],
+                    relief=15.0, pitch=(np.array(clos["centre_mm"], float), np.array(clos["axis_vector"], float), clos["margin_mm"]), roll=None, paths=False, fall=clos["fall_travel_mm"] or 80.0,
+                    size=(SMALL["od"], SMALL["L"]), label="one motor", sight=True)
     fig, axs = plt.subplots(2, 3, figsize=(21, 13.5))
     for j, case in enumerate(cases):
         for i, (name, o, e1, e2, xl, yl, r2) in enumerate(views):
@@ -97,8 +103,11 @@ def main():
                 ax.plot(*uv(np.array([idler, s.sjc])).T, ":", color=C_ROLL, lw=2.5, zorder=3)
                 ax.plot(*uv(idler).T, "s", color=C_ROLL, ms=8, zorder=4)
                 hull_patch(ax, uv(s.cylinder_points(s.sjc, s.u1, d["constants"]["BALL_RING"]["pitch_ring_radius_mm"], 5.0, step=2.0)), facecolor="none", edgecolor=C_PITCH, lw=2)
-            motor(ax, uv, s, *case["pitch"][:2], od, L, case["pitch"][2], C_PITCH, "pitch")
-            motor(ax, uv, s, *case["roll"][:2], od, L, case["roll"][2], C_ROLL, "roll")
+            if case.get("sight"):
+                ax.plot(*uv(np.array([case["pitch"][0], s.sjc])).T, "--", color=C_PITCH, lw=2.5, zorder=3)
+            motor(ax, uv, s, *case["pitch"][:2], *case.get("size", (od, L)), case["pitch"][2], C_PITCH, case.get("label", "pitch"))
+            if case["roll"] is not None:
+                motor(ax, uv, s, *case["roll"][:2], od, L, case["roll"][2], C_ROLL, "roll")
             ax.plot(*uv(s.sjc).T, "o", color=C_BALL, ms=6, zorder=5)
             p0 = s.sjc - s.R_B * s.uc
             if case["fall"] > 0.5:
@@ -118,7 +127,7 @@ def main():
                plt.Line2D([], [], color=C_FALL, lw=3, label="side-fall travel left for the joint (arrow; a cross means none)"),
                plt.Rectangle((0, 0), 1, 1, facecolor=C_BAD, alpha=0.4, hatch="//", edgecolor=C_BAD, label="motor that does not fit (number: how far into a limit)")]
     fig.legend(handles=handles, loc="lower center", ncol=3, fontsize=11, frameon=False)
-    fig.suptitle("Right shoulder, one motor type for both axes (87 mm across, 32 mm thick, 570 g). Numbers on a motor: room to spare with its mounts (+) or how far it is into a limit (-).\n"
+    fig.suptitle("Right shoulder. Pictures 1 and 2: the 87 mm, 570 g motor for both axes. Picture 3: the 69 mm, 260 g motor. Numbers on a motor: room to spare with its mounts (+) or how far it is into a limit (-).\n"
                  "Top row from the front, bottom row from above. Parts are drawn in projection onto each slice.", fontsize=13)
     fig.tight_layout(rect=(0, 0.06, 1, 0.94))
     OUT.parent.mkdir(parents=True, exist_ok=True)
