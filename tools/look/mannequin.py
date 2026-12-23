@@ -1,5 +1,6 @@
-"""The shape look: the figure as a jointed mannequin, one smooth solid per model body with ball joints between them (memo 142b). Every solid is a
-loft through the outlines of Freyja's own sculpt, so the proportions are hers; each moves rigidly with its body, so nothing stretches or pinches.
+"""The shape look: the figure as a jointed mannequin, one smooth solid per model body with ball joints between them (memos 142b, 142c). Every solid is a
+loft through the outlines of Freyja's own sculpt, so the proportions are hers; each moves rigidly with its body, so nothing stretches or pinches. Only the waist and the
+shoes' toes bend.
 Imports no mujoco."""
 from __future__ import annotations
 
@@ -113,11 +114,14 @@ def build(style, detail=1) -> list:
     trunk = np.c_[trunk[:, 0], np.clip(trunk[:, 1], -wide, wide), trunk[:, 2]]
     h = np.linspace(-0.040, 0.040, 21)                                                             # the shoulder girdle: a bar from shoulder to shoulder
     e, a = np.sqrt(style["girdle_m"] ** 2 - h ** 2), np.linspace(0, 2 * np.pi, 24, endpoint=False)[:, None]
-    bar = np.stack([sj[0] + e * np.cos(a), 0.158 + e * np.sin(a), sj[2] + h + 0 * a], -1).reshape(-1, 3)
+    bar = np.stack([sj[0] + e * np.cos(a), style["collar_y_m"] - 0.034 + e * np.sin(a), sj[2] + h + 0 * a], -1).reshape(-1, 3)
     yoke = np.vstack([trunk, bar, bar * [1, -1, 1]])
     add("shell", "thorax", loft(yoke, cj + 0.026, tj + 0.018, (0.030, 0.040), along=0.022, around=0.05, power=2.2, reach=(tj + 0.02, cj + 0.010)))
     add("shell", "pelvis", loft(trunk, lsj + 0.040, 0.800, (0.026, 0.090), along=0.012, power=2.2, reach=(0.86, lsj + 0.04)))
-    add("shell", "abdomen", loft(trunk, tj + 0.070, lsj - 0.010, (0.05, 0.05), inset=0.007, along=0.022, power=2.2))
+    waist = loft(trunk, tj + 0.070, lsj - 0.010, (0.05, 0.05), inset=0.007, along=0.022, power=2.2)
+    low, high = (geom.smoothstep(waist[0][:, 2], *z)[:, None] for z in ((lsj, lsj + 0.080), (tj - 0.050, tj + 0.030)))
+    n = len(low)                                                                                   # the waist is the one soft piece: its ends stay with the pelvis and the chest
+    add("shell", (1 - low) * rigid(n, B, "pelvis") + low * (1 - high) * rigid(n, B, "abdomen") + low * high * rigid(n, B, "thorax"), waist)
     hn = V[(weight("head_and_neck") > 0.5) & (V[:, 0] < 0.03)]
     add("shell", "head_and_neck", loft(hn, 1.535, cj - 0.020, (0.02, 0.02), inset=0.003, reach=(1.455, 1.480), along=0.008))
     add("shell", "head_and_neck", head_solid(V[(weight("head_and_neck") > 0.9) & (V[:, 2] > 1.478)], np.array([0.0, 0.0, 1.585])))
@@ -132,8 +136,11 @@ def build(style, detail=1) -> list:
         add("joint", f"foot_{s}", ball(ankle + [-0.006, 0, 0.004], style["ankle_m"]))
         sh, el, wr = (J(f"{b}_{s}") for b in ("upper_arm", "forearm", "hand"))
         A = V[(arms > 0.6) & side[s]]
+        out_y = np.sign(sh[1])
+        q = style["collar_m"]                                                                      # the dark ring between the chest and the shoulder cap
+        add("joint", "thorax", ball([sh[0], out_y * style["collar_y_m"], sh[2]], [q, 0.35 * q, q]))
         r = style["shoulder_m"]
-        c = sh - [0, 0.004 * np.sign(sh[1]), 0]                                                    # the shoulder cap: a ball that runs down into the arm
+        c = sh - [0, 0.004 * out_y, 0]                                                    # the shoulder cap: a ball that runs down into the arm
         ring = ball((0, 0, 0), 1.0, 2, 40)[0][40:80] * [1, 0.95, 0]
         cap = np.vstack([c + ring * np.interp(h, [-0.115, -0.045, 0], [0.75 * r, 0.96 * r, r]) + [0, 0, h] for h in np.arange(-0.115, 0.02, 0.004)])
         U = np.vstack([A[A[:, 2] < sh[2] - 0.125], cap])
@@ -145,7 +152,7 @@ def build(style, detail=1) -> list:
     for kind, solids in out.items():
         n, vs, fs, ws = 0, [], [], []
         for b, v, f in solids:
-            vs.append(v), fs.append(f + n), ws.append(rigid(len(v), B, b))
+            vs.append(v), fs.append(f + n), ws.append(rigid(len(v), B, b) if isinstance(b, str) else b)
             n += len(v)
         parts.append(Part(kind, np.vstack(vs), geom.triangles(np.vstack(fs)), np.vstack(ws), rgba=(*style[f"{kind}_rgb"], 1), specular=style[f"{kind}_specular"], shininess=0.45))
     # hands: the sculpt's own, evened out
