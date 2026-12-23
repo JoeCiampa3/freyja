@@ -10,7 +10,7 @@ spinous processes fit as separate printed tips.
 
 | | Version 2 | Version 3 | Reference |
 |---|---|---|---|
-| Nearest to the back skin | 11.1 mm outside | 5.4 mm inside (L4's tip) | L4's bone tip 8.8 mm inside; bar 5 |
+| Nearest to the back skin | 11.1 mm outside | 5.4 mm inside (L4's tip) | fitted bone tips: L3 5.2 mm inside, L4 8.8 |
 | Cable levers back / front / side | 48.8 / 27.8 / 31.3 mm | 41.2 / 20.2 / 29.3 mm | memo 144, 12 mm option |
 | Stops, forward / side | 12.75 / 4.31 deg | 12.75 / 4.31 deg | 12.74 / 4.30 |
 | Forward stop when fully side-bent | 11.74 deg | 11.97 deg | |
@@ -21,7 +21,7 @@ Findings that need Joe:
 
 1. **The second side cable fits at L4/5, and it needs its own tilting arm on each side.** The two cables sit 13 mm apart, fore and aft of the pivot, so
    forward bend slackens the front one and tightens the back one by 1.4 mm each at this level. Over the column's 57 deg of forward bend that is 6.5 mm each. An
-   arm whose ends are 6.5 mm from its centre would have to stand almost on end; one with 13 mm ends tilts 30 deg. Back and front pairs already
+   arm whose ends are 6.5 mm from its centre would have to stand almost on end; one with 13 mm ends tilts 30 deg (not drawn, and room for it is not checked). Back and front pairs already
    needed arms for side bend, so the count goes from two arms to four.
 2. **It is only shown for L4/5.** At T9/10 the side cables sit about 20 mm out instead of 29, where memo 144 already found no room for four M3 screws. Not checked.
 3. **The pivot plates change shape.** Memo 144's option puts the cable bushes in ears of the metal plates, so the dome plate and the cup plate carry the
