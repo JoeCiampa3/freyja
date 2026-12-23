@@ -339,6 +339,35 @@ def finish(ranges, name=NAME):
     return {**out, "document": doc.name, "timeline": design.timeline.count, "unhealthy": bad[:40], "unhealthy_count": len(bad)}
 
 
+def add_meshes(meshes, name=NAME):
+    """Reference meshes (OBJ, mm, bench frame) in one fixed group: [{name, path, rgb, opacity}]."""
+    doc, design = _mine(name)
+    occ = design.rootComponent.occurrences.addNewComponent(C.Matrix3D.create())
+    occ.component.name = "Body (reference only)"
+    occ.isGrounded = True
+    rows = []
+    for m in meshes:
+        comp = occ.component.occurrences.addNewComponent(C.Matrix3D.create()).component
+        comp.name, row = m["name"], {"name": m["name"]}
+        base = comp.features.baseFeatures.add()
+        base.startEdit()
+        try:
+            comp.meshBodies.add(m["path"], F.MeshUnits.MillimeterMeshUnit, base)
+        except Exception as e:                                          # noqa: BLE001
+            row["error"] = str(e)[-300:]
+        finally:
+            base.finishEdit()
+        try:
+            for b in comp.meshBodies:
+                b.name, b.appearance, b.opacity = m["name"], _colour(design, m["rgb"]), m["opacity"]
+                lo, hi = b.boundingBox.minPoint, b.boundingBox.maxPoint
+                row["bounds_mm"] = [[round(c * 10, 1) for c in (p.x, p.y, p.z)] for p in (lo, hi)]
+        except Exception as e:                                          # noqa: BLE001
+            row["look_error"] = str(e)[-200:]
+        rows.append(row)
+    return {"document": doc.name, "rows": rows}
+
+
 def picture(path, eye, target, width=1600, height=1200, name=NAME):
     """One view of the model, saved as a PNG."""
     _mine(name)

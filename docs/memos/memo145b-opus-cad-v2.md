@@ -76,3 +76,32 @@ Found while answering Joe's question about the unequal back and front levers (`l
 ## Tolerances chosen
 
 1.5 d is the low end of the usual rule Joe named. The 2 mm wall and 1 % share were set before version 2 was built: about five 0.4 mm print lines, with room for edges and screw tips. The 0.3 deg strap allowance is record 0056's stop tolerance. None was changed to pass.
+
+## Addendum: version 2 in the body mesh, and what it buys beyond phase A (2026-12-23)
+
+`body_fit.py` moves the body mesh and the fitted bones into the bench frame with the layout's own transform and measures the 113 parts that belong
+in a body (fixture, phase A tie, cable ends and adjusters left out). Results in `body_fit.json`; picture in `memo145-assets/body-fit.png`.
+Geometry only, neutral pose, surface sampled about every 2 mm.
+
+- **L4 comes out through the back skin by up to 11.1 mm** (frame plate back edge, x -74.5 against skin at about -63). The printed stub is 9.6 mm
+  out, the forward strap pads 6.9, the stop fin 6.0. L5's stub is 0.7 mm out and its frame plate 0.7 mm inside.
+- The fitted bone tips are 8.8 mm (L4) and 14.4 mm (L5) under the skin, at x -59.2 and -60.8; L3's is 5.2 mm. So L4 reaches 15 mm further back
+  than its bone. I set the plate and strap positions without checking the skin: my mistake.
+- With 5 mm of cover L4's back edge has to come in about 16 mm. The forward straps then sit near x -51 instead of -64, which raises their load by about
+  a quarter for the same stop moment (load goes as 1 / lever).
+- Sideways there is no skin problem, but the ears stand up to 34 mm outside the bone (side straps at z +/-46), room the spine allowance does not have.
+- L4's forward strap ends stand up into the space of L3's spinous process, so this strap layout does not stack from level to level.
+
+Reuse for the cable phases of record 0056 (unchanged):
+
+| Needed for | Parts |
+|---|---|
+| A and later | dome plate, cup, cup plate, tubes, base, riser, lever, weights, indicator |
+| A only | centre tie, its springs and seats |
+| B and C, positions not settled (memo 144) | frame plates, printed vertebrae, bushes, cables, terminals |
+| B3 (stops) and C1 (wear), not designed | the two hand shafts; a motor for C1 |
+
+B1, B2, B4 and B5 can run on fixed adjusters inside the small angle found above; B3 and C1 cannot.
+
+One correction to my wheel idea: a wheel that fits between the two cables of a pair is at most 18 to 26 mm across, against the 100 mm (50 mm bend
+radius) the spine spec asks of a 4 mm cable. A short pivoting arm with the cable ends pinned to it does the same job without bending the cable. Not sized.
