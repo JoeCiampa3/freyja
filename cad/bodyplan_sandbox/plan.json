@@ -1,0 +1,3506 @@
+{
+ "schema": "bodyplan-sandbox/1",
+ "generated_by": "cad/bodyplan_sandbox/make_plan.py; do not edit, rerun",
+ "harmonia_commit": "cb4952cd90bb",
+ "frame": "CAD workbench, mm: x forward, y up, z to Freyja's right, the body mesh's posture",
+ "rgb": {
+  "motor": [
+   60,
+   110,
+   190
+  ],
+  "drive": [
+   40,
+   160,
+   160
+  ],
+  "board": [
+   70,
+   160,
+   80
+  ],
+  "electronics": [
+   225,
+   130,
+   40
+  ],
+  "battery": [
+   235,
+   200,
+   50
+  ],
+  "computer": [
+   140,
+   90,
+   180
+  ],
+  "keep": [
+   215,
+   60,
+   60
+  ],
+  "bone": [
+   232,
+   226,
+   206
+  ],
+  "skin": [
+   222,
+   178,
+   152
+  ],
+  "spine": [
+   120,
+   200,
+   235
+  ],
+  "tube": [
+   150,
+   150,
+   155
+  ],
+  "joint": [
+   20,
+   20,
+   20
+  ]
+ },
+ "parts": [
+  {
+   "group": "Chest",
+   "kind": "motor",
+   "name": "Shoulder pitch motor AK10-9, dia 98 x 61.7",
+   "count": 2,
+   "solids": [
+    {
+     "type": "cylinder",
+     "diameter": 98,
+     "length": 61.7
+    }
+   ],
+   "confidence": "known",
+   "source": "catalog/actuators/cubemars-ak10-9-v3-kv60.md",
+   "tenant": "pitch-motor",
+   "at": [
+    [
+     0.0,
+     1701.0,
+     -799.0
+    ],
+    [
+     0.0,
+     1701.0,
+     -922.0
+    ]
+   ],
+   "R": [
+    [
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "group": "Chest",
+   "kind": "motor",
+   "name": "Shoulder roll motor AK60-39, dia 79 x 67",
+   "count": 2,
+   "solids": [
+    {
+     "type": "cylinder",
+     "diameter": 79,
+     "length": 67
+    }
+   ],
+   "confidence": "known",
+   "source": "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe); maker's figures",
+   "tenant": "roll-motor",
+   "at": [
+    [
+     0.0,
+     1710.5,
+     -1035.5
+    ],
+    [
+     0.0,
+     1710.5,
+     -1139.5
+    ]
+   ],
+   "R": [
+    [
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "group": "Chest",
+   "kind": "motor",
+   "name": "Neck motor AK45-36, dia 55 x 56.5",
+   "count": 3,
+   "solids": [
+    {
+     "type": "cylinder",
+     "diameter": 55,
+     "length": 56.5
+    }
+   ],
+   "confidence": "known",
+   "source": "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe); maker's figures",
+   "tenant": "neck-motor",
+   "at": [
+    [
+     0.0,
+     1722.5,
+     -1231.5
+    ],
+    [
+     0.0,
+     1722.5,
+     -1311.5
+    ],
+    [
+     0.0,
+     1722.5,
+     -1391.5
+    ]
+   ],
+   "R": [
+    [
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "group": "Chest",
+   "kind": "motor",
+   "name": "Spine twist motor AK60-39, dia 79 x 67",
+   "count": 1,
+   "solids": [
+    {
+     "type": "cylinder",
+     "diameter": 79,
+     "length": 67
+    }
+   ],
+   "confidence": "known",
+   "source": "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe); maker's figures",
+   "tenant": "twist-motor",
+   "at": [
+    [
+     0.0,
+     1710.5,
+     -1483.5
+    ]
+   ],
+   "R": [
+    [
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "group": "Chest",
+   "kind": "battery",
+   "name": "Battery pack 7 cells in a row, 162.9 x 27.6 x 86 ~est shape",
+   "count": 4,
+   "solids": [
+    {
+     "type": "box",
+     "size": [
+      162.9,
+      27.6,
+      86
+     ]
+    }
+   ],
+   "confidence": "volume only",
+   "source": "39 P50B cells (21.55 x 70.15 mm, 71 g) as three 13-cell strings, each in two packs of 6 and 7; every pack sized for 7: 1 mm webs, 3 mm walls, 5 mm at the cell ends, a sixth of the 130 x 65 x 15 mm BMS (0.021 l); mass 18 % over the cells, plus the BMS share (estimate)",
+   "tenant": "small-pack",
+   "at": [
+    [
+     0.0,
+     1707.0,
+     -1629.5
+    ],
+    [
+     0.0,
+     1707.0,
+     -1817.3
+    ],
+    [
+     0.0,
+     1584.0,
+     -831.5
+    ],
+    [
+     0.0,
+     1584.0,
+     -1019.4
+    ]
+   ],
+   "R": [
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "group": "Chest",
+   "kind": "computer",
+   "name": "Computer Jetson T5000 on carrier, 125 x 104.6 x 45 ~est",
+   "count": 1,
+   "solids": [
+    {
+     "type": "box",
+     "size": [
+      125.0,
+      104.6,
+      45.0
+     ]
+    }
+   ],
+   "confidence": "estimate",
+   "source": "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe): 125 x 104.6 x 45 mm",
+   "tenant": "computer",
+   "at": [
+    [
+     0.0,
+     1574.7,
+     -1188.3
+    ]
+   ],
+   "R": [
+    [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "group": "Chest",
+   "kind": "computer",
+   "name": "Computer heat sink and fan, 120 x 100 x 44.2 ~est shape",
+   "count": 1,
+   "solids": [
+    {
+     "type": "box",
+     "size": [
+      120,
+      100,
+      44.2
+     ]
+    }
+   ],
+   "confidence": "volume only",
+   "source": "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe)",
+   "tenant": "computer-cooling",
+   "at": [
+    [
+     0.0,
+     1577.0,
+     -1335.8
+    ]
+   ],
+   "R": [
+    [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "group": "Belly",
+   "kind": "electronics",
+   "name": "Switch box, 124 x 90 x 51.2 ~est shape",
+   "count": 1,
+   "solids": [
+    {
+     "type": "box",
+     "size": [
+      124,
+      90,
+      51.2
+     ]
+    }
+   ],
+   "confidence": "volume only",
+   "source": "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe): 0.497 l of parts, 15 % for the box and its wiring (memo 148)",
+   "tenant": "switchgear",
+   "at": [
+    [
+     0.0,
+     1422.4,
+     -812.0
+    ]
+   ],
+   "R": [
+    [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "group": "Belly",
+   "kind": "electronics",
+   "name": "Converter 48 V to 24 V, 191 x 86.1 x 39.9 ~est",
+   "count": 1,
+   "solids": [
+    {
+     "type": "box",
+     "size": [
+      191.0,
+      86.1,
+      39.9
+     ]
+    }
+   ],
+   "confidence": "estimate",
+   "source": "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe): 191 x 86.1 x 39.9 mm",
+   "tenant": "dcdc",
+   "at": [
+    [
+     0.0,
+     1424.4,
+     -994.5
+    ]
+   ],
+   "R": [
+    [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "group": "Belly",
+   "kind": "electronics",
+   "name": "Brake resistor, 66 x 48 x 60 ~est",
+   "count": 1,
+   "solids": [
+    {
+     "type": "box",
+     "size": [
+      66,
+      48,
+      60
+     ]
+    }
+   ],
+   "confidence": "estimate",
+   "source": "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe)",
+   "tenant": "brake-resistor",
+   "at": [
+    [
+     0.0,
+     1437.4,
+     -1148.0
+    ]
+   ],
+   "R": [
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "group": "Belly",
+   "kind": "motor",
+   "name": "Spine forward-back motor AKE90-8, dia 107.5 x 43.5",
+   "count": 1,
+   "solids": [
+    {
+     "type": "cylinder",
+     "diameter": 107.5,
+     "length": 43.5
+    }
+   ],
+   "confidence": "known",
+   "source": "catalog/actuators/cubemars-ake90-8-kv35.md",
+   "tenant": "spine-fe-motor",
+   "at": [
+    [
+     0.0,
+     1413.7,
+     -1259.8
+    ]
+   ],
+   "R": [
+    [
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "group": "Belly",
+   "kind": "board",
+   "name": "Spine forward-back driver board, 64 x 51 x 17.5 ~est",
+   "count": 1,
+   "solids": [
+    {
+     "type": "box",
+     "size": [
+      64,
+      51.0,
+      17.5
+     ]
+    }
+   ],
+   "confidence": "estimate",
+   "source": "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe): ODrive Pro with its case and spreader, 64 x 51 x 17.5 mm",
+   "tenant": "spine-fe-board",
+   "at": [
+    [
+     0.0,
+     1441.9,
+     -1370.5
+    ]
+   ],
+   "R": [
+    [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "group": "Belly",
+   "kind": "battery",
+   "name": "Belly battery pack 7 cells in a row, 162.9 x 27.6 x 86 ~est shape",
+   "count": 2,
+   "solids": [
+    {
+     "type": "box",
+     "size": [
+      162.9,
+      27.6,
+      86
+     ]
+    }
+   ],
+   "confidence": "volume only",
+   "source": "39 P50B cells (21.55 x 70.15 mm, 71 g) as three 13-cell strings, each in two packs of 6 and 7; every pack sized for 7: 1 mm webs, 3 mm walls, 5 mm at the cell ends, a sixth of the 130 x 65 x 15 mm BMS (0.021 l); mass 18 % over the cells, plus the BMS share (estimate)",
+   "tenant": "small-pack",
+   "at": [
+    [
+     0.0,
+     1424.4,
+     -1509.0
+    ],
+    [
+     0.0,
+     1424.4,
+     -1696.8
+    ]
+   ],
+   "R": [
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "group": "Pelvis",
+   "kind": "motor",
+   "name": "Hip motor 1 AKE90-8, dia 107.5 x 43.5",
+   "count": 2,
+   "solids": [
+    {
+     "type": "cylinder",
+     "diameter": 107.5,
+     "length": 43.5
+    }
+   ],
+   "confidence": "known",
+   "source": "catalog/actuators/cubemars-ake90-8-kv35.md",
+   "tenant": "hip1-motor",
+   "at": [
+    [
+     0.0,
+     1251.2,
+     -803.8
+    ],
+    [
+     0.0,
+     1251.2,
+     -936.2
+    ]
+   ],
+   "R": [
+    [
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "group": "Pelvis",
+   "kind": "board",
+   "name": "Hip motor 1 driver board, 64 x 51 x 17.5 ~est",
+   "count": 2,
+   "solids": [
+    {
+     "type": "box",
+     "size": [
+      64,
+      51.0,
+      17.5
+     ]
+    }
+   ],
+   "confidence": "estimate",
+   "source": "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe): ODrive Pro with its case and spreader, 64 x 51 x 17.5 mm",
+   "tenant": "hip1-board",
+   "at": [
+    [
+     0.0,
+     1279.4,
+     -1047.0
+    ],
+    [
+     0.0,
+     1279.4,
+     -1136.0
+    ]
+   ],
+   "R": [
+    [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "group": "Pelvis",
+   "kind": "motor",
+   "name": "Spine side-bend motor AKH70-48, dia 90 x 81.5",
+   "count": 1,
+   "solids": [
+    {
+     "type": "cylinder",
+     "diameter": 90,
+     "length": 81.5
+    }
+   ],
+   "confidence": "known",
+   "source": "catalog/actuators/cubemars-akh70-48-v1-kv41.md",
+   "tenant": "spine-side-motor",
+   "at": [
+    [
+     0.0,
+     1259.9,
+     -1238.0
+    ]
+   ],
+   "R": [
+    [
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "group": "Thigh",
+   "kind": "motor",
+   "name": "Hip motor 2 AKE90-8, dia 107.5 x 43.5",
+   "count": 2,
+   "solids": [
+    {
+     "type": "cylinder",
+     "diameter": 107.5,
+     "length": 43.5
+    }
+   ],
+   "confidence": "known",
+   "source": "catalog/actuators/cubemars-ake90-8-kv35.md",
+   "tenant": "hip2-motor",
+   "at": [
+    [
+     0.0,
+     1020.2,
+     -803.8
+    ],
+    [
+     0.0,
+     1020.2,
+     -936.2
+    ]
+   ],
+   "R": [
+    [
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "group": "Thigh",
+   "kind": "motor",
+   "name": "Hip rotation motor AKE90-8, dia 107.5 x 43.5",
+   "count": 2,
+   "solids": [
+    {
+     "type": "cylinder",
+     "diameter": 107.5,
+     "length": 43.5
+    }
+   ],
+   "confidence": "known",
+   "source": "catalog/actuators/cubemars-ake90-8-kv35.md",
+   "tenant": "rotation-motor",
+   "at": [
+    [
+     0.0,
+     1020.2,
+     -1068.8
+    ],
+    [
+     0.0,
+     1020.2,
+     -1201.2
+    ]
+   ],
+   "R": [
+    [
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "group": "Thigh",
+   "kind": "board",
+   "name": "Hip driver board, 64 x 51 x 17.5 ~est",
+   "count": 4,
+   "solids": [
+    {
+     "type": "box",
+     "size": [
+      64,
+      51.0,
+      17.5
+     ]
+    }
+   ],
+   "confidence": "estimate",
+   "source": "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe): ODrive Pro with its case and spreader, 64 x 51 x 17.5 mm",
+   "tenant": "hip-boards",
+   "at": [
+    [
+     0.0,
+     1048.4,
+     -1312.0
+    ],
+    [
+     0.0,
+     1048.4,
+     -1401.0
+    ],
+    [
+     0.0,
+     1048.4,
+     -1490.0
+    ],
+    [
+     0.0,
+     1048.4,
+     -1579.0
+    ]
+   ],
+   "R": [
+    [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "group": "Thigh",
+   "kind": "motor",
+   "name": "Knee motor RI85-PH housed, dia 91 x 55.5 ~est",
+   "count": 2,
+   "solids": [
+    {
+     "type": "cylinder",
+     "diameter": 91,
+     "length": 55.5
+    }
+   ],
+   "confidence": "estimate",
+   "source": "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe): 91 x 55.5 mm outside",
+   "tenant": "knee-drive",
+   "at": [
+    [
+     0.0,
+     1028.4,
+     -1681.5
+    ],
+    [
+     0.0,
+     1028.4,
+     -1797.5
+    ]
+   ],
+   "R": [
+    [
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "group": "Thigh",
+   "kind": "drive",
+   "name": "Knee ball screw, dia 28 x 149 ~est",
+   "count": 2,
+   "solids": [
+    {
+     "type": "cylinder",
+     "diameter": 28,
+     "length": 149
+    }
+   ],
+   "confidence": "estimate",
+   "source": "bodyplan/placement.yaml knee-drive-screw",
+   "tenant": "knee-drive-screw",
+   "at": [
+    [
+     0.0,
+     927.4,
+     -824.5
+    ],
+    [
+     0.0,
+     927.4,
+     -998.5
+    ]
+   ],
+   "R": [
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "group": "Thigh",
+   "kind": "board",
+   "name": "Knee driver board, 64 x 51 x 17.5 ~est",
+   "count": 2,
+   "solids": [
+    {
+     "type": "box",
+     "size": [
+      64,
+      51.0,
+      17.5
+     ]
+    }
+   ],
+   "confidence": "estimate",
+   "source": "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe): ODrive Pro with its case and spreader, 64 x 51 x 17.5 mm",
+   "tenant": "knee-board",
+   "at": [
+    [
+     0.0,
+     915.9,
+     -1130.0
+    ],
+    [
+     0.0,
+     915.9,
+     -1219.0
+    ]
+   ],
+   "R": [
+    [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "group": "Shank",
+   "kind": "motor",
+   "name": "Ankle motor 3 x RO60 housed, dia 80.5 x 77 ~est",
+   "count": 2,
+   "solids": [
+    {
+     "type": "cylinder",
+     "diameter": 80.5,
+     "length": 77
+    }
+   ],
+   "confidence": "estimate",
+   "source": "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe); record 0016 D9",
+   "tenant": "ankle-drive",
+   "at": [
+    [
+     0.0,
+     756.2,
+     -790.2
+    ],
+    [
+     0.0,
+     756.2,
+     -895.8
+    ]
+   ],
+   "R": [
+    [
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "group": "Shank",
+   "kind": "drive",
+   "name": "Ankle ball screw, dia 28 x 195 ~est",
+   "count": 2,
+   "solids": [
+    {
+     "type": "cylinder",
+     "diameter": 28,
+     "length": 195
+    }
+   ],
+   "confidence": "estimate",
+   "source": "bodyplan/placement.yaml ankle-drive-screw",
+   "tenant": "ankle-drive-screw",
+   "at": [
+    [
+     0.0,
+     782.4,
+     -1058.5
+    ],
+    [
+     0.0,
+     782.4,
+     -1278.5
+    ]
+   ],
+   "R": [
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "group": "Upper arm",
+   "kind": "motor",
+   "name": "Shoulder yaw motor RI30 geared, dia 38 x 94",
+   "count": 2,
+   "solids": [
+    {
+     "type": "cylinder",
+     "diameter": 38,
+     "length": 94
+    }
+   ],
+   "confidence": "known",
+   "source": "adr-0025 D4(c); memo 86 (94.0 mm, 373 g)",
+   "tenant": "yaw-motor",
+   "at": [
+    [
+     0.0,
+     641.9,
+     -797.0
+    ],
+    [
+     0.0,
+     641.9,
+     -916.0
+    ]
+   ],
+   "R": [
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "group": "Upper arm",
+   "kind": "board",
+   "name": "Shoulder yaw driver board, 53.8 x 38.8 x 11.1 ~est",
+   "count": 2,
+   "solids": [
+    {
+     "type": "box",
+     "size": [
+      53.8,
+      38.8,
+      11.1
+     ]
+    }
+   ],
+   "confidence": "estimate",
+   "source": "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe)",
+   "tenant": "yaw-board",
+   "at": [
+    [
+     0.0,
+     641.5,
+     -1014.9
+    ],
+    [
+     0.0,
+     641.5,
+     -1093.7
+    ]
+   ],
+   "R": [
+    [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "group": "Upper arm",
+   "kind": "motor",
+   "name": "Elbow motor RI30 housed, dia 44 x 36 ~est",
+   "count": 2,
+   "solids": [
+    {
+     "type": "cylinder",
+     "diameter": 44,
+     "length": 36
+    }
+   ],
+   "confidence": "estimate",
+   "source": "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe): motor 38 x 14 mm; housed with end plates and bearings to 44 x 36 mm, so that the set is its 112.8 mm long",
+   "tenant": "elbow-motor",
+   "at": [
+    [
+     0.0,
+     638.9,
+     -1167.6
+    ],
+    [
+     0.0,
+     638.9,
+     -1236.6
+    ]
+   ],
+   "R": [
+    [
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "group": "Upper arm",
+   "kind": "drive",
+   "name": "Elbow ball screw, dia 14 x 76.8 ~est",
+   "count": 2,
+   "solids": [
+    {
+     "type": "cylinder",
+     "diameter": 14,
+     "length": 76.8
+    }
+   ],
+   "confidence": "estimate",
+   "source": "bodyplan/placement.yaml elbow-screw",
+   "tenant": "elbow-screw",
+   "at": [
+    [
+     0.0,
+     653.9,
+     -1322.0
+    ],
+    [
+     0.0,
+     653.9,
+     -1423.8
+    ]
+   ],
+   "R": [
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "group": "Upper arm",
+   "kind": "board",
+   "name": "Elbow driver board, 53.8 x 38.8 x 11.1 ~est",
+   "count": 2,
+   "solids": [
+    {
+     "type": "box",
+     "size": [
+      53.8,
+      38.8,
+      11.1
+     ]
+    }
+   ],
+   "confidence": "estimate",
+   "source": "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe)",
+   "tenant": "elbow-board",
+   "at": [
+    [
+     0.0,
+     641.5,
+     -1514.1
+    ],
+    [
+     0.0,
+     641.5,
+     -1592.9
+    ]
+   ],
+   "R": [
+    [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "group": "Other choices",
+   "kind": "motor",
+   "name": "Ankle motor 4 x RO60 housed, dia 80.5 x 96 ~est",
+   "count": 2,
+   "solids": [
+    {
+     "type": "cylinder",
+     "diameter": 80.5,
+     "length": 96
+    }
+   ],
+   "confidence": "estimate",
+   "source": "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe); record 0016 D9",
+   "tenant": "ankle-drive",
+   "at": [
+    [
+     0.0,
+     1709.8,
+     790.2
+    ],
+    [
+     0.0,
+     1709.8,
+     895.8
+    ]
+   ],
+   "R": [
+    [
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "group": "Other choices",
+   "kind": "motor",
+   "name": "Elbow motor K044050 housed, dia 50.5 x 60.4 ~est",
+   "count": 2,
+   "solids": [
+    {
+     "type": "cylinder",
+     "diameter": 50.5,
+     "length": 60.4
+    }
+   ],
+   "confidence": "estimate",
+   "source": "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe): motor 44.5 x 38.4 mm; housed with end plates and bearings to 50.5 x 60.4 mm, so that the set is its 137.2 mm long",
+   "tenant": "elbow-motor",
+   "at": [
+    [
+     0.0,
+     1724.8,
+     986.2
+    ],
+    [
+     0.0,
+     1724.8,
+     1061.8
+    ]
+   ],
+   "R": [
+    [
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "group": "Other choices",
+   "kind": "board",
+   "name": "Elbow driver board SOLO PICO, 68 x 57 x 20 ~est",
+   "count": 2,
+   "solids": [
+    {
+     "type": "box",
+     "size": [
+      68,
+      57.0,
+      20
+     ]
+    }
+   ],
+   "confidence": "estimate",
+   "source": "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe)",
+   "tenant": "elbow-board",
+   "at": [
+    [
+     0.0,
+     1721.5,
+     1146.0
+    ],
+    [
+     0.0,
+     1721.5,
+     1239.0
+    ]
+   ],
+   "R": [
+    [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "group": "Other choices",
+   "kind": "battery",
+   "name": "Battery pack 7 cells 4 on 3, 95.2 x 47.2 x 86 ~est shape",
+   "count": 6,
+   "solids": [
+    {
+     "type": "box",
+     "size": [
+      95.2,
+      47.2,
+      86
+     ]
+    }
+   ],
+   "confidence": "volume only",
+   "source": "39 P50B cells (21.55 x 70.15 mm, 71 g) as three 13-cell strings, each in two packs of 6 and 7; every pack sized for 7: 1 mm webs, 3 mm walls, 5 mm at the cell ends, a sixth of the 130 x 65 x 15 mm BMS (0.021 l); mass 18 % over the cells, plus the BMS share (estimate)",
+   "tenant": "small-pack",
+   "at": [
+    [
+     0.0,
+     1707.0,
+     1345.6
+    ],
+    [
+     0.0,
+     1707.0,
+     1465.8
+    ],
+    [
+     0.0,
+     1707.0,
+     1586.0
+    ],
+    [
+     0.0,
+     1707.0,
+     1706.2
+    ],
+    [
+     0.0,
+     1707.0,
+     1826.4
+    ],
+    [
+     0.0,
+     1707.0,
+     1946.6
+    ]
+   ],
+   "R": [
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "group": "Other choices",
+   "kind": "electronics",
+   "name": "Switch box long, 190 x 60 x 50.2 ~est shape",
+   "count": 1,
+   "solids": [
+    {
+     "type": "box",
+     "size": [
+      190,
+      60,
+      50.2
+     ]
+    }
+   ],
+   "confidence": "volume only",
+   "source": "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe): 0.497 l of parts, 15 % for the box and its wiring (memo 148)",
+   "tenant": "switchgear",
+   "at": [
+    [
+     0.0,
+     1609.0,
+     845.0
+    ]
+   ],
+   "R": [
+    [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "group": "Other choices",
+   "kind": "computer",
+   "name": "Computer heat sink flat, 150 x 133.4 x 26.6 ~est shape",
+   "count": 1,
+   "solids": [
+    {
+     "type": "box",
+     "size": [
+      150,
+      133.4,
+      26.6
+     ]
+    }
+   ],
+   "confidence": "volume only",
+   "source": "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe)",
+   "tenant": "computer-cooling",
+   "at": [
+    [
+     0.0,
+     1572.3,
+     1040.0
+    ]
+   ],
+   "R": [
+    [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "group": "Other choices",
+   "kind": "drive",
+   "name": "Ankle ball screw tube and rod, dia 34.3 x 112 ~est",
+   "count": 2,
+   "solids": [
+    {
+     "type": "cylinder",
+     "diameter": 34.3,
+     "length": 112
+    }
+   ],
+   "confidence": "estimate",
+   "source": "bodyplan/placement.yaml ankle-drive-screw",
+   "tenant": "ankle-drive-screw",
+   "at": [
+    [
+     0.0,
+     1621.8,
+     1196.0
+    ],
+    [
+     0.0,
+     1621.8,
+     1333.0
+    ]
+   ],
+   "R": [
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "group": "Shank",
+   "kind": "board",
+   "name": "Ankle driver board, 64 x 51 x 17.5 ~est",
+   "count": 6,
+   "solids": [
+    {
+     "type": "box",
+     "size": [
+      64,
+      51.0,
+      17.5
+     ]
+    }
+   ],
+   "confidence": "estimate",
+   "source": "three a leg, the hip board's size",
+   "tenant": "ankle-boards",
+   "at": [
+    [
+     0.0,
+     770.9,
+     -1433.0
+    ],
+    [
+     0.0,
+     770.9,
+     -1522.0
+    ],
+    [
+     0.0,
+     770.9,
+     -1611.0
+    ],
+    [
+     0.0,
+     770.9,
+     -1700.0
+    ],
+    [
+     0.0,
+     770.9,
+     -1789.0
+    ],
+    [
+     0.0,
+     770.9,
+     -1878.0
+    ]
+   ],
+   "R": [
+    [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "group": "Other choices",
+   "kind": "electronics",
+   "name": "Small converter 48 V to 24 V, 70 x 50 x 25 ~est",
+   "count": 1,
+   "solids": [
+    {
+     "type": "box",
+     "size": [
+      70,
+      50,
+      25
+     ]
+    }
+   ],
+   "confidence": "estimate",
+   "source": "memo 148, tools/placement/runs.py SMALL_CONVERTER",
+   "tenant": "dcdc",
+   "at": [
+    [
+     0.0,
+     1614.0,
+     1449.0
+    ]
+   ],
+   "R": [
+    [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "group": "Loose cells",
+   "kind": "battery",
+   "name": "Battery cell P50B, dia 21.6 x 70.2",
+   "count": 39,
+   "solids": [
+    {
+     "type": "cylinder",
+     "diameter": 21.55,
+     "length": 70.15
+    }
+   ],
+   "confidence": "known",
+   "source": "39 P50B cells (21.55 x 70.15 mm, 71 g) as three 13-cell strings, each in two packs of 6 and 7; every pack sized for 7: 1 mm webs, 3 mm walls, 5 mm at the cell ends, a sixth of the 130 x 65 x 15 mm BMS (0.021 l); mass 18 % over the cells, plus the BMS share (estimate)",
+   "tenant": "small-pack",
+   "at": [
+    [
+     0.0,
+     1324.2,
+     785.1
+    ],
+    [
+     0.0,
+     1324.2,
+     880.2
+    ],
+    [
+     0.0,
+     1324.2,
+     975.4
+    ],
+    [
+     0.0,
+     1324.2,
+     1070.5
+    ],
+    [
+     0.0,
+     1324.2,
+     1165.7
+    ],
+    [
+     0.0,
+     1324.2,
+     1260.8
+    ],
+    [
+     0.0,
+     1324.2,
+     1356.0
+    ],
+    [
+     0.0,
+     1324.2,
+     1451.1
+    ],
+    [
+     0.0,
+     1324.2,
+     1546.3
+    ],
+    [
+     0.0,
+     1324.2,
+     1641.4
+    ],
+    [
+     0.0,
+     1324.2,
+     1736.6
+    ],
+    [
+     0.0,
+     1324.2,
+     1831.7
+    ],
+    [
+     0.0,
+     1324.2,
+     1926.9
+    ],
+    [
+     0.0,
+     1277.7,
+     785.1
+    ],
+    [
+     0.0,
+     1277.7,
+     880.2
+    ],
+    [
+     0.0,
+     1277.7,
+     975.4
+    ],
+    [
+     0.0,
+     1277.7,
+     1070.5
+    ],
+    [
+     0.0,
+     1277.7,
+     1165.7
+    ],
+    [
+     0.0,
+     1277.7,
+     1260.8
+    ],
+    [
+     0.0,
+     1277.7,
+     1356.0
+    ],
+    [
+     0.0,
+     1277.7,
+     1451.1
+    ],
+    [
+     0.0,
+     1277.7,
+     1546.3
+    ],
+    [
+     0.0,
+     1277.7,
+     1641.4
+    ],
+    [
+     0.0,
+     1277.7,
+     1736.6
+    ],
+    [
+     0.0,
+     1277.7,
+     1831.7
+    ],
+    [
+     0.0,
+     1277.7,
+     1926.9
+    ],
+    [
+     0.0,
+     1231.1,
+     785.1
+    ],
+    [
+     0.0,
+     1231.1,
+     880.2
+    ],
+    [
+     0.0,
+     1231.1,
+     975.4
+    ],
+    [
+     0.0,
+     1231.1,
+     1070.5
+    ],
+    [
+     0.0,
+     1231.1,
+     1165.7
+    ],
+    [
+     0.0,
+     1231.1,
+     1260.8
+    ],
+    [
+     0.0,
+     1231.1,
+     1356.0
+    ],
+    [
+     0.0,
+     1231.1,
+     1451.1
+    ],
+    [
+     0.0,
+     1231.1,
+     1546.3
+    ],
+    [
+     0.0,
+     1231.1,
+     1641.4
+    ],
+    [
+     0.0,
+     1231.1,
+     1736.6
+    ],
+    [
+     0.0,
+     1231.1,
+     1831.7
+    ],
+    [
+     0.0,
+     1231.1,
+     1926.9
+    ]
+   ],
+   "R": [
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "group": "Pelvis",
+   "kind": "drive",
+   "name": "Spine forward-back shaft, 176 mm pulley 4 to 1 ~est",
+   "count": 1,
+   "solids": [
+    {
+     "type": "cylinder",
+     "diameter": 94.8,
+     "length": 30,
+     "z": 0.0
+    },
+    {
+     "type": "cylinder",
+     "diameter": 62,
+     "length": 17,
+     "z": -24.0
+    },
+    {
+     "type": "cylinder",
+     "diameter": 62,
+     "length": 17,
+     "z": 48.5
+    },
+    {
+     "type": "cylinder",
+     "diameter": 25,
+     "length": 110,
+     "z": 12.0
+    },
+    {
+     "type": "half disc",
+     "radius": 88.0,
+     "length": 24,
+     "z": 27.5
+    }
+   ],
+   "confidence": "estimate",
+   "source": "memos 137 and 143; bodyplan/placement.yaml spine-fe-set",
+   "tenant": "spine-fe-set",
+   "at": [
+    [
+     0.0,
+     1216.9,
+     -1396.0
+    ]
+   ],
+   "R": [
+    [
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "group": "Pelvis",
+   "kind": "drive",
+   "name": "Spine side-bend shaft, 135 mm pulley 3 to 1 ~est",
+   "count": 1,
+   "solids": [
+    {
+     "type": "cylinder",
+     "diameter": 70.7,
+     "length": 12,
+     "z": 0.0
+    },
+    {
+     "type": "cylinder",
+     "diameter": 52,
+     "length": 15,
+     "z": -14.0
+    },
+    {
+     "type": "cylinder",
+     "diameter": 52,
+     "length": 15,
+     "z": 14.0
+    },
+    {
+     "type": "cylinder",
+     "diameter": 25,
+     "length": 110,
+     "z": 0.0
+    },
+    {
+     "type": "half disc",
+     "radius": 67.5,
+     "length": 24,
+     "z": -34.0
+    }
+   ],
+   "confidence": "estimate",
+   "source": "memos 137 and 143; bodyplan/placement.yaml spine-side-set",
+   "tenant": "spine-side-set",
+   "at": [
+    [
+     0.0,
+     1237.4,
+     -1576.5
+    ]
+   ],
+   "R": [
+    [
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "group": "Other choices",
+   "kind": "drive",
+   "name": "Spine forward-back shaft, 249 mm pulley 5.65 to 1 ~est",
+   "count": 1,
+   "solids": [
+    {
+     "type": "cylinder",
+     "diameter": 94.8,
+     "length": 30,
+     "z": 0.0
+    },
+    {
+     "type": "cylinder",
+     "diameter": 62,
+     "length": 17,
+     "z": -24.0
+    },
+    {
+     "type": "cylinder",
+     "diameter": 62,
+     "length": 17,
+     "z": 48.5
+    },
+    {
+     "type": "cylinder",
+     "diameter": 25,
+     "length": 110,
+     "z": 12.0
+    },
+    {
+     "type": "half disc",
+     "radius": 124.5,
+     "length": 24,
+     "z": 27.5
+    }
+   ],
+   "confidence": "estimate",
+   "source": "memos 137 and 143; bodyplan/placement.yaml spine-fe-set",
+   "tenant": "spine-fe-set",
+   "at": [
+    [
+     0.0,
+     1514.5,
+     1633.5
+    ]
+   ],
+   "R": [
+    [
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "group": "Chest",
+   "kind": "drive",
+   "name": "Spine twist sector, dia 104 x 22 ~est",
+   "count": 1,
+   "solids": [
+    {
+     "type": "cylinder",
+     "diameter": 104,
+     "length": 22
+    }
+   ],
+   "confidence": "estimate",
+   "source": "memo 137; bodyplan/placement.yaml twist-sector",
+   "tenant": "twist-sector",
+   "at": [
+    [
+     0.0,
+     1575.0,
+     -1472.8
+    ]
+   ],
+   "R": [
+    [
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "group": "Thigh",
+   "kind": "drive",
+   "name": "Hip rotation wheel dia 90 x 32 and bearings dia 55 x 34 ~est",
+   "count": 2,
+   "solids": [
+    {
+     "type": "cylinder",
+     "diameter": 90,
+     "length": 32,
+     "z": 0
+    },
+    {
+     "type": "cylinder",
+     "diameter": 55,
+     "length": 34,
+     "z": -33
+    }
+   ],
+   "confidence": "estimate",
+   "source": "memo 143; bodyplan/placement.yaml rotation-stage",
+   "tenant": "rotation-stage",
+   "at": [
+    [
+     0.0,
+     896.4,
+     -1321.0
+    ],
+    [
+     0.0,
+     896.4,
+     -1436.0
+    ]
+   ],
+   "R": [
+    [
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ]
+   ]
+  }
+ ],
+ "joints": {
+  "Spine base L5-S1": [
+   19.712,
+   978.826,
+   0.0
+  ],
+  "Waist joint": [
+   27.326,
+   1105.784,
+   0.0
+  ],
+  "Neck base": [
+   49.241,
+   1434.053,
+   0.0
+  ],
+  "Hip right": [
+   41.631,
+   874.229,
+   87.8
+  ],
+  "Hip left": [
+   41.631,
+   874.229,
+   -87.8
+  ],
+  "Knee right": [
+   50.026,
+   472.71,
+   138.309
+  ],
+  "Knee left": [
+   50.026,
+   472.71,
+   -138.309
+  ],
+  "Ankle right": [
+   36.88,
+   65.473,
+   185.254
+  ],
+  "Ankle left": [
+   36.88,
+   65.473,
+   -185.254
+  ],
+  "Shoulder right": [
+   15.52,
+   1349.26,
+   192.47
+  ],
+  "Shoulder left": [
+   15.52,
+   1349.26,
+   -192.47
+  ],
+  "Elbow right": [
+   25.451,
+   1145.562,
+   345.804
+  ],
+  "Elbow left": [
+   25.451,
+   1145.562,
+   -345.804
+  ],
+  "Wrist right": [
+   200.868,
+   1007.863,
+   478.414
+  ],
+  "Wrist left": [
+   200.868,
+   1007.863,
+   -478.414
+  ]
+ },
+ "axes": [
+  {
+   "name": "Shoulder pitch axis right",
+   "at": [
+    15.52,
+    1349.26,
+    192.47
+   ],
+   "axis": [
+    -0.438,
+    0.694,
+    0.571
+   ]
+  },
+  {
+   "name": "Shoulder pitch axis left",
+   "at": [
+    15.52,
+    1349.26,
+    -192.47
+   ],
+   "axis": [
+    -0.438,
+    0.694,
+    -0.571
+   ]
+  },
+  {
+   "name": "Hip forward-back axis right",
+   "at": [
+    41.631,
+    874.229,
+    87.8
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "Hip sideways axis right",
+   "at": [
+    41.631,
+    874.229,
+    87.8
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "Hip rotation axis right",
+   "at": [
+    41.631,
+    874.229,
+    87.8
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "name": "Hip forward-back axis left",
+   "at": [
+    41.631,
+    874.229,
+    -87.8
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "Hip sideways axis left",
+   "at": [
+    41.631,
+    874.229,
+    -87.8
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "Hip rotation axis left",
+   "at": [
+    41.631,
+    874.229,
+    -87.8
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ]
+  }
+ ],
+ "keep": [
+  {
+   "name": "Fall stroke at the shoulder",
+   "kind": "keep",
+   "pieces": [
+    {
+     "type": "capsule",
+     "at": [
+      15.52,
+      1349.26,
+      152.92
+     ],
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "radius": 28.55,
+     "length": 79.1
+    },
+    {
+     "type": "capsule",
+     "at": [
+      15.52,
+      1349.26,
+      -152.92
+     ],
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "radius": 28.55,
+     "length": 79.1
+    }
+   ]
+  },
+  {
+   "name": "Fall padding at the back",
+   "kind": "keep",
+   "pieces": [
+    {
+     "type": "box",
+     "at": [
+      -64.93,
+      1327.65,
+      82.45
+     ],
+     "axis": null,
+     "size": [
+      29.0,
+      100.0,
+      103.4
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      -64.93,
+      1327.65,
+      -82.45
+     ],
+     "axis": null,
+     "size": [
+      29.0,
+      100.0,
+      103.4
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Fall padding at the hips and seat",
+   "kind": "keep",
+   "pieces": [
+    {
+     "type": "box",
+     "at": [
+      -72.78,
+      901.27,
+      46.74
+     ],
+     "axis": null,
+     "size": [
+      29.0,
+      58.72,
+      58.72
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      -72.78,
+      901.27,
+      -46.74
+     ],
+     "axis": null,
+     "size": [
+      29.0,
+      58.72,
+      58.72
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      36.67,
+      883.49,
+      143.76
+     ],
+     "axis": null,
+     "size": [
+      58.72,
+      58.72,
+      29.0
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      36.67,
+      883.49,
+      -143.76
+     ],
+     "axis": null,
+     "size": [
+      58.72,
+      58.72,
+      29.0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Hip wheel room, pelvis side 106.6 mm ball",
+   "kind": "keep",
+   "pieces": [
+    {
+     "type": "capsule",
+     "at": [
+      41.63,
+      874.23,
+      87.8
+     ],
+     "axis": null,
+     "radius": 53.3,
+     "length": 0.0
+    },
+    {
+     "type": "capsule",
+     "at": [
+      41.63,
+      874.23,
+      -87.8
+     ],
+     "axis": null,
+     "radius": 53.3,
+     "length": 0.0
+    }
+   ]
+  },
+  {
+   "name": "Hip wheel room, thigh side 130 mm ball",
+   "kind": "keep",
+   "pieces": [
+    {
+     "type": "capsule",
+     "radius": 65.0,
+     "length": 0.0,
+     "at": [
+      41.631,
+      874.229,
+      87.8
+     ],
+     "axis": null
+    },
+    {
+     "type": "capsule",
+     "radius": 65.0,
+     "length": 0.0,
+     "at": [
+      41.631,
+      874.229,
+      -87.8
+     ],
+     "axis": null
+    }
+   ]
+  },
+  {
+   "name": "Collarbone tube",
+   "kind": "tube",
+   "pieces": [
+    {
+     "type": "cylinder",
+     "at": [
+      34.36,
+      1369.59,
+      108.74
+     ],
+     "axis": [
+      -37.68,
+      -40.65,
+      167.47
+     ],
+     "diameter": 26.72,
+     "length": 176.4
+    },
+    {
+     "type": "cylinder",
+     "at": [
+      34.36,
+      1369.59,
+      -108.74
+     ],
+     "axis": [
+      -37.68,
+      -40.65,
+      -167.47
+     ],
+     "diameter": 26.72,
+     "length": 176.4
+    }
+   ]
+  },
+  {
+   "name": "Plate under L5-S1",
+   "kind": "tube",
+   "pieces": [
+    {
+     "type": "cylinder",
+     "at": [
+      15.93,
+      964.98,
+      -0.0
+     ],
+     "axis": [
+      0.379,
+      0.925,
+      -0.0
+     ],
+     "diameter": 60.0,
+     "length": 12.0
+    }
+   ]
+  }
+ ],
+ "tubes": [
+  {
+   "name": "Femur tube, dia 34 estimate",
+   "kind": "tube",
+   "pieces": [
+    {
+     "name": "right",
+     "type": "cylinder",
+     "diameter": 34.0,
+     "length": 404.77048121991317,
+     "at": [
+      45.828500000000005,
+      673.4695,
+      113.05449999999999
+     ],
+     "axis": [
+      8.395000000000003,
+      -401.51900000000006,
+      50.509
+     ]
+    },
+    {
+     "name": "left",
+     "type": "cylinder",
+     "diameter": 34.0,
+     "length": 404.77048121991317,
+     "at": [
+      45.828500000000005,
+      673.4695,
+      -113.05449999999999
+     ],
+     "axis": [
+      8.395000000000003,
+      -401.51900000000006,
+      -50.509
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Tibia tube, dia 34 estimate",
+   "kind": "tube",
+   "pieces": [
+    {
+     "name": "right",
+     "type": "cylinder",
+     "diameter": 34.0,
+     "length": 410.14463852402116,
+     "at": [
+      43.453,
+      269.0915,
+      161.7815
+     ],
+     "axis": [
+      -13.146,
+      -407.23699999999997,
+      46.94499999999999
+     ]
+    },
+    {
+     "name": "left",
+     "type": "cylinder",
+     "diameter": 34.0,
+     "length": 410.14463852402116,
+     "at": [
+      43.453,
+      269.0915,
+      -161.7815
+     ],
+     "axis": [
+      -13.146,
+      -407.23699999999997,
+      -46.94499999999999
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Humerus tube, dia 22 estimate",
+   "kind": "tube",
+   "pieces": [
+    {
+     "name": "right",
+     "type": "cylinder",
+     "diameter": 22.0,
+     "length": 255.1525338322158,
+     "at": [
+      20.485500000000002,
+      1247.411,
+      269.137
+     ],
+     "axis": [
+      9.931000000000001,
+      -203.6980000000001,
+      153.33399999999997
+     ]
+    },
+    {
+     "name": "left",
+     "type": "cylinder",
+     "diameter": 22.0,
+     "length": 255.1525338322158,
+     "at": [
+      20.485500000000002,
+      1247.411,
+      -269.137
+     ],
+     "axis": [
+      9.931000000000001,
+      -203.6980000000001,
+      -153.33399999999997
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Forearm tube, dia 22 estimate",
+   "kind": "tube",
+   "pieces": [
+    {
+     "name": "right",
+     "type": "cylinder",
+     "diameter": 22.0,
+     "length": 259.45625949280924,
+     "at": [
+      113.1595,
+      1076.7125,
+      412.109
+     ],
+     "axis": [
+      175.417,
+      -137.69899999999984,
+      132.61
+     ]
+    },
+    {
+     "name": "left",
+     "type": "cylinder",
+     "diameter": 22.0,
+     "length": 259.45625949280924,
+     "at": [
+      113.1595,
+      1076.7125,
+      -412.109
+     ],
+     "axis": [
+      175.417,
+      -137.69899999999984,
+      -132.61
+     ]
+    }
+   ]
+  }
+ ],
+ "spine_room": {
+  "allowance_mm": 10.0,
+  "full": [
+   {
+    "name": "T1",
+    "type": "cylinder",
+    "diameter": 94.243,
+    "length": 15.052999999999884,
+    "at": [
+     6.04,
+     1427.5435,
+     0.77
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   },
+   {
+    "name": "T2",
+    "type": "cylinder",
+    "diameter": 92.65,
+    "length": 16.510999999999967,
+    "at": [
+     -6.31,
+     1411.7615,
+     0.27
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   },
+   {
+    "name": "T3",
+    "type": "cylinder",
+    "diameter": 86.245,
+    "length": 20.698000000000093,
+    "at": [
+     -20.45,
+     1393.1570000000002,
+     0.33
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   },
+   {
+    "name": "T4",
+    "type": "cylinder",
+    "diameter": 91.098,
+    "length": 23.871000000000095,
+    "at": [
+     -29.37,
+     1370.8725,
+     -1.09
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   },
+   {
+    "name": "T5",
+    "type": "cylinder",
+    "diameter": 92.911,
+    "length": 24.135999999999967,
+    "at": [
+     -32.63,
+     1346.869,
+     0.58
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   },
+   {
+    "name": "T6",
+    "type": "cylinder",
+    "diameter": 95.191,
+    "length": 23.84999999999991,
+    "at": [
+     -32.27,
+     1322.876,
+     0.76
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   },
+   {
+    "name": "T7",
+    "type": "cylinder",
+    "diameter": 95.044,
+    "length": 24.385999999999967,
+    "at": [
+     -30.14,
+     1298.758,
+     -0.05
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   },
+   {
+    "name": "T8",
+    "type": "cylinder",
+    "diameter": 90.704,
+    "length": 24.91800000000012,
+    "at": [
+     -22.19,
+     1274.106,
+     -0.62
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   },
+   {
+    "name": "T9",
+    "type": "cylinder",
+    "diameter": 89.373,
+    "length": 25.560999999999922,
+    "at": [
+     -15.23,
+     1248.8665,
+     -0.15
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   },
+   {
+    "name": "T10",
+    "type": "cylinder",
+    "diameter": 86.278,
+    "length": 26.631000000000085,
+    "at": [
+     -7.05,
+     1222.7705,
+     0.17
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   },
+   {
+    "name": "T11",
+    "type": "cylinder",
+    "diameter": 83.102,
+    "length": 27.916999999999916,
+    "at": [
+     2.42,
+     1195.4965,
+     -0.34
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   },
+   {
+    "name": "T12",
+    "type": "cylinder",
+    "diameter": 82.512,
+    "length": 31.499000000000024,
+    "at": [
+     11.2,
+     1165.7885,
+     0.43
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   },
+   {
+    "name": "L1",
+    "type": "cylinder",
+    "diameter": 83.749,
+    "length": 33.125999999999976,
+    "at": [
+     20.08,
+     1133.476,
+     -1.58
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   },
+   {
+    "name": "L2",
+    "type": "cylinder",
+    "diameter": 94.683,
+    "length": 32.791999999999916,
+    "at": [
+     18.53,
+     1100.517,
+     -0.54
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   },
+   {
+    "name": "L3",
+    "type": "cylinder",
+    "diameter": 102.795,
+    "length": 34.87700000000018,
+    "at": [
+     15.3,
+     1066.6825,
+     -0.37
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   },
+   {
+    "name": "L4",
+    "type": "cylinder",
+    "diameter": 103.744,
+    "length": 35.79399999999987,
+    "at": [
+     10.96,
+     1031.347,
+     -0.23
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   },
+   {
+    "name": "L5",
+    "type": "cylinder",
+    "diameter": 125.2,
+    "length": 35.270000000000095,
+    "at": [
+     -1.74,
+     995.815,
+     0.45
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   }
+  ],
+  "slim": [
+   {
+    "name": "T1 tube",
+    "type": "cylinder",
+    "diameter": 40,
+    "length": 15.052999999999884,
+    "at": [
+     11.85,
+     1427.5435,
+     1.1
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   },
+   {
+    "name": "T1 fin",
+    "type": "box",
+    "size": [
+     22,
+     12,
+     43.62885057218446
+    ],
+    "at": [
+     -9.410000000000002,
+     1422.65675,
+     1.135
+    ],
+    "axis": [
+     -42.52,
+     -9.773500000000013,
+     0.06999999999999984
+    ]
+   },
+   {
+    "name": "T2 tube",
+    "type": "cylinder",
+    "diameter": 40,
+    "length": 16.510999999999967,
+    "at": [
+     4.73,
+     1411.7615,
+     0.73
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   },
+   {
+    "name": "T2 fin",
+    "type": "box",
+    "size": [
+     22,
+     12,
+     45.707287517965895
+    ],
+    "at": [
+     -17.249999999999996,
+     1405.50575,
+     0.5449999999999999
+    ],
+    "axis": [
+     -43.959999999999994,
+     -12.51150000000007,
+     -0.37
+    ]
+   },
+   {
+    "name": "T3 tube",
+    "type": "cylinder",
+    "diameter": 40,
+    "length": 20.698000000000093,
+    "at": [
+     -2.97,
+     1393.1570000000002,
+     0.02
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   },
+   {
+    "name": "T3 fin",
+    "type": "box",
+    "size": [
+     22,
+     12,
+     51.73961836929225
+    ],
+    "at": [
+     -27.41,
+     1384.6835,
+     -0.345
+    ],
+    "axis": [
+     -48.88,
+     -16.947000000000116,
+     -0.73
+    ]
+   },
+   {
+    "name": "T4 tube",
+    "type": "cylinder",
+    "diameter": 40,
+    "length": 23.871000000000095,
+    "at": [
+     -6.06,
+     1370.8725,
+     0.5
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   },
+   {
+    "name": "T4 fin",
+    "type": "box",
+    "size": [
+     22,
+     12,
+     49.10972313350988
+    ],
+    "at": [
+     -29.834999999999997,
+     1364.75125,
+     0.030000000000000027
+    ],
+    "axis": [
+     -47.55,
+     -12.242499999999836,
+     -0.94
+    ]
+   },
+   {
+    "name": "T5 tube",
+    "type": "cylinder",
+    "diameter": 40,
+    "length": 24.135999999999967,
+    "at": [
+     -5.35,
+     1346.869,
+     -0.5
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   },
+   {
+    "name": "T5 fin",
+    "type": "box",
+    "size": [
+     22,
+     12,
+     49.33377951262193
+    ],
+    "at": [
+     -28.595,
+     1338.6444999999999,
+     -1.1949999999999998
+    ],
+    "axis": [
+     -46.49,
+     -16.44899999999984,
+     -1.39
+    ]
+   },
+   {
+    "name": "T6 tube",
+    "type": "cylinder",
+    "diameter": 40,
+    "length": 23.84999999999991,
+    "at": [
+     -3.88,
+     1322.876,
+     0.28
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   },
+   {
+    "name": "T6 fin",
+    "type": "box",
+    "size": [
+     22,
+     12,
+     56.1943096407456
+    ],
+    "at": [
+     -27.49,
+     1307.6480000000001,
+     -0.07499999999999996
+    ],
+    "axis": [
+     -47.22,
+     -30.455999999999904,
+     -0.71
+    ]
+   },
+   {
+    "name": "T7 tube",
+    "type": "cylinder",
+    "diameter": 52,
+    "length": 24.385999999999967,
+    "at": [
+     -0.99,
+     1298.758,
+     -0.22
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   },
+   {
+    "name": "T7 fin",
+    "type": "box",
+    "size": [
+     22,
+     12,
+     54.571997801070104
+    ],
+    "at": [
+     -24.9,
+     1285.614,
+     -0.49
+    ],
+    "axis": [
+     -47.82,
+     -26.28800000000001,
+     -0.54
+    ]
+   },
+   {
+    "name": "T8 tube",
+    "type": "cylinder",
+    "diameter": 52,
+    "length": 24.91800000000012,
+    "at": [
+     3.56,
+     1274.106,
+     -0.18
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   },
+   {
+    "name": "T8 fin",
+    "type": "box",
+    "size": [
+     22,
+     12,
+     59.40477351189887
+    ],
+    "at": [
+     -22.265000000000004,
+     1259.433,
+     -0.245
+    ],
+    "axis": [
+     -51.650000000000006,
+     -29.346000000000004,
+     -0.13
+    ]
+   }
+  ]
+ },
+ "shelf_bottom_mm": [
+  561.9,
+  1165.4
+ ]
+}
