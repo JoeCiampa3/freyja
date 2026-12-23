@@ -72,16 +72,16 @@ def main():
              ("from above", s.sjc * [0, 0, 1], -ey, ex, "to her right (mm)", "forward (mm)", (-100, 120))]
     r1 = (20, 255)
     cases = []
-    c_p, w_p, c_r, w_r, idler = (np.array(lay[k], float) for k in ("pitch_centre_mm", "pitch_axis", "roll_centre_mm", "roll_axis", "pole_idler_mm"))
-    used = lead["pitch"]["in_the_pulley_plane_parallel_to_u1"] or lead["pitch"]["any_axis_nearest"]
-    cases.append(dict(title="1. Inside the ribs: fits today\n(pitch motor %.0f mm and roll motor %.0f mm from the joint)" % (used["from_sjc_mm"], lead["roll"]["from_sjc_mm"]),
+    c_p, w_p, c_r, w_r, idler = (np.array(lay[k], float) for k in ("pitch_centre_mm", "pitch_axis", "roll_centre_mm", "roll_axis", "pole_mm"))
+    used = lead["pitch"]
+    cases.append(dict(title="1. Inside the ribs: both fit today, on her own side\n(pitch motor %.0f mm and roll motor %.0f mm from the joint;\nlines are lines of sight, the cable routes are not designed)" % (used["from_sjc_mm"], lead["roll"]["from_sjc_mm"]),
                       relief=0.0, pitch=(c_p, w_p, used["margin_mm"]), roll=(c_r, w_r, lead["roll"]["margin_mm"]), paths=True, fall=lead["fall"]["ball_travel_mm"] or 0.0))
     for key, head in (("0", "2. In the pocket, today's ribs: does not fit"), ("30", "3. In the pocket, ribs cut back 30 mm:\npitch fits, roll does not")):
         row = d["pocket"][key]
         pa, ra = row["pitch_any_axis"], row["roll_after_pitch"]
-        cases.append(dict(title=head + "\n(side-fall travel left for the joint: %.0f mm of today's 45)" % (row["fall"]["chest_fixed_both_mm"] or 0.0), relief=float(key),
+        cases.append(dict(title=head + "\n(side-fall travel left for the joint: %.0f mm of today's 45)" % (row["fall"]["chest_fixed_pitch_motor_mm"] or 0.0), relief=float(key),
                           pitch=(np.array(pa["centre_mm"], float), np.array(pa["axis_vector"], float), pa["margin_mm"]),
-                          roll=(np.array(ra["centre_mm"], float), np.array(ra["axis_vector"], float), ra["margin_mm"]), paths=False, fall=row["fall"]["chest_fixed_both_mm"] or 0.0))
+                          roll=(np.array(ra["centre_mm"], float), np.array(ra["axis_vector"], float), ra["margin_mm"]), paths=False, fall=row["fall"]["chest_fixed_pitch_motor_mm"] or 0.0))
     fig, axs = plt.subplots(2, 3, figsize=(21, 13.5))
     for j, case in enumerate(cases):
         for i, (name, o, e1, e2, xl, yl, r2) in enumerate(views):
@@ -92,8 +92,9 @@ def main():
                 p = np.atleast_2d(p)
                 return np.column_stack([(p - o) @ e1, (p - o) @ e2])
             if case["paths"]:
-                ax.plot(*uv(np.array([case["pitch"][0], s.sjc])).T, "-", color=C_PITCH, lw=3, zorder=3)
-                ax.plot(*uv(np.array([case["roll"][0], idler, s.sjc])).T, "-", color=C_ROLL, lw=3, zorder=3)
+                ax.plot(*uv(np.array([case["pitch"][0], s.sjc])).T, "--", color=C_PITCH, lw=2.5, zorder=3)
+                ax.plot(*uv(np.array([case["roll"][0], idler])).T, "--", color=C_ROLL, lw=2.5, zorder=3)
+                ax.plot(*uv(np.array([idler, s.sjc])).T, ":", color=C_ROLL, lw=2.5, zorder=3)
                 ax.plot(*uv(idler).T, "s", color=C_ROLL, ms=8, zorder=4)
                 hull_patch(ax, uv(s.cylinder_points(s.sjc, s.u1, d["constants"]["BALL_RING"]["pitch_ring_radius_mm"], 5.0, step=2.0)), facecolor="none", edgecolor=C_PITCH, lw=2)
             motor(ax, uv, s, *case["pitch"][:2], od, L, case["pitch"][2], C_PITCH, "pitch")
@@ -104,18 +105,19 @@ def main():
                 ax.annotate("", uv(p0 - case["fall"] * s.uc)[0], uv(p0)[0], arrowprops=dict(arrowstyle="-|>", color=C_FALL, lw=3), zorder=6)
             else:
                 ax.plot(*uv(p0).T, "x", color=C_FALL, ms=12, mew=3, zorder=6)
-            ax.set_xlabel(xl)
+            if i == 1:
+                ax.set_xlabel(xl)
             ax.set_ylabel(yl)
             if i == 0:
                 ax.set_title(case["title"], fontsize=12)
-            ax.text(0.02, 0.97, name, transform=ax.transAxes, va="top", fontsize=11, style="italic")
+            ax.text(0.98, 0.03, name, transform=ax.transAxes, va="bottom", ha="right", fontsize=11, style="italic")
     handles = [plt.Line2D([], [], color="k", lw=1.6, label="skin"), plt.Line2D([], [], color=C_RIB, lw=2, label="ribcage wall (pink: inside the ribs; dotted: today's wall)"),
                plt.Line2D([], [], color=C_BALL, lw=1.5, ls="--", label="joint ball (kept clear for every arm pose)"),
-               plt.Line2D([], [], color=C_PITCH, lw=3, label="pitch: motor, cable loop, ring round the joint ball"),
-               plt.Line2D([], [], color=C_ROLL, lw=3, label="roll: motor, cable pair to an idler at the ball, then along the pitch axis"),
+               plt.Line2D([], [], color=C_PITCH, lw=3, label="pitch: motor, line of sight to the joint (dashed), ring inside the joint ball"),
+               plt.Line2D([], [], color=C_ROLL, lw=3, label="roll: motor, line of sight to the ball (dashed), then along the pitch axis inside the ball (dotted, not designed)"),
                plt.Line2D([], [], color=C_FALL, lw=3, label="side-fall travel left for the joint (arrow; a cross means none)"),
                plt.Rectangle((0, 0), 1, 1, facecolor=C_BAD, alpha=0.4, hatch="//", edgecolor=C_BAD, label="motor that does not fit (number: how far into a limit)")]
-    fig.legend(handles=handles, loc="lower center", ncol=4, fontsize=11, frameon=False)
+    fig.legend(handles=handles, loc="lower center", ncol=3, fontsize=11, frameon=False)
     fig.suptitle("Right shoulder, one motor type for both axes (87 mm across, 32 mm thick, 570 g). Numbers on a motor: room to spare with its mounts (+) or how far it is into a limit (-).\n"
                  "Top row from the front, bottom row from above. Parts are drawn in projection onto each slice.", fontsize=13)
     fig.tight_layout(rect=(0, 0.06, 1, 0.94))

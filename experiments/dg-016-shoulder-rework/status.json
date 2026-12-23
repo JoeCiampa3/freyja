@@ -14,8 +14,8 @@
    "title": "Baseline on the card: chest motors by Bowden",
    "idea": "adr-0025 with memo 86 and memo 143 units, scored on the same card as every other layout.",
    "state": "disproven",
-   "why": "Reference only (record 0025 stays accepted): on this card it fails the path and room rows; 0.79 to 0.86 l per side, pitch fails at the conduit friction bound (u 1.111).",
-   "athena": null,
+   "why": "Reference only (record 0025 stays accepted): on this card it fails the path and room rows; 0.79 to 0.86 l per side, pitch fails at the conduit friction bound (u 1.111); the joint ball has 45 mm of fall travel against 60 mm reserved.",
+   "athena": "weakened",
    "links": [
     "experiments/dg-016-shoulder-rework/package/claims.md"
    ]
@@ -25,8 +25,8 @@
    "title": "Pitch motor in the shoulder pocket, riding the collarbone end",
    "idea": "A motor parallel to the pitch axis in the pocket outside the ribs, short closed cable loop to the pitch pulley.",
    "state": "disproven",
-   "why": "AKE80-8 misses the pocket by 6.2 mm (14.5 mm parallel to the pitch axis) and leaves 0 mm of side-fall travel; ribs in 30 mm gives 16 mm of travel and costs 0.43 l to move 0.19 l.",
-   "athena": null,
+   "why": "AKE80-8 misses the pocket by 6.2 mm (14.5 mm parallel to the pitch axis) and overlaps the joint's room at rest; ribs in 30 mm gives 16 mm of fall travel (a 74 kN cap) and costs 0.43 l to move 0.19 l. Parked, not dropped: blocked by the fall stroke more than by size.",
+   "athena": "weakened",
    "links": [
     "experiments/dg-016-shoulder-rework/package/claims.md"
    ]
@@ -36,8 +36,8 @@
    "title": "Roll screw in the moving half of the collarbone, cables through the pitch bore",
    "idea": "A ball screw along the collarbone whose nut pulls a cable pair through a hollow pitch hub to a roll pulley.",
    "state": "disproven",
-   "why": "Smallest screw unit 124.2 mm against 80.5 mm allowed; 58 mm tube 11.4 mm into the arm sweep; the pole idler is 10.1 mm into the sweep.",
-   "athena": null,
+   "why": "Smallest screw unit 124.2 mm against 77.5 mm allowed at the 60 mm stroke; 58 mm tube 11.4 mm into the arm sweep; the pole idler is 10.1 mm into the sweep. Drop.",
+   "athena": "weakened",
    "links": [
     "experiments/dg-016-shoulder-rework/package/claims.md"
    ]
@@ -47,8 +47,8 @@
    "title": "The same two small motors inside the ribs on open cables (lead)",
    "idea": "Fall stroke unchanged; actuators on the non-moving half of the member, open cables along it.",
    "state": "disproven",
-   "why": "Best of the rest, not promising by the ticket rule: two AKE80-8 fit inside the ribs at 124 and 184 mm from the joint; 0.38 l against 0.79 to 0.86 l; loads pass (0.871, 0.722); the turn inside the joint ball is not designed.",
-   "athena": null,
+   "why": "Best of the rest, not promising by the ticket rule: two AKE80-8 fit inside the ribs on her own side at 160.5 and 142.0 mm from the joint (margins +0.1 and +0.3 mm); 0.38 l against 0.79 to 0.86 l; loads pass (0.871, 0.722); only lines of sight exist, no path is worked out. Pursue as a volume and mass saving.",
+   "athena": "refuted",
    "links": [
     "experiments/dg-016-shoulder-rework/package/claims.md"
    ]
@@ -58,8 +58,8 @@
    "title": "Roll as a linear actuator in the upper arm",
    "idea": "A length and diameter ledger with real parts at +0, +10 and +20 mm, in series and centred.",
    "state": "disproven",
-   "why": "328 to 358 mm in series against 293.4 mm; a wider arm does not change it.",
-   "athena": null,
+   "why": "328 to 358 mm in series against 293.4 mm, and the 58 mm roll tube has no coaxial room in today's arm (12 mm at +10, 106 mm at +20). Drop.",
+   "athena": "weakened",
    "links": [
     "experiments/dg-016-shoulder-rework/package/claims.md"
    ]
@@ -69,8 +69,8 @@
    "title": "Ball and socket on cables",
    "idea": "Wrench closure over the required set for 4 to 6 cables with attachments inside the body; motor count.",
    "state": "disproven",
-   "why": "Six plain cables hold 11 to 12.5 % of poses; winding cables 84 to 86 %; 2802 W against 287 W.",
-   "athena": null,
+   "why": "Six plain cables hold 11 to 12.5 % of poses; the best winding layouts 86.5 to 88.3 %, never all. Drop.",
+   "athena": "weakened",
    "links": [
     "experiments/dg-016-shoulder-rework/package/claims.md"
    ]
@@ -78,36 +78,43 @@
  ],
  "findings": [
   {
-   "text": "A pocket outside the ribs sits at the joint: largest sphere 44.8 mm radius, centred 22.1 mm medial of the shoulder joint centre; the joint ball (28.94 mm) sits inside it.",
-   "verdict": "untested",
+   "text": "A pocket outside the ribs sits at the joint: largest sphere of room 44.8 mm radius, centred 22.1 mm medial of the shoulder joint centre; the 28.94 mm joint ball overlaps it and reaches 6.2 mm past it.",
+   "verdict": "weakened",
    "links": [
     "experiments/dg-016-shoulder-rework/package/data/p1_numbers.json"
    ]
   },
   {
-   "text": "The lateral fall stroke of adr-0025 D7 (57 mm) is already short against the ribcage wall of memo 109b: the joint ball meets the wall after 45.0 mm along the collarbone.",
-   "verdict": "untested",
+   "text": "The lateral fall stroke of adr-0025 D7 (60 mm along the member, 57 mm along the force) is already short against the ribcage wall of memo 109b: the joint ball meets the wall after 45.0 mm along the collarbone (a 26.3 kN cap, not 20 kN), and after 13.6 degrees of rotation against 15.3 reserved.",
+   "verdict": "weakened",
    "links": [
     "experiments/dg-016-shoulder-rework/package/data/p1_numbers.json"
    ]
   },
   {
-   "text": "No layout takes a shoulder motor out of the ribcage at today's shape with its path worked out; the best layout halves the motors' volume (0.38 l against 0.79 to 0.86 l per side) but stays inside the ribs.",
-   "verdict": "untested",
+   "text": "No layout takes a shoulder motor out of the ribcage at today's shape with its path worked out; the best layout halves the motors' volume (0.38 l against 0.79 to 0.86 l per side) but stays inside the ribs and has only lines of sight to the joint.",
+   "verdict": "weakened",
    "links": [
     "experiments/dg-016-shoulder-rework/package/claims.md"
    ]
   },
   {
    "text": "The arm's column covers both ends of the pitch axis and 79 % of the joint ball's surface, so cables can only enter the ball near the collarbone, and the turn onto the pitch axis must be made inside the ball.",
-   "verdict": "untested",
+   "verdict": "weakened",
    "links": [
     "experiments/dg-016-shoulder-rework/package/data/layout.json"
+   ]
+  },
+  {
+   "text": "A smaller pitch motor is possible only by giving up speed or payload: the AKE60-8 (69 x 25 mm, 260 g) carries 1 kg at 180 deg/s unloaded (today 331.8) or 0.5 kg at 221.8 deg/s; nothing smaller carries a payload. Reported apart; arm specifications are not changed.",
+   "verdict": "untested",
+   "links": [
+    "experiments/dg-016-shoulder-rework/package/data/smaller_pitch.json"
    ]
   }
  ],
  "questions": [],
- "rounds": 0,
+ "rounds": 1,
  "clock": {
   "p1-explore": {
    "minutes": 35,
@@ -116,6 +123,10 @@
   "p2-execute": {
    "minutes": 95,
    "turns": 90
+  },
+  "p3-review": {
+   "minutes": 60,
+   "turns": 110
   }
  },
  "updated_commit": "53eb075e92f0"

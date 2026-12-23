@@ -268,7 +268,8 @@ def main():
         for dev in (10.0, 20.0, 30.0):
             for az in np.arange(0, 360, 30):
                 dd = -math.cos(math.radians(dev)) * s.uc + math.sin(math.radians(dev)) * (math.cos(math.radians(az)) * e1c + math.sin(math.radians(az)) * e2c)
-                bent.append(ball_travel(s, G, relief, bare, direction=dd)[0] or 80.0)
+                tb = ball_travel(s, G, relief, bare, direction=dd)[0]
+                bent.append(80.0 if tb is None else tb)                # None: no contact within the 80 mm tested
         Fw = np.minimum(G.f["wall"] - s.rib_gap + relief, G.f["spine"])
         ride = {}
         for name, parts in (("pitch motor riding with the joint", ("pitch motor",)), ("both motors riding with the joint", ("pitch motor", "roll motor"))):

@@ -21,3 +21,16 @@ Daedalus's attempt log. Athena never reads it.
 - Constants: `R_PITCH_MAX` 24 and `R_ROLL_MAX` 22 were fixed before the first run and kept. The to-scale check that both pulleys must share the 28.94 mm ball came later and is reported as its own row (ring 22, pulley 17), not by changing the constants.
 - I patched two scripts with a shell heredoc (python string replace) during P2; each patch was confirmed with grep before the next run. Multi-line new files were written with the editor tool.
 - The clock in this container read 18:47Z when claims.md was written; P2 took about 90 min of the 300 min P2 and P3 budget.
+
+## P3 round 1 (18:50Z to 19:24Z, then paused at the usage limit until 21:00Z)
+- Athena round 1 (Sonnet, 23 min): 8 upheld, 14 weakened, 3 refuted. The negative result stands. All findings accepted (responses/response-1.md).
+- My mistakes that the review caught: no midline constraint in the inside-ribs search (the roll motor overlapped its mirror); a centre-to-centre line called a path; the wider-arm line claimed and not computed; the 57 mm figure compared with a travel along the member (it is 60 mm there); "not diameter" in the upper-arm ledger; "at most 86 %" against 88.3 % in my own JSON; a stale reason on the baseline's path row.
+- Fixes in scorecard.py and layout.py: midline gap and a joint pair search; lines of sight with `paths_worked_out: false`; end-to-end change in the falls; rotation mode of the fall; wider-arm rows; stepped idler as large as the motor.
+- Mistake found by me while rewriting the claims: `ball_travel(...)[0] or 80.0` turned a travel of 0.0 into 80 mm in the best-direction row at today's ribs. Fixed and rerun (only that one value changed in layout.json).
+- `geom.py` held an absolute temp path in a tracked file; now `tempfile.gettempdir()`.
+- New line from Joe at 18:55Z (smaller pitch motors and their cost): `smaller_pitch.py`, claim C26.
+- Shell-heredoc patches were used again for one-line replacements in scripts (each with an assert on the old text and a grep after); whole files were written with the editor tool.
+- Paused 19:24Z at the usage limit with everything pushed (2eb18f96); resumed 21:00Z. The pause is not counted in the clock.
+
+## P3 round 2 (from 21:00Z)
+- claims.md rewritten as round 2 (C1 to C25 corrected, C26 to C31 new); fig_layout.py moved to the new keys; layout.png redrawn and looked at.
