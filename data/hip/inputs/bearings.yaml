@@ -1,0 +1,20 @@
+# Catalogue bearings analysis/hip_joint.py may pick (memo 153). Authored. Ratings are ISO basic ratings as the maker or seller prints them.
+# `read`: `repo` = copied from data/maker-extracts/spine-r4/bearings.md (read verbatim on Joe's PC, 2026-12-16);
+# `fetch-summary` = read in this run through a fetch tool that summarises the page; check against the maker's sheet before buying.
+schema: hip-joint-bearings/1
+bearings:
+  - {id: nsk-6805, kind: deep_groove, d_mm: 25, D_mm: 37, B_mm: 7, C_n: 4950, C0_n: 3150, read: repo, source: "NSK brochure SRDG/APB/25 p. 11 (bearings.md B1)"}
+  - {id: nsk-6905, kind: deep_groove, d_mm: 25, D_mm: 42, B_mm: 9, C_n: 7750, C0_n: 4550, read: repo, source: "NSK brochure SRDG/APB/25 p. 11 (bearings.md B1)"}
+  - {id: nsk-6806, kind: deep_groove, d_mm: 30, D_mm: 42, B_mm: 7, C_n: 5200, C0_n: 3650, read: repo, source: "NSK brochure SRDG/APB/25 p. 11 (bearings.md B1)"}
+  - {id: nsk-6906, kind: deep_groove, d_mm: 30, D_mm: 47, B_mm: 9, C_n: 7950, C0_n: 5000, read: repo, source: "NSK brochure SRDG/APB/25 p. 11 (bearings.md B1)"}
+  - {id: nsk-6907, kind: deep_groove, d_mm: 35, D_mm: 55, B_mm: 10, C_n: 11600, C0_n: 7250, read: fetch-summary, source: "nsk.com/engineering/6907c2p6-apn.html"}
+  - {id: nsk-6908, kind: deep_groove, d_mm: 40, D_mm: 62, B_mm: 12, C_n: 15000, C0_n: 10000, read: fetch-summary, source: "nsk.com/engineering/6908-dgbb-sr.html"}
+  - {id: nsk-6205, kind: deep_groove, d_mm: 25, D_mm: 52, B_mm: 15, C_n: 15400, C0_n: 7850, read: fetch-summary, source: "nsk.com/engineering/6205-dgbb-sr.html"}
+  - {id: nsk-6007, kind: deep_groove, d_mm: 35, D_mm: 62, B_mm: 14, C_n: 17600, C0_n: 10300, read: fetch-summary, source: "nsk.com/engineering/6007-dgbb-sr.html"}
+  - {id: skf-na4903, kind: needle, d_mm: 17, D_mm: 30, B_mm: 13, C_n: 11400, C0_n: 16300, read: fetch-summary, source: "RS Components stock no. 209-2307, SKF NA 4903 (a seller's page, not SKF's own)"}
+  - {id: skf-na4904, kind: needle, d_mm: 20, D_mm: 37, B_mm: 17, C_n: 21600, C0_n: 28000, read: fetch-summary, source: "RS Components stock no. 209-2308, SKF NA 4904 (a seller's page, not SKF's own)"}
+  - {id: skf-na4905, kind: needle, d_mm: 25, D_mm: 42, B_mm: 17, C_n: 28000, C0_n: 34500, read: fetch-summary, source: "RS Components stock no. 465-082, SKF NA 4905 (a seller's page, not SKF's own; SKF's product page did not load. From memory SKF's catalogue prints lower values, 24.2 and 31.5 kN; unresolved, and no pass depends on it)"}
+  - {id: thk-rb3010, kind: crossed_roller, d_mm: 30, D_mm: 55, B_mm: 10, dp_mm: 41.5, C_n: 7350, C0_n: 8360, read: fetch-summary, source: "THK Cross-Roller Ring catalogue 510E p. A18-22, model RB"}
+  - {id: thk-rb3510, kind: crossed_roller, d_mm: 35, D_mm: 60, B_mm: 10, dp_mm: 46.5, C_n: 7640, C0_n: 9120, read: fetch-summary, source: "THK Cross-Roller Ring catalogue 510E p. A18-22, model RB"}
+  - {id: thk-rb4010, kind: crossed_roller, d_mm: 40, D_mm: 65, B_mm: 10, dp_mm: 51.5, C_n: 8330, C0_n: 10600, read: fetch-summary, source: "THK Cross-Roller Ring catalogue 510E p. A18-22, model RB"}
+  - {id: thk-rb5013, kind: crossed_roller, d_mm: 50, D_mm: 80, B_mm: 13, dp_mm: 64.0, C_n: 16700, C0_n: 20900, read: fetch-summary, source: "THK Cross-Roller Ring catalogue 510E p. A18-22, model RB"}
