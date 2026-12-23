@@ -105,3 +105,5 @@ B1, B2, B4 and B5 can run on fixed adjusters inside the small angle found above;
 
 One correction to my wheel idea: a wheel that fits between the two cables of a pair is at most 18 to 26 mm across, against the 100 mm (50 mm bend
 radius) the spine spec asks of a 4 mm cable. A short pivoting arm with the cable ends pinned to it does the same job without bending the cable. Not sized.
+
+Bones in the picture: BodyParts3D, (c) The Database Center for Life Science, CC BY-SA 2.1 Japan; pelvis NIH 3D (Visible Human female); see `data/skeleton/ATTRIBUTION.md`.
