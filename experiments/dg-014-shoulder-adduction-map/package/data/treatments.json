@@ -8,6 +8,7 @@
   "reading": "a cut steep enough to follow the front of the map forbids aa = 0 at 20 degrees of extension, which the arm swing uses; a flat cut is today's box",
   "that_cut_at_fe_minus_20_deg": -4.1
  },
+ "contacts": "off in T0, T1 and T3c (mjDSBL_CONTACT), on in T3a: the first three show the joint stop alone",
  "generated_by": "experiments/dg-014-shoulder-adduction-map/package/scripts/treatments.py",
  "hold_s": 1.5,
  "map": "experiments/dg-014-shoulder-adduction-map/package/data/adduction_map.json",
@@ -18,262 +19,342 @@
   "T0_box_today": {
    "hold": [
     {
+     "computed_free_line_deg": 9.37,
      "fe_deg": -40.0,
      "free_line_deg": 8.67,
+     "past_computed_free_line_deg": -9.33,
      "past_free_line_deg": -8.62,
      "rest_aa_deg": 0.04
     },
     {
+     "computed_free_line_deg": 3.2,
      "fe_deg": -20.0,
      "free_line_deg": 3.2,
+     "past_computed_free_line_deg": -3.16,
      "past_free_line_deg": -3.16,
      "rest_aa_deg": 0.04
     },
     {
+     "computed_free_line_deg": 0.02,
      "fe_deg": 0.0,
      "free_line_deg": 0.23,
+     "past_computed_free_line_deg": 0.02,
      "past_free_line_deg": -0.19,
      "rest_aa_deg": 0.04
     },
     {
+     "computed_free_line_deg": -1.4,
      "fe_deg": 20.0,
      "free_line_deg": -1.4,
+     "past_computed_free_line_deg": 1.44,
      "past_free_line_deg": 1.44,
      "rest_aa_deg": 0.04
     },
     {
+     "computed_free_line_deg": 1.65,
      "fe_deg": 45.0,
      "free_line_deg": 1.6,
+     "past_computed_free_line_deg": -1.61,
      "past_free_line_deg": -1.56,
      "rest_aa_deg": 0.04
     },
     {
+     "computed_free_line_deg": 3.43,
      "fe_deg": 60.0,
      "free_line_deg": 3.55,
+     "past_computed_free_line_deg": -3.39,
      "past_free_line_deg": -3.51,
      "rest_aa_deg": 0.04
     },
     {
+     "computed_free_line_deg": 13.63,
      "fe_deg": 90.0,
      "free_line_deg": 13.91,
+     "past_computed_free_line_deg": -13.59,
      "past_free_line_deg": -13.86,
      "rest_aa_deg": 0.04
     },
     {
+     "computed_free_line_deg": 26.59,
      "fe_deg": 120.0,
      "free_line_deg": 26.13,
+     "past_computed_free_line_deg": -26.55,
      "past_free_line_deg": -26.09,
      "rest_aa_deg": 0.04
     },
     {
+     "computed_free_line_deg": 24.44,
      "fe_deg": 150.0,
      "free_line_deg": 24.4,
+     "past_computed_free_line_deg": -24.4,
      "past_free_line_deg": -24.36,
      "rest_aa_deg": 0.04
     }
    ],
+   "largest_past_computed_free_line_deg": 1.44,
    "largest_past_free_line_deg": 1.44,
-   "microseconds_per_step": 22.9,
+   "microseconds_per_step": 21.7,
    "step_time_ratio_to_T0": 1.0,
    "sweep_120_to_minus_40": {
     "largest_past_free_line_deg": 1.54,
     "mean_past_free_line_deg": -4.03
-   }
+   },
+   "sweep_largest_distance_from_computed_free_line_deg": 1.55
   },
   "T1_box_joint_end": {
    "hold": [
     {
+     "computed_free_line_deg": 9.37,
      "fe_deg": -40.0,
      "free_line_deg": 8.67,
+     "past_computed_free_line_deg": 37.77,
      "past_free_line_deg": 38.48,
      "rest_aa_deg": 47.14
     },
     {
+     "computed_free_line_deg": 3.2,
      "fe_deg": -20.0,
      "free_line_deg": 3.2,
+     "past_computed_free_line_deg": 43.94,
      "past_free_line_deg": 43.94,
      "rest_aa_deg": 47.14
     },
     {
+     "computed_free_line_deg": 0.02,
      "fe_deg": 0.0,
      "free_line_deg": 0.23,
+     "past_computed_free_line_deg": 47.12,
      "past_free_line_deg": 46.91,
      "rest_aa_deg": 47.14
     },
     {
+     "computed_free_line_deg": -1.4,
      "fe_deg": 20.0,
      "free_line_deg": -1.4,
+     "past_computed_free_line_deg": 48.54,
      "past_free_line_deg": 48.54,
      "rest_aa_deg": 47.14
     },
     {
+     "computed_free_line_deg": 1.65,
      "fe_deg": 45.0,
      "free_line_deg": 1.6,
+     "past_computed_free_line_deg": 45.49,
      "past_free_line_deg": 45.54,
      "rest_aa_deg": 47.14
     },
     {
+     "computed_free_line_deg": 3.43,
      "fe_deg": 60.0,
      "free_line_deg": 3.55,
+     "past_computed_free_line_deg": 43.71,
      "past_free_line_deg": 43.59,
      "rest_aa_deg": 47.14
     },
     {
+     "computed_free_line_deg": 13.63,
      "fe_deg": 90.0,
      "free_line_deg": 13.91,
+     "past_computed_free_line_deg": 33.51,
      "past_free_line_deg": 33.24,
      "rest_aa_deg": 47.14
     },
     {
+     "computed_free_line_deg": 26.59,
      "fe_deg": 120.0,
      "free_line_deg": 26.13,
+     "past_computed_free_line_deg": 20.55,
      "past_free_line_deg": 21.01,
      "rest_aa_deg": 47.14
     },
     {
+     "computed_free_line_deg": 24.44,
      "fe_deg": 150.0,
      "free_line_deg": 24.4,
+     "past_computed_free_line_deg": 22.7,
      "past_free_line_deg": 22.74,
      "rest_aa_deg": 47.14
     }
    ],
+   "largest_past_computed_free_line_deg": 48.54,
    "largest_past_free_line_deg": 48.54,
-   "microseconds_per_step": 20.6,
-   "step_time_ratio_to_T0": 0.9,
+   "microseconds_per_step": 20.3,
+   "step_time_ratio_to_T0": 0.94,
    "sweep_120_to_minus_40": {
     "largest_past_free_line_deg": 48.64,
     "mean_past_free_line_deg": 43.07
-   }
+   },
+   "sweep_largest_distance_from_computed_free_line_deg": 48.65
   },
   "T3a_primitive_contact": {
    "hold": [
     {
+     "computed_free_line_deg": 9.37,
      "fe_deg": -40.0,
      "free_line_deg": 8.67,
+     "past_computed_free_line_deg": 35.28,
      "past_free_line_deg": 35.99,
      "rest_aa_deg": 44.65
     },
     {
+     "computed_free_line_deg": 3.2,
      "fe_deg": -20.0,
      "free_line_deg": 3.2,
+     "past_computed_free_line_deg": 26.26,
      "past_free_line_deg": 26.26,
      "rest_aa_deg": 29.46
     },
     {
+     "computed_free_line_deg": 0.02,
      "fe_deg": 0.0,
      "free_line_deg": 0.23,
+     "past_computed_free_line_deg": 4.4,
      "past_free_line_deg": 4.19,
      "rest_aa_deg": 4.42
     },
     {
+     "computed_free_line_deg": -1.4,
      "fe_deg": 20.0,
      "free_line_deg": -1.4,
+     "past_computed_free_line_deg": 38.63,
      "past_free_line_deg": 38.63,
      "rest_aa_deg": 37.23
     },
     {
+     "computed_free_line_deg": 1.65,
      "fe_deg": 45.0,
      "free_line_deg": 1.6,
+     "past_computed_free_line_deg": 45.49,
      "past_free_line_deg": 45.54,
      "rest_aa_deg": 47.14
     },
     {
+     "computed_free_line_deg": 3.43,
      "fe_deg": 60.0,
      "free_line_deg": 3.55,
+     "past_computed_free_line_deg": 43.71,
      "past_free_line_deg": 43.59,
      "rest_aa_deg": 47.14
     },
     {
+     "computed_free_line_deg": 13.63,
      "fe_deg": 90.0,
      "free_line_deg": 13.91,
+     "past_computed_free_line_deg": 33.51,
      "past_free_line_deg": 33.24,
      "rest_aa_deg": 47.14
     },
     {
+     "computed_free_line_deg": 26.59,
      "fe_deg": 120.0,
      "free_line_deg": 26.13,
+     "past_computed_free_line_deg": 20.55,
      "past_free_line_deg": 21.01,
      "rest_aa_deg": 47.14
     },
     {
+     "computed_free_line_deg": 24.44,
      "fe_deg": 150.0,
      "free_line_deg": 24.4,
+     "past_computed_free_line_deg": 22.7,
      "past_free_line_deg": 22.74,
      "rest_aa_deg": 47.14
     }
    ],
+   "largest_past_computed_free_line_deg": 45.49,
    "largest_past_free_line_deg": 45.54,
-   "microseconds_per_step": 24.9,
-   "step_time_ratio_to_T0": 1.09,
+   "microseconds_per_step": 25.2,
+   "step_time_ratio_to_T0": 1.16,
    "sweep_120_to_minus_40": {
     "largest_past_free_line_deg": 47.51,
     "mean_past_free_line_deg": 34.43
-   }
+   },
+   "sweep_largest_distance_from_computed_free_line_deg": 47.55
   },
   "T3c_stop_from_table": {
    "hold": [
     {
+     "computed_free_line_deg": 9.37,
      "fe_deg": -40.0,
      "free_line_deg": 8.67,
+     "past_computed_free_line_deg": -0.66,
      "past_free_line_deg": 0.04,
      "rest_aa_deg": 8.71
     },
     {
+     "computed_free_line_deg": 3.2,
      "fe_deg": -20.0,
      "free_line_deg": 3.2,
+     "past_computed_free_line_deg": 0.04,
      "past_free_line_deg": 0.04,
      "rest_aa_deg": 3.24
     },
     {
+     "computed_free_line_deg": 0.02,
      "fe_deg": 0.0,
      "free_line_deg": 0.23,
+     "past_computed_free_line_deg": 0.26,
      "past_free_line_deg": 0.04,
      "rest_aa_deg": 0.28
     },
     {
+     "computed_free_line_deg": -1.4,
      "fe_deg": 20.0,
      "free_line_deg": -1.4,
+     "past_computed_free_line_deg": 0.04,
      "past_free_line_deg": 0.04,
      "rest_aa_deg": -1.36
     },
     {
+     "computed_free_line_deg": 1.65,
      "fe_deg": 45.0,
      "free_line_deg": 1.6,
+     "past_computed_free_line_deg": -0.01,
      "past_free_line_deg": 0.04,
      "rest_aa_deg": 1.64
     },
     {
+     "computed_free_line_deg": 3.43,
      "fe_deg": 60.0,
      "free_line_deg": 3.55,
+     "past_computed_free_line_deg": 0.16,
      "past_free_line_deg": 0.04,
      "rest_aa_deg": 3.59
     },
     {
+     "computed_free_line_deg": 13.63,
      "fe_deg": 90.0,
      "free_line_deg": 13.91,
+     "past_computed_free_line_deg": 0.32,
      "past_free_line_deg": 0.04,
      "rest_aa_deg": 13.95
     },
     {
+     "computed_free_line_deg": 26.59,
      "fe_deg": 120.0,
      "free_line_deg": 26.13,
+     "past_computed_free_line_deg": -0.41,
      "past_free_line_deg": 0.04,
      "rest_aa_deg": 26.18
     },
     {
+     "computed_free_line_deg": 24.44,
      "fe_deg": 150.0,
      "free_line_deg": 24.4,
+     "past_computed_free_line_deg": 0.0,
      "past_free_line_deg": 0.04,
      "rest_aa_deg": 24.44
     }
    ],
+   "largest_past_computed_free_line_deg": 0.66,
    "largest_past_free_line_deg": 0.04,
-   "microseconds_per_step": 24.8,
-   "step_time_ratio_to_T0": 1.08,
+   "microseconds_per_step": 24.6,
+   "step_time_ratio_to_T0": 1.13,
    "sweep_120_to_minus_40": {
     "largest_past_free_line_deg": 0.41,
     "mean_past_free_line_deg": 0.14
-   }
+   },
+   "sweep_largest_distance_from_computed_free_line_deg": 1.13
   }
  }
 }

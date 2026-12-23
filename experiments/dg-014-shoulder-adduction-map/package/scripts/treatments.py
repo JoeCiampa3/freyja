@@ -113,6 +113,8 @@ def main(argv=None):
     doc = json.loads(Path(a.map).read_text(encoding="utf-8"))
     J = doc["joint"]["value_deg"]
     free_at = table_fn(doc)
+    mfe = np.array([r_["fe_deg"] for r_ in doc["map"]]); mfree = np.array([r_["free_deg"] for r_ in doc["map"]])
+    computed = lambda f: float(np.interp(f, mfe, mfree))          # the free line of the reference grid itself, not the short table
     variants = {"T0_box_today": dict(upper=None, contacts=False, limit=None),
                 "T1_box_joint_end": dict(upper=J, contacts=False, limit=None),
                 "T3a_primitive_contact": dict(upper=J, contacts=True, limit=None),
@@ -124,18 +126,23 @@ def main(argv=None):
             m = build(v["upper"], v["contacts"])
             tr, dt = run(m, lambda t, f=f: f, v["limit"])
             rest = float(tr[-200:, 2].mean())
-            rows.append({"fe_deg": f, "rest_aa_deg": round(rest, 2), "free_line_deg": round(free_at(f), 2), "past_free_line_deg": round(rest - free_at(f), 2)})
+            rows.append({"fe_deg": f, "rest_aa_deg": round(rest, 2), "free_line_deg": round(free_at(f), 2), "past_free_line_deg": round(rest - free_at(f), 2),
+                         "computed_free_line_deg": round(computed(f), 2), "past_computed_free_line_deg": round(rest - computed(f), 2)})
             per_step.append(dt)
         m = build(v["upper"], v["contacts"])
         tr, dt = run(m, lambda t: 120.0 - 160.0 * min(t / 8.0, 1.0), v["limit"], seconds=8.0)
         past = tr[len(tr) // 8:, 2] - np.array([free_at(x) for x in tr[len(tr) // 8:, 1]])
+        past_c = tr[len(tr) // 8:, 2] - np.array([computed(x) for x in tr[len(tr) // 8:, 1]])
         res[name] = {"hold": rows, "largest_past_free_line_deg": round(max(r["past_free_line_deg"] for r in rows), 2),
+                     "largest_past_computed_free_line_deg": round(max(abs(r["past_computed_free_line_deg"]) for r in rows), 2) if name.startswith("T3c") else round(max(r["past_computed_free_line_deg"] for r in rows), 2),
+                     "sweep_largest_distance_from_computed_free_line_deg": round(float(np.abs(past_c).max()), 2) if name.startswith("T3c") else round(float(past_c.max()), 2),
                      "sweep_120_to_minus_40": {"largest_past_free_line_deg": round(float(past.max()), 2), "mean_past_free_line_deg": round(float(past.mean()), 2)},
                      "microseconds_per_step": round(1e6 * float(np.median(per_step)), 1)}
     base = res["T0_box_today"]["microseconds_per_step"]
     for name in res:
         res[name]["step_time_ratio_to_T0"] = round(res[name]["microseconds_per_step"] / base, 2)
     out = {"schema": "dg-014-treatments/1", "generated_by": am.rel(__file__), "map": am.rel(a.map), "torque_nm": TORQUE_NM, "hold_s": HOLD_S,
+           "contacts": "off in T0, T1 and T3c (mjDSBL_CONTACT), on in T3a: the first three show the joint stop alone",
            "timing_note": "microseconds per step are wall clock on the machine that ran this and are not reproducible to the digit; the ratio is the result",
            "variants": res, "T3b_fixed_tendons": convexity(doc)}
     Path(a.out).mkdir(parents=True, exist_ok=True)

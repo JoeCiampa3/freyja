@@ -64,6 +64,27 @@
  },
  "joint": {
   "assumption": "zero of horizontal flexion is the arm abducted 90 degrees (the JARM definition); the paper's Methods do not state it",
+  "away_from_fe_90": {
+   "jarm_supplementary_adduction": {
+    "anchors": [
+     {
+      "as_aa_deg": 74.0,
+      "at_flexion_deg": 20.0,
+      "from_vertical_deg": 75.0
+     },
+     {
+      "as_aa_deg": 68.5,
+      "at_flexion_deg": 45.0,
+      "from_vertical_deg": 75.0
+     }
+    ],
+    "read": "secondary",
+    "reading": "a reference value, not a sample mean, read in a reprint; it says the joint's own end at low flexion is past 47.1, so the constant is on the low side there",
+    "verbatim": "20\u00b0\u307e\u305f\u306f 45\u00b0\u5c48\u66f2\u4f4d\u3067\u884c\u3046"
+   },
+   "tag": "[design]",
+   "what": "the value is measured at 90 degrees of flexion only; carrying it as a constant to every other flexion angle is this goal's choice"
+  },
   "compare": {
    "jarm_reference_deg": 45.0,
    "moromizato_male_deg": 40.7
@@ -76,6 +97,66 @@
   "source": "Moromizato et al. 2016, J Physiol Anthropol 35:23, doi 10.1186/s40101-016-0112-8, Table 1, Shoulder horizontal flexion, Female mean and SD",
   "value_deg": 47.1,
   "verbatim": "Shoulder horizontal flexion 133.6 9.4 137.1 9.2 130.7 8.6"
+ },
+ "keepout_sensitivity": {
+  "keepout120": {
+   "b1_edge_points_past_free": 70,
+   "b1_largest_depth_mm": 13.2,
+   "free_at_fe_90_deg": 22.77,
+   "keepout_mm": 120.0,
+   "singular_end_angle_to_free_zone_deg": 30.9,
+   "tasks": [
+    {
+     "depth_mm": 23.2,
+     "task": "touch the other shoulder",
+     "zone": "press"
+    },
+    {
+     "depth_mm": 4.2,
+     "task": "touch the other ear",
+     "zone": "press"
+    },
+    {
+     "depth_mm": 9.5,
+     "task": "perineal care, other-side arm",
+     "zone": "press"
+    },
+    {
+     "depth_mm": 3.8,
+     "task": "deodorant",
+     "zone": "press"
+    }
+   ]
+  },
+  "keepout145": {
+   "b1_edge_points_past_free": 46,
+   "b1_largest_depth_mm": 7.9,
+   "free_at_fe_90_deg": 30.49,
+   "keepout_mm": 145.0,
+   "singular_end_angle_to_free_zone_deg": 27.9,
+   "tasks": [
+    {
+     "depth_mm": 20.4,
+     "task": "touch the other shoulder",
+     "zone": "press"
+    },
+    {
+     "depth_mm": -2.0,
+     "task": "touch the other ear",
+     "zone": "free"
+    },
+    {
+     "depth_mm": 4.2,
+     "task": "perineal care, other-side arm",
+     "zone": "press"
+    },
+    {
+     "depth_mm": -2.8,
+     "task": "deodorant",
+     "zone": "free"
+    }
+   ]
+  }
  },
  "map": [
   {
@@ -1431,6 +1512,9 @@
    "grid": "finer"
   },
   "gate_deg": 2.0,
+  "inside_steps_hard_table_can_be_under_by_deg": [
+   17.6
+  ],
   "inside_steps_hard_table_minus_computed_deg": {
    "max": -4.69,
    "min": -4.69
@@ -1724,17 +1808,31 @@
    23.5,
    22.5
   ],
+  "model_primitive_minus_forearm_deg": {
+   "max": 48.54,
+   "min": -11.28
+  },
   "model_primitive_minus_free_deg": {
    "flexion_angles_without_primitive_contact": 0,
    "max": 63.57,
    "min": 4.23
+  },
+  "model_primitive_pairs": {
+   "contacts_at_fe_90_aa_47": [],
+   "filterparent_disabled": false,
+   "upper_arm_parent_is_thorax": true
   },
   "rom_sweep_adduction_leg": {
    "degrees_past_free_line": 46.6,
    "depth_at_top_proposed_mm": 96.9,
    "fe_deg": 0.0,
    "top_proposed_deg": 46.63,
-   "top_today_deg": 0.0
+   "top_today_deg": 0.0,
+   "with_a_cap_at_the_free_line": {
+    "depth_mm": 0.0,
+    "top_deg": 0.02,
+    "what": "the sweep's adduction end set to the smaller of 99 percent of the box and the map's free line at the sweep's flexion (floored at 0): a reader that does not exist yet"
+   }
   },
   "share_of_flexion_range_where_box_proposed_exceeds_free": 1.0,
   "share_of_flexion_range_where_box_proposed_exceeds_hard": 0.602,

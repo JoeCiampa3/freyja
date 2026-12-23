@@ -122,7 +122,23 @@ def joint_end():
     return {"value_deg": round(f["value"] - 90.0, 1), "sd_deg": f["sd"], "n": f["n"], "horizontal_flexion_deg": f["value"],
             "source": "Moromizato et al. 2016, J Physiol Anthropol 35:23, doi 10.1186/s40101-016-0112-8, Table 1, Shoulder horizontal flexion, Female mean and SD",
             "verbatim": f["verbatim"], "assumption": "zero of horizontal flexion is the arm abducted 90 degrees (the JARM definition); the paper's Methods do not state it",
-            "compare": {"moromizato_male_deg": round(m["value"] - 90.0, 1), "jarm_reference_deg": round(jarm["value"] - 90.0, 1)}}
+            "compare": {"moromizato_male_deg": round(m["value"] - 90.0, 1), "jarm_reference_deg": round(jarm["value"] - 90.0, 1)},
+            "away_from_fe_90": {"tag": "[design]", "what": "the value is measured at 90 degrees of flexion only; carrying it as a constant to every other flexion angle is this goal's choice",
+                                "jarm_supplementary_adduction": jarm_anchors(src)}}
+
+
+def jarm_anchors(src):
+    """The Japanese standard's supplementary adduction test (75 degrees from vertical, done at 20 or 45 degrees of flexion), as the model's two angles:
+    the humerus is 75 degrees from straight down in the plane that holds the vertical and the direction (sin fe0, 0, -cos fe0) turned toward the midline."""
+    v = next(x for x in src["jarm_table_reprints"]["values"] if x["quantity"].startswith("adduction, supplementary"))
+    out = []
+    for fe0 in (20.0, 45.0):
+        # a rotation of the arm, already flexed by fe0, about the anteroposterior axis through the shoulder until it is 75 degrees from the vertical line
+        f0 = np.radians(fe0)
+        best = min(((abs(np.degrees(np.arccos(np.cos(a) * np.cos(f0))) - float(v["value"])), np.degrees(a)) for a in np.radians(np.arange(0.0, 90.0, 0.01))))
+        out.append({"at_flexion_deg": fe0, "from_vertical_deg": float(v["value"]), "as_aa_deg": round(float(best[1]), 1)})
+    return {"read": src["jarm_table_reprints"]["read"], "verbatim": v["verbatim"], "anchors": out,
+            "reading": "a reference value, not a sample mean, read in a reprint; it says the joint's own end at low flexion is past 47.1, so the constant is on the low side there"}
 
 
 def tasks():
@@ -205,6 +221,24 @@ def table_value(tx, ty, steps, f):
     return out
 
 
+def primitive_pairs():
+    """Which arm-body geom pairs the model collides at all, at fe 90 and aa 47 (deep in the chest by the map): MuJoCo filters a body against its parent."""
+    import mujoco
+    m = mujoco.MjModel.from_xml_path(str(cm.MODEL))
+    d = mujoco.MjData(m)
+    q = {n: m.jnt_qposadr[mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_JOINT, n)] for n in ("shoulder_fe_right", "shoulder_aa_right")}
+    ua = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, "upper_arm_right")
+    th = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, "thorax")
+    d.qpos[:] = m.qpos0
+    d.qpos[q["shoulder_fe_right"]] = np.radians(90.0)
+    d.qpos[q["shoulder_aa_right"]] = np.radians(47.0)
+    mujoco.mj_forward(m, d)
+    pairs = sorted({tuple(sorted((m.body(m.geom_bodyid[c.geom1]).name, m.body(m.geom_bodyid[c.geom2]).name))) for c in d.contact[:d.ncon] if c.dist < 0})
+    return {"upper_arm_parent_is_thorax": bool(m.body_parentid[ua] == th),
+            "filterparent_disabled": bool(m.opt.disableflags & mujoco.mjtDisableBit.mjDSBL_FILTERPARENT),
+            "contacts_at_fe_90_aa_47": [list(p_) for p_ in pairs if any("arm" in x or "hand" in x for x in p_) and any("right" in x for x in p_)]}
+
+
 def short_table(fe, y, fe_check, y_check, gate=G3_GATE_DEG):
     """Greedy breakpoints (a subset of the grid's own rows, both ends of every step always kept) until the table is within three quarters of
     `gate` of every row of the check grid outside the step intervals (three quarters, so the table is not built on the gate's edge)."""
@@ -278,6 +312,7 @@ def build(grid_dir, check_dir):
                  "largest_error_free_deg": round(ef[0], 3), "largest_error_hard_deg": round(eh[0], 3),
                  "check_angles_inside_steps": {"free": ef[1], "hard": eh[1]},
                  "inside_steps_hard_table_minus_computed_deg": {"max": None if eh[2] is None else round(eh[2], 2), "min": None if eh[3] is None else round(eh[3], 2)},
+                 "inside_steps_hard_table_can_be_under_by_deg": [round(abs(float(np.interp(hi, tx, th)) - float(np.interp(lo, tx, th))), 1) for lo, hi in sh],
                  "checked_against": {"grid": Path(check_dir).name, "flexion_angles": int(len(fe_c)), "fe_step_deg": float(fe_c[2] - fe_c[1])},
                  "passes": bool(max(ef[0], eh[0]) <= G3_GATE_DEG)}
 
@@ -295,6 +330,25 @@ def build(grid_dir, check_dir):
           "largest_shortfall_of_free_deg": round(short[0], 1), "shortfall_at_fe_deg": round(short[1], 1), "shortfall_at_aa_deg": round(short[2], 1),
           "edge_points_past_free": int(sum(a > float(np.interp(f, fe, free)) for f, a in edge)), "edge_points": len(edge),
           "edge_points_past_hard": int(sum(a > float(np.interp(f, fe, hard)) for f, a in edge))}
+
+    # the same three questions with the keep-out moved 25 and 50 mm down the arm (5 degree grids)
+    by_keepout = {}
+    for name in ("keepout120", "keepout145"):
+        gd = Path(grid_dir).parent / name
+        if not (gd / "contact_map_grid.npz").exists():
+            continue
+        fe_k, aa_k, pairs_k = load_grid(gd)
+        arm_k = depth_of(pairs_k, ARM_NO_HAND)
+        free_k, _ = line(aa_k, arm_k, 0.0)
+        s0k = json.loads((gd / "contact_map.json").read_text(encoding="utf-8"))["keepout"]["s0_mm"]
+        tk = [{"task": t["task"], "depth_mm": round(bilinear(fe_k, aa_k, arm_k, t["fe_deg"], t["aa_deg"]), 1),
+               "zone": "free" if t["aa_deg"] <= float(np.interp(t["fe_deg"], fe_k, free_k)) else "press"} for t in need]
+        dk = [bilinear(fe_k, aa_k, arm_k, f, a) for f, a in edge]
+        low_k = singular_end()
+        mask_k = aa_k[None, :] <= np.where(np.isnan(free_k), aa_k[-1], free_k)[:, None]
+        by_keepout[name] = {"keepout_mm": s0k, "free_at_fe_90_deg": r(np.interp(90.0, fe_k, free_k)), "tasks": tk,
+                            "b1_edge_points_past_free": int(sum(a > float(np.interp(f, fe_k, free_k)) for f, a in edge)), "b1_largest_depth_mm": round(max(dk), 1),
+                            "singular_end_angle_to_free_zone_deg": round(angle_to_region(fe_k, aa_k, mask_k, low_k)[0], 1)}
 
     # the gimbal's lower singular end
     low = singular_end()
@@ -324,9 +378,15 @@ def build(grid_dir, check_dir):
              "share_of_flexion_range_where_box_proposed_exceeds_free": round(float(np.mean(np.where(np.isnan(free), False, J > free))), 3),
              "share_of_flexion_range_where_box_proposed_exceeds_hard": round(float(np.mean(J > hard + 1e-9)), 3),
              "model_primitive_contact_deg": [None if p is None else round(p, 1) for p in prim],
+             "model_primitive_pairs": primitive_pairs(),
              "model_primitive_minus_free_deg": {"min": r(np.nanmin(np.array([np.nan if p is None else p for p in prim]) - free)),
                                                 "max": r(np.nanmax(np.array([np.nan if p is None else p for p in prim]) - free)),
-                                                "flexion_angles_without_primitive_contact": int(sum(p is None for p in prim))}}
+                                                "flexion_angles_without_primitive_contact": int(sum(p is None for p in prim))},
+             "model_primitive_minus_forearm_deg": {"min": r(np.nanmin(np.array([np.nan if p is None else p for p in prim]) - forearm)),
+                                                   "max": r(np.nanmax(np.array([np.nan if p is None else p for p in prim]) - forearm))}}
+    treat["rom_sweep_adduction_leg"]["with_a_cap_at_the_free_line"] = {"top_deg": round(min(sweep_top, max(float(free[i0]), 0.0)), 2),
+                                                                         "depth_mm": round(float(bilinear(fe, aa, arm, 0.0, min(sweep_top, max(float(free[i0]), 0.0)))), 1),
+                                                                         "what": "the sweep's adduction end set to the smaller of 99 percent of the box and the map's free line at the sweep's flexion (floored at 0): a reader that does not exist yet"}
 
     joint["depth_at_fe_90_mm"] = round(bilinear(fe, aa, arm, 90.0, J), 1)
     joint["free_at_fe_90_deg"] = r(np.interp(90.0, fe, free))
@@ -338,7 +398,7 @@ def build(grid_dir, check_dir):
            "definitions": {"fe": "shoulder_fe, degrees, positive flexion", "aa": "shoulder_aa, degrees, positive adduction (toward the midline)",
                            "pose": "rotation 0, elbow straight, wrist 0, everything else at the model's zero pose; right arm, the left is its mirror",
                            "reference_arm": "upper arm below the keep-out and forearm; the hand is reported separately"},
-           "joint": joint, "map": rows, "table": table, "tasks": need, "required_set_b1_cross_body_edge": b1, "singular_end": sing, "treatments": treat}
+           "joint": joint, "map": rows, "table": table, "tasks": need, "required_set_b1_cross_body_edge": b1, "singular_end": sing, "keepout_sensitivity": by_keepout, "treatments": treat}
     return doc, (fe, aa, arm, free, hand, forearm, hard, gives, prim)
 
 
@@ -379,7 +439,7 @@ def figure(doc, arrays, path):
     ax.annotate(f"proposed sheet value: {J:.1f}° (women's cross-body reach at 90°, Moromizato 2016)", xy=(fe[0] + 3, J), xytext=(fe[0] + 3, J + 1.2), color=ink, fontsize=10, va="bottom")
     ax.text(100, 56, "blocked: past the joint's end,\nor the forearm is in the body", color=ink, fontsize=10.5, ha="left", va="center")
     ax.text(97, 33, "upper arm presses on the chest\n(darker = deeper: 10, 20, 30 mm)\nneeds soft or cut-back shells", color=ink, fontsize=10.5, ha="center", va="center")
-    ax.text(120, -17, "free: nothing touches", color=ink, fontsize=11, ha="center")
+    ax.text(120, -24, "free: nothing touches", color=ink, fontsize=11, ha="center")
     ax.annotate("first contact, hard skin", xy=(122, float(np.interp(122, fe, free))), xytext=(128, 12), color=ink, fontsize=10,
                 arrowprops=dict(arrowstyle="-", color=ink2, lw=0.8))
     ax.annotate("head in the way", xy=(160, float(np.interp(160, fe, hard))), xytext=(150, 40.5), color=ink, fontsize=10, ha="center",

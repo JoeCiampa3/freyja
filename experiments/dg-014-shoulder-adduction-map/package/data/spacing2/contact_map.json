@@ -21,6 +21,49 @@
    "state_changes_at_fe_deg": []
   }
  },
+ "convergence_forearm": {
+  "gate_deg": 1.0,
+  "half_angle_step": {
+   "at_fe_deg": -20.0,
+   "compared_angles": 48,
+   "largest_change_deg": 0.0716,
+   "new_angles_against_linear_interpolation": {
+    "at_fe_deg": 127.5,
+    "largest_error_deg": 7.8697,
+    "over_1_deg_at_fe_deg": [
+     -17.5,
+     127.5
+    ]
+   },
+   "state_changes_at_fe_deg": []
+  },
+  "half_spacing": {
+   "at_fe_deg": 120.0,
+   "compared_angles": 48,
+   "largest_change_deg": 0.0645,
+   "state_changes_at_fe_deg": []
+  }
+ },
+ "convergence_reference_arm": {
+  "gate_deg": 1.0,
+  "half_angle_step": {
+   "at_fe_deg": 150.0,
+   "compared_angles": 48,
+   "largest_change_deg": 0.0493,
+   "new_angles_against_linear_interpolation": {
+    "at_fe_deg": 147.5,
+    "largest_error_deg": 0.5031,
+    "over_1_deg_at_fe_deg": []
+   },
+   "state_changes_at_fe_deg": []
+  },
+  "half_spacing": {
+   "at_fe_deg": 55.0,
+   "compared_angles": 48,
+   "largest_change_deg": 0.384,
+   "state_changes_at_fe_deg": []
+  }
+ },
  "generated_by": "experiments/dg-014-shoulder-adduction-map/package/scripts/contact_map.py",
  "inputs": {
   "body_inputs_sha256_12": {
@@ -36,6 +79,7 @@
   "model": "sim/models/freyja.xml"
  },
  "keepout": {
+  "offset_mm": 0.0,
   "profile": [
    {
     "any_mm": -12.0,
@@ -1207,6 +1251,7 @@
    }
   ],
   "rule": "The keep-out, from the zero pose alone and before any other pose is computed: the station where the arm's skin and the thorax's separate, i.e. the upper edge of the last station bin",
+  "rule_s0_mm": 95.0,
   "s0_mm": 95.0
  },
  "map": [
@@ -1231,7 +1276,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 58.7613,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -1288,7 +1333,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 58.1977,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -1345,7 +1390,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 56.6969,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -1402,7 +1447,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 54.9909,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -1459,7 +1504,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 52.904,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -1516,7 +1561,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 50.5913,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -1573,7 +1618,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 47.8673,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -1630,7 +1675,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 42.9277,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -1687,7 +1732,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 33.383,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -1744,7 +1789,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 11.5912,
     "obstacle": "pelvis",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -1801,7 +1846,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": -1.1689,
     "obstacle": "thigh_R",
-    "segment": "forearm_R",
+    "segment": "hand_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -1858,7 +1903,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": -3.2297,
     "obstacle": "thigh_R",
-    "segment": "forearm_R",
+    "segment": "hand_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -1915,7 +1960,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": -2.4816,
     "obstacle": "thigh_R",
-    "segment": "forearm_R",
+    "segment": "hand_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -1972,7 +2017,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": -0.2593,
     "obstacle": "thigh_R",
-    "segment": "forearm_R",
+    "segment": "hand_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -2029,7 +2074,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 0.3099,
     "obstacle": "thigh_R",
-    "segment": "forearm_R",
+    "segment": "hand_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -2086,7 +2131,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 5.2453,
     "obstacle": "thigh_R",
-    "segment": "forearm_R",
+    "segment": "hand_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -2143,7 +2188,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 13.4856,
     "obstacle": "abdomen",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -2200,7 +2245,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 15.1524,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -2257,7 +2302,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 17.7506,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -2314,7 +2359,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 21.2394,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -2371,7 +2416,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 25.7137,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -2428,7 +2473,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 31.2203,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -2485,7 +2530,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 37.4276,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -2542,7 +2587,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 43.7779,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -2599,7 +2644,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 45.3397,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -2656,7 +2701,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 47.7517,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -2713,7 +2758,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 50.9913,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -2770,7 +2815,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 54.4779,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -2827,7 +2872,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 56.8643,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -2884,7 +2929,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 58.7715,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -2941,7 +2986,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 60.4395,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -2998,7 +3043,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 62.1159,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -3055,7 +3100,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 63.5509,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -3112,7 +3157,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 64.6762,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -3169,7 +3214,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 65.523,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -3226,7 +3271,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 66.2576,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -3283,7 +3328,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 66.7998,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -3340,7 +3385,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 67.1172,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -3397,7 +3442,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 42.127,
     "obstacle": "head_neck",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -3454,7 +3499,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 37.2173,
     "obstacle": "head_neck",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -3511,7 +3556,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 32.2633,
     "obstacle": "head_neck",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -3568,7 +3613,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 28.5438,
     "obstacle": "head_neck",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -3625,7 +3670,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 24.4935,
     "obstacle": "head_neck",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -3682,7 +3727,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 21.599,
     "obstacle": "head_neck",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -3739,7 +3784,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 19.7452,
     "obstacle": "head_neck",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -3796,7 +3841,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 18.2738,
     "obstacle": "head_neck",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -3853,7 +3898,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 17.3968,
     "obstacle": "head_neck",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -3910,7 +3955,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 17.206,
     "obstacle": "head_neck",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -4080,6 +4125,7 @@
     "segment": "upper_arm_R",
     "state": "contact"
    },
+   "elbow_straight_spread_deg": 1.6157,
    "fe_deg": -57.3,
    "worst": {
     "aa_deg": -37.103,
@@ -4221,6 +4267,7 @@
     "segment": "upper_arm_R",
     "state": "contact"
    },
+   "elbow_straight_spread_deg": 1.7734,
    "fe_deg": -50.0,
    "worst": {
     "aa_deg": null,
@@ -4362,6 +4409,7 @@
     "segment": "upper_arm_R",
     "state": "contact"
    },
+   "elbow_straight_spread_deg": 2.3,
    "fe_deg": -40.0,
    "worst": {
     "aa_deg": null,
@@ -4503,6 +4551,7 @@
     "segment": "upper_arm_R",
     "state": "contact"
    },
+   "elbow_straight_spread_deg": 2.4702,
    "fe_deg": -30.0,
    "worst": {
     "aa_deg": null,
@@ -4644,6 +4693,7 @@
     "segment": "upper_arm_R",
     "state": "contact"
    },
+   "elbow_straight_spread_deg": 1.9404,
    "fe_deg": -20.0,
    "worst": {
     "aa_deg": null,
@@ -4785,6 +4835,7 @@
     "segment": "upper_arm_R",
     "state": "contact"
    },
+   "elbow_straight_spread_deg": 3.8896,
    "fe_deg": -10.0,
    "worst": {
     "aa_deg": null,
@@ -4926,6 +4977,7 @@
     "segment": "upper_arm_R",
     "state": "contact"
    },
+   "elbow_straight_spread_deg": 5.0432,
    "fe_deg": 0.0,
    "worst": {
     "aa_deg": null,
@@ -5067,6 +5119,7 @@
     "segment": "upper_arm_R",
     "state": "contact"
    },
+   "elbow_straight_spread_deg": 4.7621,
    "fe_deg": 10.0,
    "worst": {
     "aa_deg": -7.5833,
@@ -5208,6 +5261,7 @@
     "segment": "upper_arm_R",
     "state": "contact"
    },
+   "elbow_straight_spread_deg": 2.3801,
    "fe_deg": 20.0,
    "worst": {
     "aa_deg": -2.0207,
@@ -5349,6 +5403,7 @@
     "segment": "upper_arm_R",
     "state": "contact"
    },
+   "elbow_straight_spread_deg": 2.8239,
    "fe_deg": 30.0,
    "worst": {
     "aa_deg": -0.909,
@@ -5490,6 +5545,7 @@
     "segment": "upper_arm_R",
     "state": "contact"
    },
+   "elbow_straight_spread_deg": 2.7928,
    "fe_deg": 40.0,
    "worst": {
     "aa_deg": 0.3816,
@@ -5631,6 +5687,7 @@
     "segment": "upper_arm_R",
     "state": "contact"
    },
+   "elbow_straight_spread_deg": 2.8782,
    "fe_deg": 50.0,
    "worst": {
     "aa_deg": 1.5041,
@@ -5772,6 +5829,7 @@
     "segment": "upper_arm_R",
     "state": "contact"
    },
+   "elbow_straight_spread_deg": 3.4308,
    "fe_deg": 60.0,
    "worst": {
     "aa_deg": 3.4256,
@@ -5913,6 +5971,7 @@
     "segment": "upper_arm_R",
     "state": "contact"
    },
+   "elbow_straight_spread_deg": 3.2894,
    "fe_deg": 70.0,
    "worst": {
     "aa_deg": 6.1109,
@@ -6054,6 +6113,7 @@
     "segment": "upper_arm_R",
     "state": "contact"
    },
+   "elbow_straight_spread_deg": 4.4723,
    "fe_deg": 80.0,
    "worst": {
     "aa_deg": 8.7892,
@@ -6195,6 +6255,7 @@
     "segment": "upper_arm_R",
     "state": "contact"
    },
+   "elbow_straight_spread_deg": 4.6443,
    "fe_deg": 90.0,
    "worst": {
     "aa_deg": 13.6132,
@@ -6336,6 +6397,7 @@
     "segment": "upper_arm_R",
     "state": "contact"
    },
+   "elbow_straight_spread_deg": 4.6846,
    "fe_deg": 100.0,
    "worst": {
     "aa_deg": 2.7478,
@@ -6477,6 +6539,7 @@
     "segment": "upper_arm_R",
     "state": "contact"
    },
+   "elbow_straight_spread_deg": 3.6653,
    "fe_deg": 110.0,
    "worst": {
     "aa_deg": -8.9927,
@@ -6618,6 +6681,7 @@
     "segment": "upper_arm_R",
     "state": "contact"
    },
+   "elbow_straight_spread_deg": 2.2176,
    "fe_deg": 120.0,
    "worst": {
     "aa_deg": -13.6152,
@@ -6759,6 +6823,7 @@
     "segment": "upper_arm_R",
     "state": "contact"
    },
+   "elbow_straight_spread_deg": 1.7325,
    "fe_deg": 130.0,
    "worst": {
     "aa_deg": -19.5232,
@@ -6900,6 +6965,7 @@
     "segment": "upper_arm_R",
     "state": "contact"
    },
+   "elbow_straight_spread_deg": 1.1755,
    "fe_deg": 140.0,
    "worst": {
     "aa_deg": -29.8237,
@@ -7041,6 +7107,7 @@
     "segment": "upper_arm_R",
     "state": "contact"
    },
+   "elbow_straight_spread_deg": 1.807,
    "fe_deg": 150.0,
    "worst": {
     "aa_deg": -32.9034,
@@ -7182,6 +7249,7 @@
     "segment": "upper_arm_R",
     "state": "contact"
    },
+   "elbow_straight_spread_deg": 0.409,
    "fe_deg": 160.0,
    "worst": {
     "aa_deg": -30.9446,
@@ -7323,6 +7391,7 @@
     "segment": "upper_arm_R",
     "state": "contact"
    },
+   "elbow_straight_spread_deg": 0.7901,
    "fe_deg": 170.0,
    "worst": {
     "aa_deg": -10.0999,
@@ -7464,6 +7533,3559 @@
     "segment": "upper_arm_R",
     "state": "contact"
    },
+   "elbow_straight_spread_deg": 0.7531,
+   "fe_deg": 172.0,
+   "worst": {
+    "aa_deg": -7.7319,
+    "elbow_deg": 90.0,
+    "ier_deg": 60.0,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   }
+  }
+ ],
+ "sensitivity_ier_elbow_reference_arm": [
+  {
+   "all": [
+    {
+     "aa_deg": 13.2628,
+     "elbow_deg": 0.0,
+     "ier_deg": -60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 13.2628,
+     "elbow_deg": 45.0,
+     "ier_deg": -60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 13.2628,
+     "elbow_deg": 90.0,
+     "ier_deg": -60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 12.8545,
+     "elbow_deg": 0.0,
+     "ier_deg": -30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 12.8545,
+     "elbow_deg": 45.0,
+     "ier_deg": -30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 12.8545,
+     "elbow_deg": 90.0,
+     "ier_deg": -30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 13.5421,
+     "elbow_deg": 0.0,
+     "ier_deg": 0.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 13.5421,
+     "elbow_deg": 45.0,
+     "ier_deg": 0.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 13.5421,
+     "elbow_deg": 90.0,
+     "ier_deg": 0.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 14.1252,
+     "elbow_deg": 0.0,
+     "ier_deg": 30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 14.1252,
+     "elbow_deg": 45.0,
+     "ier_deg": 30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 14.1217,
+     "elbow_deg": 90.0,
+     "ier_deg": 30.0,
+     "obstacle": "abdomen",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 14.4702,
+     "elbow_deg": 0.0,
+     "ier_deg": 60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 14.4702,
+     "elbow_deg": 45.0,
+     "ier_deg": 60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 14.4702,
+     "elbow_deg": 90.0,
+     "ier_deg": 60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    }
+   ],
+   "best": {
+    "aa_deg": 14.4702,
+    "elbow_deg": 90.0,
+    "ier_deg": 60.0,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "elbow_straight_spread_deg": 1.6157,
+   "fe_deg": -57.3,
+   "worst": {
+    "aa_deg": 12.8545,
+    "elbow_deg": 0.0,
+    "ier_deg": -30.0,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "all": [
+    {
+     "aa_deg": 11.4738,
+     "elbow_deg": 0.0,
+     "ier_deg": -60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 11.4738,
+     "elbow_deg": 45.0,
+     "ier_deg": -60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 11.4738,
+     "elbow_deg": 90.0,
+     "ier_deg": -60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 11.1765,
+     "elbow_deg": 0.0,
+     "ier_deg": -30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 11.1765,
+     "elbow_deg": 45.0,
+     "ier_deg": -30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 11.1765,
+     "elbow_deg": 90.0,
+     "ier_deg": -30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 11.9208,
+     "elbow_deg": 0.0,
+     "ier_deg": 0.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 11.9208,
+     "elbow_deg": 45.0,
+     "ier_deg": 0.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 10.8753,
+     "elbow_deg": 90.0,
+     "ier_deg": 0.0,
+     "obstacle": "abdomen",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 12.5135,
+     "elbow_deg": 0.0,
+     "ier_deg": 30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 12.5135,
+     "elbow_deg": 45.0,
+     "ier_deg": 30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": -5.346,
+     "elbow_deg": 90.0,
+     "ier_deg": 30.0,
+     "obstacle": "abdomen",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 12.9499,
+     "elbow_deg": 0.0,
+     "ier_deg": 60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 12.9499,
+     "elbow_deg": 45.0,
+     "ier_deg": 60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 12.9499,
+     "elbow_deg": 90.0,
+     "ier_deg": 60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    }
+   ],
+   "best": {
+    "aa_deg": 12.9499,
+    "elbow_deg": 90.0,
+    "ier_deg": 60.0,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "elbow_straight_spread_deg": 1.7734,
+   "fe_deg": -50.0,
+   "worst": {
+    "aa_deg": -5.346,
+    "elbow_deg": 90.0,
+    "ier_deg": 30.0,
+    "obstacle": "abdomen",
+    "segment": "forearm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "all": [
+    {
+     "aa_deg": 8.2139,
+     "elbow_deg": 0.0,
+     "ier_deg": -60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 8.2139,
+     "elbow_deg": 45.0,
+     "ier_deg": -60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 8.2139,
+     "elbow_deg": 90.0,
+     "ier_deg": -60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 8.4941,
+     "elbow_deg": 0.0,
+     "ier_deg": -30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 8.4941,
+     "elbow_deg": 45.0,
+     "ier_deg": -30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 8.4941,
+     "elbow_deg": 90.0,
+     "ier_deg": -30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 9.3911,
+     "elbow_deg": 0.0,
+     "ier_deg": 0.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 9.3911,
+     "elbow_deg": 45.0,
+     "ier_deg": 0.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 7.0359,
+     "elbow_deg": 90.0,
+     "ier_deg": 0.0,
+     "obstacle": "abdomen",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 9.7608,
+     "elbow_deg": 0.0,
+     "ier_deg": 30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 9.7608,
+     "elbow_deg": 45.0,
+     "ier_deg": 30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": -17.5884,
+     "elbow_deg": 90.0,
+     "ier_deg": 30.0,
+     "obstacle": "abdomen",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 10.5139,
+     "elbow_deg": 0.0,
+     "ier_deg": 60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 10.5139,
+     "elbow_deg": 45.0,
+     "ier_deg": 60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 4.9428,
+     "elbow_deg": 90.0,
+     "ier_deg": 60.0,
+     "obstacle": "thorax",
+     "segment": "forearm_R",
+     "state": "contact"
+    }
+   ],
+   "best": {
+    "aa_deg": 10.5139,
+    "elbow_deg": 45.0,
+    "ier_deg": 60.0,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "elbow_straight_spread_deg": 2.3,
+   "fe_deg": -40.0,
+   "worst": {
+    "aa_deg": -17.5884,
+    "elbow_deg": 90.0,
+    "ier_deg": 30.0,
+    "obstacle": "abdomen",
+    "segment": "forearm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "all": [
+    {
+     "aa_deg": 4.7835,
+     "elbow_deg": 0.0,
+     "ier_deg": -60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 4.7835,
+     "elbow_deg": 45.0,
+     "ier_deg": -60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 4.7835,
+     "elbow_deg": 90.0,
+     "ier_deg": -60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 4.8628,
+     "elbow_deg": 0.0,
+     "ier_deg": -30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 4.8628,
+     "elbow_deg": 45.0,
+     "ier_deg": -30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 4.8628,
+     "elbow_deg": 90.0,
+     "ier_deg": -30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 5.8364,
+     "elbow_deg": 0.0,
+     "ier_deg": 0.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 4.1308,
+     "elbow_deg": 45.0,
+     "ier_deg": 0.0,
+     "obstacle": "pelvis",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 5.8364,
+     "elbow_deg": 90.0,
+     "ier_deg": 0.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 6.0849,
+     "elbow_deg": 0.0,
+     "ier_deg": 30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": -5.7544,
+     "elbow_deg": 45.0,
+     "ier_deg": 30.0,
+     "obstacle": "pelvis",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": -19.4118,
+     "elbow_deg": 90.0,
+     "ier_deg": 30.0,
+     "obstacle": "abdomen",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 7.2537,
+     "elbow_deg": 0.0,
+     "ier_deg": 60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 7.2537,
+     "elbow_deg": 45.0,
+     "ier_deg": 60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": -26.8095,
+     "elbow_deg": 90.0,
+     "ier_deg": 60.0,
+     "obstacle": "abdomen",
+     "segment": "forearm_R",
+     "state": "contact"
+    }
+   ],
+   "best": {
+    "aa_deg": 7.2537,
+    "elbow_deg": 45.0,
+    "ier_deg": 60.0,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "elbow_straight_spread_deg": 2.4702,
+   "fe_deg": -30.0,
+   "worst": {
+    "aa_deg": -26.8095,
+    "elbow_deg": 90.0,
+    "ier_deg": 60.0,
+    "obstacle": "abdomen",
+    "segment": "forearm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "all": [
+    {
+     "aa_deg": 3.3108,
+     "elbow_deg": 0.0,
+     "ier_deg": -60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 3.3108,
+     "elbow_deg": 45.0,
+     "ier_deg": -60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 3.3108,
+     "elbow_deg": 90.0,
+     "ier_deg": -60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 2.3036,
+     "elbow_deg": 0.0,
+     "ier_deg": -30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 2.3036,
+     "elbow_deg": 45.0,
+     "ier_deg": -30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 2.3036,
+     "elbow_deg": 90.0,
+     "ier_deg": -30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 3.2031,
+     "elbow_deg": 0.0,
+     "ier_deg": 0.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 1.2798,
+     "elbow_deg": 45.0,
+     "ier_deg": 0.0,
+     "obstacle": "pelvis",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 3.2031,
+     "elbow_deg": 90.0,
+     "ier_deg": 0.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 3.9898,
+     "elbow_deg": 0.0,
+     "ier_deg": 30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": -10.4973,
+     "elbow_deg": 45.0,
+     "ier_deg": 30.0,
+     "obstacle": "pelvis",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": -8.6381,
+     "elbow_deg": 90.0,
+     "ier_deg": 30.0,
+     "obstacle": "abdomen",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 4.244,
+     "elbow_deg": 0.0,
+     "ier_deg": 60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": -15.2529,
+     "elbow_deg": 45.0,
+     "ier_deg": 60.0,
+     "obstacle": "pelvis",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": -33.6487,
+     "elbow_deg": 90.0,
+     "ier_deg": 60.0,
+     "obstacle": "abdomen",
+     "segment": "forearm_R",
+     "state": "contact"
+    }
+   ],
+   "best": {
+    "aa_deg": 4.244,
+    "elbow_deg": 0.0,
+    "ier_deg": 60.0,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "elbow_straight_spread_deg": 1.9404,
+   "fe_deg": -20.0,
+   "worst": {
+    "aa_deg": -33.6487,
+    "elbow_deg": 90.0,
+    "ier_deg": 60.0,
+    "obstacle": "abdomen",
+    "segment": "forearm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "all": [
+    {
+     "aa_deg": 1.5905,
+     "elbow_deg": 0.0,
+     "ier_deg": -60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 1.5905,
+     "elbow_deg": 45.0,
+     "ier_deg": -60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 1.5905,
+     "elbow_deg": 90.0,
+     "ier_deg": -60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 0.6642,
+     "elbow_deg": 0.0,
+     "ier_deg": -30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 0.6642,
+     "elbow_deg": 45.0,
+     "ier_deg": -30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 0.6642,
+     "elbow_deg": 90.0,
+     "ier_deg": -30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 1.6507,
+     "elbow_deg": 0.0,
+     "ier_deg": 0.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 1.6507,
+     "elbow_deg": 45.0,
+     "ier_deg": 0.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 1.6507,
+     "elbow_deg": 90.0,
+     "ier_deg": 0.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 2.4349,
+     "elbow_deg": 0.0,
+     "ier_deg": 30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": -9.1944,
+     "elbow_deg": 45.0,
+     "ier_deg": 30.0,
+     "obstacle": "pelvis",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 0.5231,
+     "elbow_deg": 90.0,
+     "ier_deg": 30.0,
+     "obstacle": "abdomen",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 2.7207,
+     "elbow_deg": 0.0,
+     "ier_deg": 60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": -18.8356,
+     "elbow_deg": 45.0,
+     "ier_deg": 60.0,
+     "obstacle": "pelvis",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": -33.0667,
+     "elbow_deg": 90.0,
+     "ier_deg": 60.0,
+     "obstacle": "abdomen",
+     "segment": "forearm_R",
+     "state": "contact"
+    }
+   ],
+   "best": {
+    "aa_deg": 2.7207,
+    "elbow_deg": 0.0,
+    "ier_deg": 60.0,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "elbow_straight_spread_deg": 2.0565,
+   "fe_deg": -10.0,
+   "worst": {
+    "aa_deg": -33.0667,
+    "elbow_deg": 90.0,
+    "ier_deg": 60.0,
+    "obstacle": "abdomen",
+    "segment": "forearm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "all": [
+    {
+     "aa_deg": 0.1706,
+     "elbow_deg": 0.0,
+     "ier_deg": -60.0,
+     "obstacle": "thigh_R",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 0.4885,
+     "elbow_deg": 45.0,
+     "ier_deg": -60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 0.4885,
+     "elbow_deg": 90.0,
+     "ier_deg": -60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": -0.9194,
+     "elbow_deg": 0.0,
+     "ier_deg": -30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": -0.9194,
+     "elbow_deg": 45.0,
+     "ier_deg": -30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": -0.9194,
+     "elbow_deg": 90.0,
+     "ier_deg": -30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 0.0211,
+     "elbow_deg": 0.0,
+     "ier_deg": 0.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 0.0211,
+     "elbow_deg": 45.0,
+     "ier_deg": 0.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 0.0211,
+     "elbow_deg": 90.0,
+     "ier_deg": 0.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 0.3536,
+     "elbow_deg": 0.0,
+     "ier_deg": 30.0,
+     "obstacle": "thigh_R",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": -1.3546,
+     "elbow_deg": 45.0,
+     "ier_deg": 30.0,
+     "obstacle": "abdomen",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 0.8419,
+     "elbow_deg": 90.0,
+     "ier_deg": 30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 0.2661,
+     "elbow_deg": 0.0,
+     "ier_deg": 60.0,
+     "obstacle": "thigh_R",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": -16.628,
+     "elbow_deg": 45.0,
+     "ier_deg": 60.0,
+     "obstacle": "pelvis",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": -19.6231,
+     "elbow_deg": 90.0,
+     "ier_deg": 60.0,
+     "obstacle": "abdomen",
+     "segment": "forearm_R",
+     "state": "contact"
+    }
+   ],
+   "best": {
+    "aa_deg": 0.8419,
+    "elbow_deg": 90.0,
+    "ier_deg": 30.0,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "elbow_straight_spread_deg": 1.273,
+   "fe_deg": 0.0,
+   "worst": {
+    "aa_deg": -19.6231,
+    "elbow_deg": 90.0,
+    "ier_deg": 60.0,
+    "obstacle": "abdomen",
+    "segment": "forearm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "all": [
+    {
+     "aa_deg": -0.3133,
+     "elbow_deg": 0.0,
+     "ier_deg": -60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": -0.3133,
+     "elbow_deg": 45.0,
+     "ier_deg": -60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": -0.3133,
+     "elbow_deg": 90.0,
+     "ier_deg": -60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": -1.8412,
+     "elbow_deg": 0.0,
+     "ier_deg": -30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": -1.8412,
+     "elbow_deg": 45.0,
+     "ier_deg": -30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": -1.8412,
+     "elbow_deg": 90.0,
+     "ier_deg": -30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": -0.9394,
+     "elbow_deg": 0.0,
+     "ier_deg": 0.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": -0.9394,
+     "elbow_deg": 45.0,
+     "ier_deg": 0.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": -0.9394,
+     "elbow_deg": 90.0,
+     "ier_deg": 0.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": -0.2166,
+     "elbow_deg": 0.0,
+     "ier_deg": 30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": -0.2166,
+     "elbow_deg": 45.0,
+     "ier_deg": 30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": -0.2166,
+     "elbow_deg": 90.0,
+     "ier_deg": 30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 0.078,
+     "elbow_deg": 0.0,
+     "ier_deg": 60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": -2.1858,
+     "elbow_deg": 45.0,
+     "ier_deg": 60.0,
+     "obstacle": "abdomen",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": -7.5833,
+     "elbow_deg": 90.0,
+     "ier_deg": 60.0,
+     "obstacle": "thorax",
+     "segment": "forearm_R",
+     "state": "contact"
+    }
+   ],
+   "best": {
+    "aa_deg": 0.078,
+    "elbow_deg": 0.0,
+    "ier_deg": 60.0,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "elbow_straight_spread_deg": 1.9192,
+   "fe_deg": 10.0,
+   "worst": {
+    "aa_deg": -7.5833,
+    "elbow_deg": 90.0,
+    "ier_deg": 60.0,
+    "obstacle": "thorax",
+    "segment": "forearm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "all": [
+    {
+     "aa_deg": 0.3594,
+     "elbow_deg": 0.0,
+     "ier_deg": -60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 0.3594,
+     "elbow_deg": 45.0,
+     "ier_deg": -60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 0.3594,
+     "elbow_deg": 90.0,
+     "ier_deg": -60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": -2.0207,
+     "elbow_deg": 0.0,
+     "ier_deg": -30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": -2.0207,
+     "elbow_deg": 45.0,
+     "ier_deg": -30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": -2.0207,
+     "elbow_deg": 90.0,
+     "ier_deg": -30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": -1.4027,
+     "elbow_deg": 0.0,
+     "ier_deg": 0.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": -1.4027,
+     "elbow_deg": 45.0,
+     "ier_deg": 0.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": -1.4027,
+     "elbow_deg": 90.0,
+     "ier_deg": 0.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": -0.5637,
+     "elbow_deg": 0.0,
+     "ier_deg": 30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": -0.5637,
+     "elbow_deg": 45.0,
+     "ier_deg": 30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": -0.5637,
+     "elbow_deg": 90.0,
+     "ier_deg": 30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 0.0739,
+     "elbow_deg": 0.0,
+     "ier_deg": 60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 0.0739,
+     "elbow_deg": 45.0,
+     "ier_deg": 60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 0.0739,
+     "elbow_deg": 90.0,
+     "ier_deg": 60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    }
+   ],
+   "best": {
+    "aa_deg": 0.3594,
+    "elbow_deg": 90.0,
+    "ier_deg": -60.0,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "elbow_straight_spread_deg": 2.3801,
+   "fe_deg": 20.0,
+   "worst": {
+    "aa_deg": -2.0207,
+    "elbow_deg": 0.0,
+    "ier_deg": -30.0,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "all": [
+    {
+     "aa_deg": 1.9149,
+     "elbow_deg": 0.0,
+     "ier_deg": -60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 1.9149,
+     "elbow_deg": 45.0,
+     "ier_deg": -60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 1.9149,
+     "elbow_deg": 90.0,
+     "ier_deg": -60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": -0.909,
+     "elbow_deg": 0.0,
+     "ier_deg": -30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": -0.909,
+     "elbow_deg": 45.0,
+     "ier_deg": -30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": -0.909,
+     "elbow_deg": 90.0,
+     "ier_deg": -30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": -0.4132,
+     "elbow_deg": 0.0,
+     "ier_deg": 0.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": -0.4132,
+     "elbow_deg": 45.0,
+     "ier_deg": 0.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": -0.4132,
+     "elbow_deg": 90.0,
+     "ier_deg": 0.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 0.4221,
+     "elbow_deg": 0.0,
+     "ier_deg": 30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 0.4221,
+     "elbow_deg": 45.0,
+     "ier_deg": 30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 0.4221,
+     "elbow_deg": 90.0,
+     "ier_deg": 30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 0.6966,
+     "elbow_deg": 0.0,
+     "ier_deg": 60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 0.6966,
+     "elbow_deg": 45.0,
+     "ier_deg": 60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 0.6966,
+     "elbow_deg": 90.0,
+     "ier_deg": 60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    }
+   ],
+   "best": {
+    "aa_deg": 1.9149,
+    "elbow_deg": 90.0,
+    "ier_deg": -60.0,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "elbow_straight_spread_deg": 2.8239,
+   "fe_deg": 30.0,
+   "worst": {
+    "aa_deg": -0.909,
+    "elbow_deg": 0.0,
+    "ier_deg": -30.0,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "all": [
+    {
+     "aa_deg": 3.1744,
+     "elbow_deg": 0.0,
+     "ier_deg": -60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 3.1744,
+     "elbow_deg": 45.0,
+     "ier_deg": -60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 3.1744,
+     "elbow_deg": 90.0,
+     "ier_deg": -60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 0.3816,
+     "elbow_deg": 0.0,
+     "ier_deg": -30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 0.3816,
+     "elbow_deg": 45.0,
+     "ier_deg": -30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 0.3816,
+     "elbow_deg": 90.0,
+     "ier_deg": -30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 0.9847,
+     "elbow_deg": 0.0,
+     "ier_deg": 0.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 0.9847,
+     "elbow_deg": 45.0,
+     "ier_deg": 0.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 0.9847,
+     "elbow_deg": 90.0,
+     "ier_deg": 0.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 1.8761,
+     "elbow_deg": 0.0,
+     "ier_deg": 30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 1.8761,
+     "elbow_deg": 45.0,
+     "ier_deg": 30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 1.8761,
+     "elbow_deg": 90.0,
+     "ier_deg": 30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 2.464,
+     "elbow_deg": 0.0,
+     "ier_deg": 60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 2.464,
+     "elbow_deg": 45.0,
+     "ier_deg": 60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 2.464,
+     "elbow_deg": 90.0,
+     "ier_deg": 60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    }
+   ],
+   "best": {
+    "aa_deg": 3.1744,
+    "elbow_deg": 90.0,
+    "ier_deg": -60.0,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "elbow_straight_spread_deg": 2.7928,
+   "fe_deg": 40.0,
+   "worst": {
+    "aa_deg": 0.3816,
+    "elbow_deg": 0.0,
+    "ier_deg": -30.0,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "all": [
+    {
+     "aa_deg": 4.3823,
+     "elbow_deg": 0.0,
+     "ier_deg": -60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 4.3823,
+     "elbow_deg": 45.0,
+     "ier_deg": -60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 4.3823,
+     "elbow_deg": 90.0,
+     "ier_deg": -60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 1.5041,
+     "elbow_deg": 0.0,
+     "ier_deg": -30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 1.5041,
+     "elbow_deg": 45.0,
+     "ier_deg": -30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 1.5041,
+     "elbow_deg": 90.0,
+     "ier_deg": -30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 2.1524,
+     "elbow_deg": 0.0,
+     "ier_deg": 0.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 2.1524,
+     "elbow_deg": 45.0,
+     "ier_deg": 0.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 2.1524,
+     "elbow_deg": 90.0,
+     "ier_deg": 0.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 3.0303,
+     "elbow_deg": 0.0,
+     "ier_deg": 30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 3.0303,
+     "elbow_deg": 45.0,
+     "ier_deg": 30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 3.0303,
+     "elbow_deg": 90.0,
+     "ier_deg": 30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 3.598,
+     "elbow_deg": 0.0,
+     "ier_deg": 60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 3.598,
+     "elbow_deg": 45.0,
+     "ier_deg": 60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 3.598,
+     "elbow_deg": 90.0,
+     "ier_deg": 60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    }
+   ],
+   "best": {
+    "aa_deg": 4.3823,
+    "elbow_deg": 90.0,
+    "ier_deg": -60.0,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "elbow_straight_spread_deg": 2.8782,
+   "fe_deg": 50.0,
+   "worst": {
+    "aa_deg": 1.5041,
+    "elbow_deg": 0.0,
+    "ier_deg": -30.0,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "all": [
+    {
+     "aa_deg": 6.8564,
+     "elbow_deg": 0.0,
+     "ier_deg": -60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 6.8564,
+     "elbow_deg": 45.0,
+     "ier_deg": -60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 6.8564,
+     "elbow_deg": 90.0,
+     "ier_deg": -60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 3.6126,
+     "elbow_deg": 0.0,
+     "ier_deg": -30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 3.6126,
+     "elbow_deg": 45.0,
+     "ier_deg": -30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 3.6126,
+     "elbow_deg": 90.0,
+     "ier_deg": -30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 3.4256,
+     "elbow_deg": 0.0,
+     "ier_deg": 0.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 3.4256,
+     "elbow_deg": 45.0,
+     "ier_deg": 0.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 3.4256,
+     "elbow_deg": 90.0,
+     "ier_deg": 0.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 4.5743,
+     "elbow_deg": 0.0,
+     "ier_deg": 30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 4.5743,
+     "elbow_deg": 45.0,
+     "ier_deg": 30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 4.5743,
+     "elbow_deg": 90.0,
+     "ier_deg": 30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 4.7451,
+     "elbow_deg": 0.0,
+     "ier_deg": 60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 4.7451,
+     "elbow_deg": 45.0,
+     "ier_deg": 60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 4.7451,
+     "elbow_deg": 90.0,
+     "ier_deg": 60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    }
+   ],
+   "best": {
+    "aa_deg": 6.8564,
+    "elbow_deg": 90.0,
+    "ier_deg": -60.0,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "elbow_straight_spread_deg": 3.4308,
+   "fe_deg": 60.0,
+   "worst": {
+    "aa_deg": 3.4256,
+    "elbow_deg": 0.0,
+    "ier_deg": 0.0,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "all": [
+    {
+     "aa_deg": 9.4003,
+     "elbow_deg": 0.0,
+     "ier_deg": -60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 9.4003,
+     "elbow_deg": 45.0,
+     "ier_deg": -60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 9.4003,
+     "elbow_deg": 90.0,
+     "ier_deg": -60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 6.1109,
+     "elbow_deg": 0.0,
+     "ier_deg": -30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 6.1109,
+     "elbow_deg": 45.0,
+     "ier_deg": -30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 6.1109,
+     "elbow_deg": 90.0,
+     "ier_deg": -30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 6.1666,
+     "elbow_deg": 0.0,
+     "ier_deg": 0.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 6.1666,
+     "elbow_deg": 45.0,
+     "ier_deg": 0.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 6.1666,
+     "elbow_deg": 90.0,
+     "ier_deg": 0.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 7.0929,
+     "elbow_deg": 0.0,
+     "ier_deg": 30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 7.0929,
+     "elbow_deg": 45.0,
+     "ier_deg": 30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 7.0929,
+     "elbow_deg": 90.0,
+     "ier_deg": 30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 7.5063,
+     "elbow_deg": 0.0,
+     "ier_deg": 60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 7.5063,
+     "elbow_deg": 45.0,
+     "ier_deg": 60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 7.5063,
+     "elbow_deg": 90.0,
+     "ier_deg": 60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    }
+   ],
+   "best": {
+    "aa_deg": 9.4003,
+    "elbow_deg": 90.0,
+    "ier_deg": -60.0,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "elbow_straight_spread_deg": 3.2894,
+   "fe_deg": 70.0,
+   "worst": {
+    "aa_deg": 6.1109,
+    "elbow_deg": 0.0,
+    "ier_deg": -30.0,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "all": [
+    {
+     "aa_deg": 13.2615,
+     "elbow_deg": 0.0,
+     "ier_deg": -60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 13.2615,
+     "elbow_deg": 45.0,
+     "ier_deg": -60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 13.2615,
+     "elbow_deg": 90.0,
+     "ier_deg": -60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 10.1039,
+     "elbow_deg": 0.0,
+     "ier_deg": -30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 10.1039,
+     "elbow_deg": 45.0,
+     "ier_deg": -30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 10.1039,
+     "elbow_deg": 90.0,
+     "ier_deg": -30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 8.7892,
+     "elbow_deg": 0.0,
+     "ier_deg": 0.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 8.7892,
+     "elbow_deg": 45.0,
+     "ier_deg": 0.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 8.7892,
+     "elbow_deg": 90.0,
+     "ier_deg": 0.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 9.4415,
+     "elbow_deg": 0.0,
+     "ier_deg": 30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 9.4415,
+     "elbow_deg": 45.0,
+     "ier_deg": 30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 9.4415,
+     "elbow_deg": 90.0,
+     "ier_deg": 30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 10.1021,
+     "elbow_deg": 0.0,
+     "ier_deg": 60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 10.1021,
+     "elbow_deg": 45.0,
+     "ier_deg": 60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 10.1021,
+     "elbow_deg": 90.0,
+     "ier_deg": 60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    }
+   ],
+   "best": {
+    "aa_deg": 13.2615,
+    "elbow_deg": 90.0,
+    "ier_deg": -60.0,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "elbow_straight_spread_deg": 4.4723,
+   "fe_deg": 80.0,
+   "worst": {
+    "aa_deg": 8.7892,
+    "elbow_deg": 0.0,
+    "ier_deg": 0.0,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "all": [
+    {
+     "aa_deg": 18.2575,
+     "elbow_deg": 0.0,
+     "ier_deg": -60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 18.2575,
+     "elbow_deg": 45.0,
+     "ier_deg": -60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 18.2575,
+     "elbow_deg": 90.0,
+     "ier_deg": -60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 15.1618,
+     "elbow_deg": 0.0,
+     "ier_deg": -30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 15.1618,
+     "elbow_deg": 45.0,
+     "ier_deg": -30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 15.1618,
+     "elbow_deg": 90.0,
+     "ier_deg": -30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 13.6132,
+     "elbow_deg": 0.0,
+     "ier_deg": 0.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 13.6132,
+     "elbow_deg": 45.0,
+     "ier_deg": 0.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 13.6132,
+     "elbow_deg": 90.0,
+     "ier_deg": 0.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 14.5608,
+     "elbow_deg": 0.0,
+     "ier_deg": 30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 14.5608,
+     "elbow_deg": 45.0,
+     "ier_deg": 30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 14.5608,
+     "elbow_deg": 90.0,
+     "ier_deg": 30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 15.3265,
+     "elbow_deg": 0.0,
+     "ier_deg": 60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 15.3265,
+     "elbow_deg": 45.0,
+     "ier_deg": 60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 15.3265,
+     "elbow_deg": 90.0,
+     "ier_deg": 60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    }
+   ],
+   "best": {
+    "aa_deg": 18.2575,
+    "elbow_deg": 90.0,
+    "ier_deg": -60.0,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "elbow_straight_spread_deg": 4.6443,
+   "fe_deg": 90.0,
+   "worst": {
+    "aa_deg": 13.6132,
+    "elbow_deg": 0.0,
+    "ier_deg": 0.0,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "all": [
+    {
+     "aa_deg": 23.0441,
+     "elbow_deg": 0.0,
+     "ier_deg": -60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 23.0441,
+     "elbow_deg": 45.0,
+     "ier_deg": -60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 23.0441,
+     "elbow_deg": 90.0,
+     "ier_deg": -60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 19.8845,
+     "elbow_deg": 0.0,
+     "ier_deg": -30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 19.8845,
+     "elbow_deg": 45.0,
+     "ier_deg": -30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 19.8845,
+     "elbow_deg": 90.0,
+     "ier_deg": -30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 18.3595,
+     "elbow_deg": 0.0,
+     "ier_deg": 0.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 18.3595,
+     "elbow_deg": 45.0,
+     "ier_deg": 0.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 18.3595,
+     "elbow_deg": 90.0,
+     "ier_deg": 0.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 19.0558,
+     "elbow_deg": 0.0,
+     "ier_deg": 30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 19.0558,
+     "elbow_deg": 45.0,
+     "ier_deg": 30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 19.041,
+     "elbow_deg": 90.0,
+     "ier_deg": 30.0,
+     "obstacle": "head_neck",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 19.759,
+     "elbow_deg": 0.0,
+     "ier_deg": 60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 19.759,
+     "elbow_deg": 45.0,
+     "ier_deg": 60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 19.759,
+     "elbow_deg": 90.0,
+     "ier_deg": 60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    }
+   ],
+   "best": {
+    "aa_deg": 23.0441,
+    "elbow_deg": 90.0,
+    "ier_deg": -60.0,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "elbow_straight_spread_deg": 4.6846,
+   "fe_deg": 100.0,
+   "worst": {
+    "aa_deg": 18.3595,
+    "elbow_deg": 0.0,
+    "ier_deg": 0.0,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "all": [
+    {
+     "aa_deg": 26.8952,
+     "elbow_deg": 0.0,
+     "ier_deg": -60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 26.8952,
+     "elbow_deg": 45.0,
+     "ier_deg": -60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 26.8952,
+     "elbow_deg": 90.0,
+     "ier_deg": -60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 23.9139,
+     "elbow_deg": 0.0,
+     "ier_deg": -30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 23.9139,
+     "elbow_deg": 45.0,
+     "ier_deg": -30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 23.9139,
+     "elbow_deg": 90.0,
+     "ier_deg": -30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 23.2299,
+     "elbow_deg": 0.0,
+     "ier_deg": 0.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 23.2299,
+     "elbow_deg": 45.0,
+     "ier_deg": 0.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 23.2299,
+     "elbow_deg": 90.0,
+     "ier_deg": 0.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 23.821,
+     "elbow_deg": 0.0,
+     "ier_deg": 30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 23.821,
+     "elbow_deg": 45.0,
+     "ier_deg": 30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 7.9176,
+     "elbow_deg": 90.0,
+     "ier_deg": 30.0,
+     "obstacle": "head_neck",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 24.5202,
+     "elbow_deg": 0.0,
+     "ier_deg": 60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 24.5202,
+     "elbow_deg": 45.0,
+     "ier_deg": 60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 24.4423,
+     "elbow_deg": 90.0,
+     "ier_deg": 60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    }
+   ],
+   "best": {
+    "aa_deg": 26.8952,
+    "elbow_deg": 90.0,
+    "ier_deg": -60.0,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "elbow_straight_spread_deg": 3.6653,
+   "fe_deg": 110.0,
+   "worst": {
+    "aa_deg": 7.9176,
+    "elbow_deg": 90.0,
+    "ier_deg": 30.0,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "all": [
+    {
+     "aa_deg": 28.7782,
+     "elbow_deg": 0.0,
+     "ier_deg": -60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 28.7782,
+     "elbow_deg": 45.0,
+     "ier_deg": -60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 28.7782,
+     "elbow_deg": 90.0,
+     "ier_deg": -60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 26.6301,
+     "elbow_deg": 0.0,
+     "ier_deg": -30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 26.6301,
+     "elbow_deg": 45.0,
+     "ier_deg": -30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 26.6301,
+     "elbow_deg": 90.0,
+     "ier_deg": -30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 26.5606,
+     "elbow_deg": 0.0,
+     "ier_deg": 0.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 26.5606,
+     "elbow_deg": 45.0,
+     "ier_deg": 0.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 26.5606,
+     "elbow_deg": 90.0,
+     "ier_deg": 0.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 27.0329,
+     "elbow_deg": 0.0,
+     "ier_deg": 30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 27.0329,
+     "elbow_deg": 45.0,
+     "ier_deg": 30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 1.1199,
+     "elbow_deg": 90.0,
+     "ier_deg": 30.0,
+     "obstacle": "head_neck",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 27.5069,
+     "elbow_deg": 0.0,
+     "ier_deg": 60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 27.5069,
+     "elbow_deg": 45.0,
+     "ier_deg": 60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": -0.9299,
+     "elbow_deg": 90.0,
+     "ier_deg": 60.0,
+     "obstacle": "head_neck",
+     "segment": "forearm_R",
+     "state": "contact"
+    }
+   ],
+   "best": {
+    "aa_deg": 28.7782,
+    "elbow_deg": 90.0,
+    "ier_deg": -60.0,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "elbow_straight_spread_deg": 2.2176,
+   "fe_deg": 120.0,
+   "worst": {
+    "aa_deg": -0.9299,
+    "elbow_deg": 90.0,
+    "ier_deg": 60.0,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "all": [
+    {
+     "aa_deg": 29.0818,
+     "elbow_deg": 0.0,
+     "ier_deg": -60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 29.0818,
+     "elbow_deg": 45.0,
+     "ier_deg": -60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 29.0818,
+     "elbow_deg": 90.0,
+     "ier_deg": -60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 27.3493,
+     "elbow_deg": 0.0,
+     "ier_deg": -30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 27.3493,
+     "elbow_deg": 45.0,
+     "ier_deg": -30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 27.3493,
+     "elbow_deg": 90.0,
+     "ier_deg": -30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 27.8079,
+     "elbow_deg": 0.0,
+     "ier_deg": 0.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 27.8079,
+     "elbow_deg": 45.0,
+     "ier_deg": 0.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 23.8236,
+     "elbow_deg": 90.0,
+     "ier_deg": 0.0,
+     "obstacle": "head_neck",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 28.2825,
+     "elbow_deg": 0.0,
+     "ier_deg": 30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 26.9914,
+     "elbow_deg": 45.0,
+     "ier_deg": 30.0,
+     "obstacle": "head_neck",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": -0.6872,
+     "elbow_deg": 90.0,
+     "ier_deg": 30.0,
+     "obstacle": "head_neck",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 28.6942,
+     "elbow_deg": 0.0,
+     "ier_deg": 60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 26.0146,
+     "elbow_deg": 45.0,
+     "ier_deg": 60.0,
+     "obstacle": "head_neck",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": -12.4754,
+     "elbow_deg": 90.0,
+     "ier_deg": 60.0,
+     "obstacle": "head_neck",
+     "segment": "forearm_R",
+     "state": "contact"
+    }
+   ],
+   "best": {
+    "aa_deg": 29.0818,
+    "elbow_deg": 90.0,
+    "ier_deg": -60.0,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "elbow_straight_spread_deg": 1.7325,
+   "fe_deg": 130.0,
+   "worst": {
+    "aa_deg": -12.4754,
+    "elbow_deg": 90.0,
+    "ier_deg": 60.0,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "all": [
+    {
+     "aa_deg": 28.3194,
+     "elbow_deg": 0.0,
+     "ier_deg": -60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 28.3194,
+     "elbow_deg": 45.0,
+     "ier_deg": -60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 28.3194,
+     "elbow_deg": 90.0,
+     "ier_deg": -60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 27.3648,
+     "elbow_deg": 0.0,
+     "ier_deg": -30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 27.3648,
+     "elbow_deg": 45.0,
+     "ier_deg": -30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 27.3648,
+     "elbow_deg": 90.0,
+     "ier_deg": -30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 27.9703,
+     "elbow_deg": 0.0,
+     "ier_deg": 0.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 24.0054,
+     "elbow_deg": 45.0,
+     "ier_deg": 0.0,
+     "obstacle": "head_neck",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 21.8396,
+     "elbow_deg": 90.0,
+     "ier_deg": 0.0,
+     "obstacle": "head_neck",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 28.5047,
+     "elbow_deg": 0.0,
+     "ier_deg": 30.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 18.1916,
+     "elbow_deg": 45.0,
+     "ier_deg": 30.0,
+     "obstacle": "head_neck",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 0.3598,
+     "elbow_deg": 90.0,
+     "ier_deg": 30.0,
+     "obstacle": "head_neck",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 28.5403,
+     "elbow_deg": 0.0,
+     "ier_deg": 60.0,
+     "obstacle": "thorax",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 17.7161,
+     "elbow_deg": 45.0,
+     "ier_deg": 60.0,
+     "obstacle": "head_neck",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": -18.2863,
+     "elbow_deg": 90.0,
+     "ier_deg": 60.0,
+     "obstacle": "head_neck",
+     "segment": "forearm_R",
+     "state": "contact"
+    }
+   ],
+   "best": {
+    "aa_deg": 28.5403,
+    "elbow_deg": 0.0,
+    "ier_deg": 60.0,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "elbow_straight_spread_deg": 1.1755,
+   "fe_deg": 140.0,
+   "worst": {
+    "aa_deg": -18.2863,
+    "elbow_deg": 90.0,
+    "ier_deg": 60.0,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "all": [
+    {
+     "aa_deg": 24.1666,
+     "elbow_deg": 0.0,
+     "ier_deg": -60.0,
+     "obstacle": "head_neck",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 25.5324,
+     "elbow_deg": 45.0,
+     "ier_deg": -60.0,
+     "obstacle": "head_neck",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 25.6201,
+     "elbow_deg": 90.0,
+     "ier_deg": -60.0,
+     "obstacle": "head_neck",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 24.1051,
+     "elbow_deg": 0.0,
+     "ier_deg": -30.0,
+     "obstacle": "head_neck",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 24.6157,
+     "elbow_deg": 45.0,
+     "ier_deg": -30.0,
+     "obstacle": "head_neck",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 25.1755,
+     "elbow_deg": 90.0,
+     "ier_deg": -30.0,
+     "obstacle": "head_neck",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 24.4935,
+     "elbow_deg": 0.0,
+     "ier_deg": 0.0,
+     "obstacle": "head_neck",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 19.6691,
+     "elbow_deg": 45.0,
+     "ier_deg": 0.0,
+     "obstacle": "head_neck",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 20.5685,
+     "elbow_deg": 90.0,
+     "ier_deg": 0.0,
+     "obstacle": "head_neck",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 24.3525,
+     "elbow_deg": 0.0,
+     "ier_deg": 30.0,
+     "obstacle": "head_neck",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 13.1035,
+     "elbow_deg": 45.0,
+     "ier_deg": 30.0,
+     "obstacle": "head_neck",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 3.2069,
+     "elbow_deg": 90.0,
+     "ier_deg": 30.0,
+     "obstacle": "head_neck",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 22.6865,
+     "elbow_deg": 0.0,
+     "ier_deg": 60.0,
+     "obstacle": "head_neck",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 9.4244,
+     "elbow_deg": 45.0,
+     "ier_deg": 60.0,
+     "obstacle": "head_neck",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": -19.7143,
+     "elbow_deg": 90.0,
+     "ier_deg": 60.0,
+     "obstacle": "head_neck",
+     "segment": "forearm_R",
+     "state": "contact"
+    }
+   ],
+   "best": {
+    "aa_deg": 25.6201,
+    "elbow_deg": 90.0,
+    "ier_deg": -60.0,
+    "obstacle": "head_neck",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "elbow_straight_spread_deg": 1.807,
+   "fe_deg": 150.0,
+   "worst": {
+    "aa_deg": -19.7143,
+    "elbow_deg": 90.0,
+    "ier_deg": 60.0,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "all": [
+    {
+     "aa_deg": 19.4511,
+     "elbow_deg": 0.0,
+     "ier_deg": -60.0,
+     "obstacle": "head_neck",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 22.7936,
+     "elbow_deg": 45.0,
+     "ier_deg": -60.0,
+     "obstacle": "head_neck",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 22.7936,
+     "elbow_deg": 90.0,
+     "ier_deg": -60.0,
+     "obstacle": "head_neck",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 19.7059,
+     "elbow_deg": 0.0,
+     "ier_deg": -30.0,
+     "obstacle": "head_neck",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 22.2004,
+     "elbow_deg": 45.0,
+     "ier_deg": -30.0,
+     "obstacle": "head_neck",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 22.9397,
+     "elbow_deg": 90.0,
+     "ier_deg": -30.0,
+     "obstacle": "head_neck",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 19.7452,
+     "elbow_deg": 0.0,
+     "ier_deg": 0.0,
+     "obstacle": "head_neck",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 17.8562,
+     "elbow_deg": 45.0,
+     "ier_deg": 0.0,
+     "obstacle": "head_neck",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 18.3355,
+     "elbow_deg": 90.0,
+     "ier_deg": 0.0,
+     "obstacle": "head_neck",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 19.8601,
+     "elbow_deg": 0.0,
+     "ier_deg": 30.0,
+     "obstacle": "head_neck",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 11.8239,
+     "elbow_deg": 45.0,
+     "ier_deg": 30.0,
+     "obstacle": "head_neck",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 8.0884,
+     "elbow_deg": 90.0,
+     "ier_deg": 30.0,
+     "obstacle": "head_neck",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 19.8295,
+     "elbow_deg": 0.0,
+     "ier_deg": 60.0,
+     "obstacle": "head_neck",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 6.4939,
+     "elbow_deg": 45.0,
+     "ier_deg": 60.0,
+     "obstacle": "head_neck",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": -17.8715,
+     "elbow_deg": 90.0,
+     "ier_deg": 60.0,
+     "obstacle": "head_neck",
+     "segment": "forearm_R",
+     "state": "contact"
+    }
+   ],
+   "best": {
+    "aa_deg": 22.9397,
+    "elbow_deg": 90.0,
+    "ier_deg": -30.0,
+    "obstacle": "head_neck",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "elbow_straight_spread_deg": 0.409,
+   "fe_deg": 160.0,
+   "worst": {
+    "aa_deg": -17.8715,
+    "elbow_deg": 90.0,
+    "ier_deg": 60.0,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "all": [
+    {
+     "aa_deg": 17.0087,
+     "elbow_deg": 0.0,
+     "ier_deg": -60.0,
+     "obstacle": "head_neck",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 19.4386,
+     "elbow_deg": 45.0,
+     "ier_deg": -60.0,
+     "obstacle": "head_neck",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 19.4386,
+     "elbow_deg": 90.0,
+     "ier_deg": -60.0,
+     "obstacle": "head_neck",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 17.3056,
+     "elbow_deg": 0.0,
+     "ier_deg": -30.0,
+     "obstacle": "head_neck",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 18.8349,
+     "elbow_deg": 45.0,
+     "ier_deg": -30.0,
+     "obstacle": "head_neck",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 19.0477,
+     "elbow_deg": 90.0,
+     "ier_deg": -30.0,
+     "obstacle": "head_neck",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 17.3968,
+     "elbow_deg": 0.0,
+     "ier_deg": 0.0,
+     "obstacle": "head_neck",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 17.8044,
+     "elbow_deg": 45.0,
+     "ier_deg": 0.0,
+     "obstacle": "head_neck",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 17.77,
+     "elbow_deg": 90.0,
+     "ier_deg": 0.0,
+     "obstacle": "head_neck",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 17.5963,
+     "elbow_deg": 0.0,
+     "ier_deg": 30.0,
+     "obstacle": "head_neck",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 12.6962,
+     "elbow_deg": 45.0,
+     "ier_deg": 30.0,
+     "obstacle": "head_neck",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 13.138,
+     "elbow_deg": 90.0,
+     "ier_deg": 30.0,
+     "obstacle": "head_neck",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 17.7988,
+     "elbow_deg": 0.0,
+     "ier_deg": 60.0,
+     "obstacle": "head_neck",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 6.836,
+     "elbow_deg": 45.0,
+     "ier_deg": 60.0,
+     "obstacle": "head_neck",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": -10.0999,
+     "elbow_deg": 90.0,
+     "ier_deg": 60.0,
+     "obstacle": "head_neck",
+     "segment": "forearm_R",
+     "state": "contact"
+    }
+   ],
+   "best": {
+    "aa_deg": 19.4386,
+    "elbow_deg": 90.0,
+    "ier_deg": -60.0,
+    "obstacle": "head_neck",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "elbow_straight_spread_deg": 0.7901,
+   "fe_deg": 170.0,
+   "worst": {
+    "aa_deg": -10.0999,
+    "elbow_deg": 90.0,
+    "ier_deg": 60.0,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "all": [
+    {
+     "aa_deg": 16.8422,
+     "elbow_deg": 0.0,
+     "ier_deg": -60.0,
+     "obstacle": "head_neck",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 18.2734,
+     "elbow_deg": 45.0,
+     "ier_deg": -60.0,
+     "obstacle": "head_neck",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 18.2734,
+     "elbow_deg": 90.0,
+     "ier_deg": -60.0,
+     "obstacle": "head_neck",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 17.1089,
+     "elbow_deg": 0.0,
+     "ier_deg": -30.0,
+     "obstacle": "head_neck",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 18.4219,
+     "elbow_deg": 45.0,
+     "ier_deg": -30.0,
+     "obstacle": "head_neck",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 18.4219,
+     "elbow_deg": 90.0,
+     "ier_deg": -30.0,
+     "obstacle": "head_neck",
+     "segment": "upper_arm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 17.206,
+     "elbow_deg": 0.0,
+     "ier_deg": 0.0,
+     "obstacle": "head_neck",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 17.8011,
+     "elbow_deg": 45.0,
+     "ier_deg": 0.0,
+     "obstacle": "head_neck",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 17.829,
+     "elbow_deg": 90.0,
+     "ier_deg": 0.0,
+     "obstacle": "head_neck",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 17.4129,
+     "elbow_deg": 0.0,
+     "ier_deg": 30.0,
+     "obstacle": "head_neck",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 13.0292,
+     "elbow_deg": 45.0,
+     "ier_deg": 30.0,
+     "obstacle": "head_neck",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 14.2932,
+     "elbow_deg": 90.0,
+     "ier_deg": 30.0,
+     "obstacle": "head_neck",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 17.5953,
+     "elbow_deg": 0.0,
+     "ier_deg": 60.0,
+     "obstacle": "head_neck",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": 7.1819,
+     "elbow_deg": 45.0,
+     "ier_deg": 60.0,
+     "obstacle": "head_neck",
+     "segment": "forearm_R",
+     "state": "contact"
+    },
+    {
+     "aa_deg": -7.7319,
+     "elbow_deg": 90.0,
+     "ier_deg": 60.0,
+     "obstacle": "head_neck",
+     "segment": "forearm_R",
+     "state": "contact"
+    }
+   ],
+   "best": {
+    "aa_deg": 18.4219,
+    "elbow_deg": 90.0,
+    "ier_deg": -30.0,
+    "obstacle": "head_neck",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "elbow_straight_spread_deg": 0.7531,
    "fe_deg": 172.0,
    "worst": {
     "aa_deg": -7.7319,

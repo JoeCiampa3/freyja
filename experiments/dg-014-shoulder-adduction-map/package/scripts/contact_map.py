@@ -264,14 +264,20 @@ def limit(aa, d, tol):
     return float(aa[k - 1] + (tol - d[k - 1]) / (d[k] - d[k - 1]) * (aa[k] - aa[k - 1])), "contact", k
 
 
-def limits(aa, pairs, tol):
+REFERENCE_ARM = (0, 1)            # indices into ARM: the upper arm below the keep-out and the forearm; the hand is reported apart (claims C5)
+
+
+def limits(aa, pairs, tol, segs=None):
+    """First contact per flexion row. `segs` (indices into ARM) restricts the arm to those segments; None is the whole arm with the hand."""
+    segs = list(range(len(ARM))) if segs is None else list(segs)
     out = []
     for row in pairs:
-        v, state, k = limit(aa, row.max(axis=(1, 2)), tol)
+        sub = row[:, :, segs]
+        v, state, k = limit(aa, sub.max(axis=(1, 2)), tol)
         r = {"aa_deg": v, "state": state, "obstacle": None, "segment": None}
         if k is not None:
-            i, j = np.unravel_index(int(np.argmax(row[k])), row[k].shape)
-            r.update(obstacle=OBSTACLES[i], segment=ARM[j])
+            i, j = np.unravel_index(int(np.argmax(sub[k])), sub[k].shape)
+            r.update(obstacle=OBSTACLES[i], segment=ARM[segs[j]])
         out.append(r)
     return out
 
@@ -311,7 +317,7 @@ r4 = lambda v: None if v is None else round(float(v), 4) + 0.0
 def build_rows(scene, fe, aa, grid):
     """One row per flexion angle: the limit for each tolerance, what is touched first, the direction of the humerus there, and the limit with the hand (or one obstacle) ignored."""
     by_tol = {k: limits(aa, grid, t) for k, t in TOLS.items()}
-    nohand, noupper = limits(aa, grid[:, :, :, :2], 0.0), limits(aa, grid[:, :, :, 1:], 0.0)
+    nohand, noupper = limits(aa, grid, 0.0, (0, 1)), limits(aa, grid, 0.0, (1, 2))
     rows = []
     for i, f in enumerate(fe):
         row = {"fe_deg": r4(f)}
@@ -372,19 +378,26 @@ def between(fe_a, lim_a, fe_b, lim_b):
 
 
 def sensitivity(scene, aa, base):
-    """Limit over internal/external rotation and elbow flexion on the coarse flexion grid."""
+    """Limit over internal/external rotation and elbow flexion on the coarse flexion grid: (rows for the whole arm with the hand, rows for the reference arm)."""
     fe = fe_values(SENS_STEP)
-    lim = {}
+    lim, ref = {}, {}
     for ier in SENS_IER:
         for el in SENS_ELBOW:
-            lim[(ier, el)] = limits(aa, sweep(scene, fe, aa, ier, el), 0.0)
-    rows = []
-    for i, f in enumerate(fe):
-        per = [{"ier_deg": k[0], "elbow_deg": k[1], **v[i], "aa_deg": r4(v[i]["aa_deg"])} for k, v in lim.items()]
-        val = lambda r: {"never_clear": -np.inf, "none": np.inf}.get(r["state"], r["aa_deg"])
-        order = sorted(per, key=lambda r: (val(r), abs(r["ier_deg"]), r["elbow_deg"], r["ier_deg"]))
-        rows.append({"fe_deg": r4(f), "worst": order[0], "best": order[-1], "all": per})
-    return rows
+            g = sweep(scene, fe, aa, ier, el)
+            lim[(ier, el)] = limits(aa, g, 0.0)
+            ref[(ier, el)] = limits(aa, g, 0.0, REFERENCE_ARM)
+    out = []
+    for table in (lim, ref):
+        rows = []
+        for i, f in enumerate(fe):
+            per = [{"ier_deg": k[0], "elbow_deg": k[1], **v[i], "aa_deg": r4(v[i]["aa_deg"])} for k, v in table.items()]
+            val = lambda r: {"never_clear": -np.inf, "none": np.inf}.get(r["state"], r["aa_deg"])
+            order = sorted(per, key=lambda r: (val(r), abs(r["ier_deg"]), r["elbow_deg"], r["ier_deg"]))
+            straight = [val(r) for r in per if r["elbow_deg"] == 0.0]
+            rows.append({"fe_deg": r4(f), "worst": order[0], "best": order[-1], "all": per,
+                         "elbow_straight_spread_deg": r4(float(max(straight) - min(straight))) if np.isfinite(straight).all() else None})
+        out.append(rows)
+    return out[0], out[1]
 
 
 # ---- pictures (Pillow) -------------------------------------------------------------------------------------------------------------------
@@ -481,7 +494,7 @@ def dump(path, obj):
     Path(path).write_text(json.dumps(obj, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
 
 
-def run(cache_dir, step=5.0, aa_step=1.0, spacing=4.0, out=PACKAGE / "data", fig=PACKAGE / "figures", extras=True):
+def run(cache_dir, step=5.0, aa_step=1.0, spacing=4.0, out=PACKAGE / "data", fig=PACKAGE / "figures", extras=True, keepout_offset=0.0):
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     scene = Scene(cache_dir, 2.0)                               # the keep-out is read from the 2 mm skin sample whatever --spacing-mm is, so it is one number in every run
@@ -492,6 +505,8 @@ def run(cache_dir, step=5.0, aa_step=1.0, spacing=4.0, out=PACKAGE / "data", fig
         if r["any_mm"] > -5 or r["station_mm"] % 50 == 0:
             print(f"  station {r['station_mm']:5.0f} mm  thorax {r['thorax_mm']:7.2f}  any {r['any_mm']:7.2f}  {r['deepest_obstacle']}")
     scene.resample(spacing)
+    rule_s0 = s0
+    s0 = s0 + keepout_offset                                    # a sensitivity run only (--keepout-offset-mm): the rule's own keep-out is rule_s0
     scene.set_keepout(s0)
     fe, aa = fe_values(step), aa_values(aa_step)
     grid = sweep(scene, fe, aa)
@@ -502,13 +517,13 @@ def run(cache_dir, step=5.0, aa_step=1.0, spacing=4.0, out=PACKAGE / "data", fig
            "inputs": {"model": "sim/models/freyja.xml", "body_inputs_sha256_12": scene.inputs},
            "settings": {"fe_step_deg": step, "aa_step_deg": aa_step, "spacing_mm": spacing, "aa_range_deg": [AA_MIN, AA_MAX], "ier_deg": 0, "elbow_deg": 0, "wrist_deg": 0, "tolerances_mm": TOLS,
                         "obstacles": list(OBSTACLES), "points": {k: len(v) for k, v in scene.points.items()}},
-           "keepout": {"s0_mm": s0, "rule": choose_keepout.__doc__.split("\n")[0], "profile": [{k: r4(v) if isinstance(v, float) else v for k, v in r.items()} for r in prof]},
+           "keepout": {"s0_mm": s0, "rule_s0_mm": rule_s0, "offset_mm": keepout_offset, "rule": choose_keepout.__doc__.split("\n")[0], "profile": [{k: r4(v) if isinstance(v, float) else v for k, v in r.items()} for r in prof]},
            "zero_pose_contact_outside_keepout": worst and {k: r4(v) if isinstance(v, float) else v for k, v in worst.items()},
            "map": build_rows(scene, fe, aa, grid)}
     np.savez_compressed(out / "contact_map_grid.npz", fe_deg=fe, aa_deg=aa, depth_mm=grid.max(axis=(2, 3)), depth_by_pair_mm=grid, obstacles=np.array(OBSTACLES), segments=np.array(ARM))
     if extras:
         print("reference map done; sensitivities")
-        res["sensitivity_ier_elbow"] = sensitivity(scene, aa, lim0)
+        res["sensitivity_ier_elbow"], res["sensitivity_ier_elbow_reference_arm"] = sensitivity(scene, aa, lim0)
         ks = {}
         for extra in (25.0, 50.0, 100.0):
             scene.set_keepout(s0 + extra)
@@ -518,12 +533,16 @@ def run(cache_dir, step=5.0, aa_step=1.0, spacing=4.0, out=PACKAGE / "data", fig
         res["sensitivity_keepout"] = ks
         print("convergence")
         fe2, aa2 = fe_values(step / 2), aa_values(aa_step / 2)
-        l2 = limits(aa2, sweep(scene, fe2, aa2), 0.0)
+        g2 = sweep(scene, fe2, aa2)
         scene.resample(spacing / 2)
-        l3 = limits(aa, sweep(scene, fe, aa), 0.0)
+        g3 = sweep(scene, fe, aa)
         scene.resample(spacing)
-        res["convergence"] = {"gate_deg": 1.0, "half_angle_step": {**compare(fe, lim0, fe2, l2), "new_angles_against_linear_interpolation": between(fe, lim0, fe2, l2)},
-                              "half_spacing": compare(fe, lim0, fe, l3)}
+        def conv(segs):
+            a, b, c = limits(aa, grid, 0.0, segs), limits(aa2, g2, 0.0, segs), limits(aa, g3, 0.0, segs)
+            return {"gate_deg": 1.0, "half_angle_step": {**compare(fe, a, fe2, b), "new_angles_against_linear_interpolation": between(fe, a, fe2, b)}, "half_spacing": compare(fe, a, fe, c)}
+        res["convergence"] = conv(None)                                  # the whole arm with the hand
+        res["convergence_reference_arm"] = conv(REFERENCE_ARM)           # the free line's arm
+        res["convergence_forearm"] = conv((1,))                          # the hard line's arm
         Path(fig).mkdir(parents=True, exist_ok=True)
         silhouettes(scene, [{"fe_deg": r["fe_deg"], "aa_deg": r["tol_0"]["aa_deg"]} for r in res["map"]], Path(fig) / "poses.png")
         heatmap(fe, aa, grid, Path(fig) / "contact_map.png")
@@ -540,8 +559,9 @@ def main(argv=None):
     ap.add_argument("--out", default=str(PACKAGE / "data"))
     ap.add_argument("--fig-dir", default=str(PACKAGE / "figures"))
     ap.add_argument("--map-only", action="store_true", help="the reference map alone: no sensitivities, convergence or figures")
+    ap.add_argument("--keepout-offset-mm", type=float, default=0.0, help="sensitivity only: move the keep-out this far down the arm from the rule's own value")
     a = ap.parse_args(argv)
-    res = run(a.cache_dir, a.step_deg, a.aa_step_deg, a.spacing_mm, a.out, a.fig_dir, extras=not a.map_only)
+    res = run(a.cache_dir, a.step_deg, a.aa_step_deg, a.spacing_mm, a.out, a.fig_dir, extras=not a.map_only, keepout_offset=a.keepout_offset_mm)
     f = lambda r: f"{r['aa_deg']:6.1f}" if r["aa_deg"] is not None else f"{r['state']:>6s}"
     print("  fe    tol 0  tol -5  tol +10  without hand  without upper arm  first contact, station")
     for r in res["map"]:

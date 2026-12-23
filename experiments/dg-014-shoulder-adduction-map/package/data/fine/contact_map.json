@@ -14,6 +14,7 @@
   "model": "sim/models/freyja.xml"
  },
  "keepout": {
+  "offset_mm": 0.0,
   "profile": [
    {
     "any_mm": -12.0,
@@ -1185,6 +1186,7 @@
    }
   ],
   "rule": "The keep-out, from the zero pose alone and before any other pose is computed: the station where the arm's skin and the thorax's separate, i.e. the upper edge of the last station bin",
+  "rule_s0_mm": 95.0,
   "s0_mm": 95.0
  },
  "map": [
@@ -1209,7 +1211,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 58.7545,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -1266,7 +1268,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 58.1883,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -1323,7 +1325,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 57.461,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -1380,7 +1382,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 56.711,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -1437,7 +1439,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 55.9569,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -1494,7 +1496,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 54.9919,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -1551,7 +1553,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 54.0036,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -1608,7 +1610,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 52.913,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -1665,7 +1667,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 51.8946,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -1722,7 +1724,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 50.6094,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -1779,7 +1781,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 49.2687,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -1836,7 +1838,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 47.884,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -1893,7 +1895,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 46.2824,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -1950,7 +1952,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 42.9334,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -2007,7 +2009,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 38.5886,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -2064,7 +2066,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 33.4546,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -2121,7 +2123,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 21.4703,
     "obstacle": "thigh_L",
-    "segment": "forearm_R",
+    "segment": "hand_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -2178,7 +2180,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 11.5632,
     "obstacle": "pelvis",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -2235,7 +2237,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 5.568,
     "obstacle": "thigh_R",
-    "segment": "forearm_R",
+    "segment": "hand_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -2292,7 +2294,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": -1.1568,
     "obstacle": "thigh_R",
-    "segment": "forearm_R",
+    "segment": "hand_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -2349,7 +2351,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": -2.7386,
     "obstacle": "thigh_R",
-    "segment": "forearm_R",
+    "segment": "hand_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -2406,7 +2408,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": -3.2273,
     "obstacle": "thigh_R",
-    "segment": "forearm_R",
+    "segment": "hand_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -2463,7 +2465,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": -3.0952,
     "obstacle": "thigh_R",
-    "segment": "forearm_R",
+    "segment": "hand_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -2520,7 +2522,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": -2.4786,
     "obstacle": "thigh_R",
-    "segment": "forearm_R",
+    "segment": "hand_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -2577,7 +2579,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": -1.1976,
     "obstacle": "thigh_R",
-    "segment": "forearm_R",
+    "segment": "hand_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -2634,7 +2636,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": -0.2565,
     "obstacle": "thigh_R",
-    "segment": "forearm_R",
+    "segment": "hand_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -2691,7 +2693,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": -0.2682,
     "obstacle": "thigh_R",
-    "segment": "forearm_R",
+    "segment": "hand_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -2748,7 +2750,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 0.3055,
     "obstacle": "thigh_R",
-    "segment": "forearm_R",
+    "segment": "hand_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -2805,7 +2807,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 1.7858,
     "obstacle": "thigh_R",
-    "segment": "forearm_R",
+    "segment": "hand_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -2862,7 +2864,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 5.2427,
     "obstacle": "thigh_R",
-    "segment": "forearm_R",
+    "segment": "hand_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -2919,7 +2921,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 9.1957,
     "obstacle": "abdomen",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -2976,7 +2978,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 13.501,
     "obstacle": "abdomen",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -3033,7 +3035,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 14.3088,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -3090,7 +3092,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 15.1418,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -3147,7 +3149,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 16.4136,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -3204,7 +3206,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 17.7585,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -3261,7 +3263,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 19.3516,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -3318,7 +3320,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 21.2261,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -3375,7 +3377,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 23.3143,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -3432,7 +3434,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 25.7244,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -3489,7 +3491,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 28.5736,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -3546,7 +3548,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 31.2126,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -3603,7 +3605,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 34.3587,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -3660,7 +3662,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 37.4148,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -3717,7 +3719,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 40.2078,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -3774,7 +3776,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 43.7868,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -3831,7 +3833,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 44.698,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -3888,7 +3890,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 45.3362,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -3945,7 +3947,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 46.4033,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -4002,7 +4004,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 47.7696,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -4059,7 +4061,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 49.1777,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -4116,7 +4118,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 50.9918,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -4173,7 +4175,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 52.8173,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -4230,7 +4232,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 54.4595,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -4287,7 +4289,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 55.7451,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -4344,7 +4346,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 56.8714,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -4401,7 +4403,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 58.0095,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -4458,7 +4460,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 58.7786,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -4515,7 +4517,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 59.6437,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -4572,7 +4574,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 60.4312,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -4629,7 +4631,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 61.3082,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -4686,7 +4688,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 62.1131,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -4743,7 +4745,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 62.8943,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -4800,7 +4802,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 63.5595,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -4857,7 +4859,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 64.1525,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -4914,7 +4916,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 64.687,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -4971,7 +4973,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 65.0768,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -5028,7 +5030,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 65.5189,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -5085,7 +5087,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 65.9122,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -5142,7 +5144,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 66.2547,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -5199,7 +5201,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 66.5569,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -5256,7 +5258,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 66.7984,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -5313,7 +5315,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 66.9668,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -5370,7 +5372,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 67.1123,
     "obstacle": "thorax",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -5427,7 +5429,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 46.7524,
     "obstacle": "head_neck",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -5484,7 +5486,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 42.1107,
     "obstacle": "head_neck",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -5541,7 +5543,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 39.34,
     "obstacle": "head_neck",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -5598,7 +5600,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 37.2058,
     "obstacle": "head_neck",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -5655,7 +5657,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 34.6939,
     "obstacle": "head_neck",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -5712,7 +5714,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 32.2418,
     "obstacle": "head_neck",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -5769,7 +5771,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 30.5731,
     "obstacle": "head_neck",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -5826,7 +5828,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 28.5736,
     "obstacle": "head_neck",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -5883,7 +5885,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 26.4621,
     "obstacle": "head_neck",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -5940,7 +5942,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 24.4442,
     "obstacle": "head_neck",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -5997,7 +5999,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 22.604,
     "obstacle": "head_neck",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -6054,7 +6056,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 21.5724,
     "obstacle": "head_neck",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -6111,7 +6113,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 20.6522,
     "obstacle": "head_neck",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -6168,7 +6170,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 19.7561,
     "obstacle": "head_neck",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -6225,7 +6227,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 18.8758,
     "obstacle": "head_neck",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -6282,7 +6284,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 18.266,
     "obstacle": "head_neck",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -6339,7 +6341,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 17.6979,
     "obstacle": "head_neck",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -6396,7 +6398,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 17.3919,
     "obstacle": "head_neck",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
@@ -6453,7 +6455,7 @@
    "tol_0_forearm_and_hand_only": {
     "aa_deg": 17.1967,
     "obstacle": "head_neck",
-    "segment": "upper_arm_R",
+    "segment": "forearm_R",
     "state": "contact"
    },
    "tol_0_without_hand": {
