@@ -14,7 +14,7 @@ Environment after a container restart:
 State: pull request 178 is open from this branch (merged with main). Memo 144 holds Joe's answers; `decisions/0064-spine-cable-positions.md` is proposed; `docs/levers.md` has the run's rows. All committed and pushed.
 
 Left to do:
-1. Run `python tools/fy test` to the end (after the merge of main it runs the long envelope files; allow over an hour in the cloud, in the foreground or with checks every 10 minutes) and put the result in the pull request's Tests section. It was interrupted when usage ran out.
+1. Done: `fy test` finished; the result is in the pull request (two files red, the same two as main).
 2. Nothing else. The next spine round waits on dg-015; the coordinator says when.
 3. Done: the new record is 0064 (0059 to 0063 are reserved for Brisingamen).
 4. Done: 2847 N is in the record as the coordinator's pick.
