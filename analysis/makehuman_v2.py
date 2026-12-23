@@ -18,10 +18,14 @@ import numpy as np
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "analysis"))
+sys.path.insert(0, str(REPO / "tools"))
 import makehuman_attribution as A  # noqa: E402
+from envelope import provenance  # noqa: E402
 
 V1_MHM = REPO / "data/makehuman/freyja-body-v1.mhm"
 V2_MHM = REPO / "data/makehuman/freyja-body-v2.mhm"
+# What `predict` reads, beside the target files the sliders use.
+READS = ("data/makehuman/base.obj", "data/makehuman/freyja-body-v1.mhm", "data/makehuman/freyja-body-v1.obj", "data/makehuman/ruler_measures.json")
 V1_MHM_SHA256_12 = "a6c2ba83452d"          # of the LF form, as committed
 HEIGHT = "macrodetails-height/Height"
 UPPER = "measure/measure-upperleg-height-decr|incr"
@@ -118,6 +122,8 @@ def main(argv=None):
         return 0
     res = predict(a.base, a.targets)
     used = res.pop("targets_used")
+    res = {"generated_by": "analysis/makehuman_v2.py predict; do not edit, rerun",
+           **provenance.keys(REPO, (a.base, *READS[1:], *(Path(a.targets).resolve() / t for t in used))), **res}
     if a.used_out:
         Path(a.used_out).write_text(json.dumps(used))
     Path(a.out).write_text(json.dumps(res, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")

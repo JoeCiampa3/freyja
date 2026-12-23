@@ -1,0 +1,11 @@
+# Gate M0 (the harness): the existing pd_hold controller (sim/controllers/pd_hold.py, a legacy simrun controller, unchanged)
+# through the prototype harness. Its gains are the ones hold_pose.yaml uses. The numerics come from options.yaml, the joint
+# lists, noise and thresholds from gates.yaml. The pose is hold_pose's: the design stance, the CoM over the ankle.
+# Also the controller of M0's second negative control: pd_hold on M1's published shove cases (it must fail them).
+name: harness
+controller: {name: pd_hold, version: "1"}
+pose: {com_x_rel_ankle_m: 0.0}
+params:
+  kp_nm_per_rad: 2000.0
+  damping_ratio: 1.5
+  stability_cap: 0.25

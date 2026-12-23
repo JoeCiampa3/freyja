@@ -1,0 +1,130 @@
+{
+  "schema": "agent-status/1",
+  "goal": "dg-010-sensor-set",
+  "title": "Which sensors Freyja v1 needs, where, and how big they are",
+  "phase": "j2-awaiting-joe",
+  "placement": "cloud",
+  "models": {
+    "daedalus": "fable",
+    "athena": "sonnet"
+  },
+  "approaches": [
+    {
+      "id": "A1",
+      "title": "Lean: motor encoders, one hobby IMU, no foot sensor",
+      "idea": "Motor-side encoders, a hobby-grade fused IMU on the pelvis and one on L1, contact inferred from motor current.",
+      "state": "disproven",
+      "why": "No sourced figure lets motor current find the 32 N contact line, and a hobby IMU cannot place the centre of mass (claims C7, C14).",
+      "athena": "weakened",
+      "links": [
+        "experiments/dg-010-sensor-set/package/claims.md"
+      ]
+    },
+    {
+      "id": "A2",
+      "title": "Core: absolute joint encoders, attitude-grade pelvis IMU, load cells in the feet",
+      "idea": "Output-side absolute encoders on the driven joints, motor encoders for speed, pelvis and L1 IMUs, three or four load cells per foot, CAN FD per limb.",
+      "state": "disproven",
+      "why": "As first drawn it leaves the 8 locked joints unsensed and the arm and toe encoders uncalibrated (C4); set R is its corrected form.",
+      "athena": "weakened",
+      "links": [
+        "experiments/dg-010-sensor-set/package/claims.md"
+      ]
+    },
+    {
+      "id": "A3",
+      "title": "Instrumented: six-axis force-torque at the ankles, joint torque sensing",
+      "idea": "A2 with six-axis force-torque sensors at the ankles in place of load cells, and joint torque sensors on the legs.",
+      "state": "abandoned",
+      "why": "Scored without the joint torque sensors it was approved with (no priced one found), so not tested as approved. The priced six-axis unit fails lift-off at 24 N; one unpriced unit passes at 8.0 N (C13, C16).",
+      "athena": "weakened",
+      "links": [
+        "experiments/dg-010-sensor-set/package/claims.md"
+      ]
+    },
+    {
+      "id": "A4",
+      "title": "A2 with spare IMUs on the legs",
+      "idea": "A2 plus a small IMU on each shank or foot for failure tolerance and foot attitude.",
+      "state": "disproven",
+      "why": "Spare foot IMUs cover no failure the recommended set does not (C19).",
+      "athena": "weakened",
+      "links": [
+        "experiments/dg-010-sensor-set/package/claims.md"
+      ]
+    },
+    {
+      "id": "A5",
+      "title": "Set R, recommended: ring encoders on legs and spine, calibrated chips elsewhere and on locked joints, two IMUs, load cells",
+      "idea": "A2 corrected after review 1: every hinge sensed, two chips per toe, two converter boards per foot, CAN FD on five buses.",
+      "state": "promising",
+      "why": "Passes the scorer on Q1 to Q7 with the position check read per axis; fails as a radius (6.05 to 6.28 mm against 5) and fails as written on Q8 and Q9. Drawn after review 1, so not an independent test.",
+      "athena": "weakened",
+      "links": [
+        "experiments/dg-010-sensor-set/package/0027-sensor-set.md",
+        "experiments/dg-010-sensor-set/package/sensor-list.md"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "text": "No IMU read can place the centre of mass to the controller's 5 mm margin by tilt alone (needs 0.10 deg, best 0.8 deg moving); the estimate must come from the flat support foot through the leg encoders, so the support ankle's encoder is the key sensor (1.53 mm per 0.1 deg).",
+      "verdict": "upheld",
+      "links": [
+        "experiments/dg-010-sensor-set/package/claims.md"
+      ]
+    },
+    {
+      "text": "With the ring encoder as installed (0.15 deg) the 5 mm check passes per axis at 4.55 to 4.72 mm and fails as a radius at 6.05 to 6.28 mm; a sole 0.03 deg off flat, uncalibrated small encoders or uncompensated motor-encoder ripple each break it. Self-calibrated rings give 1.0 to 1.4 mm.",
+      "verdict": "weakened",
+      "links": [
+        "experiments/dg-010-sensor-set/package/claims.md"
+      ]
+    },
+    {
+      "text": "As the scorer was written, no set is eligible: delivered torque and the clock have no sourced error figure. Set R is the only set eligible on Q1 to Q7.",
+      "verdict": "weakened",
+      "links": [
+        "experiments/dg-010-sensor-set/package/data/results/score.json"
+      ]
+    },
+    {
+      "text": "Classic CAN cannot carry a leg at 500 Hz (122 to 149 %); CAN FD on five buses passes (45 %); the computer's two controllers are not enough (91 %).",
+      "verdict": "upheld",
+      "links": [
+        "experiments/dg-010-sensor-set/package/claims.md"
+      ]
+    },
+    {
+      "text": "Round 3 ended 13 upheld, 5 weakened, 3 refuted (C9 a factor-of-ten slip, C18 wiring count, C21 availability wording). Corrected in the products and in a closing section of claims.md, not refereed again.",
+      "verdict": null,
+      "links": [
+        "experiments/dg-010-sensor-set/reviews/review-3.md",
+        "experiments/dg-010-sensor-set/report.md"
+      ]
+    }
+  ],
+  "questions": [
+    "Take record 0027 as the direction?",
+    "May the controller thread test a 10 to 15 mm balance margin?",
+    "Copy the sensor rows into Harmonia now?",
+    "Should a later run cover the head's cameras and microphones?",
+    "Is a small bench buy (one of each sensor) wanted before the foot and ankle are designed?"
+  ],
+  "rounds": 3,
+  "clock": {
+    "p1-explore": {
+      "minutes": 40,
+      "turns": 25
+    },
+    "p2-execute": {
+      "minutes": 50,
+      "turns": 0
+    },
+    "p3-review": {
+      "minutes": 70,
+      "turns": 0
+    }
+  },
+  "updated_commit": "d7419edb2a00"
+}

@@ -1,0 +1,148 @@
+{
+ "contract_line": "Inputs are the contract's obs only (t, qpos, qvel, foot_force, command); every gain and weight is in the scenario's params.",
+ "generated_by": "experiments/dg-010-sensor-set/package/scripts/controller_reads.py",
+ "joints": {
+  "actuated": [
+   "ankle_ie_left",
+   "ankle_ie_right",
+   "ankle_pdflex_left",
+   "ankle_pdflex_right",
+   "elbow_left",
+   "elbow_right",
+   "hip_aa_left",
+   "hip_aa_right",
+   "hip_fe_left",
+   "hip_fe_right",
+   "hip_ier_left",
+   "hip_ier_right",
+   "knee_left",
+   "knee_right",
+   "lsj_ax",
+   "lsj_fe",
+   "lsj_lat",
+   "shoulder_aa_left",
+   "shoulder_aa_right",
+   "shoulder_fe_left",
+   "shoulder_fe_right",
+   "shoulder_ier_left",
+   "shoulder_ier_right"
+  ],
+  "counts": {
+   "actuated": 23,
+   "locked": 8,
+   "passive": 2
+  },
+  "locked": [
+   "cj_ax",
+   "cj_fe",
+   "cj_lat",
+   "tj_ax",
+   "tj_fe",
+   "tj_lat",
+   "wrist_left",
+   "wrist_right"
+  ],
+  "passive": [
+   "toe_left",
+   "toe_right"
+  ]
+ },
+ "model": {
+  "actuators_in_model": 0,
+  "body_weight_n": 637.01235,
+  "hinges": 33,
+  "mass_kg": 64.935,
+  "nq": 40,
+  "nv": 39,
+  "sensors_in_model": 0
+ },
+ "obs_keys": [
+  "command",
+  "foot_force",
+  "qpos",
+  "qvel",
+  "t"
+ ],
+ "obs_keys_used_by_wbc": [
+  "command",
+  "foot_force",
+  "qpos",
+  "qvel",
+  "t"
+ ],
+ "quantities": [
+  {
+   "id": "Q1",
+   "obs": "qpos[7:]",
+   "size": 33,
+   "what": "hinge angles"
+  },
+  {
+   "id": "Q2",
+   "obs": "qvel[6:]",
+   "size": 33,
+   "what": "hinge speeds"
+  },
+  {
+   "id": "Q3",
+   "obs": "qpos[3:7]",
+   "size": 3,
+   "what": "base orientation"
+  },
+  {
+   "id": "Q4",
+   "obs": "qvel[3:6]",
+   "size": 3,
+   "what": "base angular velocity"
+  },
+  {
+   "id": "Q5",
+   "obs": "qpos[0:3]",
+   "size": 3,
+   "what": "base position"
+  },
+  {
+   "id": "Q6",
+   "obs": "qvel[0:3]",
+   "size": 3,
+   "what": "base linear velocity"
+  },
+  {
+   "id": "Q7",
+   "obs": "foot_force",
+   "size": 6,
+   "what": "floor force on each foot"
+  },
+  {
+   "id": "Q8",
+   "obs": "t",
+   "size": 1,
+   "what": "time"
+  },
+  {
+   "id": "Q9",
+   "obs": null,
+   "size": 23,
+   "what": "delivered joint torque (assumed equal to the command; not observed)"
+  }
+ ],
+ "rates": {
+  "control_hz": 500.0,
+  "timestep_s": 0.00025
+ },
+ "source_commit": "e6eb18007b93",
+ "thresholds": {
+  "contact_inset_m": 0.015,
+  "cop_margin_mm": 5,
+  "initial_noise": {
+   "joint_angle_deg": 0.2,
+   "joint_speed_deg_s": 1.0
+  },
+  "lipm_omega_per_s": 3.225,
+  "loaded_foot_min_bw": 0.05,
+  "loaded_foot_n": 31.850618,
+  "range_overshoot_deg": 1.0,
+  "torque_load_full_share": 0.8,
+  "touchdown_n": 50.0
+ }
+}

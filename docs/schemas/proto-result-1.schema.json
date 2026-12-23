@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "proto-result-1.schema.json",
+  "title": "proto-result/1: a controller prototype gate result (sim/benchmarks/proto_<milestone>.json)",
+  "description": "Written by `fy proto gate` (sim/scripts/protogate.py, protoresult.py). Every measured value sits beside its threshold, so `passed` can be derived again from the stored values. No timestamps, no absolute paths.",
+  "type": "object",
+  "required": ["schema", "generated_by", "milestone", "dev", "passed", "held_out_seed", "inputs", "numerics", "locked_joints", "controller", "cases", "joint_loads", "joint_loads_from", "attempts", "half_step", "wall_s_per_simulated_s"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": "proto-result/1"},
+    "generated_by": {"type": "string", "pattern": "^fy proto gate "},
+    "milestone": {"enum": ["harness", "stand", "step", "walk-0p5", "walk-1p4", "turn", "payload"]},
+    "dev": {"enum": [0, 1]},
+    "passed": {"enum": [0, 1]},
+    "held_out_seed": {"type": ["string", "null"], "pattern": "^[0-9a-f]{8}$"},
+    "inputs": {
+      "type": "object",
+      "required": ["controllers", "harness", "metrics", "scenarios", "gates", "model"],
+      "propertyNames": {"enum": ["controllers", "harness", "metrics", "scenarios", "gates", "model"]},
+      "additionalProperties": {"type": "object", "minProperties": 1, "propertyNames": {"pattern": "^[A-Za-z0-9_.-]+(/[A-Za-z0-9_.-]+)*$"},
+                               "additionalProperties": {"type": "string", "pattern": "^[0-9a-f]{16}$"}}
+    },
+    "numerics": {
+      "type": "object",
+      "required": ["timestep_s", "integrator", "cone", "impratio", "solver", "iterations", "ls_iterations", "tolerance", "noslip_iterations"],
+      "additionalProperties": false,
+      "properties": {
+        "timestep_s": {"type": "number", "exclusiveMinimum": 0},
+        "integrator": {"enum": ["euler", "implicit", "implicitfast"]},
+        "cone": {"enum": ["pyramidal", "elliptic"]},
+        "impratio": {"type": "number", "exclusiveMinimum": 0},
+        "solver": {"enum": ["pgs", "cg", "newton"]},
+        "iterations": {"type": "integer", "minimum": 1},
+        "ls_iterations": {"type": "integer", "minimum": 0},
+        "tolerance": {"type": "number", "minimum": 0},
+        "noslip_iterations": {"type": "integer", "minimum": 0}
+      }
+    },
+    "locked_joints": {"type": "object", "required": ["method", "joints"], "additionalProperties": false,
+                      "properties": {"method": {"type": "string"}, "joints": {"type": "array", "items": {"type": "string"}}}},
+    "controller": {"type": "object", "required": ["name", "version", "rate_hz"], "additionalProperties": false,
+                   "properties": {"name": {"type": "string"}, "version": {"type": "string"}, "rate_hz": {"type": ["number", "null"]}}},
+    "cases": {"type": "array", "items": {"$ref": "#/$defs/case"}},
+    "joint_loads": {"type": "object", "additionalProperties": {
+      "type": "object", "required": ["torque_peak_nm", "torque_rms_nm", "speed_peak_rad_s", "power_positive_peak_w"], "additionalProperties": false,
+      "properties": {"torque_peak_nm": {"type": "number"}, "torque_rms_nm": {"type": "number"}, "speed_peak_rad_s": {"type": "number"}, "power_positive_peak_w": {"type": "number"}}}},
+    "joint_loads_from": {"type": "string"},
+    "attempts": {"type": "object", "required": ["count", "max", "log"], "additionalProperties": false,
+                 "properties": {"count": {"type": "integer", "minimum": 0}, "max": {"type": "integer", "minimum": 1},
+                                "log": {"type": "array", "items": {"type": "object", "required": ["attempt", "commit", "held_out_seed", "passed"], "additionalProperties": false,
+                                                                   "properties": {"attempt": {"type": "integer", "minimum": 1}, "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+                                                                                  "held_out_seed": {"type": "string", "pattern": "^[0-9a-f]{8}$"}, "passed": {"enum": [0, 1]},
+                                                                                  "counted": {"enum": [0, 1]}}}}}},
+    "half_step": {"oneOf": [{"type": "null"}, {"type": "object", "required": ["timestep_s", "passed", "cases", "changed"], "additionalProperties": false,
+                                                "properties": {"timestep_s": {"type": "number"}, "passed": {"enum": [0, 1]},
+                                                               "cases": {"type": "array", "items": {"type": "object", "required": ["id", "verdict"], "properties": {"id": {"type": "string"}, "verdict": {"enum": [0, 1]}}}},
+                                                               "changed": {"type": "array", "items": {"type": "string"}}}}]},
+    "wall_s_per_simulated_s": {"type": "number", "minimum": 0},
+    "checks": {
+      "type": "object",
+      "description": "Gate M0 only: the planted violations, the two negative controls, the recording and the four parts of the gate.",
+      "required": ["plants", "negative_controls", "recording", "parts"],
+      "additionalProperties": false,
+      "properties": {
+        "plants": {"type": "object", "required": ["plants", "not_faults", "all_caught"],
+                   "properties": {"plants": {"type": "array", "items": {"type": "object", "required": ["name", "metric", "clean_ok", "near_miss_ok", "violation_ok", "caught"]}},
+                                  "not_faults": {"type": "array", "items": {"type": "object", "required": ["name", "metric", "passed"]}},
+                                  "all_caught": {"type": "boolean"}}},
+        "negative_controls": {"type": "object", "required": ["zero_torque_stand", "pd_hold_stand_pushes"],
+                              "properties": {"zero_torque_stand": {"type": "object", "required": ["controller", "cases"], "properties": {"cases": {"type": "array", "items": {"$ref": "#/$defs/case"}}}},
+                                             "pd_hold_stand_pushes": {"type": "object", "required": ["controller", "gate", "cases"], "properties": {"cases": {"type": "array", "items": {"$ref": "#/$defs/case"}}}}}},
+        "recording": {"type": "object", "required": ["files"], "properties": {"files": {"type": "array", "items": {"type": "string", "pattern": "^[^/\\\\:][^:]*$"}}}},
+        "parts": {"type": "object", "required": ["pd_hold_stand", "metric_self_tests", "zero_torque_falls", "pd_hold_fails_stand_pushes", "recording_written"],
+                  "additionalProperties": {"enum": [0, 1]}}
+      }
+    }
+  },
+  "$defs": {
+    "finding": {
+      "type": "object",
+      "required": ["metric", "ok", "value", "limit", "unit", "at_s", "detail"],
+      "additionalProperties": false,
+      "properties": {
+        "metric": {"type": "string"}, "ok": {"type": "boolean"}, "value": {"type": ["number", "null"]},
+        "limit": {"oneOf": [{"type": "number"}, {"type": "null"}, {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2}]},
+        "unit": {"type": "string"}, "at_s": {"type": ["number", "null"]}, "detail": {"type": "string"}
+      }
+    },
+    "case": {
+      "type": "object",
+      "required": ["id", "kind", "held_out", "spec", "verdict", "runs"],
+      "properties": {
+        "id": {"type": "string"}, "kind": {"enum": ["stand", "quiet", "push", "walk"]}, "held_out": {"type": "boolean"}, "spec": {"type": "object"},
+        "verdict": {"enum": [0, 1]},
+        "balance_failures": {"type": "array", "items": {"type": "string"}}, "failed_metrics": {"type": "array", "items": {"type": "string"}},
+        "runs": {"type": "array", "minItems": 1, "items": {
+          "type": "object", "required": ["seed", "outcome", "passed", "simulated_s", "findings", "report"], "additionalProperties": false,
+          "properties": {"seed": {"type": "integer", "minimum": 0}, "outcome": {"enum": ["completed", "fell", "diverged", "timeout"]}, "passed": {"enum": [0, 1]},
+                         "simulated_s": {"type": "number", "minimum": 0},
+                         "findings": {"type": "array", "items": {"$ref": "#/$defs/finding"}}, "report": {"type": "array", "items": {"$ref": "#/$defs/finding"}}}}}
+      }
+    }
+  }
+}

@@ -89,7 +89,7 @@ def test_an_open_issue_whose_title_contains_the_id_as_a_token_suppresses_it(tmp_
 
 def test_titles_are_one_line(tmp_path):
     root = make(tmp_path / "r", {"rm.root": {"title": "T"}, "rm.x": leaf("rm.root", title="Two   words\tand\nmore")})
-    before = {**state_of(root), "frontier": []}
+    before = {**state_of(root), "whole": {"frontier": []}}
     got = notify.plan(before, state_of(root), [], LINK)
     assert got[0].title == "Ready: Two words and more (rm.x)"
 

@@ -1,0 +1,640 @@
+{
+ "generated_by": "experiments/dg-010-sensor-set/package/scripts/score.py",
+ "not_eligible": {
+  "A1": [
+   "S1",
+   "S2"
+  ],
+  "A2": [
+   "S1",
+   "S2"
+  ],
+  "A2b": [
+   "S1",
+   "S2"
+  ],
+  "A2c": [
+   "S1",
+   "S2",
+   "fit"
+  ],
+  "A3": [
+   "S1",
+   "S2"
+  ],
+  "A4": [
+   "S1",
+   "S2"
+  ],
+  "R": [
+   "S1"
+  ]
+ },
+ "rank": [],
+ "rank_on_q1_to_q7": [
+  "R"
+ ],
+ "sets": {
+  "A1": {
+   "S1_coverage": 0.111111,
+   "S1_coverage_of_read_quantities": 0.125,
+   "S1_rows": {
+    "Q1": {
+     "covered": false,
+     "source": "motor-side encoders through the gearbox",
+     "why_not": "no sensor on: locked, toe; a motor-side encoder does not know the joint angle at power-on and no sourced homing accuracy was found"
+    },
+    "Q2": {
+     "covered": false,
+     "source": "motor-side encoders in the drives (the toe: its own encoder)",
+     "why_not": "no sensor on: locked, toe"
+    },
+    "Q3": {
+     "covered": false,
+     "source": "imu.ceva-bno085-adafruit-4754 rate gyro, referenced to the flat support foot through the leg encoders",
+     "why_not": "no sourced gyro noise or bias figure for this IMU; its fused tilt figure alone fails S2"
+    },
+    "Q4": {
+     "covered": true,
+     "source": "imu.ceva-bno085-adafruit-4754 rate gyro",
+     "why_not": ""
+    },
+    "Q5": {
+     "covered": false,
+     "limit": "relative to the support foot only; the place on the floor drifts with distance (reference-robots.yaml: 1.67 to 3.4 % of distance, under 5 %), and heading is not measured at all",
+     "source": "leg odometry: the base position from the support leg's encoders, the attitude and the foot's contact",
+     "why_not": "needs Q1, Q3 and Q7"
+    },
+    "Q6": {
+     "covered": false,
+     "limit": "relative to the support foot only; the place on the floor drifts with distance (reference-robots.yaml: 1.67 to 3.4 % of distance, under 5 %), and heading is not measured at all",
+     "source": "leg odometry: the base velocity from the support leg's encoders, the attitude and the foot's contact",
+     "why_not": "needs Q1, Q3 and Q7"
+    },
+    "Q7": {
+     "covered": false,
+     "source": "leg motor currents",
+     "why_not": "no sourced torque-from-current accuracy; the 31.9 N line makes about 1 N m at the leg joints (contact_force.json)"
+    },
+    "Q8": {
+     "covered": false,
+     "limit": "a quartz clock's error is parts per million; not a design risk, but the proposal asks for a sourced figure",
+     "source": "the computer's clock",
+     "why_not": "unsourced: no clock accuracy figure was read"
+    },
+    "Q9": {
+     "covered": false,
+     "source": "phase current in each drive, times the motor's torque constant and the drive's ratio",
+     "why_not": "sourced for a low-ratio planetary drive only (lit.katz-2018-thesis: about 10 % static error on Cheetah 3; 0.09 N m plus 4 % on a 6:1 unit); nothing read for the screw drives at the knee and ankle"
+    }
+   },
+   "S2": {
+    "attitude_modes_with_sourced_figures": [
+     "flat"
+    ],
+    "capture_passes": false,
+    "com_passes": false,
+    "force_error_n": null,
+    "force_passes": false,
+    "joint_angle_groups_over_0p25deg": [
+     "locked",
+     "toe"
+    ],
+    "passes": false,
+    "worst_capture_3sigma_mm": 8.751684,
+    "worst_com_3sigma_mm": 4.720437
+   },
+   "S3_single_failures_losing_a_read_quantity": 2,
+   "S4_bus": {
+    "passes_can_fd": true,
+    "passes_classic_can": false,
+    "worst_can_fd_load": 0.38208
+   },
+   "S5_mass_g": 5.0,
+   "S6_toe_encoder_fits": true,
+   "S6_volume_cm3": 5.346304,
+   "S7_availability_share": 1.0,
+   "S7_price_usd": 59.0,
+   "eligible": false,
+   "eligible_on_q1_to_q7": false,
+   "items": 2,
+   "title": "Lean: motor encoders, one hobby IMU, no foot sensor"
+  },
+  "A2": {
+   "S1_coverage": 0.222222,
+   "S1_coverage_of_read_quantities": 0.25,
+   "S1_rows": {
+    "Q1": {
+     "covered": false,
+     "source": "output-side absolute encoders",
+     "why_not": "no sensor on: locked; "
+    },
+    "Q2": {
+     "covered": false,
+     "source": "motor-side encoders in the drives (the toe: its own encoder)",
+     "why_not": "no sensor on: locked"
+    },
+    "Q3": {
+     "covered": false,
+     "source": "imu.xsens-mti-3 rate gyro, referenced to the flat support foot through the leg encoders",
+     "why_not": "needs Q1"
+    },
+    "Q4": {
+     "covered": true,
+     "source": "imu.xsens-mti-3 rate gyro",
+     "why_not": ""
+    },
+    "Q5": {
+     "covered": false,
+     "limit": "relative to the support foot only; the place on the floor drifts with distance (reference-robots.yaml: 1.67 to 3.4 % of distance, under 5 %), and heading is not measured at all",
+     "source": "leg odometry: the base position from the support leg's encoders, the attitude and the foot's contact",
+     "why_not": "needs Q1, Q3 and Q7"
+    },
+    "Q6": {
+     "covered": false,
+     "limit": "relative to the support foot only; the place on the floor drifts with distance (reference-robots.yaml: 1.67 to 3.4 % of distance, under 5 %), and heading is not measured at all",
+     "source": "leg odometry: the base velocity from the support leg's encoders, the attitude and the foot's contact",
+     "why_not": "needs Q1, Q3 and Q7"
+    },
+    "Q7": {
+     "covered": true,
+     "source": "four load cells per foot",
+     "why_not": ""
+    },
+    "Q8": {
+     "covered": false,
+     "limit": "a quartz clock's error is parts per million; not a design risk, but the proposal asks for a sourced figure",
+     "source": "the computer's clock",
+     "why_not": "unsourced: no clock accuracy figure was read"
+    },
+    "Q9": {
+     "covered": false,
+     "source": "phase current in each drive, times the motor's torque constant and the drive's ratio",
+     "why_not": "sourced for a low-ratio planetary drive only (lit.katz-2018-thesis: about 10 % static error on Cheetah 3; 0.09 N m plus 4 % on a 6:1 unit); nothing read for the screw drives at the knee and ankle"
+    }
+   },
+   "S2": {
+    "attitude_modes_with_sourced_figures": [
+     "flat",
+     "gyro"
+    ],
+    "capture_passes": true,
+    "com_passes": true,
+    "force_error_n": 7.1168,
+    "force_passes": true,
+    "joint_angle_groups_over_0p25deg": [
+     "arm",
+     "locked",
+     "toe"
+    ],
+    "passes": false,
+    "worst_capture_3sigma_mm": 8.763058,
+    "worst_com_3sigma_mm": 4.74256
+   },
+   "S3_single_failures_losing_a_read_quantity": 2,
+   "S4_bus": {
+    "passes_can_fd": true,
+    "passes_classic_can": false,
+    "worst_can_fd_load": 0.41776
+   },
+   "S5_mass_g": 347.2,
+   "S6_toe_encoder_fits": true,
+   "S6_volume_cm3": 78.816976,
+   "S7_availability_share": 0.6,
+   "S7_price_usd": 4938.2768,
+   "eligible": false,
+   "eligible_on_q1_to_q7": false,
+   "items": 37,
+   "title": "Core: absolute joint encoders, two industrial IMU modules, load cells in the feet"
+  },
+  "A2b": {
+   "S1_coverage": 0.222222,
+   "S1_coverage_of_read_quantities": 0.25,
+   "S1_rows": {
+    "Q1": {
+     "covered": false,
+     "source": "output-side absolute encoders",
+     "why_not": "no sensor on: locked; "
+    },
+    "Q2": {
+     "covered": false,
+     "source": "motor-side encoders in the drives (the toe: its own encoder)",
+     "why_not": "no sensor on: locked"
+    },
+    "Q3": {
+     "covered": false,
+     "source": "imu.xsens-mti-3 rate gyro, referenced to the flat support foot through the leg encoders",
+     "why_not": "needs Q1"
+    },
+    "Q4": {
+     "covered": true,
+     "source": "imu.xsens-mti-3 rate gyro",
+     "why_not": ""
+    },
+    "Q5": {
+     "covered": false,
+     "limit": "relative to the support foot only; the place on the floor drifts with distance (reference-robots.yaml: 1.67 to 3.4 % of distance, under 5 %), and heading is not measured at all",
+     "source": "leg odometry: the base position from the support leg's encoders, the attitude and the foot's contact",
+     "why_not": "needs Q1, Q3 and Q7"
+    },
+    "Q6": {
+     "covered": false,
+     "limit": "relative to the support foot only; the place on the floor drifts with distance (reference-robots.yaml: 1.67 to 3.4 % of distance, under 5 %), and heading is not measured at all",
+     "source": "leg odometry: the base velocity from the support leg's encoders, the attitude and the foot's contact",
+     "why_not": "needs Q1, Q3 and Q7"
+    },
+    "Q7": {
+     "covered": true,
+     "source": "four load cells per foot",
+     "why_not": ""
+    },
+    "Q8": {
+     "covered": false,
+     "limit": "a quartz clock's error is parts per million; not a design risk, but the proposal asks for a sourced figure",
+     "source": "the computer's clock",
+     "why_not": "unsourced: no clock accuracy figure was read"
+    },
+    "Q9": {
+     "covered": false,
+     "source": "phase current in each drive, times the motor's torque constant and the drive's ratio",
+     "why_not": "sourced for a low-ratio planetary drive only (lit.katz-2018-thesis: about 10 % static error on Cheetah 3; 0.09 N m plus 4 % on a 6:1 unit); nothing read for the screw drives at the knee and ankle"
+    }
+   },
+   "S2": {
+    "attitude_modes_with_sourced_figures": [
+     "flat",
+     "gyro"
+    ],
+    "capture_passes": true,
+    "com_passes": true,
+    "force_error_n": 7.1168,
+    "force_passes": true,
+    "joint_angle_groups_over_0p25deg": [
+     "arm",
+     "locked",
+     "toe"
+    ],
+    "passes": false,
+    "worst_capture_3sigma_mm": 8.763058,
+    "worst_com_3sigma_mm": 4.74256
+   },
+   "S3_single_failures_losing_a_read_quantity": 1,
+   "S4_bus": {
+    "passes_can_fd": true,
+    "passes_classic_can": false,
+    "worst_can_fd_load": 0.45344
+   },
+   "S5_mass_g": 355.2,
+   "S6_toe_encoder_fits": true,
+   "S6_volume_cm3": 84.816976,
+   "S7_availability_share": 0.6,
+   "S7_price_usd": 4956.968,
+   "eligible": false,
+   "eligible_on_q1_to_q7": false,
+   "items": 39,
+   "title": "A2 with each foot's cells on two converter boards (heel pair, ball pair)"
+  },
+  "A2c": {
+   "S1_coverage": 0.222222,
+   "S1_coverage_of_read_quantities": 0.25,
+   "S1_rows": {
+    "Q1": {
+     "covered": false,
+     "source": "output-side absolute encoders",
+     "why_not": "no sensor on: locked; "
+    },
+    "Q2": {
+     "covered": false,
+     "source": "motor-side encoders in the drives (the toe: its own encoder)",
+     "why_not": "no sensor on: locked"
+    },
+    "Q3": {
+     "covered": false,
+     "source": "imu.xsens-mti-3 rate gyro, referenced to the flat support foot through the leg encoders",
+     "why_not": "needs Q1"
+    },
+    "Q4": {
+     "covered": true,
+     "source": "imu.xsens-mti-3 rate gyro",
+     "why_not": ""
+    },
+    "Q5": {
+     "covered": false,
+     "limit": "relative to the support foot only; the place on the floor drifts with distance (reference-robots.yaml: 1.67 to 3.4 % of distance, under 5 %), and heading is not measured at all",
+     "source": "leg odometry: the base position from the support leg's encoders, the attitude and the foot's contact",
+     "why_not": "needs Q1, Q3 and Q7"
+    },
+    "Q6": {
+     "covered": false,
+     "limit": "relative to the support foot only; the place on the floor drifts with distance (reference-robots.yaml: 1.67 to 3.4 % of distance, under 5 %), and heading is not measured at all",
+     "source": "leg odometry: the base velocity from the support leg's encoders, the attitude and the foot's contact",
+     "why_not": "needs Q1, Q3 and Q7"
+    },
+    "Q7": {
+     "covered": true,
+     "source": "four load cells per foot",
+     "why_not": ""
+    },
+    "Q8": {
+     "covered": false,
+     "limit": "a quartz clock's error is parts per million; not a design risk, but the proposal asks for a sourced figure",
+     "source": "the computer's clock",
+     "why_not": "unsourced: no clock accuracy figure was read"
+    },
+    "Q9": {
+     "covered": false,
+     "source": "phase current in each drive, times the motor's torque constant and the drive's ratio",
+     "why_not": "sourced for a low-ratio planetary drive only (lit.katz-2018-thesis: about 10 % static error on Cheetah 3; 0.09 N m plus 4 % on a 6:1 unit); nothing read for the screw drives at the knee and ankle"
+    }
+   },
+   "S2": {
+    "attitude_modes_with_sourced_figures": [
+     "flat",
+     "gyro"
+    ],
+    "capture_passes": true,
+    "com_passes": true,
+    "force_error_n": 7.1168,
+    "force_passes": true,
+    "joint_angle_groups_over_0p25deg": [
+     "locked"
+    ],
+    "passes": false,
+    "worst_capture_3sigma_mm": 8.751684,
+    "worst_com_3sigma_mm": 4.72151
+   },
+   "S3_single_failures_losing_a_read_quantity": 1,
+   "S4_bus": {
+    "passes_can_fd": true,
+    "passes_classic_can": false,
+    "worst_can_fd_load": 0.45344
+   },
+   "S5_mass_g": 445.2,
+   "S6_toe_encoder_fits": false,
+   "S6_volume_cm3": 99.816976,
+   "S7_availability_share": 0.9,
+   "S7_price_usd": 7196.684,
+   "eligible": false,
+   "eligible_on_q1_to_q7": false,
+   "items": 39,
+   "title": "A2b with the ring encoder on every driven joint and on the toes"
+  },
+  "A3": {
+   "S1_coverage": 0.222222,
+   "S1_coverage_of_read_quantities": 0.25,
+   "S1_rows": {
+    "Q1": {
+     "covered": false,
+     "source": "output-side absolute encoders",
+     "why_not": "no sensor on: locked; "
+    },
+    "Q2": {
+     "covered": false,
+     "source": "motor-side encoders in the drives (the toe: its own encoder)",
+     "why_not": "no sensor on: locked"
+    },
+    "Q3": {
+     "covered": false,
+     "source": "imu.xsens-mti-3 rate gyro, referenced to the flat support foot through the leg encoders",
+     "why_not": "needs Q1"
+    },
+    "Q4": {
+     "covered": true,
+     "source": "imu.xsens-mti-3 rate gyro",
+     "why_not": ""
+    },
+    "Q5": {
+     "covered": false,
+     "limit": "relative to the support foot only; the place on the floor drifts with distance (reference-robots.yaml: 1.67 to 3.4 % of distance, under 5 %), and heading is not measured at all",
+     "source": "leg odometry: the base position from the support leg's encoders, the attitude and the foot's contact",
+     "why_not": "needs Q1, Q3 and Q7"
+    },
+    "Q6": {
+     "covered": false,
+     "limit": "relative to the support foot only; the place on the floor drifts with distance (reference-robots.yaml: 1.67 to 3.4 % of distance, under 5 %), and heading is not measured at all",
+     "source": "leg odometry: the base velocity from the support leg's encoders, the attitude and the foot's contact",
+     "why_not": "needs Q1, Q3 and Q7"
+    },
+    "Q7": {
+     "covered": true,
+     "source": "a six-axis sensor per ankle",
+     "why_not": ""
+    },
+    "Q8": {
+     "covered": false,
+     "limit": "a quartz clock's error is parts per million; not a design risk, but the proposal asks for a sourced figure",
+     "source": "the computer's clock",
+     "why_not": "unsourced: no clock accuracy figure was read"
+    },
+    "Q9": {
+     "covered": false,
+     "source": "phase current in each drive, times the motor's torque constant and the drive's ratio",
+     "why_not": "sourced for a low-ratio planetary drive only (lit.katz-2018-thesis: about 10 % static error on Cheetah 3; 0.09 N m plus 4 % on a 6:1 unit); nothing read for the screw drives at the knee and ankle"
+    }
+   },
+   "S2": {
+    "attitude_modes_with_sourced_figures": [
+     "flat",
+     "gyro"
+    ],
+    "capture_passes": true,
+    "com_passes": true,
+    "force_error_n": 24.0,
+    "force_passes": false,
+    "joint_angle_groups_over_0p25deg": [
+     "arm",
+     "locked",
+     "toe"
+    ],
+    "passes": false,
+    "worst_capture_3sigma_mm": 8.763058,
+    "worst_com_3sigma_mm": 4.74256
+   },
+   "S3_single_failures_losing_a_read_quantity": 2,
+   "S4_bus": {
+    "passes_can_fd": true,
+    "passes_classic_can": false,
+    "worst_can_fd_load": 0.41776
+   },
+   "S5_mass_g": 681.2,
+   "S6_toe_encoder_fits": true,
+   "S6_volume_cm3": 330.138261,
+   "S7_availability_share": 0.666667,
+   "S7_price_usd": 15472.4936,
+   "eligible": false,
+   "eligible_on_q1_to_q7": false,
+   "items": 29,
+   "title": "Instrumented: six-axis force-torque at the ankles"
+  },
+  "A4": {
+   "S1_coverage": 0.222222,
+   "S1_coverage_of_read_quantities": 0.25,
+   "S1_rows": {
+    "Q1": {
+     "covered": false,
+     "source": "output-side absolute encoders",
+     "why_not": "no sensor on: locked; "
+    },
+    "Q2": {
+     "covered": false,
+     "source": "motor-side encoders in the drives (the toe: its own encoder)",
+     "why_not": "no sensor on: locked"
+    },
+    "Q3": {
+     "covered": false,
+     "source": "imu.xsens-mti-3 rate gyro, referenced to the flat support foot through the leg encoders",
+     "why_not": "needs Q1"
+    },
+    "Q4": {
+     "covered": true,
+     "source": "imu.xsens-mti-3 rate gyro",
+     "why_not": ""
+    },
+    "Q5": {
+     "covered": false,
+     "limit": "relative to the support foot only; the place on the floor drifts with distance (reference-robots.yaml: 1.67 to 3.4 % of distance, under 5 %), and heading is not measured at all",
+     "source": "leg odometry: the base position from the support leg's encoders, the attitude and the foot's contact",
+     "why_not": "needs Q1, Q3 and Q7"
+    },
+    "Q6": {
+     "covered": false,
+     "limit": "relative to the support foot only; the place on the floor drifts with distance (reference-robots.yaml: 1.67 to 3.4 % of distance, under 5 %), and heading is not measured at all",
+     "source": "leg odometry: the base velocity from the support leg's encoders, the attitude and the foot's contact",
+     "why_not": "needs Q1, Q3 and Q7"
+    },
+    "Q7": {
+     "covered": true,
+     "source": "four load cells per foot",
+     "why_not": ""
+    },
+    "Q8": {
+     "covered": false,
+     "limit": "a quartz clock's error is parts per million; not a design risk, but the proposal asks for a sourced figure",
+     "source": "the computer's clock",
+     "why_not": "unsourced: no clock accuracy figure was read"
+    },
+    "Q9": {
+     "covered": false,
+     "source": "phase current in each drive, times the motor's torque constant and the drive's ratio",
+     "why_not": "sourced for a low-ratio planetary drive only (lit.katz-2018-thesis: about 10 % static error on Cheetah 3; 0.09 N m plus 4 % on a 6:1 unit); nothing read for the screw drives at the knee and ankle"
+    }
+   },
+   "S2": {
+    "attitude_modes_with_sourced_figures": [
+     "flat",
+     "gyro"
+    ],
+    "capture_passes": true,
+    "com_passes": true,
+    "force_error_n": 7.1168,
+    "force_passes": true,
+    "joint_angle_groups_over_0p25deg": [
+     "arm",
+     "locked",
+     "toe"
+    ],
+    "passes": false,
+    "worst_capture_3sigma_mm": 8.763058,
+    "worst_com_3sigma_mm": 4.74256
+   },
+   "S3_single_failures_losing_a_read_quantity": 1,
+   "S4_bus": {
+    "passes_can_fd": true,
+    "passes_classic_can": false,
+    "worst_can_fd_load": 0.45344
+   },
+   "S5_mass_g": 352.2,
+   "S6_toe_encoder_fits": true,
+   "S6_volume_cm3": 84.16328,
+   "S7_availability_share": 0.636364,
+   "S7_price_usd": 4997.2768,
+   "eligible": false,
+   "eligible_on_q1_to_q7": false,
+   "items": 39,
+   "title": "A2 with a spare IMU on each foot"
+  },
+  "R": {
+   "S1_coverage": 0.777778,
+   "S1_coverage_of_read_quantities": 0.875,
+   "S1_rows": {
+    "Q1": {
+     "covered": true,
+     "source": "output-side absolute encoders",
+     "why_not": ""
+    },
+    "Q2": {
+     "covered": true,
+     "source": "motor-side encoders in the drives (the toe: its own encoder)",
+     "why_not": ""
+    },
+    "Q3": {
+     "covered": true,
+     "source": "imu.xsens-mti-3 rate gyro, referenced to the flat support foot through the leg encoders",
+     "why_not": ""
+    },
+    "Q4": {
+     "covered": true,
+     "source": "imu.xsens-mti-3 rate gyro",
+     "why_not": ""
+    },
+    "Q5": {
+     "covered": true,
+     "limit": "relative to the support foot only; the place on the floor drifts with distance (reference-robots.yaml: 1.67 to 3.4 % of distance, under 5 %), and heading is not measured at all",
+     "source": "leg odometry: the base position from the support leg's encoders, the attitude and the foot's contact",
+     "why_not": ""
+    },
+    "Q6": {
+     "covered": true,
+     "limit": "relative to the support foot only; the place on the floor drifts with distance (reference-robots.yaml: 1.67 to 3.4 % of distance, under 5 %), and heading is not measured at all",
+     "source": "leg odometry: the base velocity from the support leg's encoders, the attitude and the foot's contact",
+     "why_not": ""
+    },
+    "Q7": {
+     "covered": true,
+     "source": "four load cells per foot",
+     "why_not": ""
+    },
+    "Q8": {
+     "covered": false,
+     "limit": "a quartz clock's error is parts per million; not a design risk, but the proposal asks for a sourced figure",
+     "source": "the computer's clock",
+     "why_not": "unsourced: no clock accuracy figure was read"
+    },
+    "Q9": {
+     "covered": false,
+     "source": "phase current in each drive, times the motor's torque constant and the drive's ratio",
+     "why_not": "sourced for a low-ratio planetary drive only (lit.katz-2018-thesis: about 10 % static error on Cheetah 3; 0.09 N m plus 4 % on a 6:1 unit); nothing read for the screw drives at the knee and ankle"
+    }
+   },
+   "S2": {
+    "attitude_modes_with_sourced_figures": [
+     "flat",
+     "gyro"
+    ],
+    "capture_passes": true,
+    "com_passes": true,
+    "force_error_n": 7.1168,
+    "force_passes": true,
+    "joint_angle_groups_over_0p25deg": [],
+    "passes": true,
+    "worst_capture_3sigma_mm": 8.753357,
+    "worst_com_3sigma_mm": 4.723712
+   },
+   "S3_single_failures_losing_a_read_quantity": 1,
+   "S4_bus": {
+    "passes_can_fd": true,
+    "passes_classic_can": false,
+    "worst_can_fd_load": 0.45344
+   },
+   "S5_mass_g": 401.2,
+   "S6_toe_encoder_fits": true,
+   "S6_volume_cm3": 111.816976,
+   "S7_availability_share": 0.4,
+   "S7_price_usd": 5106.968,
+   "eligible": false,
+   "eligible_on_q1_to_q7": true,
+   "items": 53,
+   "title": "Recommended after review 1: ring encoders on legs and spine, calibrated on-axis chips elsewhere (two on each toe)"
+  }
+ }
+}

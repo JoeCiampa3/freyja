@@ -1,0 +1,36 @@
+# How Freyja looks in videos and in `fy view --look` (memo 142). Display only: nothing here enters the model or a result.
+# Colours are 0 to 1, red green blue. Joe owns the taste; edit and rerun, nothing else needs to change.
+schema: figure-look/1
+skin_gain: [1.06, 1.05, 1.06]
+forehead_rgb: [0.90, 0.74, 0.62]
+iris_rgb: [0.36, 0.47, 0.55]          # grey blue
+upper_lid_deg: 5.0                    # the sculpt's upper lids, turned down from their wide-open stand
+gaze: [1.0, 0.0, 0.0]
+hair_rgb:
+  root: [0.62, 0.49, 0.33]
+  mid: [0.82, 0.68, 0.47]
+  tip: [0.90, 0.79, 0.58]
+brow_rgb: [0.50, 0.38, 0.26]
+lash_rgb: [0.10, 0.07, 0.05]
+tie_rgb: [0.12, 0.13, 0.15]
+top_rgb: [0.80, 0.82, 0.84]
+accent_rgb: [0.58, 0.62, 0.66]
+line_rgb: [0.20, 0.55, 0.62]
+leggings_rgb: [0.15, 0.17, 0.21]
+press: 1.0                            # how far the top presses the chest flat, 0 to 1
+top_specular: 0.06
+leggings_specular: 0.12
+shoe_rgb: [0.90, 0.90, 0.90]
+sole_rgb: [0.97, 0.97, 0.96]
+lace_rgb: [0.75, 0.77, 0.80]
+collar_m: 1.458                       # height of the collar's edge at the neck's axis, zero pose
+hem_m: 0.945                          # height of the top's hem
+waist_m: 0.990                        # height of the leggings' waistband, under the top
+finger_curl_deg:                      # finger 1 is the thumb: degrees at its three joints
+  1: [4, 5, 8]
+  2: [6, 9, 6]
+  3: [9, 12, 8]
+  4: [12, 14, 9]
+  5: [13, 15, 9]
+finger_spread: 0.35
+cloth_texture_px: 2048

@@ -1,0 +1,344 @@
+schema: sensor-candidates/1
+read_date: 2026-12-22
+entries:
+- id: foot.ati-mini45
+  kind: force-torque
+  maker: ATI Industrial Automation
+  part: Mini45, calibration SI-580-20
+  measures: "3-axis force, 3-axis torque"
+  interface: []
+  max_rate_hz: null
+  mass_g: 91.7
+  dims_mm: [45, 45, 15.7]
+  shape: cylinder
+  supply: null
+  figures:
+    capacity_n: {value: 1160, unit: N, conditions: "Fz, SI-580-20; Fx,Fy 580 N", source: "https://www.ati-ia.com/products/ft/ft_models.aspx?id=Mini45", quote: "SI-580-20 | 580 N | 1160 N | 20 Nm | 20 Nm", read: fetch-summary}
+    capacity_nm: {value: 20, unit: Nm, conditions: "Tx,Ty,Tz, SI-580-20", source: "https://www.ati-ia.com/products/ft/ft_models.aspx?id=Mini45", quote: "SI-580-20 | 580 N | 1160 N | 20 Nm | 20 Nm", read: fetch-summary}
+    resolution_n: {value: 0.25, unit: N, conditions: "Fz; 'typical', effective after dropping four counts of noise", source: "https://www.ati-ia.com/products/ft/ft_models.aspx?id=Mini45", quote: "1/4 N", read: fetch-summary}
+    overload_n: {value: 10000, unit: N, conditions: "Fz single-axis; Fxy 5100 N, Txy 110 Nm, Tz 140 Nm", source: "https://www.ati-ia.com/products/ft/ft_models.aspx?id=Mini45", quote: "Fz ±10000 N", read: fetch-summary}
+  price: {value: null, currency: null, qty: 1, seller: null, source: null, read_date: 2026-12-22, stock: null, read: fetch-summary}
+  buyable_singly: unknown
+  notes: "Accuracy not on the page ('Contact your sales representative for accuracy information'). Interface and sample rate depend on the DAQ option and were not read. Mass and size include standard interface plates. SI-290-10 has Fz 580 N, below 1.5 body weights (956 N). No price found (searched; only reseller and used listings, not fetched). Mini58 not read."
+
+- id: foot.bota-sensone-t15
+  kind: force-torque
+  maker: Bota Systems
+  part: SensONE Gen A, T15 range
+  measures: "3-axis force, 3-axis torque"
+  interface: [EtherCAT, Ethernet, RS422, RS485, RS232, USB]
+  max_rate_hz: 3800
+  mass_g: 235
+  dims_mm: [70, 70, 35]
+  shape: cylinder
+  supply: "5 to 60 V (max 75 V), 2.5 W"
+  figures:
+    capacity_n: {value: 1200, unit: N, conditions: "Fz; Fx,Fy 500 N", source: "https://casscale.net/wp-content/uploads/2026/07/SensONEGenADatasheetRevB.pdf", quote: "500 N 500 N 1200 N 15 Nm 15 Nm 12 Nm", read: fetch-summary}
+    capacity_nm: {value: 15, unit: Nm, conditions: "Mx,My; Mz 12 Nm", source: "https://casscale.net/wp-content/uploads/2026/07/SensONEGenADatasheetRevB.pdf", quote: "500 N 500 N 1200 N 15 Nm 15 Nm 12 Nm", read: fetch-summary}
+    accuracy_pct_fs: {value: 2.0, unit: "%FS", conditions: "upper bound, all axes", source: "https://casscale.net/wp-content/uploads/2026/07/SensONEGenADatasheetRevB.pdf", quote: "<2.0%", read: fetch-summary}
+    nonlinearity_pct_fs: {value: 2.0, unit: "%FS", conditions: "upper bound, all axes", source: "https://casscale.net/wp-content/uploads/2026/07/SensONEGenADatasheetRevB.pdf", quote: "<2.0%", read: fetch-summary}
+    resolution_n: {value: 0.07, unit: N, conditions: "noise-free resolution, Fz; Fx,Fy 100 mN", source: "https://casscale.net/wp-content/uploads/2026/07/SensONEGenADatasheetRevB.pdf", quote: "100 mN 100 mN 70 mN 2.1 mNm 2.1 mNm 0.6 mNm", read: fetch-summary}
+    overload_n: {value: 4500, unit: N, conditions: "Fz; FEA-simulated value per the datasheet", source: "https://casscale.net/wp-content/uploads/2026/07/SensONEGenADatasheetRevB.pdf", quote: "2500 N 2500 N 4500 N 35 Nm 35 Nm 40 Nm", read: fetch-summary}
+  price: {value: 5050.0, currency: EUR, qty: 1, seller: Unchained Robotics, source: "https://unchainedrobotics.de/en/products/end-of-arm-effectors/end-of-arm-accessories/force-torque-sensors/bota-systems-sensone-cobot-kit-serial", read_date: 2026-12-22, stock: "not stated ('Add to cart' / 'Get a Quote'); excl. VAT", read: fetch-summary}
+  buyable_singly: true
+  notes: "Price is for the serial 'cobot kit' (excl. VAT); the page did not say T15 or T5. T5 range: Fz 500 N, noise-free 28 mN, below 1.5 body weights. Datasheet read from a distributor mirror (casscale.net)."
+
+- id: foot.bota-rokubi
+  kind: force-torque
+  maker: Bota Systems
+  part: Rokubi
+  measures: "3-axis force, 3-axis torque"
+  interface: [EtherCAT]
+  max_rate_hz: 1000
+  mass_g: 120
+  dims_mm: null
+  shape: cylinder
+  supply: null
+  figures:
+    capacity_n: {value: 500, unit: N, conditions: "'range' field on an aggregator page; axis not stated", source: "https://qviro.com/product/bota-systems/the-rokubi/specifications", quote: "range 500 N", read: fetch-summary}
+    overload_n: {value: 2500, unit: N, conditions: "axis not stated", source: "https://qviro.com/product/bota-systems/the-rokubi/specifications", quote: "Overload 2500 N", read: fetch-summary}
+  price: {value: null, currency: null, qty: 1, seller: null, source: null, read_date: 2026-12-22, stock: null, read: fetch-summary}
+  buyable_singly: unknown
+  notes: "Weak source (qviro.com aggregator, stored copy). Accuracy, resolution, torque range not stated; dimensions given as '48' with no unit. Maker datasheet not read. MegaONE not read. The page mentions a serial variant only implicitly."
+
+- id: foot.sri-m3714b
+  kind: force-torque
+  maker: Sunrise Instruments (SRI)
+  part: M3714B
+  measures: "3-axis force, 3-axis torque (passive; needs M830X amplifier or M812X acquisition card, or built-in option)"
+  interface: [analog]
+  max_rate_hz: null
+  mass_g: 290
+  dims_mm: [70, 70, 23]
+  shape: ring
+  supply: null
+  figures:
+    capacity_n: {value: 1600, unit: N, conditions: "Fz; Fx,Fy 800 N", source: "https://www.worldrobotconference.com/profile/robot/download/2025/06/26/2025%20Force%20Sensor%20Product%20catalog_20250626104353A040.pdf", quote: "M3714B | 6 AXIS LC D70MM F800N | 800 | 1600 | 44 | 44 | 70 | 23 | 30 | 0.29", read: fetch-summary}
+    capacity_nm: {value: 44, unit: Nm, conditions: "Mx,My,Mz", source: "https://www.worldrobotconference.com/profile/robot/download/2025/06/26/2025%20Force%20Sensor%20Product%20catalog_20250626104353A040.pdf", quote: "M3714B | 6 AXIS LC D70MM F800N | 800 | 1600 | 44 | 44 | 70 | 23 | 30 | 0.29", read: fetch-summary}
+    nonlinearity_pct_fs: {value: 0.5, unit: "%FS", conditions: "upper bound, series M37XX/M47XX", source: "https://www.worldrobotconference.com/profile/robot/download/2025/06/26/2025%20Force%20Sensor%20Product%20catalog_20250626104353A040.pdf", quote: "小于 0.5%F.S", read: fetch-summary}
+    hysteresis_pct_fs: {value: 0.5, unit: "%FS", conditions: "upper bound, series M37XX/M47XX", source: "https://www.worldrobotconference.com/profile/robot/download/2025/06/26/2025%20Force%20Sensor%20Product%20catalog_20250626104353A040.pdf", quote: "小于 0.5%F.S", read: fetch-summary}
+  price: {value: null, currency: null, qty: 1, seller: null, source: null, read_date: 2026-12-22, stock: null, read: fetch-summary}
+  buyable_singly: unknown
+  notes: "Ring: OD 70, ID 30, height 23 mm (dims_mm kept as bounding box). The summary reported crosstalk below 2%FS and 3x overload capacity, without verbatim words, so no overload figure is recorded. Other rows: M3714A Fz 800 N; M3715A (OD 90) Fz 800 N, 0.45 kg; M3715B Fz 1600 N, 0.45 kg. No price found."
+
+- id: foot.robotous-rft
+  kind: force-torque
+  maker: Robotous
+  part: RFT64 / RFT80 series
+  measures: "3-axis force, 3-axis torque"
+  interface: []
+  max_rate_hz: null
+  mass_g: null
+  dims_mm: null
+  shape: cylinder
+  supply: null
+  figures: {}
+  price: {value: null, currency: null, qty: 1, seller: null, source: null, read_date: 2026-12-22, stock: null, read: fetch-summary}
+  buyable_singly: unknown
+  notes: "No figures sourced. One search returned only reseller pages (sensor360.org, sensorexpert.com.cn), not fetched: the shared web-fetch budget ran out. Whether the line is now sold under another name was not checked."
+
+- id: foot.kunwei-kwr75d
+  kind: force-torque
+  maker: Kunwei Sensing
+  part: KWR75D
+  measures: "3-axis force, 3-axis torque"
+  interface: [RS422, RS485, Modbus-RTU, CAN, Industrial Ethernet]
+  max_rate_hz: 1000
+  mass_g: 360
+  dims_mm: [75, 75, 33.5]
+  shape: cylinder
+  supply: null
+  figures:
+    capacity_n: {value: 700, unit: N, conditions: "Fz, version table", source: "https://rcdrone.top/products/kunwei-kwr75-series-sensor", quote: "KWR75D | 700 | 18 | 18 | 0.5 | 0.03 | 300 | 1000 | 0.36 | 75 | 33.5", read: fetch-summary}
+    capacity_nm: {value: 18, unit: Nm, conditions: "Mx,My,Mz", source: "https://rcdrone.top/products/kunwei-kwr75-series-sensor", quote: "KWR75D | 700 | 18 | 18 | 0.5 | 0.03 | 300 | 1000 | 0.36 | 75 | 33.5", read: fetch-summary}
+    accuracy_pct_fs: {value: 0.5, unit: "%FS", conditions: "version table", source: "https://rcdrone.top/products/kunwei-kwr75-series-sensor", quote: "KWR75D | 700 | 18 | 18 | 0.5 | 0.03 | 300 | 1000 | 0.36 | 75 | 33.5", read: fetch-summary}
+    resolution_pct_fs: {value: 0.03, unit: "%FS", conditions: "version table", source: "https://rcdrone.top/products/kunwei-kwr75-series-sensor", quote: "KWR75D | 700 | 18 | 18 | 0.5 | 0.03 | 300 | 1000 | 0.36 | 75 | 33.5", read: fetch-summary}
+    overload_pct: {value: 300, unit: "%FS", conditions: "version table", source: "https://rcdrone.top/products/kunwei-kwr75-series-sensor", quote: "KWR75D | 700 | 18 | 18 | 0.5 | 0.03 | 300 | 1000 | 0.36 | 75 | 33.5", read: fetch-summary}
+  price: {value: 7006.0, currency: USD, qty: 1, seller: rcdrone.top, source: "https://rcdrone.top/products/kunwei-kwr75-series-sensor", read_date: 2026-12-22, stock: "Variant sold out or unavailable", read: fetch-summary}
+  buyable_singly: unknown
+  notes: "One listing price for all variants, all sold out; reseller, not the maker. KWR75G: Fz 1000 N, 1.1 kg, Mx/My 36 Nm (same page). Second listing: DOBOT KWR75B (Fz 200 N) at 5248.90 EUR sale price, 0.28 kg, https://openelab.io/products/dobot-kwr75b-six-axis-sensor, stock not stated. Not 'low-cost' on these listings. Protocol per variant not assigned on the page."
+
+- id: foot.te-fx29
+  kind: load-cell
+  maker: TE Connectivity
+  part: FX29 (10, 25, 50, 100, 200 lbf = 50, 125, 250, 500, 1000 N)
+  measures: "compression force"
+  interface: [analog mV/V, amplified 0.5-4.5 V, I2C]
+  max_rate_hz: null
+  mass_g: 6.0
+  dims_mm: null
+  shape: cylinder
+  supply: "mV output 1.0 to 6.0 V; amplified 4.75 to 5.25 V; digital 2.7 to 5.5 V"
+  figures:
+    capacity_n: {value: 1000, unit: N, conditions: "largest range (200 lbf); 100 lbf option is 500 N", source: "https://www.farnell.com/datasheets/3626263.pdf", quote: "offered in ranges from 10lbf to 200lbf (50N to 1000N).", read: fetch-summary}
+    nonlinearity_pct_fs: {value: 1.0, unit: "%span", conditions: "+/-, BFSL", source: "https://www.farnell.com/datasheets/3626263.pdf", quote: "Non-linearity -1 1 %Span BFSL", read: fetch-summary}
+    hysteresis_pct_fs: {value: 0.8, unit: "%span", conditions: "+/-", source: "https://www.farnell.com/datasheets/3626263.pdf", quote: "Hysteresis -0.8 0.8 %Span", read: fetch-summary}
+    repeatability_pct_fs: {value: 0.8, unit: "%span", conditions: "+/-, span repeatability; zero repeatability the same", source: "https://www.farnell.com/datasheets/3626263.pdf", quote: "Span repeatability -0.8 0.8 %Span", read: fetch-summary}
+    overload_pct: {value: 250, unit: "%rated", conditions: "compressive", source: "https://www.farnell.com/datasheets/3626263.pdf", quote: "Compressive load Lmax 2.5X Rated", read: fetch-summary}
+    output_mv_v: {value: 20, unit: "mV/V", conditions: "unamplified", source: "https://www.farnell.com/datasheets/3626263.pdf", quote: "unamplified span sensitivity of 20mV/V", read: fetch-summary}
+    adc_resolution_bits: {value: 14, unit: bit, conditions: "digital version", source: "https://www.farnell.com/datasheets/3626263.pdf", quote: "A/D resolution 14 Bits", read: fetch-summary}
+    response_time_ms: {value: 3, unit: ms, conditions: "digital, 4 MHz, non-sleep; 8.4 ms in sleep mode", source: "https://www.farnell.com/datasheets/3626263.pdf", quote: "Response time 3 mS 4MHz, non-sleep mode", read: fetch-summary}
+  price: {value: 449.61, currency: ZAR, qty: 1, seller: Digi-Key South Africa, source: "https://www.digikey.co.za/en/products/detail/te-connectivity-measurement-specialties/FX29K0-040B-0100-L/11205837", read_date: 2026-12-22, stock: "In-Stock: 87", read: fetch-summary}
+  buyable_singly: true
+  notes: "Price is for FX29K0-040B-0100-L (100 lbf) in ZAR; no USD price read. LCSC lists FX29K0-100A-0100-L 'From $7.0411' (no quantity tier), Out of Stock, https://www.lcsc.com/product-detail/C3219893.html. Diameter and height not in the extracted datasheet text (drawing)."
+
+- id: foot.te-fx1901
+  kind: load-cell
+  maker: TE Connectivity
+  part: FX1901 (10 to 200 lbf)
+  measures: "compression force"
+  interface: [analog mV/V]
+  max_rate_hz: null
+  mass_g: null
+  dims_mm: null
+  shape: cylinder
+  supply: null
+  figures:
+    capacity_n: {value: 890, unit: N, conditions: "largest range 200 lbf, converted here at 4.448 N/lbf", source: "https://www.farnell.com/datasheets/2305670.pdf", quote: "10 – 200 lbf Ranges", read: fetch-summary}
+    nonlinearity_pct_fs: {value: 1.0, unit: "%FSO", conditions: "+/-", source: "https://www.farnell.com/datasheets/2305670.pdf", quote: "Non-Linearity -1 1 %FSO", read: fetch-summary}
+    hysteresis_pct_fs: {value: 0.8, unit: "%span", conditions: "+/-", source: "https://www.farnell.com/datasheets/2305670.pdf", quote: "Hysteresis -0.80 0.80 %Span", read: fetch-summary}
+    repeatability_pct_fs: {value: 0.8, unit: "%FSO", conditions: "+/-, span repeat", source: "https://www.farnell.com/datasheets/2305670.pdf", quote: "Span Repeat -0.8 0.8 %FSO", read: fetch-summary}
+    overload_pct: {value: 250, unit: "%FSO", conditions: "150 %FSO for the 200 lbf model", source: "https://www.farnell.com/datasheets/2305670.pdf", quote: "Maximum Overload 250 %FSO; Maximum Overload (200lbf) 150 %FSO", read: fetch-summary}
+    output_mv_v: {value: 20, unit: "mV/V", conditions: "nominal", source: "https://www.farnell.com/datasheets/2305670.pdf", quote: "mV Output: 20mV/V Nominal", read: fetch-summary}
+  price: {value: null, currency: null, qty: 1, seller: null, source: null, read_date: 2026-12-22, stock: null, read: fetch-summary}
+  buyable_singly: unknown
+  notes: "Price, mass and dimensions not sourced (dimension drawing not in extracted text; distributor pages not fetched). FS20 not read."
+
+- id: foot.futek-llb130
+  kind: load-cell
+  maker: FUTEK
+  part: LLB130 (1000 g to 50 lb)
+  measures: "compression force"
+  interface: [analog mV/V]
+  max_rate_hz: null
+  mass_g: 8.5
+  dims_mm: [9.5, 9.5, 3.3]
+  shape: cylinder
+  supply: null
+  figures:
+    capacity_n: {value: 222.4, unit: N, conditions: "largest range, 50 lb", source: "https://casscale.net/wp-content/uploads/2026/03/llb130.pdf", quote: "50 lb 222.4 52", read: fetch-summary}
+    nonlinearity_pct_fs: {value: 0.5, unit: "%RO", conditions: "+/-", source: "https://casscale.net/wp-content/uploads/2026/03/llb130.pdf", quote: "Nonlinearity ±0.5% of RO", read: fetch-summary}
+    hysteresis_pct_fs: {value: 0.5, unit: "%RO", conditions: "+/-", source: "https://casscale.net/wp-content/uploads/2026/03/llb130.pdf", quote: "Hysteresis ±0.5% of RO", read: fetch-summary}
+    repeatability_pct_fs: {value: 0.1, unit: "%RO", conditions: "+/-, nonrepeatability", source: "https://casscale.net/wp-content/uploads/2026/03/llb130.pdf", quote: "Nonrepeatability ±0.1% of RO", read: fetch-summary}
+    overload_pct: {value: 150, unit: "%RO", conditions: "safe overload", source: "https://casscale.net/wp-content/uploads/2026/03/llb130.pdf", quote: "Safe Overload 150% of RO", read: fetch-summary}
+    output_mv_v: {value: 2, unit: "mV/V", conditions: "1 mV/V for 1000 g and 5 lb", source: "https://casscale.net/wp-content/uploads/2026/03/llb130.pdf", quote: "Rated Output (RO) 2 mV/V", read: fetch-summary}
+  price: {value: 1093.0, currency: EUR, qty: 1, seller: Elkome, source: "https://shop.elkome.com/en/llb130-fsh03769-load-button-load-cell", read_date: 2026-12-22, stock: "The product is out of stock or the product code has changed. (VAT 0%)", read: fetch-summary}
+  buyable_singly: true
+  notes: "Price is for FSH03769, the 5 lb (22.2 N) version. Four 50 lb buttons give 890 N, below 1.5 body weights (956 N). LLB300 (larger) not read. FUTEK's own store pages showed no price. Datasheet read from a distributor mirror."
+
+- id: foot.sparkfun-sen-10245
+  kind: load-cell
+  maker: generic (SparkFun)
+  part: SEN-10245, 50 kg half-bridge
+  measures: "compression force (half bridge)"
+  interface: [analog mV/V]
+  max_rate_hz: null
+  mass_g: null
+  dims_mm: null
+  shape: box
+  supply: "10 V (Digi-Key parameter)"
+  figures:
+    capacity_n: {value: 490, unit: N, conditions: "50 kgf, converted", source: "https://www.digikey.com/en/products/detail/sparkfun-electronics/10245/5843757", quote: "50.00kgf (110lbs)", read: fetch-summary}
+    accuracy_pct_fs: {value: 5, unit: "%", conditions: "+/-, Digi-Key parameter table", source: "https://www.digikey.com/en/products/detail/sparkfun-electronics/10245/5843757", quote: "Accuracy: ±5%", read: fetch-summary}
+    nonlinearity_pct_fs: {value: 0.03, unit: "%FS", conditions: "seller-linked datasheet", source: "https://cdn.sparkfun.com/assets/1/9/7/7/b/loadsensor.pdf", quote: "Nonlinearity %FS 0.03", read: fetch-summary}
+    hysteresis_pct_fs: {value: 0.03, unit: "%FS", conditions: "seller-linked datasheet", source: "https://cdn.sparkfun.com/assets/1/9/7/7/b/loadsensor.pdf", quote: "Hysteresis %FS 0.03", read: fetch-summary}
+    repeatability_pct_fs: {value: 0.03, unit: "%FS", conditions: "seller-linked datasheet", source: "https://cdn.sparkfun.com/assets/1/9/7/7/b/loadsensor.pdf", quote: "Repeatability %FS 0.03", read: fetch-summary}
+    drift_pct: {value: 0.03, unit: "%FS", conditions: "creep over 3 min", source: "https://cdn.sparkfun.com/assets/1/9/7/7/b/loadsensor.pdf", quote: "Creep (3min)%FS 0.03", read: fetch-summary}
+    overload_pct: {value: 150, unit: "%FS", conditions: "", source: "https://cdn.sparkfun.com/assets/1/9/7/7/b/loadsensor.pdf", quote: "Overload Capacity %FS 150", read: fetch-summary}
+    output_mv_v: {value: 1.0, unit: "mV/V", conditions: "+/-0.1", source: "https://cdn.sparkfun.com/assets/1/9/7/7/b/loadsensor.pdf", quote: "Output Sensitivity mv/v 1.0±0.1", read: fetch-summary}
+  price: {value: 6.25, currency: USD, qty: 1, seller: SparkFun, source: "https://sparkfun.com/products/10245", read_date: 2026-12-22, stock: "In stock", read: fetch-summary}
+  buyable_singly: true
+  notes: "The two accuracy sources disagree by two orders of magnitude (0.03 %FS datasheet table, +/-5 % Digi-Key); treat the 0.03 figures as unverified. Digi-Key also showed $6.48, In-Stock 156 (stored copy dated 2026-09-24). Size, mass not sourced. Needs a second half or completion resistors and a flexure mount (general practice, not from a page)."
+
+- id: foot.phidgets-3137
+  kind: load-cell
+  maker: Phidgets
+  part: "3137 button load cell 0-200 kg (CZL204E)"
+  measures: "compression force"
+  interface: [analog mV/V]
+  max_rate_hz: null
+  mass_g: null
+  dims_mm: [25, 25, 11]
+  shape: cylinder
+  supply: null
+  figures:
+    capacity_n: {value: 1961, unit: N, conditions: "200 kg, converted", source: "https://cdn.robotshop.com/media/p/phi/rb-phi-122/pdf/datasheet-3137.pdf", quote: "Capacity 200kg", read: fetch-summary}
+    overload_pct: {value: 120, unit: "%FS", conditions: "safe; maximum 150 %FS on the shop page", source: "https://cdn.robotshop.com/media/p/phi/rb-phi-122/pdf/datasheet-3137.pdf", quote: "Safe Overload 120% Capacity", read: fetch-summary}
+  price: {value: 58.5, currency: USD, qty: 1, seller: RobotShop, source: "https://www.robotshop.com/products/button-load-cell-200-kg", read_date: 2026-12-22, stock: "In stock, 4 units", read: fetch-summary}
+  buyable_singly: true
+  notes: "Nonlinearity, hysteresis, repeatability, creep and rated output are 'See Certificate' on the datasheet: no numbers published. Dimensions given only as '25x11mm'; read here as diameter x height. The shop page does not itself say part 3137; matched by product (200 kg button cell) and the 120 % safe overload. DYMH-103 and Forsentek not read."
+
+- id: foot.ti-ads131m04
+  kind: load-cell-adc
+  maker: Texas Instruments
+  part: ADS131M04IPWR
+  measures: "4 simultaneous differential channels"
+  interface: [SPI]
+  max_rate_hz: 64000
+  mass_g: null
+  dims_mm: null
+  shape: box
+  supply: null
+  figures:
+    channels: {value: 4, unit: "", conditions: "", source: "https://www.ti.com/product/ADS131M04", quote: "Number of input channels 4", read: fetch-summary}
+    noise_uvrms_1ksps: {value: 0.77, unit: "uVrms", conditions: "gain 64 or 128, 1 kSPS, fCLKIN 8.192 MHz, inputs shorted", source: "https://www.ti.com/document-viewer/ADS131M04/datasheet", quote: "4096 1 3.38 2.99 2.88 1.74 1.17 0.77 0.77 0.77", read: fetch-summary}
+    noise_uvrms_4ksps: {value: 1.20, unit: "uVrms", conditions: "gain 64 or 128, 4 kSPS", source: "https://www.ti.com/document-viewer/ADS131M04/datasheet", quote: "1024 4 5.35 4.68 4.52 2.70 1.82 1.20 1.20 1.20", read: fetch-summary}
+    noise_uvrms_32ksps: {value: 3.42, unit: "uVrms", conditions: "gain 64 or 128, 32 kSPS", source: "https://www.ti.com/document-viewer/ADS131M04/datasheet", quote: "128 32 21.31 15.26 13.52 7.89 5.21 3.41 3.42 3.42", read: fetch-summary}
+  price: {value: 12.98, currency: CAD, qty: 1, seller: Digi-Key Canada, source: "https://www.digikey.ca/en/products/detail/texas-instruments/ADS131M04IPWR/10448283", read_date: 2026-12-22, stock: "In-Stock: 3,349 (cut tape)", read: fetch-summary}
+  buyable_singly: true
+  notes: "Bare chip; needs a board. Price is CAD."
+
+- id: foot.ti-ads1262
+  kind: load-cell-adc
+  maker: Texas Instruments
+  part: ADS1262IPW
+  measures: "multiplexed differential inputs, 32-bit"
+  interface: [SPI]
+  max_rate_hz: 38400
+  mass_g: null
+  dims_mm: null
+  shape: box
+  supply: null
+  figures:
+    channels: {value: 10, unit: "", conditions: "analog inputs, one multiplexed converter", source: "https://www.ti.com/product/ADS1262", quote: "Number of input channels 10", read: fetch-summary}
+    noise_nvrms: {value: 7, unit: "nVrms", conditions: "2.5 SPS, gain 32; far slower than a foot sensor needs", source: "https://www.ti.com/product/ADS1262", quote: "Noise: 7 nVRMS (2.5 SPS, gain = 32).", read: fetch-summary}
+  price: {value: 27.77, currency: USD, qty: 1, seller: Digi-Key, source: "https://www.digikey.com/en/products/detail/texas-instruments/ADS1262IPW/5308236", read_date: 2026-12-22, stock: "343 in stock (stored copy dated 2026-10-17)", read: fetch-summary}
+  buyable_singly: true
+  notes: "The price section of the fetched page did not restate the part name; page is the ADS1262IPW product URL. Noise at kSPS rates not read. ADS1220 not read."
+
+- id: foot.nuvoton-nau7802-sparkfun
+  kind: load-cell-adc
+  maker: Nuvoton (SparkFun board)
+  part: Qwiic Scale NAU7802
+  measures: "2 differential channels, 24-bit"
+  interface: [I2C]
+  max_rate_hz: null
+  mass_g: null
+  dims_mm: null
+  shape: box
+  supply: null
+  figures:
+    channels: {value: 2, unit: "", conditions: "", source: "https://www.sparkfun.com/sparkfun-qwiic-scale-nau7802.html", quote: "24-bit Dual-Channel Analog to Digital Converter.", read: fetch-summary}
+  price: {value: 5.95, currency: USD, qty: 1, seller: SparkFun, source: "https://www.sparkfun.com/sparkfun-qwiic-scale-nau7802.html", read_date: 2026-12-22, stock: "page shows both 'In stock' and 'Backorder' (stored copy dated 2026-10-27)", read: fetch-summary}
+  buyable_singly: true
+  notes: "Maximum sample rate and noise not stated on the page; chip datasheet not read. Fixed I2C address 0x2A, so several boards need a multiplexer or separate buses."
+
+- id: foot.avia-hx711-adafruit
+  kind: load-cell-adc
+  maker: Avia Semiconductor (Adafruit board)
+  part: HX711 (Adafruit 5974)
+  measures: "2 selectable differential channels, 24-bit"
+  interface: [two-wire serial]
+  max_rate_hz: 80
+  mass_g: 3.9
+  dims_mm: [25.5, 23.0, 12.1]
+  shape: box
+  supply: null
+  figures:
+    sample_rate_hz: {value: 80, unit: Hz, conditions: "selectable 10 or 80", source: "https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/73/HX711.pdf", quote: "Selectable 10SPS or 80SPS output data rate", read: fetch-summary}
+    noise_nvrms_80sps: {value: 90, unit: "nVrms", conditions: "gain 128, 80 SPS", source: "https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/73/HX711.pdf", quote: "90 nV(rms)", read: fetch-summary}
+    noise_nvrms_10sps: {value: 50, unit: "nVrms", conditions: "gain 128, 10 SPS", source: "https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/73/HX711.pdf", quote: "50 nV(rms)", read: fetch-summary}
+  price: {value: 9.95, currency: USD, qty: 1, seller: Adafruit, source: "https://www.adafruit.com/product/5974", read_date: 2026-12-22, stock: "37 in stock (stored copy dated 2026-10-26)", read: fetch-summary}
+  buyable_singly: true
+  notes: "80 SPS is 12.5 ms per sample; multiplexing channels adds settling. HX711 datasheet read from a copy hosted on a TI forum."
+
+- id: foot.interlink-fsr402
+  kind: fsr
+  maker: Interlink Electronics
+  part: FSR 402
+  measures: "force on a resistive film"
+  interface: [analog resistance]
+  max_rate_hz: null
+  mass_g: null
+  dims_mm: null
+  shape: cylinder
+  supply: null
+  figures:
+    capacity_n: {value: 20, unit: N, conditions: "range 0.2 to 20 N", source: "https://www.interlinkelectronics.com/products/fsr-model-402", quote: "Sensing range from 0.2N to 20N", read: fetch-summary}
+    thickness_mm: {value: 0.51, unit: mm, conditions: "FSR 402 Short (Pololu 2728), converted from 0.02 in", source: "https://www.pololu.com/product/2728", quote: "extremely thin (0.02″)", read: fetch-summary}
+  price: {value: 2.99, currency: USD, qty: 1, seller: Interlink Electronics, source: "https://www.interlinkelectronics.com/products/fsr-model-402", read_date: 2026-12-22, stock: "not stated", read: fetch-summary}
+  buyable_singly: true
+  notes: "20 N range is below the 32 N detection load unless the load is shared by a mechanical structure. Repeatability, hysteresis, drift, response time not on the product page; datasheet and FSR 406 not read. Pololu 402 Short: 13.49 USD, backorders allowed, 0.25 g."
+
+- id: foot.tekscan-a301
+  kind: fsr
+  maker: Tekscan
+  part: FlexiForce A301 (4.4, 111, 445 N)
+  measures: "force on a piezoresistive film"
+  interface: [analog resistance]
+  max_rate_hz: null
+  mass_g: null
+  dims_mm: null
+  shape: cylinder
+  supply: null
+  figures:
+    capacity_n: {value: 445, unit: N, conditions: "high range, approximate", source: "https://tekscan.com/products-solutions/force-sensors/a301", quote: "Low 4.4 N (0 - 1 lb), Medium 111 N (0 - 25 lb) and High 445 N (0 - 100 lb)", read: fetch-summary}
+    nonlinearity_pct_fs: {value: 3, unit: "%FS", conditions: "upper bound, +/-, line 0 to 50 % load", source: "https://tekscan.com/products-solutions/force-sensors/a301", quote: "< ±3% of Full Scale (Line drawn from 0 to 50% load)", read: fetch-summary}
+    repeatability_pct_fs: {value: 2.5, unit: "%", conditions: "upper bound, +/-, conditioned sensor, 80 % force", source: "https://tekscan.com/products-solutions/force-sensors/a301", quote: "< ±2.5% (Conditioned Sensor, 80% of Full Force Applied)", read: fetch-summary}
+    hysteresis_pct_fs: {value: 4.5, unit: "%FS", conditions: "upper bound, conditioned, 80 % force", source: "https://tekscan.com/products-solutions/force-sensors/a301", quote: "< 4.5 % of Full Scale", read: fetch-summary}
+    drift_pct: {value: 5, unit: "%/log time", conditions: "upper bound, constant 111 N", source: "https://tekscan.com/products-solutions/force-sensors/a301", quote: "<5% / logarithmic time (Constant Load of 111 N (25 lb))", read: fetch-summary}
+    response_time_us: {value: 5, unit: us, conditions: "upper bound, impact load", source: "https://tekscan.com/products-solutions/force-sensors/a301", quote: "< 5 µsec", read: fetch-summary}
+    thickness_mm: {value: 0.203, unit: mm, conditions: "", source: "https://tekscan.com/products-solutions/force-sensors/a301", quote: "0.203 mm (0.008 in.)", read: fetch-summary}
+  price: {value: 118.13, currency: USD, qty: 8, seller: Tekscan, source: "https://tekscan.com/products-solutions/force-sensors/a301", read_date: 2026-12-22, stock: "not stated; price shown with 8-pack selected (stored copy dated 2026-12-21)", read: fetch-summary}
+  buyable_singly: unknown
+  notes: "Price is for the 8-pack option, not a single sensor. A201 and A401 not read."
