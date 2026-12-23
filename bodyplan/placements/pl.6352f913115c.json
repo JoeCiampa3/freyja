@@ -1,0 +1,159 @@
+{
+ "binding": [
+  {
+   "a": "ankle-motor + ankle-screw",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": 1.57,
+   "rule": "skin"
+  }
+ ],
+ "converged": true,
+ "estimates": [
+  "ankle-screw"
+ ],
+ "fixed": [
+  {
+   "centre_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "part": "knee joint",
+   "rpy_deg": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "shape": {
+    "diameter": 74.0,
+    "length": 200.0,
+    "type": "cylinder"
+   }
+  }
+ ],
+ "generated_by": "fy bodyplan place (tools/placement/runs.py)",
+ "id": "pl.6352f913115c",
+ "inputs": {
+  "envelope": "b6236086cb62",
+  "ledger": "shank_R",
+  "shell_mm": 5.0
+ },
+ "margins": [
+  {
+   "a": "ankle-motor + ankle-screw",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": 1.57,
+   "rule": "skin"
+  }
+ ],
+ "not_placed": [
+  {
+   "tenant": "ankle-screw",
+   "what": "the rod from the nut to the heel pin"
+  }
+ ],
+ "outcome": "fits",
+ "parts": [
+  {
+   "axis": [
+    -0.0768,
+    -0.0189,
+    -0.9969
+   ],
+   "centre_mm": [
+    -23.66,
+    -11.38,
+    -123.67
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": false,
+   "part": "ankle-motor + ankle-screw",
+   "region": "any",
+   "rpy_deg": [
+    -175.878,
+    -1.898,
+    128.54
+   ],
+   "shape_names": {
+    "ankle-screw": "tube and rod"
+   },
+   "shapes": [
+    {
+     "along_mm": 0.0,
+     "diameter": 80.5,
+     "length": 96,
+     "type": "cylinder"
+    },
+    {
+     "along_mm": 104.0,
+     "diameter": 34.3,
+     "length": 112,
+     "type": "cylinder"
+    }
+   ],
+   "tenant": "ankle-motor"
+  }
+ ],
+ "proofs": [],
+ "room_alone": [
+  {
+   "best_mm": 1.61,
+   "part": "ankle-motor + ankle-screw"
+  }
+ ],
+ "sampled_slack_mm": 1.61,
+ "schema": "placement-run/1",
+ "seeds": [
+  1.57,
+  1.57
+ ],
+ "segment": "seg.shank",
+ "settings": {
+  "coarse_mm": 12.0,
+  "elite": 8,
+  "fine_mm": 4.0,
+  "lps": 60,
+  "more": 60,
+  "push": 60,
+  "refine": 6,
+  "rethrow": 12,
+  "starts": 32,
+  "throws": 24,
+  "tries": 48
+ },
+ "slack_mm": 1.57,
+ "solver": "1",
+ "spread": {
+  "segment": {
+   "left_l": 0.936,
+   "need_l": 0.036,
+   "ok": true
+  }
+ },
+ "starts_used": 16,
+ "tenants": [
+  {
+   "count": 1,
+   "id": "shell-skin",
+   "role": "wall"
+  },
+  {
+   "count": 1,
+   "id": "harness",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "ankle-motor",
+   "role": "near"
+  },
+  {
+   "count": 1,
+   "id": "ankle-screw",
+   "role": "attached"
+  }
+ ],
+ "variant": null
+}

@@ -151,13 +151,20 @@ def git(root, *args, check=True, env=None):
     return subprocess.run(["git", *args], cwd=root, capture_output=True, text=True, encoding="utf-8", check=check, env=env)
 
 
+def _tools_ignore(d, names):
+    """What the copy of tools/ leaves out: the bytecode caches, and the desktop shell's gitignored build output (tools/workbench/target and
+    gen, gigabytes with paths past Windows' 260-character limit; workbench brief 1, T1)."""
+    skip = {"__pycache__"} | ({"target", "gen"} if Path(d) == REPO / "tools" / "workbench" else set())
+    return [n for n in names if n in skip]
+
+
 @pytest.fixture()
 def repo(tmp_path):
     """A throwaway repository with its own copy of tools/ and the hook, and a valid roadmap."""
     root = tmp_path / "r"
     root.mkdir()
     (root / "CONVENTIONS.md").write_text("marker\n")
-    shutil.copytree(REPO / "tools", root / "tools", ignore=shutil.ignore_patterns("__pycache__"))
+    shutil.copytree(REPO / "tools", root / "tools", ignore=_tools_ignore)
     shutil.copytree(REPO / "docs" / "schemas", root / "docs" / "schemas")
     shutil.copytree(REPO / ".githooks", root / ".githooks")
     shutil.copy(REPO / ".gitignore", root / ".gitignore")

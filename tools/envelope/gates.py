@@ -12,7 +12,7 @@ import numpy as np
 import hashlib
 from pathlib import Path
 
-from . import arms, arms_report, bodies, bodies_report, cuts, ruler, masses, meshio, oracle, register, synthetic, trial
+from . import arms, arms_report, bodies, bodies_report, cuts, ruler, masses, meshio, oracle, provenance, register, synthetic, trial
 
 LENGTH_TOL_MM = 0.5       # gate 3 (the brief)
 AREA_TOL = 0.01           # gate 3: section areas at matched normalised stations (the brief)
@@ -22,6 +22,11 @@ MC_N = 200                # Monte Carlo samples (the brief)
 CUT_SHIFT_MM = 15.0       # brief 2 item 5: shift of each cut plane
 GIRTH_FLAG = 0.02         # brief 2 item 6: flag when the ledger perimeter and the Ruler loop's own perimeter differ by more than this
 KNEE_VARIANTS = ("ruler", "ansur", "chords")   # anchors compared in the report (the `breadth` anchor does not exist for this mesh)
+BASE_OBJ = "data/makehuman/base.obj"
+# What the run reads beside the mesh and base.obj: the registration's inputs, the mass constants and every worked example of gate 5.
+EXAMPLES = ("rod", *bodies_report.EXAMPLES, bodies_report.UNION_EXAMPLE[0], *arms_report.EXAMPLES, arms_report.UNION_EXAMPLE[0])
+READS = (*provenance.REGISTRATION, masses.PATH, masses.DENSITIES_PATH,
+         *(f"data/envelope/examples/{n}_{s}" for n in EXAMPLES for s in ("shapes.yaml", "feasible_poses.csv", "infeasible_poses.csv")))
 
 
 def _gate(name, ok, detail):
@@ -91,7 +96,7 @@ def run(p, args, root, label) -> int:
     out["checks"] = {n: _jsonable(r.checks) for n, r in results.items()}
 
     st = summ["stretch"]
-    base_path = Path(args.base) if getattr(args, "base", None) else root / "data/makehuman/base.obj"
+    base_path = Path(args.base) if getattr(args, "base", None) else root / BASE_OBJ
     if base_path.exists():
         topo = meshio.topology_difference(p["mesh"], base_path)
         out["topology_reference"] = {"file": label(base_path, root), "sha256_12": hashlib.sha256(base_path.read_bytes()).hexdigest()[:12]}
@@ -179,7 +184,7 @@ def run(p, args, root, label) -> int:
 
     # the trunk bodies (brief 5): built, accounted, designed and closed against the mesh volume
     tb = bodies.build(inp, feats, reg, table1, args.voxel)
-    trunk_sha = trial.inputs_hash(inp, {"knee": reg.knee_source, "voxel": args.voxel, "trunk": True, "hip": reg.hip_target, "sjc_mm": [round(v, 6) for v in inp.sheet.sjc_mm]})
+    trunk_sha = trial.inputs_hash(inp, {"knee": reg.knee_source, "voxel": args.voxel, "trunk": True, "hip": reg.hip_target, "hip_ap_mm": reg.hip_ap_offset_mm, "sjc_mm": [round(v, 6) for v in inp.sheet.sjc_mm]})
     ruler_m, arm_sheet = ruler.load(root), arms.sheet_arm(root / "params/snapshot.csv")
     arm_R = arms.build_side(inp, tb, ruler_m, arm_sheet, "R", args.voxel)              # brief 8: the right arm is the product, the left is built for the comparison
     arm_L = arms.build_side(inp, tb, ruler_m, arm_sheet, "L", args.voxel)
@@ -246,6 +251,8 @@ def run(p, args, root, label) -> int:
                           "z_score": (float(sp["perimeter"][j]) - ans["ankle_minimum"]["mean"]) / ans["ankle_minimum"]["sd"]}}
 
     out["gates"] = gates
+    out["generated_by"] = "fy envelope gates; do not edit, rerun"
+    out.update(provenance.keys(root, [f for f in (*READS, p["mesh"], base_path) if (root / f).exists()]))
     outdir = p["out"]
     outdir.mkdir(parents=True, exist_ok=True)
     (outdir / "trunk_bodies.json").write_text(json.dumps(_jsonable(trunk_res), indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")

@@ -14,7 +14,8 @@ from urllib.parse import quote
 import pytest
 from rmhelp import REPO
 from test_ui_graph import HOST, JS, app_for, app_page, make
-from thread_help import edit_record
+from thread_help import edit_record, restamped
+from thread import store
 
 from thread import build, cli
 from thread import fixture as tfixture
@@ -98,7 +99,8 @@ def test_the_rework_count_is_t11s_definition(name, moved):
         assert c["work"] == 4 and c["over"] >= 1  # the four stale and drifted items; the pelvis goes over (the T4 acceptance test)
 
 
-def test_a_work_items_output_shows_its_status_from_the_baseline_stamp(tmp_path):
+def test_a_work_items_output_shows_its_status_from_the_baseline_stamp(tmp_path, monkeypatch):
+    restamped(monkeypatch)  # the real thread with its stale work items restamped in memory (memo 111)
     app = app_for(REPO)
     d = json.loads(app.handle("GET", "/api/ui/file?path=data/characterization/upper_arm.json", HOST).body)
     wo = d["work_output"]
@@ -106,7 +108,7 @@ def test_a_work_items_output_shows_its_status_from_the_baseline_stamp(tmp_path):
     assert [w["work"] for w in wo] == ["work.upper-arm-characterization"]
     w = wo[0]
     assert w["status"] == b.work[w["work"]]["status"] and w["stamp"] == b.work[w["work"]]["stamp"] and len(w["rows"]) == 111
-    stamp = json.loads((REPO / "thread" / "stamps" / w["work"] / (w["stamp"] + ".json")).read_bytes())
+    stamp = dict(store.load(REPO).stamps[w["work"]])[w["stamp"]]  # as the thread loads it: the restamp is in memory only
     recorded = {c["address"]: c["hash"] for c in stamp["consumes"]}
     for row in w["rows"]:
         assert row["stamped"] == recorded.get(row["address"]) and row["current"] == b.address_hash(row["address"])
@@ -125,7 +127,8 @@ extra.rows = p ? p.querySelectorAll("tr").length - 1 : 0;
     assert r["link"] == "#/thread/work.upper-arm-characterization/why" and r["rows"] == 111
 
 
-def test_the_stamp_command_is_the_cad_bridges_for_a_sidecar(tmp_path):
+def test_the_stamp_command_is_the_cad_bridges_for_a_sidecar(tmp_path, monkeypatch):
+    restamped(monkeypatch)  # the real thread with its stale work items restamped in memory (memo 111)
     r = app_page(tmp_path, app_for(REPO), ["/api/ui/index", "/api/thread/status"] + [f"/api/thread/{k}/{w}" for w in ("work.upper-arm-cad", "work.upper-arm-characterization") for k in ("why", "record")], JS + r"""
 await sleep(200);
 await go("#/thread/work.upper-arm-cad/why", 150); extra.cad = $(".cmd").textContent.replace("⧉", "");

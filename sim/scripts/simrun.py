@@ -197,6 +197,23 @@ def _hinges(model):
     return out
 
 
+QPOS_PARTS = {"free": ("x", "y", "z", "qw", "qx", "qy", "qz"), "ball": ("qw", "qx", "qy", "qz")}
+
+
+def qpos_names(model) -> list:
+    """A name for every qpos entry, in qpos order (workbench brief 1, T7: raw.npz's qpos_names): a hinge or slide joint's own name, a free or
+    ball joint's name with _x _y _z _qw _qx _qy _qz (free) or _qw _qx _qy _qz (ball). An unnamed joint is called joint<j>."""
+    import mujoco
+    names = [""] * model.nq
+    for j in range(model.njnt):
+        name = mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_JOINT, j) or f"joint{j}"
+        t, a = model.jnt_type[j], int(model.jnt_qposadr[j])
+        parts = QPOS_PARTS["free"] if t == mujoco.mjtJoint.mjJNT_FREE else QPOS_PARTS["ball"] if t == mujoco.mjtJoint.mjJNT_BALL else None
+        for i, p in enumerate(parts or ("",)):
+            names[a + i] = f"{name}_{p}" if parts else name
+    return names
+
+
 def _body_id(model, name):
     import mujoco
     i = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, name)
@@ -292,6 +309,26 @@ def _apply_pose(mj, model, data, pose, snapshot_path=None):
     return lean
 
 
+def step_loop(mj, model, data, n, before=None, after=None) -> tuple:
+    """The forward-dynamics loop every ground run shares (the scenario runner and the controller prototype's harness,
+    sim/scripts/proto.py): for each step k, mj_step1; before(k) (the controller, and anything read from the state the step
+    starts in); mj_step2; the divergence check; after(k), whose truthy return value ends the run as that outcome (the
+    contact forces solved for step k are in `data` then). -> (outcome, steps simulated)."""
+    dt_ = model.opt.timestep
+    for k in range(n):
+        mj.mj_step1(model, data)
+        if before is not None:
+            before(k)
+        mj.mj_step2(model, data)
+        if _diverged(mj, data, (k + 1) * dt_):
+            return "diverged", k + 1
+        if after is not None:
+            stop = after(k)
+            if stop:
+                return str(stop), k + 1
+    return "completed", n
+
+
 def _simulate_forward(mj, model, data, ctrl, scn, hinges, verify):
     dt_ = model.opt.timestep
     n = int(round(scn["duration_s"] / dt_))
@@ -299,6 +336,7 @@ def _simulate_forward(mj, model, data, ctrl, scn, hinges, verify):
     dofs = [h["dof"] for h in hinges]
     qadr = [h["qpos"] for h in hinges]
     t, q, qd, tau = np.zeros(n), np.zeros((n, nj)), np.zeros((n, nj)), np.zeros((n, nj))
+    qpos = np.zeros((n, model.nq))  # T7: the whole qpos of each frame, the root included
     floor_geoms = {g for g in range(model.ngeom) if model.geom_bodyid[g] == 0 and model.geom_type[g] == mj.mjtGeom.mjGEOM_PLANE}
     feet = {name: _body_id(model, name) for name in ("foot_right", "foot_left")}
     feet = {k: v for k, v in feet.items() if v is not None}
@@ -311,12 +349,13 @@ def _simulate_forward(mj, model, data, ctrl, scn, hinges, verify):
     fallen = _fall_monitor(model, data, scn)
     scratch = mj.MjData(model) if verify else None
     closure_err = 0.0
-    outcome, done = "completed", n
-    for k in range(n):
-        mj.mj_step1(model, data)
+
+    def before(k):
+        nonlocal closure_err
         ctrl.step(model, data, k * dt_)
         t[k] = k * dt_
         q[k] = data.qpos[qadr]
+        qpos[k] = data.qpos
         qd[k] = data.qvel[dofs]
         tau[k] = data.qfrc_applied[dofs]
         if verify:
@@ -326,10 +365,8 @@ def _simulate_forward(mj, model, data, ctrl, scn, hinges, verify):
             closure_err = max(closure_err, float(np.max(np.abs(scratch.qfrc_inverse[dofs] - data.qfrc_applied[dofs]))))
         com[k] = data.subtree_com[0]
         ankle_x[k] = data.xpos[feet[keys[0]]][0] if keys else 0.0
-        mj.mj_step2(model, data)
-        if _diverged(mj, data, (k + 1) * dt_):
-            outcome, done = "diverged", k + 1
-            break
+
+    def after(k):
         contacts = _floor_contacts(mj, model, data, floor_geoms, foot_of_body)
         if contacts:
             total_normal[k] = sum(c[1] for c in contacts)
@@ -341,12 +378,13 @@ def _simulate_forward(mj, model, data, ctrl, scn, hinges, verify):
                 normal[k, fi] = sum(c[1] for c in mine)
                 if mine:
                     tangential[k, fi] = float(np.hypot(*sum(c[2] for c in mine)[:2]))
-        if fallen is not None and fallen(data):
-            outcome, done = "fell", k + 1
-            break
+        return "fell" if fallen is not None and fallen(data) else None
+
+    outcome, done = step_loop(mj, model, data, n, before, after)
     raw = {"t": t[:done], "q": q[:done], "qd": qd[:done], "tau": tau[:done], "normal_n": normal[:done],
            "tangential_n": tangential[:done], "total_normal_n": total_normal[:done], "vertical_n": vertical[:done],
-           "penetration_m": penetration[:done], "support_margin_m": margin[:done], "com": com[:done], "com_rel_ankle_x_m": (com[:, 0] - ankle_x)[:done], "feet": np.array(keys)}
+           "penetration_m": penetration[:done], "support_margin_m": margin[:done], "com": com[:done], "com_rel_ankle_x_m": (com[:, 0] - ankle_x)[:done], "feet": np.array(keys),
+           "qpos": qpos[:done]}
     return raw, outcome, done, closure_err
 
 
@@ -357,16 +395,18 @@ def _simulate_playback(mj, model, data, ctrl, scn, hinges):
     dofs = [h["dof"] for h in hinges]
     qadr = [h["qpos"] for h in hinges]
     t, q, qd, tau = np.zeros(n), np.zeros((n, nj)), np.zeros((n, nj)), np.zeros((n, nj))
+    qpos = np.zeros((n, model.nq))  # T7
     outcome, done = "completed", n
     for k in range(n):
         ctrl.prescribe(model, data, k * dt_)
         mj.mj_inverse(model, data)
         t[k] = k * dt_
         q[k], qd[k], tau[k] = data.qpos[qadr], data.qvel[dofs], data.qfrc_inverse[dofs]
+        qpos[k] = data.qpos
         if not (np.isfinite(tau[k]).all() and np.isfinite(q[k]).all()):
             outcome, done = "diverged", k + 1
             break
-    return {"t": t[:done], "q": q[:done], "qd": qd[:done], "tau": tau[:done]}, outcome, done
+    return {"t": t[:done], "q": q[:done], "qd": qd[:done], "tau": tau[:done], "qpos": qpos[:done]}, outcome, done
 
 
 # ------------------------------------------------------------------------------ the run
@@ -414,7 +454,8 @@ def _finish_static(mj, scn, model, data, lean, *, snapshot_path=None, run_id, mo
         record["findings"] = list(result.reasons)
     path = runrecord.write_summary(record, runs_dir)
     raw = {"joint_names": [h["name"] for h in hinges], "q": np.array([[result.qpos[h["qpos"]] for h in hinges]]),
-           "tau": np.array([[result.torque[h["name"]] for h in hinges]])}
+           "tau": np.array([[result.torque[h["name"]] for h in hinges]]),
+           "qpos": np.array([result.qpos]), "qpos_names": np.array(qpos_names(model))}  # T7: the solved pose, root included
     np.savez_compressed(path.parent / "raw.npz", **raw)
     return RunResult(record, path, raw)
 
@@ -528,8 +569,8 @@ def run_scenario(scn: dict, *, model_path=None, snapshot_path=None, meta_path=No
     if diagnostics:
         record["diagnostics"] = diagnostics
     path = runrecord.write_summary(record, runs_dir)
-    np.savez_compressed(path.parent / "raw.npz", joint_names=np.array([h["name"] for h in hinges]), **raw)
-    return RunResult(record, path, {**raw, "joint_names": [h["name"] for h in hinges]})
+    np.savez_compressed(path.parent / "raw.npz", joint_names=np.array([h["name"] for h in hinges]), qpos_names=np.array(qpos_names(model)), **raw)
+    return RunResult(record, path, {**raw, "joint_names": [h["name"] for h in hinges], "qpos_names": qpos_names(model)})
 
 
 # ------------------------------------------------------------------------------ command line

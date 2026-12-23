@@ -41,6 +41,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 from envelope import arms, field, foreign, joint_poses  # noqa: E402
 from envelope.sheet import StopAndAsk  # noqa: E402
+from testkit.attest import NOISE_ABS, NOISE_REL  # noqa: E402  (the tie bound in measure(), memo 116)
 from thread.inputs import Inputs  # noqa: E402
 
 OUT = "data/characterization/upper_arm_flexion_clearance.json"
@@ -105,7 +106,11 @@ def _apply(T, P):
 def measure(host: Clipped, owner: Clipped, T) -> dict:
     """m (module docstring) and where it binds, in the host frame."""
     v = owner.S.ravel() + host.value(_apply(T, owner.points))
-    i = int(np.argmax(v))
+    # Ties: at zero the zone faces are parallel and many voxels share the maximum; a plain argmax let last-bit noise pick one, so the
+    # binding point differed between Linux and Windows by whole voxels (memo 106b finding 2). The lowest index among the values within
+    # float noise of the maximum (attest's bounds, NOISE_REL 1e-9 relative, NOISE_ABS 1e-12 mm) is the same on both (memo 116).
+    top = float(v.max())
+    i = int(np.flatnonzero(v >= top - max(NOISE_ABS, NOISE_REL * abs(top)))[0])
     return {"m": float(v[i]), "point_host_mm": _apply(T, owner.points[i:i + 1])[0]}
 
 

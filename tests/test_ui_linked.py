@@ -68,6 +68,59 @@ extra.bodyLinks = Array.from(document.querySelectorAll("#view .md a")).map((a) =
     assert all(h.startswith(("/#/", "#/node/", "/roadmap/", "http")) for _, h in r["bodyLinks"]), r["bodyLinks"]
 
 
+def test_the_roadmap_page_keeps_the_apps_tab_bar_with_the_map_open(tmp_path):
+    """Memo 122 (Joe's edit list): the map covered the tab bar. It now opens below the bar, and the bar lists every tab the app's own bar
+    does, in the same order (the Tools menu stays in the app)."""
+    app = app_for(REPO)
+    index = (REPO / "tools" / "ui" / "static" / "index.html").read_text(encoding="utf-8")
+    nav = index.split('<nav id="nav"', 1)[1].split("</nav>", 1)[0]
+    tabs = [h if h.startswith("/") else "/" + h for h in re.findall(r'<a href="([^"]+)" data-sec="(?!tools)', nav)]
+    r = app_page(tmp_path, app, ["/api/state", "/api/pins", "/api/ui/index"], r"""
+await sleep(300);
+extra.bar = $$("#appbar nav a").map((a) => a.getAttribute("href"));
+key("m"); await sleep(200);
+const map = $("#map"), bar = $("#appbar");
+extra.open = !map.hidden;
+extra.below = map.getBoundingClientRect().top >= bar.getBoundingClientRect().bottom - 0.5;
+const a = $$("#appbar nav a").pop(), b = a.getBoundingClientRect();
+extra.reach = bar.contains(document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2));
+""", page_path="/roadmap/", start="#/")
+    assert r["fails"] == [], r["fails"]
+    assert r["bar"] == tabs and "/#/agents" in tabs and "/#/harmonia" in tabs, (r["bar"], tabs)
+    assert r["open"] and r["below"] and r["reach"], r
+
+
+def test_the_roadmap_page_takes_the_apps_tab_keys(tmp_path):
+    """Memo 122: the app's tab keys work on the roadmap page too, and g m means Harmonia there, not the map (m alone still opens the map).
+    The page is left through window.FreyjaLeave when a test sets it, so the test page stays."""
+    r = app_page(tmp_path, app_for(REPO), ["/api/state", "/api/pins", "/api/ui/index"], r"""
+await sleep(300);
+const went = []; window.FreyjaLeave = (u) => went.push(u);
+key("8"); key("g"); key("m"); key("1"); key("2");
+extra.went = went;
+extra.map = !$("#map").hidden;
+extra.titles = $$("#appbar nav a").map((a) => a.title);
+key("m"); await sleep(100);
+extra.mapAfterM = !$("#map").hidden;
+""", page_path="/roadmap/", start="#/")
+    assert r["fails"] == [], r["fails"]
+    assert r["went"] == ["/#/harmonia", "/#/harmonia", "/#/home"] and not r["map"] and r["mapAfterM"], r
+    assert all(re.search(r": \d or g [a-z]$", t) for t in r["titles"]), r["titles"]
+
+
+def test_the_roadmap_page_follows_the_theme_chosen_in_the_app(tmp_path):
+    """Memo 122: the roadmap page had only the system's theme. It now takes the one chosen with the app's button (stored as freyja.theme on the
+    same origin), black included."""
+    r = app_page(tmp_path, app_for(REPO), ["/api/state", "/api/pins", "/api/ui/index"], r"""
+await sleep(200);
+extra.theme = document.documentElement.dataset.theme || null;
+extra.bg = getComputedStyle(document.body).backgroundColor;
+try { localStorage.removeItem("freyja.theme"); } catch (e) {}
+""", page_path="/roadmap/", start="#/", pre='try { localStorage.setItem("freyja.theme", "black"); } catch (e) {}')
+    assert r["fails"] == [], r["fails"]
+    assert r["theme"] == "black" and r["bg"] == "rgb(0, 0, 0)", r
+
+
 def test_a_records_references_link_their_nodes_to_the_roadmap(tmp_path):
     app = app_for(REPO)
     r = app_page(tmp_path, app, ["/api/ui/index", "/api/thread/status", "/api/thread/graph", "/api/thread/record/work.upper-arm-characterization"], JS + r"""

@@ -1,0 +1,1454 @@
+{
+  "schema": "agent-manifest/1",
+  "goal": "dg-010-sensor-set",
+  "round": 2,
+  "commit": "5469a0744b60ca7889a4fc8738fcc87ba95f479a",
+  "scratch": "../freyja-athena-dg-010-sensor-set-r2",
+  "planted": false,
+  "goal_files": [
+    {
+      "path": "experiments/dg-010-sensor-set/package/0027-sensor-set.md",
+      "sha256": "ca01fe2051ca09241a84d0c3c08361fed02373b4fa6f38ee5e01463527e96180"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/claims.md",
+      "sha256": "03106645d22628b430d83fdb2db5db6c1f7785e8b4887a5fe41212b8cf75b4c9"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/data/failure_model.yaml",
+      "sha256": "6cd9bb37b6a67f2be496998f978946f6165a40af9a6409165197abfe93f4c087"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/data/results/bus_load.json",
+      "sha256": "e75f0a0295a5b605eed95682107fbe5619d3b369ba3ba872925fb67831f94ab7"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/data/results/contact_force.json",
+      "sha256": "4ce9a7518e76743573dfda61015e731300fb07111a08045c35e6519ee7a2b591"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/data/results/controller_reads.json",
+      "sha256": "eb59ec9bfa1ae972d8c7525af7e8d6632caefbe134a825e84559639cf90d5cba"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/data/results/failures.json",
+      "sha256": "58df54fa564818c89e239c24176b1368055798b4f73ddb625171e99ce3591325"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/data/results/kin_error.json",
+      "sha256": "901f90657a75003840460f11079216eb3313362a116625b49ac8aa3df016026a"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/data/results/score.json",
+      "sha256": "f07d71aa5af6287947b939b604908644ac9109b8aca59adc96a4dc468ae8f73d"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/data/results/sensitivity.json",
+      "sha256": "e4d50034f9ed64f5d2a6f8be6e89bedddcc97196b34b22f6c2b931fedb0823a1"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/data/results/totals.json",
+      "sha256": "ac3d0467446e92634433e8ccf8b8aec90c2d75b33f976ae7a8419d985f8d60e4"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/data/sensors/_SCHEMA.md",
+      "sha256": "0b763ab079526640eb36a53dec7e7e7fc8ad48f0f7b1d1c7a23142f6ec2a3494"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/data/sensors/addendum.yaml",
+      "sha256": "fc9c037fe58d7d16c676fe9525b43fc71245ad7175ecb5ae0c5273a99dd4546c"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/data/sensors/drivers.yaml",
+      "sha256": "1bd528a5f4492a42d9ab3d8e940d7e82c36cdb165a232c613f1797d89e880b97"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/data/sensors/encoders.yaml",
+      "sha256": "54c312e359c0aabe856300b19c6bfd3518cc397687846b34f78279f1d85eb450"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/data/sensors/foot.yaml",
+      "sha256": "526ec2fab3cb75c3c0de4932d783180b1991148a130908dacf90ac3939b761e9"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/data/sensors/imu.yaml",
+      "sha256": "160fbb49ba4b53da3c23feb55e7b0f2a99c1b9c49c01011d61006a40c359f30c"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/data/sensors/reference-robots.yaml",
+      "sha256": "a296832877f39c7e61f0d2fa69943ef881e3851e1f23b4524014e3d3ef6d8128"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/data/sets.yaml",
+      "sha256": "544ed21aee4000b6939a15f1752214ece1299ac6c4a4d3486fe3f21377ecbb05"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/figures/summary.png",
+      "sha256": "230507d5c7d4baaf7291351b92024f24883729825df94cf20633d56e8104b5d8"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/inputs/controller/SOURCE.md",
+      "sha256": "81b0652ec97413054ea34ebaba8372aed7b2332d3f4e22216e55fe87113c7c92"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/inputs/controller/gates.yaml",
+      "sha256": "489cd157612a604930af2ffb70590c5a3d9721848e54a3f3cad475699e270544"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/inputs/controller/options.yaml",
+      "sha256": "802c94615273931fd4e2f7ce89eafdcdfb04099306dc809d67ed4f2d58541375"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/inputs/controller/proto.py",
+      "sha256": "64552a0a0212d5dacc6845ad79851438334636906ec590c54938a44a31b990d1"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/inputs/controller/stand.yaml",
+      "sha256": "72401e7ebbaffb1081a1b47f8def72060b37c01778c8bd067e04c61d34fc62a7"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/inputs/controller/step.yaml",
+      "sha256": "39868ff74614d5c58fe99c894471b1abc741c5858b662a290231fe5fb764dbe4"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/inputs/controller/walk-0p5.yaml",
+      "sha256": "dc1ab39483529b8fb9d2f9dbab5388690a6ff55816ff8c1975bc850a33700208"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/inputs/controller/wbc.py",
+      "sha256": "5f8f56ac53811bbcb7c4332eb207be0251fdefaa6aaae288f4ee88c1d8a093d2"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/inputs/controller/wbc_balance.py",
+      "sha256": "93e0737bb5410250823126ebb42937a573df9d40301b7d0e5e740d1de6d83e33"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/inputs/controller/wbc_model.py",
+      "sha256": "aee112648f2af83e9b9c7a2a2280efa2a65d95b28270e28b82c51949d0314e23"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/inputs/controller/wbc_step.py",
+      "sha256": "810147f7b8c5157173614e2c61da8048461229621f9e15e04e062548220c21ac"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/inputs/controller/wbc_walk.py",
+      "sha256": "cf7c967e6747c46255a2d3833b6d293d4f43ca2ecc5d4f544a2e3419eb078efe"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/scripts/bus_load.py",
+      "sha256": "c94eecab4713773ec4f393531168a72066d27ebebdda9cb757c6e210151c6d90"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/scripts/contact_force.py",
+      "sha256": "c01e07e664a9dec076f60535d78173a7a6ea5071b004d81cea6f0cceeb6ca926"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/scripts/controller_reads.py",
+      "sha256": "8fb4659058749b8d1a4586afe6282aadd90f1de535c52785450bf8f6e560d75c"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/scripts/deliverables.py",
+      "sha256": "dbd4014b2f4f70008289b84f68f18860849107bb590a297ee895f4d368f0e564"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/scripts/failures.py",
+      "sha256": "9aa6dc60d65ee12f29b6ae4f11f4c78842cef14ab899c2f88875b4b0fad3104a"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/scripts/figure.py",
+      "sha256": "abca690ead486f2a2d4a40db2dce3bc6933f3b5eec0f938c76fe519e9562b177"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/scripts/kin_error.py",
+      "sha256": "9a51399dd1dd86f051c7906ad807693011328849601445d0c3c489a217d24e6f"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/scripts/run_all.py",
+      "sha256": "d6a0e8e9d23c05a2a6a347588b6301d53a97d3c84c0fd958dc9b7e3adf5c5671"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/scripts/score.py",
+      "sha256": "c54cc156198e3b02e29f3aff90de5dbce26832df25c15a746c5b44d41478e827"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/scripts/sensitivity.py",
+      "sha256": "1005f0d17099d8aae8e6f5aa3ca58da4ecb9be939cb9f0b9f681bcc4ea783ec6"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/scripts/sensorlib.py",
+      "sha256": "bf9dfb013c05dc9bb55d14f2d4fd5f6f9a9d79fa13ae9785d6b89b21b6cebbd9"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/scripts/totals.py",
+      "sha256": "b6706346ae3aaf908d474c0442b2155c9fbe0b2a8e844821f84d858c3da51113"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/sensor-allowances.yaml",
+      "sha256": "cf65b87aadd3a3b3854377e1d0041c9beb4fba0612f26b252a3a0274fcd14c74"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/sensor-list.md",
+      "sha256": "25db081a778469a07031b8c3a5b322eb9e0a0cf2a02267bbd68b21c42640bf6d"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/proposal.md",
+      "sha256": "a7ff6b896890cfc55707fbc93e4be9323b8f2f1e10e7144c5b2b1b5e8f6e2e92"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/reviews/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/reviews/review-1.md",
+      "sha256": "53ba6f19b0d760a4087e7a36fd22fe084c9a24f807339eb8aa4b880d3e33a5bb"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/tests/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "included": [],
+  "excluded": [
+    {
+      "path": "docs/agents/athena.md",
+      "rule": "the other roles' charters and notes on the loop"
+    },
+    {
+      "path": "docs/agents/daedalus.md",
+      "rule": "the other roles' charters and notes on the loop"
+    },
+    {
+      "path": "docs/agents/heimdall-prompt.md",
+      "rule": "the other roles' charters and notes on the loop"
+    },
+    {
+      "path": "docs/agents/heimdall.md",
+      "rule": "the other roles' charters and notes on the loop"
+    },
+    {
+      "path": "docs/agents/hephaestus.md",
+      "rule": "the other roles' charters and notes on the loop"
+    },
+    {
+      "path": "docs/briefs/architecture/agent-team-brief1.md",
+      "rule": "describes the referee loop and its planted flaw"
+    },
+    {
+      "path": "docs/briefs/architecture/agent-team-brief2.md",
+      "rule": "describes the referee loop and its planted flaw"
+    },
+    {
+      "path": "docs/memos/memo98-agent-team-part-a.md",
+      "rule": "reports on the referee loop"
+    },
+    {
+      "path": "docs/memos/memo98b-agent-team-part-b.md",
+      "rule": "reports on the referee loop"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/ideas.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/inputs/0049-spine-load-basis.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/inputs/meshes/.gitignore",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/inputs/spine-design-doc.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/inputs/spine_articulation.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/inputs/spine_gait.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/ledger.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/memos/.gitkeep",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/package/claims.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/package/data/audit.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/package/data/candidates.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/package/data/levels.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/package/data/tables.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/package/data/targets.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/package/figures/levels.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/package/scripts/audit.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/package/scripts/candidates.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/package/scripts/levels.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/package/scripts/spinelib.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/package/sources/anatomy-prior-art.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/package/sources/materials-hardware.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/package/spine-design-spec.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/proposal.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/report.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/responses/.gitkeep",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/responses/response-1.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/responses/response-2.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/responses/response-3.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/reviews/.gitkeep",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/reviews/manifest-1.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/reviews/manifest-2.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/reviews/manifest-3.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/reviews/prompt-1.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/reviews/prompt-2.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/reviews/prompt-3.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/reviews/review-1.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/reviews/review-2.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/reviews/review-3.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/status.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/tests/.gitkeep",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/tests/test_levels.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/tests/test_mechanics.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/ideas.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/inputs/0049-spine-load-basis.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/inputs/joe-review-of-round-1.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/inputs/spine_articulation.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/inputs/spine_gait.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/ledger.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/memos/.gitkeep",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/claims.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/comparison.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/data/carryover.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/data/carryover.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/data/column.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/data/column_tables.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/data/dynamics.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/data/dynamics_tables.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/data/fullres_check.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/data/leadcheck.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/data/leadcheck_tables.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/data/levels.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/data/levels_note.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/data/parts.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/data/parts_tables.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/data/retention.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/data/reversal.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/data/ringfit.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/data/ringfit_tables.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/data/sheaf.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/data/sheaf_tables.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/data/targets.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/data/twist.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/data/twist_tables.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/figures/levels.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/pc-prompt-signed-gait.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/rig-plan.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/scripts/carryover.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/scripts/column.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/scripts/compare_r1.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/scripts/dynamics.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/scripts/fullres_check.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/scripts/leadcheck.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/scripts/levels.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/scripts/p1_explore.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/scripts/parts.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/scripts/retention.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/scripts/reversal.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/scripts/ringfit.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/scripts/sheaf.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/scripts/spinelib.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/scripts/twist.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/sources/anatomy-dynamics.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/sources/hardware.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/sources/materials.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/sources/twist-hardware.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/spine-design-spec.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/proposal.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/report.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/responses/.gitkeep",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/responses/response-1.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/responses/response-2.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/responses/response-3.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/reviews/.gitkeep",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/reviews/manifest-1.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/reviews/manifest-2.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/reviews/manifest-3.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/reviews/prompt-1.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/reviews/prompt-2.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/reviews/prompt-3.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/reviews/review-1.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/reviews/review-2.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/reviews/review-3.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/status.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/tests/.gitkeep",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/tests/test_carryover.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/tests/test_column.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/tests/test_dynamics.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/tests/test_leadcheck.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/tests/test_levels.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/tests/test_parts.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/tests/test_retention.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/tests/test_ringfit.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/tests/test_sheaf.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/tests/test_twist.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/ideas.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/inputs/.gitignore",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/inputs/literature/beyer-2017.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/inputs/literature/crosbie-1997.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/inputs/literature/fujimori-2012.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/inputs/literature/fujimori-2014.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/inputs/literature/index.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/inputs/literature/liebsch-2019.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/inputs/literature/pearcy-1984.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/inputs/literature/white-panjabi-1990.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/inputs/literature/widmer-2019.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/ledger.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/memos/.gitkeep",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/README.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/bom.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/claims.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/comparison.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/bearing_catalogue.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/bom.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/detail.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/detail_tables.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/lead_column.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/materials.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/p1_explore.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/rom.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/rom_sources.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/spring_catalogue.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/spring_fit2.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/spring_fit2_tables.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/spring_fit3.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/spring_fit3_tables.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/spring_model_check.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/spring_room.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/spring_room_tables.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/spring_set.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/springs.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/springs_tables.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/tolerances.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/twist_choice.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/twist_design.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/twist_design_provisional.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/twist_design_tables.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/twist_fit.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/figures/detail_L1-2.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/figures/detail_L4-5.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/figures/detail_T10-11.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/figures/spring_fit2_L1-2.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/figures/spring_fit2_L4-5.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/figures/spring_fit2_T10-11.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/figures/spring_fit2_column.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/figures/spring_fit3_L4-5.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/figures/spring_fit3_T10-11.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/figures/spring_fit3_column.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/figures/spring_fit3_shape.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/figures/spring_model_default.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/figures/spring_model_loaded.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/figures/spring_model_overlay.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/figures/spring_room_L1-2.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/figures/spring_room_L4-5.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/figures/spring_room_T10-11.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/figures/springs_angles.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/figures/springs_share.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/figures/springs_trade.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/figures/twist_axis_side.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/figures/twist_axis_top.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/r2/MANIFEST.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/r2/README.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/r2/inputs/spine_articulation.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/r2/package/claims.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/r2/package/data/column.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/r2/package/data/dynamics.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/r2/package/data/leadcheck.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/r2/package/data/levels.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/r2/package/data/parts.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/r2/package/data/reversal.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/r2/package/data/targets.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/r2/package/data/twist.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/r2/package/scripts/column.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/r2/package/scripts/leadcheck.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/r2/package/scripts/levels.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/r2/package/scripts/ringfit.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/r2/package/scripts/spinelib.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/rom-table.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/bom.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/build_spring_model.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/detail.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/detail_figs.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/detail_fit.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/detail_geom.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/detail_parts.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/detail_route.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/detail_tables_md.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/lead_column.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/materials.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/meshlib.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/p1_explore.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/r2_manifest.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/r2path.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/rom.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/shoot_spring_model.js",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/spring_fit2.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/spring_fit3.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/spring_room.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/springlib.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/springs.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/twist_design.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/twist_fit.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/sources/bearings.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/sources/materials.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/sources/raw/fetch-extracts.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/sources/shop-capability.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/sources/springs.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/spine-design-spec.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/spring-model.html",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/test-plan.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/twist-fit/README.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/twist-fit/axis-derivation.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/twist-fit/comparison_levels.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/twist-fit/fit-tables.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/twist-fit/recommended.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/twist-fit/t7-8_overview.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/twist-fit/t8-9_B1-6805x2-s45_a-side.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/twist-fit/t8-9_B1-6805x2-s45_b-back.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/twist-fit/t8-9_B1-6805x2-s45_c-top.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/twist-fit/t8-9_B1-6805x2-s45_d-3q.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/twist-fit/t8-9_e-twist-back.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/twist-fit/t8-9_overview.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/twist-fit/t9-10_overview.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/proposal.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/report.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/responses/.gitkeep",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/responses/response-1.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/responses/response-2.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/reviews/.gitkeep",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/reviews/manifest-1.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/reviews/manifest-2.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/reviews/prompt-1.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/reviews/prompt-2.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/reviews/review-1.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/reviews/review-2.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/status.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/tests/.gitkeep",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/tests/test_bom.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/tests/test_claims.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/tests/test_detail.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/tests/test_lead_column.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/tests/test_materials.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/tests/test_r2_vendor.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/tests/test_rom.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/tests/test_spec_cites.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/tests/test_spring_fit2.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/tests/test_spring_fit3.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/tests/test_spring_model.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/tests/test_spring_room.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/tests/test_springs.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/tests/test_twist_design.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/tests/test_twist_fit.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/ideas.md",
+      "rule": "Daedalus's idea backlog"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/ledger.md",
+      "rule": "Daedalus's attempt log"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/memos/.gitkeep",
+      "rule": "Daedalus's memos"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/responses/.gitkeep",
+      "rule": "Daedalus's answers to earlier reviews"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/responses/response-1.md",
+      "rule": "Daedalus's answers to earlier reviews"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/reviews/manifest-1.json",
+      "rule": "the loop's own records"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/reviews/prompt-1.md",
+      "rule": "the loop's own records"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/status.json",
+      "rule": "Daedalus's own summary of the goal"
+    },
+    {
+      "path": "tests/agents_toy_grid.py",
+      "rule": "the toy goal's independent check"
+    },
+    {
+      "path": "tests/test_agents.py",
+      "rule": "the loop's own tests"
+    },
+    {
+      "path": "tools/agents/__init__.py",
+      "rule": "the loop's own tooling (it names the plant mechanism)"
+    },
+    {
+      "path": "tools/agents/cli.py",
+      "rule": "the loop's own tooling (it names the plant mechanism)"
+    },
+    {
+      "path": "tools/agents/layout.py",
+      "rule": "the loop's own tooling (it names the plant mechanism)"
+    },
+    {
+      "path": "tools/agents/package.py",
+      "rule": "the loop's own tooling (it names the plant mechanism)"
+    },
+    {
+      "path": "tools/agents/plants/dg-000-toy.yaml",
+      "rule": "a planted flaw"
+    },
+    {
+      "path": "tools/agents/status.py",
+      "rule": "the loop's own tooling (it names the plant mechanism)"
+    },
+    {
+      "path": "tools/agents/ticket.py",
+      "rule": "the loop's own tooling (it names the plant mechanism)"
+    },
+    {
+      "path": "tools/agents/verdicts.py",
+      "rule": "the loop's own tooling (it names the plant mechanism)"
+    },
+    {
+      "path": "tools/agents/wait-idle.ps1",
+      "rule": "the loop's own tooling (it names the plant mechanism)"
+    }
+  ],
+  "tree": {
+    "files": 2087,
+    "paths_sha256": "ed5fc60e49c7332de1c1b3cac769691ecf802595bee0bbe01a3bfccdfdbe7725"
+  },
+  "forbidden_found": []
+}

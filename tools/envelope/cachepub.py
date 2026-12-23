@@ -9,13 +9,19 @@ and cache (trial.inputs_hash) hashes full-precision ruler statistics. On Linux t
 generators refuse a cache whose sha256 is not the one recorded, so whichever machine builds the envelope publishes its cache, and the
 other pulls it (Joe, 2026-12-06: either direction).
 
-- The key names a cache by the ledgers it belongs to: 12 hex of the sha256 of "<segment>\\0<inputs_sha256_12>\\n" for each segment in
-  SEGMENTS, sorted, read from the committed data/envelope/<segment>.yaml. The release's tag is `envelope-cache-<key>`.
+- The key names a cache by the ledgers it belongs to: 12 hex of the sha256 of "<segment>\\0<sha256 of the ledger>\\n" for each segment
+  in SEGMENTS, sorted, where the ledger is the committed data/envelope/<segment>.yaml, its bytes with CRLF read as LF. The release's tag
+  is `envelope-cache-<key>`. The key was the ledgers' inputs_sha256_12 alone until memo 116; a change of build code (memo 106's 38 mm
+  upper-arm top) moved the cache and the ledgers' values but no inputs hash, so the key stayed and push refused the new cache (memo 106b
+  finding 1). The ledger holds its inputs hash, so the new key moves whenever the old one did, and also when the build writes another
+  ledger. A build change that moves the cache and leaves every ledger byte-identical still keeps the key; the generators' check of each
+  cache file's sha256 is what catches that one.
 - The asset is one uncompressed tar (the .npz files are already compressed), written deterministically: sorted names, mtime 0, owner 0,
   mode 0644. Its first member, MANIFEST.json, gives the schema, the key and each file's sha256, size and inputs hash.
 - push refuses a cache that is incomplete, whose inputs hash is not its committed ledger's, or whose metadata names an absolute path
   (the release is public when the repo is). It does nothing when the tag already holds the same manifest, and refuses when it holds
-  another. pull refuses an asset whose manifest key or any file's sha256 is not the expected one, and writes nothing until every file
+  another. An asset that a failed upload left part-way (GitHub state other than `uploaded`) is deleted and uploaded again (memo 116b).
+  pull refuses an asset whose manifest key or any file's sha256 is not the expected one, and writes nothing until every file
   has been checked.
 
 Reaching GitHub: push needs the GitHub CLI (`gh`, signed in). pull uses it too when it is on PATH, and otherwise downloads the public
@@ -66,10 +72,21 @@ def ledger_hashes(root: Path) -> dict:
     return out
 
 
-def key_of(hashes: dict) -> str:
+def ledger_digests(root: Path) -> dict:
+    """{segment: sha256 hex of its committed ledger, CRLF read as LF}: what the key is made of (memo 116)."""
+    out = {}
+    for n in SEGMENTS:
+        p = Path(root) / "data" / "envelope" / f"{n}.yaml"
+        if not p.is_file():
+            raise CacheError(f"no committed ledger data/envelope/{n}.yaml")
+        out[n] = _sha(p.read_bytes().replace(b"\r\n", b"\n"))
+    return out
+
+
+def key_of(digests: dict) -> str:
     h = hashlib.sha256()
-    for n in sorted(hashes):
-        h.update(f"{n}\0{hashes[n]}\n".encode("utf-8"))
+    for n in sorted(digests):
+        h.update(f"{n}\0{digests[n]}\n".encode("utf-8"))
     return h.hexdigest()[:12]
 
 
@@ -89,7 +106,7 @@ def _paths_in(value, at="meta") -> list:
     return [f"{at} = {value!r}"] if isinstance(value, str) and _ABS.match(value) else []
 
 
-def read_cache(cache: Path, hashes: dict) -> tuple:
+def read_cache(cache: Path, hashes: dict, key: str) -> tuple:
     """(manifest, {name: bytes}) for the local cache; raises when it is not the committed ledgers' cache or would leak a path."""
     files, entries = {}, {}
     for n in SEGMENTS:
@@ -107,7 +124,7 @@ def read_cache(cache: Path, hashes: dict) -> tuple:
             raise CacheError(f"{n}.npz names an absolute path, which a public release must not carry: {leaks[0]}")
         files[f"{n}.npz"] = b
         entries[f"{n}.npz"] = {"sha256": _sha(b), "bytes": len(b), "inputs_sha256_12": hashes[n]}
-    manifest = {"schema": SCHEMA, "key": key_of(hashes), "files": entries}
+    manifest = {"schema": SCHEMA, "key": key, "files": entries}
     return manifest, files
 
 
@@ -181,6 +198,9 @@ class Gh:
         url = release["upload_url"].split("{")[0] + f"?name={ASSET}"
         self._api("-X", "POST", url, "-H", "Content-Type: application/x-tar", "--input", str(path))
 
+    def delete_asset(self, release: dict, asset: dict) -> None:
+        self._api("-X", "DELETE", f"repos/{self.repo}/releases/assets/{asset['id']}")
+
     def download(self, asset: dict, dest: Path) -> None:
         if "public_url" in asset:
             try:
@@ -201,12 +221,17 @@ def _asset(release: dict):
 
 def push(root: Path, cache: Path, gh, say=print) -> int:
     hashes = ledger_hashes(root)
-    manifest, files = read_cache(cache, hashes)
+    manifest, files = read_cache(cache, hashes, key_of(ledger_digests(root)))
     tag = tag_of(manifest["key"])
     with tempfile.TemporaryDirectory(prefix="fy-cache-") as tmp:
         tar = Path(tmp) / ASSET
         pack(manifest, files, tar)
         rel = gh.release(tag)
+        if rel is not None and _asset(rel) is not None and _asset(rel).get("state", "uploaded") != "uploaded":
+            # an upload that failed part-way leaves the asset in GitHub's `starter` state, never finished and unreadable (memo 116b
+            # finding 2): it is this command's own leftover, so it is deleted and the upload runs again
+            say(f"fy envelope cache: {tag} holds a partial {ASSET} (state {_asset(rel).get('state')}) from a failed upload; deleting it")
+            gh.delete_asset(rel, _asset(rel))
         if rel is not None and _asset(rel) is not None:
             got = Path(tmp) / "published.tar"
             gh.download(_asset(rel), got)
@@ -231,10 +256,10 @@ def push(root: Path, cache: Path, gh, say=print) -> int:
 
 def pull(root: Path, cache: Path, gh, say=print) -> int:
     hashes = ledger_hashes(root)
-    key = key_of(hashes)
+    key = key_of(ledger_digests(root))
     tag = tag_of(key)
     try:
-        local, _ = read_cache(cache, hashes)
+        local, _ = read_cache(cache, hashes, key)
         say(f"fy envelope cache: the local cache is already {tag}'s (by its inputs hashes); pulling to check its bytes")
     except CacheError:
         local = None
@@ -259,9 +284,9 @@ def pull(root: Path, cache: Path, gh, say=print) -> int:
 
 def key(root: Path, cache: Path, say=print) -> int:
     hashes = ledger_hashes(root)
-    k = key_of(hashes)
+    k = key_of(ledger_digests(root))
     try:
-        read_cache(cache, hashes)
+        read_cache(cache, hashes, k)
         state = "the local cache matches the committed ledgers"
     except CacheError as e:
         state = f"the local cache does not match: {e}"

@@ -119,8 +119,9 @@ def test_g3_two_runs_are_byte_identical(outputs):
     assert outputs[0] == fr.render(fr.build(ROOT))  # under --all, outputs[0] is itself a build: two builds
 
 
-def test_g3_the_committed_output_is_a_fresh_build(outputs):
-    assert (ROOT / fr.OUT).read_text(encoding="utf-8") == outputs[0]
+def test_g3_the_committed_output_is_a_fresh_build_within_float_noise(outputs):
+    diffs = testkit.differences_from_committed(ROOT / fr.OUT, outputs[0])  # the committed file may come from the other OS: float noise (memo 116)
+    assert not diffs, diffs[:5]
 
 
 def test_g3_the_script_refuses_any_argument():
@@ -167,15 +168,23 @@ def test_memo97_f2_the_posterior_ray_starts_in_the_right_half(outputs, zone):
     assert "hw_post_mm" in cols                             # the midline variant stays on the ledger
 
 
-def test_the_spine_registries_belong_to_the_ledgers_they_are_read_with(outputs):
+def test_memo115_the_spine_the_fall_room_reads_is_the_fitted_column(outputs):
+    """memo 115: the pinned modules and the corridor are gone; the thorax's occupants are the spine column's levels (`fy envelope column`)."""
+    assert fr.REGISTRIES == ("data/envelope/reserved/thorax.yaml",)
+    cyl = fr.cylinders(ROOT / fr.REGISTRIES[0], 40.0, 329.0, "thorax")
+    assert cyl and all(c["id"].startswith("part.spine.") and c["id"] not in ("part.spine.m1", "part.spine.m2", "part.spine.m3", "part.spine.corridor") for c in cyl)
     d = json.loads(outputs[0])
-    assert all(v["ties"] for v in d["registry_ties"].values())
+    assert "registry_ties" not in d
+    text = json.dumps(d)
+    assert "corridor/thorax.yaml" not in text and "spine modules" not in text
 
 
 # ---- G5 (shoulder fall arc brief, T1): memo 59's two "mesh SJC x" rows take the SJC from shoulder-room R1's chain -------------------------------
 
 PRE_FIX = ROOT / "tests" / "fixtures" / "falls" / "room_pre_t1.json"   # data/falls/room.json as committed at 8b822f7, before T1
-MEMO68_SJC_X_LEDGER_MM = -5.07                                        # memo 68 finding 3: R1's SJC x in the thorax ledger frame, on the k of adr-0040 D6 (memo 68 printed -5.12; memo 96)
+MEMO68_SJC_X_LEDGER_MM = -26.11                                       # memo 68 finding 3: R1's SJC x in the thorax ledger frame, on the k of the abdomen tilt 3.4 with the hip line 21 mm ahead (memo 68 printed -5.12;
+#                                                                       -5.07 on the k of adr-0040 D6, memo 96; -5.09 at the abdomen tilt 11.9, memo 104b; memo 113b: -21.0 from adr-0048 D1, the ledger
+#                                                                       frame's origin is the model's hip line and the sculpt's thorax sits 21 mm further back in it, and -0.02 from k)
 SJC_X_TOL_MM = 0.01                                                   # G5
 MESH_ROWS = "mesh SJC x"
 
@@ -199,12 +208,12 @@ def test_g5_the_sjc_x_comes_from_the_shoulder_room_chain_by_import():
 
 def test_g5_the_two_mesh_sjc_rows_are_at_r1s_x(outputs):
     rows = [v for v in json.loads(outputs[0])["zones"]["shoulder"]["variants"] if MESH_ROWS in v["label"]]
-    assert len(rows) == 2
+    assert len(rows) == 1                                     # memo 115: one spine state (the column), was two (modules in the thorax, corridor only)
     for v in rows:
         assert f"({MEMO68_SJC_X_LEDGER_MM:.2f} mm)" in v["label"], v["label"]
 
 
 def test_g5_every_other_value_is_unchanged(outputs):
     before = json.loads(PRE_FIX.read_text(encoding="utf-8"))
-    assert len([v for v in before["zones"]["shoulder"]["variants"] if MESH_ROWS in v["label"]]) == 2
+    assert len([v for v in before["zones"]["shoulder"]["variants"] if MESH_ROWS in v["label"]]) == 1    # memo 115: the fixture follows the column
     assert _strip_rows(json.loads(outputs[0])) == _strip_rows(before)

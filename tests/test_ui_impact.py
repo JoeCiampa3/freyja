@@ -21,6 +21,7 @@ import time
 import pytest
 from rmhelp import REPO
 from test_ui_graph import JS, app_for, app_page, make
+from thread_help import restamped
 
 from thread import cli
 from thread import fixture as tfixture
@@ -101,7 +102,8 @@ def test_g_b6_the_response_is_fy_thread_impacts_and_nothing_is_written(name, tmp
         assert fingerprint(root) == before
 
 
-def test_the_moved_addresses_for_the_graph_are_the_builds_after_the_edit(tmp_path):
+def test_the_moved_addresses_for_the_graph_are_the_builds_after_the_edit(tmp_path, monkeypatch):
+    restamped(monkeypatch)  # the real thread with its stale work items restamped in memory (memo 111)
     _, got = post(app_for(REPO), {"edits": ["snapshot#/upper_arm_right_length=0.3"]})
     assert got["graph"]["moved"] == {"work.upper-arm-cad": ["snapshot#/upper_arm_right_length"], "work.upper-arm-characterization": ["snapshot#/upper_arm_right_length"]}
 
@@ -161,7 +163,8 @@ def test_the_server_reads_a_post_body_and_refuses_a_large_one():
         srv.server_close()
 
 
-def test_the_page_shows_the_answer_and_hands_the_what_if_to_the_graph(tmp_path):
+def test_the_page_shows_the_answer_and_hands_the_what_if_to_the_graph(tmp_path, monkeypatch):
+    restamped(monkeypatch)  # the real thread with its stale work items restamped in memory (memo 111)
     r = app_page(tmp_path, app_for(REPO), ["/api/ui/index", "/api/thread/status", "/api/thread/graph", "/api/thread/scene",
                                            ("POST /api/thread/impact", json.dumps({"address": "snapshot#/upper_arm_right_length",
                                                                                    "edits": ["snapshot#/upper_arm_right_length=0.3"]}).encode())], JS + r"""

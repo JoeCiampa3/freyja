@@ -23,8 +23,14 @@
   --edge-blocker: #ff9a52; --edge-dependent: #4fd9ac;
   --sector-a: rgba(109,178,255,.10); --sector-b: rgba(255,154,82,.10); --sector-c: rgba(79,217,172,.10);
 }
+:root[data-theme="black"] { /* memo 122: the app's true dark theme */
+  --bg: #000000; --panel: #0b0b0b; --panel2: #171717; --ink: #e6e6e3; --muted: #9c9b95; --line: #303030; --accent: #6db2ff; --focus-ring: #6db2ff;
+  --card: #121212; --shadow: 0 1px 2px rgba(0,0,0,.9); --pin: #f0b429;
+  --edge-blocker: #ff9a52; --edge-dependent: #4fd9ac;
+  --sector-a: rgba(109,178,255,.10); --sector-b: rgba(255,154,82,.10); --sector-c: rgba(79,217,172,.10);
+}
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
+  :root:not([data-theme="light"]):not([data-theme="black"]) {
     --bg: #161614; --panel: #1f1f1c; --panel2: #292926; --ink: #ecebe6; --muted: #a9a8a0; --line: #45443f; --accent: #6db2ff; --focus-ring: #6db2ff;
     --card: #262623; --shadow: 0 1px 2px rgba(0,0,0,.6); --pin: #f0b429;
     --edge-blocker: #ff9a52; --edge-dependent: #4fd9ac;
@@ -42,8 +48,10 @@ code, .mono { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; f
 
 #appbar { height: 36px; display: flex; align-items: center; gap: 16px; padding: 0 14px; background: var(--panel); border-bottom: 1px solid var(--line); font-size: 14px; }
 #appbar .brand { font-weight: 700; color: var(--ink); text-decoration: none; letter-spacing: .02em; }
-#appbar nav { display: flex; gap: 2px; }
-#appbar nav a { padding: 6px 10px; color: var(--ink); text-decoration: none; border-bottom: 2px solid transparent; }
+#appbar nav, #appbar #panes { flex: none; display: flex; gap: 2px; }
+#appbar nav a, #appbar #panes a { padding: 6px 10px; color: var(--ink); text-decoration: none; border-bottom: 2px solid transparent; white-space: nowrap; }
+/* workbench brief 1, T2: the app's second group, its panes, set apart by a short rule as in the app's bar */
+#appbar #panes::before { content: ""; align-self: center; width: 1px; height: 18px; background: var(--line); margin-right: 6px; }
 #appbar nav a[aria-current=page] { border-bottom-color: var(--accent); font-weight: 600; }
 #appbar input { margin-left: auto; width: min(360px, 36vw); padding: 4px 8px; }
 #app { display: grid; grid-template-columns: var(--side-w, 320px) 5px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) 26px; height: calc(100% - 36px); }
@@ -122,6 +130,7 @@ h2.sec { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; colo
 #crumbs { display: flex; flex-wrap: wrap; gap: 2px 4px; align-items: center; padding: 8px 14px; border-bottom: 1px solid var(--line); background: var(--panel); flex: none; }
 #crumbs > button { border: 0; background: transparent; padding: 2px 5px; color: var(--accent); }
 #crumbs > button:hover { text-decoration: underline; }
+#crumbs .tools button[aria-pressed=true] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 18%, var(--panel2)); font-weight: 600; }
 #crumbs .sep { color: var(--muted); }
 #crumbs .cur { font-weight: 700; padding: 2px 5px; }
 #crumbs .tools { margin-left: auto; display: flex; gap: 6px; align-items: center; color: var(--muted); font-size: 12px; }
@@ -183,7 +192,7 @@ dl.kv dt { color: var(--muted); } dl.kv dd { margin: 0; overflow-wrap: anywhere;
 .kbd { font: 11px ui-monospace, Consolas, monospace; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 3px; padding: 0 4px; background: var(--panel2); }
 
 /* the map: the whole tree, full screen */
-#map { position: fixed; inset: 0; z-index: 30; background: var(--bg); display: flex; flex-direction: column; }
+#map { position: fixed; inset: 36px 0 0 0; z-index: 30; background: var(--bg); display: flex; flex-direction: column; } /* below #appbar (memo 122) */
 #map[hidden] { display: none; }
 .maptools { display: flex; gap: 8px; align-items: center; padding: 6px 12px; border-bottom: 1px solid var(--line); background: var(--panel); flex: none; }
 .maptools .grow { flex: 1; } .maptools .hint { color: var(--muted); font-size: 12px; }
@@ -231,8 +240,9 @@ dl.kv dt { color: var(--muted); } dl.kv dd { margin: 0; overflow-wrap: anywhere;
 <header id="appbar" aria-label="Freyja">
   <a class="brand" href="/#/home">Freyja</a>
   <nav aria-label="Sections">
-    <a href="/#/home">Home</a><a href="/roadmap/" aria-current="page">Roadmap</a><a href="/#/thread">Thread</a><a href="/#/body">Body</a><a href="/#/library/decisions">Library</a><a href="/#/files">Files</a>
+    <a href="/#/home">Home</a><a href="/roadmap/" aria-current="page">Roadmap</a><a href="/#/thread">Thread</a><a href="/#/body">Body</a><a href="/#/library/decisions">Library</a><a href="/#/files">Files</a><a href="/#/agents">Agents</a><a href="/#/harmonia">Harmonia</a>
   </nav>
+  <div id="panes" role="navigation" aria-label="Workbench"><a href="/#/cad">CAD</a><a href="/#/sim">Sim</a><a href="/#/claude">Claude</a><a href="/#/pickers">Pickers</a><a href="/#/spine">Spine</a></div>
   <input id="appsearch" type="search" placeholder="Search the repo in the app" aria-label="Search the repo in the app" autocomplete="off">
 </header>
 <div id="app">
@@ -265,13 +275,14 @@ dl.kv dt { color: var(--muted); } dl.kv dd { margin: 0; overflow-wrap: anywhere;
 </div>
 <div id="map" hidden aria-label="Map of the whole roadmap">
   <div class="maptools">
-    <strong>Map</strong>
+    <strong id="map-title">Map</strong>
+    <button id="map-whole" aria-pressed="false" title="Swap the map between v1 and the whole project (w)">Whole project</button>
     <button id="map-layout" title="Switch between the radial and the top-down layout">Top-down</button>
     <button id="map-frontier" aria-pressed="false" title="Dim every node that is neither ready nor expandable">Frontier only</button>
     <label class="colourby" for="map-colour">Colour by <select id="map-colour" title="Fill the leaf and stub markers by status (the default) or by a tag namespace; shape always shows the status"></select></label>
     <button id="map-fit" title="Fit the whole map (f)">Fit</button>
     <span class="grow"></span>
-    <span class="hint">wheel zooms · drag pans · click a node to focus it · ↑↓←→ move · p pin · e editor · f fit · Esc closes</span>
+    <span class="hint">wheel zooms · drag pans · click a node to focus it · ↑↓←→ move · p pin · e editor · w whole project · f fit · Esc closes</span>
     <button id="map-close" title="Leave the map (Esc or m)">Close</button>
   </div>
   <div id="map-legend" hidden aria-label="Legend of the chosen tag namespace"></div>

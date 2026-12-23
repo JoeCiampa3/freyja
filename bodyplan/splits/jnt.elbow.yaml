@@ -1,0 +1,14 @@
+# The elbow's hardware (memo 110). No elbow drive is chosen (rm.v1-elbow-actuator-selected, adr-0045). The one split reserves the room the
+# yaw work left for it in the upper arm, so that the upper arm is not scored empty. count is per side.
+schema: split-set/1
+subject: jnt.elbow
+summary: How the elbow's drive divides between the upper arm and the forearm.
+splits:
+  - id: sp.elbow.upper-arm-room
+    status: proposed
+    summary: "An elbow drive not yet chosen, given the room the yaw concepts leave it in the lower upper arm (44 mm across, 71 mm long)."
+    source: memo 82 B-E1 (data/shoulder/yaw_elbow_room.json); no elbow concept exists
+    hosts:
+      seg.upper_arm:
+        - {id: elbow-drive, name: "Elbow drive, not chosen: a reservation of the room memo 82 leaves it", primitive: {type: cylinder, diameter: 44, length: 71}, mass_kg: 0.38, confidence: estimate, source: "memo 82 B-E1 (44 x 71 mm off axis from 100 mm below the SJC); mass at the yaw unit's 3.5 kg/l (memo 86: 373 g in 38 x 94 mm)"}
+      seg.forearm: []

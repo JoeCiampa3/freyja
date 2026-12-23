@@ -8,6 +8,7 @@
 (function () {
   "use strict";
   const TOOLS = [
+    { id: "tests", title: "Tests", note: "Each test file's last outcome from this clone's .fy-cache/, failing files first; the last full run and any trace holes; Run fy test." },
     { id: "trunk-joints", title: "Trunk joints in the sculpt", note: "The trunk joint centres placed in the unmoved sculpt from surface landmarks (record 0040, proposed), the model's chain in the sculpt stance, and today's stack. A ballpark check by eye." },
   ];
   const COL = { skin: 0xd8c2a4, placed: 0xc9a45c, sculpt: 0x2b7bd6, design: 0xe69f00, zero: 0x8c8c88, landmark: 0xd55e00 };
@@ -27,9 +28,50 @@
       h("ul", { class: "tlist" }, TOOLS.map((t) => h("li", null, h("a", { href: "#/tools/" + t.id }, t.title), h("div", { class: "muted small" }, t.note))))));
   }
 
+  /* The Tests page (workbench brief 1, T11): each test file's last outcome as tools/testkit recorded it in .fy-cache/ (/api/ui/tests,
+   * tools/ui/testsview.py, read-only), failing files first; the last `fy test --all`; any trace holes; and the T3 `test` action, which the
+   * app asks about first. .fy-cache/ is gitignored, so the live refresh does not see a run end: the page reads the records again itself. */
+  async function testsPage(main, live, U) {
+    const { h, add, api, section, banner } = U;
+    const body = h("div", { class: "tests-body" });
+    const result = h("p", { class: "tests-result small muted", "aria-live": "polite" });
+    add(main, section("sec-tools", h("h1", null, "Tests"),
+      h("p", { class: "muted small" }, "Each test file's last outcome, as `fy test` recorded it in .fy-cache/ (this clone's records, read-only)."),
+      h("div", { class: "tests-bar" }, h("button", { type: "button", class: "tests-run go", title: "fy test: runs the files whose recorded inputs changed (asks first)",
+        onclick: () => { result.textContent = "fy test started; its lines are in the log pane."; if (U.act) U.act("test", undefined, (run) => {
+          result.textContent = run.error ? "refused: " + run.error : run.stopped ? "fy test stopped." : "fy test exited " + run.code + "; the records below are read again.";
+          if (live()) draw(); }); } }, "Run fy test…"), result),
+      body));
+    const num = (x) => (typeof x === "number" ? x.toFixed(1) : "–");
+    async function draw() {
+      const res = await api("/api/ui/tests");
+      if (!live()) return;
+      if (!res.ok || !res.body) { body.replaceChildren(banner("The records did not load: " + ((res.body && res.body.error) || res.status))); return; }
+      const d = res.body, T = d.totals;
+      body.replaceChildren();
+      if (!d.exists || !T) { add(body, banner(d.message)); return; }
+      const bad = T.failed + T.error;
+      add(body,
+        h("p", { class: "tests-summary" }, T.files + " files, " + T.tests + " tests: " + T.passed + " passed, " + bad + " failed, " + T.skipped + " skipped, " + T.xfailed + " xfailed"
+          + (T.xpassed ? ", " + T.xpassed + " xpassed" : "") + (T.untraceable ? "; " + T.untraceable + " file" + (T.untraceable === 1 ? "" : "s") + " the tracer cannot follow (rerun every time)" : "")
+          + ". Recorded " + new Date(d.written_s * 1000).toLocaleString() + "."),
+        h("p", { class: "tests-last small" }, d.last_all ? "Last fy test --all at " + d.last_all.head + ": " + d.last_all.tests + " tests, " + d.last_all.failed + " failed."
+          + (d.last_all.is_head === false ? " That commit is not this checkout's HEAD (another branch, or an older commit)." : "") : "No fy test --all recorded in this clone."),
+        d.holes.length ? h("div", { class: "tests-holes banner" }, h("b", null, "Trace holes from the last full run"), h("pre", null, d.holes.join("\n") + (d.holes_more ? "\n… " + d.holes_more + " more lines" : ""))) : null,
+        h("table", { class: "tests-table grid small" },
+          h("thead", null, h("tr", null, ["file", "passed", "failed", "skipped", "wall s", "note"].map((x) => h("th", null, x)))),
+          h("tbody", null, d.files.map((f) => h("tr", { class: f.counts.failed + f.counts.error ? "tests-bad" : f.untraceable.length ? "tests-untraced" : "" },
+            h("td", { class: "mono" }, f.file), h("td", { class: "num" }, String(f.counts.passed)), h("td", { class: "num" }, String(f.counts.failed + f.counts.error)),
+            h("td", { class: "num" }, String(f.counts.skipped)), h("td", { class: "num" }, num(f.wall)),
+            h("td", { class: "small muted" }, f.untraceable.length ? "untraceable: " + f.untraceable.join("; ") : f.children.length ? "admitted: " + f.children.join(", ") : ""))))));
+    }
+    await draw();
+  }
+
   async function render(main, r, live, U) {
     const { h, add, api, section, banner } = U;
     if (!r.tool) { listPage(main, U); return; }
+    if (r.tool === "tests") return testsPage(main, live, U);
     if (r.tool !== "trunk-joints") { add(main, section("sec-tools", banner("No such tool: " + r.tool))); return; }
     const res = await api("/api/ui/tools/trunk-joints");
     if (!live()) return;

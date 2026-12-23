@@ -22,6 +22,7 @@ The sheet-to-model pipeline, load simulations, body envelope, system model and C
 
 - [roadmap/STATUS.md](roadmap/STATUS.md): counts and what is workable now. `python tools/fy roadmap serve` opens the local viewer.
 - [docs/memos/](docs/memos/): numbered checkpoint reports. The highest number is the latest.
+- [docs/levers.md](docs/levers.md): the constraints that could be relaxed when parts don't fit, what each buys and costs, and what v1 has given up so far.
 - [sim/runs/ENVELOPE.md](sim/runs/ENVELOPE.md): worst-case load per joint, with what it does not cover.
 
 ## Method
@@ -45,7 +46,7 @@ Ariadne is the pipeline that keeps one set of authoritative numbers and derives 
 | `params/` | generated parameter snapshot |
 | `checks/` | executable model, run and thread checks; waivers |
 | `thread/` | system model: authored records, stamps, generated dossiers |
-| `roadmap/` | v1 roadmap: one file per node, generated status |
+| `roadmap/` | the roadmap: v1 inside the whole project, one file per node, generated status |
 | `cad/` | Fusion bridge: add-in, bindings, sidecars, exports |
 | `data/` | gait dataset metadata, body mesh, body-envelope results, reference literature |
 | `analysis/` | scripts that produce numbers, and read-only diagnostics |

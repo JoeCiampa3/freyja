@@ -1,0 +1,12 @@
+# Memo 110: the first foot fit-out. Its structure concept is not described yet, so it carries only the allowances; the
+# memo lists this among the things that make a segment look roomier than it is.
+schema: fitout/1
+id: fo.foot.bare-a
+segment: seg.foot
+status: proposed
+summary: Foot with no structure concept described yet; it can host every seeded split that involves it. The passive toe and inversion hinges and their springs are not described yet.
+source: memo 110 (Harmonia on every segment)
+answers: null
+supports:
+  jnt.ankle: [sp.ankle.ro60-stack-4, sp.ankle.ro60-stack-3]
+tenants: []

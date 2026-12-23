@@ -253,6 +253,44 @@ def test_g_c4_current_briefs_their_hashes_and_citing_memos(lib):
 
 # ---- the pages
 
+WIDE = r"""
+await go("#/library/decision/adr-0025", 400);
+const box = (s) => { const e = $(s); return e ? e.getBoundingClientRect() : null; };
+const toc = box(".sec-library .libsplit > .libtoc"), main = box(".sec-library .libmain"), side = box(".sec-library .libsplit > aside"), md = box(".sec-library .libmain .md");
+const heads = $$(".sec-library .libmain .md h2, .sec-library .libmain .md h3").length;
+// 120 characters of the text's own font and size, measured inside .md: what its max-width allows when nothing narrower holds it
+const probe = document.createElement("span"); probe.style.cssText = "position:absolute;visibility:hidden;width:120ch";
+$(".sec-library .libmain .md").appendChild(probe); const ch120 = probe.getBoundingClientRect().width; probe.remove();
+extra.r = { toc: toc && toc.width, tocLinks: $$(".sec-library .libtoc a").length, heads, main: main && main.width, side: side && side.width, md: md && md.width,
+  order: !!(toc && main && side && toc.right <= main.left && main.right <= side.left), font: getComputedStyle($(".sec-library .libmain .md")).fontSize,
+  split: box(".sec-library .libsplit").width, ch120 };
+const link = $$(".sec-library .libtoc a").find((a) => a.textContent === "Decision");
+if (link) { click(link); await sleep(100); extra.r.jumped = Math.abs($$(".sec-library .libmain .md h2").find((x) => x.textContent.startsWith("Decision")).getBoundingClientRect().top) < 120; }
+"""
+
+
+def test_an_open_record_fills_a_wide_screen(tmp_path):
+    """Memo 122 (Joe's edit list: an opened file used 60 % of his 2560 px screen). From 1800 px a record gets a contents column on the left, a
+    wider reading measure (120 characters at 16 px) and a wider cited-by column; below that the page is as before. The measure is checked in
+    characters as well as pixels: the pixel bound passed in the cloud (wider fallback font) and failed on Joe's PC (Segoe UI)."""
+    app = app_for(REPO)
+    targets = ["/api/ui/index", "/api/thread/status", "/api/library/decision/adr-0025"]
+    (tmp_path / "w").mkdir(); (tmp_path / "n").mkdir()
+    wide = app_page(tmp_path / "w", app, targets, WIDE, start="#/library/briefs", size=(2560, 1440))
+    assert wide["fails"] == [], wide["fails"]
+    w = wide["r"]
+    assert w["split"] > 2400 and w["order"], w                      # not capped at 1500 px; contents | record | cited by
+    assert w["tocLinks"] == w["heads"] >= 3 and w["jumped"], w     # a link per heading, and a click scrolls to it
+    # the text is 120 characters wide at 16 px, not cut short by its grid column (whose ch is the 14 px layout font's: 125ch of that was
+    # 943 px against 1035 px in Segoe UI). 1 px: Chromium lays out in 1/64 px units, so equal widths can differ by a rounding step.
+    assert abs(w["md"] - w["ch120"]) < 1, w
+    assert w["font"] == "16px" and w["md"] > 1000 and w["side"] > 500, w
+    narrow = app_page(tmp_path / "n", app, targets, WIDE, start="#/library/briefs", size=(1400, 900))
+    n = narrow["r"]
+    assert n["toc"] is None or n["toc"] == 0, n                    # hidden below 1800 px
+    assert n["font"] == "15px" and n["md"] < 800, n
+
+
 def test_the_library_pages(tmp_path):
     app = app_for(REPO)
     targets = ["/api/ui/index", "/api/thread/status", "/api/library/decisions", "/api/library/decision/adr-0025", "/api/library/decision/adr-0045",

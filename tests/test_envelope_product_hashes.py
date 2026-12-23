@@ -10,7 +10,7 @@ What each family is compared with:
 - a ledger (`<segment>.yaml`) and its sections table (`<segment>_sections.csv`): the ledger's own `inputs_sha256_12` field, which every
   other product is held to;
 - a worked-example output (`.out`, "segment <name> (inputs X)"): that segment's ledger;
-- a free ledger (`free/<segment>.yaml`, `corridor/free/<segment>.yaml`): its own hash is `occupancy.inputs_hash` of the segment's ledger
+- a free ledger (`free/<segment>.yaml`; `corridor/free/<segment>.yaml` until memo 116): its own hash is `occupancy.inputs_hash` of the segment's ledger
   hash, the registry it was run with (and the mesh and pose files that registry names), the required margin and the union, recomputed here
   from the tracked ledger and registry;
 - the gates products (`trunk_bodies.json`, `arm_bodies.json`: `fy envelope gates`' hash over the mesh, the snapshot and the ANSUR ratios;
@@ -95,7 +95,7 @@ def ledger_hashes(root, files):
 def gates_hash(root):
     """`fy envelope gates`' inputs hash (gates.py): the mesh, the snapshot, the ANSUR ratios and the trunk's SJC."""
     inp = trial.load_inputs(Path(root), Path(root) / MESH)
-    return trial.inputs_hash(inp, {"knee": "chords", "voxel": trial.VOXEL_MM, "trunk": True, "hip": "section", "sjc_mm": [round(v, 6) for v in inp.sheet.sjc_mm]})
+    return trial.inputs_hash(inp, {"knee": "chords", "voxel": trial.VOXEL_MM, "trunk": True, "hip": "section", "hip_ap_mm": 21.0, "sjc_mm": [round(v, 6) for v in inp.sheet.sjc_mm]})   # adr-0048 D1
 
 
 def trunk_registration_hash(root):
@@ -119,7 +119,7 @@ def trunk_joints_hash(root):
     h.update(np.round(inp.V, 4).tobytes())
     h.update(json.dumps(masses.load_dumas_table1(root), sort_keys=True).encode())
     h.update(json.dumps({k: snap[k] for k in sorted(snap)}, sort_keys=True, default=str).encode())
-    h.update(json.dumps({"n": mc["n"], "seed": mc["seed"], "L": trunk_joints.model_lengths(offsets.load_model(root / MODEL))}, sort_keys=True).encode())
+    h.update(json.dumps({"n": mc["n"], "seed": mc["seed"], "L": trunk_joints.model_lengths(offsets.load_model(root / MODEL)), "hip_ap_mm": 21.0}, sort_keys=True).encode())   # adr-0048 D1
     return h.hexdigest()[:12]
 
 
@@ -293,10 +293,10 @@ def test_mutation_a_sections_table_from_another_build_is_named(copy):
 
 def test_mutation_a_registry_edit_or_a_changed_margin_makes_a_free_ledger_stale(copy):
     root, files = copy
-    rec = recorded(root, f"{SCOPE}corridor/free/thorax.yaml")
-    edit(root, f"{SCOPE}corridor/free/thorax.yaml", "required_skin_margin_mm: 5.0", "required_skin_margin_mm: 6.0")
+    rec = recorded(root, f"{SCOPE}free/thigh_R.yaml")  # was corridor/free/thorax.yaml, retired with the corridor (memo 116)
+    edit(root, f"{SCOPE}free/thigh_R.yaml", "required_skin_margin_mm: 0.0", "required_skin_margin_mm: 1.0")
     _, problems = check(root, files)
-    assert len(problems) == 2 and all(p.startswith(f"{SCOPE}corridor/free/thorax.yaml: records inputs {rec}, but") for p in problems), problems
+    assert len(problems) == 2 and all(p.startswith(f"{SCOPE}free/thigh_R.yaml: records inputs {rec}, but") for p in problems), problems
 
 
 def test_mutation_a_changed_snapshot_makes_the_gates_products_stale(copy):

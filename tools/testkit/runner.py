@@ -1,7 +1,8 @@
 """
 The suite runner behind `fy test` and `fy state` (test economy brief 1, T5 to T7): each test file runs in a process of its own, traced
 (tools/testkit/trace.py), at most `workers()` at a time, longest first by its last recorded wall time; each file that ran whole leaves a record
-in .fy-cache/deps.json (tools/testkit/deps.py).
+in .fy-cache/deps.json (tools/testkit/deps.py), kept from the moment that file finishes (deps.finished), so a run stopped midway is resumed by
+the next one. A process that ends without a report (killed, or out of memory) is an error and leaves its file no record.
 
     changed   select the files whose record does not hold on this tree and run only those (the default of `fy test`)
     all       run every file fresh, ignore every record and rewrite them all; report a TRACE HOLE where a test that a record that held
@@ -12,6 +13,9 @@ A file's record is replaced only when the file ran whole: nothing narrowed by -k
 stopped early by -x or --maxfail. FY_NO_TRACE=1 runs the files untraced and writes no records, to measure the tracer's cost (G-B6).
 
 Each file's process writes its pytest output to .fy-cache/run/; a file that fails has its output printed after the run.
+
+With FY_SHARE_DIR set (tools/testkit/share.py, memo 111), `changed` first adopts any shared record that holds on this tree for a file its own
+records would run, and the shared attestations that hold; after any recorded run it publishes its passing records and its attestations there.
 """
 from __future__ import annotations
 
@@ -25,7 +29,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from . import CACHE_DIR, _read, _write, say as console_say, tree_key, workers
-from . import deps
+from . import deps, share
 from .attest import ALL_ENV
 from .trace import ENV as TRACE_ENV, SHIM
 
@@ -63,6 +67,11 @@ def order(files, records) -> list:
     return sorted(files, key=lambda f: (-float((records.get(f) or {}).get("wall", float("inf"))), f))
 
 
+def with_hints(records, hints) -> dict:
+    """The records to order by: this clone's own, and for a file it has none of, the wall time of a shared record (share.walls; memo 114)."""
+    return {**(hints or {}), **records}
+
+
 def _slug(rel: str) -> str:
     return rel.replace("/", "__")
 
@@ -75,11 +84,16 @@ class FileRun:
     wall: float = 0.0
     exitstatus: int = 0
     complete: bool = False
+    died: bool = False  # its process ended without writing its outcomes, or with another status than it wrote: killed, or crashed
     log: Path | None = None
 
     @property
     def failed(self) -> bool:
-        return any(o in deps.FAILED for o in self.outcomes.values()) or self.exitstatus not in (0, 1, 5)
+        return self.lost or any(o in deps.FAILED for o in self.outcomes.values())
+
+    @property
+    def lost(self) -> bool:
+        return self.died or self.exitstatus not in (0, 1, 5)
 
 
 @dataclass
@@ -92,6 +106,8 @@ class Result:
     prior: dict = field(default_factory=dict)      # --all: rel -> the reads of a record that held before the run
     prior_passed: dict = field(default_factory=dict)  # --all: rel -> the node ids that record had as passed (memo 99b, F2)
     untraceable: list = field(default_factory=list)
+    adopted: list = field(default_factory=list)    # rel: reused through a shared record (share.py)
+    adopted_attestations: list = field(default_factory=list)  # outputs whose shared attestation was adopted
     wall: float = 0.0
     recorded: bool = True
 
@@ -101,7 +117,7 @@ class Result:
         for fr in self.ran.values():
             for k, v in counts(fr.outcomes).items():
                 c[k] += v
-            if fr.exitstatus not in (0, 1, 5) and not any(o in deps.FAILED for o in fr.outcomes.values()):
+            if fr.lost and not any(o in deps.FAILED for o in fr.outcomes.values()):
                 c["error"] += 1  # a process that died without reporting a failure
         return c
 
@@ -120,8 +136,9 @@ class Result:
 
 
 class Runner:
-    def __init__(self, root, say=None, jobs=None):
+    def __init__(self, root, say=None, jobs=None, share_dir=None):
         self.root = Path(root).resolve()
+        self.share = Path(share_dir) if share_dir else share.from_env()  # None: nothing is shared
         self.say = say or console_say  # an escaping print: a console that cannot encode the log does not lose the report (T2)
         self.jobs = jobs or workers()
         self.cache = self.root / CACHE_DIR
@@ -144,6 +161,7 @@ class Runner:
         else:
             env.pop(TRACE_ENV, None)
         env[RESULT_ENV] = str(result)
+        env.pop(share.ENV, None)  # the runner shares records; a test's own runner (test_testkit, test_state) must not reach the real folder
         if self.mode == "all":
             env[ALL_ENV] = "1"  # the rebuild tests build fresh, whatever their attestations say (T12)
         else:
@@ -158,19 +176,35 @@ class Runner:
         out.close()
         fr = FileRun(rel=rel, wall=time.monotonic() - t0, exitstatus=proc.returncode, log=log)
         data = _read_json(result)
+        # The status alone does not tell: taskkill ends a process with 1, pytest's own status for failed tests (memo 119 finding 3).
+        fr.died = not data or data.get("exitstatus") != proc.returncode
         if data:
             fr.outcomes, fr.seconds = data.get("outcomes", {}), float(data.get("seconds", 0.0))
-            fr.complete = not data.get("stopped") and not data.get("narrowed") and data.get("exitstatus") in (0, 1, 5)
+            fr.complete = not fr.died and not data.get("stopped") and not data.get("narrowed") and data.get("exitstatus") in (0, 1, 5)
         if keep and fr.complete and self.trace:
             raw = deps.collect(trace_dir)
             ctx["records"][rel] = deps.record(self.root, raw, rel, ctx["hasher"], ctx["base"], ctx["env"], fr.outcomes, fr.seconds, fr.wall)
+            deps.finished(self.root, rel, ctx["records"][rel])
+            self._publish(rel, ctx["records"][rel])
+        elif keep and fr.lost and self.trace:  # an earlier pass must not stand for a file that did not finish
+            ctx["records"].pop(rel, None)
+            deps.finished(self.root, rel, None)
         shutil.rmtree(trace_dir, ignore_errors=True)
         return fr
+
+    def _publish(self, rel, rec):
+        """Share one record as its file finishes: another session reuses it, and so does this one after its container is replaced."""
+        if self.share:
+            try:
+                share.publish_record(self.share, rel, rec)
+            except OSError:
+                pass  # the run's end publishes again and says why it fails
 
     def _run(self, files, args, records, keep):
         hasher = deps.Hasher(self.root)
         ctx = {"records": records, "hasher": hasher, "base": deps.base_key(self.root, hasher), "env": deps.env_key()}
-        queue, running, done = order(files, records), {}, {}
+        hints = share.walls(self.share, [f for f in files if f not in records]) if self.share else {}
+        queue, running, done = order(files, with_hints(records, hints)), {}, {}
         try:
             while queue or running:
                 while queue and len(running) < self.jobs:
@@ -181,7 +215,10 @@ class Runner:
                     fr = self._finish(rel, *running.pop(rel), keep, ctx)
                     done[rel] = fr
                     c = counts(fr.outcomes)
-                    parts = [f"{c[k]} {k}" for k in COUNTED if c[k]] or ["no tests"]
+                    parts = [f"{c[k]} {k}" for k in COUNTED if c[k]]
+                    if fr.lost:
+                        parts.append(f"ended without a report (exit {fr.exitstatus})")
+                    parts = parts or ["no tests"]
                     self.say(f"{'FAIL' if fr.failed else 'ok':4} {rel}  {', '.join(parts)}  ({fr.wall:.1f} s)")
         except KeyboardInterrupt:
             for proc, out, *_ in running.values():
@@ -200,12 +237,23 @@ class Runner:
         args = list(args)
         keep = not narrowed(args)
         res = Result(mode=mode, recorded=keep and self.trace)
+        self.cache.mkdir(exist_ok=True)  # every run's processes find it there: a fresh clone's first selection must see what a record probed
+        shallow = subprocess.run(["git", "rev-parse", "--is-shallow-repository"], cwd=self.root, capture_output=True, text=True).stdout.strip()
+        if shallow == "true":
+            self.say("testkit: this clone is shallow: tests that read the history (a memo's first commit) differ in one; "
+                     "`git fetch --unshallow` once (memo 111)")
+        if self.share and not self.share.parent.is_dir():
+            self.say(f"testkit: not shared: {self.share.parent} does not exist ({share.ENV})")
+            self.share = None
         records = deps.load(self.root)
         everything = suite_files(self.root)
         if mode == "subset":
             todo = list(files or [])
             res.selected = {f: "named by the subset" for f in todo}
         elif mode == "all":
+            # trace-holes.txt describes the latest --all only: removed as one starts, written again only if it finds a hole (memo 99b
+            # finding 1 and decision 2, memo 116).
+            (self.cache / HOLES_FILE).unlink(missing_ok=True)
             todo = everything
             tree = deps.Tree(self.root)
             held = {f for f in everything if deps.reason(f, records.get(f), tree) is None}
@@ -216,12 +264,27 @@ class Runner:
             res.prior_passed = {f: {n for n, o in records[f].get("outcomes", {}).items() if o == "passed"} for f in held}
             res.selected = {f: "--all" for f in todo}
         else:
-            res.selected = deps.select(self.root, everything, records)
+            tree = deps.Tree(self.root)
+            res.selected = deps.select(self.root, everything, records, tree)
+            if self.share and keep and self.trace:
+                # attestations first: a test file's record keys the attestation files it read, so they must be in place before it is checked
+                res.adopted_attestations = share.adopt_attestations(self.root, self.share) if res.selected else []
+                for f in sorted(res.selected):
+                    rec = share.adopt(self.share, f, tree)
+                    if rec is not None:
+                        records[f] = rec
+                        res.adopted.append(f)
+                        del res.selected[f]
+                tree.hasher.save()
             todo = [f for f in everything if f in res.selected]
             for f in everything:
                 if f not in res.selected:
                     res.reused[f] = records[f]
         if mode == "changed":
+            if self.share and keep and self.trace:
+                n_att = len(res.adopted_attestations)
+                self.say(f"testkit: {len(res.adopted)} files adopted from the shared records ({share.ENV}, {share.tag()}); "
+                         f"{n_att} attestations adopted")
             for f in todo:
                 self.say(f"run   {f}: {res.selected[f]}")
             n_tests = sum(len(r.get("outcomes", {})) for r in res.reused.values())
@@ -245,6 +308,12 @@ class Runner:
             for f in [f for f in records if f not in everything]:
                 del records[f]
             deps.save(self.root, records)
+            if self.share:
+                try:
+                    share.publish_records(self.share, records)
+                    share.publish_attestations(self.root, self.share)
+                except OSError as e:  # the shared folder is a convenience: losing it never fails a run
+                    self.say(f"testkit: publishing to {self.share} failed: {e}")
         res.untraceable = sorted(f for f, r in records.items() if r.get("untraceable"))
         res.wall = time.monotonic() - t0
         if mode == "all" and keep and self.trace:
@@ -281,6 +350,8 @@ class Runner:
             for nodeid, o in sorted(fr.outcomes.items()):
                 if o in deps.FAILED:
                     self.say(f"FAILED {nodeid}")
+            if fr.lost:
+                self.say(f"FAILED {fr.rel}: its process ended without a report (exit {fr.exitstatus})")
         c, r = res.run_counts, res.reused_counts
         parts = [f"{c[k]} {k}" for k in COUNTED if c[k]] or ["nothing run"]
         reused = f"; reused {sum(r.values())} tests in {len(res.reused)} files" if res.reused else ""

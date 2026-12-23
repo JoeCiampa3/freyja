@@ -51,11 +51,12 @@ def test_each_fit_is_ordinary_least_squares_on_the_bilateral_mean(axis, col):
 def test_the_dumas_candidate_is_the_source_landmark_from_the_asis_midpoint_times_k():
     res = ap.compute(EXTRACT)
     k = res["k_pelvis"]
-    assert k == pytest.approx(1.05439, abs=5e-5)                                         # adr-0040 D6
+    assert k == pytest.approx(1.05112, abs=5e-5)                                         # adr-0040 D6, re-closed at the abdomen tilt 3.4 (record 0048 D3; memo 113b); 1.05274 at 11.9 (memo 104b); 1.05439 before
     d = res["candidates"]["dumas_scaled"]
     assert d["ap_mm"] == pytest.approx((54 - 87) * k, abs=1e-9)                            # Dumas 2007 Table 1: HJC x 54, RASIS x 87 (ISB, mm)
     assert d["vertical_mm"] == pytest.approx((-93 + 13) * k, abs=1e-9)                     # HJC y -93, RASIS y -13: the ASIS-PSIS plane is Dumas's transverse plane, as Hara's is
-    assert res["candidates"]["model"]["ap_mm"] == pytest.approx(d["ap_mm"], abs=0.01)      # the model carries the Dumas AP and vertical (adr-0039 D1)
+    assert res["candidates"]["model"]["ap_mm"] == pytest.approx(res["fits"]["ap"]["at_design_stature_mm"], abs=0.01)   # the model carries Hara's AP at 1700 mm, -48.26 (adr-0047 D1; was the Dumas -34.795 of adr-0039 D1, -13.465)
+    assert res["candidates"]["model"]["vertical_mm"] == pytest.approx(d["vertical_mm"], abs=0.01)                       # and still the Dumas vertical (adr-0039 D1; adr-0047 moves only the AP)
 
 
 def test_the_numbers_memo_97_quotes():
@@ -63,9 +64,9 @@ def test_the_numbers_memo_97_quotes():
     f, d = res["fits"], res["candidates"]["dumas_scaled"]
     assert round(f["ap"]["at_design_stature_mm"], 1) == -48.3 and round(f["ap"]["residual_sd_mm"], 2) == 5.60
     assert round(f["vertical"]["at_design_stature_mm"], 1) == -80.1 and round(f["vertical"]["residual_sd_mm"], 2) == 5.23
-    assert round(d["ap_minus_regression_mm"], 1) == 13.5 and round(d["ap_z_residual_sd"], 2) == 2.40
-    assert round(d["vertical_minus_regression_mm"], 1) == -4.2
-    assert round(res["ljc_shift_if_hara_ap_mm"], 1) == 13.5 < ap.MEMO95_LJC_THRESHOLD_MM
+    assert round(d["ap_minus_regression_mm"], 1) == 13.6 and round(d["ap_z_residual_sd"], 2) == 2.42     # 13.5 / 2.41 at k 1.052736 (memo 104b); 2.40 at k 1.05439; 13.573 / 2.423 at k 1.051120 (memo 113b)
+    assert round(d["vertical_minus_regression_mm"], 1) == -3.9                            # -4.202 at k 1.05439; -80 k = -84.219 at k 1.052736 (memo 104b): -4.070; -84.090 at k 1.051120 (memo 113b): -3.940
+    assert round(res["ljc_shift_if_hara_ap_mm"], 1) == 13.6 < ap.MEMO95_LJC_THRESHOLD_MM     # 13.5 at k 1.052736 (memo 104b); 13.573 at k 1.051120 (memo 113b)
 
 
 def test_the_pelvic_depth_comparison_is_reported_with_its_definition_caveat():

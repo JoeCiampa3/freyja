@@ -1,0 +1,535 @@
+{
+  "schema": "dg-006-targets/1",
+  "note": "Design targets and sourced constants, entered by hand from the pinned design doc (inputs/spine-design-doc.md, per-level table) and from package/sources/*.md. Every entry carries its source or a [design] tag. Angles in degrees.",
+  "note_r2": "Copied from experiments/dg-005-spine-column/package/data/targets.json (round 1); every block except r2 is round 1's, with its source paths relative to round 1's package. Block r2 holds the constants added for dg-006's column solver (scripts/column.py, scripts/reversal.py); material and hardware values there marked [placeholder until sourced] are to be replaced from source files.",
+  "ranges": {
+    "source": "inputs/spine-design-doc.md, 'Per-level motion' table: thoracic bend Morita 2013 (PMC3940794 Table 1, confirmed in sources/anatomy-prior-art.md topic 2), side bend Fujimori 2014 (confirmed from the abstract), twist Fujimori 2012 (not re-read here); lumbar Widmer 2019 with Pearcy 1984 as the low end of twist (not re-read here: Springer unreachable).",
+    "fe_total": {
+      "T7/8": 1.9,
+      "T8/9": 2.7,
+      "T9/10": 3.3,
+      "T10/11": 3.6,
+      "T11/12": 3.8,
+      "T12/L1": 4.2,
+      "L1/2": 9.9,
+      "L2/3": 11.5,
+      "L3/4": 12.2,
+      "L4/5": 14.7,
+      "L5/S1": 14.3
+    },
+    "lb_each_way": {
+      "T7/8": 1.7,
+      "T8/9": 1.3,
+      "T9/10": 1.6,
+      "T10/11": 1.8,
+      "T11/12": 2.3,
+      "T12/L1": 2.2,
+      "L1/2": 5.2,
+      "L2/3": 5.7,
+      "L3/4": 5.7,
+      "L4/5": 4.3,
+      "L5/S1": 2.6
+    },
+    "ar_each_way": {
+      "T7/8": 2.3,
+      "T8/9": 2.5,
+      "T9/10": 2.7,
+      "T10/11": 2.6,
+      "T11/12": 1.3,
+      "T12/L1": 0.5,
+      "L1/2": [
+        1.0,
+        2.3
+      ],
+      "L2/3": [
+        1.0,
+        2.2
+      ],
+      "L3/4": [
+        1.5,
+        2.2
+      ],
+      "L4/5": [
+        1.5,
+        2.6
+      ],
+      "L5/S1": [
+        1.0,
+        2.8
+      ]
+    }
+  },
+  "flexion_share_of_fe": {
+    "note": "Share of each level's flexion-plus-extension total that is flexion from the standing posture.",
+    "lumbar": {
+      "L1/2": 0.615,
+      "L2/3": 0.769,
+      "L3/4": 0.923,
+      "L4/5": 0.867,
+      "L5/S1": 0.643
+    },
+    "lumbar_source": "unsourced: Pearcy, Portek and Shepherd 1984 flexion/extension 8/5, 10/3, 12/1, 13/2, 9/5 deg as usually quoted through Bogduk; not found in an open source (sources/anatomy-prior-art.md topic 1). Ratios only are used, applied to the doc's totals.",
+    "junction": 0.6,
+    "junction_source": "[design] 60/40. Brackets: Wilke 2017 in vitro T7/8 2.8/2.8 (50/50); Coogan 2016 in vitro T12/L1 4.5/1.6 (74/26) (sources/anatomy-prior-art.md topic 1)."
+  },
+  "loads": {
+    "source": "inputs/0049-spine-load-basis.md D3 and inputs/spine_articulation.json (PR 120 at 9763a195)",
+    "flexion_nm": 142.7,
+    "flexion_hold_payload_nm": 125.0,
+    "extension_hold_nm": 54.3,
+    "extension_move_nm": 66.3,
+    "side_bend_nm": 65.6,
+    "twist_nm": 16.9,
+    "tl_flexion_hold_nm": 87.8,
+    "mass_above_lsj_kg": 29.315,
+    "model_masses_kg": {
+      "abdomen": 2.665,
+      "thorax": 17.095,
+      "head_and_neck": 4.355,
+      "arm_each": 2.6
+    },
+    "model_masses_source": "sim/models/freyja.xml inertial masses (generated from the sheet); abdomen centre of mass 0.0528 m above the lumbosacral joint, thoracolumbar joint 0.1272 m above it",
+    "abdomen_com_above_lsj_m": 0.0528,
+    "tj_above_lsj_m": 0.1272,
+    "payload_kg_per_hand": 1.0
+  },
+  "heights_mm": {
+    "source": "data/skeleton/spine_column.json: the y boundary between neighbouring vertebrae (memo 115's column on the current fit); model joints ljc 978.83, tjc 1105.78",
+    "T7/8": 1286.6,
+    "T8/9": 1261.6,
+    "T9/10": 1236.1,
+    "T10/11": 1209.5,
+    "T11/12": 1181.5,
+    "T12/L1": 1150.0,
+    "L1/2": 1116.9,
+    "L2/3": 1084.1,
+    "L3/4": 1049.2,
+    "L4/5": 1013.5,
+    "L5/S1": 978.2,
+    "ljc": 978.83,
+    "tjc": 1105.78
+  },
+  "elastomer": {
+    "source": "Gallagher Corp polyurethane design guide (sources/materials-hardware.md topics 1 and 2): Young's modulus and maximum compressive strain by hardness; 'approximations' per the supplier",
+    "cast_pu": {
+      "60A": {
+        "e0_mpa": 5.2,
+        "static": 0.15,
+        "dyn_032hz": 0.25,
+        "dyn_016hz": 0.35
+      },
+      "80A": {
+        "e0_mpa": 27.6,
+        "static": 0.15,
+        "dyn_032hz": 0.2,
+        "dyn_016hz": 0.35
+      },
+      "90A": {
+        "e0_mpa": 35.2,
+        "static": 0.1,
+        "dyn_032hz": 0.15,
+        "dyn_016hz": 0.2
+      },
+      "95A": {
+        "e0_mpa": 69.0,
+        "static": 0.1,
+        "dyn_032hz": 0.1,
+        "dyn_016hz": 0.2
+      }
+    },
+    "note_60a": "The guide lists 5.2 MPa at 55A and at 65A; 5.2 is used for 60A. Its 90A row at 0.16 Hz was not extracted; 0.20 is the 95A value, used as the lower bound.",
+    "k_shape": 0.6,
+    "k_shape_source": "unsourced: Lindley's compressibility coefficient, about 0.57 to 0.73 for 50 to 60 IRHD, recalled, not found online. Ec = E0 (1 + 2 k S^2) is Gent and Lindley 1959 as quoted in Orfeo et al. 2023 (sources topic 2).",
+    "tilt_coeff": 0.667,
+    "tilt_coeff_source": "Gent and Meinecke 1970 as quoted by Muhr 2017: Eb = E0 (1 + 2 S^2 / 3); Stanton 1990 quotes 0.5 instead of 0.667 (sources topic 2)"
+  },
+  "cable": {
+    "steel_7x19": {
+      "e_rope_gpa": 47.5,
+      "mbl_kn": {
+        "2.0": 2.08,
+        "2.5": 3.26,
+        "3.0": 4.69
+      },
+      "min_bend_dia_per_d": 25,
+      "source": "s3i.co.uk 7x19 table and wire-rope technical page (sources topic 3)"
+    },
+    "steel_7x7": {
+      "e_rope_gpa": 57.3,
+      "mbl_kn": {
+        "1.5": 1.26,
+        "2.0": 2.24,
+        "2.5": 3.49,
+        "3.0": 5.03
+      },
+      "min_bend_dia_per_d": 40,
+      "source": "s3i 7x7 data sheet (sources topic 3)"
+    },
+    "vectran_12strand": {
+      "mbl_kn": {
+        "2.5": 6.7,
+        "2.8": 10.0,
+        "3.0": 12.5
+      },
+      "ea_kn_3mm": 200.0,
+      "source": "Ravenox Vectran 12-strand sheet for strength (sources topic 4); EA 200 kN for 3 mm is unsourced (fibre 65 to 75 GPa, braid 30 to 50 % of it)"
+    },
+    "mbl_4mm_7x19_kn": 8.34,
+    "mbl_4mm_source": "computed: 4.69 kN x (4/3)^2; no 4 mm row was read"
+  },
+  "friction": {
+    "steel_on_ptfe": [
+      0.05,
+      0.2
+    ],
+    "ptfe_on_steel_pin": [
+      0.06,
+      0.1
+    ],
+    "steel_on_steel_greased": 0.16,
+    "steel_on_steel_dry": 0.42,
+    "pom": 0.2,
+    "source": "sources/materials-hardware.md topic 5 (Misumi table; Bi and Mueller 2019; Curbell acetal sheet)",
+    "design_liner_mu": 0.1,
+    "design_liner_mu_note": "[design] PTFE-lined exit, upper end of the pin-on-plate range",
+    "design_pivot_mu": 0.1,
+    "design_pivot_mu_note": "[design] greased or lined ball in cup; liner friction not sourced (0.03 to 0.15 recalled)"
+  },
+  "print": {
+    "source": "sources/materials-hardware.md topic 8 (Polymaker and Fiberon data sheets)",
+    "petg": {
+      "e_xy_mpa": 1472,
+      "e_z_mpa": 1087,
+      "uts_xy_mpa": 31.9,
+      "uts_z_mpa": 13.4
+    },
+    "pa12_cf10": {
+      "e_xy_mpa": 3311,
+      "e_z_mpa": 1807,
+      "uts_xy_mpa": 77.4,
+      "uts_z_mpa": 52.2
+    },
+    "sustained_fraction": 0.25,
+    "sustained_fraction_note": "unsourced: hold sustained stress to 20 to 30 % of short-term strength; no creep data found",
+    "density_g_cm3": 1.25
+  },
+  "hardware": {
+    "source": "sources/materials-hardware.md topics 6, 7 and 9",
+    "ujoint_huco_t13": {
+      "od_mm": 13,
+      "bore_mm": 6,
+      "length_mm": 34,
+      "static_break_nm": 65,
+      "max_angle_deg": 40
+    },
+    "ujoint_huco_h16": {
+      "od_mm": 16,
+      "bore_mm": 8,
+      "length_mm": 34,
+      "static_break_nm": 40,
+      "max_angle_deg": 45
+    },
+    "ujoint_backlash_deg": [
+      0.5,
+      1.0
+    ],
+    "ujoint_backlash_note": "unsourced: pin-and-block joint, new",
+    "ge12e": {
+      "bore_mm": 12,
+      "od_mm": 22,
+      "ball_mm": 18,
+      "tilt_deg": 11,
+      "c0_kn": 54
+    },
+    "die_spring_16_red_25": {
+      "rate_n_mm": 75.7,
+      "long_life_n": 379,
+      "max_n": 568
+    },
+    "die_spring_16_blue_38": {
+      "rate_n_mm": 33.9,
+      "long_life_n": 386.5,
+      "max_n": 488.2
+    },
+    "disc_spring_16": {
+      "force_n": 1000,
+      "travel_mm": 0.26,
+      "height_mm": 1.25
+    }
+  },
+  "human_reference": {
+    "source": "sources/anatomy-prior-art.md topics 3 and 7",
+    "lumbar_fe_stiffness_nm_per_deg": [
+      0.88,
+      1.9
+    ],
+    "lumbar_compressive_stiffness_kn_mm": [
+      0.41,
+      3.3
+    ],
+    "passive_moment_full_flexion_women_nm": 77
+  },
+  "contact": {
+    "hardened_bearing_steel_static_mpa": 4200,
+    "source": "JTEKT (Koyo) bearing knowledge, 'Basic static load rating': the ISO 76 static rating is the load giving 4200 MPa at the centre of the most loaded ball contact (4000 MPa rollers, 4600 MPa self-aligning balls), about 0.0001 of the ball diameter of permanent set. https://www.jtekt.co.jp/products/bearing/en/support/bearing-knowledge/5-5000.html",
+    "first_yield_over_yield_strength": 1.6,
+    "first_yield_note": "unsourced: textbook Hertz result (first yield below the surface when the peak pressure reaches about 1.6 x the yield strength); not looked up",
+    "facet_pad_mm2": 80.0,
+    "facet_pad_note": "[design] an 8 mm x 10 mm pad, close to the fitted facet patches (7 x 8 to 7 x 11 mm, levels.json)"
+  },
+  "r2": {
+    "_source": "dg-006 column solver constants. Each entry has its own _note with a source or a [design] tag.",
+    "first_moving_level": "T9/10",
+    "first_moving_level_note": "[design] round 1's default; a parameter (frozen list: T7/8, T8/9 or T9/10)",
+    "cables": {
+      "back": {"kind": "steel_7x19", "d_mm": 4.0, "count": 2},
+      "front": {"kind": "steel_7x19", "d_mm": 4.0, "count": 2},
+      "side": {"kind": "steel_7x19", "d_mm": 4.0, "count": 1},
+      "_note": "round 1's tendon set (claims C15, C19): two 4 mm 7x19 at the back and front, one each side; EA from cable.steel_7x19.e_rope_gpa, breaking load from cable.mbl_4mm_7x19_kn (computed, unsourced 4 mm row)"
+    },
+    "cable_options_for_factor": [[2, 4.0], [3, 4.0], [2, 5.0], [4, 4.0], [3, 5.0], [2, 6.0]],
+    "cable_options_note": "[design] (count, diameter mm) tried in order when a group's factor on break is under the gate; breaking load scales with d^2 from the 3 mm row as round 1 did (spinelib.cable_mbl)",
+    "drive_run_mm": 80.0,
+    "drive_run_note": "[design] cable length between the column's top and the pulley, added to the column length for tendon stiffness (round 1 used column + 40 mm, about 300 mm in all)",
+    "series_compliance_mm_per_n": 0.0,
+    "series_compliance_note": "[design] extra compliance in series with each tendon group (pulley, terminations); none by default",
+    "free_cable_mm": 12.0,
+    "free_cable_note": "[design] round 1's free cable length between tube mouths at a level (candidates.py GAP_TENDON); sets the second-order path term -gap/8 x angle^2 (the tipping moment squeeze x gap/4 of claim C11)",
+    "sheaf_hole_mm": 14.0,
+    "sheaf_hole_note": "[design] 12 mm reference sheaf (ticket D4) plus a liner",
+    "front_boss_max_mm": 10.0,
+    "front_boss_max_note": "[design] memo 115's 10 mm allowance outside the bone",
+    "front_boss_min_mm": 3.0,
+    "front_boss_min_note": "[design] the least wall ahead of the rim for a 4 mm cable tube",
+    "lever_ratio_grid": [0.4, 1.0, 0.01],
+    "lever_ratio_grid_note": "[design] front lever / back lever searched from 0.40 to 1.00 in 0.01 steps",
+    "round1_layout": {
+      "front_boss_mm": 6.0, "side_boss_mm": 6.0, "tip_cover_mm": 12.0, "travel_mm": 14.0, "insert_mm": 18.0, "flange_mm": 24.0,
+      "default_lever_lo_mm": 36.0, "default_tip_ap_mm": 60.0,
+      "_note": "[design] round 1's candidates.py constants (FRONT_BOSS, SIDE_BOSS, TIP_COVER, TRAVEL, INSERT, FLANGE, and back_lever_window's defaults where a level has no canal section or no spinous tip)"
+    },
+    "print": {
+      "material": "petg",
+      "material_note": "[design] what Joe prints today (ticket D2); pa12_cf10 is the alternative in print",
+      "bone_height": "pitch_minus_disc",
+      "bone_height_note": "[design] printed height in series per level = level pitch less the disc space (round 1 claim C4's bone length); L5/S1 has no pitch below and uses the level above's"
+    },
+    "disc": {
+      "hardness": ["80A", "90A", "95A"],
+      "hardness_note": "[design] round 1's passing range (C1); a 60D-class option is added only when elastomer.cast_pu carries its modulus (not yet)",
+      "footprint_scale": [1.0, 0.8, 0.6],
+      "pocket_each_side_mm": [0.0, 3.0, 5.0],
+      "faces": ["free-slip", "bonded-formula"],
+      "faces_note": "[design] an unbonded disc lies between free-slip faces (E0, lower bound) and the bonded-face formulas (upper bound); one face model is used for the whole column in each variant",
+      "dynamic_limit_key": "dyn_016hz",
+      "static_limit_key": "static",
+      "limits_note": "Gallagher guide strain limits as round 1 (elastomer.cast_pu); dynamic at the governing case, static at the standing squeeze (ticket gates)",
+      "share_tolerance": 0.25,
+      "share_tolerance_note": "[design] round 1's +/-25 % share match (k1_share_matched)",
+      "sleeve_od_mm": 20.0,
+      "sleeve_note": "[design] a printed centre sleeve around the 14 mm hole that bottoms out after core_gap; its axial stiffness is the print's over the sleeve's annulus and the disc thickness",
+      "core_gap": "standing",
+      "core_gap_note": "[design] the sleeve gap equals each disc's squash at the standing squeeze, so the sleeve engages as soon as the squeeze rises above standing (the stiffest the variant can be)"
+    },
+    "pivot": {
+      "mu": 0.08,
+      "mu_note": "[placeholder until sourced] lined spherical plain bearing, sliding friction",
+      "r_ball_mm": 9.0,
+      "r_ball_note": "[placeholder until sourced] half the 18 mm ball of hardware.ge12e (round 1's GE12E row)",
+      "offset_ap_mm": 0.0,
+      "offset_axial_mm": 0.0,
+      "offset_note": "[design] pivot at the disc centre by default; a forward offset adds to the back lever and takes from the front lever; the axial offset only shifts second-order path terms and is reported, not modelled",
+      "washer_mm": 30.0,
+      "washer_note": "[design] washer under the pivot that spreads the squeeze into the print",
+      "bone_height_fraction_of_pitch": 0.5,
+      "bone_height_note": "[design] effective printed height under the washer: half the level pitch",
+      "t_full_n": 300.0,
+      "t_full_note": "[design] the tendon tension at which every level reaches its forward range unloaded; sets the ring's tilt stiffness k = T_full x back lever / forward range"
+    },
+    "crown": {
+      "insert_forward_mm": 2.0,
+      "insert_forward_note": "[design] ticket B2: the insert moved about 2 mm forward out of the canal; the back lever grows and the front lever shrinks by this much"
+    },
+    "preload_grid": {
+      "front_n": [0.0, 4000.0, 100.0],
+      "side_n": [0.0, 300.0, 600.0, 900.0, 1200.0],
+      "slack_front_step_n": 200.0,
+      "_note": "[design] the dispatch's grid; the back preload is set by the standing balance (share-weighted standing moment carried by the preload); slack moments on a 200 N front step to bound run time"
+    },
+    "gates": {
+      "nod_governing_max_deg": 3.0,
+      "nod_walk_max_deg": 1.0,
+      "cable_factor_min": 4.0,
+      "combined_axis_factor": 1.12,
+      "_note": "ticket Promising (3.0 and 1.0 deg, [design]) and G5 (factor 4 on break, [design]); combined-axis factor from record 0049 (corner cases up to 12 % above single-axis, ticket D9)"
+    },
+    "loads": {
+      "walk_speed": "1.4",
+      "walk_modes": ["counter_rotate", "first_harmonic median", "hold_pitch"],
+      "walk_bounds": ["p95", "max"],
+      "slack_search_max_nm": 400.0,
+      "side_mid_pose_fraction": 0.5,
+      "_note": "record 0050: 1.4 m/s is the only sizing walk. [design] side-bend holds exist only at full side bend (36.3 deg); the shape test also applies them at half range, an upper bound on the load there. Slack moments are searched up to 400 N m at the lumbosacral joint."
+    },
+    "sourced": {
+      "_note": "Second-pass constants read from package/sources/materials.md and hardware.md (2026-12-14). Every value there was read through a summarising fetch tool, not from the PDF text: tag fetch-summary on each. 'derived' = arithmetic on a sourced number. These supersede the placeholders above (pivot.mu, pivot.r_ball_mm) and round 1's unsourced 4 mm cable row; the older keys are kept unchanged for readers of the first pass.",
+      "cable_mbl_4mm_7x19_kn": {
+        "stainless_316_s3i": 8.34,
+        "stainless_316_hobson": 9.10,
+        "galvanized_1770": 10.25,
+        "use": "stainless_316_s3i",
+        "_note": "materials.md topic 4: S3i (W2) 8.34 kN and Hobson EN 12385 (W3) 9.10 kN for 4 mm 7x19 AISI 316, the lower used; galvanized 1770 grade (W1, one reseller sheet) 10.25 kN is an option. Hobson: 'A typical reduction of 10% shall be used for any swaged terminations' (not applied here: the gate's factor 4 covers it). fetch-summary"
+      },
+      "petg": {
+        "compressive_yield_z_mpa": 22.5,
+        "compressive_yield_z_second_mpa": 20.0,
+        "compressive_yield_note": "materials.md topic 1: P1 Mercado-Colmenero 2020, printed PETG loaded along Z (across the layers), ISO 604, 22.5 +/- 0.4 MPa; P2 Kumaresan 2025, 20.00 MPa (optimised print). The lower (20.0) is used for the short-term gate (G5: yield / 1.5 at peak) [design: the lower of two sources]. fetch-summary",
+        "creep_23c": {"d0_per_mpa": 6.68e-4, "d1_per_mpa": 1.49e-7, "m": 0.574},
+        "creep_23c_table12": {"d0_per_mpa": 6.73e-4, "d1_per_mpa": 1.24e-7, "m": 0.582},
+        "creep_45c": {"d0_per_mpa": 7.33e-4, "d1_per_mpa": 2.31e-7, "m": 0.566},
+        "creep_note": "materials.md topic 1, P6 Romeijn, Behrens, Paul, Wei 2022 (pellet-printed PETG, 3-point bend creep up to about 22 h): D(t) = D0 + D1 t^m, t in s, 1/MPa. 23 C master curve as the materials file's table gives it (used); the same paper's Table 12 23 C row as the fetch quoted it (sensitivity only); the 45 C fit. Flexural, not compressive; beyond 22 h is extrapolation; no ageing credit (ageing slows creep, so this is conservative). fetch-summary",
+        "allowable_criterion": {"strain": 0.01, "hours": 10000.0},
+        "allowable_criterion_note": "[design] long-term allowable = the constant stress whose total strain D(t) sigma reaches 1 % at 10^4 h (about 14 months under load), from the creep law; at 23 C this gives about 2.56 MPa and at 45 C about 1.96 MPa (materials.md: 2.6 and 2.0, derived). Computed in the scripts, not typed here.",
+        "e_z_mpa_compression": 1329.5,
+        "e_z_note": "P1 compressive modulus along Z, fetch-summary (reported only; the solver keeps print.petg.e_z_mpa 1087 for the first pass's numbers)"
+      },
+      "pa12_cf": {
+        "tensile_z_dry_mpa": 52.2,
+        "tensile_z_wet_mpa": 42.1,
+        "e_z_dry_mpa": 1807.0,
+        "e_z_wet_mpa": 1622.0,
+        "tg_c": 55.0,
+        "compressive_yield_z_mpa": null,
+        "creep": null,
+        "_note": "materials.md topic 2: PolyMide PA12-CF TDS V5.4 (A1) and Fiberon PA12-CF10 TDS (A2), fetch-summary. Compressive strength and any creep number for printed PA12-CF: unsourced (null). Tg 55 C."
+      },
+      "cast_pu": {
+        "80A": {"e0_mpa": 27.6, "static": 0.15, "dyn_032hz": 0.20, "dyn_016hz": 0.35, "compression_set": 0.30},
+        "85A": {"e0_mpa": 32.4, "static": 0.15, "dyn_032hz": 0.15, "dyn_016hz": 0.25, "compression_set": 0.35},
+        "90A": {"e0_mpa": 35.2, "static": 0.10, "dyn_032hz": 0.15, "dyn_016hz": 0.25, "compression_set": 0.27},
+        "95A": {"e0_mpa": 69.0, "static": 0.10, "dyn_032hz": 0.10, "dyn_016hz": 0.20, "compression_set": 0.25},
+        "60D": {"e0_mpa": 207.0, "static": 0.05, "dyn_032hz": 0.05, "dyn_016hz": 0.10, "compression_set": null},
+        "compression_set_range": [0.25, 0.35],
+        "_note": "materials.md topic 3, Gallagher 'Polyurethane Technical Data & Design Guide' (U1), fetch-summary: strain limits static long-term / 0.32 Hz / 0.16 Hz; Young's modulus (85A: 32.4 to 33.8, the lower used [design]); compression set ASTM D395 B, 22 h at 70 C and 25 % deflection (85A: 27 to 35 %, the upper used; 60D value mis-aligned in the extraction: null). 75D has limits (2/5/5 %) but no modulus at that grade (71D 434.7 MPa is another compound): not used. The 90A 0.16 Hz limit is 0.25 (round 1 used 0.20 as a stand-in)."
+      },
+      "friction": {
+        "steel_steel": [0.08, 0.22],
+        "steel_ptfe_composite": [0.05, 0.20],
+        "steel_ptfe_fabric": [0.03, 0.15],
+        "elgoglide_hard_chrome": [0.02, 0.20],
+        "_note": "hardware.md 1a: SKF catalogue Table 1 (S2) guideline values steel/steel 0.08-0.20, steel/PTFE composite 0.05-0.20, steel/PTFE fabric 0.03-0.15; Schaeffler (S18) ELGOGLIDE/hard chrome 0.02-0.2, PTFE composite/hard chrome 0.05-0.2, steel/steel 0.08-0.22 (the wider steel/steel range used). fetch-summary. igus iglide/igubal friction: unsourced (the PTFE-composite range stands in, flagged)."
+      },
+      "steel_steel_specific_static_load_mpa": 500.0,
+      "steel_steel_specific_static_load_note": "hardware.md 1a: SKF Table 4 (S2) steel/steel K0 = 500 N/mm2 (static specific load); used as the contact limit for DIN 6319 washer pairs on their projected seat annulus. fetch-summary",
+      "pivots": {
+        "_note": "hardware.md 1a to 1d, fetch-summary. Dimensions mm: d bore, od outside, height (T for axial bearings, B for radial, h2 + h3 for a DIN 6319 C+D pair as an upper bound [design]), r_slide = sliding sphere radius (dk / 2; DIN 6319 r; igus unsourced: (d + od) / 4 [design estimate]); axial_static_n = the maker's static axial rating (null where the maker gives none); tilt_deg = maker's tilt (null where none); mu = friction pair key; kind: axial (thrust), radial, washer, polymer. Radial GE: Schaeffler (S1) allows Fa/Fr 0 to 0.3 only, SKF (S2) points to thrust bearings above Fa/Fr 2; no axial number is published.",
+        "INA GE12-AW": {"kind": "axial", "d": 12.0, "od": 35.0, "height": 13.0, "r_slide": 18.5, "axial_static_n": 162000.0, "axial_dynamic_n": 97300.0, "tilt_deg": 9.0, "mu": "elgoglide_hard_chrome", "src": "S21"},
+        "INA GE10-AW": {"kind": "axial", "d": 10.0, "od": 30.0, "height": 9.5, "r_slide": 16.0, "axial_static_n": 122000.0, "axial_dynamic_n": 73200.0, "tilt_deg": 10.0, "mu": "elgoglide_hard_chrome", "src": "S20"},
+        "INA GE15-AX": {"kind": "axial", "d": 15.0, "od": 42.0, "height": 15.0, "r_slide": 22.5, "axial_static_n": 261000.0, "axial_dynamic_n": 67900.0, "tilt_deg": 7.0, "mu": "steel_steel", "src": "S22"},
+        "DIN 6319 C+D M12": {"kind": "washer", "d": 13.0, "d_seat": 14.2, "od": 24.0, "seat_od": 20.0, "height": 9.6, "r_slide": 17.0, "axial_static_n": null, "tilt_deg": null, "mu": "steel_steel", "src": "S27"},
+        "DIN 6319 C+D M16": {"kind": "washer", "d": 17.0, "d_seat": 19.0, "od": 30.0, "seat_od": 26.0, "height": 11.5, "r_slide": 22.0, "axial_static_n": null, "tilt_deg": null, "mu": "steel_steel", "src": "S27"},
+        "DIN 6319 C+D M20": {"kind": "washer", "d": 21.0, "d_seat": 23.2, "od": 36.0, "seat_od": 31.0, "height": 13.8, "r_slide": 27.0, "axial_static_n": null, "tilt_deg": null, "mu": "steel_steel", "src": "S27"},
+        "igus KGLM-16": {"kind": "polymer", "d": 16.0, "od": 32.0, "height": null, "r_slide": 12.0, "axial_static_n": 3000.0, "tilt_deg": null, "mu": "steel_ptfe_composite", "src": "S30"},
+        "igus KGLM-20": {"kind": "polymer", "d": 20.0, "od": 40.0, "height": null, "r_slide": 15.0, "axial_static_n": 5000.0, "tilt_deg": null, "mu": "steel_ptfe_composite", "src": "S31"},
+        "INA GE15-UK": {"kind": "radial", "d": 15.0, "od": 26.0, "height": 12.0, "r_slide": 11.0, "axial_static_n": null, "radial_static_n": 44600.0, "tilt_deg": 8.0, "mu": "steel_ptfe_composite", "src": "S3"},
+        "INA GE17-UK": {"kind": "radial", "d": 17.0, "od": 30.0, "height": 14.0, "r_slide": 12.5, "axial_static_n": null, "radial_static_n": 56300.0, "tilt_deg": 10.0, "mu": "steel_ptfe_composite", "src": "S5"},
+        "washer_pair_tilt_deg_recalled": [2.0, 3.0],
+        "washer_pair_tilt_note": "hardware.md 1c: Ganter gives no tilt for DIN 6319; 'about 2 to 3 deg' by bore clearance is recalled, unsourced; used as the pair's tilt with that tag",
+        "axial_bearing_housing_factor": 1.2,
+        "axial_bearing_housing_note": "hardware.md 1b (S17, paraphrase): without a closed, adequately sized housing limit the static axial load of a GE..AW to 1.2 C (C = dynamic axial rating): applied in a printed housing. fetch-summary"
+      },
+      "retaining_rings_din471_kn": {"15": 6.9, "17": 8.0, "20": 17.1, "_note": "hardware.md 4: McMaster DIN 471 thrust load capacity 1550, 1790, 3840 lbf (ring-limited, on a hardened shaft; groove wall in a soft or thin shaft can be lower: recalled, unsourced). fetch-summary"}
+    },
+    "keyed": {
+      "hardness": ["80A", "85A", "90A", "95A", "60D"],
+      "footprint_scale": [1.0, 0.9, 0.8, 0.7, 0.6, 0.5, 0.4],
+      "pocket_each_side_mm": [0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0],
+      "pocket_max_mm": 6.0,
+      "tensile_edge_flag": 0.10,
+      "share_tolerance": 0.25,
+      "_note": "[design] option space for the keyed disc (D_keyed) and for the unbonded disc's failure search (D_unbonded): every hardness with a sourced modulus and strain limits (sourced.cast_pu), footprint scale 0.4 to 1.0, pocket up to 6 mm each side (thickness from the disc space to the disc space + 12 mm), hole sheaf_hole_mm; tensile edge strain above 0.10 is flagged, not gated; share match +/-25 % as round 1."
+    },
+    "sweep": {
+      "taper_steps": [0.0, 0.25, 0.5, 0.75, 1.0],
+      "stiffness_scale": [1.0, 2.0, 4.0],
+      "b_t_full_n": [300.0, 600.0, 1200.0],
+      "_note": "[design] lever layout family b_i(lam) = (1 - lam) b_u + lam b_i(matched), b_u the uniform lever (largest value inside every window, else the value with the least largest window violation), front = rho b with the matched layout's rho; joint tilt stiffness x1, x2, x4 of the share-matched set (D_keyed: tilt only, axial and torsion unchanged; B: ring T_full 300, 600, 1200 N)."
+    },
+    "fit": {
+      "pivot_wall_mm": 4.0,
+      "_note": "[design] printed wall around a pivot's outside diameter inside the body section's inscribed circle (levels.json vertebrae[].body_section, the smaller of the two endplate sections facing the level; S1 from column.sacrum)"
+    },
+    "print_gate": {
+      "short_term_factor": 1.5,
+      "areas_b_washer_mm": [24.0, 30.0],
+      "k_flange_mm": 24.0,
+      "_note": "ticket G5 [design]: peak stress <= short-term compressive strength / 1.5; standing stress <= the sourced long-term allowable. Load-spreading areas tried (ticket D2 via the dispatch): B washers 24 and 30 mm and the largest that fits the body section (inscribed circle, less the sheaf hole); K round 1's 24 mm flange (round1_layout.flange_mm)."
+    },
+    "retention": {
+      "hours": [1000.0, 10000.0],
+      "retension_hours": 100.0,
+      "shortening_step_mm": 0.1,
+      "_note": "[design] creep horizons 10^3 and 10^4 h, a re-tension at 100 h, preload loss quoted per 0.1 mm of permanent shortening"
+    },
+    "pulley": {
+      "min_bend_dia_per_d_key": "min_bend_dia_per_d",
+      "_note": "smallest pulley radius = cable.<kind>.min_bend_dia_per_d x d / 2 (round 1 input_shafts)"
+    },
+    "leadcheck": {
+      "_note": "Third-pass constants for scripts/leadcheck.py. Each entry carries its source or a [design] tag; values not in any source file are 'recalled, unsourced' or 'unsourced'.",
+      "walking_lock": {
+        "sealed": ["T9/10", "T10/11", "T11/12", "T12/L1", "L1/2", "L2/3"],
+        "free": ["L3/4", "L4/5", "L5/S1"],
+        "_note": "round 1 spec section 9 and claim C7 (dg-005), carried by the ticket (Frozen: full spine motion in V1, active LSJ in walking, the rest sealed by hand): T9/10..L2/3 sealed by clip-in gap blocks (front, back, left, right), L3/4..L5/S1 free"
+      },
+      "gap_block_levers": "[design] the gap blocks bear where the first pass's stops bear: front block at the anterior rim (levels local.anterior_rim_ap_mm), back block at the spinous stop (|spinous_ap|), side blocks at the transverse process (transverse_ml, else width/2 + 10 mm), as column.py's stop-force levers",
+      "sweep": {
+        "steps_per_half": 40,
+        "front_preloads_n": [0.0, 100.0, 200.0, 300.0, 500.0, 800.0, 1100.0, 1700.0],
+        "side_preloads_n": [600.0, 300.0],
+        "reference_bound_nm": 142.7,
+        "jump_factor": 5.0,
+        "jump_floor_deg": 0.05,
+        "_note": "[design] lead's dispatch: front preloads and side preloads for the reversal sweep (back preload by the standing balance); the load goes 0 -> +M -> -M -> +M in steps of M / steps_per_half along the mode's walking p95 profile scaled to the bound at the LSJ (the 142.7 N m reference uses the governing mode's walking shape scaled to 142.7, record 0049's governing move value); a step counts as a jump when its block-rotation change exceeds jump_factor x the sweep's median step change and jump_floor_deg"
+      },
+      "friction": {
+        "tube_mouth_mu": [0.05, 0.2],
+        "tube_mouth_mu_note": "round 1 targets friction.steel_on_ptfe (round 1 sources topic 5): steel cable on a PTFE liner",
+        "pivot_pom_mu": [0.1, 0.2],
+        "pivot_pom_mu_note": "0.2 = round 1 targets friction.pom (Curbell acetal sheet, round 1 sources topic 5, counterface not stated); 0.1 = [design] lower end the lead asked for (a greased or iglidur-class cup), unsourced",
+        "max_iterations": 40,
+        "_note": "Coulomb friction per level, quasi-static active set (stick: level locked at its last angle while the lock moment is within the friction moment; slip: friction moment opposing the motion); friction moments lagged one load step"
+      },
+      "reversal_bounds_nm": [0.0, 10.0, 20.0, 30.0, 41.42, 60.0, 85.79],
+      "reversal_bounds_note": "lead's dispatch; 41.42 = hold_pitch p95 LSJ flexion peak and 85.79 = first_harmonic median p95 (reversal.json, the file's widest p95 bound)",
+      "core": {
+        "tubes_mm": [[16.0, 13.0], [18.0, 14.0], [15.0, 12.0]],
+        "tubes_note": "[design] lead's dispatch: bought 6061 tube cut to length, OD x ID; the first is the design tube",
+        "plate_t_mm": 3.0,
+        "plate_note": "[design] 3 mm 6061 end plate, milled, outline = the disc's (D) or the pivot-and-ring's (B) load-bearing footprint",
+        "al_6061_t6": {"yield_mpa": 276.0, "e_mpa": 68900.0, "nu": 0.33, "density_g_cm3": 2.7},
+        "al_6061_t6_note": "recalled, unsourced (no source file in this package has 6061-T6 properties)",
+        "wall_flag_mm": 3.0,
+        "wall_flag_note": "[design] print wall under 3 mm is flagged (lead's dispatch); the 5 mm wall of levels.json centre_passage is [design] too",
+        "mouth_bearing_mm": [6.0, 4.0],
+        "mouth_bearing_note": "[design] cable tube liner OD 6 mm bearing on the print over 4 mm at each mouth (projected area 24 mm2)",
+        "stop_pad_area_mm2": 50.0,
+        "stop_pad_note": "[design] bearing area under a strap anchor, a spinous stop pad or a side-strap anchor",
+        "s1_end": "[design] at S1 and at the block the tendons end on metal (an anchor plate on S1's end plate; the drive bracket on T9's end plate), so neither end print carries the squeeze"
+      },
+      "pivot_custom": {
+        "r_p_mm": [10.0, 12.0, 14.0],
+        "bore_mm": 14.0,
+        "cup_t_mm": 3.0,
+        "cup_lip_mm": 1.0,
+        "_note": "[design] lead's dispatch: aluminium convex dome on the upper end plate in a concave POM cup on the lower end plate, both bored 14 mm, sphere centre at the disc centre; cup 3 mm thick under the spherical zone, 1 mm lip",
+        "pom": {"compressive_short_mpa": 100.0, "long_term_mpa": 10.0, "e_mpa": 2800.0},
+        "pom_note": "compressive_short_mpa and e_mpa: recalled, unsourced (acetal, 100 MPa class short-term); long_term_mpa: [design, unsourced] 10 MPa (close to the PETG ratio 2.56 / 22.5 applied to 100 MPa, 11.4)",
+        "metal_rim_mm": 1.5,
+        "metal_rim_note": "[design] lead's dispatch: the cup seated in the aluminium end plate with a 1.5 mm metal rim in place of the 4 mm printed wall (fit.pivot_wall_mm); fit need = 2 r_p + 2 x 1.5, reported beside the printed-wall need, not used by the choice rule"
+      },
+      "min_group_preload_n": 300.0,
+      "min_group_preload_note": "[design: Joe's ruling 2, joe-review-of-round-1.md section 1.2: the bend tendons are preloaded, so no tendon group of a carried column may idle at zero; the value is the grid step used for side preload (preload_grid.side_n)] every tendon group of both carried columns (back, front, each side) carries at least this standing preload"
+    }
+  }
+}

@@ -111,5 +111,5 @@ def test_g_c6_every_number_shown_links_to_its_pointer(tmp_path):
     side = r["pages"][SIDECAR]
     sd = json.loads((REPO / SIDECAR).read_text(encoding="utf-8"))
     assert sorted(c.split()[-1] for c in side["cls"]) == sorted("c-" + x["class"] for x in sd["parameters"])
-    assert r["tree"] and r["at"] and "0.8351" in r["at"] and r["digest"] >= 1      # 0.8346 before the k 1.054395 ledger (memo 96c)
+    assert r["tree"] and r["at"] and "0.8346" in r["at"] and r["digest"] >= 1      # 0.8346 before the k 1.054395 ledger (memo 96c); 0.8351 at k 1.052736 (memo 106); 0.8346 at k 1.051120 (memo 113b)
     print(f"G-C6: {len(paths)} files, {total} numbers, every one at its pointer")

@@ -1,0 +1,40 @@
+# Zones inside a segment (body plans brief 1b, memos 109 and 109b). Joe owns this file: Code proposed it and does not change it without asking.
+# A segment may split its usable volume into zones, each read by address from an analysis output (never a build input of fy test). params
+# fills the {name} placeholders in every address. A tenant names its zone with `zone:`; a tenant with none counts against the segment only.
+# `use` says in words what a zone may hold (shown, not checked). `banded: false` marks a zone that is filled solid rather than packed: it is
+# clear up to 100 % and over past it.
+#
+# Thorax (Joe, 2026-12-11, memo 109b): the wide ribcage fit of memo 108, moved out to 7 mm under the skin with bone-sized ribs (printed for
+# v1; CFRP later), the ribs being the shell there; read from data/skeleton/cage_cover.json (analysis/cage_cover.py). cover: fitted, 5, 7, 8,
+# 10, 12, 15, 20 or profile; frame_mm: 0 (bone size), 2, 3 or 4. The outer band is split into the regions Joe asked to keep: the shoulder
+# above the armpit, the breasts, the back beside and behind the shoulder blades, and the skin's cover over the ribs. walls: the frame
+# allowance is the cage itself; every zone's room already leaves it out.
+schema: zones/1
+segments:
+  seg.thorax:
+    file: data/skeleton/cage_cover.json
+    params: {cover: 7, frame_mm: 0}
+    walls: [frame]
+    source: "memo 108 (fit), memo 109 (zones), memo 109b (Joe's cover, rib size and regions)"
+    zones:
+      - id: inside-cage
+        name: Inside the ribcage
+        usable: "/cover/{cover}/volumes/t{frame_mm}/cavity_l"
+        use: anything
+      - id: shoulder
+        name: Shoulder region above the armpit, between the upper ribs and the shoulder cut
+        usable: "/cover/{cover}/regions_l/shoulder"
+        use: "shoulder drive parts and shoulder girdle structure (where a human has the shoulder blade, collarbone and shoulder muscles)"
+      - id: breast
+        name: Breasts
+        usable: "/cover/{cover}/regions_l/breast"
+        use: "breast padding and fall-stroke padding only"
+        banded: false
+      - id: back
+        name: Back beside and behind the shoulder blades
+        usable: "/cover/{cover}/regions_l/back"
+        use: "thin parts beside the shoulder blades (proposed: the catch-rig hardpoint; Joe has not said)"
+      - id: rib-cover
+        name: Skin over the ribs
+        usable: "/cover/{cover}/regions_l/rib_cover"
+        use: "nothing: the skin's own thickness over the ribs"

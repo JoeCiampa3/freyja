@@ -49,6 +49,10 @@ ROUTES = [  # every route of the brief, with a path and an address that need enc
     ("#/library/checks?h=check.mjcf.mirror", {"name": "checks", "h": "check.mjcf.mirror"}),
     ("#/library/catalog", {"name": "catalog"}),
     ("#/library/requirements", {"name": "requirements"}),
+    ("#/sim", {"name": "sim"}),
+    ("#/sim/20261214-0900-walk_fwd", {"name": "sim", "id": "20261214-0900-walk_fwd"}),  # workbench brief 1, T8: one run
+    ("#/cad/upper_arm_shell", {"name": "cad", "id": "upper_arm_shell"}),  # T9: one part
+    ("#/claude", {"name": "claude"}),
 ]
 
 REL = [("docs/memos/memo1.md", "../briefs/x.md"), ("thread/dossiers/seg.a.md", "jnt.b.md"), ("thread/dossiers/seg.a.md", "../records/seg.a.yaml#x"),

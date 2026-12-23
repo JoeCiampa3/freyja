@@ -50,14 +50,19 @@ def python_numbers(root):
     fields = dict(p.strip().split(" ", 1) for p in state[len("STATE:"):].split(" | "))
     rm = roadmap.compute(root)
     live = [i for i in rm.nodes if not rm.nodes[i].superseded]
+    def under_v1(i):  # memo 141: the page counts v1 and what is below it; a graph without v1 (the fixture) is counted whole
+        while i is not None and i != "rm.freyja-v1":
+            i = rm.nodes[i].parent
+        return i is not None
+    v1 = [i for i in live if under_v1(i)] if "rm.freyja-v1" in rm.nodes else live
     b = build.build_root(root)
     claude = (root / "CLAUDE.md").read_text(encoding="utf-8")
     tracked = git(root, "ls-files", "docs/memos").split()  # tracked only, as the app: an untracked draft memo is not the newest memo
     memos = sorted((root / p for p in tracked if re.fullmatch(r"docs/memos/memo[0-9]+[a-z]?(?:-[^/]*)?\.md", p)), key=lambda p: int(re.match(r"memo(\d+)", p.name).group(1)))
     return {
         "state": fields,
-        "roadmap": {"nodes": len(live), "frontier": len([i for i in live if rm.status(i) in ("ready", "expandable")]),
-                    "counts": {s: sum(1 for i in live if rm.status(i) == s) for s in {rm.status(i) for i in live}},
+        "roadmap": {"nodes": len(v1), "frontier": len([i for i in v1 if rm.status(i) in ("ready", "expandable")]),
+                    "counts": {s: sum(1 for i in v1 if rm.status(i) == s) for s in {rm.status(i) for i in v1}},
                     "active": sorted(i for i in live if rm.kind(i) == "leaf" and rm.nodes[i].active), "errors": len(rm.errors), "warnings": len(rm.warnings)},
         "thread": {"records": len(b.recs), "work_items": sum(1 for r in b.recs.values() if r["kind"] == "work_item"),
                    "rework": sum(1 for w in b.work.values() if w["status"] in ("stale", "drifted", "unknown")), "errors": len(b.errors), "warnings": len(b.warnings)},
@@ -145,6 +150,9 @@ def test_the_home_digest_agrees_with_its_sources_on_a_fixture(fx):
     assert d["standing"]["thread"]["rework"] == 3 and len(d["needs"]["rework"]) == 3  # the fixture's stale, drifted and unknown items
     assert d["standing"]["changed_since_state"]["count"] == 3  # the three notes after the STATE commit
     assert d["needs"]["decision_summary"]["memo"] == "memo3" and d["needs"]["decision_summary"]["markdown"].startswith("- **What this means.**")
+    recent = d["standing"]["recent_memos"]  # memo 122: the home page's builder card lists the newest memos
+    assert [m["id"] for m in recent] == ["memo3", "memo2", "memo1"] and recent[0] == d["standing"]["newest_memo"]
+    assert [m["title"] for m in recent[1:]] == ["Memo 2", "Memo 1"]
     assert all(x["command"].startswith("python tools/fy thread stamp ") for x in d["needs"]["rework"])
     assert app.handle("GET", "/api/ui/home", HOST).body == app.handle("GET", "/api/ui/home", HOST).body  # stable for a given tree
 

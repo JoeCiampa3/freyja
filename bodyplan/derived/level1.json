@@ -1,0 +1,11001 @@
+{
+ "contents": [
+  {
+   "binding": [
+    [
+     "skin",
+     "battery-pack",
+     null
+    ],
+    [
+     "spine",
+     "battery-pack",
+     "spine_l3"
+    ]
+   ],
+   "converged": true,
+   "motors_only": [
+    "power-distribution"
+   ],
+   "outcome": "no fit found",
+   "plans": 144,
+   "probes": [
+    {
+     "outcome": "no fit found",
+     "run": "pl.13201525f841",
+     "slack_mm": -6.31,
+     "variant": {
+      "halves": "battery-pack"
+     }
+    },
+    {
+     "outcome": "no fit found",
+     "run": "pl.0d892dcc5ce0",
+     "slack_mm": -20.59,
+     "variant": {
+      "spine_less_mm": 5.0
+     }
+    },
+    {
+     "outcome": "no fit found",
+     "run": "pl.9ca48664c9b2",
+     "slack_mm": -4.51,
+     "variant": {
+      "halves": "battery-pack",
+      "spine_less_mm": 5.0
+     }
+    }
+   ],
+   "proofs": [],
+   "run": "pl.7f2757472713",
+   "seeds": [
+    -22.91,
+    -22.9
+   ],
+   "segment": "seg.abdomen",
+   "slack_mm": -22.9,
+   "splits": [
+    "sp.battery.abdomen",
+    "sp.spine.all-pelvis",
+    "sp.spine.all-thorax",
+    "sp.spine.thorax-pair-pelvis-one"
+   ],
+   "spread": {
+    "segment": {
+     "left_l": 1.59,
+     "need_l": 0.41,
+     "ok": true
+    }
+   },
+   "strict": false
+  },
+  {
+   "binding": [
+    [
+     "skin",
+     "power-distribution",
+     null
+    ],
+    [
+     "spine",
+     "power-distribution",
+     "spine_l3"
+    ]
+   ],
+   "converged": true,
+   "motors_only": [
+    "power-distribution"
+   ],
+   "outcome": "fits",
+   "plans": 144,
+   "probes": [
+    {
+     "outcome": "fits",
+     "run": "pl.65c2739a0aa5",
+     "slack_mm": 2.88,
+     "variant": {
+      "shape": [
+       "power-distribution",
+       "brick"
+      ]
+     }
+    },
+    {
+     "outcome": "fits",
+     "run": "pl.e18662ff2963",
+     "slack_mm": 2.33,
+     "variant": {
+      "shape": [
+       "power-distribution",
+       "slab"
+      ]
+     }
+    },
+    {
+     "outcome": "fits",
+     "run": "pl.a3d91f553ef4",
+     "slack_mm": 5.22,
+     "variant": {
+      "scale": [
+       "power-distribution",
+       0.8
+      ]
+     }
+    },
+    {
+     "outcome": "fits",
+     "run": "pl.dd0259111a06",
+     "slack_mm": null,
+     "variant": {
+      "without": "power-distribution"
+     }
+    }
+   ],
+   "proofs": [],
+   "run": "pl.49f6ec6f9cf1",
+   "seeds": [
+    2.87,
+    2.88
+   ],
+   "segment": "seg.abdomen",
+   "slack_mm": 2.88,
+   "splits": [
+    "sp.spine.all-pelvis",
+    "sp.spine.all-thorax",
+    "sp.spine.thorax-pair-pelvis-one"
+   ],
+   "spread": {
+    "segment": {
+     "left_l": 2.597,
+     "need_l": 0.41,
+     "ok": true
+    }
+   },
+   "strict": false
+  },
+  {
+   "binding": [],
+   "converged": true,
+   "motors_only": [],
+   "outcome": "fits",
+   "plans": 288,
+   "probes": [],
+   "proofs": [],
+   "run": "pl.d4e26b288fa1",
+   "seeds": [],
+   "segment": "seg.foot",
+   "slack_mm": null,
+   "splits": [],
+   "spread": {
+    "segment": {
+     "left_l": 0.367,
+     "need_l": 0.01,
+     "ok": true
+    }
+   },
+   "strict": true
+  },
+  {
+   "binding": [],
+   "converged": true,
+   "motors_only": [],
+   "outcome": "fits",
+   "plans": 288,
+   "probes": [],
+   "proofs": [],
+   "run": "pl.d57825bd4ce4",
+   "seeds": [],
+   "segment": "seg.forearm",
+   "slack_mm": null,
+   "splits": [],
+   "spread": {
+    "segment": {
+     "left_l": 0.426,
+     "need_l": 0.02,
+     "ok": true
+    }
+   },
+   "strict": true
+  },
+  {
+   "binding": [],
+   "converged": true,
+   "motors_only": [],
+   "outcome": "fits",
+   "plans": 288,
+   "probes": [],
+   "proofs": [],
+   "run": "pl.a2517f5ff001",
+   "seeds": [],
+   "segment": "seg.hand",
+   "slack_mm": null,
+   "splits": [],
+   "spread": {
+    "segment": {
+     "left_l": 0.118,
+     "need_l": 0.01,
+     "ok": true
+    }
+   },
+   "strict": true
+  },
+  {
+   "binding": [],
+   "converged": true,
+   "motors_only": [],
+   "outcome": "fits",
+   "plans": 288,
+   "probes": [],
+   "proofs": [],
+   "run": "pl.a298d08eaa37",
+   "seeds": [],
+   "segment": "seg.head_neck",
+   "slack_mm": null,
+   "splits": [],
+   "spread": {
+    "segment": {
+     "left_l": 2.966,
+     "need_l": 0.05,
+     "ok": true
+    }
+   },
+   "strict": true
+  },
+  {
+   "binding": [
+    [
+     "planes and zones",
+     "hip-unit-1 (left)",
+     null
+    ],
+    [
+     "planes and zones",
+     "hip-unit-1 (right)",
+     null
+    ],
+    [
+     "end planes",
+     "hip-unit-1 (left)",
+     null
+    ],
+    [
+     "end planes",
+     "hip-unit-1 (right)",
+     null
+    ]
+   ],
+   "converged": true,
+   "motors_only": [
+    "hip-unit-1",
+    "cable-stages"
+   ],
+   "outcome": "fits",
+   "plans": 96,
+   "probes": [
+    {
+     "outcome": "fits",
+     "run": "pl.e42ad0eda182",
+     "slack_mm": 4.26,
+     "variant": {
+      "shape": [
+       "cable-stages",
+       "drum"
+      ]
+     }
+    },
+    {
+     "outcome": "no fit found",
+     "run": "pl.76e93e2e034d",
+     "slack_mm": -0.02,
+     "variant": {
+      "shape": [
+       "cable-stages",
+       "flat drum"
+      ]
+     }
+    },
+    {
+     "outcome": "fits",
+     "run": "pl.8f97695f2541",
+     "slack_mm": 4.26,
+     "variant": {
+      "scale": [
+       "cable-stages",
+       0.8
+      ]
+     }
+    },
+    {
+     "outcome": "fits",
+     "run": "pl.b8efa3e507e7",
+     "slack_mm": 4.26,
+     "variant": {
+      "without": "cable-stages"
+     }
+    }
+   ],
+   "proofs": [],
+   "run": "pl.481d9ed30dee",
+   "seeds": [
+    4.27,
+    4.26
+   ],
+   "segment": "seg.pelvis",
+   "slack_mm": 4.27,
+   "splits": [
+    "sp.hip.two-ake90-turned",
+    "sp.hip.two-ake90-turned-ake90-rotation"
+   ],
+   "spread": {
+    "segment": {
+     "left_l": 2.821,
+     "need_l": 0.9,
+     "ok": true
+    }
+   },
+   "strict": false
+  },
+  {
+   "binding": [
+    [
+     "skin",
+     "hip-unit-1 (right)",
+     null
+    ],
+    [
+     "part to part",
+     "hip-unit-1 (left)",
+     "spine-actuator"
+    ],
+    [
+     "part to part",
+     "hip-unit-1 (right)",
+     "spine-actuator"
+    ],
+    [
+     "part to part",
+     "hip-unit-1 (right)",
+     "cable-stages (left)"
+    ]
+   ],
+   "converged": true,
+   "motors_only": [
+    "hip-unit-1",
+    "cable-stages",
+    "spine-actuator"
+   ],
+   "outcome": "no fit found",
+   "plans": 96,
+   "probes": [
+    {
+     "outcome": "no fit found",
+     "run": "pl.4f4881470bd0",
+     "slack_mm": -0.86,
+     "variant": {
+      "swap": [
+       "spine-actuator",
+       {
+        "diameter": 90,
+        "length": 60.5,
+        "type": "cylinder"
+       }
+      ]
+     }
+    }
+   ],
+   "proofs": [],
+   "run": "pl.e4388efa4904",
+   "seeds": [
+    -2.34,
+    -1.4
+   ],
+   "segment": "seg.pelvis",
+   "slack_mm": -1.4,
+   "splits": [
+    "sp.hip.two-ake90-turned",
+    "sp.hip.two-ake90-turned-ake90-rotation",
+    "sp.spine.thorax-pair-pelvis-one"
+   ],
+   "spread": {
+    "segment": {
+     "left_l": 2.339,
+     "need_l": 0.9,
+     "ok": true
+    }
+   },
+   "strict": false
+  },
+  {
+   "binding": [
+    [
+     "part to part",
+     "hip-unit-1 (left)",
+     "cable-stages (left)"
+    ],
+    [
+     "part to part",
+     "hip-unit-1 (right)",
+     "cable-stages (right)"
+    ],
+    [
+     "part to part",
+     "spine-actuator 1",
+     "spine-actuator 2"
+    ],
+    [
+     "skin",
+     "spine-actuator 1",
+     null
+    ]
+   ],
+   "converged": true,
+   "motors_only": [
+    "hip-unit-1",
+    "cable-stages",
+    "spine-actuator"
+   ],
+   "outcome": "no fit found",
+   "plans": 96,
+   "probes": [
+    {
+     "outcome": "no fit found",
+     "run": "pl.4d681036853c",
+     "slack_mm": -5.94,
+     "variant": {
+      "shape": [
+       "cable-stages",
+       "drum"
+      ]
+     }
+    },
+    {
+     "outcome": "no fit found",
+     "run": "pl.cb20cea91546",
+     "slack_mm": -6.98,
+     "variant": {
+      "shape": [
+       "cable-stages",
+       "flat drum"
+      ]
+     }
+    },
+    {
+     "outcome": "no fit found",
+     "run": "pl.7dd7a0df719a",
+     "slack_mm": -5.01,
+     "variant": {
+      "scale": [
+       "cable-stages",
+       0.8
+      ]
+     }
+    },
+    {
+     "outcome": "no fit found",
+     "run": "pl.421d22bff760",
+     "slack_mm": -5.0,
+     "variant": {
+      "without": "cable-stages"
+     }
+    },
+    {
+     "outcome": "no fit found",
+     "run": "pl.871adcbff62d",
+     "slack_mm": -6.27,
+     "variant": {
+      "without": "fall-zones"
+     }
+    },
+    {
+     "outcome": "no fit found",
+     "run": "pl.30ceed1871b7",
+     "slack_mm": -5.0,
+     "variant": {
+      "without": "hip-unit-1"
+     }
+    },
+    {
+     "outcome": "no fit found",
+     "run": "pl.f4014c12428f",
+     "slack_mm": -6.09,
+     "variant": {
+      "without": "joint-spheres"
+     }
+    },
+    {
+     "outcome": "fits",
+     "run": "pl.9280f713dea7",
+     "slack_mm": 4.26,
+     "variant": {
+      "without": "spine-actuator"
+     }
+    },
+    {
+     "outcome": "no fit found",
+     "run": "pl.2319b7d9cbda",
+     "slack_mm": -5.02,
+     "variant": {
+      "swap": [
+       "spine-actuator",
+       {
+        "diameter": 90,
+        "length": 60.5,
+        "type": "cylinder"
+       }
+      ]
+     }
+    }
+   ],
+   "proofs": [],
+   "run": "pl.3a348a3707fe",
+   "seeds": [
+    -6.59,
+    -6.38
+   ],
+   "segment": "seg.pelvis",
+   "slack_mm": -6.38,
+   "splits": [
+    "sp.hip.two-ake90-turned",
+    "sp.hip.two-ake90-turned-ake90-rotation",
+    "sp.spine.all-pelvis"
+   ],
+   "spread": {
+    "segment": {
+     "left_l": 1.564,
+     "need_l": 1.4,
+     "ok": true
+    }
+   },
+   "strict": false
+  },
+  {
+   "binding": [
+    [
+     "skin",
+     "ankle-motor + ankle-screw",
+     null
+    ]
+   ],
+   "converged": true,
+   "motors_only": [
+    "ankle-screw"
+   ],
+   "outcome": "fits",
+   "plans": 144,
+   "probes": [
+    {
+     "outcome": "fits",
+     "run": "pl.63866c43013e",
+     "slack_mm": 0.63,
+     "variant": {
+      "shape": [
+       "ankle-screw",
+       "long tube"
+      ]
+     }
+    },
+    {
+     "outcome": "fits",
+     "run": "pl.f03bde4e7010",
+     "slack_mm": 2.49,
+     "variant": {
+      "shape": [
+       "ankle-screw",
+       "tube and rod"
+      ]
+     }
+    }
+   ],
+   "proofs": [],
+   "run": "pl.eae8e5df4723",
+   "seeds": [
+    2.49,
+    2.48
+   ],
+   "segment": "seg.shank",
+   "slack_mm": 2.49,
+   "splits": [
+    "sp.ankle.ro60-stack-3"
+   ],
+   "spread": {
+    "segment": {
+     "left_l": 1.051,
+     "need_l": 0.036,
+     "ok": true
+    }
+   },
+   "strict": false
+  },
+  {
+   "binding": [
+    [
+     "skin",
+     "ankle-motor + ankle-screw",
+     null
+    ]
+   ],
+   "converged": true,
+   "motors_only": [
+    "ankle-screw"
+   ],
+   "outcome": "fits",
+   "plans": 144,
+   "probes": [],
+   "proofs": [],
+   "run": "pl.6352f913115c",
+   "seeds": [
+    1.57,
+    1.57
+   ],
+   "segment": "seg.shank",
+   "slack_mm": 1.57,
+   "splits": [
+    "sp.ankle.ro60-stack-4"
+   ],
+   "spread": {
+    "segment": {
+     "left_l": 0.936,
+     "need_l": 0.036,
+     "ok": true
+    }
+   },
+   "strict": false
+  },
+  {
+   "binding": [
+    [
+     "skin",
+     "hip-unit-2",
+     null
+    ],
+    [
+     "skin",
+     "knee-motor + knee-screw",
+     null
+    ],
+    [
+     "skin",
+     "rotation-unit",
+     null
+    ],
+    [
+     "part to part",
+     "hip-unit-2",
+     "rotation-unit"
+    ]
+   ],
+   "converged": true,
+   "motors_only": [
+    "hip-unit-2",
+    "rotation-unit",
+    "knee-screw"
+   ],
+   "outcome": "fits",
+   "plans": 72,
+   "probes": [],
+   "proofs": [],
+   "run": "pl.1db132169509",
+   "seeds": [
+    5.59,
+    5.64
+   ],
+   "segment": "seg.thigh",
+   "slack_mm": 5.64,
+   "splits": [
+    "sp.hip.two-ake90-turned-ake90-rotation",
+    "sp.knee.ri85-screw-crank"
+   ],
+   "spread": {
+    "segment": {
+     "left_l": 3.505,
+     "need_l": 0.03,
+     "ok": true
+    }
+   },
+   "strict": true
+  },
+  {
+   "binding": [
+    [
+     "part to part",
+     "hip-unit-2",
+     "rotation-unit"
+    ],
+    [
+     "skin",
+     "hip-unit-2",
+     null
+    ],
+    [
+     "skin",
+     "rotation-unit",
+     null
+    ],
+    [
+     "part to part",
+     "hip-unit-2",
+     "knee-motor"
+    ]
+   ],
+   "converged": true,
+   "motors_only": [
+    "hip-unit-2",
+    "rotation-unit",
+    "knee-motor"
+   ],
+   "outcome": "fits",
+   "plans": 72,
+   "probes": [],
+   "proofs": [],
+   "run": "pl.16954f5cfb90",
+   "seeds": [
+    5.65,
+    5.65
+   ],
+   "segment": "seg.thigh",
+   "slack_mm": 5.65,
+   "splits": [
+    "sp.hip.two-ake90-turned-ake90-rotation",
+    "sp.knee.ake90-rod"
+   ],
+   "spread": {
+    "segment": {
+     "left_l": 3.617,
+     "need_l": 0.08,
+     "ok": true
+    }
+   },
+   "strict": true
+  },
+  {
+   "binding": [
+    [
+     "skin",
+     "rotation-unit",
+     null
+    ],
+    [
+     "part to part",
+     "rotation-unit",
+     "knee-motor + knee-screw"
+    ],
+    [
+     "part to part",
+     "hip-unit-2",
+     "hip joint ball"
+    ],
+    [
+     "skin",
+     "hip-unit-2",
+     null
+    ]
+   ],
+   "converged": true,
+   "motors_only": [
+    "hip-unit-2",
+    "rotation-unit",
+    "knee-screw"
+   ],
+   "outcome": "fits",
+   "plans": 72,
+   "probes": [],
+   "proofs": [],
+   "run": "pl.5fa3e2e2d332",
+   "seeds": [
+    6.63,
+    6.63
+   ],
+   "segment": "seg.thigh",
+   "slack_mm": 6.63,
+   "splits": [
+    "sp.hip.two-ake90-turned",
+    "sp.knee.ri85-screw-crank"
+   ],
+   "spread": {
+    "segment": {
+     "left_l": 3.413,
+     "need_l": 0.03,
+     "ok": true
+    }
+   },
+   "strict": true
+  },
+  {
+   "binding": [
+    [
+     "skin",
+     "knee-motor",
+     null
+    ],
+    [
+     "part to part",
+     "rotation-unit",
+     "knee-motor"
+    ],
+    [
+     "part to part",
+     "hip-unit-2",
+     "rotation-unit"
+    ],
+    [
+     "part to part",
+     "hip-unit-2",
+     "hip joint ball"
+    ]
+   ],
+   "converged": true,
+   "motors_only": [
+    "hip-unit-2",
+    "rotation-unit",
+    "knee-motor"
+   ],
+   "outcome": "fits",
+   "plans": 72,
+   "probes": [],
+   "proofs": [],
+   "run": "pl.a19235d3ad71",
+   "seeds": [
+    5.65,
+    5.65
+   ],
+   "segment": "seg.thigh",
+   "slack_mm": 5.65,
+   "splits": [
+    "sp.hip.two-ake90-turned",
+    "sp.knee.ake90-rod"
+   ],
+   "spread": {
+    "segment": {
+     "left_l": 3.504,
+     "need_l": 0.08,
+     "ok": true
+    }
+   },
+   "strict": true
+  },
+  {
+   "binding": [
+    [
+     "ribcage",
+     "compute",
+     null
+    ],
+    [
+     "ribcage",
+     "spine-actuator 3",
+     null
+    ],
+    [
+     "ribcage",
+     "cooling",
+     null
+    ],
+    [
+     "skin",
+     "pitch-unit (right)",
+     null
+    ]
+   ],
+   "converged": true,
+   "motors_only": [
+    "neck-unit",
+    "pitch-unit",
+    "roll-unit",
+    "compute",
+    "cooling",
+    "spine-actuator"
+   ],
+   "outcome": "impossible",
+   "plans": 8,
+   "probes": [],
+   "proofs": [
+    "pitch-unit: nowhere on its line does it clear the skin, the spine, the cage and the fixed rooms; the best is -18.3 mm"
+   ],
+   "run": "pl.2a6d223309cf",
+   "seeds": [
+    -18.94,
+    -18.77
+   ],
+   "segment": "seg.thorax",
+   "slack_mm": -18.77,
+   "splits": [
+    "sp.cervicothoracic.three-units-thorax",
+    "sp.compute.carrier-thorax",
+    "sp.shoulder.pitch-roll-thorax",
+    "sp.spine.all-thorax"
+   ],
+   "spread": {
+    "back": {
+     "left_l": 0.03,
+     "need_l": 0.05,
+     "ok": false
+    },
+    "breast": {
+     "left_l": 0.767,
+     "need_l": 0.8,
+     "ok": false
+    },
+    "inside-cage": {
+     "left_l": 3.033,
+     "need_l": 0.7,
+     "ok": true
+    }
+   },
+   "strict": false
+  },
+  {
+   "binding": [
+    [
+     "skin",
+     "pitch-unit (right)",
+     null
+    ],
+    [
+     "part to part",
+     "neck-unit 2",
+     "fall-sweep 1"
+    ],
+    [
+     "part to part",
+     "neck-unit 2",
+     "spine-actuator 2"
+    ],
+    [
+     "part to part",
+     "roll-unit (left)",
+     "devkit"
+    ]
+   ],
+   "converged": true,
+   "motors_only": [
+    "neck-unit",
+    "pitch-unit",
+    "roll-unit",
+    "devkit",
+    "spine-actuator"
+   ],
+   "outcome": "impossible",
+   "plans": 8,
+   "probes": [],
+   "proofs": [
+    "pitch-unit: nowhere on its line does it clear the skin, the spine, the cage and the fixed rooms; the best is -18.3 mm"
+   ],
+   "run": "pl.6c1c6dcd8ca9",
+   "seeds": [
+    -18.4,
+    -19.23
+   ],
+   "segment": "seg.thorax",
+   "slack_mm": -18.4,
+   "splits": [
+    "sp.cervicothoracic.three-units-thorax",
+    "sp.compute.devkit-thorax",
+    "sp.shoulder.pitch-roll-thorax",
+    "sp.spine.all-thorax"
+   ],
+   "spread": {
+    "back": {
+     "left_l": 0.03,
+     "need_l": 0.05,
+     "ok": false
+    },
+    "breast": {
+     "left_l": 0.799,
+     "need_l": 0.8,
+     "ok": false
+    },
+    "inside-cage": {
+     "left_l": 2.845,
+     "need_l": 0.7,
+     "ok": true
+    }
+   },
+   "strict": false
+  },
+  {
+   "binding": [
+    [
+     "ribcage",
+     "compute",
+     null
+    ],
+    [
+     "ribcage",
+     "roll-unit (right)",
+     null
+    ],
+    [
+     "ribcage",
+     "roll-unit (left)",
+     null
+    ],
+    [
+     "ribcage",
+     "neck-unit 1",
+     null
+    ]
+   ],
+   "converged": true,
+   "motors_only": [
+    "neck-unit",
+    "pitch-unit",
+    "roll-unit",
+    "compute",
+    "cooling",
+    "spine-actuator"
+   ],
+   "outcome": "impossible",
+   "plans": 8,
+   "probes": [],
+   "proofs": [
+    "pitch-unit: nowhere on its line does it clear the skin, the spine, the cage and the fixed rooms; the best is -18.3 mm"
+   ],
+   "run": "pl.8145e998cb2c",
+   "seeds": [
+    -19.28,
+    -19.57
+   ],
+   "segment": "seg.thorax",
+   "slack_mm": -19.28,
+   "splits": [
+    "sp.battery.thorax",
+    "sp.cervicothoracic.three-units-thorax",
+    "sp.compute.carrier-thorax",
+    "sp.shoulder.pitch-roll-thorax",
+    "sp.spine.thorax-pair-pelvis-one"
+   ],
+   "spread": {
+    "back": {
+     "left_l": 0.03,
+     "need_l": 0.05,
+     "ok": false
+    },
+    "breast": {
+     "left_l": 0.787,
+     "need_l": 0.8,
+     "ok": false
+    },
+    "inside-cage": {
+     "left_l": 2.767,
+     "need_l": 0.7,
+     "ok": true
+    }
+   },
+   "strict": false
+  },
+  {
+   "binding": [
+    [
+     "ribcage",
+     "pitch-unit (right)",
+     null
+    ],
+    [
+     "ribcage",
+     "pitch-unit (left)",
+     null
+    ],
+    [
+     "part to part",
+     "pitch-unit (right)",
+     "pitch-unit (left)"
+    ],
+    [
+     "part to part",
+     "roll-unit (left)",
+     "cooling"
+    ]
+   ],
+   "converged": false,
+   "motors_only": [
+    "neck-unit",
+    "pitch-unit",
+    "roll-unit",
+    "compute",
+    "cooling",
+    "spine-actuator"
+   ],
+   "outcome": "no fit found",
+   "plans": 8,
+   "probes": [
+    {
+     "outcome": "no fit found",
+     "run": "pl.36b8ddd4452d",
+     "slack_mm": -13.99,
+     "variant": {
+      "swap": [
+       "spine-actuator",
+       {
+        "diameter": 90,
+        "length": 60.5,
+        "type": "cylinder"
+       }
+      ]
+     }
+    },
+    {
+     "outcome": "no fit found",
+     "run": "pl.dbab820a9b8b",
+     "slack_mm": -13.67,
+     "variant": {
+      "spine_less_mm": 5.0
+     }
+    },
+    {
+     "outcome": "no fit found",
+     "run": "pl.1d3f92565673",
+     "slack_mm": -11.74,
+     "variant": {
+      "spine_less_mm": 5.0,
+      "swap": [
+       "spine-actuator",
+       {
+        "diameter": 90,
+        "length": 60.5,
+        "type": "cylinder"
+       }
+      ]
+     }
+    }
+   ],
+   "proofs": [],
+   "run": "pl.d7c4756fbd9c",
+   "seeds": [
+    -14.23,
+    -10.91
+   ],
+   "segment": "seg.thorax",
+   "slack_mm": -10.91,
+   "splits": [
+    "sp.cervicothoracic.three-units-thorax",
+    "sp.compute.carrier-thorax",
+    "sp.shoulder.chest-bowden",
+    "sp.spine.thorax-pair-pelvis-one"
+   ],
+   "spread": {
+    "back": {
+     "left_l": 0.03,
+     "need_l": 0.05,
+     "ok": false
+    },
+    "breast": {
+     "left_l": 0.802,
+     "need_l": 0.8,
+     "ok": true
+    },
+    "inside-cage": {
+     "left_l": 2.616,
+     "need_l": 0.7,
+     "ok": true
+    }
+   },
+   "strict": false
+  },
+  {
+   "binding": [
+    [
+     "skin",
+     "pitch-unit (right)",
+     null
+    ],
+    [
+     "ribcage",
+     "neck-unit 3",
+     null
+    ],
+    [
+     "skin",
+     "neck-unit 3",
+     null
+    ],
+    [
+     "skin",
+     "pitch-unit (left)",
+     null
+    ]
+   ],
+   "converged": true,
+   "motors_only": [
+    "neck-unit",
+    "pitch-unit",
+    "roll-unit",
+    "compute",
+    "cooling",
+    "spine-actuator"
+   ],
+   "outcome": "impossible",
+   "plans": 8,
+   "probes": [],
+   "proofs": [
+    "pitch-unit: nowhere on its line does it clear the skin, the spine, the cage and the fixed rooms; the best is -18.3 mm"
+   ],
+   "run": "pl.a96976efaa27",
+   "seeds": [
+    -18.39,
+    -18.39
+   ],
+   "segment": "seg.thorax",
+   "slack_mm": -18.39,
+   "splits": [
+    "sp.cervicothoracic.three-units-thorax",
+    "sp.compute.carrier-thorax",
+    "sp.shoulder.pitch-roll-thorax",
+    "sp.spine.thorax-pair-pelvis-one"
+   ],
+   "spread": {
+    "back": {
+     "left_l": 0.03,
+     "need_l": 0.05,
+     "ok": false
+    },
+    "breast": {
+     "left_l": 0.802,
+     "need_l": 0.8,
+     "ok": true
+    },
+    "inside-cage": {
+     "left_l": 3.135,
+     "need_l": 0.7,
+     "ok": true
+    }
+   },
+   "strict": false
+  },
+  {
+   "binding": [
+    [
+     "skin",
+     "pitch-unit (right)",
+     null
+    ],
+    [
+     "spine",
+     "neck-unit 3",
+     "spine_t2"
+    ],
+    [
+     "ribcage",
+     "devkit",
+     null
+    ],
+    [
+     "skin",
+     "pitch-unit (left)",
+     null
+    ]
+   ],
+   "converged": true,
+   "motors_only": [
+    "neck-unit",
+    "pitch-unit",
+    "roll-unit",
+    "devkit",
+    "spine-actuator"
+   ],
+   "outcome": "impossible",
+   "plans": 8,
+   "probes": [],
+   "proofs": [
+    "pitch-unit: nowhere on its line does it clear the skin, the spine, the cage and the fixed rooms; the best is -18.3 mm"
+   ],
+   "run": "pl.d258dd5c7ce2",
+   "seeds": [
+    -18.39,
+    -19.28
+   ],
+   "segment": "seg.thorax",
+   "slack_mm": -18.39,
+   "splits": [
+    "sp.cervicothoracic.three-units-thorax",
+    "sp.compute.devkit-thorax",
+    "sp.shoulder.pitch-roll-thorax",
+    "sp.spine.thorax-pair-pelvis-one"
+   ],
+   "spread": {
+    "back": {
+     "left_l": 0.03,
+     "need_l": 0.05,
+     "ok": false
+    },
+    "breast": {
+     "left_l": 0.799,
+     "need_l": 0.8,
+     "ok": false
+    },
+    "inside-cage": {
+     "left_l": 2.768,
+     "need_l": 0.7,
+     "ok": true
+    }
+   },
+   "strict": false
+  },
+  {
+   "binding": [
+    [
+     "ribcage",
+     "pitch-unit (right)",
+     null
+    ],
+    [
+     "ribcage",
+     "pitch-unit (left)",
+     null
+    ]
+   ],
+   "converged": false,
+   "motors_only": [
+    "neck-unit",
+    "pitch-unit",
+    "roll-unit",
+    "compute",
+    "cooling",
+    "spine-actuator"
+   ],
+   "outcome": "no fit found",
+   "plans": 8,
+   "probes": [],
+   "proofs": [],
+   "run": "pl.b1f598d3456b",
+   "seeds": [
+    -15.75,
+    -14.19
+   ],
+   "segment": "seg.thorax",
+   "slack_mm": -14.19,
+   "splits": [
+    "sp.cervicothoracic.three-units-thorax",
+    "sp.compute.carrier-thorax",
+    "sp.shoulder.chest-bowden",
+    "sp.spine.all-thorax"
+   ],
+   "spread": {
+    "back": {
+     "left_l": 0.029,
+     "need_l": 0.05,
+     "ok": false
+    },
+    "breast": {
+     "left_l": 0.802,
+     "need_l": 0.8,
+     "ok": true
+    },
+    "inside-cage": {
+     "left_l": 2.916,
+     "need_l": 0.7,
+     "ok": true
+    }
+   },
+   "strict": false
+  },
+  {
+   "binding": [
+    [
+     "ribcage",
+     "roll-unit (left)",
+     null
+    ],
+    [
+     "ribcage",
+     "pitch-unit (left)",
+     null
+    ],
+    [
+     "ribcage",
+     "roll-unit (right)",
+     null
+    ]
+   ],
+   "converged": false,
+   "motors_only": [
+    "neck-unit",
+    "pitch-unit",
+    "roll-unit",
+    "devkit",
+    "spine-actuator"
+   ],
+   "outcome": "no fit found",
+   "plans": 8,
+   "probes": [],
+   "proofs": [],
+   "run": "pl.38bd3e5ce57e",
+   "seeds": [
+    -17.02,
+    -18.3
+   ],
+   "segment": "seg.thorax",
+   "slack_mm": -17.02,
+   "splits": [
+    "sp.cervicothoracic.three-units-thorax",
+    "sp.compute.devkit-thorax",
+    "sp.shoulder.chest-bowden",
+    "sp.spine.thorax-pair-pelvis-one"
+   ],
+   "spread": {
+    "back": {
+     "left_l": 0.03,
+     "need_l": 0.05,
+     "ok": false
+    },
+    "breast": {
+     "left_l": 0.8,
+     "need_l": 0.8,
+     "ok": true
+    },
+    "inside-cage": {
+     "left_l": 2.122,
+     "need_l": 0.7,
+     "ok": true
+    }
+   },
+   "strict": false
+  },
+  {
+   "binding": [
+    [
+     "ribcage",
+     "neck-unit 1",
+     null
+    ],
+    [
+     "ribcage",
+     "pitch-unit (right)",
+     null
+    ],
+    [
+     "ribcage",
+     "pitch-unit (left)",
+     null
+    ]
+   ],
+   "converged": false,
+   "motors_only": [
+    "neck-unit",
+    "pitch-unit",
+    "roll-unit",
+    "yaw-unit",
+    "compute",
+    "cooling",
+    "spine-actuator"
+   ],
+   "outcome": "no fit found",
+   "plans": 8,
+   "probes": [],
+   "proofs": [],
+   "run": "pl.5a558d2b0d26",
+   "seeds": [
+    -15.33,
+    -14.1
+   ],
+   "segment": "seg.thorax",
+   "slack_mm": -14.1,
+   "splits": [
+    "sp.cervicothoracic.three-units-thorax",
+    "sp.compute.carrier-thorax",
+    "sp.shoulder.chest-bowden-yaw-chest",
+    "sp.spine.thorax-pair-pelvis-one"
+   ],
+   "spread": {
+    "back": {
+     "left_l": 0.03,
+     "need_l": 0.05,
+     "ok": false
+    },
+    "breast": {
+     "left_l": 0.802,
+     "need_l": 0.8,
+     "ok": true
+    },
+    "inside-cage": {
+     "left_l": 2.797,
+     "need_l": 0.7,
+     "ok": true
+    }
+   },
+   "strict": false
+  },
+  {
+   "binding": [
+    [
+     "part to part",
+     "neck-unit 1",
+     "back-fall-zone 2"
+    ],
+    [
+     "skin",
+     "pitch-unit (right)",
+     null
+    ],
+    [
+     "skin",
+     "pitch-unit (left)",
+     null
+    ],
+    [
+     "skin",
+     "neck-unit 1",
+     null
+    ]
+   ],
+   "converged": false,
+   "motors_only": [
+    "neck-unit",
+    "pitch-unit",
+    "roll-unit",
+    "compute",
+    "cooling",
+    "spine-actuator"
+   ],
+   "outcome": "impossible",
+   "plans": 8,
+   "probes": [],
+   "proofs": [
+    "pitch-unit: nowhere on its line does it clear the skin, the spine, the cage and the fixed rooms; the best is -18.3 mm"
+   ],
+   "run": "pl.db8b9f550a0b",
+   "seeds": [
+    -19.5,
+    -22.32
+   ],
+   "segment": "seg.thorax",
+   "slack_mm": -19.5,
+   "splits": [
+    "sp.battery.thorax",
+    "sp.cervicothoracic.three-units-thorax",
+    "sp.compute.carrier-thorax",
+    "sp.shoulder.pitch-roll-thorax",
+    "sp.spine.all-thorax"
+   ],
+   "spread": {
+    "back": {
+     "left_l": 0.03,
+     "need_l": 0.05,
+     "ok": false
+    },
+    "breast": {
+     "left_l": 0.8,
+     "need_l": 0.8,
+     "ok": true
+    },
+    "inside-cage": {
+     "left_l": 2.945,
+     "need_l": 0.7,
+     "ok": true
+    }
+   },
+   "strict": false
+  },
+  {
+   "binding": [
+    [
+     "ribcage",
+     "spine-actuator 1",
+     null
+    ],
+    [
+     "part to part",
+     "battery-pack",
+     "devkit"
+    ],
+    [
+     "skin",
+     "pitch-unit (right)",
+     null
+    ],
+    [
+     "ribcage",
+     "devkit",
+     null
+    ]
+   ],
+   "converged": true,
+   "motors_only": [
+    "neck-unit",
+    "pitch-unit",
+    "roll-unit",
+    "devkit",
+    "spine-actuator"
+   ],
+   "outcome": "impossible",
+   "plans": 8,
+   "probes": [],
+   "proofs": [
+    "pitch-unit: nowhere on its line does it clear the skin, the spine, the cage and the fixed rooms; the best is -18.3 mm"
+   ],
+   "run": "pl.56dbd9849aa5",
+   "seeds": [
+    -19.42,
+    -18.94
+   ],
+   "segment": "seg.thorax",
+   "slack_mm": -18.94,
+   "splits": [
+    "sp.battery.thorax",
+    "sp.cervicothoracic.three-units-thorax",
+    "sp.compute.devkit-thorax",
+    "sp.shoulder.pitch-roll-thorax",
+    "sp.spine.thorax-pair-pelvis-one"
+   ],
+   "spread": {
+    "back": {
+     "left_l": 0.026,
+     "need_l": 0.05,
+     "ok": false
+    },
+    "breast": {
+     "left_l": 0.797,
+     "need_l": 0.8,
+     "ok": false
+    },
+    "inside-cage": {
+     "left_l": 2.982,
+     "need_l": 0.7,
+     "ok": true
+    }
+   },
+   "strict": false
+  },
+  {
+   "binding": [
+    [
+     "ribcage",
+     "pitch-unit (right)",
+     null
+    ],
+    [
+     "ribcage",
+     "pitch-unit (left)",
+     null
+    ]
+   ],
+   "converged": false,
+   "motors_only": [
+    "neck-unit",
+    "pitch-unit",
+    "roll-unit",
+    "devkit",
+    "spine-actuator"
+   ],
+   "outcome": "no fit found",
+   "plans": 8,
+   "probes": [],
+   "proofs": [],
+   "run": "pl.26660997e30a",
+   "seeds": [
+    -16.94,
+    -18.65
+   ],
+   "segment": "seg.thorax",
+   "slack_mm": -16.94,
+   "splits": [
+    "sp.cervicothoracic.three-units-thorax",
+    "sp.compute.devkit-thorax",
+    "sp.shoulder.chest-bowden",
+    "sp.spine.all-thorax"
+   ],
+   "spread": {
+    "back": {
+     "left_l": 0.029,
+     "need_l": 0.05,
+     "ok": false
+    },
+    "breast": {
+     "left_l": 0.801,
+     "need_l": 0.8,
+     "ok": true
+    },
+    "inside-cage": {
+     "left_l": 1.705,
+     "need_l": 0.7,
+     "ok": true
+    }
+   },
+   "strict": false
+  },
+  {
+   "binding": [
+    [
+     "ribcage",
+     "compute",
+     null
+    ]
+   ],
+   "converged": false,
+   "motors_only": [
+    "neck-unit",
+    "pitch-unit",
+    "roll-unit",
+    "compute",
+    "cooling",
+    "spine-actuator"
+   ],
+   "outcome": "no fit found",
+   "plans": 8,
+   "probes": [],
+   "proofs": [],
+   "run": "pl.b50984a9a018",
+   "seeds": [
+    -17.52,
+    -18.88
+   ],
+   "segment": "seg.thorax",
+   "slack_mm": -17.52,
+   "splits": [
+    "sp.battery.thorax",
+    "sp.cervicothoracic.three-units-thorax",
+    "sp.compute.carrier-thorax",
+    "sp.shoulder.chest-bowden",
+    "sp.spine.thorax-pair-pelvis-one"
+   ],
+   "spread": {
+    "back": {
+     "left_l": 0.03,
+     "need_l": 0.05,
+     "ok": false
+    },
+    "breast": {
+     "left_l": 0.794,
+     "need_l": 0.8,
+     "ok": false
+    },
+    "inside-cage": {
+     "left_l": 2.284,
+     "need_l": 0.7,
+     "ok": true
+    }
+   },
+   "strict": false
+  },
+  {
+   "binding": [
+    [
+     "ribcage",
+     "spine-actuator 3",
+     null
+    ],
+    [
+     "ribcage",
+     "neck-unit 1",
+     null
+    ],
+    [
+     "ribcage",
+     "compute",
+     null
+    ]
+   ],
+   "converged": true,
+   "motors_only": [
+    "neck-unit",
+    "pitch-unit",
+    "roll-unit",
+    "yaw-unit",
+    "compute",
+    "cooling",
+    "spine-actuator"
+   ],
+   "outcome": "no fit found",
+   "plans": 8,
+   "probes": [],
+   "proofs": [],
+   "run": "pl.e10d401a99a5",
+   "seeds": [
+    -15.87,
+    -15.35
+   ],
+   "segment": "seg.thorax",
+   "slack_mm": -15.35,
+   "splits": [
+    "sp.cervicothoracic.three-units-thorax",
+    "sp.compute.carrier-thorax",
+    "sp.shoulder.chest-bowden-yaw-chest",
+    "sp.spine.all-thorax"
+   ],
+   "spread": {
+    "back": {
+     "left_l": 0.029,
+     "need_l": 0.05,
+     "ok": false
+    },
+    "breast": {
+     "left_l": 0.791,
+     "need_l": 0.8,
+     "ok": false
+    },
+    "inside-cage": {
+     "left_l": 2.479,
+     "need_l": 0.7,
+     "ok": true
+    }
+   },
+   "strict": false
+  },
+  {
+   "binding": [
+    [
+     "ribcage",
+     "roll-unit (right)",
+     null
+    ],
+    [
+     "ribcage",
+     "roll-unit (left)",
+     null
+    ]
+   ],
+   "converged": false,
+   "motors_only": [
+    "neck-unit",
+    "pitch-unit",
+    "roll-unit",
+    "yaw-unit",
+    "devkit",
+    "spine-actuator"
+   ],
+   "outcome": "no fit found",
+   "plans": 8,
+   "probes": [],
+   "proofs": [],
+   "run": "pl.29fe97c3513b",
+   "seeds": [
+    -17.94,
+    -16.45
+   ],
+   "segment": "seg.thorax",
+   "slack_mm": -16.45,
+   "splits": [
+    "sp.cervicothoracic.three-units-thorax",
+    "sp.compute.devkit-thorax",
+    "sp.shoulder.chest-bowden-yaw-chest",
+    "sp.spine.thorax-pair-pelvis-one"
+   ],
+   "spread": {
+    "back": {
+     "left_l": 0.03,
+     "need_l": 0.05,
+     "ok": false
+    },
+    "breast": {
+     "left_l": 0.801,
+     "need_l": 0.8,
+     "ok": true
+    },
+    "inside-cage": {
+     "left_l": 2.191,
+     "need_l": 0.7,
+     "ok": true
+    }
+   },
+   "strict": false
+  },
+  {
+   "binding": [
+    [
+     "ribcage",
+     "roll-unit (left)",
+     null
+    ],
+    [
+     "ribcage",
+     "roll-unit (right)",
+     null
+    ],
+    [
+     "ribcage",
+     "battery-pack",
+     null
+    ],
+    [
+     "ribcage",
+     "spine-actuator 2",
+     null
+    ]
+   ],
+   "converged": false,
+   "motors_only": [
+    "neck-unit",
+    "pitch-unit",
+    "roll-unit",
+    "devkit",
+    "spine-actuator"
+   ],
+   "outcome": "impossible",
+   "plans": 8,
+   "probes": [],
+   "proofs": [
+    "pitch-unit: nowhere on its line does it clear the skin, the spine, the cage and the fixed rooms; the best is -18.3 mm"
+   ],
+   "run": "pl.2d8e34382838",
+   "seeds": [
+    -21.91,
+    -20.28
+   ],
+   "segment": "seg.thorax",
+   "slack_mm": -20.28,
+   "splits": [
+    "sp.battery.thorax",
+    "sp.cervicothoracic.three-units-thorax",
+    "sp.compute.devkit-thorax",
+    "sp.shoulder.pitch-roll-thorax",
+    "sp.spine.all-thorax"
+   ],
+   "spread": {
+    "back": {
+     "left_l": 0.028,
+     "need_l": 0.05,
+     "ok": false
+    },
+    "breast": {
+     "left_l": 0.779,
+     "need_l": 0.8,
+     "ok": false
+    },
+    "inside-cage": {
+     "left_l": 2.972,
+     "need_l": 0.7,
+     "ok": true
+    }
+   },
+   "strict": false
+  },
+  {
+   "binding": [
+    [
+     "ribcage",
+     "spine-actuator 2",
+     null
+    ]
+   ],
+   "converged": false,
+   "motors_only": [
+    "neck-unit",
+    "pitch-unit",
+    "roll-unit",
+    "compute",
+    "cooling",
+    "spine-actuator"
+   ],
+   "outcome": "no fit found",
+   "plans": 8,
+   "probes": [],
+   "proofs": [],
+   "run": "pl.ff31206fe296",
+   "seeds": [
+    -19.54,
+    -20.72
+   ],
+   "segment": "seg.thorax",
+   "slack_mm": -19.54,
+   "splits": [
+    "sp.battery.thorax",
+    "sp.cervicothoracic.three-units-thorax",
+    "sp.compute.carrier-thorax",
+    "sp.shoulder.chest-bowden",
+    "sp.spine.all-thorax"
+   ],
+   "spread": {
+    "back": {
+     "left_l": 0.029,
+     "need_l": 0.05,
+     "ok": false
+    },
+    "breast": {
+     "left_l": 0.787,
+     "need_l": 0.8,
+     "ok": false
+    },
+    "inside-cage": {
+     "left_l": 2.224,
+     "need_l": 0.7,
+     "ok": true
+    }
+   },
+   "strict": false
+  },
+  {
+   "binding": [
+    [
+     "spine",
+     "roll-unit (right)",
+     "spine_t12"
+    ],
+    [
+     "ribcage",
+     "spine-actuator 1",
+     null
+    ],
+    [
+     "part to part",
+     "neck-unit 1",
+     "devkit"
+    ],
+    [
+     "part to part",
+     "roll-unit (right)",
+     "devkit"
+    ]
+   ],
+   "converged": false,
+   "motors_only": [
+    "neck-unit",
+    "pitch-unit",
+    "roll-unit",
+    "devkit",
+    "spine-actuator"
+   ],
+   "outcome": "no fit found",
+   "plans": 8,
+   "probes": [],
+   "proofs": [],
+   "run": "pl.9023a0977916",
+   "seeds": [
+    -22.18,
+    -19.44
+   ],
+   "segment": "seg.thorax",
+   "slack_mm": -19.44,
+   "splits": [
+    "sp.battery.thorax",
+    "sp.cervicothoracic.three-units-thorax",
+    "sp.compute.devkit-thorax",
+    "sp.shoulder.chest-bowden",
+    "sp.spine.thorax-pair-pelvis-one"
+   ],
+   "spread": {
+    "back": {
+     "left_l": 0.03,
+     "need_l": 0.05,
+     "ok": false
+    },
+    "breast": {
+     "left_l": 0.77,
+     "need_l": 0.8,
+     "ok": false
+    },
+    "inside-cage": {
+     "left_l": 2.292,
+     "need_l": 0.7,
+     "ok": true
+    }
+   },
+   "strict": false
+  },
+  {
+   "binding": [
+    [
+     "ribcage",
+     "devkit",
+     null
+    ]
+   ],
+   "converged": false,
+   "motors_only": [
+    "neck-unit",
+    "pitch-unit",
+    "roll-unit",
+    "yaw-unit",
+    "devkit",
+    "spine-actuator"
+   ],
+   "outcome": "no fit found",
+   "plans": 8,
+   "probes": [],
+   "proofs": [],
+   "run": "pl.5f0ef25179f1",
+   "seeds": [
+    -18.23,
+    -20.53
+   ],
+   "segment": "seg.thorax",
+   "slack_mm": -18.23,
+   "splits": [
+    "sp.cervicothoracic.three-units-thorax",
+    "sp.compute.devkit-thorax",
+    "sp.shoulder.chest-bowden-yaw-chest",
+    "sp.spine.all-thorax"
+   ],
+   "spread": {
+    "back": {
+     "left_l": 0.029,
+     "need_l": 0.05,
+     "ok": false
+    },
+    "breast": {
+     "left_l": 0.8,
+     "need_l": 0.8,
+     "ok": false
+    },
+    "inside-cage": {
+     "left_l": 2.149,
+     "need_l": 0.7,
+     "ok": true
+    }
+   },
+   "strict": false
+  },
+  {
+   "binding": [
+    [
+     "ribcage",
+     "roll-unit (right)",
+     null
+    ],
+    [
+     "ribcage",
+     "roll-unit (left)",
+     null
+    ],
+    [
+     "spine",
+     "pitch-unit (left)",
+     "spine_l1"
+    ],
+    [
+     "ribcage",
+     "pitch-unit (right)",
+     null
+    ]
+   ],
+   "converged": false,
+   "motors_only": [
+    "neck-unit",
+    "pitch-unit",
+    "roll-unit",
+    "yaw-unit",
+    "compute",
+    "cooling",
+    "spine-actuator"
+   ],
+   "outcome": "no fit found",
+   "plans": 8,
+   "probes": [],
+   "proofs": [],
+   "run": "pl.06634a346b3a",
+   "seeds": [
+    -19.08,
+    -20.15
+   ],
+   "segment": "seg.thorax",
+   "slack_mm": -19.08,
+   "splits": [
+    "sp.battery.thorax",
+    "sp.cervicothoracic.three-units-thorax",
+    "sp.compute.carrier-thorax",
+    "sp.shoulder.chest-bowden-yaw-chest",
+    "sp.spine.thorax-pair-pelvis-one"
+   ],
+   "spread": {
+    "back": {
+     "left_l": 0.03,
+     "need_l": 0.05,
+     "ok": false
+    },
+    "breast": {
+     "left_l": 0.762,
+     "need_l": 0.8,
+     "ok": false
+    },
+    "inside-cage": {
+     "left_l": 2.636,
+     "need_l": 0.7,
+     "ok": true
+    }
+   },
+   "strict": false
+  },
+  {
+   "binding": [
+    [
+     "ribcage",
+     "spine-actuator 3",
+     null
+    ],
+    [
+     "ribcage",
+     "spine-actuator 2",
+     null
+    ]
+   ],
+   "converged": true,
+   "motors_only": [
+    "neck-unit",
+    "pitch-unit",
+    "roll-unit",
+    "devkit",
+    "spine-actuator"
+   ],
+   "outcome": "no fit found",
+   "plans": 8,
+   "probes": [],
+   "proofs": [],
+   "run": "pl.4771628a63dc",
+   "seeds": [
+    -20.8,
+    -21.35
+   ],
+   "segment": "seg.thorax",
+   "slack_mm": -20.8,
+   "splits": [
+    "sp.battery.thorax",
+    "sp.cervicothoracic.three-units-thorax",
+    "sp.compute.devkit-thorax",
+    "sp.shoulder.chest-bowden",
+    "sp.spine.all-thorax"
+   ],
+   "spread": {
+    "back": {
+     "left_l": 0.028,
+     "need_l": 0.05,
+     "ok": false
+    },
+    "breast": {
+     "left_l": 0.766,
+     "need_l": 0.8,
+     "ok": false
+    },
+    "inside-cage": {
+     "left_l": 2.319,
+     "need_l": 0.7,
+     "ok": true
+    }
+   },
+   "strict": false
+  },
+  {
+   "binding": [
+    [
+     "part to part",
+     "cooling",
+     "spine-actuator 1"
+    ],
+    [
+     "ribcage",
+     "battery-pack",
+     null
+    ],
+    [
+     "part to part",
+     "roll-unit (left)",
+     "compute"
+    ],
+    [
+     "part to part",
+     "neck-unit 2",
+     "spine-actuator 1"
+    ]
+   ],
+   "converged": true,
+   "motors_only": [
+    "neck-unit",
+    "pitch-unit",
+    "roll-unit",
+    "yaw-unit",
+    "compute",
+    "cooling",
+    "spine-actuator"
+   ],
+   "outcome": "no fit found",
+   "plans": 8,
+   "probes": [],
+   "proofs": [],
+   "run": "pl.a4ce6c1bbaaf",
+   "seeds": [
+    -20.75,
+    -20.57
+   ],
+   "segment": "seg.thorax",
+   "slack_mm": -20.57,
+   "splits": [
+    "sp.battery.thorax",
+    "sp.cervicothoracic.three-units-thorax",
+    "sp.compute.carrier-thorax",
+    "sp.shoulder.chest-bowden-yaw-chest",
+    "sp.spine.all-thorax"
+   ],
+   "spread": {
+    "back": {
+     "left_l": 0.024,
+     "need_l": 0.05,
+     "ok": false
+    },
+    "breast": {
+     "left_l": 0.768,
+     "need_l": 0.8,
+     "ok": false
+    },
+    "inside-cage": {
+     "left_l": 1.789,
+     "need_l": 0.7,
+     "ok": true
+    }
+   },
+   "strict": false
+  },
+  {
+   "binding": [
+    [
+     "part to part",
+     "yaw-unit (right)",
+     "devkit"
+    ],
+    [
+     "part to part",
+     "yaw-unit (right)",
+     "battery-pack"
+    ],
+    [
+     "spine",
+     "yaw-unit (right)",
+     "spine_t5"
+    ],
+    [
+     "spine",
+     "yaw-unit (left)",
+     "spine_t5"
+    ]
+   ],
+   "converged": false,
+   "motors_only": [
+    "neck-unit",
+    "pitch-unit",
+    "roll-unit",
+    "yaw-unit",
+    "devkit",
+    "spine-actuator"
+   ],
+   "outcome": "no fit found",
+   "plans": 8,
+   "probes": [],
+   "proofs": [],
+   "run": "pl.351edf6ab12d",
+   "seeds": [
+    -27.04,
+    -24.58
+   ],
+   "segment": "seg.thorax",
+   "slack_mm": -24.58,
+   "splits": [
+    "sp.battery.thorax",
+    "sp.cervicothoracic.three-units-thorax",
+    "sp.compute.devkit-thorax",
+    "sp.shoulder.chest-bowden-yaw-chest",
+    "sp.spine.thorax-pair-pelvis-one"
+   ],
+   "spread": {
+    "back": {
+     "left_l": 0.026,
+     "need_l": 0.05,
+     "ok": false
+    },
+    "breast": {
+     "left_l": 0.764,
+     "need_l": 0.8,
+     "ok": false
+    },
+    "inside-cage": {
+     "left_l": 2.621,
+     "need_l": 0.7,
+     "ok": true
+    }
+   },
+   "strict": false
+  },
+  {
+   "binding": [
+    [
+     "ribcage",
+     "battery-pack",
+     null
+    ],
+    [
+     "part to part",
+     "spine-actuator 2",
+     "spine-actuator 3"
+    ],
+    [
+     "ribcage",
+     "neck-unit 3",
+     null
+    ],
+    [
+     "skin",
+     "neck-unit 3",
+     null
+    ]
+   ],
+   "converged": false,
+   "motors_only": [
+    "neck-unit",
+    "pitch-unit",
+    "roll-unit",
+    "yaw-unit",
+    "devkit",
+    "spine-actuator"
+   ],
+   "outcome": "no fit found",
+   "plans": 8,
+   "probes": [],
+   "proofs": [],
+   "run": "pl.23ad6f46899c",
+   "seeds": [
+    -19.7,
+    -22.19
+   ],
+   "segment": "seg.thorax",
+   "slack_mm": -19.7,
+   "splits": [
+    "sp.battery.thorax",
+    "sp.cervicothoracic.three-units-thorax",
+    "sp.compute.devkit-thorax",
+    "sp.shoulder.chest-bowden-yaw-chest",
+    "sp.spine.all-thorax"
+   ],
+   "spread": {
+    "back": {
+     "left_l": 0.03,
+     "need_l": 0.05,
+     "ok": false
+    },
+    "breast": {
+     "left_l": 0.792,
+     "need_l": 0.8,
+     "ok": false
+    },
+    "inside-cage": {
+     "left_l": 1.864,
+     "need_l": 0.7,
+     "ok": true
+    }
+   },
+   "strict": false
+  },
+  {
+   "binding": [
+    [
+     "ribcage",
+     "roll-unit (right)",
+     null
+    ],
+    [
+     "spine",
+     "battery-pack",
+     "spine_t5"
+    ],
+    [
+     "ribcage",
+     "roll-unit (left)",
+     null
+    ],
+    [
+     "spine",
+     "roll-unit (left)",
+     "spine_l1"
+    ]
+   ],
+   "converged": true,
+   "motors_only": [
+    "neck-unit",
+    "pitch-unit",
+    "roll-unit",
+    "yaw-unit",
+    "compute",
+    "cooling"
+   ],
+   "outcome": "no fit found",
+   "plans": 8,
+   "probes": [],
+   "proofs": [],
+   "run": "pl.c951e38111e9",
+   "seeds": [
+    -18.13,
+    -17.5
+   ],
+   "segment": "seg.thorax",
+   "slack_mm": -17.5,
+   "splits": [
+    "sp.battery.thorax",
+    "sp.cervicothoracic.three-units-thorax",
+    "sp.compute.carrier-thorax",
+    "sp.shoulder.chest-bowden-yaw-chest",
+    "sp.spine.all-pelvis"
+   ],
+   "spread": {
+    "back": {
+     "left_l": 0.03,
+     "need_l": 0.05,
+     "ok": false
+    },
+    "breast": {
+     "left_l": 0.79,
+     "need_l": 0.8,
+     "ok": false
+    },
+    "inside-cage": {
+     "left_l": 2.791,
+     "need_l": 0.2,
+     "ok": true
+    }
+   },
+   "strict": false
+  },
+  {
+   "binding": [
+    [
+     "ribcage",
+     "devkit",
+     null
+    ],
+    [
+     "part to part",
+     "battery-pack",
+     "devkit"
+    ],
+    [
+     "part to part",
+     "pitch-unit (left)",
+     "roll-unit (left)"
+    ],
+    [
+     "part to part",
+     "pitch-unit (right)",
+     "roll-unit (right)"
+    ]
+   ],
+   "converged": false,
+   "motors_only": [
+    "neck-unit",
+    "pitch-unit",
+    "roll-unit",
+    "yaw-unit",
+    "devkit"
+   ],
+   "outcome": "no fit found",
+   "plans": 8,
+   "probes": [],
+   "proofs": [],
+   "run": "pl.b5340f929544",
+   "seeds": [
+    -16.19,
+    -17.84
+   ],
+   "segment": "seg.thorax",
+   "slack_mm": -16.19,
+   "splits": [
+    "sp.battery.thorax",
+    "sp.cervicothoracic.three-units-thorax",
+    "sp.compute.devkit-thorax",
+    "sp.shoulder.chest-bowden-yaw-chest",
+    "sp.spine.all-pelvis"
+   ],
+   "spread": {
+    "back": {
+     "left_l": 0.03,
+     "need_l": 0.05,
+     "ok": false
+    },
+    "breast": {
+     "left_l": 0.802,
+     "need_l": 0.8,
+     "ok": true
+    },
+    "inside-cage": {
+     "left_l": 2.406,
+     "need_l": 0.2,
+     "ok": true
+    }
+   },
+   "strict": false
+  },
+  {
+   "binding": [
+    [
+     "ribcage",
+     "compute",
+     null
+    ],
+    [
+     "ribcage",
+     "neck-unit 1",
+     null
+    ],
+    [
+     "ribcage",
+     "roll-unit (right)",
+     null
+    ]
+   ],
+   "converged": false,
+   "motors_only": [
+    "neck-unit",
+    "pitch-unit",
+    "roll-unit",
+    "compute",
+    "cooling"
+   ],
+   "outcome": "no fit found",
+   "plans": 8,
+   "probes": [
+    {
+     "outcome": "no fit found",
+     "run": "pl.e273521372d5",
+     "slack_mm": -17.23,
+     "variant": {
+      "shape": [
+       "battery-pack",
+       "brick"
+      ]
+     }
+    },
+    {
+     "outcome": "no fit found",
+     "run": "pl.144acba01ae5",
+     "slack_mm": -16.98,
+     "variant": {
+      "shape": [
+       "battery-pack",
+       "one layer"
+      ]
+     }
+    },
+    {
+     "outcome": "no fit found",
+     "run": "pl.787242969d34",
+     "slack_mm": -17.74,
+     "variant": {
+      "shape": [
+       "battery-pack",
+       "thin"
+      ]
+     }
+    },
+    {
+     "outcome": "no fit found",
+     "run": "pl.7beafe075154",
+     "slack_mm": -15.41,
+     "variant": {
+      "scale": [
+       "battery-pack",
+       0.8
+      ]
+     }
+    },
+    {
+     "outcome": "no fit found",
+     "run": "pl.da55f1d64c04",
+     "slack_mm": -9.95,
+     "variant": {
+      "without": "battery-pack"
+     }
+    },
+    {
+     "outcome": "no fit found",
+     "run": "pl.b70a9625fbc6",
+     "slack_mm": -16.16,
+     "variant": {
+      "shape": [
+       "cooling",
+       "brick"
+      ]
+     }
+    },
+    {
+     "outcome": "no fit found",
+     "run": "pl.04d232ba7e5f",
+     "slack_mm": -20.09,
+     "variant": {
+      "shape": [
+       "cooling",
+       "slab"
+      ]
+     }
+    },
+    {
+     "outcome": "no fit found",
+     "run": "pl.ec39f0ef97b1",
+     "slack_mm": -16.36,
+     "variant": {
+      "scale": [
+       "cooling",
+       0.8
+      ]
+     }
+    },
+    {
+     "outcome": "no fit found",
+     "run": "pl.20ffe51787ca",
+     "slack_mm": -16.53,
+     "variant": {
+      "without": "cooling"
+     }
+    },
+    {
+     "outcome": "no fit found",
+     "run": "pl.271df0a97bdf",
+     "slack_mm": -15.93,
+     "variant": {
+      "without": "back-fall-zone"
+     }
+    },
+    {
+     "outcome": "no fit found",
+     "run": "pl.0c958852ab8d",
+     "slack_mm": -15.61,
+     "variant": {
+      "without": "neck-unit"
+     }
+    },
+    {
+     "outcome": "no fit found",
+     "run": "pl.dec2ac9bff00",
+     "slack_mm": -13.95,
+     "variant": {
+      "without": "pitch-unit"
+     }
+    },
+    {
+     "outcome": "no fit found",
+     "run": "pl.2e183c68dc9b",
+     "slack_mm": -14.53,
+     "variant": {
+      "without": "roll-unit"
+     }
+    },
+    {
+     "outcome": "no fit found",
+     "run": "pl.b2d2768ca544",
+     "slack_mm": -12.67,
+     "variant": {
+      "without": "fall-sweep"
+     }
+    },
+    {
+     "outcome": "no fit found",
+     "run": "pl.47213296d1ef",
+     "slack_mm": -14.81,
+     "variant": {
+      "without": "compute"
+     }
+    },
+    {
+     "outcome": "no fit found",
+     "run": "pl.526673dd8028",
+     "slack_mm": -15.92,
+     "variant": {
+      "halves": "battery-pack"
+     }
+    },
+    {
+     "outcome": "no fit found",
+     "run": "pl.39deb176042f",
+     "slack_mm": -17.1,
+     "variant": {
+      "spine_less_mm": 5.0
+     }
+    },
+    {
+     "outcome": "no fit found",
+     "run": "pl.5734243b81a6",
+     "slack_mm": -12.18,
+     "variant": {
+      "halves": "battery-pack",
+      "spine_less_mm": 5.0
+     }
+    }
+   ],
+   "proofs": [],
+   "run": "pl.134cdb443e1f",
+   "seeds": [
+    -15.73,
+    -18.2
+   ],
+   "segment": "seg.thorax",
+   "slack_mm": -15.73,
+   "splits": [
+    "sp.battery.thorax",
+    "sp.cervicothoracic.three-units-thorax",
+    "sp.compute.carrier-thorax",
+    "sp.shoulder.chest-bowden",
+    "sp.spine.all-pelvis"
+   ],
+   "spread": {
+    "back": {
+     "left_l": 0.03,
+     "need_l": 0.05,
+     "ok": false
+    },
+    "breast": {
+     "left_l": 0.798,
+     "need_l": 0.8,
+     "ok": false
+    },
+    "inside-cage": {
+     "left_l": 2.785,
+     "need_l": 0.2,
+     "ok": true
+    }
+   },
+   "strict": false
+  },
+  {
+   "binding": [
+    [
+     "ribcage",
+     "neck-unit 3",
+     null
+    ],
+    [
+     "ribcage",
+     "devkit",
+     null
+    ],
+    [
+     "skin",
+     "neck-unit 3",
+     null
+    ],
+    [
+     "part to part",
+     "battery-pack",
+     "devkit"
+    ]
+   ],
+   "converged": true,
+   "motors_only": [
+    "neck-unit",
+    "pitch-unit",
+    "roll-unit",
+    "devkit"
+   ],
+   "outcome": "no fit found",
+   "plans": 8,
+   "probes": [],
+   "proofs": [],
+   "run": "pl.01202570a87d",
+   "seeds": [
+    -16.34,
+    -15.86
+   ],
+   "segment": "seg.thorax",
+   "slack_mm": -15.86,
+   "splits": [
+    "sp.battery.thorax",
+    "sp.cervicothoracic.three-units-thorax",
+    "sp.compute.devkit-thorax",
+    "sp.shoulder.chest-bowden",
+    "sp.spine.all-pelvis"
+   ],
+   "spread": {
+    "back": {
+     "left_l": 0.03,
+     "need_l": 0.05,
+     "ok": false
+    },
+    "breast": {
+     "left_l": 0.799,
+     "need_l": 0.8,
+     "ok": false
+    },
+    "inside-cage": {
+     "left_l": 3.193,
+     "need_l": 0.2,
+     "ok": true
+    }
+   },
+   "strict": false
+  },
+  {
+   "binding": [
+    [
+     "part to part",
+     "pitch-unit (left)",
+     "cooling"
+    ],
+    [
+     "part to part",
+     "neck-unit 1",
+     "yaw-unit (left)"
+    ],
+    [
+     "part to part",
+     "neck-unit 1",
+     "neck-unit 3"
+    ],
+    [
+     "ribcage",
+     "neck-unit 2",
+     null
+    ]
+   ],
+   "converged": true,
+   "motors_only": [
+    "neck-unit",
+    "pitch-unit",
+    "roll-unit",
+    "yaw-unit",
+    "compute",
+    "cooling"
+   ],
+   "outcome": "no fit found",
+   "plans": 8,
+   "probes": [
+    {
+     "outcome": "no fit found",
+     "run": "pl.05fb9418d2d9",
+     "slack_mm": -11.18,
+     "variant": {
+      "spine_less_mm": 5.0
+     }
+    }
+   ],
+   "proofs": [],
+   "run": "pl.ce2d1445c3ee",
+   "seeds": [
+    -10.52,
+    -10.88
+   ],
+   "segment": "seg.thorax",
+   "slack_mm": -10.52,
+   "splits": [
+    "sp.cervicothoracic.three-units-thorax",
+    "sp.compute.carrier-thorax",
+    "sp.shoulder.chest-bowden-yaw-chest",
+    "sp.spine.all-pelvis"
+   ],
+   "spread": {
+    "back": {
+     "left_l": 0.03,
+     "need_l": 0.05,
+     "ok": false
+    },
+    "breast": {
+     "left_l": 0.803,
+     "need_l": 0.8,
+     "ok": true
+    },
+    "inside-cage": {
+     "left_l": 2.762,
+     "need_l": 0.2,
+     "ok": true
+    }
+   },
+   "strict": false
+  },
+  {
+   "binding": [
+    [
+     "ribcage",
+     "roll-unit (right)",
+     null
+    ],
+    [
+     "ribcage",
+     "neck-unit 1",
+     null
+    ],
+    [
+     "ribcage",
+     "devkit",
+     null
+    ]
+   ],
+   "converged": true,
+   "motors_only": [
+    "neck-unit",
+    "pitch-unit",
+    "roll-unit",
+    "yaw-unit",
+    "devkit"
+   ],
+   "outcome": "no fit found",
+   "plans": 8,
+   "probes": [],
+   "proofs": [],
+   "run": "pl.e97ee2d2c2c1",
+   "seeds": [
+    -14.08,
+    -14.88
+   ],
+   "segment": "seg.thorax",
+   "slack_mm": -14.08,
+   "splits": [
+    "sp.cervicothoracic.three-units-thorax",
+    "sp.compute.devkit-thorax",
+    "sp.shoulder.chest-bowden-yaw-chest",
+    "sp.spine.all-pelvis"
+   ],
+   "spread": {
+    "back": {
+     "left_l": 0.03,
+     "need_l": 0.05,
+     "ok": false
+    },
+    "breast": {
+     "left_l": 0.803,
+     "need_l": 0.8,
+     "ok": true
+    },
+    "inside-cage": {
+     "left_l": 2.413,
+     "need_l": 0.2,
+     "ok": true
+    }
+   },
+   "strict": false
+  },
+  {
+   "binding": [
+    [
+     "skin",
+     "pitch-unit (right)",
+     null
+    ],
+    [
+     "skin",
+     "pitch-unit (left)",
+     null
+    ]
+   ],
+   "converged": true,
+   "motors_only": [
+    "neck-unit",
+    "pitch-unit",
+    "roll-unit",
+    "compute",
+    "cooling"
+   ],
+   "outcome": "impossible",
+   "plans": 8,
+   "probes": [],
+   "proofs": [
+    "pitch-unit: nowhere on its line does it clear the skin, the spine, the cage and the fixed rooms; the best is -18.3 mm"
+   ],
+   "run": "pl.6a9cc57ce9aa",
+   "seeds": [
+    -18.39,
+    -18.38
+   ],
+   "segment": "seg.thorax",
+   "slack_mm": -18.38,
+   "splits": [
+    "sp.battery.thorax",
+    "sp.cervicothoracic.three-units-thorax",
+    "sp.compute.carrier-thorax",
+    "sp.shoulder.pitch-roll-thorax",
+    "sp.spine.all-pelvis"
+   ],
+   "spread": {
+    "back": {
+     "left_l": 0.03,
+     "need_l": 0.05,
+     "ok": false
+    },
+    "breast": {
+     "left_l": 0.801,
+     "need_l": 0.8,
+     "ok": true
+    },
+    "inside-cage": {
+     "left_l": 2.706,
+     "need_l": 0.2,
+     "ok": true
+    }
+   },
+   "strict": false
+  },
+  {
+   "binding": [
+    [
+     "skin",
+     "pitch-unit (right)",
+     null
+    ],
+    [
+     "ribcage",
+     "battery-pack",
+     null
+    ],
+    [
+     "skin",
+     "pitch-unit (left)",
+     null
+    ],
+    [
+     "part to part",
+     "battery-pack",
+     "devkit"
+    ]
+   ],
+   "converged": false,
+   "motors_only": [
+    "neck-unit",
+    "pitch-unit",
+    "roll-unit",
+    "devkit"
+   ],
+   "outcome": "impossible",
+   "plans": 8,
+   "probes": [],
+   "proofs": [
+    "pitch-unit: nowhere on its line does it clear the skin, the spine, the cage and the fixed rooms; the best is -18.3 mm"
+   ],
+   "run": "pl.d9189a56235b",
+   "seeds": [
+    -18.38,
+    -23.52
+   ],
+   "segment": "seg.thorax",
+   "slack_mm": -18.38,
+   "splits": [
+    "sp.battery.thorax",
+    "sp.cervicothoracic.three-units-thorax",
+    "sp.compute.devkit-thorax",
+    "sp.shoulder.pitch-roll-thorax",
+    "sp.spine.all-pelvis"
+   ],
+   "spread": {
+    "back": {
+     "left_l": 0.03,
+     "need_l": 0.05,
+     "ok": false
+    },
+    "breast": {
+     "left_l": 0.798,
+     "need_l": 0.8,
+     "ok": false
+    },
+    "inside-cage": {
+     "left_l": 3.477,
+     "need_l": 0.2,
+     "ok": true
+    }
+   },
+   "strict": false
+  },
+  {
+   "binding": [
+    [
+     "ribcage",
+     "pitch-unit (right)",
+     null
+    ],
+    [
+     "part to part",
+     "pitch-unit (right)",
+     "pitch-unit (left)"
+    ],
+    [
+     "ribcage",
+     "pitch-unit (left)",
+     null
+    ],
+    [
+     "ribcage",
+     "cooling",
+     null
+    ]
+   ],
+   "converged": true,
+   "motors_only": [
+    "neck-unit",
+    "pitch-unit",
+    "roll-unit",
+    "compute",
+    "cooling"
+   ],
+   "outcome": "no fit found",
+   "plans": 8,
+   "probes": [
+    {
+     "outcome": "no fit found",
+     "run": "pl.4303aa030536",
+     "slack_mm": -10.01,
+     "variant": {
+      "shape": [
+       "cooling",
+       "brick"
+      ]
+     }
+    },
+    {
+     "outcome": "no fit found",
+     "run": "pl.ca6d9f8a94fe",
+     "slack_mm": -11.82,
+     "variant": {
+      "shape": [
+       "cooling",
+       "slab"
+      ]
+     }
+    },
+    {
+     "outcome": "no fit found",
+     "run": "pl.abfee1d53bbf",
+     "slack_mm": -8.61,
+     "variant": {
+      "scale": [
+       "cooling",
+       0.8
+      ]
+     }
+    },
+    {
+     "outcome": "no fit found",
+     "run": "pl.28c2d62d546f",
+     "slack_mm": -6.2,
+     "variant": {
+      "without": "cooling"
+     }
+    },
+    {
+     "outcome": "no fit found",
+     "run": "pl.58b9187e0ba0",
+     "slack_mm": -9.78,
+     "variant": {
+      "without": "back-fall-zone"
+     }
+    },
+    {
+     "outcome": "no fit found",
+     "run": "pl.943688b5fef2",
+     "slack_mm": -7.01,
+     "variant": {
+      "without": "neck-unit"
+     }
+    },
+    {
+     "outcome": "no fit found",
+     "run": "pl.65421b2756c6",
+     "slack_mm": -4.1,
+     "variant": {
+      "without": "pitch-unit"
+     }
+    },
+    {
+     "outcome": "no fit found",
+     "run": "pl.879ca0b761a2",
+     "slack_mm": -5.63,
+     "variant": {
+      "without": "roll-unit"
+     }
+    },
+    {
+     "outcome": "no fit found",
+     "run": "pl.2655d1192bc7",
+     "slack_mm": -6.14,
+     "variant": {
+      "without": "fall-sweep"
+     }
+    },
+    {
+     "outcome": "no fit found",
+     "run": "pl.295d20835d84",
+     "slack_mm": -8.01,
+     "variant": {
+      "without": "compute"
+     }
+    },
+    {
+     "outcome": "no fit found",
+     "run": "pl.3670697f4efa",
+     "slack_mm": -7.76,
+     "variant": {
+      "spine_less_mm": 5.0
+     }
+    }
+   ],
+   "proofs": [],
+   "run": "pl.76acbed2a388",
+   "seeds": [
+    -9.22,
+    -9.93
+   ],
+   "segment": "seg.thorax",
+   "slack_mm": -9.22,
+   "splits": [
+    "sp.cervicothoracic.three-units-thorax",
+    "sp.compute.carrier-thorax",
+    "sp.shoulder.chest-bowden",
+    "sp.spine.all-pelvis"
+   ],
+   "spread": {
+    "back": {
+     "left_l": 0.03,
+     "need_l": 0.05,
+     "ok": false
+    },
+    "breast": {
+     "left_l": 0.803,
+     "need_l": 0.8,
+     "ok": true
+    },
+    "inside-cage": {
+     "left_l": 2.601,
+     "need_l": 0.2,
+     "ok": true
+    }
+   },
+   "strict": false
+  },
+  {
+   "binding": [
+    [
+     "ribcage",
+     "pitch-unit (left)",
+     null
+    ],
+    [
+     "ribcage",
+     "roll-unit (right)",
+     null
+    ]
+   ],
+   "converged": false,
+   "motors_only": [
+    "neck-unit",
+    "pitch-unit",
+    "roll-unit",
+    "devkit"
+   ],
+   "outcome": "no fit found",
+   "plans": 8,
+   "probes": [],
+   "proofs": [],
+   "run": "pl.389ba2c0f372",
+   "seeds": [
+    -12.19,
+    -16.04
+   ],
+   "segment": "seg.thorax",
+   "slack_mm": -12.19,
+   "splits": [
+    "sp.cervicothoracic.three-units-thorax",
+    "sp.compute.devkit-thorax",
+    "sp.shoulder.chest-bowden",
+    "sp.spine.all-pelvis"
+   ],
+   "spread": {
+    "back": {
+     "left_l": 0.03,
+     "need_l": 0.05,
+     "ok": false
+    },
+    "breast": {
+     "left_l": 0.803,
+     "need_l": 0.8,
+     "ok": true
+    },
+    "inside-cage": {
+     "left_l": 2.407,
+     "need_l": 0.2,
+     "ok": true
+    }
+   },
+   "strict": false
+  },
+  {
+   "binding": [
+    [
+     "skin",
+     "pitch-unit (right)",
+     null
+    ],
+    [
+     "spine",
+     "compute",
+     "spine_t10"
+    ],
+    [
+     "ribcage",
+     "cooling",
+     null
+    ],
+    [
+     "skin",
+     "pitch-unit (left)",
+     null
+    ]
+   ],
+   "converged": true,
+   "motors_only": [
+    "neck-unit",
+    "pitch-unit",
+    "roll-unit",
+    "compute",
+    "cooling"
+   ],
+   "outcome": "impossible",
+   "plans": 8,
+   "probes": [],
+   "proofs": [
+    "pitch-unit: nowhere on its line does it clear the skin, the spine, the cage and the fixed rooms; the best is -18.3 mm"
+   ],
+   "run": "pl.75d49b52c03c",
+   "seeds": [
+    -18.39,
+    -18.38
+   ],
+   "segment": "seg.thorax",
+   "slack_mm": -18.38,
+   "splits": [
+    "sp.cervicothoracic.three-units-thorax",
+    "sp.compute.carrier-thorax",
+    "sp.shoulder.pitch-roll-thorax",
+    "sp.spine.all-pelvis"
+   ],
+   "spread": {
+    "back": {
+     "left_l": 0.03,
+     "need_l": 0.05,
+     "ok": false
+    },
+    "breast": {
+     "left_l": 0.79,
+     "need_l": 0.8,
+     "ok": false
+    },
+    "inside-cage": {
+     "left_l": 4.151,
+     "need_l": 0.2,
+     "ok": true
+    }
+   },
+   "strict": false
+  },
+  {
+   "binding": [
+    [
+     "skin",
+     "pitch-unit (right)",
+     null
+    ],
+    [
+     "skin",
+     "pitch-unit (left)",
+     null
+    ],
+    [
+     "part to part",
+     "neck-unit 2",
+     "devkit"
+    ]
+   ],
+   "converged": true,
+   "motors_only": [
+    "neck-unit",
+    "pitch-unit",
+    "roll-unit",
+    "devkit"
+   ],
+   "outcome": "impossible",
+   "plans": 8,
+   "probes": [],
+   "proofs": [
+    "pitch-unit: nowhere on its line does it clear the skin, the spine, the cage and the fixed rooms; the best is -18.3 mm"
+   ],
+   "run": "pl.8cac08cd70a9",
+   "seeds": [
+    -18.4,
+    -18.39
+   ],
+   "segment": "seg.thorax",
+   "slack_mm": -18.39,
+   "splits": [
+    "sp.cervicothoracic.three-units-thorax",
+    "sp.compute.devkit-thorax",
+    "sp.shoulder.pitch-roll-thorax",
+    "sp.spine.all-pelvis"
+   ],
+   "spread": {
+    "back": {
+     "left_l": 0.03,
+     "need_l": 0.05,
+     "ok": false
+    },
+    "breast": {
+     "left_l": 0.803,
+     "need_l": 0.8,
+     "ok": true
+    },
+    "inside-cage": {
+     "left_l": 3.357,
+     "need_l": 0.2,
+     "ok": true
+    }
+   },
+   "strict": false
+  },
+  {
+   "binding": [
+    [
+     "skin",
+     "pitch-unit",
+     null
+    ]
+   ],
+   "converged": true,
+   "motors_only": [
+    "elbow-drive",
+    "pitch-unit",
+    "yaw-unit"
+   ],
+   "outcome": "impossible",
+   "plans": 96,
+   "probes": [],
+   "proofs": [
+    "pitch-unit: nowhere on its line does it clear the skin, the spine, the cage and the fixed rooms; the best is -18.2 mm"
+   ],
+   "run": "pl.59f6ebe0268a",
+   "seeds": [
+    -18.13,
+    -18.13
+   ],
+   "segment": "seg.upper_arm",
+   "slack_mm": -18.13,
+   "splits": [
+    "sp.elbow.upper-arm-room",
+    "sp.shoulder.pitch-roll-thorax"
+   ],
+   "spread": {
+    "segment": {
+     "left_l": 0.421,
+     "need_l": 0.02,
+     "ok": true
+    }
+   },
+   "strict": false
+  },
+  {
+   "binding": [
+    [
+     "planes and zones",
+     "yaw-unit",
+     null
+    ],
+    [
+     "skin",
+     "elbow-drive",
+     null
+    ],
+    [
+     "skin",
+     "yaw-unit",
+     null
+    ],
+    [
+     "part to part",
+     "elbow-drive",
+     "yaw-unit"
+    ]
+   ],
+   "converged": true,
+   "motors_only": [
+    "elbow-drive",
+    "yaw-unit"
+   ],
+   "outcome": "fits",
+   "plans": 96,
+   "probes": [],
+   "proofs": [],
+   "run": "pl.2370de52936e",
+   "seeds": [
+    4.47,
+    4.28
+   ],
+   "segment": "seg.upper_arm",
+   "slack_mm": 4.47,
+   "splits": [
+    "sp.elbow.upper-arm-room",
+    "sp.shoulder.chest-bowden"
+   ],
+   "spread": {
+    "segment": {
+     "left_l": 0.467,
+     "need_l": 0.02,
+     "ok": true
+    }
+   },
+   "strict": false
+  },
+  {
+   "binding": [
+    [
+     "planes and zones",
+     "elbow-drive",
+     null
+    ],
+    [
+     "skin",
+     "elbow-drive",
+     null
+    ]
+   ],
+   "converged": true,
+   "motors_only": [
+    "elbow-drive"
+   ],
+   "outcome": "fits",
+   "plans": 96,
+   "probes": [],
+   "proofs": [],
+   "run": "pl.e25d454f0caf",
+   "seeds": [
+    5.43,
+    5.44
+   ],
+   "segment": "seg.upper_arm",
+   "slack_mm": 5.44,
+   "splits": [
+    "sp.elbow.upper-arm-room"
+   ],
+   "spread": {
+    "segment": {
+     "left_l": 0.651,
+     "need_l": 0.02,
+     "ok": true
+    }
+   },
+   "strict": true
+  }
+ ],
+ "counts": {
+  "fits": 0,
+  "impossible": 96,
+  "no fit found": 192,
+  "plans": 288
+ },
+ "generated_by": "fy bodyplan place --board (tools/placement/board.py)",
+ "level0_inputs": "f576d782ba58",
+ "missing": [],
+ "placed": {
+  "missing": 0,
+  "segments": 10,
+  "trunk_missing": 0
+ },
+ "plans": [
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9,
+    11,
+    41,
+    52
+   ],
+   "id": "bp.688c97df5077",
+   "level0_band": "over",
+   "level0_rank": 209,
+   "outcome": "no fit found",
+   "rank": 1,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -15.73,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9,
+    12,
+    41,
+    52
+   ],
+   "id": "bp.c92cb94d92a0",
+   "level0_band": "over",
+   "level0_rank": 210,
+   "outcome": "no fit found",
+   "rank": 2,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -15.73,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9,
+    13,
+    41,
+    52
+   ],
+   "id": "bp.e7e66ccb79b2",
+   "level0_band": "over",
+   "level0_rank": 211,
+   "outcome": "no fit found",
+   "rank": 3,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -15.73,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9,
+    14,
+    41,
+    52
+   ],
+   "id": "bp.d1898edbaf1f",
+   "level0_band": "over",
+   "level0_rank": 212,
+   "outcome": "no fit found",
+   "rank": 4,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -15.73,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    10,
+    11,
+    41,
+    52
+   ],
+   "id": "bp.a605d51a9f21",
+   "level0_band": "over",
+   "level0_rank": 215,
+   "outcome": "no fit found",
+   "rank": 5,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -15.73,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    10,
+    12,
+    41,
+    52
+   ],
+   "id": "bp.c4d087494b73",
+   "level0_band": "over",
+   "level0_rank": 217,
+   "outcome": "no fit found",
+   "rank": 6,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -15.73,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    10,
+    13,
+    41,
+    52
+   ],
+   "id": "bp.b74b52635481",
+   "level0_band": "over",
+   "level0_rank": 219,
+   "outcome": "no fit found",
+   "rank": 7,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -15.73,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    10,
+    14,
+    41,
+    52
+   ],
+   "id": "bp.3a1e5d27d967",
+   "level0_band": "over",
+   "level0_rank": 220,
+   "outcome": "no fit found",
+   "rank": 8,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -15.73,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9,
+    11,
+    42,
+    52
+   ],
+   "id": "bp.026ca0fc8789",
+   "level0_band": "over",
+   "level0_rank": 213,
+   "outcome": "no fit found",
+   "rank": 9,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -15.86,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9,
+    12,
+    42,
+    52
+   ],
+   "id": "bp.e18754820469",
+   "level0_band": "over",
+   "level0_rank": 214,
+   "outcome": "no fit found",
+   "rank": 10,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -15.86,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9,
+    13,
+    42,
+    52
+   ],
+   "id": "bp.2251b178c23f",
+   "level0_band": "over",
+   "level0_rank": 216,
+   "outcome": "no fit found",
+   "rank": 11,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -15.86,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9,
+    14,
+    42,
+    52
+   ],
+   "id": "bp.6ea60687f69b",
+   "level0_band": "over",
+   "level0_rank": 218,
+   "outcome": "no fit found",
+   "rank": 12,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -15.86,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    10,
+    11,
+    42,
+    52
+   ],
+   "id": "bp.4d75bbff0416",
+   "level0_band": "over",
+   "level0_rank": 221,
+   "outcome": "no fit found",
+   "rank": 13,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -15.86,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    10,
+    12,
+    42,
+    52
+   ],
+   "id": "bp.b0ae1abe77be",
+   "level0_band": "over",
+   "level0_rank": 222,
+   "outcome": "no fit found",
+   "rank": 14,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -15.86,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    10,
+    13,
+    42,
+    52
+   ],
+   "id": "bp.5b7448f48de2",
+   "level0_band": "over",
+   "level0_rank": 225,
+   "outcome": "no fit found",
+   "rank": 15,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -15.86,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    10,
+    14,
+    42,
+    52
+   ],
+   "id": "bp.c9a07708319f",
+   "level0_band": "over",
+   "level0_rank": 226,
+   "outcome": "no fit found",
+   "rank": 16,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -15.86,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9,
+    11,
+    40,
+    53
+   ],
+   "id": "bp.e25f261a07be",
+   "level0_band": "over",
+   "level0_rank": 197,
+   "outcome": "no fit found",
+   "rank": 17,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -16.19,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9,
+    12,
+    40,
+    53
+   ],
+   "id": "bp.7579aca78f71",
+   "level0_band": "over",
+   "level0_rank": 198,
+   "outcome": "no fit found",
+   "rank": 18,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -16.19,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9,
+    13,
+    40,
+    53
+   ],
+   "id": "bp.56490d724f1e",
+   "level0_band": "over",
+   "level0_rank": 200,
+   "outcome": "no fit found",
+   "rank": 19,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -16.19,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9,
+    14,
+    40,
+    53
+   ],
+   "id": "bp.dd3477a4329b",
+   "level0_band": "over",
+   "level0_rank": 202,
+   "outcome": "no fit found",
+   "rank": 20,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -16.19,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    10,
+    11,
+    40,
+    53
+   ],
+   "id": "bp.3666a0b9fa3d",
+   "level0_band": "over",
+   "level0_rank": 205,
+   "outcome": "no fit found",
+   "rank": 21,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -16.19,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    10,
+    12,
+    40,
+    53
+   ],
+   "id": "bp.f4094f57a534",
+   "level0_band": "over",
+   "level0_rank": 206,
+   "outcome": "no fit found",
+   "rank": 22,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -16.19,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    10,
+    13,
+    40,
+    53
+   ],
+   "id": "bp.e24fc9eae2c5",
+   "level0_band": "over",
+   "level0_rank": 207,
+   "outcome": "no fit found",
+   "rank": 23,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -16.19,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    10,
+    14,
+    40,
+    53
+   ],
+   "id": "bp.5433c88ac9c5",
+   "level0_band": "over",
+   "level0_rank": 208,
+   "outcome": "no fit found",
+   "rank": 24,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -16.19,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9,
+    11,
+    39,
+    53
+   ],
+   "id": "bp.b9a259ba0605",
+   "level0_band": "over",
+   "level0_rank": 193,
+   "outcome": "no fit found",
+   "rank": 25,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -17.5,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9,
+    12,
+    39,
+    53
+   ],
+   "id": "bp.328263d83cb4",
+   "level0_band": "over",
+   "level0_rank": 194,
+   "outcome": "no fit found",
+   "rank": 26,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -17.5,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9,
+    13,
+    39,
+    53
+   ],
+   "id": "bp.1164c073794a",
+   "level0_band": "over",
+   "level0_rank": 195,
+   "outcome": "no fit found",
+   "rank": 27,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -17.5,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9,
+    14,
+    39,
+    53
+   ],
+   "id": "bp.8c95e40e6d38",
+   "level0_band": "over",
+   "level0_rank": 196,
+   "outcome": "no fit found",
+   "rank": 28,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -17.5,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    10,
+    11,
+    39,
+    53
+   ],
+   "id": "bp.06a9fd1c121a",
+   "level0_band": "over",
+   "level0_rank": 199,
+   "outcome": "no fit found",
+   "rank": 29,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -17.5,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    10,
+    12,
+    39,
+    53
+   ],
+   "id": "bp.7dda4353ba2e",
+   "level0_band": "over",
+   "level0_rank": 201,
+   "outcome": "no fit found",
+   "rank": 30,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -17.5,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    10,
+    13,
+    39,
+    53
+   ],
+   "id": "bp.f2b269101052",
+   "level0_band": "over",
+   "level0_rank": 203,
+   "outcome": "no fit found",
+   "rank": 31,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -17.5,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    10,
+    14,
+    39,
+    53
+   ],
+   "id": "bp.779758a3d76b",
+   "level0_band": "over",
+   "level0_rank": 204,
+   "outcome": "no fit found",
+   "rank": 32,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -17.5,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    9,
+    11,
+    27,
+    52
+   ],
+   "id": "bp.5dc8c9d5a935",
+   "level0_band": "over",
+   "level0_rank": 97,
+   "outcome": "no fit found",
+   "rank": 33,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -17.52,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    9,
+    12,
+    27,
+    52
+   ],
+   "id": "bp.7b9364b42d3d",
+   "level0_band": "over",
+   "level0_rank": 98,
+   "outcome": "no fit found",
+   "rank": 34,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -17.52,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    9,
+    13,
+    27,
+    52
+   ],
+   "id": "bp.047471a94a73",
+   "level0_band": "over",
+   "level0_rank": 99,
+   "outcome": "no fit found",
+   "rank": 35,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -17.52,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    9,
+    14,
+    27,
+    52
+   ],
+   "id": "bp.d7f14e048192",
+   "level0_band": "over",
+   "level0_rank": 100,
+   "outcome": "no fit found",
+   "rank": 36,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -17.52,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    10,
+    11,
+    27,
+    52
+   ],
+   "id": "bp.71fccd16bc43",
+   "level0_band": "over",
+   "level0_rank": 101,
+   "outcome": "no fit found",
+   "rank": 37,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -17.52,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    10,
+    12,
+    27,
+    52
+   ],
+   "id": "bp.dab217d34699",
+   "level0_band": "over",
+   "level0_rank": 102,
+   "outcome": "no fit found",
+   "rank": 38,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -17.52,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    10,
+    13,
+    27,
+    52
+   ],
+   "id": "bp.820825ce2101",
+   "level0_band": "over",
+   "level0_rank": 103,
+   "outcome": "no fit found",
+   "rank": 39,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -17.52,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    10,
+    14,
+    27,
+    52
+   ],
+   "id": "bp.57fbd17c091f",
+   "level0_band": "over",
+   "level0_rank": 104,
+   "outcome": "no fit found",
+   "rank": 40,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -17.52,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    9,
+    11,
+    34,
+    53
+   ],
+   "id": "bp.bea5a84fc1ba",
+   "level0_band": "over",
+   "level0_rank": 153,
+   "outcome": "no fit found",
+   "rank": 41,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -19.08,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    9,
+    12,
+    34,
+    53
+   ],
+   "id": "bp.b18ca0d15274",
+   "level0_band": "over",
+   "level0_rank": 154,
+   "outcome": "no fit found",
+   "rank": 42,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -19.08,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    9,
+    13,
+    34,
+    53
+   ],
+   "id": "bp.8dd9f7a486d0",
+   "level0_band": "over",
+   "level0_rank": 155,
+   "outcome": "no fit found",
+   "rank": 43,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -19.08,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    9,
+    14,
+    34,
+    53
+   ],
+   "id": "bp.5f98f1896131",
+   "level0_band": "over",
+   "level0_rank": 156,
+   "outcome": "no fit found",
+   "rank": 44,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -19.08,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    10,
+    11,
+    34,
+    53
+   ],
+   "id": "bp.7cbcff52ffff",
+   "level0_band": "over",
+   "level0_rank": 157,
+   "outcome": "no fit found",
+   "rank": 45,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -19.08,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    10,
+    12,
+    34,
+    53
+   ],
+   "id": "bp.8e3ea46219f2",
+   "level0_band": "over",
+   "level0_rank": 158,
+   "outcome": "no fit found",
+   "rank": 46,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -19.08,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    10,
+    13,
+    34,
+    53
+   ],
+   "id": "bp.e8066fa312b7",
+   "level0_band": "over",
+   "level0_rank": 159,
+   "outcome": "no fit found",
+   "rank": 47,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -19.08,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    10,
+    14,
+    34,
+    53
+   ],
+   "id": "bp.5703c0c9ed2c",
+   "level0_band": "over",
+   "level0_rank": 160,
+   "outcome": "no fit found",
+   "rank": 48,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -19.08,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    9,
+    11,
+    32,
+    52
+   ],
+   "id": "bp.4c0b6a1b0b53",
+   "level0_band": "over",
+   "level0_rank": 137,
+   "outcome": "no fit found",
+   "rank": 49,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -19.44,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    9,
+    12,
+    32,
+    52
+   ],
+   "id": "bp.d8b901e6ad01",
+   "level0_band": "over",
+   "level0_rank": 138,
+   "outcome": "no fit found",
+   "rank": 50,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -19.44,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    9,
+    13,
+    32,
+    52
+   ],
+   "id": "bp.af71053ca9c2",
+   "level0_band": "over",
+   "level0_rank": 139,
+   "outcome": "no fit found",
+   "rank": 51,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -19.44,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    9,
+    14,
+    32,
+    52
+   ],
+   "id": "bp.64951d39c7cb",
+   "level0_band": "over",
+   "level0_rank": 140,
+   "outcome": "no fit found",
+   "rank": 52,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -19.44,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    10,
+    11,
+    32,
+    52
+   ],
+   "id": "bp.f18eafd84c08",
+   "level0_band": "over",
+   "level0_rank": 141,
+   "outcome": "no fit found",
+   "rank": 53,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -19.44,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    10,
+    12,
+    32,
+    52
+   ],
+   "id": "bp.ebba24cf9fdd",
+   "level0_band": "over",
+   "level0_rank": 142,
+   "outcome": "no fit found",
+   "rank": 54,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -19.44,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    10,
+    13,
+    32,
+    52
+   ],
+   "id": "bp.8e9bc13992c7",
+   "level0_band": "over",
+   "level0_rank": 143,
+   "outcome": "no fit found",
+   "rank": 55,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -19.44,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    10,
+    14,
+    32,
+    52
+   ],
+   "id": "bp.f8fc8f8f9b62",
+   "level0_band": "over",
+   "level0_rank": 144,
+   "outcome": "no fit found",
+   "rank": 56,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -19.44,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    11,
+    31,
+    52
+   ],
+   "id": "bp.df24bea01b0a",
+   "level0_band": "over",
+   "level0_rank": 129,
+   "outcome": "no fit found",
+   "rank": 57,
+   "short": [
+    "seg.thorax"
+   ],
+   "slack_mm": -19.54,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    12,
+    31,
+    52
+   ],
+   "id": "bp.6f9ef3a9a600",
+   "level0_band": "over",
+   "level0_rank": 130,
+   "outcome": "no fit found",
+   "rank": 58,
+   "short": [
+    "seg.thorax"
+   ],
+   "slack_mm": -19.54,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    13,
+    31,
+    52
+   ],
+   "id": "bp.82981fe59057",
+   "level0_band": "over",
+   "level0_rank": 131,
+   "outcome": "no fit found",
+   "rank": 59,
+   "short": [
+    "seg.thorax"
+   ],
+   "slack_mm": -19.54,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    14,
+    31,
+    52
+   ],
+   "id": "bp.c1931729ffb2",
+   "level0_band": "over",
+   "level0_rank": 132,
+   "outcome": "no fit found",
+   "rank": 60,
+   "short": [
+    "seg.thorax"
+   ],
+   "slack_mm": -19.54,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    10,
+    11,
+    31,
+    52
+   ],
+   "id": "bp.f60a8950bdc8",
+   "level0_band": "over",
+   "level0_rank": 133,
+   "outcome": "no fit found",
+   "rank": 61,
+   "short": [
+    "seg.thorax"
+   ],
+   "slack_mm": -19.54,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    10,
+    12,
+    31,
+    52
+   ],
+   "id": "bp.e381f0d37385",
+   "level0_band": "over",
+   "level0_rank": 134,
+   "outcome": "no fit found",
+   "rank": 62,
+   "short": [
+    "seg.thorax"
+   ],
+   "slack_mm": -19.54,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    10,
+    13,
+    31,
+    52
+   ],
+   "id": "bp.17041ba5861a",
+   "level0_band": "over",
+   "level0_rank": 135,
+   "outcome": "no fit found",
+   "rank": 63,
+   "short": [
+    "seg.thorax"
+   ],
+   "slack_mm": -19.54,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    10,
+    14,
+    31,
+    52
+   ],
+   "id": "bp.4bfbaf351f72",
+   "level0_band": "over",
+   "level0_rank": 136,
+   "outcome": "no fit found",
+   "rank": 64,
+   "short": [
+    "seg.thorax"
+   ],
+   "slack_mm": -19.54,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    11,
+    38,
+    53
+   ],
+   "id": "bp.718fe51da28d",
+   "level0_band": "over",
+   "level0_rank": 185,
+   "outcome": "no fit found",
+   "rank": 65,
+   "short": [
+    "seg.thorax"
+   ],
+   "slack_mm": -19.7,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    12,
+    38,
+    53
+   ],
+   "id": "bp.0181b64accee",
+   "level0_band": "over",
+   "level0_rank": 186,
+   "outcome": "no fit found",
+   "rank": 66,
+   "short": [
+    "seg.thorax"
+   ],
+   "slack_mm": -19.7,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    13,
+    38,
+    53
+   ],
+   "id": "bp.d7234cf6a118",
+   "level0_band": "over",
+   "level0_rank": 187,
+   "outcome": "no fit found",
+   "rank": 67,
+   "short": [
+    "seg.thorax"
+   ],
+   "slack_mm": -19.7,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    14,
+    38,
+    53
+   ],
+   "id": "bp.d28fb71d7db1",
+   "level0_band": "over",
+   "level0_rank": 188,
+   "outcome": "no fit found",
+   "rank": 68,
+   "short": [
+    "seg.thorax"
+   ],
+   "slack_mm": -19.7,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    10,
+    11,
+    38,
+    53
+   ],
+   "id": "bp.7277cf59dd93",
+   "level0_band": "over",
+   "level0_rank": 189,
+   "outcome": "no fit found",
+   "rank": 69,
+   "short": [
+    "seg.thorax"
+   ],
+   "slack_mm": -19.7,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    10,
+    12,
+    38,
+    53
+   ],
+   "id": "bp.18021293dfd6",
+   "level0_band": "over",
+   "level0_rank": 190,
+   "outcome": "no fit found",
+   "rank": 70,
+   "short": [
+    "seg.thorax"
+   ],
+   "slack_mm": -19.7,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    10,
+    13,
+    38,
+    53
+   ],
+   "id": "bp.bcf412e7f229",
+   "level0_band": "over",
+   "level0_rank": 191,
+   "outcome": "no fit found",
+   "rank": 71,
+   "short": [
+    "seg.thorax"
+   ],
+   "slack_mm": -19.7,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    10,
+    14,
+    38,
+    53
+   ],
+   "id": "bp.b4c53c2553a2",
+   "level0_band": "over",
+   "level0_rank": 192,
+   "outcome": "no fit found",
+   "rank": 72,
+   "short": [
+    "seg.thorax"
+   ],
+   "slack_mm": -19.7,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    11,
+    36,
+    53
+   ],
+   "id": "bp.6c4d09654e21",
+   "level0_band": "over",
+   "level0_rank": 169,
+   "outcome": "no fit found",
+   "rank": 73,
+   "short": [
+    "seg.thorax"
+   ],
+   "slack_mm": -20.57,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    12,
+    36,
+    53
+   ],
+   "id": "bp.a4da8ea7f582",
+   "level0_band": "over",
+   "level0_rank": 170,
+   "outcome": "no fit found",
+   "rank": 74,
+   "short": [
+    "seg.thorax"
+   ],
+   "slack_mm": -20.57,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    13,
+    36,
+    53
+   ],
+   "id": "bp.9022c08d7f57",
+   "level0_band": "over",
+   "level0_rank": 171,
+   "outcome": "no fit found",
+   "rank": 75,
+   "short": [
+    "seg.thorax"
+   ],
+   "slack_mm": -20.57,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    14,
+    36,
+    53
+   ],
+   "id": "bp.7c7a7fd703e5",
+   "level0_band": "over",
+   "level0_rank": 172,
+   "outcome": "no fit found",
+   "rank": 76,
+   "short": [
+    "seg.thorax"
+   ],
+   "slack_mm": -20.57,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    10,
+    11,
+    36,
+    53
+   ],
+   "id": "bp.a30ea2a30d92",
+   "level0_band": "over",
+   "level0_rank": 173,
+   "outcome": "no fit found",
+   "rank": 77,
+   "short": [
+    "seg.thorax"
+   ],
+   "slack_mm": -20.57,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    10,
+    12,
+    36,
+    53
+   ],
+   "id": "bp.7fe576f2fd79",
+   "level0_band": "over",
+   "level0_rank": 174,
+   "outcome": "no fit found",
+   "rank": 78,
+   "short": [
+    "seg.thorax"
+   ],
+   "slack_mm": -20.57,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    10,
+    13,
+    36,
+    53
+   ],
+   "id": "bp.ddd91f3bcd76",
+   "level0_band": "over",
+   "level0_rank": 175,
+   "outcome": "no fit found",
+   "rank": 79,
+   "short": [
+    "seg.thorax"
+   ],
+   "slack_mm": -20.57,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    10,
+    14,
+    36,
+    53
+   ],
+   "id": "bp.71662d2e3cca",
+   "level0_band": "over",
+   "level0_rank": 176,
+   "outcome": "no fit found",
+   "rank": 80,
+   "short": [
+    "seg.thorax"
+   ],
+   "slack_mm": -20.57,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    11,
+    35,
+    52
+   ],
+   "id": "bp.b7316cf91085",
+   "level0_band": "over",
+   "level0_rank": 161,
+   "outcome": "no fit found",
+   "rank": 81,
+   "short": [
+    "seg.thorax"
+   ],
+   "slack_mm": -20.8,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    12,
+    35,
+    52
+   ],
+   "id": "bp.dd2401cba48b",
+   "level0_band": "over",
+   "level0_rank": 162,
+   "outcome": "no fit found",
+   "rank": 82,
+   "short": [
+    "seg.thorax"
+   ],
+   "slack_mm": -20.8,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    13,
+    35,
+    52
+   ],
+   "id": "bp.4e15e146c3ca",
+   "level0_band": "over",
+   "level0_rank": 163,
+   "outcome": "no fit found",
+   "rank": 83,
+   "short": [
+    "seg.thorax"
+   ],
+   "slack_mm": -20.8,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    14,
+    35,
+    52
+   ],
+   "id": "bp.a9febe370b56",
+   "level0_band": "over",
+   "level0_rank": 164,
+   "outcome": "no fit found",
+   "rank": 84,
+   "short": [
+    "seg.thorax"
+   ],
+   "slack_mm": -20.8,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    10,
+    11,
+    35,
+    52
+   ],
+   "id": "bp.a2dfe5faf1be",
+   "level0_band": "over",
+   "level0_rank": 165,
+   "outcome": "no fit found",
+   "rank": 85,
+   "short": [
+    "seg.thorax"
+   ],
+   "slack_mm": -20.8,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    10,
+    12,
+    35,
+    52
+   ],
+   "id": "bp.a7d03cc3d5d2",
+   "level0_band": "over",
+   "level0_rank": 166,
+   "outcome": "no fit found",
+   "rank": 86,
+   "short": [
+    "seg.thorax"
+   ],
+   "slack_mm": -20.8,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    10,
+    13,
+    35,
+    52
+   ],
+   "id": "bp.9b45cb80e856",
+   "level0_band": "over",
+   "level0_rank": 167,
+   "outcome": "no fit found",
+   "rank": 87,
+   "short": [
+    "seg.thorax"
+   ],
+   "slack_mm": -20.8,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    10,
+    14,
+    35,
+    52
+   ],
+   "id": "bp.dc7a1c6b33cd",
+   "level0_band": "over",
+   "level0_rank": 168,
+   "outcome": "no fit found",
+   "rank": 88,
+   "short": [
+    "seg.thorax"
+   ],
+   "slack_mm": -20.8,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    11,
+    21,
+    52
+   ],
+   "id": "bp.1100f66aa0ec",
+   "level0_band": "tight",
+   "level0_rank": 49,
+   "outcome": "no fit found",
+   "rank": 89,
+   "short": [
+    "seg.abdomen",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    12,
+    21,
+    52
+   ],
+   "id": "bp.233178223bfe",
+   "level0_band": "tight",
+   "level0_rank": 50,
+   "outcome": "no fit found",
+   "rank": 90,
+   "short": [
+    "seg.abdomen",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    13,
+    21,
+    52
+   ],
+   "id": "bp.b582f163e502",
+   "level0_band": "tight",
+   "level0_rank": 51,
+   "outcome": "no fit found",
+   "rank": 91,
+   "short": [
+    "seg.abdomen",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    14,
+    21,
+    52
+   ],
+   "id": "bp.131cc6f79681",
+   "level0_band": "tight",
+   "level0_rank": 52,
+   "outcome": "no fit found",
+   "rank": 92,
+   "short": [
+    "seg.abdomen",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    10,
+    11,
+    21,
+    52
+   ],
+   "id": "bp.ff4b5ec230d4",
+   "level0_band": "tight",
+   "level0_rank": 53,
+   "outcome": "no fit found",
+   "rank": 93,
+   "short": [
+    "seg.abdomen",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    10,
+    12,
+    21,
+    52
+   ],
+   "id": "bp.4456bbc3b947",
+   "level0_band": "tight",
+   "level0_rank": 54,
+   "outcome": "no fit found",
+   "rank": 94,
+   "short": [
+    "seg.abdomen",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    10,
+    13,
+    21,
+    52
+   ],
+   "id": "bp.700bc2ca8035",
+   "level0_band": "tight",
+   "level0_rank": 55,
+   "outcome": "no fit found",
+   "rank": 95,
+   "short": [
+    "seg.abdomen",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    10,
+    14,
+    21,
+    52
+   ],
+   "id": "bp.cd1f4503bdc4",
+   "level0_band": "tight",
+   "level0_rank": 56,
+   "outcome": "no fit found",
+   "rank": 96,
+   "short": [
+    "seg.abdomen",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    11,
+    26,
+    52
+   ],
+   "id": "bp.a58f4b3236b0",
+   "level0_band": "over",
+   "level0_rank": 89,
+   "outcome": "no fit found",
+   "rank": 97,
+   "short": [
+    "seg.abdomen",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    12,
+    26,
+    52
+   ],
+   "id": "bp.3677821cd34f",
+   "level0_band": "over",
+   "level0_rank": 90,
+   "outcome": "no fit found",
+   "rank": 98,
+   "short": [
+    "seg.abdomen",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    13,
+    26,
+    52
+   ],
+   "id": "bp.1d312c768651",
+   "level0_band": "over",
+   "level0_rank": 91,
+   "outcome": "no fit found",
+   "rank": 99,
+   "short": [
+    "seg.abdomen",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    14,
+    26,
+    52
+   ],
+   "id": "bp.c6a786b34d94",
+   "level0_band": "over",
+   "level0_rank": 92,
+   "outcome": "no fit found",
+   "rank": 100,
+   "short": [
+    "seg.abdomen",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    10,
+    11,
+    26,
+    52
+   ],
+   "id": "bp.2bb5a6b5a50c",
+   "level0_band": "over",
+   "level0_rank": 93,
+   "outcome": "no fit found",
+   "rank": 101,
+   "short": [
+    "seg.abdomen",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    10,
+    12,
+    26,
+    52
+   ],
+   "id": "bp.ce08156aabd1",
+   "level0_band": "over",
+   "level0_rank": 94,
+   "outcome": "no fit found",
+   "rank": 102,
+   "short": [
+    "seg.abdomen",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    10,
+    13,
+    26,
+    52
+   ],
+   "id": "bp.953888be7063",
+   "level0_band": "over",
+   "level0_rank": 95,
+   "outcome": "no fit found",
+   "rank": 103,
+   "short": [
+    "seg.abdomen",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    10,
+    14,
+    26,
+    52
+   ],
+   "id": "bp.7deac8ac7af7",
+   "level0_band": "over",
+   "level0_rank": 96,
+   "outcome": "no fit found",
+   "rank": 104,
+   "short": [
+    "seg.abdomen",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    11,
+    28,
+    53
+   ],
+   "id": "bp.2c630a9da54e",
+   "level0_band": "over",
+   "level0_rank": 105,
+   "outcome": "no fit found",
+   "rank": 105,
+   "short": [
+    "seg.abdomen",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    12,
+    28,
+    53
+   ],
+   "id": "bp.3e2a84bee9a9",
+   "level0_band": "over",
+   "level0_rank": 106,
+   "outcome": "no fit found",
+   "rank": 106,
+   "short": [
+    "seg.abdomen",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    13,
+    28,
+    53
+   ],
+   "id": "bp.94a2e9b85adb",
+   "level0_band": "over",
+   "level0_rank": 107,
+   "outcome": "no fit found",
+   "rank": 107,
+   "short": [
+    "seg.abdomen",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    14,
+    28,
+    53
+   ],
+   "id": "bp.79b96bc92905",
+   "level0_band": "over",
+   "level0_rank": 108,
+   "outcome": "no fit found",
+   "rank": 108,
+   "short": [
+    "seg.abdomen",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    10,
+    11,
+    28,
+    53
+   ],
+   "id": "bp.ed0d34cfd1c9",
+   "level0_band": "over",
+   "level0_rank": 109,
+   "outcome": "no fit found",
+   "rank": 109,
+   "short": [
+    "seg.abdomen",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    10,
+    12,
+    28,
+    53
+   ],
+   "id": "bp.a05432041ef1",
+   "level0_band": "over",
+   "level0_rank": 110,
+   "outcome": "no fit found",
+   "rank": 110,
+   "short": [
+    "seg.abdomen",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    10,
+    13,
+    28,
+    53
+   ],
+   "id": "bp.aa06d48d74b3",
+   "level0_band": "over",
+   "level0_rank": 111,
+   "outcome": "no fit found",
+   "rank": 111,
+   "short": [
+    "seg.abdomen",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    10,
+    14,
+    28,
+    53
+   ],
+   "id": "bp.7a21b0806e6b",
+   "level0_band": "over",
+   "level0_rank": 112,
+   "outcome": "no fit found",
+   "rank": 112,
+   "short": [
+    "seg.abdomen",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    11,
+    33,
+    53
+   ],
+   "id": "bp.0f76ec64921b",
+   "level0_band": "over",
+   "level0_rank": 145,
+   "outcome": "no fit found",
+   "rank": 113,
+   "short": [
+    "seg.abdomen",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    12,
+    33,
+    53
+   ],
+   "id": "bp.bf3982ce32af",
+   "level0_band": "over",
+   "level0_rank": 146,
+   "outcome": "no fit found",
+   "rank": 114,
+   "short": [
+    "seg.abdomen",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    13,
+    33,
+    53
+   ],
+   "id": "bp.cf23935c9547",
+   "level0_band": "over",
+   "level0_rank": 147,
+   "outcome": "no fit found",
+   "rank": 115,
+   "short": [
+    "seg.abdomen",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    14,
+    33,
+    53
+   ],
+   "id": "bp.e6a8702fea33",
+   "level0_band": "over",
+   "level0_rank": 148,
+   "outcome": "no fit found",
+   "rank": 116,
+   "short": [
+    "seg.abdomen",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    10,
+    11,
+    33,
+    53
+   ],
+   "id": "bp.ab71feb6cc34",
+   "level0_band": "over",
+   "level0_rank": 149,
+   "outcome": "no fit found",
+   "rank": 117,
+   "short": [
+    "seg.abdomen",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    10,
+    12,
+    33,
+    53
+   ],
+   "id": "bp.aac2a7378728",
+   "level0_band": "over",
+   "level0_rank": 150,
+   "outcome": "no fit found",
+   "rank": 118,
+   "short": [
+    "seg.abdomen",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    10,
+    13,
+    33,
+    53
+   ],
+   "id": "bp.7e4f7e7b40d8",
+   "level0_band": "over",
+   "level0_rank": 151,
+   "outcome": "no fit found",
+   "rank": 119,
+   "short": [
+    "seg.abdomen",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    10,
+    14,
+    33,
+    53
+   ],
+   "id": "bp.055a1523c67d",
+   "level0_band": "over",
+   "level0_rank": 152,
+   "outcome": "no fit found",
+   "rank": 120,
+   "short": [
+    "seg.abdomen",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    7,
+    9,
+    11,
+    18,
+    52
+   ],
+   "id": "bp.25eeb2297ab0",
+   "level0_band": "tight",
+   "level0_rank": 25,
+   "outcome": "no fit found",
+   "rank": 121,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    7,
+    9,
+    12,
+    18,
+    52
+   ],
+   "id": "bp.bf76aee6bfed",
+   "level0_band": "tight",
+   "level0_rank": 26,
+   "outcome": "no fit found",
+   "rank": 122,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    7,
+    9,
+    13,
+    18,
+    52
+   ],
+   "id": "bp.83a7e9b5f10a",
+   "level0_band": "tight",
+   "level0_rank": 27,
+   "outcome": "no fit found",
+   "rank": 123,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    7,
+    9,
+    14,
+    18,
+    52
+   ],
+   "id": "bp.658d9336fb09",
+   "level0_band": "tight",
+   "level0_rank": 28,
+   "outcome": "no fit found",
+   "rank": 124,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    7,
+    10,
+    11,
+    18,
+    52
+   ],
+   "id": "bp.a3f8e54ae64e",
+   "level0_band": "tight",
+   "level0_rank": 29,
+   "outcome": "no fit found",
+   "rank": 125,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    7,
+    10,
+    12,
+    18,
+    52
+   ],
+   "id": "bp.3907a94af72e",
+   "level0_band": "tight",
+   "level0_rank": 30,
+   "outcome": "no fit found",
+   "rank": 126,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    7,
+    10,
+    13,
+    18,
+    52
+   ],
+   "id": "bp.69d74def7102",
+   "level0_band": "tight",
+   "level0_rank": 31,
+   "outcome": "no fit found",
+   "rank": 127,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    7,
+    10,
+    14,
+    18,
+    52
+   ],
+   "id": "bp.17b30811d9a2",
+   "level0_band": "tight",
+   "level0_rank": 32,
+   "outcome": "no fit found",
+   "rank": 128,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    7,
+    9,
+    11,
+    22,
+    52
+   ],
+   "id": "bp.b1d1cf20b3d1",
+   "level0_band": "tight",
+   "level0_rank": 57,
+   "outcome": "no fit found",
+   "rank": 129,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    7,
+    9,
+    12,
+    22,
+    52
+   ],
+   "id": "bp.ed875e15f26f",
+   "level0_band": "tight",
+   "level0_rank": 58,
+   "outcome": "no fit found",
+   "rank": 130,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    7,
+    9,
+    13,
+    22,
+    52
+   ],
+   "id": "bp.4747a8fecc64",
+   "level0_band": "tight",
+   "level0_rank": 59,
+   "outcome": "no fit found",
+   "rank": 131,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    7,
+    9,
+    14,
+    22,
+    52
+   ],
+   "id": "bp.842d0139f5b1",
+   "level0_band": "tight",
+   "level0_rank": 60,
+   "outcome": "no fit found",
+   "rank": 132,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    7,
+    10,
+    11,
+    22,
+    52
+   ],
+   "id": "bp.b1156e778c61",
+   "level0_band": "tight",
+   "level0_rank": 61,
+   "outcome": "no fit found",
+   "rank": 133,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    7,
+    10,
+    12,
+    22,
+    52
+   ],
+   "id": "bp.782eff65630c",
+   "level0_band": "tight",
+   "level0_rank": 62,
+   "outcome": "no fit found",
+   "rank": 134,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    7,
+    10,
+    13,
+    22,
+    52
+   ],
+   "id": "bp.220bd2c51a13",
+   "level0_band": "tight",
+   "level0_rank": 63,
+   "outcome": "no fit found",
+   "rank": 135,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    7,
+    10,
+    14,
+    22,
+    52
+   ],
+   "id": "bp.61ec2ef2e27b",
+   "level0_band": "tight",
+   "level0_rank": 64,
+   "outcome": "no fit found",
+   "rank": 136,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    7,
+    9,
+    11,
+    23,
+    53
+   ],
+   "id": "bp.814a940599f2",
+   "level0_band": "tight",
+   "level0_rank": 65,
+   "outcome": "no fit found",
+   "rank": 137,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    7,
+    9,
+    12,
+    23,
+    53
+   ],
+   "id": "bp.1feb2ccb66b6",
+   "level0_band": "tight",
+   "level0_rank": 66,
+   "outcome": "no fit found",
+   "rank": 138,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    7,
+    9,
+    13,
+    23,
+    53
+   ],
+   "id": "bp.a8243d0e1b4e",
+   "level0_band": "tight",
+   "level0_rank": 67,
+   "outcome": "no fit found",
+   "rank": 139,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    7,
+    9,
+    14,
+    23,
+    53
+   ],
+   "id": "bp.105928d41415",
+   "level0_band": "tight",
+   "level0_rank": 68,
+   "outcome": "no fit found",
+   "rank": 140,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    7,
+    10,
+    11,
+    23,
+    53
+   ],
+   "id": "bp.e88ba5c22925",
+   "level0_band": "tight",
+   "level0_rank": 69,
+   "outcome": "no fit found",
+   "rank": 141,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    7,
+    10,
+    12,
+    23,
+    53
+   ],
+   "id": "bp.7083e82ef8c7",
+   "level0_band": "tight",
+   "level0_rank": 70,
+   "outcome": "no fit found",
+   "rank": 142,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    7,
+    10,
+    13,
+    23,
+    53
+   ],
+   "id": "bp.a2e3df248a10",
+   "level0_band": "tight",
+   "level0_rank": 71,
+   "outcome": "no fit found",
+   "rank": 143,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    7,
+    10,
+    14,
+    23,
+    53
+   ],
+   "id": "bp.f0628d9726eb",
+   "level0_band": "tight",
+   "level0_rank": 72,
+   "outcome": "no fit found",
+   "rank": 144,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    7,
+    9,
+    11,
+    29,
+    53
+   ],
+   "id": "bp.4ede53093449",
+   "level0_band": "over",
+   "level0_rank": 113,
+   "outcome": "no fit found",
+   "rank": 145,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    7,
+    9,
+    12,
+    29,
+    53
+   ],
+   "id": "bp.45ec8e944941",
+   "level0_band": "over",
+   "level0_rank": 114,
+   "outcome": "no fit found",
+   "rank": 146,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    7,
+    9,
+    13,
+    29,
+    53
+   ],
+   "id": "bp.86b28ed3a139",
+   "level0_band": "over",
+   "level0_rank": 115,
+   "outcome": "no fit found",
+   "rank": 147,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    7,
+    9,
+    14,
+    29,
+    53
+   ],
+   "id": "bp.a527d198b6ae",
+   "level0_band": "over",
+   "level0_rank": 116,
+   "outcome": "no fit found",
+   "rank": 148,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    7,
+    10,
+    11,
+    29,
+    53
+   ],
+   "id": "bp.70dc4c564f22",
+   "level0_band": "over",
+   "level0_rank": 117,
+   "outcome": "no fit found",
+   "rank": 149,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    7,
+    10,
+    12,
+    29,
+    53
+   ],
+   "id": "bp.47e6068cbdef",
+   "level0_band": "over",
+   "level0_rank": 118,
+   "outcome": "no fit found",
+   "rank": 150,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    7,
+    10,
+    13,
+    29,
+    53
+   ],
+   "id": "bp.e87b49daf6c1",
+   "level0_band": "over",
+   "level0_rank": 119,
+   "outcome": "no fit found",
+   "rank": 151,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    7,
+    10,
+    14,
+    29,
+    53
+   ],
+   "id": "bp.0bcda393d3f1",
+   "level0_band": "over",
+   "level0_rank": 120,
+   "outcome": "no fit found",
+   "rank": 152,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9,
+    11,
+    43,
+    53
+   ],
+   "id": "bp.af775ae1caca",
+   "level0_band": "over",
+   "level0_rank": 223,
+   "outcome": "no fit found",
+   "rank": 153,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9,
+    12,
+    43,
+    53
+   ],
+   "id": "bp.b189272f2081",
+   "level0_band": "over",
+   "level0_rank": 224,
+   "outcome": "no fit found",
+   "rank": 154,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9,
+    13,
+    43,
+    53
+   ],
+   "id": "bp.135faba4d176",
+   "level0_band": "over",
+   "level0_rank": 227,
+   "outcome": "no fit found",
+   "rank": 155,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9,
+    14,
+    43,
+    53
+   ],
+   "id": "bp.7e9e8a7dd375",
+   "level0_band": "over",
+   "level0_rank": 228,
+   "outcome": "no fit found",
+   "rank": 156,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9,
+    11,
+    44,
+    53
+   ],
+   "id": "bp.365386fde32a",
+   "level0_band": "over",
+   "level0_rank": 229,
+   "outcome": "no fit found",
+   "rank": 157,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9,
+    12,
+    44,
+    53
+   ],
+   "id": "bp.9b65ea593e92",
+   "level0_band": "over",
+   "level0_rank": 230,
+   "outcome": "no fit found",
+   "rank": 158,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    8,
+    10,
+    11,
+    43,
+    53
+   ],
+   "id": "bp.817366dcb680",
+   "level0_band": "over",
+   "level0_rank": 232,
+   "outcome": "no fit found",
+   "rank": 159,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9,
+    13,
+    44,
+    53
+   ],
+   "id": "bp.7b7fd9702a95",
+   "level0_band": "over",
+   "level0_rank": 233,
+   "outcome": "no fit found",
+   "rank": 160,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    8,
+    10,
+    12,
+    43,
+    53
+   ],
+   "id": "bp.4379e6e70f00",
+   "level0_band": "over",
+   "level0_rank": 234,
+   "outcome": "no fit found",
+   "rank": 161,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9,
+    14,
+    44,
+    53
+   ],
+   "id": "bp.7787cf8a88a4",
+   "level0_band": "over",
+   "level0_rank": 236,
+   "outcome": "no fit found",
+   "rank": 162,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    8,
+    10,
+    13,
+    43,
+    53
+   ],
+   "id": "bp.b3aaab08c2aa",
+   "level0_band": "over",
+   "level0_rank": 238,
+   "outcome": "no fit found",
+   "rank": 163,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    8,
+    10,
+    14,
+    43,
+    53
+   ],
+   "id": "bp.91a523a8d71b",
+   "level0_band": "over",
+   "level0_rank": 239,
+   "outcome": "no fit found",
+   "rank": 164,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    8,
+    10,
+    11,
+    44,
+    53
+   ],
+   "id": "bp.f44ece34b0ab",
+   "level0_band": "over",
+   "level0_rank": 242,
+   "outcome": "no fit found",
+   "rank": 165,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    8,
+    10,
+    12,
+    44,
+    53
+   ],
+   "id": "bp.4c89e5a8815f",
+   "level0_band": "over",
+   "level0_rank": 243,
+   "outcome": "no fit found",
+   "rank": 166,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    8,
+    10,
+    13,
+    44,
+    53
+   ],
+   "id": "bp.568acca8474f",
+   "level0_band": "over",
+   "level0_rank": 246,
+   "outcome": "no fit found",
+   "rank": 167,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    8,
+    10,
+    14,
+    44,
+    53
+   ],
+   "id": "bp.b2512ebb48dd",
+   "level0_band": "over",
+   "level0_rank": 250,
+   "outcome": "no fit found",
+   "rank": 168,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9,
+    11,
+    47,
+    52
+   ],
+   "id": "bp.7c5550ef9be3",
+   "level0_band": "over",
+   "level0_rank": 253,
+   "outcome": "no fit found",
+   "rank": 169,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9,
+    12,
+    47,
+    52
+   ],
+   "id": "bp.bc7a49d28d22",
+   "level0_band": "over",
+   "level0_rank": 254,
+   "outcome": "no fit found",
+   "rank": 170,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9,
+    13,
+    47,
+    52
+   ],
+   "id": "bp.749180f2b878",
+   "level0_band": "over",
+   "level0_rank": 255,
+   "outcome": "no fit found",
+   "rank": 171,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9,
+    14,
+    47,
+    52
+   ],
+   "id": "bp.a06d011a5daa",
+   "level0_band": "over",
+   "level0_rank": 257,
+   "outcome": "no fit found",
+   "rank": 172,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9,
+    11,
+    48,
+    52
+   ],
+   "id": "bp.b9c5a2172d7c",
+   "level0_band": "over",
+   "level0_rank": 261,
+   "outcome": "no fit found",
+   "rank": 173,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9,
+    12,
+    48,
+    52
+   ],
+   "id": "bp.52db16d0abab",
+   "level0_band": "over",
+   "level0_rank": 262,
+   "outcome": "no fit found",
+   "rank": 174,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    8,
+    10,
+    11,
+    47,
+    52
+   ],
+   "id": "bp.ac24eb49f2f2",
+   "level0_band": "over",
+   "level0_rank": 263,
+   "outcome": "no fit found",
+   "rank": 175,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9,
+    13,
+    48,
+    52
+   ],
+   "id": "bp.02bec9270bd2",
+   "level0_band": "over",
+   "level0_rank": 264,
+   "outcome": "no fit found",
+   "rank": 176,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    8,
+    10,
+    12,
+    47,
+    52
+   ],
+   "id": "bp.2ca0a95eab84",
+   "level0_band": "over",
+   "level0_rank": 265,
+   "outcome": "no fit found",
+   "rank": 177,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9,
+    14,
+    48,
+    52
+   ],
+   "id": "bp.eb370438ada6",
+   "level0_band": "over",
+   "level0_rank": 266,
+   "outcome": "no fit found",
+   "rank": 178,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    8,
+    10,
+    13,
+    47,
+    52
+   ],
+   "id": "bp.9684b2743a68",
+   "level0_band": "over",
+   "level0_rank": 267,
+   "outcome": "no fit found",
+   "rank": 179,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    8,
+    10,
+    14,
+    47,
+    52
+   ],
+   "id": "bp.213adab41d54",
+   "level0_band": "over",
+   "level0_rank": 268,
+   "outcome": "no fit found",
+   "rank": 180,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    8,
+    10,
+    11,
+    48,
+    52
+   ],
+   "id": "bp.5b7b83bf93ff",
+   "level0_band": "over",
+   "level0_rank": 269,
+   "outcome": "no fit found",
+   "rank": 181,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    8,
+    10,
+    12,
+    48,
+    52
+   ],
+   "id": "bp.10221bfdcb6f",
+   "level0_band": "over",
+   "level0_rank": 270,
+   "outcome": "no fit found",
+   "rank": 182,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    8,
+    10,
+    13,
+    48,
+    52
+   ],
+   "id": "bp.e1fd8b320d08",
+   "level0_band": "over",
+   "level0_rank": 271,
+   "outcome": "no fit found",
+   "rank": 183,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    8,
+    10,
+    14,
+    48,
+    52
+   ],
+   "id": "bp.a36fdba5e491",
+   "level0_band": "over",
+   "level0_rank": 272,
+   "outcome": "no fit found",
+   "rank": 184,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.abdomen"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    9,
+    11,
+    37,
+    53
+   ],
+   "id": "bp.68125149b478",
+   "level0_band": "over",
+   "level0_rank": 177,
+   "outcome": "no fit found",
+   "rank": 185,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -24.58,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    9,
+    12,
+    37,
+    53
+   ],
+   "id": "bp.478647d2e236",
+   "level0_band": "over",
+   "level0_rank": 178,
+   "outcome": "no fit found",
+   "rank": 186,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -24.58,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    9,
+    13,
+    37,
+    53
+   ],
+   "id": "bp.03feee29867c",
+   "level0_band": "over",
+   "level0_rank": 179,
+   "outcome": "no fit found",
+   "rank": 187,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -24.58,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    9,
+    14,
+    37,
+    53
+   ],
+   "id": "bp.885a8a306bd2",
+   "level0_band": "over",
+   "level0_rank": 180,
+   "outcome": "no fit found",
+   "rank": 188,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -24.58,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    10,
+    11,
+    37,
+    53
+   ],
+   "id": "bp.bbcbde470271",
+   "level0_band": "over",
+   "level0_rank": 181,
+   "outcome": "no fit found",
+   "rank": 189,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -24.58,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    10,
+    12,
+    37,
+    53
+   ],
+   "id": "bp.4926a0b7d820",
+   "level0_band": "over",
+   "level0_rank": 182,
+   "outcome": "no fit found",
+   "rank": 190,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -24.58,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    10,
+    13,
+    37,
+    53
+   ],
+   "id": "bp.a445afd8edbe",
+   "level0_band": "over",
+   "level0_rank": 183,
+   "outcome": "no fit found",
+   "rank": 191,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -24.58,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    10,
+    14,
+    37,
+    53
+   ],
+   "id": "bp.7796afa7bc8d",
+   "level0_band": "over",
+   "level0_rank": 184,
+   "outcome": "no fit found",
+   "rank": 192,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax"
+   ],
+   "slack_mm": -24.58,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9,
+    11,
+    45,
+    51
+   ],
+   "id": "bp.1e3054aa96ff",
+   "level0_band": "over",
+   "level0_rank": 231,
+   "outcome": "impossible",
+   "rank": 193,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -18.38,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9,
+    12,
+    45,
+    51
+   ],
+   "id": "bp.84acbab8de9c",
+   "level0_band": "over",
+   "level0_rank": 235,
+   "outcome": "impossible",
+   "rank": 194,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -18.38,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9,
+    13,
+    45,
+    51
+   ],
+   "id": "bp.282eca9485ea",
+   "level0_band": "over",
+   "level0_rank": 237,
+   "outcome": "impossible",
+   "rank": 195,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -18.38,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9,
+    14,
+    45,
+    51
+   ],
+   "id": "bp.95a7204a947f",
+   "level0_band": "over",
+   "level0_rank": 240,
+   "outcome": "impossible",
+   "rank": 196,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -18.38,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9,
+    11,
+    46,
+    51
+   ],
+   "id": "bp.38194204af64",
+   "level0_band": "over",
+   "level0_rank": 241,
+   "outcome": "impossible",
+   "rank": 197,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -18.38,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9,
+    12,
+    46,
+    51
+   ],
+   "id": "bp.be5517f216f8",
+   "level0_band": "over",
+   "level0_rank": 244,
+   "outcome": "impossible",
+   "rank": 198,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -18.38,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    10,
+    11,
+    45,
+    51
+   ],
+   "id": "bp.6aa431acdf8f",
+   "level0_band": "over",
+   "level0_rank": 245,
+   "outcome": "impossible",
+   "rank": 199,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -18.38,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9,
+    13,
+    46,
+    51
+   ],
+   "id": "bp.9907418d9ef8",
+   "level0_band": "over",
+   "level0_rank": 247,
+   "outcome": "impossible",
+   "rank": 200,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -18.38,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    10,
+    12,
+    45,
+    51
+   ],
+   "id": "bp.fa4d8c311973",
+   "level0_band": "over",
+   "level0_rank": 248,
+   "outcome": "impossible",
+   "rank": 201,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -18.38,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9,
+    14,
+    46,
+    51
+   ],
+   "id": "bp.1d1b0c56875a",
+   "level0_band": "over",
+   "level0_rank": 249,
+   "outcome": "impossible",
+   "rank": 202,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -18.38,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    10,
+    13,
+    45,
+    51
+   ],
+   "id": "bp.97fda789c0e3",
+   "level0_band": "over",
+   "level0_rank": 251,
+   "outcome": "impossible",
+   "rank": 203,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -18.38,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    10,
+    14,
+    45,
+    51
+   ],
+   "id": "bp.0282c21ac692",
+   "level0_band": "over",
+   "level0_rank": 252,
+   "outcome": "impossible",
+   "rank": 204,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -18.38,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    10,
+    11,
+    46,
+    51
+   ],
+   "id": "bp.83a0a9afbdfc",
+   "level0_band": "over",
+   "level0_rank": 256,
+   "outcome": "impossible",
+   "rank": 205,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -18.38,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    10,
+    12,
+    46,
+    51
+   ],
+   "id": "bp.a790ce7825d8",
+   "level0_band": "over",
+   "level0_rank": 258,
+   "outcome": "impossible",
+   "rank": 206,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -18.38,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    10,
+    13,
+    46,
+    51
+   ],
+   "id": "bp.d4030cc70b15",
+   "level0_band": "over",
+   "level0_rank": 259,
+   "outcome": "impossible",
+   "rank": 207,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -18.38,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    10,
+    14,
+    46,
+    51
+   ],
+   "id": "bp.5ffd5c5adfbb",
+   "level0_band": "over",
+   "level0_rank": 260,
+   "outcome": "impossible",
+   "rank": 208,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -18.38,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    9,
+    11,
+    25,
+    51
+   ],
+   "id": "bp.d47a2513e865",
+   "level0_band": "tight",
+   "level0_rank": 81,
+   "outcome": "impossible",
+   "rank": 209,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -18.94,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    9,
+    12,
+    25,
+    51
+   ],
+   "id": "bp.89dc2c00a5cf",
+   "level0_band": "tight",
+   "level0_rank": 82,
+   "outcome": "impossible",
+   "rank": 210,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -18.94,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    9,
+    13,
+    25,
+    51
+   ],
+   "id": "bp.d06e1104ab67",
+   "level0_band": "tight",
+   "level0_rank": 83,
+   "outcome": "impossible",
+   "rank": 211,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -18.94,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    9,
+    14,
+    25,
+    51
+   ],
+   "id": "bp.e735b4286dcd",
+   "level0_band": "tight",
+   "level0_rank": 84,
+   "outcome": "impossible",
+   "rank": 212,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -18.94,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    10,
+    11,
+    25,
+    51
+   ],
+   "id": "bp.19ceb690551d",
+   "level0_band": "tight",
+   "level0_rank": 85,
+   "outcome": "impossible",
+   "rank": 213,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -18.94,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    10,
+    12,
+    25,
+    51
+   ],
+   "id": "bp.0f134559ccbe",
+   "level0_band": "tight",
+   "level0_rank": 86,
+   "outcome": "impossible",
+   "rank": 214,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -18.94,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    10,
+    13,
+    25,
+    51
+   ],
+   "id": "bp.8c9bd52f49b8",
+   "level0_band": "tight",
+   "level0_rank": 87,
+   "outcome": "impossible",
+   "rank": 215,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -18.94,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    10,
+    14,
+    25,
+    51
+   ],
+   "id": "bp.a367d3f25a58",
+   "level0_band": "tight",
+   "level0_rank": 88,
+   "outcome": "impossible",
+   "rank": 216,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -18.94,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    9,
+    11,
+    17,
+    51
+   ],
+   "id": "bp.4b4f32e49c1d",
+   "level0_band": "tight",
+   "level0_rank": 17,
+   "outcome": "impossible",
+   "rank": 217,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -19.28,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    9,
+    12,
+    17,
+    51
+   ],
+   "id": "bp.362a65e7e7ea",
+   "level0_band": "tight",
+   "level0_rank": 18,
+   "outcome": "impossible",
+   "rank": 218,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -19.28,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    9,
+    13,
+    17,
+    51
+   ],
+   "id": "bp.930a73d43d83",
+   "level0_band": "tight",
+   "level0_rank": 19,
+   "outcome": "impossible",
+   "rank": 219,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -19.28,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    9,
+    14,
+    17,
+    51
+   ],
+   "id": "bp.3da5079b2037",
+   "level0_band": "tight",
+   "level0_rank": 20,
+   "outcome": "impossible",
+   "rank": 220,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -19.28,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    10,
+    11,
+    17,
+    51
+   ],
+   "id": "bp.97c814929db8",
+   "level0_band": "tight",
+   "level0_rank": 21,
+   "outcome": "impossible",
+   "rank": 221,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -19.28,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    10,
+    12,
+    17,
+    51
+   ],
+   "id": "bp.fb04f1c7db04",
+   "level0_band": "tight",
+   "level0_rank": 22,
+   "outcome": "impossible",
+   "rank": 222,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -19.28,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    10,
+    13,
+    17,
+    51
+   ],
+   "id": "bp.69957038e3e2",
+   "level0_band": "tight",
+   "level0_rank": 23,
+   "outcome": "impossible",
+   "rank": 223,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -19.28,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    10,
+    14,
+    17,
+    51
+   ],
+   "id": "bp.92aff32bbea7",
+   "level0_band": "tight",
+   "level0_rank": 24,
+   "outcome": "impossible",
+   "rank": 224,
+   "short": [
+    "seg.pelvis",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -19.28,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    11,
+    24,
+    51
+   ],
+   "id": "bp.432eae5f1230",
+   "level0_band": "tight",
+   "level0_rank": 73,
+   "outcome": "impossible",
+   "rank": 225,
+   "short": [
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -19.5,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    12,
+    24,
+    51
+   ],
+   "id": "bp.7bb3b41fee03",
+   "level0_band": "tight",
+   "level0_rank": 74,
+   "outcome": "impossible",
+   "rank": 226,
+   "short": [
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -19.5,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    13,
+    24,
+    51
+   ],
+   "id": "bp.bec608f0e955",
+   "level0_band": "tight",
+   "level0_rank": 75,
+   "outcome": "impossible",
+   "rank": 227,
+   "short": [
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -19.5,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    14,
+    24,
+    51
+   ],
+   "id": "bp.3f11db6beee1",
+   "level0_band": "tight",
+   "level0_rank": 76,
+   "outcome": "impossible",
+   "rank": 228,
+   "short": [
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -19.5,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    10,
+    11,
+    24,
+    51
+   ],
+   "id": "bp.7a1f69e69f88",
+   "level0_band": "tight",
+   "level0_rank": 77,
+   "outcome": "impossible",
+   "rank": 229,
+   "short": [
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -19.5,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    10,
+    12,
+    24,
+    51
+   ],
+   "id": "bp.6acecaa7bdbf",
+   "level0_band": "tight",
+   "level0_rank": 78,
+   "outcome": "impossible",
+   "rank": 230,
+   "short": [
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -19.5,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    10,
+    13,
+    24,
+    51
+   ],
+   "id": "bp.c17bad98d72b",
+   "level0_band": "tight",
+   "level0_rank": 79,
+   "outcome": "impossible",
+   "rank": 231,
+   "short": [
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -19.5,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    10,
+    14,
+    24,
+    51
+   ],
+   "id": "bp.08003f5fe203",
+   "level0_band": "tight",
+   "level0_rank": 80,
+   "outcome": "impossible",
+   "rank": 232,
+   "short": [
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -19.5,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    11,
+    30,
+    51
+   ],
+   "id": "bp.775f0e7f001a",
+   "level0_band": "over",
+   "level0_rank": 121,
+   "outcome": "impossible",
+   "rank": 233,
+   "short": [
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -20.28,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    12,
+    30,
+    51
+   ],
+   "id": "bp.0fce3d5e4895",
+   "level0_band": "over",
+   "level0_rank": 122,
+   "outcome": "impossible",
+   "rank": 234,
+   "short": [
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -20.28,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    13,
+    30,
+    51
+   ],
+   "id": "bp.430db3faf8c7",
+   "level0_band": "over",
+   "level0_rank": 123,
+   "outcome": "impossible",
+   "rank": 235,
+   "short": [
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -20.28,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    14,
+    30,
+    51
+   ],
+   "id": "bp.3a89c9c81e57",
+   "level0_band": "over",
+   "level0_rank": 124,
+   "outcome": "impossible",
+   "rank": 236,
+   "short": [
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -20.28,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    10,
+    11,
+    30,
+    51
+   ],
+   "id": "bp.5e5d8e4b549e",
+   "level0_band": "over",
+   "level0_rank": 125,
+   "outcome": "impossible",
+   "rank": 237,
+   "short": [
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -20.28,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    10,
+    12,
+    30,
+    51
+   ],
+   "id": "bp.9b66ff5a7295",
+   "level0_band": "over",
+   "level0_rank": 126,
+   "outcome": "impossible",
+   "rank": 238,
+   "short": [
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -20.28,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    10,
+    13,
+    30,
+    51
+   ],
+   "id": "bp.02b29008ef4b",
+   "level0_band": "over",
+   "level0_rank": 127,
+   "outcome": "impossible",
+   "rank": 239,
+   "short": [
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -20.28,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    10,
+    14,
+    30,
+    51
+   ],
+   "id": "bp.103c6f3e7728",
+   "level0_band": "over",
+   "level0_rank": 128,
+   "outcome": "impossible",
+   "rank": 240,
+   "short": [
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -20.28,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    11,
+    15,
+    51
+   ],
+   "id": "bp.4aaf8509ae84",
+   "level0_band": "tight",
+   "level0_rank": 1,
+   "outcome": "impossible",
+   "rank": 241,
+   "short": [
+    "seg.abdomen",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    12,
+    15,
+    51
+   ],
+   "id": "bp.3f09659d4634",
+   "level0_band": "tight",
+   "level0_rank": 2,
+   "outcome": "impossible",
+   "rank": 242,
+   "short": [
+    "seg.abdomen",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    13,
+    15,
+    51
+   ],
+   "id": "bp.f800d07434b8",
+   "level0_band": "tight",
+   "level0_rank": 3,
+   "outcome": "impossible",
+   "rank": 243,
+   "short": [
+    "seg.abdomen",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    14,
+    15,
+    51
+   ],
+   "id": "bp.b09caaecdbc4",
+   "level0_band": "tight",
+   "level0_rank": 4,
+   "outcome": "impossible",
+   "rank": 244,
+   "short": [
+    "seg.abdomen",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    10,
+    11,
+    15,
+    51
+   ],
+   "id": "bp.f5937d1137da",
+   "level0_band": "tight",
+   "level0_rank": 5,
+   "outcome": "impossible",
+   "rank": 245,
+   "short": [
+    "seg.abdomen",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    10,
+    12,
+    15,
+    51
+   ],
+   "id": "bp.3ae92ffa2bff",
+   "level0_band": "tight",
+   "level0_rank": 6,
+   "outcome": "impossible",
+   "rank": 246,
+   "short": [
+    "seg.abdomen",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    10,
+    13,
+    15,
+    51
+   ],
+   "id": "bp.9adec62aba5a",
+   "level0_band": "tight",
+   "level0_rank": 7,
+   "outcome": "impossible",
+   "rank": 247,
+   "short": [
+    "seg.abdomen",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    10,
+    14,
+    15,
+    51
+   ],
+   "id": "bp.22348b2c809d",
+   "level0_band": "tight",
+   "level0_rank": 8,
+   "outcome": "impossible",
+   "rank": 248,
+   "short": [
+    "seg.abdomen",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    11,
+    16,
+    51
+   ],
+   "id": "bp.268216477c81",
+   "level0_band": "tight",
+   "level0_rank": 9,
+   "outcome": "impossible",
+   "rank": 249,
+   "short": [
+    "seg.abdomen",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    12,
+    16,
+    51
+   ],
+   "id": "bp.0a405c64f313",
+   "level0_band": "tight",
+   "level0_rank": 10,
+   "outcome": "impossible",
+   "rank": 250,
+   "short": [
+    "seg.abdomen",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    13,
+    16,
+    51
+   ],
+   "id": "bp.6d00ca1d98db",
+   "level0_band": "tight",
+   "level0_rank": 11,
+   "outcome": "impossible",
+   "rank": 251,
+   "short": [
+    "seg.abdomen",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    14,
+    16,
+    51
+   ],
+   "id": "bp.c12e94fdc520",
+   "level0_band": "tight",
+   "level0_rank": 12,
+   "outcome": "impossible",
+   "rank": 252,
+   "short": [
+    "seg.abdomen",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    10,
+    11,
+    16,
+    51
+   ],
+   "id": "bp.66476b22d0e5",
+   "level0_band": "tight",
+   "level0_rank": 13,
+   "outcome": "impossible",
+   "rank": 253,
+   "short": [
+    "seg.abdomen",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    10,
+    12,
+    16,
+    51
+   ],
+   "id": "bp.09d784a1af3f",
+   "level0_band": "tight",
+   "level0_rank": 14,
+   "outcome": "impossible",
+   "rank": 254,
+   "short": [
+    "seg.abdomen",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    10,
+    13,
+    16,
+    51
+   ],
+   "id": "bp.4814fdba3e0c",
+   "level0_band": "tight",
+   "level0_rank": 15,
+   "outcome": "impossible",
+   "rank": 255,
+   "short": [
+    "seg.abdomen",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    10,
+    14,
+    16,
+    51
+   ],
+   "id": "bp.bc589dc74492",
+   "level0_band": "tight",
+   "level0_rank": 16,
+   "outcome": "impossible",
+   "rank": 256,
+   "short": [
+    "seg.abdomen",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    7,
+    9,
+    11,
+    19,
+    51
+   ],
+   "id": "bp.962d15a9ee93",
+   "level0_band": "tight",
+   "level0_rank": 33,
+   "outcome": "impossible",
+   "rank": 257,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    7,
+    9,
+    12,
+    19,
+    51
+   ],
+   "id": "bp.8adad9d4360a",
+   "level0_band": "tight",
+   "level0_rank": 34,
+   "outcome": "impossible",
+   "rank": 258,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    7,
+    9,
+    13,
+    19,
+    51
+   ],
+   "id": "bp.751957ea8d2a",
+   "level0_band": "tight",
+   "level0_rank": 35,
+   "outcome": "impossible",
+   "rank": 259,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    7,
+    9,
+    14,
+    19,
+    51
+   ],
+   "id": "bp.b3bf7ed4924e",
+   "level0_band": "tight",
+   "level0_rank": 36,
+   "outcome": "impossible",
+   "rank": 260,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    7,
+    9,
+    11,
+    20,
+    51
+   ],
+   "id": "bp.7318ffd58bba",
+   "level0_band": "tight",
+   "level0_rank": 37,
+   "outcome": "impossible",
+   "rank": 261,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    7,
+    9,
+    12,
+    20,
+    51
+   ],
+   "id": "bp.97326aa1042c",
+   "level0_band": "tight",
+   "level0_rank": 38,
+   "outcome": "impossible",
+   "rank": 262,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    7,
+    10,
+    11,
+    19,
+    51
+   ],
+   "id": "bp.d0fbebbcf2e5",
+   "level0_band": "tight",
+   "level0_rank": 39,
+   "outcome": "impossible",
+   "rank": 263,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    7,
+    9,
+    13,
+    20,
+    51
+   ],
+   "id": "bp.2787a6af5f0e",
+   "level0_band": "tight",
+   "level0_rank": 40,
+   "outcome": "impossible",
+   "rank": 264,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    7,
+    10,
+    12,
+    19,
+    51
+   ],
+   "id": "bp.50b8d646be85",
+   "level0_band": "tight",
+   "level0_rank": 41,
+   "outcome": "impossible",
+   "rank": 265,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    7,
+    9,
+    14,
+    20,
+    51
+   ],
+   "id": "bp.ef676d637002",
+   "level0_band": "tight",
+   "level0_rank": 42,
+   "outcome": "impossible",
+   "rank": 266,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    7,
+    10,
+    13,
+    19,
+    51
+   ],
+   "id": "bp.fdd11f6913f0",
+   "level0_band": "tight",
+   "level0_rank": 43,
+   "outcome": "impossible",
+   "rank": 267,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    7,
+    10,
+    14,
+    19,
+    51
+   ],
+   "id": "bp.d60c42955b40",
+   "level0_band": "tight",
+   "level0_rank": 44,
+   "outcome": "impossible",
+   "rank": 268,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    7,
+    10,
+    11,
+    20,
+    51
+   ],
+   "id": "bp.982e1a211d4e",
+   "level0_band": "tight",
+   "level0_rank": 45,
+   "outcome": "impossible",
+   "rank": 269,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    7,
+    10,
+    12,
+    20,
+    51
+   ],
+   "id": "bp.36d8ea0b3587",
+   "level0_band": "tight",
+   "level0_rank": 46,
+   "outcome": "impossible",
+   "rank": 270,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    7,
+    10,
+    13,
+    20,
+    51
+   ],
+   "id": "bp.cb99d98a44ad",
+   "level0_band": "tight",
+   "level0_rank": 47,
+   "outcome": "impossible",
+   "rank": 271,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    7,
+    10,
+    14,
+    20,
+    51
+   ],
+   "id": "bp.f4861a3af9c2",
+   "level0_band": "tight",
+   "level0_rank": 48,
+   "outcome": "impossible",
+   "rank": 272,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9,
+    11,
+    49,
+    51
+   ],
+   "id": "bp.203952e09104",
+   "level0_band": "over",
+   "level0_rank": 273,
+   "outcome": "impossible",
+   "rank": 273,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9,
+    12,
+    49,
+    51
+   ],
+   "id": "bp.72c301c1c35b",
+   "level0_band": "over",
+   "level0_rank": 274,
+   "outcome": "impossible",
+   "rank": 274,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9,
+    13,
+    49,
+    51
+   ],
+   "id": "bp.b253384aaae5",
+   "level0_band": "over",
+   "level0_rank": 275,
+   "outcome": "impossible",
+   "rank": 275,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9,
+    14,
+    49,
+    51
+   ],
+   "id": "bp.1e2770902a6e",
+   "level0_band": "over",
+   "level0_rank": 276,
+   "outcome": "impossible",
+   "rank": 276,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9,
+    11,
+    50,
+    51
+   ],
+   "id": "bp.eb6c9806421b",
+   "level0_band": "over",
+   "level0_rank": 277,
+   "outcome": "impossible",
+   "rank": 277,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9,
+    12,
+    50,
+    51
+   ],
+   "id": "bp.0d85058063ed",
+   "level0_band": "over",
+   "level0_rank": 278,
+   "outcome": "impossible",
+   "rank": 278,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    8,
+    10,
+    11,
+    49,
+    51
+   ],
+   "id": "bp.0de3e9fce337",
+   "level0_band": "over",
+   "level0_rank": 279,
+   "outcome": "impossible",
+   "rank": 279,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9,
+    13,
+    50,
+    51
+   ],
+   "id": "bp.abdf0a3e4bcc",
+   "level0_band": "over",
+   "level0_rank": 280,
+   "outcome": "impossible",
+   "rank": 280,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    8,
+    10,
+    12,
+    49,
+    51
+   ],
+   "id": "bp.75e1ec1da321",
+   "level0_band": "over",
+   "level0_rank": 281,
+   "outcome": "impossible",
+   "rank": 281,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9,
+    14,
+    50,
+    51
+   ],
+   "id": "bp.6e62411b72ce",
+   "level0_band": "over",
+   "level0_rank": 282,
+   "outcome": "impossible",
+   "rank": 282,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    8,
+    10,
+    13,
+    49,
+    51
+   ],
+   "id": "bp.fc81afaa41b4",
+   "level0_band": "over",
+   "level0_rank": 283,
+   "outcome": "impossible",
+   "rank": 283,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    8,
+    10,
+    14,
+    49,
+    51
+   ],
+   "id": "bp.fe3e05803ce6",
+   "level0_band": "over",
+   "level0_rank": 284,
+   "outcome": "impossible",
+   "rank": 284,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    8,
+    10,
+    11,
+    50,
+    51
+   ],
+   "id": "bp.940f3b4bdf17",
+   "level0_band": "over",
+   "level0_rank": 285,
+   "outcome": "impossible",
+   "rank": 285,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    8,
+    10,
+    12,
+    50,
+    51
+   ],
+   "id": "bp.2c210a79e9e0",
+   "level0_band": "over",
+   "level0_rank": 286,
+   "outcome": "impossible",
+   "rank": 286,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    8,
+    10,
+    13,
+    50,
+    51
+   ],
+   "id": "bp.ebfb23342d8b",
+   "level0_band": "over",
+   "level0_rank": 287,
+   "outcome": "impossible",
+   "rank": 287,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "contents": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    8,
+    10,
+    14,
+    50,
+    51
+   ],
+   "id": "bp.81755b97a82a",
+   "level0_band": "over",
+   "level0_rank": 288,
+   "outcome": "impossible",
+   "rank": 288,
+   "short": [
+    "seg.abdomen",
+    "seg.pelvis",
+    "seg.thorax",
+    "seg.upper_arm"
+   ],
+   "slack_mm": -22.9,
+   "worst_segment": "seg.thorax"
+  }
+ ],
+ "schema": "bodyplan-level1/1"
+}

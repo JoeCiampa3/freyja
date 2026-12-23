@@ -18,11 +18,22 @@ CONVENTIONS.md, so it works from any directory.
     fy state [--no-run | --rerun] [--no-build]   write docs/STATE.md: the exact state of this copy of the repo; the roadmap and thread
                                          builds first, then the suite, which is not run again when the tree is unchanged since the last full run
     fy gait <spec>                       walking joint loads from the Camargo dataset (sim/scenarios/gait/)
-    fy view <scenario> [--set k=v] [--speed x]   watch a scenario live in the MuJoCo viewer
+    fy gait replay <spec> --speed S [--subject ID] [--strides N]
+                                         a stride for the sim pane (body mesh brief 1, T5): sim/gait/<id>/replay/, gitignored
+    fy view <scenario> [--set k=v] [--speed x] [--look [human|shapes]]   watch a scenario live in the MuJoCo viewer; --look draws her as a person or a mannequin;
+                                         fy view --replay FILE [--speed x] plays a replay file of `fy proto record`
+    fy look still|sheet|film|play        the human-looking figure (tools/look, memo 142): a picture, a review sheet, a video of a run or
+                                         replay, or the live viewer; display only
+    fy proto gate|case|status|record|numerics   the controller prototype's gates (sim/scripts/protogate.py, controller prototype
+                                         brief 1): gate <milestone> [--dev] [--jobs N] [--half-step], case <milestone> <case-id> [--seed K],
+                                         status, record <milestone> <case-id> [--seed K] [--view side|front] [--out DIR], numerics
+    fy proto lumbar [--jobs N] [--record free|rigid]   experiment E4: the lumbosacral joint rigid against free at 1.4 m/s
     fy runs list|show|compare|digest|envelope   read run records; digest and envelope write sim/runs/*.md
     fy roadmap validate|build|show|frontier|refs|open|fixture|notify|serve|install-hooks   the roadmap graph (tools/roadmap); serve starts the
                                          app below at its roadmap page
     fy ui [--port N] [--open QUERY] [--no-browser]   the local app over the repo, 127.0.0.1 only, read-only (tools/ui)
+    fy workbench [--build] [--port N]    the same app in a desktop window (tools/workbench, workbench brief 1): builds the shell when its
+                                         inputs changed, then starts it; the shell runs `fy ui` and stops it when the window closes
     fy thread validate|build|show|refs|impact|why|stamp|fixture   the system model: records, work status, impact (tools/thread)
     fy cad validate|push|pull|drift|stamp|status|workbench   the CAD bridge to Fusion: bindings, sidecars, drift, the work item's stamp, the workbench parameters (tools/cad)
     fy characterize <segment> --dry-run   a segment's characterization (tools/characterization): the geometry summary; writes nothing yet
@@ -31,6 +42,10 @@ CONVENTIONS.md, so it works from any directory.
                                          Athena's isolated package and prompt, the loop's stop rule, the status file
     fy agents fetch                      fetch the exp/daedalus-* and audit/* branches into origin's remote-tracking refs (the Agents tab
                                          reads them; nothing else fetches)
+    fy bodyplan validate|build|show      Harmonia, the body plans (tools/bodyplan, body plans brief 1): fit-outs and splits joined into
+                                         body plans and screened by volume and mass; build writes bodyplan/derived/level0.json and STATUS.md
+    fy skeleton spine-model [--check]    the spine model (tools/skeleton, spine-model brief 1): writes data/skeleton/spine_model.json
+    fy skeleton spine-diff [--check]     the pose table, human against machine: writes data/skeleton/spine_diff.json
 """
 from __future__ import annotations
 
@@ -136,7 +151,27 @@ def run_suite(root: Path, mode: str, files, args: list) -> int:
     return 0 if runner.Runner(root).run(mode, files, args).ok else 1
 
 
+TEST_HELP = """usage: fy test [--changed | --all | --quick | --ui] [--serial] [--no-build] [pytest options]
+       fy test <file> ... [pytest options]
+
+Runs `fy roadmap build` and `fy thread build`, then the tests. With no file named, each test file runs in its own traced process.
+
+  --changed    the default: run the files whose recorded inputs changed, reuse the rest
+  --all        run every file fresh and rewrite the records (--rerun-cached is an alias)
+  --quick      only the CAD, thread, roadmap, UI, envelope registry and conventions files
+  --ui         only the app's, the roadmap viewer's, fy's and the conventions' files
+  --serial     one pytest in this process, untraced; so do a named file, -n and --pdb
+  --no-build   skip the two builds
+  -h, --help   print this and run nothing
+
+PYTEST_XDIST_AUTO_NUM_WORKERS sets how many files run at a time, FY_SHARE_DIR a folder of records shared between clones, and FY_NO_TRACE=1
+runs untraced and writes no record. pytest's own options: python -m pytest --help"""
+
+
 def run_tests(root: Path, args: list) -> int:
+    if "-h" in args or "--help" in args:
+        print(TEST_HELP)
+        return 0
     import pytest
     _use(root, "tools")
     import testkit
@@ -179,6 +214,9 @@ def run_sweep(root: Path, args: list):
 
 def run_gait(root: Path, args: list):
     _use(root, "sim/scripts")
+    if args[:1] == ["replay"]:  # body mesh brief 1, T5: a stride for the sim pane
+        import gait_replay
+        return gait_replay.main(args[1:])
     import gait
     return gait.main(args)
 
@@ -189,10 +227,25 @@ def run_state(root: Path, args: list):
     return state.main(args)
 
 
+def run_proto(root: Path, args: list):
+    _use(root, "sim/scripts")
+    if args[:1] == ["lumbar"]:            # here and not in protogate.py: that file is an input of every gate result
+        import protolumbar
+        return protolumbar.main(args[1:])
+    import protogate
+    return protogate.main(args)
+
+
 def run_view(root: Path, args: list):
     _use(root, "sim/scripts")
     import viewscenario
     return viewscenario.main(args)
+
+
+def run_look(root: Path, args: list):
+    _use(root, "tools")
+    from look import cli as look_cli
+    return look_cli.main(args, default_root=root)
 
 
 def run_runs(root: Path, args: list):
@@ -214,6 +267,12 @@ def run_ui(root: Path, args: list):
     _use(root, "tools")
     from ui import server as ui_server
     return ui_server.main(args, default_root=root)
+
+
+def run_workbench(root: Path, args: list):
+    _use(root, "tools")
+    from ui import workbench
+    return workbench.main(args, default_root=root)
 
 
 def run_envelope(root: Path, args: list):
@@ -252,6 +311,18 @@ def run_agents(root: Path, args: list):
     return agents_cli.main(args, default_root=root)
 
 
+def run_bodyplan(root: Path, args: list):
+    _use(root, "tools")
+    from bodyplan import cli as bodyplan_cli
+    return bodyplan_cli.main(args, default_root=root)
+
+
+def run_skeleton(root: Path, args: list):
+    _use(root, "tools")
+    from skeleton import cli as skeleton_cli
+    return skeleton_cli.main(args, default_root=root)
+
+
 def run_check(root: Path, tier: str | None, say=print) -> int:
     """Run the checks on the committed model and snapshot. Exit code 1 only when a gate check fails."""
     _use(root, "checks")
@@ -279,7 +350,9 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("sweep", help="sweep pose parameters (static standing torques)", add_help=False)
     sub.add_parser("gait", help="walking joint loads from the Camargo dataset", add_help=False)
     sub.add_parser("state", help="write docs/STATE.md (--no-run skips the tests and checks)", add_help=False)
-    sub.add_parser("view", help="watch a scenario in the MuJoCo viewer", add_help=False)
+    sub.add_parser("view", help="watch a scenario in the MuJoCo viewer, or play a replay file (--replay)", add_help=False)
+    sub.add_parser("proto", help="the controller prototype's gates: gate, case, status, record, numerics", add_help=False)
+    sub.add_parser("look", help="the human-looking figure: still, sheet, film, play (display only)", add_help=False)
     sub.add_parser("roadmap", help="the roadmap graph: validate, build, show, frontier, refs, open, fixture, install-hooks", add_help=False)
     sub.add_parser("thread", help="the system model: validate, build, show, refs, impact, why, stamp, fixture", add_help=False)
     sub.add_parser("cad", help="the CAD bridge to Fusion: validate, push, pull, drift, stamp, status, workbench", add_help=False)
@@ -288,7 +361,10 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("characterize", help="a segment's characterization: --dry-run prints the geometry summary", add_help=False)
     sub.add_parser("drive", help="the actuator map: validate a drive file, write its map (adr-0035)", add_help=False)
     sub.add_parser("ui", help="the local app over the repo: home, files, search, every id a link", add_help=False)
+    sub.add_parser("workbench", help="the app in a desktop window, with fy ui started and stopped by it", add_help=False)
     sub.add_parser("agents", help="the agent team: new, package, collect, verdicts, status-check, fetch", add_help=False)
+    sub.add_parser("bodyplan", help="Harmonia, the body plans: validate, build, show", add_help=False)
+    sub.add_parser("skeleton", help="the spine model: spine-model, spine-diff", add_help=False)
     chk = sub.add_parser("check", help="run the model checks")
     chk.add_argument("--tier", choices=("gate", "advisory"), help="only results of this tier")
     return ap
@@ -298,7 +374,7 @@ def main(argv=None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     ap = build_parser()
     # build, watch, test, run and runs hand everything after the command to the tool that owns the options
-    if argv[:1] and argv[0] in ("build", "watch", "test", "run", "runs", "view", "sweep", "gait", "state", "roadmap", "thread", "envelope", "cad", "characterize", "drive", "ui", "agents"):
+    if argv[:1] and argv[0] in ("build", "watch", "test", "run", "runs", "view", "sweep", "gait", "state", "roadmap", "thread", "envelope", "cad", "characterize", "drive", "ui", "workbench", "agents", "bodyplan", "proto", "skeleton", "look"):
         command, rest = argv[0], argv[1:]
         tier = None
     else:
@@ -319,6 +395,8 @@ def main(argv=None) -> int:
         return run_runs(root, rest)
     if command == "view":
         return run_view(root, rest)
+    if command == "look":
+        return run_look(root, rest)
     if command == "sweep":
         return run_sweep(root, rest)
     if command == "gait":
@@ -339,6 +417,14 @@ def main(argv=None) -> int:
         return run_drive(root, rest)
     if command == "ui":
         return run_ui(root, rest)
+    if command == "workbench":
+        return run_workbench(root, rest)
     if command == "agents":
         return run_agents(root, rest)
+    if command == "bodyplan":
+        return run_bodyplan(root, rest)
+    if command == "proto":
+        return run_proto(root, rest)
+    if command == "skeleton":
+        return run_skeleton(root, rest)
     return run_check(root, tier)

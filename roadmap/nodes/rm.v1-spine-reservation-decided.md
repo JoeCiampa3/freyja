@@ -10,6 +10,7 @@ tags: ["region:spine", "phase:spec", "stage3"]
 done_when:
   type: decision
   record: decisions/0041-spine-reservation.md
+superseded_by: rm.v1-spine-concept
 ---
 Memo 39 item 5, data/envelope/reservations.yaml and reservations_result.json. Three modules of 90 mm diameter and 81.5 mm length (1,555,442 mm3 against the 1.55e6 figure, +0.35%), 1.4 kg each, 5 mm clearance, vertical axes assumed, drivetrain not counted. Results: the abdomen holds none even at a skin margin of 0; the pelvis holds them at a 17.0 mm margin but the rest of it must then carry 1.717 kg/l inside its mass budget (1.862 kg/l without the modules); the thorax holds them at 13.5 mm and the rest carries 1.052 kg/l (1.188 without). A margin of at least the 5 mm design shell is feasible in the sense of ADR 0007 D4. The placement search depends on the trunk axis, hence the blocker.
 

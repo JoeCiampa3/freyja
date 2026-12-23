@@ -1,0 +1,12 @@
+# Memo 110: the first forearm fit-out. Its structure concept is not described yet, so it carries only the allowances; the
+# memo lists this among the things that make a segment look roomier than it is.
+schema: fitout/1
+id: fo.forearm.bare-a
+segment: seg.forearm
+status: proposed
+summary: Forearm with no structure concept described yet; it can host every seeded split that involves it. The wrist and any finger drive are not described yet, so the forearm looks emptier than it will be.
+source: memo 110 (Harmonia on every segment)
+answers: null
+supports:
+  jnt.elbow: [sp.elbow.upper-arm-room]
+tenants: []

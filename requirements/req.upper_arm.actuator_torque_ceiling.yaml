@@ -1,0 +1,27 @@
+schema: requirement/1
+id: req.upper_arm.actuator_torque_ceiling
+segment: seg.upper_arm
+kind: strength
+statement: >-
+  Until each actuator acting across or mounted on the upper arm is selected, the structure carries 4 times that actuator's peak output
+  demand, all actuators at once with the worst signs, without exceeding adr-0019's static factor on yield. A selected actuator whose
+  peak torque exceeds its ceiling flags the upper arm's structure for redesign.
+bound: carry
+value: 4.0
+unit: x peak demand
+source:
+  - {record: adr-0053, clause: D1}
+  - {record: adr-0053, clause: D2, note: "peak, not RMS; the drive map's ports, read by address"}
+  - {record: adr-0053, clause: D5, note: "over the ceiling: redesign flag; no software cap credited"}
+  - {record: adr-0019, clause: D1, note: "D1(a): the actuator-peak case this stands in for"}
+  - {address: "data/drives/jnt.shoulder.json#/ports", note: "pitch 15.99, roll 18.30, yaw 6.02 N m peak demand"}
+  - {address: "data/characterization/upper_arm.json#/load_cases/inertial", note: "elbow: S3 6.34 N m about the flexion axis, interim"}
+rationale: >-
+  Lets the structure be sized, and the actuators chosen against a known structural budget, before selection. 4 covers the median catalog
+  actuator that just passes adr-0009 (peak/rated median 3.0 times its 1.25 factor, adr-0053 D3). Ceilings today: pitch 64.0, roll 73.2,
+  yaw 24.1 and elbow 25.4 N m.
+verified_by: []
+open:
+  - {quantity: "the elbow's peak demand from its own drive map (the characterization's S3 row stands in)", waits_on: "rm.v1-elbow-actuator-map"}
+  - {quantity: "each actuator's T_pk, checked against its ceiling (adr-0053 D5)", waits_on: "rm.v1-elbow-actuator-selected and rm.v1-shoulder-actuators-selected"}
+status: active

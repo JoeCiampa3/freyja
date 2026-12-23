@@ -1,0 +1,16 @@
+schema: requirement/1
+id: req.upper_arm.elbow_travel
+segment: seg.upper_arm
+kind: rom
+statement: The elbow mechanism the upper arm carries travels from full extension to full flexion of the characterization's mechanism range.
+bound: range
+address: data/characterization/upper_arm.json#/rom/mechanism
+unit: deg
+source:
+  - {record: adr-0008, clause: D4}
+  - {record: adr-0045, clause: D4, note: "Amendment 2026-12-06: the model's hinge range and the mechanism travel are both -4.7 to 157 deg"}
+rationale: >-
+  Magermans 2005 puts daily activities (hair combing, 95th percentile) at about 157 deg of flexion, so the mechanism reaches it; the
+  extension end is the snapshot's. Flexion is positive (checks/joint_polarity.yaml).
+verified_by: []
+status: active

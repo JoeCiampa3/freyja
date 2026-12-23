@@ -80,10 +80,10 @@ def build_issue(id: str, before: dict, after: dict, link_base: str) -> IssueSpec
 
 
 def plan(before: dict | None, after: dict, open_titles, link_base: str) -> list:
-    """The issues to open: nodes on the after frontier and not on the before frontier, in id order, minus any whose id is a whole token in an open issue's title."""
+    """The issues to open: nodes on the after frontier and not on the before frontier (of the whole project, not of v1 alone), in id order, minus any whose id is a whole token in an open issue's title."""
     if before is None:
         return []
-    fresh = sorted(set(after["frontier"]) - set(before["frontier"]))
+    fresh = sorted(set(after["whole"]["frontier"]) - set(before["whole"]["frontier"]))
     out = []
     for id in fresh:
         rx = token_re(id)

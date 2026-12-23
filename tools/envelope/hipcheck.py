@@ -11,7 +11,9 @@ thigh frame and in the pelvis frame:
     mesh frame;
   * the hip-plane section centroid (adr-0039 D3: a soft-tissue centroid, not a joint centre; it used to be called the "mesh HJC") and the model's HJC minus it;
   * the thigh's shear under adr-0039 and under the rejected status quo, and the pelvis and thigh volumes under the status-quo target (the shear's lateral target at the hip the sheet's
-    lateral offset): a translation of the trunk and a re-shear of the thigh, so no volume change expected, checked.
+    lateral offset): a translation of the trunk and a re-shear of the thigh, so no volume change expected, checked;
+  * the HJC's AP target (adr-0048 D1: 21 mm anterior of the hip-plane section centroid), and the thigh's shear and hip-to-knee lean in x under it and under the
+    pre-0048 target (the centroid itself).
 
 The flag is the brief's, kept by adr-0039 D4: the two frames differ by more than 5 mm in any of the three quantities.
 """
@@ -79,9 +81,13 @@ def registration_numbers(root, mesh_path, voxel=2.0, rebuild_status_quo=True) ->
     feats = trial.find_features(inp)
     reg = trial.make_registration(inp, feats, "chords")
     old = trial.make_registration(inp, feats, "chords", hip_target="model")
+    pre = trial.make_registration(inp, feats, "chords", hip_ap_target="section")          # adr-0048's comparison: the HJC on the section centroid in x
+    lean = lambda r: float(r.shear_at_node("hjc")[0] - r.shear_at_node("kjc")[0])        # noqa: E731 - hip-to-knee lean in x: the knee section's x less the HJC's, in the unmoved sculpt (memo 113 finding 5)
     out = {"hip_target": reg.hip_target, "hip_section_centroid_y_mm": float(reg.centroids["hjc"][1]),
-           "thigh_shear_mm": {"adr_0039": reg.summary()["shear_mm"]["thigh"], "status_quo": old.summary()["shear_mm"]["thigh"]},
-           "thigh_shear_deg": {"adr_0039": reg.summary()["shear_deg"]["thigh"], "status_quo": old.summary()["shear_deg"]["thigh"]}}
+           "hip_ap_target": reg.hip_ap_target, "hip_ap_offset_mm": reg.hip_ap_offset_mm, "hip_section_centroid_x_mm": float(reg.centroids["hjc"][0]),
+           "hjc_sculpt_x_mm": reg.hjc_sculpt_x_mm, "thigh_lean_x_mm": {"adr_0048": lean(reg), "section_centroid": lean(pre)},
+           "thigh_shear_mm": {"adr_0039": reg.summary()["shear_mm"]["thigh"], "status_quo": old.summary()["shear_mm"]["thigh"], "section_centroid_ap": pre.summary()["shear_mm"]["thigh"]},
+           "thigh_shear_deg": {"adr_0039": reg.summary()["shear_deg"]["thigh"], "status_quo": old.summary()["shear_deg"]["thigh"], "section_centroid_ap": pre.summary()["shear_deg"]["thigh"]}}
     if rebuild_status_quo:
         out["status_quo_shear_target"] = _bodies_under(root, inp, feats, old, voxel)
     return out

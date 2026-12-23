@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "zones-1",
+  "title": "zones/1: bodyplan/zones.yaml, the zones inside a segment and where their usable volumes are read (body plans brief 1b)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "segments"
+  ],
+  "properties": {
+    "schema": {
+      "const": "zones/1"
+    },
+    "segments": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^seg\\.[a-z0-9_-]+$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/segment"
+      }
+    }
+  },
+  "$defs": {
+    "segment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "file",
+        "params",
+        "zones"
+      ],
+      "properties": {
+        "file": {
+          "type": "string",
+          "minLength": 1,
+          "description": "repo-relative path of the JSON analysis output the zones read (never a build input of fy test)"
+        },
+        "params": {
+          "type": "object",
+          "description": "values substituted for {name} in every zone's usable address",
+          "additionalProperties": {
+            "type": [
+              "string",
+              "number"
+            ]
+          }
+        },
+        "walls": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          },
+          "uniqueItems": true,
+          "description": "ids of the segment's allowances that form the zones' boundary (the ribcage frame): the zones' usable volumes already leave them out, so they count against the segment only and never as unzoned"
+        },
+        "source": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "zones": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/zone"
+          }
+        }
+      }
+    },
+    "zone": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "usable"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "usable": {
+          "type": "string",
+          "pattern": "^/",
+          "description": "a slash path into file (JSON pointer keys, {param} placeholders) to the zone's usable volume, litres"
+        },
+        "source": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "use": {
+          "type": "string",
+          "minLength": 1,
+          "description": "what the zone may hold, in words (memo 109b): shown on the board, not checked"
+        },
+        "banded": {
+          "type": "boolean",
+          "default": true,
+          "description": "false for a zone filled solid rather than packed (padding): clear up to 100 % full, over past it, never tight"
+        }
+      }
+    }
+  }
+}

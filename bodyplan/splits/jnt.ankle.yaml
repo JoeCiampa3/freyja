@@ -1,0 +1,25 @@
+# The ankle's hardware (memo 110), from the ankle research (dg-004-ankle, memo 105, proposed record 0016 on PR 104). count is per side.
+# Housing length follows record 0016 D9: 24 mm for bearings and end caps, 15 mm per RO60 lite kit, 4 mm between kits (four kits: 96 mm).
+# Mass splits between tenants are memo 110's; the totals are the record's.
+schema: split-set/1
+subject: jnt.ankle
+summary: How the ankle's drive divides between the shank and the foot.
+splits:
+  - id: sp.ankle.ro60-stack-4
+    status: proposed
+    summary: Four RO60 lite kits on one shaft in the upper calf, a fixed 16 mm ball screw and a rod to one heel pin (record 0016's reference).
+    source: record 0016 D2 to D5 (proposed, PR 104)
+    hosts:
+      seg.shank:
+        - {id: ankle-motor, name: "Ankle motor, four RO60 lite kits on one shaft, housed", primitive: {type: cylinder, diameter: 80.5, length: 96}, mass_kg: 1.3, confidence: estimate, source: "record 0016 D5 (housed 80.5 x 96 mm); motors 0.78 kg (catalog), housing memo 110's share of the record's 2.24 kg"}
+        - {id: ankle-screw, name: "Ball screw 16 mm, guided nut and connecting rod", volume_l: 0.12, mass_kg: 0.94, confidence: estimate, source: "record 0016 D3, D5; mass the rest of the record's 2.24 kg; volume a guess (screw and guide to about station 250, a 10 mm rod of 209 mm)"}
+      seg.foot: []
+  - id: sp.ankle.ro60-stack-3
+    status: proposed
+    summary: The same drive with three RO60 lite kits (worst row 0.90 on basis D, 1.05 on A).
+    source: record 0016 D5 and memo 105 (proposed, PR 104)
+    hosts:
+      seg.shank:
+        - {id: ankle-motor, name: "Ankle motor, three RO60 lite kits on one shaft, housed", primitive: {type: cylinder, diameter: 80.5, length: 77}, mass_kg: 0.98, confidence: estimate, source: "record 0016 D9 housing rule (24 + 3 x 15 + 2 x 4 mm); motors 0.585 kg (catalog), memo 110's share of the record's 1.92 kg"}
+        - {id: ankle-screw, name: "Ball screw 16 mm, guided nut and connecting rod", volume_l: 0.12, mass_kg: 0.94, confidence: estimate, source: "record 0016 D3; mass the rest of the record's 1.92 kg; volume a guess as for four kits"}
+      seg.foot: []

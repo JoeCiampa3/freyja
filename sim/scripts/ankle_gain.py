@@ -207,6 +207,15 @@ def _l2m(points_lab):
     return np.asarray(points_lab, float) @ gaitloads.LAB_TO_MODEL.T
 
 
+def _isb2m(vector) -> np.ndarray:
+    """A vector in an OpenSim segment frame (x forward, y up, z right, the ISB axes on either leg) in the model's axes: tools/envelope/registry's
+    ISB_TO_SEGMENT, the repo's one copy of that turn (Heimdall audits 1 to 5; memo 135)."""
+    if str(REPO / "tools") not in sys.path:
+        sys.path.append(str(REPO / "tools"))
+    from envelope import registry
+    return registry.ISB_TO_SEGMENT @ np.asarray(vector, float)
+
+
 def run_terms(speed: str, cop_mode: str, workers: int, subjects=None, cap=None, pitch_offset_deg=None) -> list:
     """`stride_terms` for every subject-stride at one speed under one CoP mapping (the spec's smoothing and offsets, rigid trunk). `pitch_offset_deg`
     replaces the spec's pelvis pitch offset (the existing sensitivity knob, anterior positive); the spec file and every default are untouched."""
@@ -256,7 +265,7 @@ def _dataset_side(S: dict, side: str, joint_stem: str, c, manifest, cache_dir=AN
     cop_lab = np.nan_to_num(fp[limb, :, 3:6])
     cache = _ankle_cache(sub, cache_dir)
     off = cache["jc_minus_marker_tibia_m"][limb]
-    ankle_jc = _l2m(cache[f"{sp}_ankle"][i][:nf, limb]) + np.array([off[0], -off[2], off[1]])  # tibia frame (x forward, y up, z right) -> model
+    ankle_jc = _l2m(cache[f"{sp}_ankle"][i][:nf, limb]) + _isb2m(off)
     hip = info["hip_in_pelvis_os_m"]
     hip_mid = retarget.dataset_hip_mid_lab(ik, hip)
     hip_jc = _l2m(hip_mid + np.array([hip[2] if side == "right" else -hip[2], 0.0, 0.0]))
@@ -359,7 +368,7 @@ def ankle_position_profile(S_list, manifest, n_bins=10) -> np.ndarray:
         hip_a = 0.5 * (S["anchor"]["hip_fe_right"] + S["anchor"]["hip_fe_left"])
         for limb, side in enumerate(("right", "left")):
             off = cache["jc_minus_marker_tibia_m"][limb]
-            jc = _l2m(cache[f"{S['speed']}_ankle"][i][:nf, limb]) + np.array([off[0], -off[2], off[1]])
+            jc = _l2m(cache[f"{S['speed']}_ankle"][i][:nf, limb]) + _isb2m(off)
             diff = (S["anchor"][f"ankle_pdflex_{side}"] - hip_a) - S["leg_ratio"] * (jc - hm)
             for b in range(n_bins):
                 rows[b].append(diff[int((b + 0.5) * nf / n_bins)][[0, 2]])

@@ -134,7 +134,7 @@ def suite_results(root, all=False) -> dict:
     from testkit import runner
     res = runner.Runner(root, say=lambda line: print(line, file=sys.stderr)).run("all" if all else "changed")
     ids = sorted({n for fr in res.ran.values() for n, o in fr.outcomes.items() if o in ("failed", "error")} |
-                 {fr.rel for fr in res.ran.values() if fr.exitstatus not in (0, 1, 5) and not any(o in ("failed", "error") for o in fr.outcomes.values())})
+                 {fr.rel for fr in res.ran.values() if fr.lost and not any(o in ("failed", "error") for o in fr.outcomes.values())})
     _record_failures(root, ids)
     c, r = res.run_counts, res.reused_counts
     return {"passed": c["passed"], "cached": r["passed"], "failed": c["failed"] + c["error"], "skipped": c["skipped"] + r["skipped"],
@@ -167,18 +167,26 @@ def _waivers(root) -> list:
 
 
 def _xfails(root) -> list:
-    """Every test marked `xfail` in tests/ and checks/, read from the source (no run needed): `path::name | strict | reason`."""
+    """Every test marked `xfail` in tests/ and checks/, read from the source (no run needed): `path::name | strict | reason`. The mark is the
+    decorator itself or a module-level name bound to one (tests/test_bias.py's GAIN_ORDER_XFAIL; memo 135)."""
     import ast
+
+    def is_xfail(node):
+        node = node.func if isinstance(node, ast.Call) else node
+        return isinstance(node, ast.Attribute) and node.attr == "xfail"
     found = []
     for sub in ("checks", "tests"):
         for path in sorted((Path(root) / sub).glob("test_*.py")):
-            for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
+            tree = ast.parse(path.read_text(encoding="utf-8"))
+            named = {t.id: n.value for n in tree.body if isinstance(n, ast.Assign) and is_xfail(n.value) for t in n.targets if isinstance(t, ast.Name)}
+            for node in ast.walk(tree):
                 if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
                     continue
                 for dec in node.decorator_list:
-                    call = dec if isinstance(dec, ast.Call) else None
-                    if not (isinstance(dec, ast.Attribute) and dec.attr == "xfail" or call and getattr(call.func, "attr", None) == "xfail"):
+                    dec = named.get(dec.id, dec) if isinstance(dec, ast.Name) else dec
+                    if not is_xfail(dec):
                         continue
+                    call = dec if isinstance(dec, ast.Call) else None
                     kw = {k.arg: k.value for k in call.keywords} if call else {}
                     strict = isinstance(kw.get("strict"), ast.Constant) and kw["strict"].value is True
                     reason = kw["reason"].value if isinstance(kw.get("reason"), ast.Constant) else "(no reason)"

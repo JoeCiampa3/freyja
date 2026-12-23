@@ -23,6 +23,13 @@ _TO_DEG = {"rad": DEG_PER_RAD, "deg": 1.0}
 SIG_DIGITS = 12                 # expression digits: a relative error of 5e-13, inside the 1e-9 gate of the round trip
 
 
+MM_PER_DM = 100.0               # MakeHuman's OBJ unit (decimetres) to mm
+
+
+def dm_to_mm(dm: float) -> float:
+    return dm * MM_PER_DM
+
+
 def mm_to_fusion_length(mm: float) -> float:
     return mm * CM_PER_MM
 

@@ -1,0 +1,12 @@
+# Memo 110: the first head and neck fit-out. Its structure concept is not described yet, so it carries only the allowances; the
+# memo lists this among the things that make a segment look roomier than it is.
+schema: fitout/1
+id: fo.head_neck.bare-a
+segment: seg.head_neck
+status: proposed
+summary: Head and neck with no structure concept described yet; it can host every seeded split that involves it. Nothing in the head is described yet (cameras, audio, face).
+source: memo 110 (Harmonia on every segment)
+answers: null
+supports:
+  jnt.cervicothoracic: [sp.cervicothoracic.three-units-thorax]
+tenants: []

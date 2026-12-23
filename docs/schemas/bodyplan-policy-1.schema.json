@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bodyplan-policy-1",
+  "title": "bodyplan-policy/1: bodyplan/policy.yaml, Joe's numbers for the level 0 screen (body plans brief 1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "fill_clear",
+    "fill_tight",
+    "shell",
+    "clearance_mm",
+    "max_plans"
+  ],
+  "properties": {
+    "schema": {
+      "const": "bodyplan-policy/1"
+    },
+    "fill_clear": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1,
+      "description": "a segment at or below this fill of its usable volume is clear"
+    },
+    "fill_tight": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "at or below this it is tight, above it over; must not be below fill_clear"
+    },
+    "shell": {
+      "type": "string",
+      "pattern": "^t[0-9]+$",
+      "description": "the inner shell whose volume is usable: a key of every ledger's inner_volume_l; the digits are its thickness in mm"
+    },
+    "clearance_mm": {
+      "type": "number",
+      "minimum": 0,
+      "description": "grown on every face of a primitive tenant unless it gives its own"
+    },
+    "max_plans": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "more body plans than this stops the build and is reported as a finding"
+    }
+  }
+}

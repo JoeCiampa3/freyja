@@ -1,0 +1,146 @@
+{
+  "schema": "agent-status/1",
+  "goal": "dg-006-spine-column-r2",
+  "title": "Second round on the spine column, against Joe's review of round 1, so Hephaestus can build the 3D spine model from one complete spec",
+  "phase": "j2-awaiting-joe",
+  "placement": "cloud",
+  "models": {
+    "daedalus": "fable",
+    "athena": "sonnet"
+  },
+  "approaches": [
+    {
+      "id": "A1",
+      "title": "Carry over round 1",
+      "idea": "Regenerate the lumbar meshes, rerun round 1's scripts, mark each of the 31 claims holds, changed or overturned; source the five weakened claims.",
+      "state": "promising",
+      "why": "Approved at J1 by Daedalus under Joe's standing rule.",
+      "athena": "upheld",
+      "links": [
+        "experiments/dg-006-spine-column-r2/proposal.md"
+      ]
+    },
+    {
+      "id": "A2",
+      "title": "D: cast urethane disc with a centre passage",
+      "idea": "Unbonded hard disc per level with a centre hole for the sheaf; tendons preloaded against each other supply the squeeze.",
+      "state": "abandoned",
+      "why": "Disc columns fail the nod bars or their strain limits under preload (C7, C8, C15). Kept on file as the runner-up L1.",
+      "athena": "upheld",
+      "links": [
+        "experiments/dg-006-spine-column-r2/proposal.md"
+      ]
+    },
+    {
+      "id": "A3",
+      "title": "B: bought bored spherical pivot with a urethane ring",
+      "idea": "Catalogue spherical bearing or washer pair on the centre line with the sheaf through its bore; a urethane ring sets the share.",
+      "state": "promising",
+      "why": "Bought pivots do not fit (C9). The in-house pivot column L2 leads but fails four gates as written and its stiffness ring does not fit (C14, C39).",
+      "athena": "weakened",
+      "links": [
+        "experiments/dg-006-spine-column-r2/proposal.md"
+      ]
+    },
+    {
+      "id": "A4",
+      "title": "K: round 1's crown on a plate in 17-4 PH",
+      "idea": "Round 1's lead with a preload answer, a loose grease cover and the in-house steel route.",
+      "state": "abandoned",
+      "why": "Disproven under preload: rolling contacts cannot keep both tendon pairs matched (C11).",
+      "athena": "weakened",
+      "links": [
+        "experiments/dg-006-spine-column-r2/proposal.md"
+      ]
+    },
+    {
+      "id": "A5",
+      "title": "Twist options",
+      "idea": "Cardan shaft block to T12, a single twist joint at T9/10 to T12/L1, spiral tendons across the junction; ranked by movement likeness.",
+      "state": "approved",
+      "why": "No bought U-joint fits and carries the torque. Provisional recommendation: single joint at T9/10; base yaw is the fallback (C22 to C27).",
+      "athena": "weakened",
+      "links": [
+        "experiments/dg-006-spine-column-r2/proposal.md"
+      ]
+    },
+    {
+      "id": "A6",
+      "title": "Lead column details and the first rig",
+      "idea": "Preload, print creep, damping, sheaf, service, in-house routes, mass, stops, reversal bound, rig plan.",
+      "state": "approved",
+      "why": "Approved at J1.",
+      "athena": "weakened",
+      "links": [
+        "experiments/dg-006-spine-column-r2/proposal.md"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "text": "Run branch: claude/project-thread-fb455l (the session's assigned branch; the dispatch prompt for memo 121 overrides the charter's exp/daedalus-<id>). Base commit: main at 63f36a1; all geometry and data are pinned to it.",
+      "verdict": null,
+      "links": [
+        "docs/briefs/daedalus/dg-006-spine-column-r2.md"
+      ]
+    },
+    {
+      "text": "No column passes the ticket's hard gates as written. L2 (in-house pivot, ring, metal core) is the least-bad route: G2, G4, end plate and print bearing fail (C14).",
+      "verdict": "weakened",
+      "links": [
+        "experiments/dg-006-spine-column-r2/package/claims.md"
+      ]
+    },
+    {
+      "text": "L2's per-level stiffness ring does not fit: -0.2 to 0.1 mm of room at the junction, best 0.00 to 0.48 of target stiffness; the pivot seat fails the real outline at 7 of 9 levels (C39).",
+      "verdict": "upheld",
+      "links": [
+        "experiments/dg-006-spine-column-r2/package/claims.md"
+      ]
+    },
+    {
+      "text": "K (crown on plate) cannot hold preloaded pairs: 14.0 kN swing with the stepped pulley, 2.05 deg take-up band (C11).",
+      "verdict": "weakened",
+      "links": [
+        "experiments/dg-006-spine-column-r2/package/claims.md"
+      ]
+    },
+    {
+      "text": "PETG cannot carry the standing squeeze of any family; a metal centre tube must (C17, C16).",
+      "verdict": "weakened",
+      "links": [
+        "experiments/dg-006-spine-column-r2/package/claims.md"
+      ]
+    },
+    {
+      "text": "Every source is a fetch summary; no primary source was read (C33).",
+      "verdict": "upheld",
+      "links": [
+        "experiments/dg-006-spine-column-r2/package/claims.md"
+      ]
+    }
+  ],
+  "questions": [
+    "Hold the Hephaestus model until a stiffness element fits?",
+    "Reword G2 to no lost motion at reversal?",
+    "Run the signed gait prompt on the PC?",
+    "Twist for V1: single joint at T9/10 or base yaw?",
+    "Can a PC session read the primary sources?"
+  ],
+  "rounds": 3,
+  "clock": {
+    "p1-explore": {
+      "minutes": 7,
+      "turns": 30
+    },
+    "p2-execute": {
+      "minutes": 181,
+      "turns": 0
+    },
+    "p3-review": {
+      "minutes": 90,
+      "turns": 0
+    }
+  },
+  "updated_commit": "4be1e4ccab54"
+}

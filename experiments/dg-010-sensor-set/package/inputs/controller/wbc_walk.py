@@ -1,0 +1,338 @@
+"""
+wbc_walk: planned, cyclic stepping that follows the operator's speed command (M3 pass 1), for the whole-body controller
+(sim/controllers/wbc.py). Pure numpy; no MuJoCo, no files. It drives wbc_step.Stepper (its phases, swing trajectory and reach
+limits are reused) through Stepper.planner, and gives the balance law (wbc_balance.DCMBalance) a moving capture-point reference.
+
+Every control step while walking:
+  1. The reference path: the stand point and the feet's heading when the walk began plus the integral of the commanded
+     velocity (forward, sideways, yaw rate) in that frame. Its line carries the feet: each footstep lands walk width / 2 to its
+     own side of the line (the width is the stance's at the start).
+  2. The timing from the human line at the commanded speed (step_timing: Freyja-scaled step length against speed,
+     sim/benchmarks/walk_spatiotemporal.json, the mean of the 17 subjects' straight lines; held below walk_line_min_speed_mps).
+     Step length = commanded speed x step time; double support = the line's share of the step time.
+  3. The footstep plan: from the current stance foot the next walk_preview_steps footsteps, alternating sides, each step
+     length further along the line (the reach box of the Stepper clips the next one).
+  4. The capture-point reference by backward recursion (Englsberger, Ott and Albu-Schaeffer 2015) from the last planned
+     footstep: the centre of pressure held at each foot's centre in its single support (the unload included) and moved
+     linearly from one foot to the next in double support (the weight shift), the closed form of xi' = w (xi - p) on each
+     piece (dcm_start). The reference is the value at now, its rate w (xi_ref - p_ref).
+  5. The landing spot, every control step until the Stepper's retarget limit: the capture point predicted at touchdown from the
+     measured one with the stance foot's centre of pressure at its centre, plus the plan's own offset there (the planned
+     footstep less the planned capture point at the touchdown; for a plan of steady steps without double support that is
+     b = L / (e^{wT} - 1) along the heading and W / (1 + e^{wT}) out, test_proto_walk.py). Khadiv et al. 2016.
+     M3 pass 2 (walk_landing): that is the "consistent" law (published); "mixed" is pass 1's; "touchdown" puts the foot where the
+     plan rebuilt at the touchdown starts at the predicted capture point. The plan's own offset holds only for a step of the
+     planned length: after a step 0.18 m long the rebuilt plan wanted the capture point 4 mm behind the new foot where the old
+     one had put it 45 mm behind, and the reference jumped 40 mm ahead of it at every touchdown (seed 0). The touchdown law walked
+     0.417 to 0.422 m/s (consistent: 0.412 to 0.414) but fell at half the timestep on seed 1; it is kept selectable, not used.
+     M3 pass 3: "along" (published) is the touchdown law along the heading and the consistent law sideways. The touchdown law
+     fell through its sideways solve: the later footsteps stay on the path's line, so a sideways error of the capture point
+     moves the foot about three times as far (stance width 0.15 -> 0.34 -> 0.40 m, the reach circle then cut the forward step).
+     Along the heading the later footsteps move with the foot and the solve is well conditioned (1.2 to 1.5 times the error).
+  5b. M3 pass 3, the plan's timing is the one she executes (phases): the double support is a weight shift (T_ds less
+     walk_unload_s) and an unload (walk_unload_s, the centre of pressure already on the stance foot); the Stepper lifts a
+     walking step's foot when the unload's time is up, whatever the foot carries, and its swing lasts the plan's single support
+     (a toe-tip hold at lift-off comes out of the swing, wbc_step.Stepper.hold_swing). Before, the plan held an unload of
+     0.12 s that the Stepper finished in 2 ms: steps 0.67 s long against the plan's 0.76 s and 0.28 m against 0.38 m.
+     The weight shift starts where the trailing foot carries its load, walk_trail_cop_share of the sole's front half-length
+     ahead of its centre (_trail; the foot rolls on its toe), and the plan after a touchdown (_after_touchdown) is the one
+     the landing law solved for (start_after_touchdown), built from the feet's sole centres: the reference no longer jumps at
+     lift-off, and at touchdown only by the error of the predicted capture point.
+  6. Start: the first plan begins with a weight shift (walk_start_shift_s) from the stand point to the first stance foot.
+     Stop: when the command is zero at a step's decision, one more step lands beside the stance foot on the line, the plan
+     ends between the feet, and at its touchdown the walk hands back to the standing controller.
+
+With a zero command the walker never starts and nothing in the controller changes.
+"""
+from __future__ import annotations
+
+import math
+
+import numpy as np
+
+SIDES = ("right", "left")
+LEFT_SIGN = {"right": -1.0, "left": 1.0}
+
+
+def _other(side):
+    return "left" if side == "right" else "right"
+
+
+def step_timing(v, params, g=9.81) -> tuple:
+    """(step time, double support, single support), s, at forward speed v (m/s): the human line (module docstring, item 2)."""
+    L = float(params["walk_leg_m"])
+    a, b = (float(x) for x in params["walk_step_line"])
+    c, d = (float(x) for x in params["walk_double_support_line"])
+    ve = max(abs(float(v)), float(params["walk_line_min_speed_mps"]))
+    vh = ve / math.sqrt(g * L)
+    T = L * (a + b * vh) / ve
+    ds = (c + d * vh) * T
+    return T, ds, T - ds
+
+
+def dcm_start(segs, xi_end, w) -> np.ndarray:
+    """The capture point at the start of a run of centre-of-pressure pieces [(from (2,), to (2,), duration s)] (the centre of
+    pressure moving linearly from `from` to `to`) that ends at xi_end: backward through each piece's closed form,
+    xi(t) = p(t) + (to - from) / (w D) + C e^{w t}."""
+    xi = np.asarray(xi_end, dtype=float)[:2].copy()
+    for a, b, D in reversed(list(segs)):
+        a, b, D = np.asarray(a, dtype=float)[:2], np.asarray(b, dtype=float)[:2], float(D)
+        if D <= 1e-9:
+            continue
+        drift = (b - a) / (w * D)
+        xi = a + drift + (xi - b - drift) * math.exp(-w * D)
+    return xi
+
+
+class Walker:
+    """The walk's planner (module docstring). Stepper.planner points here; the Stepper asks step_due() in its stand phase,
+    landing() for a step's spot and swing_s() for its duration, and tells touched() at each touchdown."""
+
+    def __init__(self, params, rate_hz, clip_reach):
+        self.p = params
+        self.dt = 1.0 / float(rate_hz)
+        self.clip_reach = clip_reach
+        self.active = False
+        self.path = None                # (x, y, yaw) of the reference path
+        self.start = None               # the stand point when the walk began (2,)
+        self.t_start = None
+        self.width = None               # the stance's width at the start (sole centres, across the heading)
+        self.steps_taken = 0
+        self.closing = False            # the step under way (or due) is the last one, beside the stance foot
+        self.v = 0.0
+        self.delta0 = None              # the opening shift's offset of the measured capture point from the plan's (reference)
+        self.ball_m = 0.0               # the sole's front edge ahead of its centre (the controller sets it from the model)
+        self.last = {}
+
+    # -------------------------------------------------------------- the path and the plan's frame
+    def _frame(self):
+        x, y, yaw = self.path
+        f = np.array([math.cos(yaw), math.sin(yaw)])
+        return np.array([x, y]), f, np.array([-f[1], f[0]])
+
+    def first_stance(self):
+        return _other(str(self.p["walk_first_swing"]))
+
+    def update(self, t, command, stepper, sole, stand_xy):
+        """Once per control step, before the Stepper's update. sole: {side: (centre (3,), rotation (3, 3))}; stand_xy: the
+        standing controller's stand point."""
+        cmd = tuple(float(c) for c in (command if command is not None else (0.0, 0.0, 0.0)))
+        v = cmd[0]
+        if not self.active:
+            if v > 0.0 and stepper.state == "stand":
+                fwd = np.mean([np.asarray(sole[s][1])[:2, 0] for s in SIDES], axis=0)
+                yaw = math.atan2(fwd[1], fwd[0])
+                self.start = np.asarray(stand_xy, dtype=float)[:2].copy()
+                self.path = (float(self.start[0]), float(self.start[1]), yaw)
+                left = np.array([-math.sin(yaw), math.cos(yaw)])
+                self.width = abs(float(np.dot(np.asarray(sole["left"][0])[:2] - np.asarray(sole["right"][0])[:2], left)))
+                self.active, self.t_start, self.steps_taken, self.closing = True, float(t), 0, False
+                self.delta0 = None
+            else:
+                return
+        self.v = max(0.0, v)
+        x, y, yaw = self.path
+        c, s = math.cos(yaw), math.sin(yaw)
+        self.path = (x + (v * c - cmd[1] * s) * self.dt, y + (v * s + cmd[1] * c) * self.dt, yaw + cmd[2] * self.dt)
+        if self.steps_taken == 0 and self.v <= 0.0 and stepper.state == "stand":
+            self.active = False                        # the command went back to zero during the weight shift
+
+    # -------------------------------------------------------------- footsteps
+    def _footstep(self, after_xy, side, L):
+        """The footstep of `side` L further along the line than the point after_xy, walk width / 2 to its side of the line."""
+        P, f, n = self._frame()
+        u = float(np.dot(np.asarray(after_xy, dtype=float)[:2] - P, f)) + L
+        return P + u * f + LEFT_SIGN[side] * 0.5 * self.width * n
+
+    @staticmethod
+    def _along(a, b, D, rem):
+        """The point of a shift from a to b over D seconds with rem seconds left (where the centre of pressure is now)."""
+        a, b = np.asarray(a, dtype=float)[:2], np.asarray(b, dtype=float)[:2]
+        u = 1.0 if D <= 1e-9 else min(1.0, max(0.0, 1.0 - rem / D))
+        return a + u * (b - a)
+
+    def phases(self) -> tuple:
+        """(weight shift, unload, swing), s: the durations of a walking step's phases at the commanded speed, the one source of the
+        walk's timing (M3 pass 3). The plan is built from them and the Stepper executes them (Stepper.unload_s and _swing_time ask
+        here; a walking step lifts when its unload's time is over, wbc_step.Stepper.update). The double support of the human line
+        is the weight shift plus the unload (walk_unload_s, the last part of it: the leaving foot's force ceiling falls to zero
+        while the centre of pressure is already planned on the stance foot); the swing is the line's single support."""
+        T, T_ds, T_ss = step_timing(self.v, self.p)
+        T_u = min(max(0.0, float(self.p["walk_unload_s"])), max(0.0, T_ds - float(self.p["walk_shift_min_s"])))
+        return T_ds - T_u, T_u, T_ss
+
+    def unload_s(self):
+        return self.phases()[1]
+
+    def swing_s(self):
+        return self.phases()[2]
+
+    def _trail(self, trail_xy, lead_xy) -> np.ndarray:
+        """Where a double support's weight shift starts on the trailing foot (sole centre trail_xy): walk_trail_cop_share of the way
+        from its sole centre to its front edge (ball_m ahead of the centre along the path's heading), never ahead of the leading
+        foot's centre. M3 pass 3, measured at cf844e9 (seed 0, 28 steps): from 40 ms after the touchdown the trailing foot rolls on
+        its ball and its own centre of pressure is 86 to 101 mm ahead of its sole centre (the front edge: 95)."""
+        _, f, _ = self._frame()
+        a, b = np.asarray(trail_xy, dtype=float)[:2], np.asarray(lead_xy, dtype=float)[:2]
+        d = min(max(float(np.dot(b - a, f)), 0.0), float(self.p["walk_trail_cop_share"]) * float(self.ball_m))
+        return a + d * f
+
+    def _ahead(self, segs, r0, nxt, side, more, stopping) -> tuple:
+        """_plan's tail: after the pieces `segs` that end at the touchdown of `side` on nxt (the stance foot r0), `more` footsteps
+        further along the line, each with its double support's weight shift (from the trailing foot's ball, _trail) and its single
+        support (the unload and the swing: the foot's centre); a stopping plan ends between its last two feet."""
+        T_r, T_u, T_ss = self.phases()
+        L = self.v * (T_r + T_u + T_ss)
+        i_td = len(segs) - 1
+        feet = [np.asarray(r0, dtype=float)[:2], np.asarray(nxt, dtype=float)[:2]]
+        for _ in range(more):
+            side = _other(side)
+            feet.append(self._footstep(feet[-1], side, 0.0 if (self.v <= 0.0) else L))
+        for k in range(1, len(feet)):
+            segs.append((self._trail(feet[k - 1], feet[k]), feet[k], T_r))
+            if k < len(feet) - 1:
+                segs.append((feet[k], feet[k], T_u + T_ss))
+        if stopping:
+            end = 0.5 * (feet[-2] + feet[-1])
+            segs.append((feet[-1], end, T_r))
+        else:
+            end = feet[-1]
+        return segs, end, feet[1], i_td
+
+    def _after_touchdown(self, lead, side, trail, rem) -> tuple:
+        """The plan from a touchdown on (_plan's return): `side` has landed with its sole centre on lead (2,), the other foot's
+        sole centre is trail (2,), and rem seconds of the weight shift are left. The weight shift from the trailing foot's ball
+        (_trail) to the landed foot's centre, the landed foot held through the unload and the swing, then the footsteps ahead. One
+        computation for the plan after a touchdown (_plan) and for the landing spot before it (start_after_touchdown)."""
+        T_r, T_u, T_ss = self.phases()
+        L = self.v * (T_r + T_u + T_ss)
+        lead = np.asarray(lead, dtype=float)[:2]
+        stop = self.v <= 0.0
+        segs = [(self._along(self._trail(trail, lead), lead, T_r, rem), lead, rem), (lead, lead, T_u + T_ss)]
+        nxt = self._footstep(lead, _other(side), 0.0 if stop else L)
+        return self._ahead(segs, lead, nxt, _other(side), 0 if stop else int(self.p["walk_preview_steps"]) - 1, stop)
+
+    def start_after_touchdown(self, side, spot, trail, w) -> np.ndarray:
+        """The capture point's reference at the touchdown of `side` on spot (2,), the other foot's sole centre trail (2,): where
+        the plan rebuilt at that touchdown (_after_touchdown, its whole weight shift left) starts."""
+        segs, end, _, _ = self._after_touchdown(spot, side, trail, self.phases()[0])
+        return dcm_start(segs, end, w)
+
+    def _plan(self, t, stepper, centres):
+        """-> (segments [(from, to, D)], the capture point's end value, the next footstep (2,), the index of the segment that
+        ends at the next touchdown). centres: {side: each foot's sole centre (2,)}. The double support's weight shift: the centre of
+        pressure moved linearly from the trailing foot's ball (_trail) to the landed foot's centre over the shift's time (phases),
+        then held on the landed foot through the unload and the swing. The time left in the present phase is the Stepper's
+        (its touchdown time, or its unload's and swing's own clocks)."""
+        T_r, T_u, T_ss = self.phases()
+        L = self.v * (T_r + T_u + T_ss)
+        n_prev = int(self.p["walk_preview_steps"])
+        if stepper.state in ("unload", "swing"):
+            stance, swing = stepper.stance(), stepper.swing
+            r0 = centres[stance]
+            nxt = self._footstep(r0, swing, 0.0 if self.closing else L)
+            more = 0 if self.closing else (1 if self.v <= 0.0 else n_prev - 1)
+            return self._ahead([(r0, r0, stepper._remaining_s(t))], r0, nxt, swing, more, self.closing or self.v <= 0.0)
+        if self.steps_taken == 0:
+            stance = self.first_stance()
+            r0 = centres[stance]
+            D = float(self.p["walk_start_shift_s"])
+            rem = max(0.0, D - (t - self.t_start))
+            segs = [(self._along(self.start, r0, D, rem), r0, rem), (r0, r0, T_u + T_ss)]
+            side = _other(stance)
+            return self._ahead(segs, r0, self._footstep(r0, side, L), side, n_prev - 1, self.closing or self.v <= 0.0)
+        stance = stepper.landed
+        return self._after_touchdown(centres[stance], stance, centres[_other(stance)], max(0.0, T_r - (t - stepper.t_touchdown)))
+
+    def reference(self, t, stepper, centres, w, xi_meas=None) -> tuple:
+        """(the capture point's reference (2,), its rate (2,)) now. During the opening weight shift the recursion's value is
+        reached from the measured capture point at the walk's start (xi_meas at the first call) along a quintic over
+        walk_start_shift_s: the recursion's own start lies 0.6 of the way to the stance foot, and the law (dcm_gain_per_s 1.5)
+        took that jump back too slowly (lateral error 30 mm at lift-off, 11 times that predicted at touchdown)."""
+        segs, end, nxt, i_td = self._plan(t, stepper, centres)
+        xi = dcm_start(segs, end, w)
+        p_now = np.asarray(segs[0][0], dtype=float)[:2]
+        vel = w * (xi - p_now)
+        if self.steps_taken == 0 and stepper.state == "stand":
+            if self.delta0 is None:
+                self.delta0 = (np.asarray(xi_meas, dtype=float)[:2] if xi_meas is not None else xi) - xi
+            Ts = float(self.p["walk_start_shift_s"])
+            u = (t - self.t_start) / Ts
+            s, ds = (0.0, 0.0) if u <= 0.0 else (1.0, 0.0) if u >= 1.0 else (u ** 3 * (10 - 15 * u + 6 * u * u), 30 * u * u * (1 - u) ** 2)
+            xi = xi + (1.0 - s) * self.delta0
+            vel = vel - (ds / Ts) * self.delta0
+        self.last = {"xi_ref": xi, "xi_ref_vel": vel, "p_ref": p_now, "next": nxt}
+        return xi, vel
+
+    def landing(self, t, stepper, xi, w, centres, stance_R2) -> np.ndarray:
+        """The swing foot's landing spot (sole centre, world xy): module docstring, item 5, clipped to the Stepper's reach box."""
+        segs, end, nxt, i_td = self._plan(t, stepper, centres)
+        xi_td_plan = dcm_start(segs[i_td + 1:], end, w)
+        stance = stepper.stance()
+        r0 = np.asarray(centres[stance], dtype=float)[:2]
+        T_rem = sum(float(s[2]) for s in segs[:i_td + 1])
+        xi_td = r0 + (np.asarray(xi, dtype=float)[:2] - r0) * math.exp(w * T_rem)
+        law = str(self.p.get("walk_landing", "mixed"))
+        if self.closing or self.v <= 0.0 or law == "consistent":
+            # the last step: the plan's own offset (its capture point ends between the feet side by side)
+            spot = xi_td + (nxt - xi_td_plan)
+        elif law == "touchdown":
+            # the spot at which the plan rebuilt at the touchdown (from the landed foot, wbc_walk._plan) starts at the predicted
+            # capture point: the reference does not jump at the touchdown. That plan's capture point is affine in the spot (the
+            # footsteps after it follow it along the line, and keep their own side of the line), so two probes per axis solve it
+            _, f, n = self._frame()
+            f0 = self.start_after_touchdown(stepper.swing, nxt, r0, w)
+            J = np.column_stack([(self.start_after_touchdown(stepper.swing, nxt + 0.1 * e, r0, w) - f0) / 0.1 for e in (f, n)])
+            d = np.linalg.solve(J, xi_td - f0)
+            spot = nxt + d[0] * f + d[1] * n
+        elif law == "along":
+            # M3 pass 3: the touchdown law along the heading only, the plan's own offset sideways. Along the heading the footsteps
+            # after the spot follow it, and only the trailing foot's share of the rebuilt plan's start stays behind (0.19 to 0.32
+            # for a weight shift of 0.14 to 0.26 s): the spot moves 1.2 to 1.5 times the capture point's error and the next plan
+            # is the nominal one again. Sideways the later footsteps keep to the line and the first foot's share of the start is
+            # about 0.3, so the same solve moved the foot about 3 times the error: pass 2's fall at half the timestep (seed 1:
+            # stance widths 0.15, 0.34, 0.40 m in three steps, the reach circle then cut the step to 0.21 m). The start is
+            # piecewise linear in the spot (_trail's clip), so a few Newton steps on the measured slope
+            _, f, n = self._frame()
+            spot = xi_td + (nxt - xi_td_plan)
+            spot = spot + float(np.dot(nxt - spot, f)) * f
+            for _ in range(6):
+                g0 = float(np.dot(self.start_after_touchdown(stepper.swing, spot, r0, w) - xi_td, f))
+                if abs(g0) < 1e-10:
+                    break
+                g1 = float(np.dot(self.start_after_touchdown(stepper.swing, spot + 1e-3 * f, r0, w) - xi_td, f))
+                spot = spot - (g0 / max((g1 - g0) / 1e-3, 0.1)) * f
+        else:
+            # along the line, the offset of steady walking (the brief's): the foot b = L / (e^{wT} - 1) behind the capture point, T
+            # the step time (a plan without the double-support ramp has exactly this offset, test_proto_walk.py). Sideways, the
+            # plan's own offset. DEVIATIONS, measured on the published walk: the plan's offset both ways (its ramp puts the capture
+            # point 43 mm behind the new foot at touchdown at 0.5 m/s) gave 0.17 m steps and 0.26 m/s on all 3 seeds (0.29 m/s at
+            # seed 0 with walk_w_com_xy 100 and the slower fold); the brief's sideways offset W / (1 + e^{wT}) (15 mm against the
+            # plan's 46 mm) fell sideways within 6 steps on all 3 seeds
+            T = step_timing(self.v, self.p)[0]
+            E = math.exp(w * T)
+            _, f, n = self._frame()
+            spot = xi_td - (self.v * T / (E - 1.0)) * f + float(np.dot(nxt - xi_td_plan, n)) * n
+        local = stance_R2.T @ (spot - r0)
+        spot = r0 + stance_R2 @ self.clip_reach(local, stepper.swing, self.p)
+        self.last.update({"xi_td": xi_td, "xi_td_plan": xi_td_plan, "landing": spot})
+        return spot
+
+    # -------------------------------------------------------------- the Stepper's questions
+    def step_due(self, t, stepper):
+        """In the stand phase while walking: the side to step with now, or None."""
+        if self.steps_taken == 0:
+            if self.v > 0.0 and t - self.t_start >= float(self.p["walk_start_shift_s"]) - 1e-9:
+                return str(self.p["walk_first_swing"])
+            return None
+        if t - stepper.t_touchdown >= self.phases()[0] - 1e-9:
+            if self.v <= 0.0:
+                self.closing = True
+            return _other(stepper.landed)
+        return None
+
+    def touched(self, t, stepper):
+        self.steps_taken += 1
+        if self.closing:
+            self.active = False
+            self.closing = False

@@ -24,7 +24,7 @@ def test_sheet_nodes_chain_up_from_the_scaled_ankle_height_and_agree_with_the_mo
     assert abs(n.ajc - 62.7 * 1700 / 1628.5) < 1e-6                         # ADR 0038: the malleolus scales with stature
     assert abs(n.kjc - n.ajc - n.shank_length) < 1e-9 and abs(n.hjc - n.kjc - n.thigh_length) < 1e-9
     assert abs(n.checks["hjc_height_chain_minus_model_mm"]) < 0.01          # pelvis origin + thigh offset in the snapshot gives the same hip height
-    assert abs(n.k_pelvis - 1.05439) < 0.0005                               # ADR 0038's factor, re-closed on the trunk tilts by adr-0040 D6 (was 1.0504)
+    assert abs(n.k_pelvis - 1.05112) < 0.0005                               # ADR 0038's factor, re-closed on the trunk tilts by adr-0040 D6 (was 1.0504), 1.05439 -> 1.05274 with the abdomen tilt 16.6 -> 11.9 (memo 104b), 1.05274 -> 1.05112 with 11.9 -> 3.4 (adr-0048 D3, memo 113b)
     assert n.lateral_y < 0 and abs(n.lateral_y + 87.8) < 0.01               # right side; adr-0039: Hara 2016, 87.8 mm from the midplane
     assert abs(n.checks["lateral_y_minus_dumas_times_k_mm"] - (88 * n.k_pelvis - 87.8)) < 0.01   # adr-0039's documented departure from Dumas 88 mm x k (92.43 at k 1.0504)
 
@@ -161,8 +161,43 @@ def test_adr_0039_d2_the_shear_does_not_move_the_sculpt_laterally_at_the_hip_nod
     dx, dy = reg.shear.at(nodes()["hjc"])
     assert reg.hip_target == "section" == register.HIP_LATERAL_TARGET
     assert dy == 0.0                                                        # the hip-plane section keeps its own centroid's y: pelvis and thigh stay one surface
-    assert np.isclose(reg.centroids["hjc"][0] + dx, reg.target_xy[0])     # AP: still on the leg line through the knee (D2 is lateral only)
+    assert np.isclose(reg.centroids["hjc"][0] + register.HIP_AP_OFFSET_MM + dx, reg.target_xy[0])     # AP: the hip line (adr-0048 D1), on the leg line through the knee (D2 is lateral only)
     assert np.isclose(float(reg.shear.at(1000.0)[1]), 0.0)                 # above the hip (the trunk): no lateral translation either
+
+
+def test_adr_0048_d1_the_hjc_lies_21_mm_anterior_of_the_hip_plane_section_centroid_in_the_unmoved_sculpt():
+    reg = make_reg()
+    assert register.HIP_AP_OFFSET_MM == 21.0 and register.HIP_AP_TARGET == "adr-0048" == reg.hip_ap_target
+    assert reg.hip_ap_offset_mm == 21.0
+    dx, dy = reg.shear_at_node("hjc")
+    assert reg.target_xy[0] - dx == pytest.approx(reg.centroids["hjc"][0] + 21.0, abs=1e-12)     # the model's HJC (on the leg line) carried back into the unmoved sculpt
+    assert reg.hjc_sculpt_x_mm == pytest.approx(reg.centroids["hjc"][0] + 21.0, abs=1e-12)
+    assert float(reg.shear.at(1000.0)[0]) == pytest.approx(dx, abs=1e-12)                       # the trunk above the hip carries the same constant shear
+
+
+def test_adr_0048_d2_only_the_hip_node_moves_the_knee_and_ankle_nodes_do_not():
+    new = make_reg()
+    old = register.make_registration(register.sheet_nodes(SNAP), nodes(), {"ajc": (-30.0, -178.0), "kjc": (-20.0, -134.0), "hjc": (-45.0, -73.0)},
+                                     {"ajc": 5.0, "kjc": 17.0, "hjc": 17.0}, hip_ap_target="section")
+    assert old.hip_ap_target == "section" and old.hip_ap_offset_mm == 0.0      # the pre-0048 registration, kept for the hip report's comparison
+    assert old.target_xy[0] - old.shear_at_node("hjc")[0] == pytest.approx(old.centroids["hjc"][0], abs=1e-12)
+    assert np.allclose(new.shear_at_node("kjc"), old.shear_at_node("kjc"), rtol=0, atol=1e-12)
+    assert np.allclose(new.shear_at_node("ajc"), old.shear_at_node("ajc"), rtol=0, atol=1e-12)
+    assert new.target_xy == old.target_xy
+    d = np.subtract(new.shear_at_node("hjc"), old.shear_at_node("hjc"))
+    assert d[0] == pytest.approx(-21.0, abs=1e-12) and d[1] == 0.0               # the sculpt above the hip goes 21 mm back against the model: the model 21 mm forward in it
+    assert np.allclose(new.axial.forward([0.0, 60.0, 480.0, 880.0, 950.0]), old.axial.forward([0.0, 60.0, 480.0, 880.0, 950.0]))   # heights untouched
+
+
+def test_adr_0048_the_registration_summary_carries_the_hip_line_offset_for_the_workbench():
+    s = make_reg().summary()
+    assert s["hip_ap_target"] == "adr-0048" and s["hip_ap_offset_mm"] == 21.0
+    assert s["hjc_sculpt_x_mm"] == pytest.approx(-45.0 + 21.0, abs=1e-12)
+
+
+def test_an_unknown_hip_ap_target_is_an_error():
+    with pytest.raises(ValueError, match="hip_ap_target"):
+        register.make_registration(register.sheet_nodes(SNAP), nodes(), {"ajc": (0, -1), "kjc": (0, -1), "hjc": (0, -1)}, {"ajc": 1, "kjc": 1, "hjc": 1}, hip_ap_target="asis")
 
 
 def test_adr_0039_d2_the_thigh_shear_changes_by_the_hip_section_centroid_minus_the_hjc():

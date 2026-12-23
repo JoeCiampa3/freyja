@@ -423,6 +423,23 @@ function resize() {
   renderer.setSize(r.width, r.height, false); camera.aspect = r.width / r.height; camera.updateProjectionMatrix();
 }
 window.addEventListener("resize", resize);
+// ---- workbench hook (workbench brief 1, T10): the app's Pickers pane (tools/ui/static/pickers.js) hands this page the body, Joe's landmarks or
+// an inspect bundle, and asks for the picks, by postMessage from its own origin only. Opened standalone (no parent), nothing listens. ----
+if (window.parent !== window) {
+  window.addEventListener("message", (e) => {
+    if (window.parent === window || e.origin !== location.origin || e.source !== window.parent) return;
+    const m = e.data || {};
+    if (m.type === "body") { clearInspect(); loadObj(m.obj); if (m.landmarks) importJson(m.landmarks); }
+    else if (m.type === "bundle") loadBundle(m.files);
+    else if (m.type === "picks") {
+      const lm = {};
+      for (const c of CHECKLIST) if (picks[c.name] !== undefined) lm[c.name] = { vertex: picks[c.name] };
+      window.parent.postMessage({ type: "picks", doc: { schema: "landmarks/1", topology: TOPOLOGY, landmarks: lm } }, location.origin);
+    }
+  });
+  window.parent.postMessage({ type: "ready" }, location.origin);
+}
+// ---- end workbench hook ----
 function loop() { renderer.render(scene, camera); drawGizmo(); requestAnimationFrame(loop); }
 renderList(); resize(); placeCamera(); applyClip(); loop();
 </script>

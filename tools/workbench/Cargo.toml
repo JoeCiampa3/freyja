@@ -1,0 +1,17 @@
+[package]
+name = "freyja-workbench"
+version = "0.1.0"
+edition = "2021"
+description = "The Freyja workbench: a thin Tauri 2 shell over `fy ui` (docs/briefs/architecture/workbench-brief1.md)"
+publish = false
+
+# Workbench brief 1, T0: exactly these crates (Joe approved them by committing the brief). Any other, or a newer major of one of
+# these, is a stop-and-ask; tests/test_workbench.py holds the list. The versions resolved are pinned in the tracked Cargo.lock.
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+portable-pty = "0.9"

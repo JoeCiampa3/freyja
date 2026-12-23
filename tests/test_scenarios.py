@@ -142,6 +142,24 @@ def run_hold(tmpdir, *sets):
     return simrun.run_scenario(scn, runs_dir=tmpdir, now=NOW)
 
 
+def leaned_as_the_stance(q_ankle_rad: float, lean_rad: float) -> bool:
+    """The ankle stands at least half the stance's solved lean, in the lean's own direction, forward or back. The comparison is against the lean the stance
+    reports, not an assumed forward one (Joe's ruling on memo 104, question 3: the lean was +0.494 deg at memo 96, -0.016 at memo 104, +0.265 at memo 104b)."""
+    return math.copysign(1.0, lean_rad) * q_ankle_rad > 0.5 * abs(lean_rad)
+
+
+class LeanedAsTheStance(unittest.TestCase):
+    """The lean check's mutation test: it fails on a start leaned the wrong way, on an upright start and on one leaned less than half, for either sign of lean."""
+
+    def test_the_check_follows_the_stances_sign_and_size(self):
+        for lean_deg in (0.265, -0.016):                                  # the design-stance leans of memo 104b and memo 104
+            lean = math.radians(lean_deg)
+            self.assertTrue(leaned_as_the_stance(lean, lean), lean_deg)
+            self.assertFalse(leaned_as_the_stance(-lean, lean), lean_deg)        # leaned the other way
+            self.assertFalse(leaned_as_the_stance(0.0, lean), lean_deg)          # upright
+            self.assertFalse(leaned_as_the_stance(0.4 * lean, lean), lean_deg)   # less than half the lean
+
+
 class HoldPose(unittest.TestCase):
     """The neutral pose has no static equilibrium (CoM 1.29 mm in front of the heel edge, so the Stage 1 hold fell at
     1.355 s). hold_pose now starts from the solved lean pose (Stage 1b), which does stand."""
@@ -275,6 +293,19 @@ class StandStatic(unittest.TestCase):
         self.assertEqual(self.diag["feasible"], 1.0)
         self.assertNotIn("findings", self.rec)
 
+    def test_raw_npz_holds_the_whole_static_pose_root_included(self):
+        """Workbench brief 1, T7: the one frame of a static run, all nq entries, so the sim pane draws the solved pose with its root."""
+        with np.load(self.result.summary_path.parent / "raw.npz") as z:
+            qpos, names, q, joints = z["qpos"], list(z["qpos_names"]), z["q"], list(z["joint_names"])
+        m = mujoco.MjModel.from_xml_path(str(simrun.MODEL_FILE))
+        self.assertEqual(qpos.shape, (1, m.nq))
+        self.assertEqual(len(names), m.nq)
+        root = mujoco.mj_id2name(m, mujoco.mjtObj.mjOBJ_JOINT, 0) or "joint0"  # the model's <freejoint/> has no name
+        self.assertEqual(m.jnt_type[0], mujoco.mjtJoint.mjJNT_FREE)
+        self.assertEqual(names[:7], [f"{root}_{s}" for s in ("x", "y", "z", "qw", "qx", "qy", "qz")])
+        for i, name in enumerate(joints):  # each hinge's column of q is its qpos entry
+            self.assertEqual(qpos[0, names.index(name)], q[0, i], name)
+
     def test_peak_equals_rms_and_speed_and_power_are_zero(self):
         self.assertEqual(len(self.rec["joints"]), 33)
         for name, j in self.rec["joints"].items():
@@ -338,7 +369,8 @@ class ViewerSetup(unittest.TestCase):
         self.assertEqual(model.opt.timestep, 0.0001)
         import gait
         want = leanpose.design_stance(model, gait.snapshot_stand_tilt_deg(), gait.STANDING_FEET, trunk_deg=gait.snapshot_stand_trunk_deg())
-        self.assertGreater(data.qpos[model.jnt_qposadr[mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, "ankle_pdflex_right")]], 0.5 * want.lean_rad)  # leaned, as the design stance is
+        q = float(data.qpos[model.jnt_qposadr[mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, "ankle_pdflex_right")]])
+        self.assertTrue(leaned_as_the_stance(q, want.lean_rad), (q, want.lean_rad))  # leaned, as the design stance is, whichever way it leans
         for _ in range(int(round(1.0 / model.opt.timestep))):  # 1 s
             viewscenario.advance(model, data, ctrl, scn)
         self.assertGreater(data.xpos[mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "pelvis")][2], 0.9)

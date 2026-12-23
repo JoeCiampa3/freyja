@@ -1,0 +1,19 @@
+schema: requirement/1
+id: req.upper_arm.fatigue_swing
+segment: seg.upper_arm
+kind: fatigue
+statement: >-
+  The upper arm survives the arm-swing rows as its swing cycling for the working life, once per stride, with adr-0019's fatigue factor
+  and the arms' reliability.
+bound: carry
+address: data/characterization/upper_arm.json#/load_cases/inertial
+unit: N, N m
+source:
+  - {record: adr-0019, clause: D1, note: "D1(b): fatigue uses in-service cyclic loads, arm swing for the arms"}
+  - {record: adr-0019, clause: D2, note: "arms, swing: 5e7 cycles; 95% reliability; Goodman factor 1.5"}
+  - {record: adr-0008, clause: D3}
+rationale: >-
+  Aluminium has no endurance limit, so the cycle count is part of the number. The swing rows are an upper bound on the amplitude of
+  everyday swing; a sourced walking arm-swing row would replace them.
+verified_by: []
+status: active

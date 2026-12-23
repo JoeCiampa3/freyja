@@ -115,3 +115,9 @@ def test_q3_demand_reads_demand_json(built):
     assert abs(q["worst_over_R"] - math.degrees(d["D1_peak_speed_rad_s"]["180"])) <= TOL
     assert abs(q["swing_trials"] - math.degrees(d["D3_swing_peak_speed_rad_s"]["180"]["value"])) <= TOL
     assert abs(q["gain"] - 2.282636664) < 1e-8
+
+
+def test_degrees_turn_into_radians_through_the_one_shared_constant():
+    """Heimdall audit 2, rank 12 (memo 116): the script's own DEG beside tools/cad/units.RAD_PER_DEG is gone."""
+    from cad import units
+    assert not hasattr(asp, "DEG") and asp.RAD_PER_DEG is units.RAD_PER_DEG

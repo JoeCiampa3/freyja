@@ -9,6 +9,7 @@ estimate_days: 0.5
 tags: ["stage3"]
 done_when:
   type: manual
+signed_off: true
 ---
 Joe's acceptance, not Code's. From the app alone:
 

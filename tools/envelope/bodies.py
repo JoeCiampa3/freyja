@@ -185,6 +185,12 @@ def classify(raster, V, arm_mask, tm: TrunkMap, sheet: dict, apex_mm: float, axi
             c = np.full(len(P), CODE[{3: "pelvis", 4: "abdomen", 6: "head_neck"}[b]])
         return np.where(is_arm, CODE["arms"], c)
 
+    # the vertical shoulder planes split the cells they cross by overlap, as the height planes do (memo 104b finding 1: a 0.30 mm move of the plane across a cell centre moved a whole
+    # 2 mm column, +5.6% of the girdle). girdle_share is the fraction of a thorax-band cell beyond the plane; the whole-cell class `cls` below keeps the centre rule
+    girdle_share = np.where(zc >= axilla_mm, np.clip((np.abs(y) + h / 2 - lateral_mm) / h, 0.0, 1.0), 0.0)
+    thorax_code = np.where(is_arm, CODE["arms"], CODE["thorax"])
+    girdle_code = np.where(is_arm, CODE["arms"], np.where(right, CODE["shoulder_R"], CODE["shoulder_L"]))
+
     def interval(a_, b_, lo_z=zlo, hi_z=zhi, edge=edges):
         """Volume (mm3) by class code of the part of every cell inside the height interval [a_, b_) of the frame the cell spans lo_z, hi_z and the band edges are in."""
         out = np.zeros(len(CLASSES))
@@ -195,6 +201,11 @@ def classify(raster, V, arm_mask, tm: TrunkMap, sheet: dict, apex_mm: float, axi
                 continue
             w = np.clip((np.minimum(hi_z, hi) - np.maximum(lo_z, lo)) / th, 0.0, 1.0)
             m = w > 0
+            if b == 5:
+                v = (w * th)[m] * h * h
+                out += np.bincount(girdle_code[m], weights=v * girdle_share[m], minlength=len(CLASSES))
+                out += np.bincount(thorax_code[m], weights=v * (1.0 - girdle_share[m]), minlength=len(CLASSES))
+                continue
             out += np.bincount(band_class(b)[m], weights=(w * th)[m] * h * h, minlength=len(CLASSES))
         return out
 

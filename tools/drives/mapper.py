@@ -94,6 +94,14 @@ def _chain_states(chain, s0: elements.State):
     return out
 
 
+def decade(worst: float) -> float:
+    """The power of ten at or above a residual (0 stays 0), as the map writes `power_balance.max_relative` (memo 111): the residual itself is
+    floating-point noise that differs between a Windows and a Linux build (1.25e-12 against 4.4e-12 for jnt.shoulder), its decade does not."""
+    if worst <= 0.0:
+        return 0.0
+    return float(f"1e{int(np.ceil(np.log10(worst) - 1e-12)):d}")
+
+
 def build(drive) -> dict:
     if drive.errors:
         raise elements.DriveError(f"{drive.rel} is not valid: " + "; ".join(drive.errors[:5]))
@@ -195,7 +203,7 @@ def build(drive) -> dict:
         "sides": {"authored": doc["authored_side"], "mirrored": [s for s in doc["sides"] if s != doc["authored_side"]],
                   "rule": "the left map equals the right one: adr-0025 D3's y-mirror with clinical senses preserved (adr-0035 D7(b)); G8 tests it"},
         "chain": _chain_doc(drive, plan), "cases": cases, "summary": summ, "ports": ports,
-        "checks": {"power_balance": {"max_relative": float(f"{worst['max_relative']:.3g}"), "at": worst["at"], "floor_W": G1_ABS, "rule": "adr-0035 D1, D8(a)"},
+        "checks": {"power_balance": {"max_relative": decade(worst["max_relative"]), "at": worst["at"], "floor_W": G1_ABS, "rule": "adr-0035 D1, D8(a)"},
                    "adapter": case_checks},
         "rounding_decimals": dict(ROUND),
         "consumes": sorted(drive.read),

@@ -1,0 +1,30 @@
+# Authored. The lumbopelvic rhythm of the Spine pane's hips (memo 130d, Joe's ask of 2026-12-18): how a total trunk flexion against the thighs
+# (pelvis plus spine) splits into hip flexion and spine flexion, as the bend proceeds. Read by tools/skeleton/spine_hips.py. Each entry is
+# {value, unit, source}, as in the characterization inputs (CONVENTIONS section 8). What each source prints, and where, is in
+# data/literature-extracts/spine-hips/.
+#
+# Signs: trunk and hip flexion positive (forward), extension negative. A source's lumbar angle is taken as the model's whole T1-S1 spine
+# total (an assumption: the sources measure from T10 to T12 down; Nakayama 2006 found the thorax above T10 moved under 2 deg on the lumbar
+# spine in all 13 subjects, p 168).
+schema: lumbopelvic-rhythm-inputs/1
+
+forward:
+  # Esola 1996, abstract, Results: lumbar-to-hip ratios for 0-30, 30-60 and 60-90 deg of forward bending (all 41 subjects; lumbar = T12-L1
+  # relative to S2, hip = S2 relative to the thigh). Built up interval by interval: in each, hip = interval / (1 + ratio).
+  interval_deg: {value: 30.0, unit: deg, source: ["Esola 1996, abstract: early (0-30), middle (30-60) and late (60-90 degrees) forward bending"]}
+  lumbar_to_hip_ratios: {value: [1.9, 0.9, 0.4], unit: "1", source: ["Esola 1996, abstract: mean lumbar-to-hip ratios for early, middle, and late forward bending were 1.9, 0.9, and 0.4"]}
+  past_last_interval: {value: hold_last_ratio, unit: "-", source: ["[design] memo 130d: past 90 deg the source gives no ratio; the late ratio is held, and the pane says the rhythm is extrapolated there"]}
+
+backward:
+  # Tojima 2016, Results: lumbar extension y against hip extension x in the backward phase, 1.0 <= x <= 17.1 deg; the quadratic is the
+  # paper's best fit (R^2 0.998, against 0.982 for the linear). Trunk extension = x + y(x); the hip angle is found by solving that.
+  quadratic_lumbar_on_hip: {value: [0.058, 0.746, 0.724], unit: "deg^-1, 1, deg", source: ["Tojima 2016, Results: quadratic y = 0.058x^2 + 0.746x + 0.724 (R^2 = 0.998), backward phase"]}
+  fit_from_hip_deg: {value: 1.0, unit: deg, source: ["Tojima 2016, Methods: the start of extension is the point when the hip ROM was >= 1 deg; the fits run from 1.0 deg"]}
+  fit_to_hip_deg: {value: 17.1, unit: deg, source: ["Tojima 2016, Results: the mean maximum hip ROM, both sides averaged, 17.1 deg"]}
+  below_fit: {value: linear_to_zero, unit: "-", source: ["[design] memo 130d: below 1 deg of hip extension the source says nothing; the split is linear from zero to the fit's first point"]}
+  past_fit: {value: extend_quadratic, unit: "-", source: ["[design] memo 130d: past 17.1 deg of hip extension the quadratic is extended, and the pane says the rhythm is extrapolated there"]}
+
+lean_from_hold:
+  # A round 3 hold (hang lean 30 ...) is a fraction of the V1 forward range with its own moment profile; round 2 made that fraction from a
+  # trunk lean (column.py pose_fraction: theta / 90 forward). With the hips on, the hold's total trunk flexion is that lean.
+  source: {value: "r2/package/scripts/column.py pose_fraction", unit: "-", source: ["[design] memo 130d: the lean is pose_fraction's inverse, read from round 2's code, not typed"]}

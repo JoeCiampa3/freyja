@@ -13,7 +13,7 @@ The bounds (M1, Amendment 2):
      lies in B; a region-cut binding inside B therefore never binds (R8).
   S  the set thorax (held by its region) union B (R7).
   T  the thorax alone, held by its region (R9).
-Reservations "on" subtract the thorax registry's reserved spine modules (`data/envelope/reserved/thorax.yaml`), dilated by their clearance, as the free
+Reservations "on" subtract the thorax registry's reserved spine column (`data/envelope/reserved/thorax.yaml`, memo 115: one cylinder per vertebra; it was three pinned AKH70 modules), dilated by their clearance, as the free
 field does. `part.arm.upper_member` is reported where it meets a disc, never subtracted (the brief's decision 4).
 
 Every r is a bisection to BISECT_TOL_MM on the feasibility of a sampled shape (`oracle.sample_shape`): every sample's margin at least t. The fields are
@@ -50,7 +50,8 @@ AXES = {"basis": ("data/shoulder/axis_search.json", "/basins/1/u1"),         # J
         "comparison": ("data/shoulder/axis_search.json", "/basins/0/u1")}    # Amendment 2, R10: memo 66 basin 1, comparison only
 ROLE_LABEL = {"basis": "basis (memo 66 basin 2)", "comparison": "comparison, not basis"}
 SHELL = ("data/characterization/inputs/upper_arm.yaml", "/shell/value")   # t = 5 mm, adr-0007 D4
-MODULE = ("data/envelope/reservations.yaml", "/spine_v2/module")          # the AKH70 envelope (diameter, length): the catalog drawing's 90 and 81.5
+AKH70_MARKS_MM = {"diameter_mm": 90.0, "length_mm": 81.5}   # scale marks on the figure only: the catalog overview table's AKH70 (catalog/actuators/cubemars-akh70-48-v1-kv41.md);
+                                                            # memo 115: read from reservations.yaml spine_v2.module until the spine left that file
 RESERVED = "data/envelope/reserved/thorax.yaml"
 ARM_CAD = "data/envelope/components/cad/upper_arm_R.yaml"
 ARM_SECTIONS = "data/envelope/upper_arm_R_sections.csv"
@@ -88,7 +89,7 @@ REGISTRATION_FILES = (MESH, "params/snapshot.csv", "data/ansur2/ratios.json", "d
 # The inputs hash (upper-arm brief Amendment 3, T7g): the addresses this script resolves, and the files it reads whole by design: the two
 # ledgers, the two registries (tools/envelope/registry), and the registration's inputs (the mesh, the snapshot, the ANSUR ratios, the Ruler
 # vertex lists, Dumas's table). The caches are recorded by sha256 in the output and tied to the ledgers' inputs hash.
-INPUTS_DECL = Inputs([f"{a}#{p}" for a, p in (AXES["basis"], AXES["comparison"], SHELL, MODULE, SECTIONS_ADDR, SUP_BELOW_ADDR, CJC_X_ADDR, CJC_Z_ADDR)],
+INPUTS_DECL = Inputs([f"{a}#{p}" for a, p in (AXES["basis"], AXES["comparison"], SHELL, SECTIONS_ADDR, SUP_BELOW_ADDR, CJC_X_ADDR, CJC_Z_ADDR)],
                      [RESERVED, ARM_CAD, f"data/envelope/{THORAX}.yaml", f"data/envelope/{ARM}.yaml", *REGISTRATION_FILES])
 
 # binding codes
@@ -470,7 +471,7 @@ def envelope_sjc(root, thorax_meta, arm_ledger, other_metas=None):
 
 
 def reserved_modules(root):
-    """The thorax registry of reserved spine modules (data/envelope/reserved/thorax.yaml) and, per component and pose, (id, signed distance, clearance),
+    """The thorax registry of the reserved spine column (data/envelope/reserved/thorax.yaml, memo 115) and, per component and pose, (id, signed distance, clearance),
     as Room takes them. `analysis/shoulder_fall_arc.py` imports it."""
     reg_T = registry.load(Path(root) / RESERVED)
     modules = []
@@ -670,8 +671,8 @@ def build(root: Path = ROOT) -> dict:
     g4["pass"] = all(g4[r]["pass"] for r in axes)
     g6["pass"] = all(g6[r]["pass"] for r in axes)
 
-    akh = read_address(root, MODULE)
-    marks = {"address": f"{MODULE[0]}#{MODULE[1]}", "diameter_mm": float(akh["diameter_mm"]), "length_mm": float(akh["length_mm"]), "radius_mm": float(akh["diameter_mm"]) / 2,
+    akh = AKH70_MARKS_MM
+    marks = {"address": "analysis/shoulder_room.py AKH70_MARKS_MM (catalog/actuators/cubemars-akh70-48-v1-kv41.md)", "diameter_mm": float(akh["diameter_mm"]), "length_mm": float(akh["length_mm"]), "radius_mm": float(akh["diameter_mm"]) / 2,
              "note": "scale marks only: a serial roll actuator lying along axis 2 has axial thickness along u1 equal to its diameter and radial extent its distance from the SJC plus its length"}
 
     # the free-sphere hint (kept as written: the free field, reservations on)

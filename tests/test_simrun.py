@@ -252,6 +252,34 @@ class ForwardDynamicsPD(unittest.TestCase):
         self.assertEqual(simrun.run_scenario(self.scn, **self.ws.kwargs(NaN())).record["outcome"], "diverged")
 
 
+class RootRecorded(unittest.TestCase):
+    """Workbench brief 1, T7: raw.npz also holds qpos (every frame it already saves, all nq entries, the root included) and qpos_names, so
+    the sim pane replays the root. Additive: the arrays already saved are unchanged, and summary.json does not change."""
+
+    def _raw(self, result):
+        with np.load(result.summary_path.parent / "raw.npz") as z:
+            return {k: z[k] for k in z.files}
+
+    def test_a_forward_run_saves_every_qpos_entry_of_every_frame(self):
+        ws = Workspace(FALLER.replace('pos="0 0 1"', 'pos="0 0 0.0499"'))
+        self.addCleanup(ws.cleanup)
+        scn = scenario("faller", support="ground", drive="controller", duration_s=0.2, window={"start_s": 0.0, "end_s": 0.2})
+        raw = self._raw(simrun.run_scenario(scn, **ws.kwargs(Nothing())))
+        self.assertEqual(list(raw["qpos_names"]), ["joint0_x", "joint0_y", "joint0_z", "joint0_qw", "joint0_qx", "joint0_qy", "joint0_qz"])
+        self.assertEqual(raw["qpos"].shape, (len(raw["t"]), 7))
+        np.testing.assert_allclose(raw["qpos"][:, :3], raw["com"], atol=1e-12)  # one body: its position is the centre of mass, frame by frame
+        np.testing.assert_allclose(np.linalg.norm(raw["qpos"][:, 3:], axis=1), 1.0, atol=1e-9)
+
+    def test_a_gantry_playback_saves_qpos_beside_q(self):
+        ws = Workspace()
+        self.addCleanup(ws.cleanup)
+        raw = self._raw(simrun.run_scenario(scenario(), **ws.kwargs(Sinusoid())))
+        self.assertEqual(list(raw["qpos_names"]), ["hinge"])
+        self.assertEqual(raw["qpos"].shape, raw["q"].shape)
+        np.testing.assert_array_equal(raw["qpos"][:, 0], raw["q"][:, 0])
+        self.assertEqual(sorted(raw), sorted(["t", "q", "qd", "tau", "joint_names", "qpos", "qpos_names"]))  # nothing else changed
+
+
 class FallDetection(unittest.TestCase):
     def test_a_model_that_tips_is_recorded_as_fell(self):
         ws = Workspace(FALLER)

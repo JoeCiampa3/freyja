@@ -3,8 +3,9 @@ independent_source_required: false
 kind: load_case
 notes: 'Not an impact or other contact transient: the loads come from rigid-body inverse dynamics with the ground reaction supplied explicitly
   (no contact solver), so the simulation''s physics is not the untrusted part. The envelope rows are provisional (method A with the measured centre
-  of pressure); that trust stays on the envelope rows and in the load-basis decision records.'
-purpose: Level walking at 1.6 m/s, the faster condition above the design speed.
+  of pressure); that trust stays on the envelope rows and in the load-basis decision records. Since adr-0050 this is a reference case: 1.6 m/s
+  left v1''s design envelope, its runs and envelope rows are kept and labelled, and 1.4 m/s is the fastest design walk.'
+purpose: Level walking at 1.6 m/s, a reference case kept on file and not a sizing speed.
 schema: thread-record/2
 source:
   condition: 1.6 m/s level treadmill walking

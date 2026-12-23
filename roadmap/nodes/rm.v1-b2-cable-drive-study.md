@@ -8,5 +8,6 @@ estimate_days: 3.0
 tags: ["region:pelvis", "phase:design"]
 done_when:
   type: manual
+superseded_by: rm.v1-hip-architecture-adr
 ---
 Set active while in work. Manual: no study record format exists yet.

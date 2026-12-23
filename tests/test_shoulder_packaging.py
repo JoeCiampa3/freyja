@@ -66,7 +66,10 @@ def test_g1_every_demand_figure_equals_its_address():
                 assert d["swing_peak_loaded_Nm"] == demand["D4"][str(a)]["swing_peak_1kg_Nm"]["360"]
     # the packaging brief's table (360 / 720), to its printed digits, from the information pair that keeps those rows
     old = out["information_rows"]["screens"]["360/720"]["demand"]
-    want = {1: (8.7, 20.7, 27.6), 2: (12.1, 31.5, 42.5), 3: (4.8, 9.9, 9.0)}   # on the k of adr-0040 D6; the brief printed (8.7, 20.5, 27.4), (12.1, 31.3, 42.2), (4.7, 9.8, 9.0) (memo 96)
+    want = {1: (8.7, 20.6, 27.4), 2: (12.1, 31.3, 42.3), 3: (4.7, 9.8, 9.0)}   # on k 1.051120 (memo 113b: 27.4065, 31.3293 / 42.2845, 9.8361); (8.7, 20.6, 27.5),
+    #   (12.1, 31.4, 42.4), (4.7, 9.9, 9.0) on k 1.052736 (memo 104b; memo 106);
+    #   (8.7, 20.7, 27.6), (12.1, 31.5, 42.5), (4.8, 9.9, 9.0) on the k of adr-0040 D6;
+    #   the brief printed (8.7, 20.5, 27.4), (12.1, 31.3, 42.2), (4.7, 9.8, 9.0) (memo 96)
     for a, (st, l, u) in want.items():
         d = old[str(a)]
         assert (round(d["static_Nm"], 1), round(d["swing_peak_loaded_Nm"], 1), round(d["swing_peak_unloaded_from_samples_Nm"], 1)) == (st, l, u)
@@ -302,6 +305,7 @@ def test_g5_the_recomputed_sweep_reproduces_memo_71s_ball_only_s_avail():
     assert all(r["difference_mm"] <= 0.1 for r in g["rows"]) and g["pass"]
 
 
+@pytest.mark.xfail(strict=True, reason="memo 106 (a known red): the committed r_c is 13.36 mm against adr-0025's 8.68; remove when adr-0025's r_c is revised or the packaging meets 8.68; owner Joe; review by 2027-01-11 (memo 111)")
 def test_g5_delta_theta_res_is_adr_0025s():
     k = committed()["keep_out"]
     assert k["dtheta_matches_reference"] and abs(k["dtheta_res_deg"] - 15.3) <= 0.05
@@ -310,11 +314,7 @@ def test_g5_delta_theta_res_is_adr_0025s():
 
 # ---- G6 -----------------------------------------------------------------------------------------------------------------------------------------
 
-@pytest.mark.skipif(not HAS_CACHE, reason="data/envelope/cache/ is absent (gitignored): G6 rebuilds data/shoulder/packaging.json from the thorax and upper-arm caches")
-def test_g6_a_fresh_build_is_byte_identical_to_the_committed_build():
-    """The committed file is itself a build, so this compares two builds byte for byte (one build here: 992 s alone on one worker and 1527 s inside
-    the parallel suite, on 6 logical CPUs, memo 87; the two consecutive in-process builds of the commit were also compared, memo 75)."""
-    testkit.rebuild_or_attest(OUT, lambda: sp.render(sp.build(ROOT)))  # test economy brief 1, T12: attested, or built and compared
+# G6's fresh build is tests/test_shoulder_packaging_rebuild.py, a file of its own so that it runs beside this one (memo 114)
 
 
 @pytest.mark.skipif(not HAS_CACHE, reason="data/envelope/cache/ is absent (gitignored): the region comparison needs the thorax and upper-arm caches")

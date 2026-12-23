@@ -23,22 +23,22 @@
                     the free field of a segment (skin margin at least --required, every placed component dilated by its clearance and swept over its poses removed): free and occupied
                     volume, the largest free sphere, the free-space ledger at 10 mm stations in <out>/free/<segment>.yaml and the inspect-bundle layer
 
-    reserve [--required MM] [--cache-dir DIR] [--out DIR]
-                    brief 8, item 5: the spine modules of data/envelope/reservations.yaml as reserved components of each candidate trunk body: the best arrangement of three modules (the largest skin
-                    margin at which they fit), the free volume left, the largest free sphere, the mass impact; writes <out>/reserved/<body>.yaml (a components/1 registry per body that holds them)
-                    and <out>/reservations_result.json. Needs `build`
-
-    cache  key | push | pull [--cache-dir DIR] [--repo OWNER/NAME]
-                    move the cache between machines through a GitHub release keyed by the committed ledgers' inputs hashes
-                    (tools/envelope/cachepub.py): the machine that built the envelope pushes, the other pulls; push needs `gh`
-    corridor [--required MM] [--cache-dir DIR] [--out DIR]
-                    brief 8, item 6: the corridor sweep (the largest vertical column at each x offset d from the hip line, LSJ to CJC, at skin margin t), the sim's stack axis in the same x for the zero pose,
-                    the design stance and the stance with the ankle lean, the corridor cylinder (the file's diameter, or 0.8 x the sweep's minimum when null) at the best d as a reserved component of
-                    the abdomen and the thorax, and their free-space ledgers; writes <out>/corridor_result.json and <out>/corridor/ (registries and free/). Needs `build` and `offsets`
+    landmarks [--write]
+                    workbench brief 1, T10: read a landmarks/1 document from stdin and validate it; --write writes data/makehuman/landmarks.json.
+                    Anything that does not validate is refused and nothing is written
+    skin [--check]
+                    body mesh brief 1, T3: MakeHuman's rig weights summed per model body (data/makehuman/skin_map.yaml) and the v3 mesh baked into the
+                    model's zero pose; writes sim/models/freyja_skin.json (body-skin/1), which the sim pane skins. --check exits 1 naming the inputs that moved
+    column [--out DIR]
+                    memo 115: the spine column (data/skeleton/spine_column.json, one cylinder per vertebra T1 to L5 from the fitted skeleton, analysis/spine_column.py) as reserved
+                    components of each trunk body, cut at the body planes, in the model body frame; writes <out>/reserved/<body>.yaml and <out>/column_result.json. It replaced
+                    `reserve` (the pinned spine modules of reservations.yaml, memo 106) and the corridor as the spine volume the fall and shoulder analyses read;
+                    the corridor sweep (`corridor`), a report no analysis read after that, was deleted in memo 116 (Joe, memo 115 decision 3)
 
     hip [--no-alternative]
                     brief 8, item 6b (report only): the model's HJC in the thigh and the pelvis frames (signed skin distance, lateral skin distance, the lateral step of the pelvis and thigh sections at the
-                    hip plane), the hip-plane section centroid (adr-0039 D3), the thigh's shear, and the volumes under the status-quo shear target (adr-0039's rejected option);
+                    hip plane), the hip-plane section centroid (adr-0039 D3), the thigh's shear, the volumes under the status-quo shear target (adr-0039's rejected option), and the
+                    HJC's AP target with the thigh's shear and lean under the pre-0048 target (adr-0048);
                     writes <out>/hip_registration.json. Needs `build`
 
 Defaults: mesh data/makehuman/freyja-body-v3.obj (the baseline since adr-0042; v1 and v2 are historical), sheet values from params/snapshot.csv, out data/envelope, cache data/envelope/cache (gitignored).
@@ -108,7 +108,7 @@ def cmd_build(args, root):
         print(f"built {name}_R: L {res.seg.length:.1f} mm, skin volume {res.seg.volume() / 1e6:.3f} l, inputs {sha}")
     from . import bodies, masses
     tb = bodies.build(inp, feats, reg, masses.load_dumas_table1(root), args.voxel)
-    sha = trial.inputs_hash(inp, {"knee": reg.knee_source, "voxel": args.voxel, "hip": reg.hip_target, "sjc_mm": [round(v, 6) for v in inp.sheet.sjc_mm]})      # the trunk's ledgers also depend on the sheet's SJC
+    sha = trial.inputs_hash(inp, {"knee": reg.knee_source, "voxel": args.voxel, "hip": reg.hip_target, "hip_ap_mm": reg.hip_ap_offset_mm, "sjc_mm": [round(v, 6) for v in inp.sheet.sjc_mm]})      # the trunk's ledgers also depend on the sheet's SJC
     for name in bodies.BODIES:
         res, rows = tb.results[name], tb.rows[name]
         hdr = bodies.body_header(name, tb, rows, sha, _label(p["mesh"], root))
@@ -157,133 +157,45 @@ def cmd_trunk_joints(args, root):
 
 def cmd_offsets(args, root):
     import json
-    from . import offsets
+    from . import field, offsets, provenance
     cache = Path(args.cache_dir) if args.cache_dir else root / "data/envelope/cache"
     rep = offsets.report(root, cache, args.tilt)
     print(offsets.format_report(rep))
     out = (Path(args.out) if args.out else root / "data/envelope") / "trunk_offsets.json"
     out.parent.mkdir(parents=True, exist_ok=True)
-    doc = {"generated_by": "fy envelope offsets from the built trunk bodies, the model and the snapshot; do not edit, rerun", **rep}
+    doc = {"generated_by": "fy envelope offsets from the built trunk bodies, the model and the snapshot; do not edit, rerun",
+           **provenance.keys(root, offsets.READS, {n: field.Segment.load(cache / f"{n}.npz") for n in offsets.BODY_ORDER}), **rep}
     out.write_text(json.dumps(doc, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
     print("wrote", _label(out, root))
     return 0
 
 
-def cmd_reserve(args, root):
+def cmd_column(args, root):
     import json
     import yaml
-    from . import field, frames, registry, reserve
-    cache = Path(args.cache_dir) if args.cache_dir else root / "data/envelope/cache"
+    from . import column, provenance
     out = Path(args.out) if args.out else root / "data/envelope"
-    doc = reserve.load(root)
-    chk = reserve.module_check(doc)
-    print(f"modules: {chk['count']} x D {chk['diameter_mm']} x L {chk['length_mm']} mm = {chk['volume_mm3']:.0f} mm3 against {chk['reference_mm3']:.3g} ({chk['relative_difference'] * 100:+.2f}%, within 2%: {chk['within_2_percent']})")
-    mod, cl = doc["spine_v2"]["module"], float(doc["spine_v2"]["clearance_mm"])
-    sheet_mass = {}
-    from . import trial
-    sh = trial.register.sheet_nodes(root / "params/snapshot.csv")
-    sheet_mass = {"abdomen": sh.abdomen_mass_kg, "pelvis": sh.pelvis_mass_kg, "thorax": sh.thorax_mass_kg}
+    regs, summary = column.build(root)
+    summary.update(provenance.keys(root, (*provenance.REGISTRATION, provenance.MESH, column.SPINE)))
     (out / "reserved").mkdir(parents=True, exist_ok=True)
-    res = {"generated_by": "fy envelope reserve; do not edit, rerun", "reservations_file": reserve.PATH, "module_check": chk, "orientation_assumed": "vertical (axis parallel to the trunk axis)",
-           "required_skin_margin_mm": args.required, "bodies": {}}
-    for b in chk["candidates"]:
-        fn = cache / f"{b}.npz"
-        if not fn.exists():
-            print(f"fy envelope reserve: no built segment at {_label(fn, root)}; run `fy envelope build` first", file=sys.stderr)
-            return 2
-        seg = field.Segment.load(fn)
-        off = frames.segment_offset_mm(b, seg.meta)
-        r = reserve.search(seg, mod, cl, (off[0], 0.0))
-        entry = {"search": r, "frame_offset_mm": list(off)}
-        rdoc = reserve.registry_doc(b, r, mod, cl, off)
-        base = reserve.free_numbers(seg, [], args.required, sheet_mass[b], 0.0)
-        entry["without_modules"] = base
-        if rdoc is not None:
-            path = out / "reserved" / f"{b}.yaml"
-            path.write_text("# GENERATED by fy envelope reserve (components/1, reserved spine modules in the model body frame). Do not edit; rerun.\n" + yaml.safe_dump(rdoc, sort_keys=False, default_flow_style=None), encoding="utf-8", newline="\n")
-            reg = registry.load(path)
-            reg.frame_offset_mm = off
-            entry["registry"] = _label(path, root)
-            entry["with_modules"] = {"at_required_margin": reserve.free_numbers(seg, [(reg, np.zeros(3))], args.required, sheet_mass[b], chk["count"] * mod["mass_kg"]),
-                                     "feasible_at_required_margin": bool(r["max_skin_margin_mm"] >= args.required)}
-            if r["max_skin_margin_mm"] < args.required:
-                entry["with_modules"]["at_skin"] = reserve.free_numbers(seg, [(reg, np.zeros(3))], 0.0, sheet_mass[b], chk["count"] * mod["mass_kg"])
+    for b in column.BODIES:
+        path = out / "reserved" / f"{b}.yaml"
+        if b in regs:
+            path.write_text("# GENERATED by fy envelope column (components/1, the spine column from data/skeleton/spine_column.json, model body frame). Do not edit; rerun.\n"
+                            + yaml.safe_dump(regs[b], sort_keys=False, default_flow_style=None), encoding="utf-8", newline="\n")
+            s = summary["bodies"][b]
+            print(f"{b}: {len(regs[b]['components'])} levels ({s['levels'][0]} to {s['levels'][-1]}), {s['volume_l']:.4f} l; wrote {_label(path, root)}")
         else:
-            (out / "reserved" / f"{b}.yaml").unlink(missing_ok=True)
-        res["bodies"][b] = entry
-        if r.get("none"):
-            print(f"{b}: no arrangement of three modules fits ({r['reason']}); body inner volume at t = {args.required:g} mm {base['inner_volume_l']:.3f} l, sheet mass {base['sheet_mass_kg']:.3f} kg, modules {chk['count'] * mod['mass_kg']:.1f} kg")
-        else:
-            w = entry["with_modules"]["at_required_margin"]
-            print(f"{b}: best arrangement at skin margin {r['max_skin_margin_mm']:.1f} mm (station {r['station_of_centre_mm']:.0f} mm, centroid {r['centroid_offset_from_trunk_axis_mm']:.1f} mm from the trunk axis); "
-                  f"at t = {args.required:g} mm free {w['free_volume_l']:.3f} of {w['inner_volume_l']:.3f} l, largest free sphere {w['largest_free_sphere_mm']:.1f} mm; modules {w['module_mass_kg']:.1f} kg "
-                  f"= {w['module_mass_fraction_of_sheet_mass'] * 100:.0f}% of the sheet's {w['sheet_mass_kg']:.3f} kg")
-    (out / "reservations_result.json").write_text(json.dumps(res, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
-    print("wrote", _label(out / "reservations_result.json", root))
-    return 0
-
-
-def cmd_corridor(args, root):
-    import argparse
-    import json
-    import yaml
-    from . import corridor, field, frames, registry, reserve
-    cache = Path(args.cache_dir) if args.cache_dir else root / "data/envelope/cache"
-    out = Path(args.out) if args.out else root / "data/envelope"
-    offs_path = out / "trunk_offsets.json"
-    if not offs_path.exists():
-        print("fy envelope corridor: data/envelope/trunk_offsets.json is missing; run `fy envelope offsets` first", file=sys.stderr)
-        return 2
-    segs = {}
-    for n in corridor.BODIES:
-        fn = cache / f"{n}.npz"
-        if not fn.exists():
-            print(f"fy envelope corridor: no built segment at {_label(fn, root)}; run `fy envelope build` first", file=sys.stderr)
-            return 2
-        segs[n] = field.Segment.load(fn)
-    prof = corridor.profile(segs, args.required)
-    b = corridor.best(prof)
-    axes = corridor.sim_axes(json.loads(offs_path.read_text(encoding="utf-8")))
-    shift = corridor.forward_shift(b["best_d_mm"], axes)
-    doc = reserve.load(root)
-    given = doc["spine_v2"]["corridor"].get("diameter_mm")
-    diameter = float(given) if given is not None else 0.8 * b["best_min_diameter_mm"]
-    res = {"generated_by": "fy envelope corridor; do not edit, rerun", "required_skin_margin_mm": args.required, "d_range_mm": list(corridor.D_RANGE_MM), "d_step_mm": corridor.D_STEP_MM,
-           "stations": "every 2 mm layer of the abdomen (LJC to TJC) and the thorax (TJC to CJC); the profile is reported every 10 mm", "sweep": b["table"], "best_d_mm": b["best_d_mm"],
-           "best_min_diameter_mm": b["best_min_diameter_mm"], "best_station": b["best_station"], "profile_at_best_d": corridor.profile_at(prof, b["best_d_mm"]),
-           "sim_stack_axis_x_mm": axes, "forward_shift_of_best_d_mm": shift, "corridor_diameter_mm": diameter,
-           "corridor_diameter_source": "reservations.yaml spine_v2.corridor.diameter_mm" if given is not None else "0.8 x the sweep's minimum diameter (the file's value is null)", "bodies": {}}
-    print(f"corridor sweep, skin margin {args.required:g} mm: best d {b['best_d_mm']:+.0f} mm, least diameter {b['best_min_diameter_mm']:.1f} mm at {b['best_station']['body']} station {b['best_station']['station_mm']:.0f} mm "
-          f"({b['best_station']['height_above_lsj_mm']:.0f} mm above the LSJ); corridor cylinder {diameter:.1f} mm")
-    for pose, planes in axes.items():
-        print(f"  sim axis, {pose}: " + ", ".join(f"{p} {x:+.1f}" for p, x in planes.items()) + "; forward shift of the best d: " + ", ".join(f"{p} {shift[pose][p]:+.1f}" for p in planes))
-    cdir = out / "corridor"
-    cdir.mkdir(parents=True, exist_ok=True)
-    (cdir / "free").mkdir(exist_ok=True)
-    for n, seg in segs.items():
-        off = frames.segment_offset_mm(n, seg.meta)
-        comp = {"id": "part.spine.corridor", "name": "corridor_column", "status": "reserved", "owner": n, "primitive": {"type": "cylinder", "diameter": round(diameter, 3), "length": round(seg.length, 3)},
-                "pose": {"tx": round(b["best_d_mm"] - off[0], 3), "ty": 0 - off[1], "tz": round(-seg.length / 2 - off[2], 3), "rx": 0, "ry": 0, "rz": 0}, "clearance_mm": 0.0,
-                "source": "fy envelope corridor: best d of the sweep"}
-        rdoc = {"schema": registry.SCHEMA, "segment": n, "components": [comp]}
-        (cdir / f"{n}.yaml").write_text("# GENERATED by fy envelope corridor (components/1, the corridor column as a reserved component, model body frame). Do not edit; rerun.\n" + yaml.safe_dump(rdoc, sort_keys=False, default_flow_style=None), encoding="utf-8", newline="\n")
-        base = reserve.free_numbers(seg, [], args.required, 1.0, 0.0)
-        ns = argparse.Namespace(segment=n, required=args.required, union=None, cache_dir=str(cache), components_dir=str(cdir), out=str(cdir), mesh=None)
-        rc = cmd_free(ns, root)
-        led = yaml.safe_load((cdir / "free" / f"{n}.yaml").read_text(encoding="utf-8").split("\n", 1)[1])
-        res["bodies"][n] = {"inner_volume_l": led["skin_volume_l"], "free_volume_l": led["free_volume_l"], "occupied_volume_l": led["occupied_volume_l"], "largest_free_sphere_mm": led["largest_free_sphere"]["diameter_mm"],
-                            "without_corridor": {"free_volume_l": base["free_volume_l"], "largest_free_sphere_mm": base["largest_free_sphere_mm"]}, "registry": _label(cdir / f"{n}.yaml", root),
-                            "ledger": _label(cdir / "free" / f"{n}.yaml", root)}
-        if rc:
-            return rc
-    (out / "corridor_result.json").write_text(json.dumps(res, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
-    print("wrote", _label(out / "corridor_result.json", root))
+            path.unlink(missing_ok=True)
+    res = out / "column_result.json"
+    res.write_text(json.dumps(summary, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
+    print("wrote", _label(res, root))
     return 0
 
 
 def cmd_hip(args, root):
     import json
-    from . import field, hipcheck, trial
+    from . import field, hipcheck, provenance, trial
     cache = Path(args.cache_dir) if args.cache_dir else root / "data/envelope/cache"
     out = Path(args.out) if args.out else root / "data/envelope"
     for n in ("thigh_R", "pelvis"):
@@ -293,11 +205,13 @@ def cmd_hip(args, root):
     sh = trial.register.sheet_nodes(root / "params/snapshot.csv")
     mesh = Path(args.mesh) if args.mesh else root / "data/makehuman/freyja-body-v3.obj"
     live = hipcheck.registration_numbers(root, mesh, rebuild_status_quo=not args.no_alternative)
-    res = hipcheck.frame_numbers(field.Segment.load(cache / "thigh_R.npz"), field.Segment.load(cache / "pelvis.npz"), sh.lateral_y, sh.hjc_x_mm, live["hip_section_centroid_y_mm"])
+    built = {n: field.Segment.load(cache / f"{n}.npz") for n in ("thigh_R", "pelvis")}
+    res = hipcheck.frame_numbers(built["thigh_R"], built["pelvis"], sh.lateral_y, sh.hjc_x_mm, live["hip_section_centroid_y_mm"])
     res["registration"] = {k: v for k, v in live.items() if k not in ("status_quo_shear_target", "hip_section_centroid_y_mm")}
     if "status_quo_shear_target" in live:
         res["status_quo_shear_target"] = live["status_quo_shear_target"]
-    res = {"generated_by": "fy envelope hip (report only: nothing is fixed); do not edit, rerun", **res}
+    res = {"generated_by": "fy envelope hip (report only: nothing is fixed); do not edit, rerun",
+           **provenance.keys(root, (*provenance.REGISTRATION, mesh), built), **res}
     s, lat, st, f = res["signed_skin_distance_at_hjc_mm"], res["lateral_skin_distance_at_hjc_plane_mm"], res["lateral_extent_right_half_pelvis_frame_mm"], res["flag"]
     print(f"model HJC: signed skin distance {s['thigh_frame']:.1f} mm in the thigh frame, {s['pelvis_frame']:.1f} mm in the pelvis frame (difference {s['difference']:+.1f})")
     print(f"lateral skin distance at the HJC plane: {lat['thigh_frame']:.1f} mm thigh frame, {lat['pelvis_frame']:.1f} mm pelvis frame (difference {lat['difference']:+.1f})")
@@ -308,6 +222,9 @@ def cmd_hip(args, root):
     r = res["registration"]
     print(f"hip lateral target: {r['hip_target']}; thigh shear {r['thigh_shear_mm']['adr_0039']:.2f} mm ({r['thigh_shear_deg']['adr_0039']:.3f} deg), "
           f"status quo {r['thigh_shear_mm']['status_quo']:.2f} mm ({r['thigh_shear_deg']['status_quo']:.3f} deg)")
+    print(f"hip AP target: {r['hip_ap_target']}, the HJC {r['hip_ap_offset_mm']:.1f} mm anterior of the hip-plane section centroid (x {r['hip_section_centroid_x_mm']:.2f} -> "
+          f"{r['hjc_sculpt_x_mm']:.2f} mm); hip-to-knee lean in x {r['thigh_lean_x_mm']['adr_0048']:.2f} mm, {r['thigh_lean_x_mm']['section_centroid']:.2f} on the centroid; "
+          f"thigh shear on the centroid {r['thigh_shear_mm']['section_centroid_ap']:.2f} mm")
     if "status_quo_shear_target" in res:
         a = res["status_quo_shear_target"]
         print(f"status-quo shear target (the sheet's lateral offset at the hip, y {a['target_lateral_y_mm']:.2f} mm): thigh {a['thigh_volume_l']:.4f} l, pelvis {a['pelvis_volume_l']:.4f} l")
@@ -548,12 +465,8 @@ def main(argv=None, default_root=None) -> int:
     o = sub.add_parser("offsets")
     o.add_argument("--cache-dir"), o.add_argument("--out")
     o.add_argument("--tilt", type=float, help="design pelvis tilt in degrees (default the snapshot's stand_pelvis_tilt_deg)")
-    rs = sub.add_parser("reserve")
-    rs.add_argument("--cache-dir"), rs.add_argument("--out")
-    rs.add_argument("--required", type=float, default=5.0, help="skin margin t in mm that the modules and the free field keep (default 5, the design shell)")
-    co = sub.add_parser("corridor")
-    co.add_argument("--cache-dir"), co.add_argument("--out")
-    co.add_argument("--required", type=float, default=5.0, help="skin margin t in mm (default 5, the design shell)")
+    cl = sub.add_parser("column")
+    cl.add_argument("--out")
     hp = sub.add_parser("hip")
     hp.add_argument("--cache-dir"), hp.add_argument("--out"), hp.add_argument("--mesh")
     hp.add_argument("--no-alternative", action="store_true", help="skip the rebuild under the status-quo shear target (adr-0039's rejected option)")
@@ -577,13 +490,27 @@ def main(argv=None, default_root=None) -> int:
     fr.add_argument("--required", type=float, default=0.0, help="margin kept from the skin in mm (default 0)")
     fr.add_argument("--union", help="an adjacent built body whose space joins the segment's (brief 5's union query)")
     fr.add_argument("--cache-dir"), fr.add_argument("--components-dir"), fr.add_argument("--out"), fr.add_argument("--mesh")
+    lmk = sub.add_parser("landmarks", help="validate a landmarks/1 document from stdin and, with --write, write data/makehuman/landmarks.json")
+    lmk.add_argument("--write", action="store_true")
     ca = sub.add_parser("cache", help="move the envelope cache between machines through a GitHub release (tools/envelope/cachepub.py)")
     ca.add_argument("action", choices=("key", "push", "pull"))
     ca.add_argument("--cache-dir"), ca.add_argument("--repo", help="owner/name of the GitHub repo that holds the releases (default JoeCiampa3/freyja)")
+    sk = sub.add_parser("skin", help="write sim/models/freyja_skin.json, the body skin the sim pane draws (body mesh brief 1, T3); --check: exit 1 when it is stale")
+    sk.add_argument("--check", action="store_true")
     args = ap.parse_args(argv)
+    if args.cmd == "landmarks":  # workbench brief 1, T10: needs no sheet and no cache
+        from . import landmarks
+        return landmarks.run(root, sys.stdin.read(), args.write, print)
+    if args.cmd == "skin":  # body mesh brief 1, T3: reads tracked files only, no sheet, no cache
+        from . import skin
+        try:
+            return skin.run(root, args.check, print)
+        except skin.SkinError as e:
+            print(f"fy envelope skin: {e}", file=sys.stderr)
+            return 1
     from . import sheet
     try:
-        return {"build": cmd_build, "gates": cmd_gates, "check": cmd_check, "free": cmd_free, "foreign": cmd_foreign, "ratios": cmd_ratios, "trunk": cmd_trunk, "trunk-joints": cmd_trunk_joints, "offsets": cmd_offsets, "reserve": cmd_reserve, "corridor": cmd_corridor, "hip": cmd_hip, "cache": cmd_cache}[args.cmd](args, root)
+        return {"build": cmd_build, "gates": cmd_gates, "check": cmd_check, "free": cmd_free, "foreign": cmd_foreign, "ratios": cmd_ratios, "trunk": cmd_trunk, "trunk-joints": cmd_trunk_joints, "offsets": cmd_offsets, "column": cmd_column, "hip": cmd_hip, "cache": cmd_cache}[args.cmd](args, root)
     except sheet.StopAndAsk as e:
         print(f"fy envelope: STOP, ask Joe: {e}", file=sys.stderr)
         return 3

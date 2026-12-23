@@ -1,0 +1,6071 @@
+{
+ "constants": {
+  "as_washer_mm": 1.0,
+  "axk2542": {
+   "D_mm": 42.0,
+   "c0a_n": 58000.0,
+   "ca_n": 14800.0,
+   "cage_mm": 2.0,
+   "d_mm": 25.0,
+   "src": "hardware.md S43"
+  },
+  "back_ml_mm": 9.0,
+  "backlash_single_arcmin": [
+   28.0,
+   45.0
+  ],
+  "base_yaw_bearing": "McMaster 2010N12 face-mount crossed-roller 20 x 70 x 12, 8.2 kN (hardware.md S45); moment rating unsourced",
+  "cable_k_per_cable_n_per_mm": 1738.214,
+  "capstan_mu": 0.1,
+  "closed_facet_clearance_mm": 0.1,
+  "disc_g_over_e0": 0.333,
+  "disc_hole_mm": 14.0,
+  "fallback_preload_n": {
+   "back": 1000.0,
+   "front": 1500.0,
+   "side": 600.0
+  },
+  "flange_plate_mm": 3.0,
+  "flex_casing_extra_mm": 4.0,
+  "flex_shafts": {
+   "HPC FDS13": {
+    "core_mm": 12.7,
+    "defl_deg_per_0p1nm_m": [
+     0.11,
+     0.2
+    ],
+    "min_bend_r_mm": 250.0,
+    "src": "twist-hardware.md FS2",
+    "torque_nm_range": [
+     23.0,
+     56.0
+    ]
+   },
+   "HPC FDS9": {
+    "core_mm": 9.52,
+    "defl_deg_per_0p1nm_m": [
+     0.3,
+     0.63
+    ],
+    "min_bend_r_mm": 200.0,
+    "src": "twist-hardware.md FS1",
+    "torque_nm_range": [
+     13.0,
+     28.0
+    ]
+   },
+   "McMaster 5/8 in": {
+    "core_mm": 15.9,
+    "defl_deg_per_0p1nm_m": null,
+    "min_bend_r_mm": 305.0,
+    "src": "twist-hardware.md FS4",
+    "torque_nm_range": [
+     17.9,
+     26.6
+    ]
+   }
+  },
+  "front_ml_mm": 9.0,
+  "gap_default_mm": 12.0,
+  "gap_max_tube_each_side_mm": 5.0,
+  "gap_min_mm": 6.0,
+  "helix_r_mm": 25.0,
+  "hpc_angle_factor": [
+   [
+    5.0,
+    1.25
+   ],
+   [
+    10.0,
+    1.0
+   ],
+   [
+    20.0,
+    0.75
+   ],
+   [
+    30.0,
+    0.45
+   ],
+   [
+    40.0,
+    0.3
+   ]
+  ],
+  "human_thorax_pelvis_each_way_deg": {
+   "S12_1p41_self": 7.2,
+   "S12_1p4_m_s": 7.65,
+   "S13_1p06": 3.0
+  },
+  "joint_radial_clearance_mm": 1.0,
+  "joints": {
+   "HPC JCS02/SS": {
+    "bore_mm": 8.0,
+    "length_mm": 58.0,
+    "max_angle_deg": null,
+    "od_mm": 16.0,
+    "peak_nm": null,
+    "rated_nm": 8.6,
+    "rating_basis": "at 10 deg, 100 rpm (lowest listed speed)",
+    "src": "hardware.md S35"
+   },
+   "Ruland US10": {
+    "bore_mm": 8.0,
+    "length_mm": 57.2,
+    "max_angle_deg": 45.0,
+    "od_mm": 15.7,
+    "peak_nm": 76.3,
+    "rated_nm": 15.3,
+    "rating_basis": "angle and speed basis not stated",
+    "src": "hardware.md S32/S33"
+   },
+   "Ruland US14": {
+    "bore_mm": 12.0,
+    "length_mm": 76.2,
+    "max_angle_deg": 45.0,
+    "od_mm": 22.1,
+    "peak_nm": 142.4,
+    "rated_nm": 28.2,
+    "rating_basis": "angle and speed basis not stated",
+    "src": "hardware.md S34"
+   }
+  },
+  "lead_estimate": {
+   "full_kn": 1.3,
+   "full_loss": 0.47,
+   "length_mm": 265.0,
+   "quarter_kn": 4.6,
+   "quarter_n_mm_per_n": 3.7
+  },
+  "middle_shaft_od_mm": 8.0,
+  "pivot_mu": 0.08,
+  "pivot_r_ball_mm": 9.0,
+  "radial_guide_mm": 0.0,
+  "retaining_ring_mm": 1.2,
+  "ring_keyed_factor": 0.667,
+  "round1_facet_clearance_deg": 1.0,
+  "slider_min_mm": 10.0,
+  "twist_torque_nm": 16.9,
+  "vivo_t12l1_alt_deg": 1.2,
+  "vivo_twist_deg": {
+   "L1/2": 1.3,
+   "L2/3": 1.4,
+   "L3/4": 1.7,
+   "L4/5": 1.7,
+   "L5/S1": 1.6,
+   "T10/11": 2.6,
+   "T11/12": 1.3,
+   "T12/L1": 0.5,
+   "T9/10": 2.7
+  }
+ },
+ "family_twist_stiffness": {
+  "B": {
+   "k_cable_12mm_nm_per_rad": [
+    200.229,
+    202.367,
+    212.69,
+    258.447,
+    304.367,
+    359.035,
+    375.978,
+    428.001,
+    411.308
+   ],
+   "k_joint_nm_per_rad": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "pivot_friction_nm": 2.774,
+   "preload_n": {
+    "back": 1052.946,
+    "front": 1600.0,
+    "side": 600.0
+   },
+   "ring_keyed_nm_per_rad": [
+    169.921,
+    154.858,
+    138.726,
+    145.461,
+    64.126,
+    54.296,
+    50.522,
+    63.644,
+    102.406
+   ],
+   "squeeze_n": 3852.946
+  },
+  "D_keyed": {
+   "k_cable_12mm_nm_per_rad": [
+    191.389,
+    193.479,
+    203.289,
+    246.633,
+    289.687,
+    341.857,
+    358.556,
+    409.182,
+    394.193
+   ],
+   "k_joint_nm_per_rad": [
+    80.69,
+    102.277,
+    108.535,
+    112.438,
+    38.188,
+    32.33,
+    31.833,
+    25.577,
+    36.187
+   ],
+   "pivot_friction_nm": 0.0,
+   "preload_n": {
+    "back": 995.946,
+    "front": 1500.0,
+    "side": 600.0
+   },
+   "ring_keyed_nm_per_rad": null,
+   "squeeze_n": 3695.946
+  },
+  "K": {
+   "k_cable_12mm_nm_per_rad": [
+    262.559,
+    261.11,
+    261.514,
+    238.349,
+    272.325,
+    302.746,
+    347.219,
+    425.467,
+    463.176
+   ],
+   "k_joint_nm_per_rad": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "pivot_friction_nm": 0.0,
+   "preload_n": {
+    "back": 1283.916,
+    "front": 2200.0,
+    "side": 600.0
+   },
+   "ring_keyed_nm_per_rad": null,
+   "squeeze_n": 4683.916
+  }
+ },
+ "generated_by": "experiments/dg-006-spine-column-r2/package/scripts/twist.py",
+ "inputs_used": {
+  "B": {
+   "ring": "column.json ring k_forward, k_side",
+   "variant": "B matched"
+  },
+  "D_keyed": {
+   "k_joint": [
+    "computed G J / t (95A, scale 0.8, t 5.9)",
+    "computed G J / t (95A, scale 1.0, t 12.5)",
+    "computed G J / t (95A, scale 1.0, t 12.9)",
+    "computed G J / t (95A, scale 1.0, t 13.5)",
+    "computed G J / t (95A, scale 0.8, t 12.7)",
+    "computed G J / t (90A, scale 0.8, t 12.3)",
+    "computed G J / t (80A, scale 0.8, t 16.5)",
+    "computed G J / t (90A, scale 0.6, t 14.5)",
+    "computed G J / t (80A, scale 0.6, t 11.2)"
+   ],
+   "variant": "D matched, free-slip faces, least squash"
+  },
+  "K": {
+   "variant": "K crown (round 1 K2b, insert 2 mm forward)"
+  }
+ },
+ "level_geometry": {
+  "L1/2": {
+   "disc_t_mm": 6.7,
+   "facet_r_mm": 26.934,
+   "pitch_mm": 33.6,
+   "tip_lever_mm": 51.301,
+   "tip_skin_depth_mm": 12.9
+  },
+  "L2/3": {
+   "disc_t_mm": 6.3,
+   "facet_r_mm": 35.184,
+   "pitch_mm": 35.7,
+   "tip_lever_mm": 59.001,
+   "tip_skin_depth_mm": 5.6
+  },
+  "L3/4": {
+   "disc_t_mm": 6.5,
+   "facet_r_mm": 38.07,
+   "pitch_mm": 35.0,
+   "tip_lever_mm": 61.71,
+   "tip_skin_depth_mm": 5.2
+  },
+  "L4/5": {
+   "disc_t_mm": 8.5,
+   "facet_r_mm": 39.914,
+   "pitch_mm": 37.1,
+   "tip_lever_mm": 59.2,
+   "tip_skin_depth_mm": 10.8
+  },
+  "L5/S1": {
+   "disc_t_mm": 11.2,
+   "facet_r_mm": 38.284,
+   "pitch_mm": null,
+   "tip_lever_mm": 58.4,
+   "tip_skin_depth_mm": 15.4
+  },
+  "T10/11": {
+   "disc_t_mm": 6.5,
+   "facet_r_mm": 27.86,
+   "pitch_mm": 29.1,
+   "tip_lever_mm": 52.305,
+   "tip_skin_depth_mm": 7.4
+  },
+  "T11/12": {
+   "disc_t_mm": 6.9,
+   "facet_r_mm": 28.668,
+   "pitch_mm": 30.8,
+   "tip_lever_mm": 49.806,
+   "tip_skin_depth_mm": 10.7
+  },
+  "T12/L1": {
+   "disc_t_mm": 7.5,
+   "facet_r_mm": 29.777,
+   "pitch_mm": 34.6,
+   "tip_lever_mm": 50.005,
+   "tip_skin_depth_mm": 10.9
+  },
+  "T9/10": {
+   "disc_t_mm": 5.9,
+   "facet_r_mm": 28.961,
+   "pitch_mm": 27.5,
+   "tip_lever_mm": 48.702,
+   "tip_skin_depth_mm": 10.3
+  }
+ },
+ "options": {
+  "base_yaw": {
+   "bearing": "McMaster 2010N12 face-mount crossed-roller 20 x 70 x 12, 8.2 kN (hardware.md S45); moment rating unsourced",
+   "driven_levels": [],
+   "input_at": "pelvis (yaw bearing under the sacral plate)",
+   "likeness": {
+    "base_joint_deg": 14.8,
+    "base_joint_ratio_to_l5s1_vivo": 9.25,
+    "base_step_mm": 15.085,
+    "error_vector_convention": "one entry per joint that twists: the nine levels T9/10..L5/S1 (driven twist minus in vivo) plus, when the option adds one, the base joint under the sacral plate (driven twist minus 0, its in-vivo value); rms_error_deg and max_error_deg are over this vector (review 2 finding 1); the *_levels_only_deg keys are the round-2 nine-level numbers",
+    "error_vector_deg": {
+     "L1/2": -1.3,
+     "L2/3": -1.4,
+     "L3/4": -1.7,
+     "L4/5": -1.7,
+     "L5/S1": -1.6,
+     "T10/11": -2.6,
+     "T11/12": -1.3,
+     "T12/L1": -0.5,
+     "T9/10": -2.7,
+     "base joint": 14.8
+    },
+    "largest_level": "base joint",
+    "largest_level_deg": 14.8,
+    "largest_ratio_to_vivo": 9.25,
+    "largest_step": {
+     "level": "sacral plate / pelvis (base joint)",
+     "mm": 15.085,
+     "ratio": 9.25,
+     "tip_skin_depth_mm": 15.4,
+     "vivo_mm": 1.631
+    },
+    "max_error_deg": 14.8,
+    "max_error_levels_only_deg": 2.7,
+    "per_level_deg": {
+     "L1/2": 0.0,
+     "L2/3": 0.0,
+     "L3/4": 0.0,
+     "L4/5": 0.0,
+     "L5/S1": 0.0,
+     "T10/11": 0.0,
+     "T11/12": 0.0,
+     "T12/L1": 0.0,
+     "T9/10": 0.0
+    },
+    "rib10_deg": 0.0,
+    "rib10_vivo_deg": 2.7,
+    "rms_error_deg": 4.97,
+    "rms_error_levels_only_deg": 1.763,
+    "step_mm": {
+     "L1/2": 0.0,
+     "L2/3": 0.0,
+     "L3/4": 0.0,
+     "L4/5": 0.0,
+     "L5/S1": 0.0,
+     "T10/11": 0.0,
+     "T11/12": 0.0,
+     "T12/L1": 0.0,
+     "T9/10": 0.0
+    },
+    "step_vivo_mm": {
+     "L1/2": 1.164,
+     "L2/3": 1.442,
+     "L3/4": 1.831,
+     "L4/5": 1.757,
+     "L5/S1": 1.631,
+     "T10/11": 2.374,
+     "T11/12": 1.13,
+     "T12/L1": 0.436,
+     "T9/10": 2.295
+    },
+    "total_driven_deg": 14.8
+   },
+   "loads_on_bearing": {
+    "axial_n_weight": 287.58,
+    "bend_nm": 142.7,
+    "note": "the tendons close inside the column and its drive module, so the bearing carries the body's moments, not the squeeze",
+    "side_nm": 65.6,
+    "twist_nm": 16.9
+   },
+   "service": {
+    "cables_off": 0,
+    "note": "[design] 6 bearing bolts, 1 sheaf connector, 1 drive cable; column and drive module lift off together",
+    "parts_off": 8
+   },
+   "undriven_slop_each_way_deg": {
+    "closed_0p1mm": 1.615
+   },
+   "walking": {
+    "covers_median": true,
+    "covers_p95": true,
+    "driven_each_way_deg": 14.8,
+    "gait_median_deg": [
+     7.49,
+     8.01
+    ],
+    "gait_p95_deg": [
+     12.68,
+     13.87
+    ],
+    "gap_to_p95_deg": [
+     -2.12,
+     -0.93
+    ],
+    "human_thorax_pelvis_each_way_deg": {
+     "S12_1p41_self": 7.2,
+     "S12_1p4_m_s": 7.65,
+     "S13_1p06": 3.0
+    }
+   }
+  },
+  "cardan_junction": {
+   "cardan": {
+    "backlash_pct_of_each_way_range": [
+     14.141,
+     22.727
+    ],
+    "backlash_pct_of_full_range": [
+     7.071,
+     11.364
+    ],
+    "backlash_total_deg": [
+     0.933,
+     1.5
+    ],
+    "driven_levels": [
+     "T9/10",
+     "T10/11",
+     "T11/12"
+    ],
+    "end_vertebra_axis": [
+     "T11/12",
+     "T12/L1"
+    ],
+    "joint_levels": [
+     "T9/10",
+     "T11/12"
+    ],
+    "joints": {
+     "HPC JCS02/SS": {
+      "canal": [
+       {
+        "body_wall_after_opening_mm": 3.8,
+        "body_wall_canal_to_14mm_centre_bore_mm": 6.4,
+        "canal_projected_inscribed_mm": 12.8,
+        "lamina_after_opening_mm": 3.0,
+        "lamina_mm": 5.6,
+        "needed_mm": 18.0,
+        "opening_mm": 5.2,
+        "vertebra": "T9"
+       },
+       {
+        "body_wall_after_opening_mm": 3.95,
+        "body_wall_canal_to_14mm_centre_bore_mm": 6.6,
+        "canal_projected_inscribed_mm": 12.7,
+        "lamina_after_opening_mm": 1.6,
+        "lamina_mm": 4.25,
+        "needed_mm": 18.0,
+        "opening_mm": 5.3,
+        "vertebra": "T10"
+       },
+       {
+        "body_wall_after_opening_mm": 3.8,
+        "body_wall_canal_to_14mm_centre_bore_mm": 6.4,
+        "canal_projected_inscribed_mm": 12.8,
+        "lamina_after_opening_mm": 3.3,
+        "lamina_mm": 5.9,
+        "needed_mm": 18.0,
+        "opening_mm": 5.2,
+        "vertebra": "T11"
+       },
+       {
+        "body_wall_after_opening_mm": 2.7,
+        "body_wall_canal_to_14mm_centre_bore_mm": 5.4,
+        "canal_projected_inscribed_mm": 12.6,
+        "lamina_after_opening_mm": 4.1,
+        "lamina_mm": 6.8,
+        "needed_mm": 18.0,
+        "opening_mm": 5.4,
+        "vertebra": "T12"
+       }
+      ],
+      "fits_length": false,
+      "hpc_factor_at_angle": 1.122,
+      "largest_opening_mm": 5.4,
+      "length_mm": 58.0,
+      "od_mm": 16.0,
+      "peak_nm": null,
+      "rated_at_angle_nm": 9.646,
+      "rated_at_angle_over_drive_torque": {
+       "B": 0.367,
+       "D_keyed": 0.353,
+       "K": 0.378
+      },
+      "rated_nm": 8.6,
+      "rated_over_16p9": 0.571,
+      "rating_basis": "at 10 deg, 100 rpm (lowest listed speed)",
+      "spacing_available_mm": [
+       56.608
+      ],
+      "spacing_needed_mm": 68.0,
+      "src": "hardware.md S35"
+     },
+     "Ruland US10": {
+      "canal": [
+       {
+        "body_wall_after_opening_mm": 3.95,
+        "body_wall_canal_to_14mm_centre_bore_mm": 6.4,
+        "canal_projected_inscribed_mm": 12.8,
+        "lamina_after_opening_mm": 3.15,
+        "lamina_mm": 5.6,
+        "needed_mm": 17.7,
+        "opening_mm": 4.9,
+        "vertebra": "T9"
+       },
+       {
+        "body_wall_after_opening_mm": 4.1,
+        "body_wall_canal_to_14mm_centre_bore_mm": 6.6,
+        "canal_projected_inscribed_mm": 12.7,
+        "lamina_after_opening_mm": 1.75,
+        "lamina_mm": 4.25,
+        "needed_mm": 17.7,
+        "opening_mm": 5.0,
+        "vertebra": "T10"
+       },
+       {
+        "body_wall_after_opening_mm": 3.95,
+        "body_wall_canal_to_14mm_centre_bore_mm": 6.4,
+        "canal_projected_inscribed_mm": 12.8,
+        "lamina_after_opening_mm": 3.45,
+        "lamina_mm": 5.9,
+        "needed_mm": 17.7,
+        "opening_mm": 4.9,
+        "vertebra": "T11"
+       },
+       {
+        "body_wall_after_opening_mm": 2.85,
+        "body_wall_canal_to_14mm_centre_bore_mm": 5.4,
+        "canal_projected_inscribed_mm": 12.6,
+        "lamina_after_opening_mm": 4.25,
+        "lamina_mm": 6.8,
+        "needed_mm": 17.7,
+        "opening_mm": 5.1,
+        "vertebra": "T12"
+       }
+      ],
+      "fits_length": false,
+      "hpc_factor_at_angle": 1.122,
+      "largest_opening_mm": 5.1,
+      "length_mm": 57.2,
+      "od_mm": 15.7,
+      "peak_nm": 76.3,
+      "rated_at_angle_nm": 17.161,
+      "rated_at_angle_over_drive_torque": {
+       "B": 0.654,
+       "D_keyed": 0.629,
+       "K": 0.672
+      },
+      "rated_nm": 15.3,
+      "rated_over_16p9": 1.015,
+      "rating_basis": "angle and speed basis not stated",
+      "spacing_available_mm": [
+       56.608
+      ],
+      "spacing_needed_mm": 67.2,
+      "src": "hardware.md S32/S33"
+     },
+     "Ruland US14": {
+      "canal": [
+       {
+        "body_wall_after_opening_mm": 0.75,
+        "body_wall_canal_to_14mm_centre_bore_mm": 6.4,
+        "canal_projected_inscribed_mm": 12.8,
+        "lamina_after_opening_mm": -0.05,
+        "lamina_mm": 5.6,
+        "needed_mm": 24.1,
+        "opening_mm": 11.3,
+        "vertebra": "T9"
+       },
+       {
+        "body_wall_after_opening_mm": 0.9,
+        "body_wall_canal_to_14mm_centre_bore_mm": 6.6,
+        "canal_projected_inscribed_mm": 12.7,
+        "lamina_after_opening_mm": -1.45,
+        "lamina_mm": 4.25,
+        "needed_mm": 24.1,
+        "opening_mm": 11.4,
+        "vertebra": "T10"
+       },
+       {
+        "body_wall_after_opening_mm": 0.75,
+        "body_wall_canal_to_14mm_centre_bore_mm": 6.4,
+        "canal_projected_inscribed_mm": 12.8,
+        "lamina_after_opening_mm": 0.25,
+        "lamina_mm": 5.9,
+        "needed_mm": 24.1,
+        "opening_mm": 11.3,
+        "vertebra": "T11"
+       },
+       {
+        "body_wall_after_opening_mm": -0.35,
+        "body_wall_canal_to_14mm_centre_bore_mm": 5.4,
+        "canal_projected_inscribed_mm": 12.6,
+        "lamina_after_opening_mm": 1.05,
+        "lamina_mm": 6.8,
+        "needed_mm": 24.1,
+        "opening_mm": 11.5,
+        "vertebra": "T12"
+       }
+      ],
+      "fits_length": false,
+      "hpc_factor_at_angle": 1.122,
+      "largest_opening_mm": 11.5,
+      "length_mm": 76.2,
+      "od_mm": 22.1,
+      "peak_nm": 142.4,
+      "rated_at_angle_nm": 31.631,
+      "rated_at_angle_over_drive_torque": {
+       "B": 1.205,
+       "D_keyed": 1.159,
+       "K": 1.239
+      },
+      "rated_nm": 28.2,
+      "rated_over_16p9": 1.872,
+      "rating_basis": "angle and speed basis not stated",
+      "spacing_available_mm": [
+       56.608
+      ],
+      "spacing_needed_mm": 86.2,
+      "src": "hardware.md S34"
+     }
+    },
+    "kinematics": {
+     "full back": {
+      "bend_induced_twist_deg": 0.048,
+      "canal_deviation_mm": [
+       0.035,
+       0.042
+      ],
+      "joint_angles_deg": [
+       1.093,
+       0.369
+      ],
+      "segment_lengths_mm": [
+       55.139
+      ],
+      "slider_change_mm": [
+       -1.47
+      ],
+      "transmission_error_over_range_deg": 0.001
+     },
+     "full back + side": {
+      "bend_induced_twist_deg": 0.188,
+      "canal_deviation_mm": [
+       0.24,
+       0.244
+      ],
+      "joint_angles_deg": [
+       3.036,
+       3.066
+      ],
+      "segment_lengths_mm": [
+       55.118
+      ],
+      "slider_change_mm": [
+       -1.49
+      ],
+      "transmission_error_over_range_deg": 0.003
+     },
+     "full back + side + twist": {
+      "bend_induced_twist_deg": null,
+      "canal_deviation_mm": [
+       0.631,
+       0.403
+      ],
+      "joint_angles_deg": [
+       1.168,
+       5.509
+      ],
+      "segment_lengths_mm": [
+       55.131
+      ],
+      "slider_change_mm": [
+       -1.477
+      ],
+      "transmission_error_over_range_deg": null
+     },
+     "full forward": {
+      "bend_induced_twist_deg": -0.073,
+      "canal_deviation_mm": [
+       0.478,
+       0.475
+      ],
+      "joint_angles_deg": [
+       6.133,
+       5.267
+      ],
+      "segment_lengths_mm": [
+       58.795
+      ],
+      "slider_change_mm": [
+       2.187
+      ],
+      "transmission_error_over_range_deg": 0.01
+     },
+     "full forward + side": {
+      "bend_induced_twist_deg": 0.013,
+      "canal_deviation_mm": [
+       0.542,
+       0.537
+      ],
+      "joint_angles_deg": [
+       6.74,
+       6.109
+      ],
+      "segment_lengths_mm": [
+       58.775
+      ],
+      "slider_change_mm": [
+       2.167
+      ],
+      "transmission_error_over_range_deg": 0.012
+     },
+     "full forward + side + twist": {
+      "bend_induced_twist_deg": null,
+      "canal_deviation_mm": [
+       0.818,
+       0.652
+      ],
+      "joint_angles_deg": [
+       6.183,
+       7.567
+      ],
+      "segment_lengths_mm": [
+       58.785
+      ],
+      "slider_change_mm": [
+       2.176
+      ],
+      "transmission_error_over_range_deg": null
+     },
+     "full side": {
+      "bend_induced_twist_deg": 0.117,
+      "canal_deviation_mm": [
+       0.306,
+       0.306
+      ],
+      "joint_angles_deg": [
+       4.18,
+       3.609
+      ],
+      "segment_lengths_mm": [
+       56.588
+      ],
+      "slider_change_mm": [
+       -0.02
+      ],
+      "transmission_error_over_range_deg": 0.008
+     },
+     "neutral": {
+      "bend_induced_twist_deg": 0.0,
+      "canal_deviation_mm": [
+       0.183,
+       0.183
+      ],
+      "joint_angles_deg": [
+       3.088,
+       1.904
+      ],
+      "segment_lengths_mm": [
+       56.608
+      ],
+      "slider_change_mm": [
+       0.0
+      ],
+      "transmission_error_over_range_deg": 0.006
+     }
+    },
+    "largest_angle_pose": "full forward + side + twist",
+    "largest_bend_induced_twist_deg": 0.188,
+    "largest_canal_deviation_mm": 0.818,
+    "largest_joint_angle_deg": 7.567,
+    "largest_transmission_error_deg": 0.012,
+    "range_each_way_deg": 6.6,
+    "slider_stroke_mm": 3.677,
+    "slider_travel_mm": [
+     -1.49,
+     2.187
+    ]
+   },
+   "driven_levels": [
+    "T9/10",
+    "T10/11",
+    "T11/12"
+   ],
+   "families": {
+    "B": {
+     "drive_torque_full_twist_plus_load_nm": 26.257,
+     "facet_gap_mm": [
+      1.365,
+      1.264,
+      0.65
+     ],
+     "facet_r_mm": [
+      28.961,
+      27.86,
+      28.668
+     ],
+     "free_cable_mm": [
+      17.2,
+      16.74,
+      8.797
+     ],
+     "friction_band_over_level_range": [
+      0.421,
+      0.421,
+      0.421
+     ],
+     "friction_band_per_level_deg": [
+      1.138,
+      1.096,
+      0.548
+     ],
+     "gap_max_mm": [
+      17.2,
+      18.3,
+      19.95
+     ],
+     "gaps_inside_window": true,
+     "k_joint_share": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "k_level_nm_per_deg": [
+      2.438,
+      2.532,
+      5.064
+     ],
+     "levels": [
+      "T9/10",
+      "T10/11",
+      "T11/12"
+     ],
+     "pivot_friction_nm_per_level": 2.774,
+     "ring_keyed_bracket": {
+      "largest_share_error_half_range": 0.331,
+      "torque_to_full_twist_nm": 14.59
+     },
+     "sensitivity": {
+      "preload_x0.5": {
+       "half_range_twist_deg": [
+        1.35,
+        1.3,
+        0.65
+       ],
+       "largest_share_error": 0.0,
+       "torque_to_full_twist_nm": 3.291
+      },
+      "preload_x2": {
+       "half_range_twist_deg": [
+        1.35,
+        1.3,
+        0.65
+       ],
+       "largest_share_error": 0.0,
+       "torque_to_full_twist_nm": 13.166
+      }
+     },
+     "torque_dead_band_at_reversal_nm": 5.548,
+     "torque_to_full_twist_nm": 6.583,
+     "uniform_12mm": {
+      "half_range_twist_deg": [
+       1.126,
+       1.114,
+       1.06
+      ],
+      "largest_share_error": 0.631,
+      "torque_to_full_twist_nm": 9.436
+     }
+    },
+    "D_keyed": {
+     "drive_torque_full_twist_plus_load_nm": 27.298,
+     "facet_gap_mm": [
+      1.365,
+      1.264,
+      0.65
+     ],
+     "facet_r_mm": [
+      28.961,
+      27.86,
+      28.668
+     ],
+     "free_cable_mm": [
+      16.408,
+      18.3,
+      6.975
+     ],
+     "friction_band_over_level_range": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "friction_band_per_level_deg": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gap_max_mm": [
+      17.2,
+      18.3,
+      19.95
+     ],
+     "gaps_inside_window": true,
+     "k_joint_share": [
+      0.366,
+      0.446,
+      0.237
+     ],
+     "k_level_nm_per_deg": [
+      3.851,
+      3.999,
+      7.999
+     ],
+     "levels": [
+      "T9/10",
+      "T10/11",
+      "T11/12"
+     ],
+     "pivot_friction_nm_per_level": 0.0,
+     "sensitivity": {
+      "preload_x0.5": {
+       "half_range_twist_deg": [
+        1.352,
+        1.229,
+        0.719
+       ],
+       "largest_share_error": 0.106,
+       "torque_to_full_twist_nm": 7.52
+      },
+      "preload_x2": {
+       "half_range_twist_deg": [
+        1.342,
+        1.359,
+        0.599
+       ],
+       "largest_share_error": 0.079,
+       "torque_to_full_twist_nm": 18.334
+      }
+     },
+     "torque_dead_band_at_reversal_nm": 0.0,
+     "torque_to_full_twist_nm": 10.398,
+     "uniform_12mm": {
+      "half_range_twist_deg": [
+       1.182,
+       1.087,
+       1.031
+      ],
+      "largest_share_error": 0.586,
+      "torque_to_full_twist_nm": 13.421
+     }
+    },
+    "K": {
+     "drive_torque_full_twist_plus_load_nm": 25.532,
+     "facet_gap_mm": [
+      1.365,
+      1.264,
+      0.65
+     ],
+     "facet_r_mm": [
+      28.961,
+      27.86,
+      28.668
+     ],
+     "free_cable_mm": [
+      17.2,
+      16.472,
+      8.249
+     ],
+     "friction_band_over_level_range": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "friction_band_per_level_deg": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gap_max_mm": [
+      17.2,
+      18.3,
+      19.95
+     ],
+     "gaps_inside_window": true,
+     "k_joint_share": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "k_level_nm_per_deg": [
+      3.197,
+      3.32,
+      6.64
+     ],
+     "levels": [
+      "T9/10",
+      "T10/11",
+      "T11/12"
+     ],
+     "pivot_friction_nm_per_level": 0.0,
+     "sensitivity": {
+      "preload_x0.5": {
+       "half_range_twist_deg": [
+        1.35,
+        1.3,
+        0.65
+       ],
+       "largest_share_error": 0.0,
+       "torque_to_full_twist_nm": 4.316
+      },
+      "preload_x2": {
+       "half_range_twist_deg": [
+        1.35,
+        1.3,
+        0.65
+       ],
+       "largest_share_error": 0.0,
+       "torque_to_full_twist_nm": 17.264
+      }
+     },
+     "torque_dead_band_at_reversal_nm": 0.0,
+     "torque_to_full_twist_nm": 8.632,
+     "uniform_12mm": {
+      "half_range_twist_deg": [
+       1.097,
+       1.103,
+       1.101
+      ],
+      "largest_share_error": 0.694,
+      "torque_to_full_twist_nm": 12.373
+     }
+    }
+   },
+   "input_at": "block (round 1); T12/L1 variant ends in L1",
+   "likeness": {
+    "error_vector_convention": "one entry per joint that twists: the nine levels T9/10..L5/S1 (driven twist minus in vivo) plus, when the option adds one, the base joint under the sacral plate (driven twist minus 0, its in-vivo value); rms_error_deg and max_error_deg are over this vector (review 2 finding 1); the *_levels_only_deg keys are the round-2 nine-level numbers",
+    "error_vector_deg": {
+     "L1/2": -1.3,
+     "L2/3": -1.4,
+     "L3/4": -1.7,
+     "L4/5": -1.7,
+     "L5/S1": -1.6,
+     "T10/11": 0.0,
+     "T11/12": 0.0,
+     "T12/L1": -0.5,
+     "T9/10": 0.0
+    },
+    "largest_level": "T9/10",
+    "largest_level_deg": 2.7,
+    "largest_ratio_to_vivo": 1.0,
+    "largest_step": {
+     "level": "T10/11",
+     "mm": 2.374,
+     "ratio": 1.0,
+     "tip_skin_depth_mm": 7.4,
+     "vivo_mm": 2.374
+    },
+    "max_error_deg": 1.7,
+    "max_error_levels_only_deg": 1.7,
+    "per_level_deg": {
+     "L1/2": 0.0,
+     "L2/3": 0.0,
+     "L3/4": 0.0,
+     "L4/5": 0.0,
+     "L5/S1": 0.0,
+     "T10/11": 2.6,
+     "T11/12": 1.3,
+     "T12/L1": 0.0,
+     "T9/10": 2.7
+    },
+    "rib10_deg": 2.7,
+    "rib10_vivo_deg": 2.7,
+    "rms_error_deg": 1.166,
+    "rms_error_levels_only_deg": 1.166,
+    "step_mm": {
+     "L1/2": 0.0,
+     "L2/3": 0.0,
+     "L3/4": 0.0,
+     "L4/5": 0.0,
+     "L5/S1": 0.0,
+     "T10/11": 2.374,
+     "T11/12": 1.13,
+     "T12/L1": 0.0,
+     "T9/10": 2.295
+    },
+    "step_vivo_mm": {
+     "L1/2": 1.164,
+     "L2/3": 1.442,
+     "L3/4": 1.831,
+     "L4/5": 1.757,
+     "L5/S1": 1.631,
+     "T10/11": 2.374,
+     "T11/12": 1.13,
+     "T12/L1": 0.436,
+     "T9/10": 2.295
+    },
+    "total_driven_deg": 6.6
+   },
+   "service": {
+    "cables_off": 0,
+    "note": "[design] 2 joints, middle shaft with slider, 1 block clamp; spline end slides out of T12 (round 1)",
+    "parts_off": 4
+   },
+   "undriven_slop_each_way_deg": {
+    "closed_0p1mm": 1.012,
+    "round1_1deg": 6.0
+   },
+   "walking": {
+    "covers_median": false,
+    "covers_p95": false,
+    "driven_each_way_deg": 6.6,
+    "gait_median_deg": [
+     7.49,
+     8.01
+    ],
+    "gait_p95_deg": [
+     12.68,
+     13.87
+    ],
+    "gap_to_p95_deg": [
+     6.08,
+     7.27
+    ],
+    "human_thorax_pelvis_each_way_deg": {
+     "S12_1p41_self": 7.2,
+     "S12_1p4_m_s": 7.65,
+     "S13_1p06": 3.0
+    }
+   }
+  },
+  "cardan_junction_t12l1": {
+   "cardan": {
+    "backlash_pct_of_each_way_range": [
+     13.146,
+     21.127
+    ],
+    "backlash_pct_of_full_range": [
+     6.573,
+     10.563
+    ],
+    "backlash_total_deg": [
+     0.933,
+     1.5
+    ],
+    "driven_levels": [
+     "T9/10",
+     "T10/11",
+     "T11/12",
+     "T12/L1"
+    ],
+    "end_vertebra_axis": [
+     "T12/L1",
+     "L1/2"
+    ],
+    "joint_levels": [
+     "T9/10",
+     "T12/L1"
+    ],
+    "joints": {
+     "HPC JCS02/SS": {
+      "canal": [
+       {
+        "body_wall_after_opening_mm": 3.8,
+        "body_wall_canal_to_14mm_centre_bore_mm": 6.4,
+        "canal_projected_inscribed_mm": 12.8,
+        "lamina_after_opening_mm": 3.0,
+        "lamina_mm": 5.6,
+        "needed_mm": 18.0,
+        "opening_mm": 5.2,
+        "vertebra": "T9"
+       },
+       {
+        "body_wall_after_opening_mm": 3.95,
+        "body_wall_canal_to_14mm_centre_bore_mm": 6.6,
+        "canal_projected_inscribed_mm": 12.7,
+        "lamina_after_opening_mm": 1.6,
+        "lamina_mm": 4.25,
+        "needed_mm": 18.0,
+        "opening_mm": 5.3,
+        "vertebra": "T10"
+       },
+       {
+        "body_wall_after_opening_mm": 3.8,
+        "body_wall_canal_to_14mm_centre_bore_mm": 6.4,
+        "canal_projected_inscribed_mm": 12.8,
+        "lamina_after_opening_mm": 3.3,
+        "lamina_mm": 5.9,
+        "needed_mm": 18.0,
+        "opening_mm": 5.2,
+        "vertebra": "T11"
+       },
+       {
+        "body_wall_after_opening_mm": 2.7,
+        "body_wall_canal_to_14mm_centre_bore_mm": 5.4,
+        "canal_projected_inscribed_mm": 12.6,
+        "lamina_after_opening_mm": 4.1,
+        "lamina_mm": 6.8,
+        "needed_mm": 18.0,
+        "opening_mm": 5.4,
+        "vertebra": "T12"
+       },
+       {
+        "body_wall_after_opening_mm": 1.75,
+        "body_wall_canal_to_14mm_centre_bore_mm": 4.9,
+        "canal_projected_inscribed_mm": 11.7,
+        "lamina_after_opening_mm": 3.8,
+        "lamina_mm": 6.95,
+        "needed_mm": 18.0,
+        "opening_mm": 6.3,
+        "vertebra": "L1"
+       }
+      ],
+      "fits_length": true,
+      "hpc_factor_at_angle": 1.033,
+      "largest_opening_mm": 6.3,
+      "length_mm": 58.0,
+      "od_mm": 16.0,
+      "peak_nm": null,
+      "rated_at_angle_nm": 8.88,
+      "rated_at_angle_over_drive_torque": {
+       "B": 0.338,
+       "D_keyed": 0.325,
+       "K": 0.348
+      },
+      "rated_nm": 8.6,
+      "rated_over_16p9": 0.525,
+      "rating_basis": "at 10 deg, 100 rpm (lowest listed speed)",
+      "spacing_available_mm": [
+       88.093
+      ],
+      "spacing_needed_mm": 68.0,
+      "src": "hardware.md S35"
+     },
+     "Ruland US10": {
+      "canal": [
+       {
+        "body_wall_after_opening_mm": 3.95,
+        "body_wall_canal_to_14mm_centre_bore_mm": 6.4,
+        "canal_projected_inscribed_mm": 12.8,
+        "lamina_after_opening_mm": 3.15,
+        "lamina_mm": 5.6,
+        "needed_mm": 17.7,
+        "opening_mm": 4.9,
+        "vertebra": "T9"
+       },
+       {
+        "body_wall_after_opening_mm": 4.1,
+        "body_wall_canal_to_14mm_centre_bore_mm": 6.6,
+        "canal_projected_inscribed_mm": 12.7,
+        "lamina_after_opening_mm": 1.75,
+        "lamina_mm": 4.25,
+        "needed_mm": 17.7,
+        "opening_mm": 5.0,
+        "vertebra": "T10"
+       },
+       {
+        "body_wall_after_opening_mm": 3.95,
+        "body_wall_canal_to_14mm_centre_bore_mm": 6.4,
+        "canal_projected_inscribed_mm": 12.8,
+        "lamina_after_opening_mm": 3.45,
+        "lamina_mm": 5.9,
+        "needed_mm": 17.7,
+        "opening_mm": 4.9,
+        "vertebra": "T11"
+       },
+       {
+        "body_wall_after_opening_mm": 2.85,
+        "body_wall_canal_to_14mm_centre_bore_mm": 5.4,
+        "canal_projected_inscribed_mm": 12.6,
+        "lamina_after_opening_mm": 4.25,
+        "lamina_mm": 6.8,
+        "needed_mm": 17.7,
+        "opening_mm": 5.1,
+        "vertebra": "T12"
+       },
+       {
+        "body_wall_after_opening_mm": 1.9,
+        "body_wall_canal_to_14mm_centre_bore_mm": 4.9,
+        "canal_projected_inscribed_mm": 11.7,
+        "lamina_after_opening_mm": 3.95,
+        "lamina_mm": 6.95,
+        "needed_mm": 17.7,
+        "opening_mm": 6.0,
+        "vertebra": "L1"
+       }
+      ],
+      "fits_length": true,
+      "hpc_factor_at_angle": 1.033,
+      "largest_opening_mm": 6.0,
+      "length_mm": 57.2,
+      "od_mm": 15.7,
+      "peak_nm": 76.3,
+      "rated_at_angle_nm": 15.797,
+      "rated_at_angle_over_drive_torque": {
+       "B": 0.602,
+       "D_keyed": 0.579,
+       "K": 0.619
+      },
+      "rated_nm": 15.3,
+      "rated_over_16p9": 0.935,
+      "rating_basis": "angle and speed basis not stated",
+      "spacing_available_mm": [
+       88.093
+      ],
+      "spacing_needed_mm": 67.2,
+      "src": "hardware.md S32/S33"
+     },
+     "Ruland US14": {
+      "canal": [
+       {
+        "body_wall_after_opening_mm": 0.75,
+        "body_wall_canal_to_14mm_centre_bore_mm": 6.4,
+        "canal_projected_inscribed_mm": 12.8,
+        "lamina_after_opening_mm": -0.05,
+        "lamina_mm": 5.6,
+        "needed_mm": 24.1,
+        "opening_mm": 11.3,
+        "vertebra": "T9"
+       },
+       {
+        "body_wall_after_opening_mm": 0.9,
+        "body_wall_canal_to_14mm_centre_bore_mm": 6.6,
+        "canal_projected_inscribed_mm": 12.7,
+        "lamina_after_opening_mm": -1.45,
+        "lamina_mm": 4.25,
+        "needed_mm": 24.1,
+        "opening_mm": 11.4,
+        "vertebra": "T10"
+       },
+       {
+        "body_wall_after_opening_mm": 0.75,
+        "body_wall_canal_to_14mm_centre_bore_mm": 6.4,
+        "canal_projected_inscribed_mm": 12.8,
+        "lamina_after_opening_mm": 0.25,
+        "lamina_mm": 5.9,
+        "needed_mm": 24.1,
+        "opening_mm": 11.3,
+        "vertebra": "T11"
+       },
+       {
+        "body_wall_after_opening_mm": -0.35,
+        "body_wall_canal_to_14mm_centre_bore_mm": 5.4,
+        "canal_projected_inscribed_mm": 12.6,
+        "lamina_after_opening_mm": 1.05,
+        "lamina_mm": 6.8,
+        "needed_mm": 24.1,
+        "opening_mm": 11.5,
+        "vertebra": "T12"
+       },
+       {
+        "body_wall_after_opening_mm": -1.3,
+        "body_wall_canal_to_14mm_centre_bore_mm": 4.9,
+        "canal_projected_inscribed_mm": 11.7,
+        "lamina_after_opening_mm": 0.75,
+        "lamina_mm": 6.95,
+        "needed_mm": 24.1,
+        "opening_mm": 12.4,
+        "vertebra": "L1"
+       }
+      ],
+      "fits_length": true,
+      "hpc_factor_at_angle": 1.033,
+      "largest_opening_mm": 12.4,
+      "length_mm": 76.2,
+      "od_mm": 22.1,
+      "peak_nm": 142.4,
+      "rated_at_angle_nm": 29.117,
+      "rated_at_angle_over_drive_torque": {
+       "B": 1.109,
+       "D_keyed": 1.067,
+       "K": 1.14
+      },
+      "rated_nm": 28.2,
+      "rated_over_16p9": 1.723,
+      "rating_basis": "angle and speed basis not stated",
+      "spacing_available_mm": [
+       88.093
+      ],
+      "spacing_needed_mm": 86.2,
+      "src": "hardware.md S34"
+     }
+    },
+    "kinematics": {
+     "full back": {
+      "bend_induced_twist_deg": 0.049,
+      "canal_deviation_mm": [
+       0.027,
+       0.065,
+       0.046
+      ],
+      "joint_angles_deg": [
+       0.974,
+       7.962
+      ],
+      "segment_lengths_mm": [
+       86.104
+      ],
+      "slider_change_mm": [
+       -1.99
+      ],
+      "transmission_error_over_range_deg": 0.068
+     },
+     "full back + side": {
+      "bend_induced_twist_deg": 0.256,
+      "canal_deviation_mm": [
+       0.493,
+       1.031,
+       0.521
+      ],
+      "joint_angles_deg": [
+       4.057,
+       8.653
+      ],
+      "segment_lengths_mm": [
+       86.047
+      ],
+      "slider_change_mm": [
+       -2.046
+      ],
+      "transmission_error_over_range_deg": 0.079
+     },
+     "full back + side + twist": {
+      "bend_induced_twist_deg": null,
+      "canal_deviation_mm": [
+       1.061,
+       1.742,
+       0.807
+      ],
+      "joint_angles_deg": [
+       2.482,
+       9.35
+      ],
+      "segment_lengths_mm": [
+       86.006
+      ],
+      "slider_change_mm": [
+       -2.087
+      ],
+      "transmission_error_over_range_deg": null
+     },
+     "full forward": {
+      "bend_induced_twist_deg": -0.073,
+      "canal_deviation_mm": [
+       0.946,
+       1.891,
+       0.985
+      ],
+      "joint_angles_deg": [
+       7.999,
+       0.723
+      ],
+      "segment_lengths_mm": [
+       91.0
+      ],
+      "slider_change_mm": [
+       2.907
+      ],
+      "transmission_error_over_range_deg": 0.069
+     },
+     "full forward + side": {
+      "bend_induced_twist_deg": 0.054,
+      "canal_deviation_mm": [
+       1.084,
+       2.177,
+       1.138
+      ],
+      "joint_angles_deg": [
+       8.897,
+       3.515
+      ],
+      "segment_lengths_mm": [
+       90.943
+      ],
+      "slider_change_mm": [
+       2.849
+      ],
+      "transmission_error_over_range_deg": 0.074
+     },
+     "full forward + side + twist": {
+      "bend_induced_twist_deg": null,
+      "canal_deviation_mm": [
+       1.471,
+       2.629,
+       1.321
+      ],
+      "joint_angles_deg": [
+       8.317,
+       4.993
+      ],
+      "segment_lengths_mm": [
+       90.898
+      ],
+      "slider_change_mm": [
+       2.804
+      ],
+      "transmission_error_over_range_deg": null
+     },
+     "full side": {
+      "bend_induced_twist_deg": 0.174,
+      "canal_deviation_mm": [
+       0.614,
+       1.25,
+       0.636
+      ],
+      "joint_angles_deg": [
+       5.434,
+       5.926
+      ],
+      "segment_lengths_mm": [
+       88.037
+      ],
+      "slider_change_mm": [
+       -0.057
+      ],
+      "transmission_error_over_range_deg": 0.021
+     },
+     "neutral": {
+      "bend_induced_twist_deg": 0.0,
+      "canal_deviation_mm": [
+       0.345,
+       0.68,
+       0.336
+      ],
+      "joint_angles_deg": [
+       3.762,
+       4.847
+      ],
+      "segment_lengths_mm": [
+       88.093
+      ],
+      "slider_change_mm": [
+       0.0
+      ],
+      "transmission_error_over_range_deg": 0.01
+     }
+    },
+    "largest_angle_pose": "full back + side + twist",
+    "largest_bend_induced_twist_deg": 0.256,
+    "largest_canal_deviation_mm": 2.629,
+    "largest_joint_angle_deg": 9.35,
+    "largest_transmission_error_deg": 0.079,
+    "range_each_way_deg": 7.1,
+    "slider_stroke_mm": 4.994,
+    "slider_travel_mm": [
+     -2.087,
+     2.907
+    ]
+   },
+   "driven_levels": [
+    "T9/10",
+    "T10/11",
+    "T11/12",
+    "T12/L1"
+   ],
+   "families": {
+    "B": {
+     "drive_torque_full_twist_plus_load_nm": 26.257,
+     "facet_gap_mm": [
+      1.365,
+      1.264,
+      0.65,
+      0.26
+     ],
+     "facet_r_mm": [
+      28.961,
+      27.86,
+      28.668,
+      29.777
+     ],
+     "free_cable_mm": [
+      17.2,
+      16.74,
+      8.797,
+      6.0
+     ],
+     "friction_band_over_level_range": [
+      0.421,
+      0.421,
+      0.421,
+      0.615
+     ],
+     "friction_band_per_level_deg": [
+      1.138,
+      1.096,
+      0.548,
+      0.308
+     ],
+     "gap_max_mm": [
+      17.2,
+      18.3,
+      19.95,
+      22.7
+     ],
+     "gaps_inside_window": false,
+     "k_joint_share": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "k_level_nm_per_deg": [
+      2.438,
+      2.532,
+      5.064,
+      9.022
+     ],
+     "levels": [
+      "T9/10",
+      "T10/11",
+      "T11/12",
+      "T12/L1"
+     ],
+     "pivot_friction_nm_per_level": 2.774,
+     "ring_keyed_bracket": {
+      "largest_share_error_half_range": 1.0,
+      "torque_to_full_twist_nm": 14.59
+     },
+     "sensitivity": {
+      "preload_x0.5": {
+       "half_range_twist_deg": [
+        1.308,
+        1.259,
+        0.63,
+        0.353
+       ],
+       "largest_share_error": 0.414,
+       "torque_to_full_twist_nm": 3.291
+      },
+      "preload_x2": {
+       "half_range_twist_deg": [
+        1.308,
+        1.259,
+        0.63,
+        0.353
+       ],
+       "largest_share_error": 0.414,
+       "torque_to_full_twist_nm": 13.166
+      }
+     },
+     "torque_dead_band_at_reversal_nm": 5.548,
+     "torque_to_full_twist_nm": 6.583,
+     "uniform_12mm": {
+      "half_range_twist_deg": [
+       1.041,
+       1.03,
+       0.98,
+       0.5
+      ],
+      "largest_share_error": 1.0,
+      "torque_to_full_twist_nm": 9.436
+     }
+    },
+    "D_keyed": {
+     "drive_torque_full_twist_plus_load_nm": 27.298,
+     "facet_gap_mm": [
+      1.365,
+      1.264,
+      0.65,
+      0.26
+     ],
+     "facet_r_mm": [
+      28.961,
+      27.86,
+      28.668,
+      29.777
+     ],
+     "free_cable_mm": [
+      16.408,
+      18.3,
+      6.975,
+      6.0
+     ],
+     "friction_band_over_level_range": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "friction_band_per_level_deg": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gap_max_mm": [
+      17.2,
+      18.3,
+      19.95,
+      22.7
+     ],
+     "gaps_inside_window": false,
+     "k_joint_share": [
+      0.366,
+      0.446,
+      0.237,
+      0.186
+     ],
+     "k_level_nm_per_deg": [
+      3.851,
+      3.999,
+      7.999,
+      10.572
+     ],
+     "levels": [
+      "T9/10",
+      "T10/11",
+      "T11/12",
+      "T12/L1"
+     ],
+     "pivot_friction_nm_per_level": 0.0,
+     "sensitivity": {
+      "preload_x0.5": {
+       "half_range_twist_deg": [
+        1.25,
+        1.136,
+        0.664,
+        0.5
+       ],
+       "largest_share_error": 1.0,
+       "torque_to_full_twist_nm": 7.52
+      },
+      "preload_x2": {
+       "half_range_twist_deg": [
+        1.274,
+        1.29,
+        0.568,
+        0.418
+       ],
+       "largest_share_error": 0.672,
+       "torque_to_full_twist_nm": 18.334
+      }
+     },
+     "torque_dead_band_at_reversal_nm": 0.0,
+     "torque_to_full_twist_nm": 10.398,
+     "uniform_12mm": {
+      "half_range_twist_deg": [
+       1.092,
+       1.005,
+       0.953,
+       0.5
+      ],
+      "largest_share_error": 1.0,
+      "torque_to_full_twist_nm": 13.421
+     }
+    },
+    "K": {
+     "drive_torque_full_twist_plus_load_nm": 25.532,
+     "facet_gap_mm": [
+      1.365,
+      1.264,
+      0.65,
+      0.26
+     ],
+     "facet_r_mm": [
+      28.961,
+      27.86,
+      28.668,
+      29.777
+     ],
+     "free_cable_mm": [
+      17.2,
+      16.472,
+      8.249,
+      6.0
+     ],
+     "friction_band_over_level_range": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "friction_band_per_level_deg": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gap_max_mm": [
+      17.2,
+      18.3,
+      19.95,
+      22.7
+     ],
+     "gaps_inside_window": false,
+     "k_joint_share": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "k_level_nm_per_deg": [
+      3.197,
+      3.32,
+      6.64,
+      8.32
+     ],
+     "levels": [
+      "T9/10",
+      "T10/11",
+      "T11/12",
+      "T12/L1"
+     ],
+     "pivot_friction_nm_per_level": 0.0,
+     "sensitivity": {
+      "preload_x0.5": {
+       "half_range_twist_deg": [
+        1.255,
+        1.209,
+        0.604,
+        0.482
+       ],
+       "largest_share_error": 0.929,
+       "torque_to_full_twist_nm": 4.316
+      },
+      "preload_x2": {
+       "half_range_twist_deg": [
+        1.255,
+        1.209,
+        0.604,
+        0.482
+       ],
+       "largest_share_error": 0.929,
+       "torque_to_full_twist_nm": 17.264
+      }
+     },
+     "torque_dead_band_at_reversal_nm": 0.0,
+     "torque_to_full_twist_nm": 8.632,
+     "uniform_12mm": {
+      "half_range_twist_deg": [
+       1.013,
+       1.019,
+       1.017,
+       0.5
+      ],
+      "largest_share_error": 1.0,
+      "torque_to_full_twist_nm": 12.373
+     }
+    }
+   },
+   "input_at": "block (round 1); T12/L1 variant ends in L1",
+   "likeness": {
+    "error_vector_convention": "one entry per joint that twists: the nine levels T9/10..L5/S1 (driven twist minus in vivo) plus, when the option adds one, the base joint under the sacral plate (driven twist minus 0, its in-vivo value); rms_error_deg and max_error_deg are over this vector (review 2 finding 1); the *_levels_only_deg keys are the round-2 nine-level numbers",
+    "error_vector_deg": {
+     "L1/2": -1.3,
+     "L2/3": -1.4,
+     "L3/4": -1.7,
+     "L4/5": -1.7,
+     "L5/S1": -1.6,
+     "T10/11": 0.0,
+     "T11/12": 0.0,
+     "T12/L1": 0.0,
+     "T9/10": 0.0
+    },
+    "largest_level": "T9/10",
+    "largest_level_deg": 2.7,
+    "largest_ratio_to_vivo": 1.0,
+    "largest_step": {
+     "level": "T10/11",
+     "mm": 2.374,
+     "ratio": 1.0,
+     "tip_skin_depth_mm": 7.4,
+     "vivo_mm": 2.374
+    },
+    "max_error_deg": 1.7,
+    "max_error_levels_only_deg": 1.7,
+    "per_level_deg": {
+     "L1/2": 0.0,
+     "L2/3": 0.0,
+     "L3/4": 0.0,
+     "L4/5": 0.0,
+     "L5/S1": 0.0,
+     "T10/11": 2.6,
+     "T11/12": 1.3,
+     "T12/L1": 0.5,
+     "T9/10": 2.7
+    },
+    "rib10_deg": 2.7,
+    "rib10_vivo_deg": 2.7,
+    "rms_error_deg": 1.154,
+    "rms_error_levels_only_deg": 1.154,
+    "step_mm": {
+     "L1/2": 0.0,
+     "L2/3": 0.0,
+     "L3/4": 0.0,
+     "L4/5": 0.0,
+     "L5/S1": 0.0,
+     "T10/11": 2.374,
+     "T11/12": 1.13,
+     "T12/L1": 0.436,
+     "T9/10": 2.295
+    },
+    "step_vivo_mm": {
+     "L1/2": 1.164,
+     "L2/3": 1.442,
+     "L3/4": 1.831,
+     "L4/5": 1.757,
+     "L5/S1": 1.631,
+     "T10/11": 2.374,
+     "T11/12": 1.13,
+     "T12/L1": 0.436,
+     "T9/10": 2.295
+    },
+    "total_driven_deg": 7.1
+   },
+   "service": {
+    "cables_off": 0,
+    "note": "[design] 2 joints, middle shaft with slider, 1 block clamp; spline end slides out of T12 (round 1)",
+    "parts_off": 4
+   },
+   "undriven_slop_each_way_deg": {
+    "closed_0p1mm": 0.819,
+    "round1_1deg": 5.0
+   },
+   "walking": {
+    "covers_median": false,
+    "covers_p95": false,
+    "driven_each_way_deg": 7.1,
+    "gait_median_deg": [
+     7.49,
+     8.01
+    ],
+    "gait_p95_deg": [
+     12.68,
+     13.87
+    ],
+    "gap_to_p95_deg": [
+     5.58,
+     6.77
+    ],
+    "human_thorax_pelvis_each_way_deg": {
+     "S12_1p41_self": 7.2,
+     "S12_1p4_m_s": 7.65,
+     "S13_1p06": 3.0
+    }
+   }
+  },
+  "single_joint@T10/11": {
+   "driven_levels": [
+    "T10/11"
+   ],
+   "families": {
+    "B": {
+     "bearing": "the level's own spherical pivot (B) or crown (K): no added bearing; the joint is an opened facet gap plus a drive",
+     "body_height_below_mm": 22.4,
+     "cable_torque_at_full_twist_nm": 25.077,
+     "disc_space_mm": 6.5,
+     "drive_torque_nm": 44.751,
+     "endplate_depth_mm": 29.5,
+     "endplate_width_mm": 31.5,
+     "facet_gap_mm": 3.452,
+     "facet_r_mm": 27.86,
+     "fits_plan": true,
+     "level": "T10/11",
+     "pitch_mm": 29.1,
+     "pivot_friction_nm": 2.774,
+     "sheaf_in_canal": {
+      "lateral_offset_mm": 2.528,
+      "radius_mm": 20.4
+     },
+     "sheaf_on_axis": {
+      "lateral_offset_mm": 0.0,
+      "twist_deg": 7.1,
+      "twist_per_mm_over_disc_deg": 1.092
+     },
+     "stack_height_mm": 0.0,
+     "tendons": [
+      {
+       "added_tension_n": 1221.792,
+       "free_mm": 12.0,
+       "kink_deg": 19.149,
+       "lateral_offset_mm": 4.167,
+       "length_change_mm": 0.703,
+       "radius_mm": 33.627,
+       "tendon": "back",
+       "tension_n": 526.473
+      },
+      {
+       "added_tension_n": 814.219,
+       "free_mm": 18.3,
+       "kink_deg": 12.828,
+       "lateral_offset_mm": 4.167,
+       "length_change_mm": 0.468,
+       "radius_mm": 33.627,
+       "tendon": "back",
+       "tension_n": 526.473
+      },
+      {
+       "added_tension_n": 464.236,
+       "free_mm": 12.0,
+       "kink_deg": 11.978,
+       "lateral_offset_mm": 2.546,
+       "length_change_mm": 0.267,
+       "radius_mm": 20.544,
+       "tendon": "front",
+       "tension_n": 800.0
+      },
+      {
+       "added_tension_n": 306.33,
+       "free_mm": 18.3,
+       "kink_deg": 7.92,
+       "lateral_offset_mm": 2.546,
+       "length_change_mm": 0.176,
+       "radius_mm": 20.544,
+       "tendon": "front",
+       "tension_n": 800.0
+      },
+      {
+       "added_tension_n": 514.934,
+       "free_mm": 12.0,
+       "kink_deg": 12.602,
+       "lateral_offset_mm": 2.683,
+       "length_change_mm": 0.296,
+       "radius_mm": 21.65,
+       "tendon": "side",
+       "tension_n": 600.0
+      },
+      {
+       "added_tension_n": 340.012,
+       "free_mm": 18.3,
+       "kink_deg": 8.34,
+       "lateral_offset_mm": 2.683,
+       "length_change_mm": 0.196,
+       "radius_mm": 21.65,
+       "tendon": "side",
+       "tension_n": 600.0
+      }
+     ],
+     "twist_deg": 7.1
+    },
+    "D_keyed": {
+     "bearing": "2 x INA AXK2542 + 4 x AS2542 around a flange, DIN 471 ring (hardware.md S43, S47; AS thickness unsourced)",
+     "bearing_od_mm": 42.0,
+     "body_height_below_mm": 22.4,
+     "c0a_over_squeeze": 15.693,
+     "cable_torque_at_full_twist_nm": 23.976,
+     "disc_space_mm": 6.5,
+     "drive_torque_nm": 40.876,
+     "eccentricity_governing_mm": 17.942,
+     "eccentricity_standing_mm": 0.698,
+     "endplate_depth_mm": 29.5,
+     "endplate_width_mm": 31.5,
+     "facet_gap_mm": 3.452,
+     "facet_r_mm": 27.86,
+     "fits_plan": false,
+     "level": "T10/11",
+     "moment_carried_by": "the opposed second thrust row clamped by the ring (a preloaded pair); the disc above carries the bend",
+     "pitch_mm": 29.1,
+     "plan_fit_depth_short_mm": 12.5,
+     "plan_fit_width_short_mm": 10.5,
+     "ring_kern_mm": 8.375,
+     "sheaf_in_canal": {
+      "lateral_offset_mm": 2.528,
+      "radius_mm": 20.4
+     },
+     "sheaf_on_axis": {
+      "lateral_offset_mm": 0.0,
+      "twist_deg": 7.1,
+      "twist_per_mm_over_disc_deg": 1.092
+     },
+     "single_row_lifts_at_governing": true,
+     "stack_height_mm": 12.2,
+     "stack_over_body_height": 0.545,
+     "tendons": [
+      {
+       "added_tension_n": 1221.792,
+       "free_mm": 12.0,
+       "kink_deg": 19.149,
+       "lateral_offset_mm": 4.167,
+       "length_change_mm": 0.703,
+       "radius_mm": 33.627,
+       "tendon": "back",
+       "tension_n": 497.973
+      },
+      {
+       "added_tension_n": 814.219,
+       "free_mm": 18.3,
+       "kink_deg": 12.828,
+       "lateral_offset_mm": 4.167,
+       "length_change_mm": 0.468,
+       "radius_mm": 33.627,
+       "tendon": "back",
+       "tension_n": 497.973
+      },
+      {
+       "added_tension_n": 464.236,
+       "free_mm": 12.0,
+       "kink_deg": 11.978,
+       "lateral_offset_mm": 2.546,
+       "length_change_mm": 0.267,
+       "radius_mm": 20.544,
+       "tendon": "front",
+       "tension_n": 750.0
+      },
+      {
+       "added_tension_n": 306.33,
+       "free_mm": 18.3,
+       "kink_deg": 7.92,
+       "lateral_offset_mm": 2.546,
+       "length_change_mm": 0.176,
+       "radius_mm": 20.544,
+       "tendon": "front",
+       "tension_n": 750.0
+      },
+      {
+       "added_tension_n": 514.934,
+       "free_mm": 12.0,
+       "kink_deg": 12.602,
+       "lateral_offset_mm": 2.683,
+       "length_change_mm": 0.296,
+       "radius_mm": 21.65,
+       "tendon": "side",
+       "tension_n": 600.0
+      },
+      {
+       "added_tension_n": 340.012,
+       "free_mm": 18.3,
+       "kink_deg": 8.34,
+       "lateral_offset_mm": 2.683,
+       "length_change_mm": 0.196,
+       "radius_mm": 21.65,
+       "tendon": "side",
+       "tension_n": 600.0
+      }
+     ],
+     "twist_deg": 7.1
+    },
+    "K": {
+     "bearing": "the level's own spherical pivot (B) or crown (K): no added bearing; the joint is an opened facet gap plus a drive",
+     "body_height_below_mm": 22.4,
+     "cable_torque_at_full_twist_nm": 32.356,
+     "disc_space_mm": 6.5,
+     "drive_torque_nm": 49.256,
+     "endplate_depth_mm": 29.5,
+     "endplate_width_mm": 31.5,
+     "facet_gap_mm": 3.452,
+     "facet_r_mm": 27.86,
+     "fits_plan": true,
+     "level": "T10/11",
+     "pitch_mm": 29.1,
+     "pivot_friction_nm": 0.0,
+     "sheaf_in_canal": {
+      "lateral_offset_mm": 2.528,
+      "radius_mm": 20.4
+     },
+     "sheaf_on_axis": {
+      "lateral_offset_mm": 0.0,
+      "twist_deg": 7.1,
+      "twist_per_mm_over_disc_deg": 1.092
+     },
+     "stack_height_mm": 0.0,
+     "tendons": [
+      {
+       "added_tension_n": 1361.71,
+       "free_mm": 12.0,
+       "kink_deg": 20.163,
+       "lateral_offset_mm": 4.406,
+       "length_change_mm": 0.783,
+       "radius_mm": 35.558,
+       "tendon": "back",
+       "tension_n": 641.958
+      },
+      {
+       "added_tension_n": 909.081,
+       "free_mm": 18.3,
+       "kink_deg": 13.538,
+       "lateral_offset_mm": 4.406,
+       "length_change_mm": 0.523,
+       "radius_mm": 35.558,
+       "tendon": "back",
+       "tension_n": 641.958
+      },
+      {
+       "added_tension_n": 473.615,
+       "free_mm": 12.0,
+       "kink_deg": 12.096,
+       "lateral_offset_mm": 2.572,
+       "length_change_mm": 0.272,
+       "radius_mm": 20.753,
+       "tendon": "front",
+       "tension_n": 1100.0
+      },
+      {
+       "added_tension_n": 312.557,
+       "free_mm": 18.3,
+       "kink_deg": 7.999,
+       "lateral_offset_mm": 2.572,
+       "length_change_mm": 0.18,
+       "radius_mm": 20.753,
+       "tendon": "front",
+       "tension_n": 1100.0
+      },
+      {
+       "added_tension_n": 514.934,
+       "free_mm": 12.0,
+       "kink_deg": 12.602,
+       "lateral_offset_mm": 2.683,
+       "length_change_mm": 0.296,
+       "radius_mm": 21.65,
+       "tendon": "side",
+       "tension_n": 600.0
+      },
+      {
+       "added_tension_n": 340.012,
+       "free_mm": 18.3,
+       "kink_deg": 8.34,
+       "lateral_offset_mm": 2.683,
+       "length_change_mm": 0.196,
+       "radius_mm": 21.65,
+       "tendon": "side",
+       "tension_n": 600.0
+      }
+     ],
+     "twist_deg": 7.1
+    }
+   },
+   "input_at": "at T10/11 (drive link from the block or a cable pair; placement is Harmonia's)",
+   "likeness": {
+    "error_vector_convention": "one entry per joint that twists: the nine levels T9/10..L5/S1 (driven twist minus in vivo) plus, when the option adds one, the base joint under the sacral plate (driven twist minus 0, its in-vivo value); rms_error_deg and max_error_deg are over this vector (review 2 finding 1); the *_levels_only_deg keys are the round-2 nine-level numbers",
+    "error_vector_deg": {
+     "L1/2": -1.3,
+     "L2/3": -1.4,
+     "L3/4": -1.7,
+     "L4/5": -1.7,
+     "L5/S1": -1.6,
+     "T10/11": 4.5,
+     "T11/12": -1.3,
+     "T12/L1": -0.5,
+     "T9/10": -2.7
+    },
+    "largest_level": "T10/11",
+    "largest_level_deg": 7.1,
+    "largest_ratio_to_vivo": 2.731,
+    "largest_step": {
+     "level": "T10/11",
+     "mm": 6.482,
+     "ratio": 2.731,
+     "tip_skin_depth_mm": 7.4,
+     "vivo_mm": 2.374
+    },
+    "max_error_deg": 4.5,
+    "max_error_levels_only_deg": 4.5,
+    "per_level_deg": {
+     "L1/2": 0.0,
+     "L2/3": 0.0,
+     "L3/4": 0.0,
+     "L4/5": 0.0,
+     "L5/S1": 0.0,
+     "T10/11": 7.1,
+     "T11/12": 0.0,
+     "T12/L1": 0.0,
+     "T9/10": 0.0
+    },
+    "rib10_deg": 0.0,
+    "rib10_vivo_deg": 2.7,
+    "rms_error_deg": 2.147,
+    "rms_error_levels_only_deg": 2.147,
+    "step_mm": {
+     "L1/2": 0.0,
+     "L2/3": 0.0,
+     "L3/4": 0.0,
+     "L4/5": 0.0,
+     "L5/S1": 0.0,
+     "T10/11": 6.482,
+     "T11/12": 0.0,
+     "T12/L1": 0.0,
+     "T9/10": 0.0
+    },
+    "step_vivo_mm": {
+     "L1/2": 1.164,
+     "L2/3": 1.442,
+     "L3/4": 1.831,
+     "L4/5": 1.757,
+     "L5/S1": 1.631,
+     "T10/11": 2.374,
+     "T11/12": 1.13,
+     "T12/L1": 0.436,
+     "T9/10": 2.295
+    },
+    "total_driven_deg": 7.1
+   },
+   "service": {
+    "B": {
+     "cables_off": 0,
+     "note": "[design] the drive link only; the pivot is the column's own",
+     "parts_off": 1
+    },
+    "D_keyed": {
+     "cables_off": 6,
+     "note": "[design] slacken all six tendons, open the level: 2 thrust rows, 4 washers, ring",
+     "parts_off": 7
+    }
+   },
+   "undriven_slop_each_way_deg": {
+    "closed_0p1mm": 1.409
+   },
+   "walking": {
+    "covers_median": false,
+    "covers_p95": false,
+    "driven_each_way_deg": 7.1,
+    "gait_median_deg": [
+     7.49,
+     8.01
+    ],
+    "gait_p95_deg": [
+     12.68,
+     13.87
+    ],
+    "gap_to_p95_deg": [
+     5.58,
+     6.77
+    ],
+    "human_thorax_pelvis_each_way_deg": {
+     "S12_1p41_self": 7.2,
+     "S12_1p4_m_s": 7.65,
+     "S13_1p06": 3.0
+    }
+   }
+  },
+  "single_joint@T11/12": {
+   "driven_levels": [
+    "T11/12"
+   ],
+   "families": {
+    "B": {
+     "bearing": "the level's own spherical pivot (B) or crown (K): no added bearing; the joint is an opened facet gap plus a drive",
+     "body_height_below_mm": 23.6,
+     "cable_torque_at_full_twist_nm": 26.356,
+     "disc_space_mm": 6.9,
+     "drive_torque_nm": 46.03,
+     "endplate_depth_mm": 29.8,
+     "endplate_width_mm": 32.8,
+     "facet_gap_mm": 3.553,
+     "facet_r_mm": 28.668,
+     "fits_plan": true,
+     "level": "T11/12",
+     "pitch_mm": 30.8,
+     "pivot_friction_nm": 2.774,
+     "sheaf_in_canal": {
+      "lateral_offset_mm": 2.367,
+      "radius_mm": 19.1
+     },
+     "sheaf_on_axis": {
+      "lateral_offset_mm": 0.0,
+      "twist_deg": 7.1,
+      "twist_per_mm_over_disc_deg": 1.029
+     },
+     "stack_height_mm": 0.0,
+     "tendons": [
+      {
+       "added_tension_n": 1293.964,
+       "free_mm": 12.0,
+       "kink_deg": 19.68,
+       "lateral_offset_mm": 4.292,
+       "length_change_mm": 0.744,
+       "radius_mm": 34.635,
+       "tendon": "back",
+       "tension_n": 526.473
+      },
+      {
+       "added_tension_n": 793.39,
+       "free_mm": 19.95,
+       "kink_deg": 12.141,
+       "lateral_offset_mm": 4.292,
+       "length_change_mm": 0.456,
+       "radius_mm": 34.635,
+       "tendon": "back",
+       "tension_n": 526.473
+      },
+      {
+       "added_tension_n": 488.517,
+       "free_mm": 12.0,
+       "kink_deg": 12.281,
+       "lateral_offset_mm": 2.612,
+       "length_change_mm": 0.281,
+       "radius_mm": 21.081,
+       "tendon": "front",
+       "tension_n": 800.0
+      },
+      {
+       "added_tension_n": 296.022,
+       "free_mm": 19.95,
+       "kink_deg": 7.46,
+       "lateral_offset_mm": 2.612,
+       "length_change_mm": 0.17,
+       "radius_mm": 21.081,
+       "tendon": "front",
+       "tension_n": 800.0
+      },
+      {
+       "added_tension_n": 529.125,
+       "free_mm": 12.0,
+       "kink_deg": 12.771,
+       "lateral_offset_mm": 2.72,
+       "length_change_mm": 0.304,
+       "radius_mm": 21.95,
+       "tendon": "side",
+       "tension_n": 600.0
+      },
+      {
+       "added_tension_n": 320.824,
+       "free_mm": 19.95,
+       "kink_deg": 7.764,
+       "lateral_offset_mm": 2.72,
+       "length_change_mm": 0.185,
+       "radius_mm": 21.95,
+       "tendon": "side",
+       "tension_n": 600.0
+      }
+     ],
+     "twist_deg": 7.1
+    },
+    "D_keyed": {
+     "bearing": "2 x INA AXK2542 + 4 x AS2542 around a flange, DIN 471 ring (hardware.md S43, S47; AS thickness unsourced)",
+     "bearing_od_mm": 42.0,
+     "body_height_below_mm": 23.6,
+     "c0a_over_squeeze": 15.693,
+     "cable_torque_at_full_twist_nm": 25.191,
+     "disc_space_mm": 6.9,
+     "drive_torque_nm": 42.091,
+     "eccentricity_governing_mm": 20.399,
+     "eccentricity_standing_mm": 0.891,
+     "endplate_depth_mm": 29.8,
+     "endplate_width_mm": 32.8,
+     "facet_gap_mm": 3.553,
+     "facet_r_mm": 28.668,
+     "fits_plan": false,
+     "level": "T11/12",
+     "moment_carried_by": "the opposed second thrust row clamped by the ring (a preloaded pair); the disc above carries the bend",
+     "pitch_mm": 30.8,
+     "plan_fit_depth_short_mm": 12.2,
+     "plan_fit_width_short_mm": 9.2,
+     "ring_kern_mm": 8.375,
+     "sheaf_in_canal": {
+      "lateral_offset_mm": 2.367,
+      "radius_mm": 19.1
+     },
+     "sheaf_on_axis": {
+      "lateral_offset_mm": 0.0,
+      "twist_deg": 7.1,
+      "twist_per_mm_over_disc_deg": 1.029
+     },
+     "single_row_lifts_at_governing": true,
+     "stack_height_mm": 12.2,
+     "stack_over_body_height": 0.517,
+     "tendons": [
+      {
+       "added_tension_n": 1293.964,
+       "free_mm": 12.0,
+       "kink_deg": 19.68,
+       "lateral_offset_mm": 4.292,
+       "length_change_mm": 0.744,
+       "radius_mm": 34.635,
+       "tendon": "back",
+       "tension_n": 497.973
+      },
+      {
+       "added_tension_n": 793.39,
+       "free_mm": 19.95,
+       "kink_deg": 12.141,
+       "lateral_offset_mm": 4.292,
+       "length_change_mm": 0.456,
+       "radius_mm": 34.635,
+       "tendon": "back",
+       "tension_n": 497.973
+      },
+      {
+       "added_tension_n": 488.517,
+       "free_mm": 12.0,
+       "kink_deg": 12.281,
+       "lateral_offset_mm": 2.612,
+       "length_change_mm": 0.281,
+       "radius_mm": 21.081,
+       "tendon": "front",
+       "tension_n": 750.0
+      },
+      {
+       "added_tension_n": 296.022,
+       "free_mm": 19.95,
+       "kink_deg": 7.46,
+       "lateral_offset_mm": 2.612,
+       "length_change_mm": 0.17,
+       "radius_mm": 21.081,
+       "tendon": "front",
+       "tension_n": 750.0
+      },
+      {
+       "added_tension_n": 529.125,
+       "free_mm": 12.0,
+       "kink_deg": 12.771,
+       "lateral_offset_mm": 2.72,
+       "length_change_mm": 0.304,
+       "radius_mm": 21.95,
+       "tendon": "side",
+       "tension_n": 600.0
+      },
+      {
+       "added_tension_n": 320.824,
+       "free_mm": 19.95,
+       "kink_deg": 7.764,
+       "lateral_offset_mm": 2.72,
+       "length_change_mm": 0.185,
+       "radius_mm": 21.95,
+       "tendon": "side",
+       "tension_n": 600.0
+      }
+     ],
+     "twist_deg": 7.1
+    },
+    "K": {
+     "bearing": "the level's own spherical pivot (B) or crown (K): no added bearing; the joint is an opened facet gap plus a drive",
+     "body_height_below_mm": 23.6,
+     "cable_torque_at_full_twist_nm": 32.406,
+     "disc_space_mm": 6.9,
+     "drive_torque_nm": 49.306,
+     "endplate_depth_mm": 29.8,
+     "endplate_width_mm": 32.8,
+     "facet_gap_mm": 3.553,
+     "facet_r_mm": 28.668,
+     "fits_plan": true,
+     "level": "T11/12",
+     "pitch_mm": 30.8,
+     "pivot_friction_nm": 0.0,
+     "sheaf_in_canal": {
+      "lateral_offset_mm": 2.367,
+      "radius_mm": 19.1
+     },
+     "sheaf_on_axis": {
+      "lateral_offset_mm": 0.0,
+      "twist_deg": 7.1,
+      "twist_per_mm_over_disc_deg": 1.029
+     },
+     "stack_height_mm": 0.0,
+     "tendons": [
+      {
+       "added_tension_n": 1318.949,
+       "free_mm": 12.0,
+       "kink_deg": 19.86,
+       "lateral_offset_mm": 4.334,
+       "length_change_mm": 0.759,
+       "radius_mm": 34.978,
+       "tendon": "back",
+       "tension_n": 641.958
+      },
+      {
+       "added_tension_n": 808.999,
+       "free_mm": 19.95,
+       "kink_deg": 12.258,
+       "lateral_offset_mm": 4.334,
+       "length_change_mm": 0.465,
+       "radius_mm": 34.978,
+       "tendon": "back",
+       "tension_n": 641.958
+      },
+      {
+       "added_tension_n": 494.212,
+       "free_mm": 12.0,
+       "kink_deg": 12.351,
+       "lateral_offset_mm": 2.628,
+       "length_change_mm": 0.284,
+       "radius_mm": 21.205,
+       "tendon": "front",
+       "tension_n": 1100.0
+      },
+      {
+       "added_tension_n": 299.499,
+       "free_mm": 19.95,
+       "kink_deg": 7.503,
+       "lateral_offset_mm": 2.628,
+       "length_change_mm": 0.172,
+       "radius_mm": 21.205,
+       "tendon": "front",
+       "tension_n": 1100.0
+      },
+      {
+       "added_tension_n": 529.125,
+       "free_mm": 12.0,
+       "kink_deg": 12.771,
+       "lateral_offset_mm": 2.72,
+       "length_change_mm": 0.304,
+       "radius_mm": 21.95,
+       "tendon": "side",
+       "tension_n": 600.0
+      },
+      {
+       "added_tension_n": 320.824,
+       "free_mm": 19.95,
+       "kink_deg": 7.764,
+       "lateral_offset_mm": 2.72,
+       "length_change_mm": 0.185,
+       "radius_mm": 21.95,
+       "tendon": "side",
+       "tension_n": 600.0
+      }
+     ],
+     "twist_deg": 7.1
+    }
+   },
+   "input_at": "at T11/12 (drive link from the block or a cable pair; placement is Harmonia's)",
+   "likeness": {
+    "error_vector_convention": "one entry per joint that twists: the nine levels T9/10..L5/S1 (driven twist minus in vivo) plus, when the option adds one, the base joint under the sacral plate (driven twist minus 0, its in-vivo value); rms_error_deg and max_error_deg are over this vector (review 2 finding 1); the *_levels_only_deg keys are the round-2 nine-level numbers",
+    "error_vector_deg": {
+     "L1/2": -1.3,
+     "L2/3": -1.4,
+     "L3/4": -1.7,
+     "L4/5": -1.7,
+     "L5/S1": -1.6,
+     "T10/11": -2.6,
+     "T11/12": 5.8,
+     "T12/L1": -0.5,
+     "T9/10": -2.7
+    },
+    "largest_level": "T11/12",
+    "largest_level_deg": 7.1,
+    "largest_ratio_to_vivo": 5.462,
+    "largest_step": {
+     "level": "T11/12",
+     "mm": 6.172,
+     "ratio": 5.462,
+     "tip_skin_depth_mm": 10.7,
+     "vivo_mm": 1.13
+    },
+    "max_error_deg": 5.8,
+    "max_error_levels_only_deg": 5.8,
+    "per_level_deg": {
+     "L1/2": 0.0,
+     "L2/3": 0.0,
+     "L3/4": 0.0,
+     "L4/5": 0.0,
+     "L5/S1": 0.0,
+     "T10/11": 0.0,
+     "T11/12": 7.1,
+     "T12/L1": 0.0,
+     "T9/10": 0.0
+    },
+    "rib10_deg": 0.0,
+    "rib10_vivo_deg": 2.7,
+    "rms_error_deg": 2.58,
+    "rms_error_levels_only_deg": 2.58,
+    "step_mm": {
+     "L1/2": 0.0,
+     "L2/3": 0.0,
+     "L3/4": 0.0,
+     "L4/5": 0.0,
+     "L5/S1": 0.0,
+     "T10/11": 0.0,
+     "T11/12": 6.172,
+     "T12/L1": 0.0,
+     "T9/10": 0.0
+    },
+    "step_vivo_mm": {
+     "L1/2": 1.164,
+     "L2/3": 1.442,
+     "L3/4": 1.831,
+     "L4/5": 1.757,
+     "L5/S1": 1.631,
+     "T10/11": 2.374,
+     "T11/12": 1.13,
+     "T12/L1": 0.436,
+     "T9/10": 2.295
+    },
+    "total_driven_deg": 7.1
+   },
+   "service": {
+    "B": {
+     "cables_off": 0,
+     "note": "[design] the drive link only; the pivot is the column's own",
+     "parts_off": 1
+    },
+    "D_keyed": {
+     "cables_off": 6,
+     "note": "[design] slacken all six tendons, open the level: 2 thrust rows, 4 washers, ring",
+     "parts_off": 7
+    }
+   },
+   "undriven_slop_each_way_deg": {
+    "closed_0p1mm": 1.415
+   },
+   "walking": {
+    "covers_median": false,
+    "covers_p95": false,
+    "driven_each_way_deg": 7.1,
+    "gait_median_deg": [
+     7.49,
+     8.01
+    ],
+    "gait_p95_deg": [
+     12.68,
+     13.87
+    ],
+    "gap_to_p95_deg": [
+     5.58,
+     6.77
+    ],
+    "human_thorax_pelvis_each_way_deg": {
+     "S12_1p41_self": 7.2,
+     "S12_1p4_m_s": 7.65,
+     "S13_1p06": 3.0
+    }
+   }
+  },
+  "single_joint@T12/L1": {
+   "driven_levels": [
+    "T12/L1"
+   ],
+   "families": {
+    "B": {
+     "bearing": "the level's own spherical pivot (B) or crown (K): no added bearing; the joint is an opened facet gap plus a drive",
+     "body_height_below_mm": 27.6,
+     "cable_torque_at_full_twist_nm": 32.026,
+     "disc_space_mm": 7.5,
+     "drive_torque_nm": 51.701,
+     "endplate_depth_mm": 28.8,
+     "endplate_width_mm": 34.0,
+     "facet_gap_mm": 3.69,
+     "facet_r_mm": 29.777,
+     "fits_plan": true,
+     "level": "T12/L1",
+     "pitch_mm": 34.6,
+     "pivot_friction_nm": 2.774,
+     "sheaf_in_canal": {
+      "lateral_offset_mm": 2.255,
+      "radius_mm": 18.2
+     },
+     "sheaf_on_axis": {
+      "lateral_offset_mm": 0.0,
+      "twist_deg": 7.1,
+      "twist_per_mm_over_disc_deg": 0.947
+     },
+     "stack_height_mm": 0.0,
+     "tendons": [
+      {
+       "added_tension_n": 1630.212,
+       "free_mm": 12.0,
+       "kink_deg": 21.95,
+       "lateral_offset_mm": 4.836,
+       "length_change_mm": 0.938,
+       "radius_mm": 39.027,
+       "tendon": "back",
+       "tension_n": 526.473
+      },
+      {
+       "added_tension_n": 885.526,
+       "free_mm": 22.7,
+       "kink_deg": 12.027,
+       "lateral_offset_mm": 4.836,
+       "length_change_mm": 0.509,
+       "radius_mm": 39.027,
+       "tendon": "back",
+       "tension_n": 526.473
+      },
+      {
+       "added_tension_n": 602.48,
+       "free_mm": 12.0,
+       "kink_deg": 13.608,
+       "lateral_offset_mm": 2.905,
+       "length_change_mm": 0.347,
+       "radius_mm": 23.442,
+       "tendon": "front",
+       "tension_n": 800.0
+      },
+      {
+       "added_tension_n": 321.779,
+       "free_mm": 22.7,
+       "kink_deg": 7.293,
+       "lateral_offset_mm": 2.905,
+       "length_change_mm": 0.185,
+       "radius_mm": 23.442,
+       "tendon": "front",
+       "tension_n": 800.0
+      },
+      {
+       "added_tension_n": 565.416,
+       "free_mm": 12.0,
+       "kink_deg": 13.193,
+       "lateral_offset_mm": 2.813,
+       "length_change_mm": 0.325,
+       "radius_mm": 22.7,
+       "tendon": "side",
+       "tension_n": 600.0
+      },
+      {
+       "added_tension_n": 301.796,
+       "free_mm": 22.7,
+       "kink_deg": 7.064,
+       "lateral_offset_mm": 2.813,
+       "length_change_mm": 0.174,
+       "radius_mm": 22.7,
+       "tendon": "side",
+       "tension_n": 600.0
+      }
+     ],
+     "twist_deg": 7.1
+    },
+    "D_keyed": {
+     "bearing": "2 x INA AXK2542 + 4 x AS2542 around a flange, DIN 471 ring (hardware.md S43, S47; AS thickness unsourced)",
+     "bearing_od_mm": 42.0,
+     "body_height_below_mm": 27.6,
+     "c0a_over_squeeze": 15.693,
+     "cable_torque_at_full_twist_nm": 30.562,
+     "disc_space_mm": 7.5,
+     "drive_torque_nm": 47.462,
+     "eccentricity_governing_mm": 23.162,
+     "eccentricity_standing_mm": 1.109,
+     "endplate_depth_mm": 28.8,
+     "endplate_width_mm": 34.0,
+     "facet_gap_mm": 3.69,
+     "facet_r_mm": 29.777,
+     "fits_plan": false,
+     "level": "T12/L1",
+     "moment_carried_by": "the opposed second thrust row clamped by the ring (a preloaded pair); the disc above carries the bend",
+     "pitch_mm": 34.6,
+     "plan_fit_depth_short_mm": 13.2,
+     "plan_fit_width_short_mm": 8.0,
+     "ring_kern_mm": 8.375,
+     "sheaf_in_canal": {
+      "lateral_offset_mm": 2.255,
+      "radius_mm": 18.2
+     },
+     "sheaf_on_axis": {
+      "lateral_offset_mm": 0.0,
+      "twist_deg": 7.1,
+      "twist_per_mm_over_disc_deg": 0.947
+     },
+     "single_row_lifts_at_governing": true,
+     "stack_height_mm": 12.2,
+     "stack_over_body_height": 0.442,
+     "tendons": [
+      {
+       "added_tension_n": 1630.212,
+       "free_mm": 12.0,
+       "kink_deg": 21.95,
+       "lateral_offset_mm": 4.836,
+       "length_change_mm": 0.938,
+       "radius_mm": 39.027,
+       "tendon": "back",
+       "tension_n": 497.973
+      },
+      {
+       "added_tension_n": 885.526,
+       "free_mm": 22.7,
+       "kink_deg": 12.027,
+       "lateral_offset_mm": 4.836,
+       "length_change_mm": 0.509,
+       "radius_mm": 39.027,
+       "tendon": "back",
+       "tension_n": 497.973
+      },
+      {
+       "added_tension_n": 602.48,
+       "free_mm": 12.0,
+       "kink_deg": 13.608,
+       "lateral_offset_mm": 2.905,
+       "length_change_mm": 0.347,
+       "radius_mm": 23.442,
+       "tendon": "front",
+       "tension_n": 750.0
+      },
+      {
+       "added_tension_n": 321.779,
+       "free_mm": 22.7,
+       "kink_deg": 7.293,
+       "lateral_offset_mm": 2.905,
+       "length_change_mm": 0.185,
+       "radius_mm": 23.442,
+       "tendon": "front",
+       "tension_n": 750.0
+      },
+      {
+       "added_tension_n": 565.416,
+       "free_mm": 12.0,
+       "kink_deg": 13.193,
+       "lateral_offset_mm": 2.813,
+       "length_change_mm": 0.325,
+       "radius_mm": 22.7,
+       "tendon": "side",
+       "tension_n": 600.0
+      },
+      {
+       "added_tension_n": 301.796,
+       "free_mm": 22.7,
+       "kink_deg": 7.064,
+       "lateral_offset_mm": 2.813,
+       "length_change_mm": 0.174,
+       "radius_mm": 22.7,
+       "tendon": "side",
+       "tension_n": 600.0
+      }
+     ],
+     "twist_deg": 7.1
+    },
+    "K": {
+     "bearing": "the level's own spherical pivot (B) or crown (K): no added bearing; the joint is an opened facet gap plus a drive",
+     "body_height_below_mm": 27.6,
+     "cable_torque_at_full_twist_nm": 29.536,
+     "disc_space_mm": 7.5,
+     "drive_torque_nm": 46.436,
+     "endplate_depth_mm": 28.8,
+     "endplate_width_mm": 34.0,
+     "facet_gap_mm": 3.69,
+     "facet_r_mm": 29.777,
+     "fits_plan": true,
+     "level": "T12/L1",
+     "pitch_mm": 34.6,
+     "pivot_friction_nm": 0.0,
+     "sheaf_in_canal": {
+      "lateral_offset_mm": 2.255,
+      "radius_mm": 18.2
+     },
+     "sheaf_on_axis": {
+      "lateral_offset_mm": 0.0,
+      "twist_deg": 7.1,
+      "twist_per_mm_over_disc_deg": 0.947
+     },
+     "stack_height_mm": 0.0,
+     "tendons": [
+      {
+       "added_tension_n": 1051.228,
+       "free_mm": 12.0,
+       "kink_deg": 17.82,
+       "lateral_offset_mm": 3.858,
+       "length_change_mm": 0.605,
+       "radius_mm": 31.129,
+       "tendon": "back",
+       "tension_n": 641.958
+      },
+      {
+       "added_tension_n": 565.664,
+       "free_mm": 22.7,
+       "kink_deg": 9.644,
+       "lateral_offset_mm": 3.858,
+       "length_change_mm": 0.325,
+       "radius_mm": 31.129,
+       "tendon": "back",
+       "tension_n": 641.958
+      },
+      {
+       "added_tension_n": 498.395,
+       "free_mm": 12.0,
+       "kink_deg": 12.402,
+       "lateral_offset_mm": 2.639,
+       "length_change_mm": 0.287,
+       "radius_mm": 21.295,
+       "tendon": "front",
+       "tension_n": 1100.0
+      },
+      {
+       "added_tension_n": 265.721,
+       "free_mm": 22.7,
+       "kink_deg": 6.631,
+       "lateral_offset_mm": 2.639,
+       "length_change_mm": 0.153,
+       "radius_mm": 21.295,
+       "tendon": "front",
+       "tension_n": 1100.0
+      },
+      {
+       "added_tension_n": 565.416,
+       "free_mm": 12.0,
+       "kink_deg": 13.193,
+       "lateral_offset_mm": 2.813,
+       "length_change_mm": 0.325,
+       "radius_mm": 22.7,
+       "tendon": "side",
+       "tension_n": 600.0
+      },
+      {
+       "added_tension_n": 301.796,
+       "free_mm": 22.7,
+       "kink_deg": 7.064,
+       "lateral_offset_mm": 2.813,
+       "length_change_mm": 0.174,
+       "radius_mm": 22.7,
+       "tendon": "side",
+       "tension_n": 600.0
+      }
+     ],
+     "twist_deg": 7.1
+    }
+   },
+   "input_at": "at T12/L1 (drive link from the block or a cable pair; placement is Harmonia's)",
+   "likeness": {
+    "error_vector_convention": "one entry per joint that twists: the nine levels T9/10..L5/S1 (driven twist minus in vivo) plus, when the option adds one, the base joint under the sacral plate (driven twist minus 0, its in-vivo value); rms_error_deg and max_error_deg are over this vector (review 2 finding 1); the *_levels_only_deg keys are the round-2 nine-level numbers",
+    "error_vector_deg": {
+     "L1/2": -1.3,
+     "L2/3": -1.4,
+     "L3/4": -1.7,
+     "L4/5": -1.7,
+     "L5/S1": -1.6,
+     "T10/11": -2.6,
+     "T11/12": -1.3,
+     "T12/L1": 6.6,
+     "T9/10": -2.7
+    },
+    "largest_level": "T12/L1",
+    "largest_level_deg": 7.1,
+    "largest_ratio_to_vivo": 14.2,
+    "largest_step": {
+     "level": "T12/L1",
+     "mm": 6.197,
+     "ratio": 14.2,
+     "tip_skin_depth_mm": 10.9,
+     "vivo_mm": 0.436
+    },
+    "max_error_deg": 6.6,
+    "max_error_levels_only_deg": 6.6,
+    "per_level_deg": {
+     "L1/2": 0.0,
+     "L2/3": 0.0,
+     "L3/4": 0.0,
+     "L4/5": 0.0,
+     "L5/S1": 0.0,
+     "T10/11": 0.0,
+     "T11/12": 0.0,
+     "T12/L1": 7.1,
+     "T9/10": 0.0
+    },
+    "rib10_deg": 0.0,
+    "rib10_vivo_deg": 2.7,
+    "rms_error_deg": 2.814,
+    "rms_error_levels_only_deg": 2.814,
+    "step_mm": {
+     "L1/2": 0.0,
+     "L2/3": 0.0,
+     "L3/4": 0.0,
+     "L4/5": 0.0,
+     "L5/S1": 0.0,
+     "T10/11": 0.0,
+     "T11/12": 0.0,
+     "T12/L1": 6.197,
+     "T9/10": 0.0
+    },
+    "step_vivo_mm": {
+     "L1/2": 1.164,
+     "L2/3": 1.442,
+     "L3/4": 1.831,
+     "L4/5": 1.757,
+     "L5/S1": 1.631,
+     "T10/11": 2.374,
+     "T11/12": 1.13,
+     "T12/L1": 0.436,
+     "T9/10": 2.295
+    },
+    "total_driven_deg": 7.1
+   },
+   "service": {
+    "B": {
+     "cables_off": 0,
+     "note": "[design] the drive link only; the pivot is the column's own",
+     "parts_off": 1
+    },
+    "D_keyed": {
+     "cables_off": 6,
+     "note": "[design] slacken all six tendons, open the level: 2 thrust rows, 4 washers, ring",
+     "parts_off": 7
+    }
+   },
+   "undriven_slop_each_way_deg": {
+    "closed_0p1mm": 1.423
+   },
+   "walking": {
+    "covers_median": false,
+    "covers_p95": false,
+    "driven_each_way_deg": 7.1,
+    "gait_median_deg": [
+     7.49,
+     8.01
+    ],
+    "gait_p95_deg": [
+     12.68,
+     13.87
+    ],
+    "gap_to_p95_deg": [
+     5.58,
+     6.77
+    ],
+    "human_thorax_pelvis_each_way_deg": {
+     "S12_1p41_self": 7.2,
+     "S12_1p4_m_s": 7.65,
+     "S13_1p06": 3.0
+    }
+   }
+  },
+  "single_joint@T9/10": {
+   "driven_levels": [
+    "T9/10"
+   ],
+   "families": {
+    "B": {
+     "bearing": "the level's own spherical pivot (B) or crown (K): no added bearing; the joint is an opened facet gap plus a drive",
+     "body_height_below_mm": 21.4,
+     "cable_torque_at_full_twist_nm": 24.812,
+     "disc_space_mm": 5.9,
+     "drive_torque_nm": 44.486,
+     "endplate_depth_mm": 28.8,
+     "endplate_width_mm": 31.5,
+     "facet_gap_mm": 3.589,
+     "facet_r_mm": 28.961,
+     "fits_plan": true,
+     "level": "T9/10",
+     "pitch_mm": 27.5,
+     "pivot_friction_nm": 2.774,
+     "sheaf_in_canal": {
+      "lateral_offset_mm": 2.454,
+      "radius_mm": 19.8
+     },
+     "sheaf_on_axis": {
+      "lateral_offset_mm": 0.0,
+      "twist_deg": 7.1,
+      "twist_per_mm_over_disc_deg": 1.203
+     },
+     "stack_height_mm": 0.0,
+     "tendons": [
+      {
+       "added_tension_n": 1214.993,
+       "free_mm": 12.0,
+       "kink_deg": 19.099,
+       "lateral_offset_mm": 4.155,
+       "length_change_mm": 0.699,
+       "radius_mm": 33.53,
+       "tendon": "back",
+       "tension_n": 526.473
+      },
+      {
+       "added_tension_n": 859.989,
+       "free_mm": 17.2,
+       "kink_deg": 13.581,
+       "lateral_offset_mm": 4.155,
+       "length_change_mm": 0.495,
+       "radius_mm": 33.53,
+       "tendon": "back",
+       "tension_n": 526.473
+      },
+      {
+       "added_tension_n": 461.949,
+       "free_mm": 12.0,
+       "kink_deg": 11.949,
+       "lateral_offset_mm": 2.539,
+       "length_change_mm": 0.266,
+       "radius_mm": 20.493,
+       "tendon": "front",
+       "tension_n": 800.0
+      },
+      {
+       "added_tension_n": 324.102,
+       "free_mm": 17.2,
+       "kink_deg": 8.399,
+       "lateral_offset_mm": 2.539,
+       "length_change_mm": 0.186,
+       "radius_mm": 20.493,
+       "tendon": "front",
+       "tension_n": 800.0
+      },
+      {
+       "added_tension_n": 500.928,
+       "free_mm": 12.0,
+       "kink_deg": 12.433,
+       "lateral_offset_mm": 2.646,
+       "length_change_mm": 0.288,
+       "radius_mm": 21.35,
+       "tendon": "side",
+       "tension_n": 600.0
+      },
+      {
+       "added_tension_n": 351.614,
+       "free_mm": 17.2,
+       "kink_deg": 8.745,
+       "lateral_offset_mm": 2.646,
+       "length_change_mm": 0.202,
+       "radius_mm": 21.35,
+       "tendon": "side",
+       "tension_n": 600.0
+      }
+     ],
+     "twist_deg": 7.1
+    },
+    "D_keyed": {
+     "bearing": "2 x INA AXK2542 + 4 x AS2542 around a flange, DIN 471 ring (hardware.md S43, S47; AS thickness unsourced)",
+     "bearing_od_mm": 42.0,
+     "body_height_below_mm": 21.4,
+     "c0a_over_squeeze": 15.693,
+     "cable_torque_at_full_twist_nm": 23.717,
+     "disc_space_mm": 5.9,
+     "drive_torque_nm": 40.617,
+     "eccentricity_governing_mm": 15.609,
+     "eccentricity_standing_mm": 0.514,
+     "endplate_depth_mm": 28.8,
+     "endplate_width_mm": 31.5,
+     "facet_gap_mm": 3.589,
+     "facet_r_mm": 28.961,
+     "fits_plan": false,
+     "level": "T9/10",
+     "moment_carried_by": "the opposed second thrust row clamped by the ring (a preloaded pair); the disc above carries the bend",
+     "pitch_mm": 27.5,
+     "plan_fit_depth_short_mm": 13.2,
+     "plan_fit_width_short_mm": 10.5,
+     "ring_kern_mm": 8.375,
+     "sheaf_in_canal": {
+      "lateral_offset_mm": 2.454,
+      "radius_mm": 19.8
+     },
+     "sheaf_on_axis": {
+      "lateral_offset_mm": 0.0,
+      "twist_deg": 7.1,
+      "twist_per_mm_over_disc_deg": 1.203
+     },
+     "single_row_lifts_at_governing": true,
+     "stack_height_mm": 12.2,
+     "stack_over_body_height": 0.57,
+     "tendons": [
+      {
+       "added_tension_n": 1214.993,
+       "free_mm": 12.0,
+       "kink_deg": 19.099,
+       "lateral_offset_mm": 4.155,
+       "length_change_mm": 0.699,
+       "radius_mm": 33.53,
+       "tendon": "back",
+       "tension_n": 497.973
+      },
+      {
+       "added_tension_n": 859.989,
+       "free_mm": 17.2,
+       "kink_deg": 13.581,
+       "lateral_offset_mm": 4.155,
+       "length_change_mm": 0.495,
+       "radius_mm": 33.53,
+       "tendon": "back",
+       "tension_n": 497.973
+      },
+      {
+       "added_tension_n": 461.949,
+       "free_mm": 12.0,
+       "kink_deg": 11.949,
+       "lateral_offset_mm": 2.539,
+       "length_change_mm": 0.266,
+       "radius_mm": 20.493,
+       "tendon": "front",
+       "tension_n": 750.0
+      },
+      {
+       "added_tension_n": 324.102,
+       "free_mm": 17.2,
+       "kink_deg": 8.399,
+       "lateral_offset_mm": 2.539,
+       "length_change_mm": 0.186,
+       "radius_mm": 20.493,
+       "tendon": "front",
+       "tension_n": 750.0
+      },
+      {
+       "added_tension_n": 500.928,
+       "free_mm": 12.0,
+       "kink_deg": 12.433,
+       "lateral_offset_mm": 2.646,
+       "length_change_mm": 0.288,
+       "radius_mm": 21.35,
+       "tendon": "side",
+       "tension_n": 600.0
+      },
+      {
+       "added_tension_n": 351.614,
+       "free_mm": 17.2,
+       "kink_deg": 8.745,
+       "lateral_offset_mm": 2.646,
+       "length_change_mm": 0.202,
+       "radius_mm": 21.35,
+       "tendon": "side",
+       "tension_n": 600.0
+      }
+     ],
+     "twist_deg": 7.1
+    },
+    "K": {
+     "bearing": "the level's own spherical pivot (B) or crown (K): no added bearing; the joint is an opened facet gap plus a drive",
+     "body_height_below_mm": 21.4,
+     "cable_torque_at_full_twist_nm": 32.536,
+     "disc_space_mm": 5.9,
+     "drive_torque_nm": 49.436,
+     "endplate_depth_mm": 28.8,
+     "endplate_width_mm": 31.5,
+     "facet_gap_mm": 3.589,
+     "facet_r_mm": 28.961,
+     "fits_plan": true,
+     "level": "T9/10",
+     "pitch_mm": 27.5,
+     "pivot_friction_nm": 0.0,
+     "sheaf_in_canal": {
+      "lateral_offset_mm": 2.454,
+      "radius_mm": 19.8
+     },
+     "sheaf_on_axis": {
+      "lateral_offset_mm": 0.0,
+      "twist_deg": 7.1,
+      "twist_per_mm_over_disc_deg": 1.203
+     },
+     "stack_height_mm": 0.0,
+     "tendons": [
+      {
+       "added_tension_n": 1354.537,
+       "free_mm": 12.0,
+       "kink_deg": 20.112,
+       "lateral_offset_mm": 4.394,
+       "length_change_mm": 0.779,
+       "radius_mm": 35.461,
+       "tendon": "back",
+       "tension_n": 641.958
+      },
+      {
+       "added_tension_n": 960.288,
+       "free_mm": 17.2,
+       "kink_deg": 14.331,
+       "lateral_offset_mm": 4.394,
+       "length_change_mm": 0.552,
+       "radius_mm": 35.461,
+       "tendon": "back",
+       "tension_n": 641.958
+      },
+      {
+       "added_tension_n": 494.212,
+       "free_mm": 12.0,
+       "kink_deg": 12.351,
+       "lateral_offset_mm": 2.628,
+       "length_change_mm": 0.284,
+       "radius_mm": 21.205,
+       "tendon": "front",
+       "tension_n": 1100.0
+      },
+      {
+       "added_tension_n": 346.872,
+       "free_mm": 17.2,
+       "kink_deg": 8.686,
+       "lateral_offset_mm": 2.628,
+       "length_change_mm": 0.2,
+       "radius_mm": 21.205,
+       "tendon": "front",
+       "tension_n": 1100.0
+      },
+      {
+       "added_tension_n": 500.928,
+       "free_mm": 12.0,
+       "kink_deg": 12.433,
+       "lateral_offset_mm": 2.646,
+       "length_change_mm": 0.288,
+       "radius_mm": 21.35,
+       "tendon": "side",
+       "tension_n": 600.0
+      },
+      {
+       "added_tension_n": 351.614,
+       "free_mm": 17.2,
+       "kink_deg": 8.745,
+       "lateral_offset_mm": 2.646,
+       "length_change_mm": 0.202,
+       "radius_mm": 21.35,
+       "tendon": "side",
+       "tension_n": 600.0
+      }
+     ],
+     "twist_deg": 7.1
+    }
+   },
+   "input_at": "at T9/10 (drive link from the block or a cable pair; placement is Harmonia's)",
+   "likeness": {
+    "error_vector_convention": "one entry per joint that twists: the nine levels T9/10..L5/S1 (driven twist minus in vivo) plus, when the option adds one, the base joint under the sacral plate (driven twist minus 0, its in-vivo value); rms_error_deg and max_error_deg are over this vector (review 2 finding 1); the *_levels_only_deg keys are the round-2 nine-level numbers",
+    "error_vector_deg": {
+     "L1/2": -1.3,
+     "L2/3": -1.4,
+     "L3/4": -1.7,
+     "L4/5": -1.7,
+     "L5/S1": -1.6,
+     "T10/11": -2.6,
+     "T11/12": -1.3,
+     "T12/L1": -0.5,
+     "T9/10": 4.4
+    },
+    "largest_level": "T9/10",
+    "largest_level_deg": 7.1,
+    "largest_ratio_to_vivo": 2.63,
+    "largest_step": {
+     "level": "T9/10",
+     "mm": 6.035,
+     "ratio": 2.63,
+     "tip_skin_depth_mm": 10.3,
+     "vivo_mm": 2.295
+    },
+    "max_error_deg": 4.4,
+    "max_error_levels_only_deg": 4.4,
+    "per_level_deg": {
+     "L1/2": 0.0,
+     "L2/3": 0.0,
+     "L3/4": 0.0,
+     "L4/5": 0.0,
+     "L5/S1": 0.0,
+     "T10/11": 0.0,
+     "T11/12": 0.0,
+     "T12/L1": 0.0,
+     "T9/10": 7.1
+    },
+    "rib10_deg": 7.1,
+    "rib10_vivo_deg": 2.7,
+    "rms_error_deg": 2.11,
+    "rms_error_levels_only_deg": 2.11,
+    "step_mm": {
+     "L1/2": 0.0,
+     "L2/3": 0.0,
+     "L3/4": 0.0,
+     "L4/5": 0.0,
+     "L5/S1": 0.0,
+     "T10/11": 0.0,
+     "T11/12": 0.0,
+     "T12/L1": 0.0,
+     "T9/10": 6.035
+    },
+    "step_vivo_mm": {
+     "L1/2": 1.164,
+     "L2/3": 1.442,
+     "L3/4": 1.831,
+     "L4/5": 1.757,
+     "L5/S1": 1.631,
+     "T10/11": 2.374,
+     "T11/12": 1.13,
+     "T12/L1": 0.436,
+     "T9/10": 2.295
+    },
+    "total_driven_deg": 7.1
+   },
+   "service": {
+    "B": {
+     "cables_off": 0,
+     "note": "[design] the drive link only; the pivot is the column's own",
+     "parts_off": 1
+    },
+    "D_keyed": {
+     "cables_off": 6,
+     "note": "[design] slacken all six tendons, open the level: 2 thrust rows, 4 washers, ring",
+     "parts_off": 7
+    }
+   },
+   "undriven_slop_each_way_deg": {
+    "closed_0p1mm": 1.417
+   },
+   "walking": {
+    "covers_median": false,
+    "covers_p95": false,
+    "driven_each_way_deg": 7.1,
+    "gait_median_deg": [
+     7.49,
+     8.01
+    ],
+    "gait_p95_deg": [
+     12.68,
+     13.87
+    ],
+    "gap_to_p95_deg": [
+     5.58,
+     6.77
+    ],
+    "human_thorax_pelvis_each_way_deg": {
+     "S12_1p41_self": 7.2,
+     "S12_1p4_m_s": 7.65,
+     "S13_1p06": 3.0
+    }
+   }
+  },
+  "spiral_full": {
+   "driven_levels": [
+    "T9/10",
+    "T10/11",
+    "T11/12",
+    "T12/L1",
+    "L1/2",
+    "L2/3",
+    "L3/4",
+    "L4/5",
+    "L5/S1"
+   ],
+   "families": {
+    "B": {
+     "drive_torque_full_twist_plus_load_nm": 26.257,
+     "facet_gap_mm": [
+      1.365,
+      1.264,
+      0.65,
+      0.26,
+      0.611,
+      0.86,
+      1.13,
+      1.184,
+      1.069
+     ],
+     "facet_r_mm": [
+      28.961,
+      27.86,
+      28.668,
+      29.777,
+      26.934,
+      35.184,
+      38.07,
+      39.914,
+      38.284
+     ],
+     "free_cable_mm": [
+      17.2,
+      16.74,
+      8.797,
+      6.0,
+      12.589,
+      15.992,
+      20.335,
+      23.149,
+      20.938
+     ],
+     "friction_band_over_level_range": [
+      0.421,
+      0.421,
+      0.421,
+      0.615,
+      0.421,
+      0.421,
+      0.421,
+      0.421,
+      0.421
+     ],
+     "friction_band_per_level_deg": [
+      1.138,
+      1.096,
+      0.548,
+      0.308,
+      0.548,
+      0.59,
+      0.716,
+      0.716,
+      0.674
+     ],
+     "gap_max_mm": [
+      17.2,
+      18.3,
+      19.95,
+      22.7,
+      24.1,
+      24.65,
+      25.35,
+      26.05,
+      27.1
+     ],
+     "gaps_inside_window": false,
+     "k_joint_share": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "k_level_nm_per_deg": [
+      2.438,
+      2.532,
+      5.064,
+      9.022,
+      5.064,
+      4.702,
+      3.872,
+      3.872,
+      4.114
+     ],
+     "levels": [
+      "T9/10",
+      "T10/11",
+      "T11/12",
+      "T12/L1",
+      "L1/2",
+      "L2/3",
+      "L3/4",
+      "L4/5",
+      "L5/S1"
+     ],
+     "pivot_friction_nm_per_level": 2.774,
+     "ring_keyed_bracket": {
+      "largest_share_error_half_range": 0.69,
+      "torque_to_full_twist_nm": 14.59
+     },
+     "sensitivity": {
+      "preload_x0.5": {
+       "half_range_twist_deg": [
+        1.329,
+        1.28,
+        0.64,
+        0.359,
+        0.64,
+        0.689,
+        0.837,
+        0.837,
+        0.788
+       ],
+       "largest_share_error": 0.437,
+       "torque_to_full_twist_nm": 3.291
+      },
+      "preload_x2": {
+       "half_range_twist_deg": [
+        1.329,
+        1.28,
+        0.64,
+        0.359,
+        0.64,
+        0.689,
+        0.837,
+        0.837,
+        0.788
+       ],
+       "largest_share_error": 0.437,
+       "torque_to_full_twist_nm": 13.166
+      }
+     },
+     "torque_dead_band_at_reversal_nm": 5.548,
+     "torque_to_full_twist_nm": 6.583,
+     "uniform_12mm": {
+      "half_range_twist_deg": [
+       1.225,
+       1.212,
+       1.153,
+       0.5,
+       0.806,
+       0.683,
+       0.652,
+       0.573,
+       0.596
+      ],
+      "largest_share_error": 1.0,
+      "torque_to_full_twist_nm": 12.699
+     }
+    },
+    "D_keyed": {
+     "drive_torque_full_twist_plus_load_nm": 27.298,
+     "facet_gap_mm": [
+      1.365,
+      1.264,
+      0.65,
+      0.26,
+      0.611,
+      0.86,
+      1.13,
+      1.184,
+      1.069
+     ],
+     "facet_r_mm": [
+      28.961,
+      27.86,
+      28.668,
+      29.777,
+      26.934,
+      35.184,
+      38.07,
+      39.914,
+      38.284
+     ],
+     "free_cable_mm": [
+      16.408,
+      18.3,
+      6.975,
+      6.0,
+      8.275,
+      10.432,
+      13.504,
+      15.114,
+      14.071
+     ],
+     "friction_band_over_level_range": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "friction_band_per_level_deg": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gap_max_mm": [
+      17.2,
+      18.3,
+      19.95,
+      22.7,
+      24.1,
+      24.65,
+      25.35,
+      26.05,
+      27.1
+     ],
+     "gaps_inside_window": false,
+     "k_joint_share": [
+      0.366,
+      0.446,
+      0.237,
+      0.186,
+      0.083,
+      0.076,
+      0.091,
+      0.073,
+      0.097
+     ],
+     "k_level_nm_per_deg": [
+      3.851,
+      3.999,
+      7.999,
+      10.572,
+      7.999,
+      7.427,
+      6.117,
+      6.117,
+      6.499
+     ],
+     "levels": [
+      "T9/10",
+      "T10/11",
+      "T11/12",
+      "T12/L1",
+      "L1/2",
+      "L2/3",
+      "L3/4",
+      "L4/5",
+      "L5/S1"
+     ],
+     "pivot_friction_nm_per_level": 0.0,
+     "sensitivity": {
+      "preload_x0.5": {
+       "half_range_twist_deg": [
+        1.147,
+        1.043,
+        0.61,
+        0.481,
+        0.696,
+        0.755,
+        0.904,
+        0.919,
+        0.846
+       ],
+       "largest_share_error": 0.925,
+       "torque_to_full_twist_nm": 7.52
+      },
+      "preload_x2": {
+       "half_range_twist_deg": [
+        1.418,
+        1.436,
+        0.633,
+        0.465,
+        0.582,
+        0.624,
+        0.764,
+        0.757,
+        0.721
+       ],
+       "largest_share_error": 0.861,
+       "torque_to_full_twist_nm": 20.038
+      }
+     },
+     "torque_dead_band_at_reversal_nm": 0.0,
+     "torque_to_full_twist_nm": 10.398,
+     "uniform_12mm": {
+      "half_range_twist_deg": [
+       1.094,
+       1.007,
+       0.955,
+       0.5,
+       0.908,
+       0.796,
+       0.763,
+       0.685,
+       0.692
+      ],
+      "largest_share_error": 1.0,
+      "torque_to_full_twist_nm": 13.421
+     }
+    },
+    "K": {
+     "drive_torque_full_twist_plus_load_nm": 25.532,
+     "facet_gap_mm": [
+      1.365,
+      1.264,
+      0.65,
+      0.26,
+      0.611,
+      0.86,
+      1.13,
+      1.184,
+      1.069
+     ],
+     "facet_r_mm": [
+      28.961,
+      27.86,
+      28.668,
+      29.777,
+      26.934,
+      35.184,
+      38.07,
+      39.914,
+      38.284
+     ],
+     "free_cable_mm": [
+      17.2,
+      16.472,
+      8.249,
+      6.0,
+      8.59,
+      10.284,
+      14.322,
+      17.549,
+      17.981
+     ],
+     "friction_band_over_level_range": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "friction_band_per_level_deg": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gap_max_mm": [
+      17.2,
+      18.3,
+      19.95,
+      22.7,
+      24.1,
+      24.65,
+      25.35,
+      26.05,
+      27.1
+     ],
+     "gaps_inside_window": false,
+     "k_joint_share": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "k_level_nm_per_deg": [
+      3.197,
+      3.32,
+      6.64,
+      8.32,
+      6.64,
+      6.166,
+      5.078,
+      5.078,
+      5.395
+     ],
+     "levels": [
+      "T9/10",
+      "T10/11",
+      "T11/12",
+      "T12/L1",
+      "L1/2",
+      "L2/3",
+      "L3/4",
+      "L4/5",
+      "L5/S1"
+     ],
+     "pivot_friction_nm_per_level": 0.0,
+     "sensitivity": {
+      "preload_x0.5": {
+       "half_range_twist_deg": [
+        1.303,
+        1.255,
+        0.627,
+        0.5,
+        0.627,
+        0.676,
+        0.82,
+        0.82,
+        0.772
+       ],
+       "largest_share_error": 1.0,
+       "torque_to_full_twist_nm": 4.316
+      },
+      "preload_x2": {
+       "half_range_twist_deg": [
+        1.303,
+        1.255,
+        0.627,
+        0.5,
+        0.627,
+        0.676,
+        0.82,
+        0.82,
+        0.772
+       ],
+       "largest_share_error": 1.0,
+       "torque_to_full_twist_nm": 17.264
+      }
+     },
+     "torque_dead_band_at_reversal_nm": 0.0,
+     "torque_to_full_twist_nm": 8.632,
+     "uniform_12mm": {
+      "half_range_twist_deg": [
+       1.018,
+       1.023,
+       1.022,
+       0.5,
+       0.981,
+       0.882,
+       0.769,
+       0.628,
+       0.577
+      ],
+      "largest_share_error": 1.0,
+      "torque_to_full_twist_nm": 12.934
+     }
+    }
+   },
+   "helix": {
+    "0.25 turn": {
+     "added_squeeze_n": 8184.003,
+     "bend_coupling": {
+      "full back": {
+       "common_mm": -1.161,
+       "dL_A_mm": -1.161,
+       "dL_B_mm": -1.161,
+       "induced_twist_deg_if_pair_held": 0.0
+      },
+      "full forward": {
+       "common_mm": 6.152,
+       "dL_A_mm": 6.152,
+       "dL_B_mm": 6.152,
+       "induced_twist_deg_if_pair_held": 0.0
+      },
+      "full right": {
+       "common_mm": 0.0,
+       "dL_A_mm": -12.653,
+       "dL_B_mm": 12.653,
+       "induced_twist_deg_if_pair_held": 219.262
+      }
+     },
+     "bend_wrap_rad": 0.996,
+     "crossings": [
+      {
+       "ap_mm": 16.07,
+       "behind_posterior_wall": false,
+       "in_canal": false,
+       "inside_body_outline": false,
+       "level": "T9/10",
+       "ml_mm": 19.151
+      },
+      {
+       "ap_mm": 12.5,
+       "behind_posterior_wall": false,
+       "in_canal": false,
+       "inside_body_outline": false,
+       "level": "T10/11",
+       "ml_mm": 21.651
+      },
+      {
+       "ap_mm": 8.551,
+       "behind_posterior_wall": false,
+       "in_canal": false,
+       "inside_body_outline": false,
+       "level": "T11/12",
+       "ml_mm": 23.492
+      },
+      {
+       "ap_mm": 4.341,
+       "behind_posterior_wall": false,
+       "in_canal": false,
+       "inside_body_outline": false,
+       "level": "T12/L1",
+       "ml_mm": 24.62
+      },
+      {
+       "ap_mm": 0.0,
+       "behind_posterior_wall": false,
+       "in_canal": false,
+       "inside_body_outline": false,
+       "level": "L1/2",
+       "ml_mm": 25.0
+      },
+      {
+       "ap_mm": -4.341,
+       "behind_posterior_wall": false,
+       "in_canal": false,
+       "inside_body_outline": false,
+       "level": "L2/3",
+       "ml_mm": 24.62
+      },
+      {
+       "ap_mm": -8.551,
+       "behind_posterior_wall": false,
+       "in_canal": false,
+       "inside_body_outline": false,
+       "level": "L3/4",
+       "ml_mm": 23.492
+      },
+      {
+       "ap_mm": -12.5,
+       "behind_posterior_wall": false,
+       "in_canal": false,
+       "inside_body_outline": false,
+       "level": "L4/5",
+       "ml_mm": 21.651
+      },
+      {
+       "ap_mm": -16.07,
+       "behind_posterior_wall": false,
+       "in_canal": false,
+       "inside_body_outline": false,
+       "level": "L5/S1",
+       "ml_mm": 19.151
+      }
+     ],
+     "helix_angle_deg": 7.6,
+     "length_mm": 294.326,
+     "loss_at_mu": 0.021,
+     "loss_helix_plus_bend": 0.113,
+     "loss_lead_rule": 0.145,
+     "r_mm": 25.0,
+     "tension_for_load_n": 5111.476,
+     "tension_for_load_plus_elastic_n": 8256.526,
+     "torque_per_n_nmm": 3.306,
+     "turns": 0.25,
+     "wrap_rad": 0.208,
+     "wrap_rad_lead_rule": 1.571
+    },
+    "1 turn": {
+     "added_squeeze_n": 2046.001,
+     "bend_coupling": {
+      "full back": {
+       "common_mm": 0.076,
+       "dL_A_mm": 0.076,
+       "dL_B_mm": 0.076,
+       "induced_twist_deg_if_pair_held": 0.0
+      },
+      "full forward": {
+       "common_mm": -0.353,
+       "dL_A_mm": -0.353,
+       "dL_B_mm": -0.353,
+       "induced_twist_deg_if_pair_held": 0.0
+      },
+      "full right": {
+       "common_mm": 0.0,
+       "dL_A_mm": 3.537,
+       "dL_B_mm": -3.537,
+       "induced_twist_deg_if_pair_held": -17.214
+      }
+     },
+     "bend_wrap_rad": 0.996,
+     "crossings": [
+      {
+       "ap_mm": 23.492,
+       "behind_posterior_wall": false,
+       "in_canal": false,
+       "inside_body_outline": false,
+       "level": "T9/10",
+       "ml_mm": 8.551
+      },
+      {
+       "ap_mm": 12.5,
+       "behind_posterior_wall": false,
+       "in_canal": false,
+       "inside_body_outline": false,
+       "level": "T10/11",
+       "ml_mm": 21.651
+      },
+      {
+       "ap_mm": -4.341,
+       "behind_posterior_wall": false,
+       "in_canal": false,
+       "inside_body_outline": false,
+       "level": "T11/12",
+       "ml_mm": 24.62
+      },
+      {
+       "ap_mm": -19.151,
+       "behind_posterior_wall": true,
+       "in_canal": false,
+       "inside_body_outline": false,
+       "level": "T12/L1",
+       "ml_mm": 16.07
+      },
+      {
+       "ap_mm": -25.0,
+       "behind_posterior_wall": true,
+       "in_canal": true,
+       "inside_body_outline": false,
+       "level": "L1/2",
+       "ml_mm": 0.0
+      },
+      {
+       "ap_mm": -19.151,
+       "behind_posterior_wall": true,
+       "in_canal": false,
+       "inside_body_outline": false,
+       "level": "L2/3",
+       "ml_mm": -16.07
+      },
+      {
+       "ap_mm": -4.341,
+       "behind_posterior_wall": false,
+       "in_canal": false,
+       "inside_body_outline": false,
+       "level": "L3/4",
+       "ml_mm": -24.62
+      },
+      {
+       "ap_mm": 12.5,
+       "behind_posterior_wall": false,
+       "in_canal": false,
+       "inside_body_outline": false,
+       "level": "L4/5",
+       "ml_mm": -21.651
+      },
+      {
+       "ap_mm": 23.492,
+       "behind_posterior_wall": false,
+       "in_canal": false,
+       "inside_body_outline": false,
+       "level": "L5/S1",
+       "ml_mm": -8.551
+      }
+     ],
+     "helix_angle_deg": 28.089,
+     "length_mm": 294.326,
+     "loss_at_mu": 0.256,
+     "loss_helix_plus_bend": 0.327,
+     "loss_lead_rule": 0.467,
+     "r_mm": 25.0,
+     "tension_for_load_n": 1435.745,
+     "tension_for_load_plus_elastic_n": 2319.148,
+     "torque_per_n_nmm": 11.771,
+     "turns": 1.0,
+     "wrap_rad": 2.958,
+     "wrap_rad_lead_rule": 6.283
+    }
+   },
+   "input_at": "pelvis end (tendons run down to the drive module) or the block",
+   "lead_check": {
+    "full": {
+     "helix_angle_deg": 30.657,
+     "length_mm": 265.0,
+     "loss_at_mu": 0.274,
+     "loss_lead_rule": 0.467,
+     "r_mm": 25.0,
+     "tension_for_16p9_kn": 1.326,
+     "torque_per_n_nmm": 12.748,
+     "turns": 1.0,
+     "wrap_rad": 3.204,
+     "wrap_rad_lead_rule": 6.283
+    },
+    "quarter": {
+     "helix_angle_deg": 8.429,
+     "length_mm": 265.0,
+     "loss_at_mu": 0.023,
+     "loss_lead_rule": 0.145,
+     "r_mm": 25.0,
+     "tension_for_16p9_kn": 4.612,
+     "torque_per_n_nmm": 3.665,
+     "turns": 0.25,
+     "wrap_rad": 0.23,
+     "wrap_rad_lead_rule": 1.571
+    }
+   },
+   "likeness": {
+    "error_vector_convention": "one entry per joint that twists: the nine levels T9/10..L5/S1 (driven twist minus in vivo) plus, when the option adds one, the base joint under the sacral plate (driven twist minus 0, its in-vivo value); rms_error_deg and max_error_deg are over this vector (review 2 finding 1); the *_levels_only_deg keys are the round-2 nine-level numbers",
+    "error_vector_deg": {
+     "L1/2": 0.0,
+     "L2/3": 0.0,
+     "L3/4": 0.0,
+     "L4/5": 0.0,
+     "L5/S1": 0.0,
+     "T10/11": 0.0,
+     "T11/12": 0.0,
+     "T12/L1": 0.0,
+     "T9/10": 0.0
+    },
+    "largest_level": "T9/10",
+    "largest_level_deg": 2.7,
+    "largest_ratio_to_vivo": 1.0,
+    "largest_step": {
+     "level": "T10/11",
+     "mm": 2.374,
+     "ratio": 1.0,
+     "tip_skin_depth_mm": 7.4,
+     "vivo_mm": 2.374
+    },
+    "max_error_deg": 0.0,
+    "max_error_levels_only_deg": 0.0,
+    "per_level_deg": {
+     "L1/2": 1.3,
+     "L2/3": 1.4,
+     "L3/4": 1.7,
+     "L4/5": 1.7,
+     "L5/S1": 1.6,
+     "T10/11": 2.6,
+     "T11/12": 1.3,
+     "T12/L1": 0.5,
+     "T9/10": 2.7
+    },
+    "rib10_deg": 2.7,
+    "rib10_vivo_deg": 2.7,
+    "rms_error_deg": 0.0,
+    "rms_error_levels_only_deg": 0.0,
+    "step_mm": {
+     "L1/2": 1.164,
+     "L2/3": 1.442,
+     "L3/4": 1.831,
+     "L4/5": 1.757,
+     "L5/S1": 1.631,
+     "T10/11": 2.374,
+     "T11/12": 1.13,
+     "T12/L1": 0.436,
+     "T9/10": 2.295
+    },
+    "step_vivo_mm": {
+     "L1/2": 1.164,
+     "L2/3": 1.442,
+     "L3/4": 1.831,
+     "L4/5": 1.757,
+     "L5/S1": 1.631,
+     "T10/11": 2.374,
+     "T11/12": 1.13,
+     "T12/L1": 0.436,
+     "T9/10": 2.295
+    },
+    "total_driven_deg": 14.8
+   },
+   "service": {
+    "cables_off": 2,
+    "note": "[design] 2 helical tendons with 2 end anchors; restring through every tube on the way",
+    "parts_off": 4
+   },
+   "undriven_slop_each_way_deg": {
+    "closed_0p1mm": 0
+   },
+   "walking": {
+    "covers_median": true,
+    "covers_p95": true,
+    "driven_each_way_deg": 14.8,
+    "gait_median_deg": [
+     7.49,
+     8.01
+    ],
+    "gait_p95_deg": [
+     12.68,
+     13.87
+    ],
+    "gap_to_p95_deg": [
+     -2.12,
+     -0.93
+    ],
+    "human_thorax_pelvis_each_way_deg": {
+     "S12_1p41_self": 7.2,
+     "S12_1p4_m_s": 7.65,
+     "S13_1p06": 3.0
+    }
+   }
+  },
+  "spiral_junction": {
+   "driven_levels": [
+    "T9/10",
+    "T10/11",
+    "T11/12"
+   ],
+   "families": {
+    "B": {
+     "drive_torque_full_twist_plus_load_nm": 26.257,
+     "facet_gap_mm": [
+      1.365,
+      1.264,
+      0.65
+     ],
+     "facet_r_mm": [
+      28.961,
+      27.86,
+      28.668
+     ],
+     "free_cable_mm": [
+      17.2,
+      16.74,
+      8.797
+     ],
+     "friction_band_over_level_range": [
+      0.421,
+      0.421,
+      0.421
+     ],
+     "friction_band_per_level_deg": [
+      1.138,
+      1.096,
+      0.548
+     ],
+     "gap_max_mm": [
+      17.2,
+      18.3,
+      19.95
+     ],
+     "gaps_inside_window": true,
+     "k_joint_share": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "k_level_nm_per_deg": [
+      2.438,
+      2.532,
+      5.064
+     ],
+     "levels": [
+      "T9/10",
+      "T10/11",
+      "T11/12"
+     ],
+     "pivot_friction_nm_per_level": 2.774,
+     "ring_keyed_bracket": {
+      "largest_share_error_half_range": 0.331,
+      "torque_to_full_twist_nm": 14.59
+     },
+     "sensitivity": {
+      "preload_x0.5": {
+       "half_range_twist_deg": [
+        1.35,
+        1.3,
+        0.65
+       ],
+       "largest_share_error": 0.0,
+       "torque_to_full_twist_nm": 3.291
+      },
+      "preload_x2": {
+       "half_range_twist_deg": [
+        1.35,
+        1.3,
+        0.65
+       ],
+       "largest_share_error": 0.0,
+       "torque_to_full_twist_nm": 13.166
+      }
+     },
+     "torque_dead_band_at_reversal_nm": 5.548,
+     "torque_to_full_twist_nm": 6.583,
+     "uniform_12mm": {
+      "half_range_twist_deg": [
+       1.126,
+       1.114,
+       1.06
+      ],
+      "largest_share_error": 0.631,
+      "torque_to_full_twist_nm": 9.436
+     }
+    },
+    "D_keyed": {
+     "drive_torque_full_twist_plus_load_nm": 27.298,
+     "facet_gap_mm": [
+      1.365,
+      1.264,
+      0.65
+     ],
+     "facet_r_mm": [
+      28.961,
+      27.86,
+      28.668
+     ],
+     "free_cable_mm": [
+      16.408,
+      18.3,
+      6.975
+     ],
+     "friction_band_over_level_range": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "friction_band_per_level_deg": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gap_max_mm": [
+      17.2,
+      18.3,
+      19.95
+     ],
+     "gaps_inside_window": true,
+     "k_joint_share": [
+      0.366,
+      0.446,
+      0.237
+     ],
+     "k_level_nm_per_deg": [
+      3.851,
+      3.999,
+      7.999
+     ],
+     "levels": [
+      "T9/10",
+      "T10/11",
+      "T11/12"
+     ],
+     "pivot_friction_nm_per_level": 0.0,
+     "sensitivity": {
+      "preload_x0.5": {
+       "half_range_twist_deg": [
+        1.352,
+        1.229,
+        0.719
+       ],
+       "largest_share_error": 0.106,
+       "torque_to_full_twist_nm": 7.52
+      },
+      "preload_x2": {
+       "half_range_twist_deg": [
+        1.342,
+        1.359,
+        0.599
+       ],
+       "largest_share_error": 0.079,
+       "torque_to_full_twist_nm": 18.334
+      }
+     },
+     "torque_dead_band_at_reversal_nm": 0.0,
+     "torque_to_full_twist_nm": 10.398,
+     "uniform_12mm": {
+      "half_range_twist_deg": [
+       1.182,
+       1.087,
+       1.031
+      ],
+      "largest_share_error": 0.586,
+      "torque_to_full_twist_nm": 13.421
+     }
+    },
+    "K": {
+     "drive_torque_full_twist_plus_load_nm": 25.532,
+     "facet_gap_mm": [
+      1.365,
+      1.264,
+      0.65
+     ],
+     "facet_r_mm": [
+      28.961,
+      27.86,
+      28.668
+     ],
+     "free_cable_mm": [
+      17.2,
+      16.472,
+      8.249
+     ],
+     "friction_band_over_level_range": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "friction_band_per_level_deg": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gap_max_mm": [
+      17.2,
+      18.3,
+      19.95
+     ],
+     "gaps_inside_window": true,
+     "k_joint_share": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "k_level_nm_per_deg": [
+      3.197,
+      3.32,
+      6.64
+     ],
+     "levels": [
+      "T9/10",
+      "T10/11",
+      "T11/12"
+     ],
+     "pivot_friction_nm_per_level": 0.0,
+     "sensitivity": {
+      "preload_x0.5": {
+       "half_range_twist_deg": [
+        1.35,
+        1.3,
+        0.65
+       ],
+       "largest_share_error": 0.0,
+       "torque_to_full_twist_nm": 4.316
+      },
+      "preload_x2": {
+       "half_range_twist_deg": [
+        1.35,
+        1.3,
+        0.65
+       ],
+       "largest_share_error": 0.0,
+       "torque_to_full_twist_nm": 17.264
+      }
+     },
+     "torque_dead_band_at_reversal_nm": 0.0,
+     "torque_to_full_twist_nm": 8.632,
+     "uniform_12mm": {
+      "half_range_twist_deg": [
+       1.097,
+       1.103,
+       1.101
+      ],
+      "largest_share_error": 0.694,
+      "torque_to_full_twist_nm": 12.373
+     }
+    }
+   },
+   "helix": {
+    "0.25 turn": {
+     "added_squeeze_n": 2374.52,
+     "bend_coupling": {
+      "full back": {
+       "common_mm": -0.044,
+       "dL_A_mm": -0.044,
+       "dL_B_mm": -0.044,
+       "induced_twist_deg_if_pair_held": 0.0
+      },
+      "full forward": {
+       "common_mm": 0.065,
+       "dL_A_mm": 0.065,
+       "dL_B_mm": 0.065,
+       "induced_twist_deg_if_pair_held": 0.0
+      },
+      "full right": {
+       "common_mm": 0.0,
+       "dL_A_mm": -2.259,
+       "dL_B_mm": 2.259,
+       "induced_twist_deg_if_pair_held": 12.392
+      }
+     },
+     "bend_wrap_rad": 0.112,
+     "crossings": [
+      {
+       "ap_mm": 12.5,
+       "behind_posterior_wall": false,
+       "in_canal": false,
+       "inside_body_outline": false,
+       "level": "T9/10",
+       "ml_mm": 21.651
+      },
+      {
+       "ap_mm": 0.0,
+       "behind_posterior_wall": false,
+       "in_canal": false,
+       "inside_body_outline": false,
+       "level": "T10/11",
+       "ml_mm": 25.0
+      },
+      {
+       "ap_mm": -12.5,
+       "behind_posterior_wall": false,
+       "in_canal": false,
+       "inside_body_outline": false,
+       "level": "T11/12",
+       "ml_mm": 21.651
+      }
+     ],
+     "helix_angle_deg": 24.696,
+     "length_mm": 85.396,
+     "loss_at_mu": 0.064,
+     "loss_helix_plus_bend": 0.074,
+     "loss_lead_rule": 0.145,
+     "r_mm": 25.0,
+     "tension_for_load_n": 1618.008,
+     "tension_for_load_plus_elastic_n": 2613.556,
+     "torque_per_n_nmm": 10.445,
+     "turns": 0.25,
+     "wrap_rad": 0.656,
+     "wrap_rad_lead_rule": 1.571
+    },
+    "0.5 turn": {
+     "added_squeeze_n": 1187.26,
+     "bend_coupling": {
+      "full back": {
+       "common_mm": -0.076,
+       "dL_A_mm": -0.076,
+       "dL_B_mm": -0.076,
+       "induced_twist_deg_if_pair_held": 0.0
+      },
+      "full forward": {
+       "common_mm": 0.113,
+       "dL_A_mm": 0.113,
+       "dL_B_mm": 0.113,
+       "induced_twist_deg_if_pair_held": 0.0
+      },
+      "full right": {
+       "common_mm": 0.0,
+       "dL_A_mm": -1.636,
+       "dL_B_mm": 1.636,
+       "induced_twist_deg_if_pair_held": 5.54
+      }
+     },
+     "bend_wrap_rad": 0.112,
+     "crossings": [
+      {
+       "ap_mm": 21.651,
+       "behind_posterior_wall": false,
+       "in_canal": false,
+       "inside_body_outline": false,
+       "level": "T9/10",
+       "ml_mm": 12.5
+      },
+      {
+       "ap_mm": 0.0,
+       "behind_posterior_wall": false,
+       "in_canal": false,
+       "inside_body_outline": false,
+       "level": "T10/11",
+       "ml_mm": 25.0
+      },
+      {
+       "ap_mm": -21.651,
+       "behind_posterior_wall": true,
+       "in_canal": false,
+       "inside_body_outline": false,
+       "level": "T11/12",
+       "ml_mm": 12.5
+      }
+     ],
+     "helix_angle_deg": 42.605,
+     "length_mm": 85.396,
+     "loss_at_mu": 0.192,
+     "loss_helix_plus_bend": 0.201,
+     "loss_lead_rule": 0.27,
+     "r_mm": 25.0,
+     "tension_for_load_n": 998.609,
+     "tension_for_load_plus_elastic_n": 1613.045,
+     "torque_per_n_nmm": 16.924,
+     "turns": 0.5,
+     "wrap_rad": 2.127,
+     "wrap_rad_lead_rule": 3.142
+    }
+   },
+   "input_at": "pelvis end (tendons run down to the drive module) or the block",
+   "likeness": {
+    "error_vector_convention": "one entry per joint that twists: the nine levels T9/10..L5/S1 (driven twist minus in vivo) plus, when the option adds one, the base joint under the sacral plate (driven twist minus 0, its in-vivo value); rms_error_deg and max_error_deg are over this vector (review 2 finding 1); the *_levels_only_deg keys are the round-2 nine-level numbers",
+    "error_vector_deg": {
+     "L1/2": -1.3,
+     "L2/3": -1.4,
+     "L3/4": -1.7,
+     "L4/5": -1.7,
+     "L5/S1": -1.6,
+     "T10/11": 0.0,
+     "T11/12": 0.0,
+     "T12/L1": -0.5,
+     "T9/10": 0.0
+    },
+    "largest_level": "T9/10",
+    "largest_level_deg": 2.7,
+    "largest_ratio_to_vivo": 1.0,
+    "largest_step": {
+     "level": "T10/11",
+     "mm": 2.374,
+     "ratio": 1.0,
+     "tip_skin_depth_mm": 7.4,
+     "vivo_mm": 2.374
+    },
+    "max_error_deg": 1.7,
+    "max_error_levels_only_deg": 1.7,
+    "per_level_deg": {
+     "L1/2": 0.0,
+     "L2/3": 0.0,
+     "L3/4": 0.0,
+     "L4/5": 0.0,
+     "L5/S1": 0.0,
+     "T10/11": 2.6,
+     "T11/12": 1.3,
+     "T12/L1": 0.0,
+     "T9/10": 2.7
+    },
+    "rib10_deg": 2.7,
+    "rib10_vivo_deg": 2.7,
+    "rms_error_deg": 1.166,
+    "rms_error_levels_only_deg": 1.166,
+    "step_mm": {
+     "L1/2": 0.0,
+     "L2/3": 0.0,
+     "L3/4": 0.0,
+     "L4/5": 0.0,
+     "L5/S1": 0.0,
+     "T10/11": 2.374,
+     "T11/12": 1.13,
+     "T12/L1": 0.0,
+     "T9/10": 2.295
+    },
+    "step_vivo_mm": {
+     "L1/2": 1.164,
+     "L2/3": 1.442,
+     "L3/4": 1.831,
+     "L4/5": 1.757,
+     "L5/S1": 1.631,
+     "T10/11": 2.374,
+     "T11/12": 1.13,
+     "T12/L1": 0.436,
+     "T9/10": 2.295
+    },
+    "total_driven_deg": 6.6
+   },
+   "service": {
+    "cables_off": 2,
+    "note": "[design] 2 helical tendons with 2 end anchors; restring through every tube on the way",
+    "parts_off": 4
+   },
+   "undriven_slop_each_way_deg": {
+    "closed_0p1mm": 1.012
+   },
+   "walking": {
+    "covers_median": false,
+    "covers_p95": false,
+    "driven_each_way_deg": 6.6,
+    "gait_median_deg": [
+     7.49,
+     8.01
+    ],
+    "gait_p95_deg": [
+     12.68,
+     13.87
+    ],
+    "gap_to_p95_deg": [
+     6.08,
+     7.27
+    ],
+    "human_thorax_pelvis_each_way_deg": {
+     "S12_1p41_self": 7.2,
+     "S12_1p4_m_s": 7.65,
+     "S13_1p06": 3.0
+    }
+   }
+  },
+  "torque_shaft_full": {
+   "cardan_chain": {
+    "Ruland US10": {
+     "backlash_pct_of_each_way_range": [
+      9.459,
+      15.203
+     ],
+     "backlash_total_deg": [
+      1.4,
+      2.25
+     ],
+     "canal": [
+      {
+       "body_wall_after_opening_mm": 3.95,
+       "body_wall_canal_to_14mm_centre_bore_mm": 6.4,
+       "canal_projected_inscribed_mm": 12.8,
+       "lamina_after_opening_mm": 3.15,
+       "lamina_mm": 5.6,
+       "needed_mm": 17.7,
+       "opening_mm": 4.9,
+       "vertebra": "T9"
+      },
+      {
+       "body_wall_after_opening_mm": 4.1,
+       "body_wall_canal_to_14mm_centre_bore_mm": 6.6,
+       "canal_projected_inscribed_mm": 12.7,
+       "lamina_after_opening_mm": 1.75,
+       "lamina_mm": 4.25,
+       "needed_mm": 17.7,
+       "opening_mm": 5.0,
+       "vertebra": "T10"
+      },
+      {
+       "body_wall_after_opening_mm": 3.95,
+       "body_wall_canal_to_14mm_centre_bore_mm": 6.4,
+       "canal_projected_inscribed_mm": 12.8,
+       "lamina_after_opening_mm": 3.45,
+       "lamina_mm": 5.9,
+       "needed_mm": 17.7,
+       "opening_mm": 4.9,
+       "vertebra": "T11"
+      },
+      {
+       "body_wall_after_opening_mm": 2.85,
+       "body_wall_canal_to_14mm_centre_bore_mm": 5.4,
+       "canal_projected_inscribed_mm": 12.6,
+       "lamina_after_opening_mm": 4.25,
+       "lamina_mm": 6.8,
+       "needed_mm": 17.7,
+       "opening_mm": 5.1,
+       "vertebra": "T12"
+      },
+      {
+       "body_wall_after_opening_mm": 1.9,
+       "body_wall_canal_to_14mm_centre_bore_mm": 4.9,
+       "canal_projected_inscribed_mm": 11.7,
+       "lamina_after_opening_mm": 3.95,
+       "lamina_mm": 6.95,
+       "needed_mm": 17.7,
+       "opening_mm": 6.0,
+       "vertebra": "L1"
+      },
+      {
+       "body_wall_after_opening_mm": 3.6,
+       "body_wall_canal_to_14mm_centre_bore_mm": 7.1,
+       "canal_projected_inscribed_mm": 10.7,
+       "lamina_after_opening_mm": 10.95,
+       "lamina_mm": 14.45,
+       "needed_mm": 17.7,
+       "opening_mm": 7.0,
+       "vertebra": "L2"
+      },
+      {
+       "body_wall_after_opening_mm": 7.1,
+       "body_wall_canal_to_14mm_centre_bore_mm": 10.1,
+       "canal_projected_inscribed_mm": 11.7,
+       "lamina_after_opening_mm": 11.15,
+       "lamina_mm": 14.15,
+       "needed_mm": 17.7,
+       "opening_mm": 6.0,
+       "vertebra": "L3"
+      },
+      {
+       "body_wall_after_opening_mm": 10.0,
+       "body_wall_canal_to_14mm_centre_bore_mm": 11.6,
+       "canal_projected_inscribed_mm": 14.5,
+       "lamina_after_opening_mm": 10.65,
+       "lamina_mm": 12.25,
+       "needed_mm": 17.7,
+       "opening_mm": 3.2,
+       "vertebra": "L4"
+      },
+      {
+       "body_wall_after_opening_mm": 12.15,
+       "body_wall_canal_to_14mm_centre_bore_mm": 12.4,
+       "canal_projected_inscribed_mm": 17.2,
+       "lamina_after_opening_mm": 5.35,
+       "lamina_mm": 5.6,
+       "needed_mm": 17.7,
+       "opening_mm": 0.5,
+       "vertebra": "L5"
+      }
+     ],
+     "hpc_factor_at_angle": 0.378,
+     "joint_angles_full_forward_side_deg": [
+      8.897,
+      15.323,
+      27.259
+     ],
+     "joint_levels": [
+      "T9/10",
+      "T12/L1",
+      "L5/S1"
+     ],
+     "joints": 3,
+     "largest_angle_pose": "full back + side",
+     "largest_bend_induced_twist_deg": 2.128,
+     "largest_canal_deviation_mm": 17.386,
+     "largest_joint_angle_deg": 34.785,
+     "largest_opening_mm": 7.0,
+     "largest_transmission_error_deg": 2.125,
+     "levels_without_a_joint": [
+      "T10/11",
+      "T11/12",
+      "L1/2",
+      "L2/3",
+      "L3/4",
+      "L4/5"
+     ],
+     "load_nm": 27.298,
+     "pitches_mm": [
+      27.5,
+      29.1,
+      30.8,
+      34.6,
+      33.6,
+      35.7,
+      35.0,
+      37.1
+     ],
+     "rated_at_angle_nm": 5.787,
+     "slider_travel_per_segment_mm": [
+      [
+       -2.087,
+       2.907
+      ],
+      [
+       -9.062,
+       21.521
+      ]
+     ],
+     "sliders": 2
+    },
+    "Ruland US14": {
+     "backlash_pct_of_each_way_range": [
+      9.459,
+      15.203
+     ],
+     "backlash_total_deg": [
+      1.4,
+      2.25
+     ],
+     "canal": [
+      {
+       "body_wall_after_opening_mm": 0.75,
+       "body_wall_canal_to_14mm_centre_bore_mm": 6.4,
+       "canal_projected_inscribed_mm": 12.8,
+       "lamina_after_opening_mm": -0.05,
+       "lamina_mm": 5.6,
+       "needed_mm": 24.1,
+       "opening_mm": 11.3,
+       "vertebra": "T9"
+      },
+      {
+       "body_wall_after_opening_mm": 0.9,
+       "body_wall_canal_to_14mm_centre_bore_mm": 6.6,
+       "canal_projected_inscribed_mm": 12.7,
+       "lamina_after_opening_mm": -1.45,
+       "lamina_mm": 4.25,
+       "needed_mm": 24.1,
+       "opening_mm": 11.4,
+       "vertebra": "T10"
+      },
+      {
+       "body_wall_after_opening_mm": 0.75,
+       "body_wall_canal_to_14mm_centre_bore_mm": 6.4,
+       "canal_projected_inscribed_mm": 12.8,
+       "lamina_after_opening_mm": 0.25,
+       "lamina_mm": 5.9,
+       "needed_mm": 24.1,
+       "opening_mm": 11.3,
+       "vertebra": "T11"
+      },
+      {
+       "body_wall_after_opening_mm": -0.35,
+       "body_wall_canal_to_14mm_centre_bore_mm": 5.4,
+       "canal_projected_inscribed_mm": 12.6,
+       "lamina_after_opening_mm": 1.05,
+       "lamina_mm": 6.8,
+       "needed_mm": 24.1,
+       "opening_mm": 11.5,
+       "vertebra": "T12"
+      },
+      {
+       "body_wall_after_opening_mm": -1.3,
+       "body_wall_canal_to_14mm_centre_bore_mm": 4.9,
+       "canal_projected_inscribed_mm": 11.7,
+       "lamina_after_opening_mm": 0.75,
+       "lamina_mm": 6.95,
+       "needed_mm": 24.1,
+       "opening_mm": 12.4,
+       "vertebra": "L1"
+      },
+      {
+       "body_wall_after_opening_mm": 0.4,
+       "body_wall_canal_to_14mm_centre_bore_mm": 7.1,
+       "canal_projected_inscribed_mm": 10.7,
+       "lamina_after_opening_mm": 7.75,
+       "lamina_mm": 14.45,
+       "needed_mm": 24.1,
+       "opening_mm": 13.4,
+       "vertebra": "L2"
+      },
+      {
+       "body_wall_after_opening_mm": 3.9,
+       "body_wall_canal_to_14mm_centre_bore_mm": 10.1,
+       "canal_projected_inscribed_mm": 11.7,
+       "lamina_after_opening_mm": 7.95,
+       "lamina_mm": 14.15,
+       "needed_mm": 24.1,
+       "opening_mm": 12.4,
+       "vertebra": "L3"
+      },
+      {
+       "body_wall_after_opening_mm": 6.8,
+       "body_wall_canal_to_14mm_centre_bore_mm": 11.6,
+       "canal_projected_inscribed_mm": 14.5,
+       "lamina_after_opening_mm": 7.45,
+       "lamina_mm": 12.25,
+       "needed_mm": 24.1,
+       "opening_mm": 9.6,
+       "vertebra": "L4"
+      },
+      {
+       "body_wall_after_opening_mm": 8.95,
+       "body_wall_canal_to_14mm_centre_bore_mm": 12.4,
+       "canal_projected_inscribed_mm": 17.2,
+       "lamina_after_opening_mm": 2.15,
+       "lamina_mm": 5.6,
+       "needed_mm": 24.1,
+       "opening_mm": 6.9,
+       "vertebra": "L5"
+      }
+     ],
+     "hpc_factor_at_angle": 0.378,
+     "joint_angles_full_forward_side_deg": [
+      8.897,
+      15.323,
+      27.259
+     ],
+     "joint_levels": [
+      "T9/10",
+      "T12/L1",
+      "L5/S1"
+     ],
+     "joints": 3,
+     "largest_angle_pose": "full back + side",
+     "largest_bend_induced_twist_deg": 2.128,
+     "largest_canal_deviation_mm": 17.386,
+     "largest_joint_angle_deg": 34.785,
+     "largest_opening_mm": 13.4,
+     "largest_transmission_error_deg": 2.125,
+     "levels_without_a_joint": [
+      "T10/11",
+      "T11/12",
+      "L1/2",
+      "L2/3",
+      "L3/4",
+      "L4/5"
+     ],
+     "load_nm": 27.298,
+     "pitches_mm": [
+      27.5,
+      29.1,
+      30.8,
+      34.6,
+      33.6,
+      35.7,
+      35.0,
+      37.1
+     ],
+     "rated_at_angle_nm": 10.666,
+     "slider_travel_per_segment_mm": [
+      [
+       -2.087,
+       2.907
+      ],
+      [
+       -9.062,
+       21.521
+      ]
+     ],
+     "sliders": 2
+    }
+   },
+   "driven_levels": [
+    "T9/10",
+    "T10/11",
+    "T11/12",
+    "T12/L1",
+    "L1/2",
+    "L2/3",
+    "L3/4",
+    "L4/5",
+    "L5/S1"
+   ],
+   "families": {
+    "B": {
+     "drive_torque_full_twist_plus_load_nm": 26.257,
+     "facet_gap_mm": [
+      1.365,
+      1.264,
+      0.65,
+      0.26,
+      0.611,
+      0.86,
+      1.13,
+      1.184,
+      1.069
+     ],
+     "facet_r_mm": [
+      28.961,
+      27.86,
+      28.668,
+      29.777,
+      26.934,
+      35.184,
+      38.07,
+      39.914,
+      38.284
+     ],
+     "free_cable_mm": [
+      17.2,
+      16.74,
+      8.797,
+      6.0,
+      12.589,
+      15.992,
+      20.335,
+      23.149,
+      20.938
+     ],
+     "friction_band_over_level_range": [
+      0.421,
+      0.421,
+      0.421,
+      0.615,
+      0.421,
+      0.421,
+      0.421,
+      0.421,
+      0.421
+     ],
+     "friction_band_per_level_deg": [
+      1.138,
+      1.096,
+      0.548,
+      0.308,
+      0.548,
+      0.59,
+      0.716,
+      0.716,
+      0.674
+     ],
+     "gap_max_mm": [
+      17.2,
+      18.3,
+      19.95,
+      22.7,
+      24.1,
+      24.65,
+      25.35,
+      26.05,
+      27.1
+     ],
+     "gaps_inside_window": false,
+     "k_joint_share": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "k_level_nm_per_deg": [
+      2.438,
+      2.532,
+      5.064,
+      9.022,
+      5.064,
+      4.702,
+      3.872,
+      3.872,
+      4.114
+     ],
+     "levels": [
+      "T9/10",
+      "T10/11",
+      "T11/12",
+      "T12/L1",
+      "L1/2",
+      "L2/3",
+      "L3/4",
+      "L4/5",
+      "L5/S1"
+     ],
+     "pivot_friction_nm_per_level": 2.774,
+     "ring_keyed_bracket": {
+      "largest_share_error_half_range": 0.69,
+      "torque_to_full_twist_nm": 14.59
+     },
+     "sensitivity": {
+      "preload_x0.5": {
+       "half_range_twist_deg": [
+        1.329,
+        1.28,
+        0.64,
+        0.359,
+        0.64,
+        0.689,
+        0.837,
+        0.837,
+        0.788
+       ],
+       "largest_share_error": 0.437,
+       "torque_to_full_twist_nm": 3.291
+      },
+      "preload_x2": {
+       "half_range_twist_deg": [
+        1.329,
+        1.28,
+        0.64,
+        0.359,
+        0.64,
+        0.689,
+        0.837,
+        0.837,
+        0.788
+       ],
+       "largest_share_error": 0.437,
+       "torque_to_full_twist_nm": 13.166
+      }
+     },
+     "torque_dead_band_at_reversal_nm": 5.548,
+     "torque_to_full_twist_nm": 6.583,
+     "uniform_12mm": {
+      "half_range_twist_deg": [
+       1.225,
+       1.212,
+       1.153,
+       0.5,
+       0.806,
+       0.683,
+       0.652,
+       0.573,
+       0.596
+      ],
+      "largest_share_error": 1.0,
+      "torque_to_full_twist_nm": 12.699
+     }
+    },
+    "D_keyed": {
+     "drive_torque_full_twist_plus_load_nm": 27.298,
+     "facet_gap_mm": [
+      1.365,
+      1.264,
+      0.65,
+      0.26,
+      0.611,
+      0.86,
+      1.13,
+      1.184,
+      1.069
+     ],
+     "facet_r_mm": [
+      28.961,
+      27.86,
+      28.668,
+      29.777,
+      26.934,
+      35.184,
+      38.07,
+      39.914,
+      38.284
+     ],
+     "free_cable_mm": [
+      16.408,
+      18.3,
+      6.975,
+      6.0,
+      8.275,
+      10.432,
+      13.504,
+      15.114,
+      14.071
+     ],
+     "friction_band_over_level_range": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "friction_band_per_level_deg": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gap_max_mm": [
+      17.2,
+      18.3,
+      19.95,
+      22.7,
+      24.1,
+      24.65,
+      25.35,
+      26.05,
+      27.1
+     ],
+     "gaps_inside_window": false,
+     "k_joint_share": [
+      0.366,
+      0.446,
+      0.237,
+      0.186,
+      0.083,
+      0.076,
+      0.091,
+      0.073,
+      0.097
+     ],
+     "k_level_nm_per_deg": [
+      3.851,
+      3.999,
+      7.999,
+      10.572,
+      7.999,
+      7.427,
+      6.117,
+      6.117,
+      6.499
+     ],
+     "levels": [
+      "T9/10",
+      "T10/11",
+      "T11/12",
+      "T12/L1",
+      "L1/2",
+      "L2/3",
+      "L3/4",
+      "L4/5",
+      "L5/S1"
+     ],
+     "pivot_friction_nm_per_level": 0.0,
+     "sensitivity": {
+      "preload_x0.5": {
+       "half_range_twist_deg": [
+        1.147,
+        1.043,
+        0.61,
+        0.481,
+        0.696,
+        0.755,
+        0.904,
+        0.919,
+        0.846
+       ],
+       "largest_share_error": 0.925,
+       "torque_to_full_twist_nm": 7.52
+      },
+      "preload_x2": {
+       "half_range_twist_deg": [
+        1.418,
+        1.436,
+        0.633,
+        0.465,
+        0.582,
+        0.624,
+        0.764,
+        0.757,
+        0.721
+       ],
+       "largest_share_error": 0.861,
+       "torque_to_full_twist_nm": 20.038
+      }
+     },
+     "torque_dead_band_at_reversal_nm": 0.0,
+     "torque_to_full_twist_nm": 10.398,
+     "uniform_12mm": {
+      "half_range_twist_deg": [
+       1.094,
+       1.007,
+       0.955,
+       0.5,
+       0.908,
+       0.796,
+       0.763,
+       0.685,
+       0.692
+      ],
+      "largest_share_error": 1.0,
+      "torque_to_full_twist_nm": 13.421
+     }
+    },
+    "K": {
+     "drive_torque_full_twist_plus_load_nm": 25.532,
+     "facet_gap_mm": [
+      1.365,
+      1.264,
+      0.65,
+      0.26,
+      0.611,
+      0.86,
+      1.13,
+      1.184,
+      1.069
+     ],
+     "facet_r_mm": [
+      28.961,
+      27.86,
+      28.668,
+      29.777,
+      26.934,
+      35.184,
+      38.07,
+      39.914,
+      38.284
+     ],
+     "free_cable_mm": [
+      17.2,
+      16.472,
+      8.249,
+      6.0,
+      8.59,
+      10.284,
+      14.322,
+      17.549,
+      17.981
+     ],
+     "friction_band_over_level_range": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "friction_band_per_level_deg": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gap_max_mm": [
+      17.2,
+      18.3,
+      19.95,
+      22.7,
+      24.1,
+      24.65,
+      25.35,
+      26.05,
+      27.1
+     ],
+     "gaps_inside_window": false,
+     "k_joint_share": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "k_level_nm_per_deg": [
+      3.197,
+      3.32,
+      6.64,
+      8.32,
+      6.64,
+      6.166,
+      5.078,
+      5.078,
+      5.395
+     ],
+     "levels": [
+      "T9/10",
+      "T10/11",
+      "T11/12",
+      "T12/L1",
+      "L1/2",
+      "L2/3",
+      "L3/4",
+      "L4/5",
+      "L5/S1"
+     ],
+     "pivot_friction_nm_per_level": 0.0,
+     "sensitivity": {
+      "preload_x0.5": {
+       "half_range_twist_deg": [
+        1.303,
+        1.255,
+        0.627,
+        0.5,
+        0.627,
+        0.676,
+        0.82,
+        0.82,
+        0.772
+       ],
+       "largest_share_error": 1.0,
+       "torque_to_full_twist_nm": 4.316
+      },
+      "preload_x2": {
+       "half_range_twist_deg": [
+        1.303,
+        1.255,
+        0.627,
+        0.5,
+        0.627,
+        0.676,
+        0.82,
+        0.82,
+        0.772
+       ],
+       "largest_share_error": 1.0,
+       "torque_to_full_twist_nm": 17.264
+      }
+     },
+     "torque_dead_band_at_reversal_nm": 0.0,
+     "torque_to_full_twist_nm": 8.632,
+     "uniform_12mm": {
+      "half_range_twist_deg": [
+       1.018,
+       1.023,
+       1.022,
+       0.5,
+       0.981,
+       0.882,
+       0.769,
+       0.628,
+       0.577
+      ],
+      "largest_share_error": 1.0,
+      "torque_to_full_twist_nm": 12.934
+     }
+    }
+   },
+   "flexible_shaft": {
+    "bend_radius_by_pose": {
+     "full back": {
+      "at_guide_point": 5,
+      "smallest_radius_mm": 115.056
+     },
+     "full back + side": {
+      "at_guide_point": 5,
+      "smallest_radius_mm": 106.645
+     },
+     "full forward": {
+      "at_guide_point": 8,
+      "smallest_radius_mm": 189.812
+     },
+     "full forward + side": {
+      "at_guide_point": 8,
+      "smallest_radius_mm": 179.026
+     },
+     "full side": {
+      "at_guide_point": 5,
+      "smallest_radius_mm": 136.48
+     }
+    },
+    "canal_path_mm": 277.864,
+    "note": "the shaft rides in the canal over its whole length; casing fixed at the pelvis, core fixed in the block",
+    "rows": {
+     "HPC FDS13": {
+      "bend_radius_ok": false,
+      "canal_opening_mm": 8.0,
+      "canal_smallest_bend_radius_mm": 106.645,
+      "casing_od_mm": 16.7,
+      "core_mm": 12.7,
+      "load_nm": 27.298,
+      "min_bend_r_mm": 250.0,
+      "src": "twist-hardware.md FS2",
+      "torque_nm_range": [
+       23.0,
+       56.0
+      ],
+      "wind_up_at_load_deg": [
+       8.344,
+       15.171
+      ],
+      "wind_up_over_range_pct": [
+       56.377,
+       102.503
+      ]
+     },
+     "HPC FDS9": {
+      "bend_radius_ok": false,
+      "canal_opening_mm": 4.82,
+      "canal_smallest_bend_radius_mm": 106.645,
+      "casing_od_mm": 13.52,
+      "core_mm": 9.52,
+      "load_nm": 27.298,
+      "min_bend_r_mm": 200.0,
+      "src": "twist-hardware.md FS1",
+      "torque_nm_range": [
+       13.0,
+       28.0
+      ],
+      "wind_up_at_load_deg": [
+       22.756,
+       47.787
+      ],
+      "wind_up_over_range_pct": [
+       153.755,
+       322.886
+      ]
+     },
+     "McMaster 5/8 in": {
+      "bend_radius_ok": false,
+      "canal_opening_mm": 11.2,
+      "canal_smallest_bend_radius_mm": 106.645,
+      "casing_od_mm": 19.9,
+      "core_mm": 15.9,
+      "load_nm": 27.298,
+      "min_bend_r_mm": 305.0,
+      "src": "twist-hardware.md FS4",
+      "torque_nm_range": [
+       17.9,
+       26.6
+      ],
+      "wind_up_at_load_deg": null,
+      "wind_up_over_range_pct": null
+     }
+    }
+   },
+   "input_at": "pelvis (with the other drives)",
+   "likeness": {
+    "error_vector_convention": "one entry per joint that twists: the nine levels T9/10..L5/S1 (driven twist minus in vivo) plus, when the option adds one, the base joint under the sacral plate (driven twist minus 0, its in-vivo value); rms_error_deg and max_error_deg are over this vector (review 2 finding 1); the *_levels_only_deg keys are the round-2 nine-level numbers",
+    "error_vector_deg": {
+     "L1/2": 0.0,
+     "L2/3": 0.0,
+     "L3/4": 0.0,
+     "L4/5": 0.0,
+     "L5/S1": 0.0,
+     "T10/11": 0.0,
+     "T11/12": 0.0,
+     "T12/L1": 0.0,
+     "T9/10": 0.0
+    },
+    "largest_level": "T9/10",
+    "largest_level_deg": 2.7,
+    "largest_ratio_to_vivo": 1.0,
+    "largest_step": {
+     "level": "T10/11",
+     "mm": 2.374,
+     "ratio": 1.0,
+     "tip_skin_depth_mm": 7.4,
+     "vivo_mm": 2.374
+    },
+    "max_error_deg": 0.0,
+    "max_error_levels_only_deg": 0.0,
+    "per_level_deg": {
+     "L1/2": 1.3,
+     "L2/3": 1.4,
+     "L3/4": 1.7,
+     "L4/5": 1.7,
+     "L5/S1": 1.6,
+     "T10/11": 2.6,
+     "T11/12": 1.3,
+     "T12/L1": 0.5,
+     "T9/10": 2.7
+    },
+    "rib10_deg": 2.7,
+    "rib10_vivo_deg": 2.7,
+    "rms_error_deg": 0.0,
+    "rms_error_levels_only_deg": 0.0,
+    "step_mm": {
+     "L1/2": 1.164,
+     "L2/3": 1.442,
+     "L3/4": 1.831,
+     "L4/5": 1.757,
+     "L5/S1": 1.631,
+     "T10/11": 2.374,
+     "T11/12": 1.13,
+     "T12/L1": 0.436,
+     "T9/10": 2.295
+    },
+    "step_vivo_mm": {
+     "L1/2": 1.164,
+     "L2/3": 1.442,
+     "L3/4": 1.831,
+     "L4/5": 1.757,
+     "L5/S1": 1.631,
+     "T10/11": 2.374,
+     "T11/12": 1.13,
+     "T12/L1": 0.436,
+     "T9/10": 2.295
+    },
+    "total_driven_deg": 14.8
+   },
+   "service": {
+    "cardan_chain": {
+     "cables_off": 0,
+     "note": "[design] joints and segments drawn out from the pelvis end",
+     "parts_off": 6
+    },
+    "flexible_shaft": {
+     "cables_off": 0,
+     "note": "[design] core and casing pulled from the pelvis end, one block socket",
+     "parts_off": 2
+    }
+   },
+   "walking": {
+    "covers_median": true,
+    "covers_p95": true,
+    "driven_each_way_deg": 14.8,
+    "gait_median_deg": [
+     7.49,
+     8.01
+    ],
+    "gait_p95_deg": [
+     12.68,
+     13.87
+    ],
+    "gap_to_p95_deg": [
+     -2.12,
+     -0.93
+    ],
+    "human_thorax_pelvis_each_way_deg": {
+     "S12_1p41_self": 7.2,
+     "S12_1p4_m_s": 7.65,
+     "S13_1p06": 3.0
+    }
+   }
+  }
+ },
+ "ranges_deg": {
+  "L1/2": {
+   "ext": 3.812,
+   "flex": 6.088,
+   "side": 5.2,
+   "twist": 1.3
+  },
+  "L2/3": {
+   "ext": 2.656,
+   "flex": 8.844,
+   "side": 5.7,
+   "twist": 1.4
+  },
+  "L3/4": {
+   "ext": 0.939,
+   "flex": 11.261,
+   "side": 5.7,
+   "twist": 1.7
+  },
+  "L4/5": {
+   "ext": 1.955,
+   "flex": 12.745,
+   "side": 4.3,
+   "twist": 1.7
+  },
+  "L5/S1": {
+   "ext": 5.105,
+   "flex": 9.195,
+   "side": 2.6,
+   "twist": 1.6
+  },
+  "T10/11": {
+   "ext": 1.44,
+   "flex": 2.16,
+   "side": 1.8,
+   "twist": 2.6
+  },
+  "T11/12": {
+   "ext": 1.52,
+   "flex": 2.28,
+   "side": 2.3,
+   "twist": 1.3
+  },
+  "T12/L1": {
+   "ext": 1.68,
+   "flex": 2.52,
+   "side": 2.2,
+   "twist": 0.5
+  },
+  "T9/10": {
+   "ext": 1.32,
+   "flex": 1.98,
+   "side": 1.6,
+   "twist": 2.7
+  }
+ },
+ "ranking": {
+  "options": [
+   "cardan_junction",
+   "cardan_junction_t12l1",
+   "single_joint@T9/10",
+   "single_joint@T10/11",
+   "single_joint@T11/12",
+   "single_joint@T12/L1",
+   "spiral_junction",
+   "spiral_full",
+   "torque_shaft_full",
+   "base_yaw"
+  ],
+  "rows": [
+   {
+    "best": [
+     "spiral_full",
+     "torque_shaft_full"
+    ],
+    "order_best_first": [
+     "spiral_full",
+     "torque_shaft_full",
+     "cardan_junction_t12l1",
+     "cardan_junction",
+     "spiral_junction",
+     "single_joint@T9/10",
+     "single_joint@T10/11",
+     "single_joint@T11/12",
+     "single_joint@T12/L1",
+     "base_yaw"
+    ],
+    "row": "m3 distribution RMS error, deg",
+    "values": {
+     "base_yaw": 4.97,
+     "cardan_junction": 1.166,
+     "cardan_junction_t12l1": 1.154,
+     "single_joint@T10/11": 2.147,
+     "single_joint@T11/12": 2.58,
+     "single_joint@T12/L1": 2.814,
+     "single_joint@T9/10": 2.11,
+     "spiral_full": 0.0,
+     "spiral_junction": 1.166,
+     "torque_shaft_full": 0.0
+    }
+   },
+   {
+    "best": [
+     "spiral_full",
+     "torque_shaft_full"
+    ],
+    "order_best_first": [
+     "spiral_full",
+     "torque_shaft_full",
+     "cardan_junction",
+     "cardan_junction_t12l1",
+     "spiral_junction",
+     "single_joint@T9/10",
+     "single_joint@T10/11",
+     "single_joint@T11/12",
+     "single_joint@T12/L1",
+     "base_yaw"
+    ],
+    "row": "m3 distribution max error, deg",
+    "values": {
+     "base_yaw": 14.8,
+     "cardan_junction": 1.7,
+     "cardan_junction_t12l1": 1.7,
+     "single_joint@T10/11": 4.5,
+     "single_joint@T11/12": 5.8,
+     "single_joint@T12/L1": 6.6,
+     "single_joint@T9/10": 4.4,
+     "spiral_full": 0.0,
+     "spiral_junction": 1.7,
+     "torque_shaft_full": 0.0
+    }
+   },
+   {
+    "best": [
+     "cardan_junction",
+     "cardan_junction_t12l1",
+     "spiral_full",
+     "spiral_junction",
+     "torque_shaft_full"
+    ],
+    "order_best_first": [
+     "cardan_junction",
+     "cardan_junction_t12l1",
+     "spiral_full",
+     "spiral_junction",
+     "torque_shaft_full",
+     "single_joint@T9/10",
+     "single_joint@T10/11",
+     "single_joint@T11/12",
+     "base_yaw",
+     "single_joint@T12/L1"
+    ],
+    "row": "m3 largest single-level twist / in vivo",
+    "values": {
+     "base_yaw": 9.25,
+     "cardan_junction": 1.0,
+     "cardan_junction_t12l1": 1.0,
+     "single_joint@T10/11": 2.731,
+     "single_joint@T11/12": 5.462,
+     "single_joint@T12/L1": 14.2,
+     "single_joint@T9/10": 2.63,
+     "spiral_full": 1.0,
+     "spiral_junction": 1.0,
+     "torque_shaft_full": 1.0
+    }
+   },
+   {
+    "best": [
+     "cardan_junction",
+     "cardan_junction_t12l1",
+     "spiral_full",
+     "spiral_junction",
+     "torque_shaft_full"
+    ],
+    "order_best_first": [
+     "cardan_junction",
+     "cardan_junction_t12l1",
+     "spiral_full",
+     "spiral_junction",
+     "torque_shaft_full",
+     "base_yaw",
+     "single_joint@T10/11",
+     "single_joint@T11/12",
+     "single_joint@T12/L1",
+     "single_joint@T9/10"
+    ],
+    "row": "m3 rib 10 rotation minus in vivo 2.7, |deg|",
+    "values": {
+     "base_yaw": 2.7,
+     "cardan_junction": 0.0,
+     "cardan_junction_t12l1": 0.0,
+     "single_joint@T10/11": 2.7,
+     "single_joint@T11/12": 2.7,
+     "single_joint@T12/L1": 2.7,
+     "single_joint@T9/10": 4.4,
+     "spiral_full": 0.0,
+     "spiral_junction": 0.0,
+     "torque_shaft_full": 0.0
+    }
+   },
+   {
+    "best": [
+     "cardan_junction",
+     "cardan_junction_t12l1",
+     "spiral_full",
+     "spiral_junction",
+     "torque_shaft_full"
+    ],
+    "order_best_first": [
+     "cardan_junction",
+     "cardan_junction_t12l1",
+     "spiral_full",
+     "spiral_junction",
+     "torque_shaft_full",
+     "single_joint@T9/10",
+     "single_joint@T10/11",
+     "single_joint@T11/12",
+     "base_yaw",
+     "single_joint@T12/L1"
+    ],
+    "row": "m3 visible step / in vivo",
+    "values": {
+     "base_yaw": 9.25,
+     "cardan_junction": 1.0,
+     "cardan_junction_t12l1": 1.0,
+     "single_joint@T10/11": 2.731,
+     "single_joint@T11/12": 5.462,
+     "single_joint@T12/L1": 14.2,
+     "single_joint@T9/10": 2.63,
+     "spiral_full": 1.0,
+     "spiral_junction": 1.0,
+     "torque_shaft_full": 1.0
+    }
+   },
+   {
+    "best": [
+     "base_yaw",
+     "spiral_full",
+     "torque_shaft_full"
+    ],
+    "order_best_first": [
+     "base_yaw",
+     "spiral_full",
+     "torque_shaft_full",
+     "cardan_junction_t12l1",
+     "single_joint@T10/11",
+     "single_joint@T11/12",
+     "single_joint@T12/L1",
+     "single_joint@T9/10",
+     "cardan_junction",
+     "spiral_junction"
+    ],
+    "row": "walking: driven each way vs p95",
+    "values": {
+     "base_yaw": 0.0,
+     "cardan_junction": 7.27,
+     "cardan_junction_t12l1": 6.77,
+     "single_joint@T10/11": 6.77,
+     "single_joint@T11/12": 6.77,
+     "single_joint@T12/L1": 6.77,
+     "single_joint@T9/10": 6.77,
+     "spiral_full": 0.0,
+     "spiral_junction": 7.27,
+     "torque_shaft_full": 0.0
+    }
+   }
+  ]
+ },
+ "schema": "dg-006-twist/1"
+}

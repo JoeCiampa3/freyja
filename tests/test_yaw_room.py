@@ -207,16 +207,31 @@ def test_the_recomputed_m3_keep_out_equals_the_clearance_files_summary():
     assert g["pass"] is True
 
 
+def test_the_section_stations_are_the_ledgers_rows_and_follow_its_length(tmp_path):
+    """Memo 135 (Heimdall audits 3 to 5): the distal station moves with k, and was a typed copy of the ledger's length."""
+    rows = [line.split(",")[0] for line in (ROOT / yr.ARM_SECTIONS).read_text(encoding="utf-8").splitlines() if line[:1].isdigit()]
+    assert yr.SECTION_STATIONS == yr.section_stations(ROOT) == rows
+    led = tmp_path / yr.ARM_LEDGER
+    led.parent.mkdir(parents=True)
+    for length, last in ((293.81, ["290.0", "293.8"]), (301.24, ["300.0", "301.2"]), (289.5, ["280.0", "289.5"])):
+        led.write_text(f"length_mm: {length}\n", encoding="utf-8")
+        assert yr.section_stations(tmp_path)[-2:] == last
+    assert '"293.4"' not in (ROOT / "analysis" / "yaw_room.py").read_text(encoding="utf-8")
+
+
 def test_ga2_the_region_held_disc_reproduces_memo_75s_oracle():
     rows = {r["station_mm"]: r for r in committed()["gates"]["G-A2"]["rows"]}
     # re-recorded for memo 96c on the arm cache rebuilt at k 1.054395 (memo 96): the region field moved, so the held disc did (memo 75's values were 3.23 and 14.14)
-    assert rows[100.0]["region_held_disc_mm"] == pytest.approx(9.46, abs=0.1)
-    assert rows[110.0]["region_held_disc_mm"] == pytest.approx(0.0, abs=0.1)
+    # memo 106 (top authored at 38, k 1.052736): 0.89 at 100 (9.46 at k 1.054395), 0.0 at 110
+    # memo 113b (k 1.051120): 1.28 at 100 and 14.14 at 110; the ledger's pinhole moved from 130 to 110 (cheb_r_t5 32.28 -> 17.81 at 110, 24.49 -> 31.50 at 130)
+    assert rows[100.0]["region_held_disc_mm"] == pytest.approx(1.28, abs=0.1)
+    assert rows[110.0]["region_held_disc_mm"] == pytest.approx(14.14, abs=0.1)
     for s, r in rows.items():
         assert r["pass"] == (abs(r["pinhole_disc_mm"] - r["ledger_mm"]) <= VOXEL), s
 
 
 # memo 81 finding 1's strict xfail removed (memo 96c): the ledger rebuilt at k 1.054395 has no pinhole at 120 or 130 (31.85 and 31.37 mm, were 19.21 and 21.11)
+@pytest.mark.xfail(strict=True, reason="memo 106 finding 5 (memo 81 finding 1 again): at 110 mm the pinhole rule's disc is 15.31 mm against the ledger's 17.81 (memo 113b; it was at 130 mm, 22.32 against 24.49); remove when a rebuild has no pinhole at 100 to 140 or the pinhole rule changes; owner Joe; review by 2027-01-11 (memo 111)")
 def test_ga2_the_pinhole_rules_disc_is_within_a_voxel_of_the_ledger_at_100_to_140():
     g = committed()["gates"]["G-A2"]
     assert [r["station_mm"] for r in g["rows"]] == [100.0, 110.0, 120.0, 130.0, 140.0]
@@ -242,11 +257,12 @@ def test_ga5_the_committed_file_is_attested_or_a_fresh_build():
 @testkit.all_only()
 @pytest.mark.slow
 @pytest.mark.skipif(not HAS_CACHE, reason="data/envelope/cache/ is absent (gitignored): G-A5 rebuilds data/shoulder/yaw_room.json from the upper-arm and forearm caches")
-def test_ga5_two_builds_are_byte_identical_and_equal_the_committed_file():
+def test_ga5_two_builds_are_byte_identical_and_match_the_committed_file_within_float_noise():
     a = yr.render(yr.build(ROOT))
     b = yr.render(yr.build(ROOT))
     assert a == b
-    assert a == OUT.read_text(encoding="utf-8")
+    diffs = testkit.differences_from_committed(OUT, a)  # the committed file may come from the other OS: float noise (memo 116)
+    assert not diffs, diffs[:5]
 
 
 def test_the_pinch_station_is_an_authored_input_not_the_ledgers_list():

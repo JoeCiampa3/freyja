@@ -5,4 +5,5 @@ title: "Lumbosacral joint actuated in 3 DOF inside the abdomen envelope and benc
 short: LSJ actuation
 parent: rm.v1-muscular
 tags: ["region:spine"]
+superseded_by: rm.v1-spine-actuation
 ---

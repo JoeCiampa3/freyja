@@ -1,0 +1,17 @@
+schema: requirement/1
+id: req.upper_arm.flexion_clearance
+segment: seg.upper_arm
+kind: room
+statement: >-
+  Upper-arm hardware stays out of the zone the forearm's soft tissue sweeps near the elbow as the elbow flexes, row by row, from the first
+  inner-section contact angle to the end of travel.
+bound: inside
+address: data/characterization/upper_arm.json#/rom/flexion_clearance
+unit: mm
+source:
+  - {record: adr-0045, clause: D4, note: "soft-tissue clearance near full flexion is the geometry leaf's measurement"}
+rationale: >-
+  The forearm and upper-arm envelopes meet at about 78 deg of flexion and overlap past it, so hardware in that zone would stop the elbow
+  short of 157 deg or press through the skin.
+verified_by: []
+status: active

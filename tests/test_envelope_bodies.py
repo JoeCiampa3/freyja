@@ -130,6 +130,21 @@ def test_the_class_volumes_add_up_to_the_raster_and_split_by_overlap_where_a_pla
     assert a["volume_l"]["pelvis"] == pytest.approx(2400.0 * 51.0 / 1e6, rel=1e-9)    # slope 1 below the TJC
 
 
+def test_the_girdle_follows_the_shoulder_plane_continuously_where_the_plane_falls_inside_a_cell():
+    """Memo 104b finding 1: the shoulder plane moved 0.30 mm (k 1.054395 -> 1.052736) across a cell centre (193.0) and the raster's girdle jumped a whole 2 mm column, +5.6% per
+    side, failing gate 3b. A cell the vertical plane crosses splits between girdle and thorax by overlap, as the height planes already do."""
+    raster, V, arm = synthetic_body()
+    tm = make_map()
+    tm = bodies.TrunkMap(tm.reg, mesh=(50.0, 150.0, 300.0, 400.0), sheet=(52.0, 152.0, 332.0, 422.0))
+    sheet = {**SHEET, "hjc": 52.0, "ljc": 103.0, "tjc": 152.0, "cjc": 332.0, "vertex": 422.0}
+    U = lambda lat: bodies.classify(raster, V, arm, tm, sheet, apex_mm=0.0, axilla_mm=200.0, lateral_mm=lat, sjc_below_mm=88.0, h_zone=25.0)["volume_unconformed_l"]
+    for lat in (50.0, 50.5, 51.0, 51.7):                     # the bridge beyond the plane: x 20..40, z 200..240, y lat..80 on each side
+        u = U(lat)
+        assert u["shoulder_R"] == pytest.approx(20.0 * 40.0 * (80.0 - lat) / 1e6, rel=1e-9), lat
+        assert u["shoulder_L"] == pytest.approx(u["shoulder_R"], rel=1e-12)
+        assert sum(u.values()) == pytest.approx(raster.inside.sum() * H ** 3 / 1e6, rel=1e-12)
+
+
 def test_the_thorax_is_conformed_by_its_stretch_and_the_shoulder_beyond_the_plane_is_not_the_thorax(acc):
     a, _ = acc
     s = 180.0 / 150.0

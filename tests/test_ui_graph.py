@@ -29,6 +29,7 @@ from pathlib import Path
 import pytest
 from rmhelp import REPO
 from test_ui_harness import app_page as _app_page, run_page
+from thread_help import restamped
 
 from thread import addr, build
 from thread import fixture as tfixture
@@ -378,7 +379,9 @@ check("fit is pure", eq(L.orreryFit(mA, 1400, 798).camera, L.orreryFit(mB, 1400,
 
 
 @pytest.mark.parametrize("name", ["real", "general", "reallocation", "sources", "big"])
-def test_g_b1_g_b3_g_b10_on_the_page(tmp_path, name):
+def test_g_b1_g_b3_g_b10_on_the_page(tmp_path, name, monkeypatch):
+    if name == "real":
+        restamped(monkeypatch)  # the real thread with its stale work items restamped in memory (memo 111)
     root, b = store_root(name), store_build(name)
     r = app_page(tmp_path, app_for(root), THREAD, PAGE, start="#/thread", size=WINDOW)
     assert r["fails"] == [], r["fails"]
@@ -507,7 +510,8 @@ check("Enter opens the record", location.hash === "#/thread/seg.thorax", locatio
     assert r["n"] == 36
 
 
-def test_hover_card_click_focus_and_the_url(tmp_path):
+def test_hover_card_click_focus_and_the_url(tmp_path, monkeypatch):
+    restamped(monkeypatch)  # the real thread with its stale work items restamped in memory (memo 111)
     r = app_page(tmp_path, app_for(REPO), THREAD + ["/api/thread/record/work.upper-arm-characterization"], JS + r"""
 await sleep(300);
 const g = window.FreyjaGraph, cv = $(".gscene"), at = (id) => { const p = g.frame().P[id], b = cv.getBoundingClientRect(); return [b.left + p.x, b.top + p.y]; };
@@ -536,7 +540,8 @@ check("double-click opens the record", location.hash === "#/thread/work.upper-ar
     assert "Consumes111addresses" in r["panel"].replace(" ", "") and "Light: current ✓" in r["panel"]
 
 
-def test_a_what_if_on_the_graph(tmp_path):
+def test_a_what_if_on_the_graph(tmp_path, monkeypatch):
+    restamped(monkeypatch)  # the real thread with its stale work items restamped in memory (memo 111)
     whatif = {"edits": ["snapshot#/upper_arm_right_length=0.3"], "status_changes": {"work.upper-arm-cad": {"from": "current", "to": "stale"},
               "work.upper-arm-characterization": {"from": "current", "to": "stale"}},
               "moved": {"work.upper-arm-cad": ["snapshot#/upper_arm_right_length"], "work.upper-arm-characterization": ["snapshot#/upper_arm_right_length"]}}

@@ -209,6 +209,18 @@ class BuildsFirst(unittest.TestCase):
             code = cli.run_tests(REPO, list(args))
         return code, order, b, (m, s), seen
 
+    def test_help_prints_the_options_and_runs_nothing(self):
+        """Memo 119 finding 4: `fy test --help` ran the builds and the whole suite."""
+        import contextlib
+        import io
+        for args in (["--help"], ["-h"], ["--quick", "--help"], ["tests/test_fy.py", "-h"]):
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                code, order, _, _, _ = self._run(args)
+            self.assertEqual((code, order), (0, []), args)
+            for word in ("--changed", "--all", "--quick", "--ui", "--serial", "--no-build"):
+                self.assertIn(word, out.getvalue(), args)
+
     def test_every_mode_builds_first_then_runs_pytest(self):
         for args in ([], ["--quick"], ["--ui"], ["--all"], ["--changed"], ["tests/test_fy.py"], ["--serial"], ["-k", "mirror"], ["--rerun-cached"]):
             code, order, b, _, _ = self._run(args)

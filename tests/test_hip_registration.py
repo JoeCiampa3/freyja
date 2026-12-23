@@ -51,6 +51,15 @@ def test_d2_the_thigh_shear_changed_by_the_hip_section_centroid_minus_the_hjc():
     assert r["adr_0039"] != pytest.approx(r["status_quo"], abs=0.1)
 
 
+def test_adr_0048_the_report_was_made_with_the_hip_line_21_mm_ahead_and_compares_the_section_centroid():
+    r = HIP["registration"]
+    assert r["hip_ap_target"] == "adr-0048" == register.HIP_AP_TARGET and r["hip_ap_offset_mm"] == register.HIP_AP_OFFSET_MM == 21.0
+    lean = r["thigh_lean_x_mm"]                                              # hip-to-knee lean in x (memo 113 finding 5: 29.4 under the centroid, 8.3 at 21 mm)
+    assert lean["section_centroid"] - lean["adr_0048"] == pytest.approx(21.0, abs=1e-9)
+    assert abs(lean["adr_0048"]) < abs(lean["section_centroid"])
+    assert r["thigh_shear_mm"]["adr_0039"] < r["thigh_shear_mm"]["section_centroid_ap"]       # the live thigh shear shrinks against the pre-0048 target
+
+
 def test_the_status_quo_target_changes_no_volume():
     sq = HIP["status_quo_shear_target"]
     assert sq["hip_target"] == "model" and sq["target_lateral_y_mm"] == pytest.approx(SNAP.lateral_y, abs=1e-9)

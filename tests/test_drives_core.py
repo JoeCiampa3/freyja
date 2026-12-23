@@ -188,6 +188,13 @@ def test_g1_on_every_fixture_sample_of_the_map(fixture_map):
     assert fixture_map["checks"]["power_balance"]["max_relative"] <= G1_REL
 
 
+@pytest.mark.parametrize("worst, written", [(0.0, 0.0), (1.25e-12, 1e-11), (4.4e-12, 1e-11), (1e-11, 1e-11), (3e-10, 1e-09), (0.02, 0.1)])
+def test_the_power_balance_residual_is_written_as_its_decade_so_a_windows_and_a_linux_build_agree(worst, written):
+    """memo 111: the worst residual is floating-point noise (1.25e-12 on Windows, 4.4e-12 on Linux for jnt.shoulder), so the file carries the
+    power of ten at or above it, which both platforms reach, and G1 compares that bound."""
+    assert mapper.decade(worst) == written
+
+
 def test_g10_scaffolding_two_renders_are_byte_identical_and_carry_no_timestamp(fixture_map):
     d = drivefile.load(FIX / "fixture.yaml", root=REPO)
     a, b = mapper.render(fixture_map), mapper.render(mapper.build(d))

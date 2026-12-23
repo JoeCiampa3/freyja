@@ -22,6 +22,13 @@ def git(root, *args, env=None, check=True):
     return subprocess.run(["git", *args], cwd=root, capture_output=True, text=True, encoding="utf-8", check=check, env=env)
 
 
+def _tools_ignore(d, names):
+    """What the copy of tools/ leaves out: the bytecode caches, and the desktop shell's gitignored build output (tools/workbench/target and
+    gen, gigabytes with paths past Windows' 260-character limit; workbench brief 1, T1)."""
+    skip = {"__pycache__"} | ({"target", "gen"} if Path(d) == REPO / "tools" / "workbench" else set())
+    return [n for n in names if n in skip]
+
+
 @pytest.fixture
 def repo(tmp_path):
     """A throwaway repository: its own tools/, the hook, a tiny model and snapshot, valid thread records and a valid roadmap."""
@@ -29,7 +36,7 @@ def repo(tmp_path):
     root = tmp_path / "r"
     make_root(root)
     (root / "CONVENTIONS.md").write_text("marker\n")
-    shutil.copytree(REPO / "tools", root / "tools", ignore=shutil.ignore_patterns("__pycache__"))
+    shutil.copytree(REPO / "tools", root / "tools", ignore=_tools_ignore)
     shutil.copytree(REPO / "docs" / "schemas", root / "docs" / "schemas")
     (root / "sim" / "scripts").mkdir(parents=True, exist_ok=True)
     shutil.copy(REPO / "sim" / "scripts" / "pre_processor.py", root / "sim" / "scripts" / "pre_processor.py")
@@ -141,7 +148,10 @@ def test_the_state_line_counts_records_work_items_rework_and_errors(tmp_path):
     sys.path.insert(0, str(REPO / "tools"))
     import state
     recs = REPO / "thread" / "records"
-    assert state.thread_line(REPO).startswith(f"Thread: {len(list(recs.glob('*.yaml')))} records | {len(list(recs.glob('work.*.yaml')))} work items | rework 0 | errors 0")
+    from thread import build
+    b = build.build_root(REPO)  # the repo's rework count is whatever its stamps make it today (memo 111): the line must report it, not be 0
+    rework = sum(w["status"] in ("stale", "drifted", "unknown") for w in b.work.values())
+    assert state.thread_line(REPO).startswith(f"Thread: {len(list(recs.glob('*.yaml')))} records | {len(list(recs.glob('work.*.yaml')))} work items | rework {rework} | errors 0")
     fixture.generate(tmp_path / "f", 0)
     assert state.thread_line(tmp_path / "f") == "Thread: 46 records | 6 work items | rework 3 | errors 0"
     edit_record(tmp_path / "f", "part.hip.m1", housed_in="seg.nowhere")

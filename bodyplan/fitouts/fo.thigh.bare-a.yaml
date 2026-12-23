@@ -1,0 +1,13 @@
+# Memo 110: the first thigh fit-out. Its structure concept is not described yet, so it carries only the allowances; the
+# memo lists this among the things that make a segment look roomier than it is.
+schema: fitout/1
+id: fo.thigh.bare-a
+segment: seg.thigh
+status: proposed
+summary: Thigh with no structure concept described yet; it can host every seeded split that involves it.
+source: memo 110 (Harmonia on every segment)
+answers: null
+supports:
+  jnt.hip: [sp.hip.two-ake90-turned, sp.hip.two-ake90-turned-ake90-rotation]
+  jnt.knee: [sp.knee.ri85-screw-crank, sp.knee.ake90-rod]
+tenants: []

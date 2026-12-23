@@ -7,6 +7,8 @@ clone) > Run, and tick Run on Startup. It reads ../params.json beside this folde
 What it does: every POLL_S seconds a background thread checks the file's hash and the active document. When the file changed, or the document
 named in the file (its version suffix ignored) became active, it applies the file on Fusion's main thread: creates missing parameters, sets the
 expression of owned ones that differ, reports conflicts and orphans (wbsync.py). The Sync Workbench button in Utilities > Add-Ins does the same now.
+Build Joint Sketches (memo 100c) builds each joint sketch in params.json the document lacks: planes, sketch points and dimensions tied to the
+parameters; it never edits or deletes an existing sketch.
 It never saves, never deletes a parameter, never touches a parameter whose comment lacks the owner tag, and never assigns a value, only expressions.
 It logs to the Text Commands palette (File > View > Show Text Commands).
 """
@@ -30,6 +32,7 @@ PARAMS = os.path.normpath(os.path.join(HERE, "..", "params.json"))
 POLL_S = 2.0
 EVENT_ID = "freyja_workbench_poll"
 CMD_ID = "freyja_workbench_sync"
+SKETCH_CMD_ID = "freyja_workbench_sketches"
 PANEL_ID = "SolidScriptsAddinsPanel"
 
 _app = None
@@ -111,17 +114,83 @@ class _PollHandler(adsk.core.CustomEventHandler):
             _log("sync error:\n" + traceback.format_exc())
 
 
+def build_sketches():
+    """Sync, then build each joint sketch in params.json that the document does not have yet ('fy joints <name>'): a construction plane offset
+    from the XY plane by the sketch's parameter (or the XY plane itself), a sketch point per joint at its current position, and a horizontal and a
+    vertical dimension from the sketch origin whose expressions are the point's _x and _y parameters. A zero coordinate gets a coincident
+    constraint onto the projected axis instead. Existing sketches are never touched: delete one to rebuild it. Returns a report."""
+    report = sync(force=True)
+    doc = _app.activeDocument
+    sha, data = wbsync.read_params(PARAMS)
+    if doc is None or not wbsync.doc_matches(doc.name, data["document"]):
+        return report
+    design = adsk.fusion.Design.cast(doc.products.itemByProductType("DesignProductType"))
+    root = design.rootComponent
+    existing = {root.sketches.item(i).name for i in range(root.sketches.count)}
+    by_name = {s["name"]: s for s in data.get("sketches", [])}
+    lines = [report]
+    for a in wbsync.sketch_plan(existing, data.get("sketches", [])):
+        if a["op"] == "skip":
+            lines.append(f"{a['sketch_name']}: exists, left as it is")
+            continue
+        s = by_name[a["name"]]
+        if s["offset"]:
+            pin = root.constructionPlanes.createInput()
+            pin.setByOffset(root.xYConstructionPlane, adsk.core.ValueInput.createByString(s["offset"]))
+            plane = root.constructionPlanes.add(pin)
+            plane.name = f"{a['sketch_name']} plane"
+        else:
+            plane = root.xYConstructionPlane
+        sk = root.sketches.add(plane)
+        sk.name = a["sketch_name"]
+        if not (sk.xDirection.isEqualTo(adsk.core.Vector3D.create(1, 0, 0)) and sk.yDirection.isEqualTo(adsk.core.Vector3D.create(0, 1, 0))):
+            sk.name = a["sketch_name"] + " (axes not X and Y: no points placed)"
+            lines.append(f"{a['sketch_name']}: the sketch's axes are not the world X and Y; placed nothing")
+            continue
+        origin = sk.originPoint
+        axes = {}
+        for p in s["points"]:
+            sp = sk.sketchPoints.add(sk.modelToSketchSpace(adsk.core.Point3D.create(*p["init_cm"])))
+            for name, value, orient, axis in ((p["x"], p["values_mm"][0], adsk.fusion.DimensionOrientations.HorizontalDimensionOrientation, "y"),
+                                              (p["y"], p["values_mm"][1], adsk.fusion.DimensionOrientations.VerticalDimensionOrientation, "x")):
+                expr = wbsync.dimension_expression(name, value)
+                if expr is None:
+                    # on the axis: coincident with the projected construction axis (Y for a zero x, X for a zero y)
+                    if axis not in axes:
+                        src = root.yConstructionAxis if axis == "y" else root.xConstructionAxis
+                        axes[axis] = sk.project(src).item(0)
+                    sk.geometricConstraints.addCoincident(sp, axes[axis])
+                    lines.append(f"{a['sketch_name']}: {name} is 0, so {p['name']} is held on the {axis.upper()} axis (rebuild if it moves off)")
+                    continue
+                g = sp.geometry
+                text = adsk.core.Point3D.create(g.x / 2 if axis == "y" else g.x + 1, g.y + 1 if axis == "y" else g.y / 2, 0)
+                dim = sk.sketchDimensions.addDistanceDimension(origin, sp, orient, text)
+                dim.parameter.expression = expr
+        lines.append(f"{a['sketch_name']}: built, {len(s['points'])} points ({', '.join(p['name'] for p in s['points'])})")
+    text = "\n".join(x for x in lines if x)
+    _log(text)
+    return text
+
+
 class _CmdCreated(adsk.core.CommandCreatedEventHandler):
+    def __init__(self, action):
+        super().__init__()
+        self.action = action
+
     def notify(self, args):
-        h = _CmdExecute()
+        h = _CmdExecute(self.action)
         args.command.execute.add(h)
         _handlers.append(h)
 
 
 class _CmdExecute(adsk.core.CommandEventHandler):
+    def __init__(self, action):
+        super().__init__()
+        self.action = action
+
     def notify(self, args):
         try:
-            report = sync(force=True)
+            report = self.action()
             _app.userInterface.messageBox(report or "up to date", "Freyja Workbench")
         except Exception:
             _app.userInterface.messageBox(traceback.format_exc(), "Freyja Workbench")
@@ -148,14 +217,17 @@ def run(context):
     ev.add(h)
     _handlers.append(h)
     ui = _app.userInterface
-    cmd = ui.commandDefinitions.itemById(CMD_ID) or ui.commandDefinitions.addButtonDefinition(
-        CMD_ID, "Sync Workbench", "Apply the repo's cad/workbench/params.json to the Freyja Workbench document now")
-    c = _CmdCreated()
-    cmd.commandCreated.add(c)
-    _handlers.append(c)
     panel = ui.allToolbarPanels.itemById(PANEL_ID)
-    if panel and not panel.controls.itemById(CMD_ID):
-        panel.controls.addCommand(cmd)
+    for cid, label, tip, action in ((CMD_ID, "Sync Workbench", "Apply the repo's cad/workbench/params.json to the Freyja Workbench document now",
+                                     lambda: sync(force=True)),
+                                    (SKETCH_CMD_ID, "Build Joint Sketches", "Build the joint sketches in params.json that the document lacks",
+                                     build_sketches)):
+        cmd = ui.commandDefinitions.itemById(cid) or ui.commandDefinitions.addButtonDefinition(cid, label, tip)
+        c = _CmdCreated(action)
+        cmd.commandCreated.add(c)
+        _handlers.append(c)
+        if panel and not panel.controls.itemById(cid):
+            panel.controls.addCommand(cmd)
     threading.Thread(target=_poll, daemon=True).start()
     _log(f"watching {PARAMS} every {POLL_S:g} s")
 
@@ -165,12 +237,13 @@ def stop(context):
     try:
         ui = _app.userInterface
         panel = ui.allToolbarPanels.itemById(PANEL_ID)
-        ctl = panel.controls.itemById(CMD_ID) if panel else None
-        if ctl:
-            ctl.deleteMe()
-        cmd = ui.commandDefinitions.itemById(CMD_ID)
-        if cmd:
-            cmd.deleteMe()
+        for cid in (CMD_ID, SKETCH_CMD_ID):
+            ctl = panel.controls.itemById(cid) if panel else None
+            if ctl:
+                ctl.deleteMe()
+            cmd = ui.commandDefinitions.itemById(cid)
+            if cmd:
+                cmd.deleteMe()
         _app.unregisterCustomEvent(EVENT_ID)
     except Exception:
         pass

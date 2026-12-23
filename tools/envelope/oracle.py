@@ -6,7 +6,10 @@ over the sampled surface, positive when inside; it is not a distance to a cut pl
 from __future__ import annotations
 
 import csv
+import json
+from collections import OrderedDict
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
 import yaml
@@ -32,8 +35,51 @@ def _disc(r, z):
     return np.array(pts)
 
 
+SHAPE_CACHE_SIZE = 4096  # shapes kept by sample_shape (memo 114): a capsule of radius 30 mm and length 60 mm is about 0.2 MB of samples
+
+
 def sample_shape(shape: dict) -> np.ndarray:
-    """Surface points (n, 3) of one shape in its own frame, with its optional `offset` [x, y, z] and `rpy_deg` applied."""
+    """Surface points (n, 3) of one shape in its own frame, with its optional `offset` [x, y, z] and `rpy_deg` applied.
+
+    The builds ask for the same shapes thousands of times (memo 114: 10,933 calls and 170 shapes in one shoulder room build), so the samples of
+    the last SHAPE_CACHE_SIZE shapes are kept, keyed by the shape's JSON (a float's repr round-trips exactly, so two keys are equal only for
+    equal numbers), and every call gets its own copy. A shape whose values JSON cannot spell (an ndarray) is sampled afresh."""
+    try:
+        key = json.dumps(shape, sort_keys=True, allow_nan=True)
+    except (TypeError, ValueError):
+        return _sample_shape(shape)
+    return _sample_cached(key, shape).copy()
+
+
+class _ShapeCache:
+    """A least-recently-used map from a shape's key to its samples; cache_info() as functools'."""
+
+    def __init__(self, size):
+        self.size, self.data, self.hits, self.misses = size, OrderedDict(), 0, 0
+
+    def __call__(self, key, shape):
+        got = self.data.get(key)
+        if got is not None:
+            self.hits += 1
+            self.data.move_to_end(key)
+            return got
+        self.misses += 1
+        got = _sample_shape(shape)
+        got.flags.writeable = False
+        self.data[key] = got
+        if len(self.data) > self.size:
+            self.data.popitem(last=False)
+        return got
+
+    def cache_info(self):
+        return SimpleNamespace(hits=self.hits, misses=self.misses, maxsize=self.size, currsize=len(self.data))
+
+
+_sample_cached = _ShapeCache(SHAPE_CACHE_SIZE)
+
+
+def _sample_shape(shape: dict) -> np.ndarray:
+    """sample_shape without the cache."""
     kind = shape.get("type")
     if kind in ("cylinder", "capsule"):
         r = float(shape["radius"]) if "radius" in shape else float(shape["diameter"]) / 2

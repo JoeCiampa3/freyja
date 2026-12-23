@@ -1,0 +1,2269 @@
+{
+ "added_mass_g": 888.6,
+ "added_mass_note": "spring_fit2 units' estimate + disc units (discs from De x Di x t, 7.85 g/cm3 unsourced; cage, rod and plate tabs)",
+ "basis_note": "Sized on round 2's range shares (the basis of memo 121's 5.43 deg / 16.21 mm) at T_full 1200 N with detail.json's moved levers (front = 0.57 x back) and J6 preload; scored on the in-vivo shares (rom.json) beside it. No complete set fits: 'levels' holds the units that fit (spring_fit2 stock units + spring_fit3 disc units) and status does_not_fit on the rest.",
+ "buildable_today": {
+  "partial_stock": {
+   "invivo_basis": {
+    "cable_factor_min": 5.099,
+    "g2_dead_band_deg": 0.3522,
+    "hang_lean_60": {
+     "chest_shift_mm": 44.07,
+     "error_deg": [
+      -2.265,
+      -2.873,
+      -3.831,
+      -3.831,
+      -3.238,
+      0.4967,
+      5.272,
+      5.965,
+      4.306
+     ],
+     "redistribution_deg": 16.04
+    },
+    "highest_N_pivot_n": 4818.0,
+    "holds_levels_on_stops_max": 4,
+    "lift_off": false,
+    "lowest_N_pivot_n": 610.1,
+    "nod": {
+     "gov_largest_deg": 0.3876,
+     "pass": false,
+     "walk_p95_sealed_deg": 1.736,
+     "walk_p95_unsealed_deg": 0.1881
+    },
+    "pivot_materials_pass": {
+     "peek_bearing (Ketron HPV)": true,
+     "pet_p_tx (Ertalyte TX)": true,
+     "pom_c (ISO 604 x K_POM)": false
+    },
+    "unloaded_levels_on_stops": {
+     "ext@-0.25": 1,
+     "ext@-0.5": 3,
+     "ext@-0.75": 4,
+     "flex@0.25": 1,
+     "flex@0.5": 2,
+     "flex@0.75": 4,
+     "lb@0.25": 2,
+     "lb@0.5": 2,
+     "lb@0.75": 2
+    },
+    "unloaded_share_error_pct_worst": 515.6,
+    "unloaded_share_worst_at": [
+     "L5/S1",
+     "lb",
+     0.25
+    ],
+    "worst_chest_hold": "side lean 60",
+    "worst_chest_shift_mm": 44.17,
+    "worst_hold": "hang lean 30",
+    "worst_kink_deg": 13.29,
+    "worst_redistribution_deg": 16.11
+   },
+   "round2_basis": {
+    "cable_factor_min": 5.099,
+    "g2_dead_band_deg": 0.3522,
+    "hang_lean_60": {
+     "chest_shift_mm": 27.94,
+     "error_deg": [
+      -1.672,
+      -1.44,
+      -1.52,
+      -1.68,
+      -4.059,
+      -0.6962,
+      3.754,
+      4.248,
+      3.065
+     ],
+     "redistribution_deg": 11.07
+    },
+    "highest_N_pivot_n": 4818.0,
+    "holds_levels_on_stops_max": 4,
+    "lift_off": false,
+    "lowest_N_pivot_n": 610.1,
+    "nod": {
+     "gov_largest_deg": 0.3876,
+     "pass": false,
+     "walk_p95_sealed_deg": 1.736,
+     "walk_p95_unsealed_deg": 0.1881
+    },
+    "pivot_materials_pass": {
+     "peek_bearing (Ketron HPV)": true,
+     "pet_p_tx (Ertalyte TX)": true,
+     "pom_c (ISO 604 x K_POM)": false
+    },
+    "unloaded_levels_on_stops": {
+     "ext@-0.25": 1,
+     "ext@-0.5": 3,
+     "ext@-0.75": 4,
+     "flex@0.25": 1,
+     "flex@0.5": 2,
+     "flex@0.75": 4,
+     "lb@0.25": 2,
+     "lb@0.5": 2,
+     "lb@0.75": 2
+    },
+    "unloaded_share_error_pct_worst": 300.0,
+    "unloaded_share_worst_at": [
+     "L5/S1",
+     "ext",
+     -0.25
+    ],
+    "worst_chest_hold": "side lean 45",
+    "worst_chest_shift_mm": 28.62,
+    "worst_hold": "hang lean 30",
+    "worst_kink_deg": 13.19,
+    "worst_redistribution_deg": 14.63
+   },
+   "what": "spring_fit2's stock units that fit (T9/10..L1/2 front outriggers and side units T9/10..L3/4), stock preloads"
+  },
+  "partial_stock_zero_breakaway": {
+   "invivo_basis": {
+    "cable_factor_min": 5.121,
+    "g2_dead_band_deg": 0.3262,
+    "hang_lean_60": {
+     "chest_shift_mm": 50.25,
+     "error_deg": [
+      -3.22,
+      -3.824,
+      -4.388,
+      -4.227,
+      -3.372,
+      3.488,
+      5.272,
+      5.965,
+      4.306
+     ],
+     "redistribution_deg": 19.03
+    },
+    "highest_N_pivot_n": 4238.0,
+    "holds_levels_on_stops_max": 4,
+    "lift_off": false,
+    "lowest_N_pivot_n": 1199.0,
+    "nod": {
+     "gov_largest_deg": 0.6381,
+     "pass": false,
+     "walk_p95_sealed_deg": 1.733,
+     "walk_p95_unsealed_deg": 1.695
+    },
+    "pivot_materials_pass": {
+     "peek_bearing (Ketron HPV)": true,
+     "pet_p_tx (Ertalyte TX)": true,
+     "pom_c (ISO 604 x K_POM)": false
+    },
+    "unloaded_levels_on_stops": {
+     "ext@-0.25": 2,
+     "ext@-0.5": 3,
+     "ext@-0.75": 4,
+     "flex@0.25": 2,
+     "flex@0.5": 2,
+     "flex@0.75": 3,
+     "lb@0.25": 2,
+     "lb@0.5": 2,
+     "lb@0.75": 2
+    },
+    "unloaded_share_error_pct_worst": 666.2,
+    "unloaded_share_worst_at": [
+     "L4/5",
+     "ext",
+     -0.25
+    ],
+    "worst_chest_hold": "side lean 60",
+    "worst_chest_shift_mm": 50.38,
+    "worst_hold": "side lean 45",
+    "worst_kink_deg": 11.17,
+    "worst_redistribution_deg": 19.96
+   },
+   "round2_basis": {
+    "cable_factor_min": 5.121,
+    "g2_dead_band_deg": 0.3262,
+    "hang_lean_60": {
+     "chest_shift_mm": 34.13,
+     "error_deg": [
+      -2.626,
+      -2.391,
+      -2.076,
+      -2.075,
+      -4.193,
+      2.295,
+      3.754,
+      4.248,
+      3.065
+     ],
+     "redistribution_deg": 13.36
+    },
+    "highest_N_pivot_n": 4238.0,
+    "holds_levels_on_stops_max": 4,
+    "lift_off": false,
+    "lowest_N_pivot_n": 1199.0,
+    "nod": {
+     "gov_largest_deg": 0.6381,
+     "pass": false,
+     "walk_p95_sealed_deg": 1.733,
+     "walk_p95_unsealed_deg": 1.695
+    },
+    "pivot_materials_pass": {
+     "peek_bearing (Ketron HPV)": true,
+     "pet_p_tx (Ertalyte TX)": true,
+     "pom_c (ISO 604 x K_POM)": false
+    },
+    "unloaded_levels_on_stops": {
+     "ext@-0.25": 2,
+     "ext@-0.5": 3,
+     "ext@-0.75": 4,
+     "flex@0.25": 2,
+     "flex@0.5": 2,
+     "flex@0.75": 3,
+     "lb@0.25": 2,
+     "lb@0.5": 2,
+     "lb@0.75": 2
+    },
+    "unloaded_share_error_pct_worst": 484.6,
+    "unloaded_share_worst_at": [
+     "L4/5",
+     "ext",
+     -0.25
+    ],
+    "worst_chest_hold": "side lean 45",
+    "worst_chest_shift_mm": 37.84,
+    "worst_hold": "hang lean 45",
+    "worst_kink_deg": 11.07,
+    "worst_redistribution_deg": 16.6
+   },
+   "what": "the same units with zero breakaway (opposed pairs; not buildable in the room: spring_fit2)"
+  },
+  "springs_off": {
+   "friction_band_nm": {
+    "band_nm": {
+     "mu_0.1": 9.088,
+     "mu_0.2": 18.18
+    },
+    "r_p_f_zone_mm": 30.9,
+    "source": "leadcheck.pivot_friction_params (job 5 pivot, mu 0.1 [design] / 0.2 round 1 Curbell acetal, fetch-summary)",
+    "standing_squeeze_n": 2941.0
+   },
+   "friction_sweep_fe": {
+    "fe_mu0": {
+     "M_nm": 142.7,
+     "axis": "fe",
+     "dead_band_deg": 0.0,
+     "hysteresis_deg": 3.788,
+     "mu_pivot": 0.1,
+     "mu_tube": 0.05,
+     "rotation_plus_to_minus_deg": 1.451,
+     "spring_friction_moment_at_zero_nm": [
+      9.207,
+      9.162,
+      9.199,
+      9.261,
+      9.639,
+      9.735,
+      9.612,
+      10.67,
+      10.04
+     ],
+     "steps_per_half": 40,
+     "unconverged_steps": 0
+    },
+    "fe_mu1": {
+     "M_nm": 142.7,
+     "axis": "fe",
+     "dead_band_deg": 0.0,
+     "hysteresis_deg": 1.85,
+     "mu_pivot": 0.2,
+     "mu_tube": 0.2,
+     "rotation_plus_to_minus_deg": 0.7239,
+     "spring_friction_moment_at_zero_nm": [
+      18.78,
+      18.6,
+      18.75,
+      18.99,
+      20.51,
+      20.89,
+      20.4,
+      24.64,
+      22.1
+     ],
+     "steps_per_half": 40,
+     "unconverged_steps": 0
+    }
+   },
+   "invivo_basis": {
+    "cable_factor_min": 4.628,
+    "g2_dead_band_deg": 3.815,
+    "hang_lean_60": {
+     "chest_shift_mm": 53.33,
+     "error_deg": [
+      -3.234,
+      -4.313,
+      -5.351,
+      -5.511,
+      -1.274,
+      4.141,
+      5.272,
+      5.965,
+      4.306
+     ],
+     "redistribution_deg": 19.68
+    },
+    "highest_N_pivot_n": 3695.0,
+    "holds_levels_on_stops_max": 8,
+    "lift_off": false,
+    "lowest_N_pivot_n": 2420.0,
+    "nod": {
+     "gov_largest_deg": 1.767,
+     "pass": false,
+     "walk_p95_sealed_deg": 1.778,
+     "walk_p95_unsealed_deg": 5.333
+    },
+    "pivot_materials_pass": {
+     "peek_bearing (Ketron HPV)": true,
+     "pet_p_tx (Ertalyte TX)": true,
+     "pom_c (ISO 604 x K_POM)": false
+    },
+    "unloaded_levels_on_stops": {
+     "ext@-0.25": 8,
+     "ext@-0.5": 8,
+     "ext@-0.75": 8,
+     "flex@0.25": 8,
+     "flex@0.5": 8,
+     "flex@0.75": 8,
+     "lb@0.25": 8,
+     "lb@0.5": 8,
+     "lb@0.75": 8
+    },
+    "unloaded_share_error_pct_worst": 3939.0,
+    "unloaded_share_worst_at": [
+     "L4/5",
+     "ext",
+     -0.25
+    ],
+    "worst_chest_hold": "hang lean 45",
+    "worst_chest_shift_mm": 55.57,
+    "worst_hold": "reach lean 30",
+    "worst_kink_deg": 13.49,
+    "worst_redistribution_deg": 22.62
+   },
+   "levels_on_stops": {
+    "holds_max": 8,
+    "unloaded": {
+     "ext@-0.25": 8,
+     "ext@-0.5": 8,
+     "ext@-0.75": 8,
+     "flex@0.25": 8,
+     "flex@0.5": 8,
+     "flex@0.75": 8,
+     "lb@0.25": 8,
+     "lb@0.5": 8,
+     "lb@0.75": 8
+    }
+   },
+   "note": "no joint stiffness: the frictionless solve is bang-bang (8 of 9 levels on a stop in every hold and unloaded pose; the free level is set by the tendon path terms only); with pivot friction each level stays where it was left until its net moment exceeds the friction band, so the unloaded shape is indeterminate between the stops",
+   "round2_basis": {
+    "cable_factor_min": 4.628,
+    "g2_dead_band_deg": 3.815,
+    "hang_lean_60": {
+     "chest_shift_mm": 37.22,
+     "error_deg": [
+      -2.64,
+      -2.88,
+      -3.04,
+      -3.36,
+      -2.095,
+      2.948,
+      3.754,
+      4.248,
+      3.065
+     ],
+     "redistribution_deg": 14.01
+    },
+    "highest_N_pivot_n": 3695.0,
+    "holds_levels_on_stops_max": 8,
+    "lift_off": false,
+    "lowest_N_pivot_n": 2420.0,
+    "nod": {
+     "gov_largest_deg": 1.767,
+     "pass": false,
+     "walk_p95_sealed_deg": 1.778,
+     "walk_p95_unsealed_deg": 5.333
+    },
+    "pivot_materials_pass": {
+     "peek_bearing (Ketron HPV)": true,
+     "pet_p_tx (Ertalyte TX)": true,
+     "pom_c (ISO 604 x K_POM)": false
+    },
+    "unloaded_levels_on_stops": {
+     "ext@-0.25": 8,
+     "ext@-0.5": 8,
+     "ext@-0.75": 8,
+     "flex@0.25": 8,
+     "flex@0.5": 8,
+     "flex@0.75": 8,
+     "lb@0.25": 8,
+     "lb@0.5": 8,
+     "lb@0.75": 8
+    },
+    "unloaded_share_error_pct_worst": 2708.0,
+    "unloaded_share_worst_at": [
+     "L4/5",
+     "ext",
+     -0.25
+    ],
+    "worst_chest_hold": "hang lean 30",
+    "worst_chest_shift_mm": 45.45,
+    "worst_hold": "hang lean 30",
+    "worst_kink_deg": 13.44,
+    "worst_redistribution_deg": 20.39
+   }
+  }
+ },
+ "cable_preload_n": {
+  "back": 940.9,
+  "front": 1400.0,
+  "side": 300.0
+ },
+ "fallback": {
+  "best_buildable": {
+   "cable_factor_min": 5.099,
+   "g2_dead_band_deg": 0.07734,
+   "hang_lean_60": {
+    "chest_shift_mm": 27.94,
+    "error_deg": [
+     -1.672,
+     -1.44,
+     -1.52,
+     -1.68,
+     -4.059,
+     -0.6962,
+     3.754,
+     4.248,
+     3.065
+    ],
+    "redistribution_deg": 11.07
+   },
+   "highest_N_pivot_n": 4818.0,
+   "holds_levels_on_stops_max": 4,
+   "lift_off": false,
+   "lowest_N_pivot_n": 610.1,
+   "nod": {
+    "gov_largest_deg": 0.3876,
+    "pass": false,
+    "walk_p95_sealed_deg": 1.736,
+    "walk_p95_unsealed_deg": 0.1881
+   },
+   "pivot_materials_pass": {
+    "peek_bearing (Ketron HPV)": true,
+    "pet_p_tx (Ertalyte TX)": true,
+    "pom_c (ISO 604 x K_POM)": false
+   },
+   "unloaded_levels_on_stops": {
+    "ext@-0.25": 1,
+    "ext@-0.5": 3,
+    "ext@-0.75": 4,
+    "flex@0.25": 1,
+    "flex@0.5": 2,
+    "flex@0.75": 4,
+    "lb@0.25": 1,
+    "lb@0.5": 1,
+    "lb@0.75": 1
+   },
+   "unloaded_share_error_pct_worst": 300.0,
+   "unloaded_share_worst_at": [
+    "L5/S1",
+    "ext",
+    -0.25
+   ],
+   "worst_chest_hold": "side lean 45",
+   "worst_chest_shift_mm": 28.62,
+   "worst_hold": "hang lean 30",
+   "worst_kink_deg": 13.19,
+   "worst_redistribution_deg": 14.63
+  },
+  "reason": "no stock disc stack fits the plate-to-plate span at the lumbar levels, and no stock disc fits the canal at any level",
+  "rescue_lever": "turn the stack's axis across the column (bell crank), or non-stock discs; see levers_named",
+  "shape": "the buildable column: partial_stock + disc units that fit (1200 N). Round 2 basis: hang lean 60 11.07 deg / 27.9 mm, worst hold 14.63 deg (hang lean 30) / 28.6 mm. Springs off (stops only): hang lean 60 14.01 deg / 37.2 mm, worst 20.39 / 45.5 mm, 8 of 9 levels on stops. NOT memo 121's 5.43 / 16.21, which assumed the ring that does not fit.",
+  "springs_off": {
+   "cable_factor_min": 4.628,
+   "g2_dead_band_deg": 3.815,
+   "hang_lean_60": {
+    "chest_shift_mm": 37.22,
+    "error_deg": [
+     -2.64,
+     -2.88,
+     -3.04,
+     -3.36,
+     -2.095,
+     2.948,
+     3.754,
+     4.248,
+     3.065
+    ],
+    "redistribution_deg": 14.01
+   },
+   "highest_N_pivot_n": 3695.0,
+   "holds_levels_on_stops_max": 8,
+   "lift_off": false,
+   "lowest_N_pivot_n": 2420.0,
+   "nod": {
+    "gov_largest_deg": 1.767,
+    "pass": false,
+    "walk_p95_sealed_deg": 1.778,
+    "walk_p95_unsealed_deg": 5.333
+   },
+   "pivot_materials_pass": {
+    "peek_bearing (Ketron HPV)": true,
+    "pet_p_tx (Ertalyte TX)": true,
+    "pom_c (ISO 604 x K_POM)": false
+   },
+   "unloaded_levels_on_stops": {
+    "ext@-0.25": 8,
+    "ext@-0.5": 8,
+    "ext@-0.75": 8,
+    "flex@0.25": 8,
+    "flex@0.5": 8,
+    "flex@0.75": 8,
+    "lb@0.25": 8,
+    "lb@0.5": 8,
+    "lb@0.75": 8
+   },
+   "unloaded_share_error_pct_worst": 2708.0,
+   "unloaded_share_worst_at": [
+    "L4/5",
+    "ext",
+    -0.25
+   ],
+   "worst_chest_hold": "hang lean 30",
+   "worst_chest_shift_mm": 45.45,
+   "worst_hold": "hang lean 30",
+   "worst_kink_deg": 13.44,
+   "worst_redistribution_deg": 20.39
+  },
+  "used": true
+ },
+ "gates": {
+  "G1": {
+   "criterion": "every custom part has a milling or printing route",
+   "note": "the dual cartridge's rod is a bought shoulder bolt or ground rod",
+   "pass": true,
+   "value": "stock die and disc springs bought (HPC Europe ISO 10243, SPIROL DIN EN 16983); cartridge tubes from bought 6061 tube; caps, flanges, plate tabs milled on the DMC2; no turned part (sources/shop-capability.md)"
+  },
+  "G2": {
+   "criterion": "dead band < 1e-6 deg at reversal (memo 123 signed bound)",
+   "dead_band_with_friction_deg": [
+    0.0,
+    0.0
+   ],
+   "first_slack_fe_nm": {
+    "minus": 50.72,
+    "plus": null
+   },
+   "first_slack_lat_nm": {
+    "minus": 21.34,
+    "plus": 21.03
+   },
+   "hysteresis_with_friction_deg": [
+    0.173,
+    0.01883
+   ],
+   "least_stiffness_while_slack_nm_per_deg": 30.99,
+   "pass": false,
+   "value": 0.07734
+  },
+  "G3": {
+   "criterion": "no bonded or sealed per-level assembly",
+   "pass": true,
+   "value": "units on shoulder bolts, springs held by retaining rings; no glue"
+  },
+  "G4": {
+   "criterion": "every unit inside skin - 5 mm, 1 mm clear of bone over the range, of tendons and of each other (code: Geo.room, g4_between)",
+   "pass": false,
+   "value": {
+    "between_units": {
+     "criterion": "units clear of each other by 1 mm, standing, same and neighbouring levels (plate-to-plate cylinders)",
+     "least_clearance_mm": 77.5,
+     "pair": "L4/5 lb / L4/5 lb",
+     "pass": true
+    },
+    "every_level_fits": false,
+    "levels_not_fitting": [
+     "L2/3",
+     "L3/4",
+     "L4/5",
+     "L5/S1"
+    ]
+   }
+  },
+  "G5_cables": {
+   "criterion": ">= 4 on breaking load at x1.12 over holds, walking p95 and unloaded full-range poses",
+   "pass": true,
+   "value": 5.099
+  },
+  "G5_pivot": {
+   "peek_bearing (Ketron HPV)": {
+    "lift_off": false,
+    "lowest_N_pivot_n": 610.1,
+    "pass": true,
+    "ratio_peak": 0.2533,
+    "ratio_standing": 0.5207
+   },
+   "pet_p_tx (Ertalyte TX)": {
+    "lift_off": false,
+    "lowest_N_pivot_n": 610.1,
+    "pass": true,
+    "ratio_peak": 0.3323,
+    "ratio_standing": 0.7726
+   },
+   "pom_c (ISO 604 x K_POM)": {
+    "lift_off": false,
+    "lowest_N_pivot_n": 610.1,
+    "pass": false,
+    "ratio_peak": 0.3752,
+    "ratio_standing": 1.041
+   }
+  },
+  "G5_spring_life": {
+   "criterion": "springs within the maker's fatigue rating at walking cycles (1e7 [design]); preload + full stroke within 0.75 h0 (enforced in selection)",
+   "pass": false,
+   "rows": [
+    {
+     "cap_mm": 5.4,
+     "full_stroke_mm": 4.293,
+     "level": "L4/5",
+     "life_chart_valid": true,
+     "series": 9,
+     "unit": "lb",
+     "walking_stroke_max_mm": 0.0
+    }
+   ],
+   "value": "not shown: SPIROL's >= 2e6-cycle band applies to series stacks of 10 or fewer with 15-20 % preload; its chart values were not read (fetch-summary); nothing read reaches 1e7 cycles"
+  },
+  "applies_to": "best buildable set: spring_fit2's fitting stock units + the disc units that fit (NOT complete: see G4)",
+  "beats_reference": {
+   "criterion": "< 5.4 deg and < 16.0 mm, round 2 basis",
+   "pass": false,
+   "value": [
+    14.63,
+    28.62
+   ]
+  },
+  "nod": {
+   "criterion": "governing <= 3.0 deg, walking p95 <= 1.0 deg",
+   "pass": false,
+   "value": [
+    0.3876,
+    0.1881,
+    1.736
+   ]
+  },
+  "share_25pct": {
+   "invivo_basis": {
+    "pass": false,
+    "value_pct": 515.6
+   },
+   "round2_basis": {
+    "pass": false,
+    "value_pct": 300.0
+   }
+  }
+ },
+ "generated_by": "experiments/dg-007-spine-column-r3/package/scripts/spring_fit3.py",
+ "harmonia_volume_claim_ml": {
+  "disc_units_ml": 42.24,
+  "note": "disc side units at L4/5 lie in the abdomen segment beside the body (bodyplan SEGMENT rule of spring_fit2)",
+  "spring_fit2_units": {
+   "abdomen": 86.94,
+   "note": "fitting units only (T9/10..L1/2 at 1200 N): [design] thorax/abdomen boundary at the TJC plane near the top of L2 (bodyplan/splits/sys.spine.yaml puts the top of L2 above it in the thorax); L5/S1's front sits at the pelvic inlet, counted as pelvis; posterior sites (gutter, transverse) are taken as inside the spine column's own allocation and claim nothing",
+   "pelvis": 0.0,
+   "thorax": 306.5,
+   "total": 393.4
+  }
+ },
+ "hypothetical": {
+  "couple_required_rates_1200": {
+   "buildable": false,
+   "invivo_basis": {
+    "hang_lean_60": {
+     "chest_shift_mm": 32.47,
+     "error_deg": [
+      -1.859,
+      -2.472,
+      -3.04,
+      -2.799,
+      -0.05898,
+      0.6771,
+      1.846,
+      3.399,
+      4.306
+     ],
+     "redistribution_deg": 10.23
+    },
+    "holds_levels_on_stops_max": 2,
+    "nod": {
+     "gov_largest_deg": 0.4996,
+     "pass": true,
+     "walk_p95_sealed_deg": 0.963,
+     "walk_p95_unsealed_deg": 0.7862
+    },
+    "unloaded_levels_on_stops": {
+     "ext@-0.25": 0,
+     "ext@-0.5": 0,
+     "ext@-0.75": 0,
+     "flex@0.25": 0,
+     "flex@0.5": 0,
+     "flex@0.75": 0,
+     "lb@0.25": 1,
+     "lb@0.5": 1,
+     "lb@0.75": 1
+    },
+    "unloaded_share_error_pct_worst": 515.6,
+    "unloaded_share_worst_at": [
+     "L5/S1",
+     "lb",
+     0.25
+    ],
+    "worst_chest_hold": "side lean 75",
+    "worst_chest_shift_mm": 34.56,
+    "worst_hold": "side lean 75",
+    "worst_kink_deg": 3.624,
+    "worst_redistribution_deg": 11.79
+   },
+   "note": "required linear rates, no preload, no stock part; canal OD does not fit anywhere (canal room)",
+   "positions": {
+    "L1/2": {
+     "canal_lever_mm": 20.28,
+     "front_lever_mm": 37.35,
+     "front_moment_share": 0.6481,
+     "front_pair": true,
+     "k_canal_flex_n_mm": 395.8,
+     "k_front_flex_n_mm": 107.5
+    },
+    "L2/3": {
+     "canal_lever_mm": 22.09,
+     "front_lever_mm": 31.0,
+     "front_moment_share": 0.5839,
+     "front_pair": true,
+     "k_canal_flex_n_mm": 290.8,
+     "k_front_flex_n_mm": 103.6
+    },
+    "L3/4": {
+     "canal_lever_mm": 22.98,
+     "front_lever_mm": 30.7,
+     "front_moment_share": 0.5719,
+     "front_pair": true,
+     "k_canal_flex_n_mm": 231.8,
+     "k_front_flex_n_mm": 86.77
+    },
+    "L4/5": {
+     "canal_lever_mm": 27.18,
+     "front_lever_mm": 34.6,
+     "front_moment_share": 0.56,
+     "front_pair": true,
+     "k_canal_flex_n_mm": 156.8,
+     "k_front_flex_n_mm": 61.58
+    },
+    "L5/S1": {
+     "canal_lever_mm": 28.18,
+     "front_lever_mm": 29.6,
+     "front_moment_share": 0.5123,
+     "front_pair": true,
+     "k_canal_flex_n_mm": 208.5,
+     "k_front_flex_n_mm": 99.25
+    },
+    "T10/11": {
+     "canal_lever_mm": 21.65,
+     "front_lever_mm": 29.45,
+     "front_moment_share": 0.5763,
+     "front_pair": true,
+     "k_canal_flex_n_mm": 967.9,
+     "k_front_flex_n_mm": 355.8
+    },
+    "T11/12": {
+     "canal_lever_mm": 21.5,
+     "front_lever_mm": 23.7,
+     "front_moment_share": 0.5243,
+     "front_pair": true,
+     "k_canal_flex_n_mm": 1052.0,
+     "k_front_flex_n_mm": 477.4
+    },
+    "T12/L1": {
+     "canal_lever_mm": 20.88,
+     "front_lever_mm": 37.55,
+     "front_moment_share": 0.6426,
+     "front_pair": true,
+     "k_canal_flex_n_mm": 861.0,
+     "k_front_flex_n_mm": 239.4
+    },
+    "T9/10": {
+     "canal_lever_mm": 21.06,
+     "front_lever_mm": 23.95,
+     "front_moment_share": 0.5321,
+     "front_pair": true,
+     "k_canal_flex_n_mm": 1229.0,
+     "k_front_flex_n_mm": 540.3
+    }
+   },
+   "round2_basis": {
+    "cable_factor_min": 2.84,
+    "g2_dead_band_deg": 0.0,
+    "hang_lean_60": {
+     "chest_shift_mm": 16.29,
+     "error_deg": [
+      -1.265,
+      -1.039,
+      -0.7288,
+      -0.6476,
+      -0.8801,
+      -0.5158,
+      0.3281,
+      1.683,
+      3.065
+     ],
+     "redistribution_deg": 5.076
+    },
+    "highest_N_pivot_n": 4766.0,
+    "holds_levels_on_stops_max": 2,
+    "lift_off": false,
+    "lowest_N_pivot_n": 1273.0,
+    "nod": {
+     "gov_largest_deg": 0.4996,
+     "pass": true,
+     "walk_p95_sealed_deg": 0.963,
+     "walk_p95_unsealed_deg": 0.7862
+    },
+    "pivot_materials_pass": {
+     "peek_bearing (Ketron HPV)": true,
+     "pet_p_tx (Ertalyte TX)": true,
+     "pom_c (ISO 604 x K_POM)": false
+    },
+    "unloaded_levels_on_stops": {
+     "ext@-0.25": 0,
+     "ext@-0.5": 0,
+     "ext@-0.75": 0,
+     "flex@0.25": 0,
+     "flex@0.5": 0,
+     "flex@0.75": 0,
+     "lb@0.25": 1,
+     "lb@0.5": 1,
+     "lb@0.75": 1
+    },
+    "unloaded_share_error_pct_worst": 300.0,
+    "unloaded_share_worst_at": [
+     "L5/S1",
+     "lb",
+     0.25
+    ],
+    "worst_chest_hold": "side lean 60",
+    "worst_chest_shift_mm": 16.54,
+    "worst_hold": "side lean 60",
+    "worst_kink_deg": 2.437,
+    "worst_redistribution_deg": 5.16
+   }
+  },
+  "spring_fit2_length_lever_pulled": "see spring_fit2.json evaluations (plus_32_40|best_fit|1200|no_breakaway: round 2 basis 4.19 deg / 12.4 mm)"
+ },
+ "levels": {
+  "L1/2": {
+   "fe": {
+    "ap_mm": 58.0,
+    "arm": {
+     "al_allow_mpa": 184.0,
+     "arm_b_mm": 12.0,
+     "arm_h_al_mm": 10.72,
+     "arm_h_petg_mm": 39.83,
+     "arm_len_mm": 42.9,
+     "force_max_n": 986.0,
+     "mass_g": 80.94,
+     "moment_nm": 42.3,
+     "segment": "thorax",
+     "volume_ml": 41.73
+    },
+    "axis_swing_deg": 3.019,
+    "ball_ends": true,
+    "count": 1,
+    "force_full_ext_n": 748.0,
+    "force_full_flex_n": 986.0,
+    "k_rot_nm_per_deg": [
+     5.879,
+     5.879
+    ],
+    "lever_mm": 56.25,
+    "ml_mm": 14.0,
+    "mode": "span_s14",
+    "pair": false,
+    "part": {
+     "arrangement": "19s x 1p",
+     "count": 19,
+     "free_len_mm": 1.5,
+     "life_chart_valid": false,
+     "life_defl_mm": 10.07,
+     "life_note": "0.75 h0 is the maker's design maximum; fatigue charts give bands 1e5, 5e5, >=2e6 cycles at 99 % for series stacks of 10 or fewer, with preload about 15-20 % of the max load; chart values not read",
+     "od_mm": 18.0,
+     "part_no": "DSC 18.0x6.2x0.80 BR",
+     "price": null,
+     "rate_n_mm": 106.5,
+     "supplier": "SPIROL",
+     "tag": "fetch-summary"
+    },
+    "part_no": "DSC 18.0x6.2x0.80 BR",
+    "preload_n": 214.4,
+    "rate_n_mm": 106.5,
+    "site": "front_outrigger",
+    "site_spring_fit2": "front",
+    "source": "spring_fit2 stock unit (fits)",
+    "springs_per_unit": 19,
+    "stack": "19s x 1p",
+    "status": "fits",
+    "target_k_rot_nm_per_deg": [
+     8.074,
+     7.351
+    ],
+    "travel_ext_mm": 5.514,
+    "travel_flex_mm": 7.973,
+    "unit": "centring_cartridge",
+    "unit_len_mm": 50.49,
+    "unit_od_mm": 22.0
+   },
+   "lb": {
+    "ap_mm": 14.0,
+    "arm": {
+     "al_allow_mpa": 184.0,
+     "arm_b_mm": 12.0,
+     "arm_h_al_mm": 4.631,
+     "arm_h_petg_mm": 17.2,
+     "arm_len_mm": 13.1,
+     "force_max_n": 602.3,
+     "mass_g": 73.31,
+     "moment_nm": 7.891,
+     "segment": "thorax",
+     "volume_ml": 33.41
+    },
+    "axis_swing_deg": 3.021,
+    "ball_ends": true,
+    "count": 2,
+    "force_full_ext_n": 602.3,
+    "force_full_flex_n": 602.3,
+    "k_rot_nm_per_deg": 3.51,
+    "lever_mm": 29.0,
+    "ml_mm": 29.0,
+    "mode": "span",
+    "pair": true,
+    "part": {
+     "arrangement": "24s x 1p",
+     "count": 24,
+     "free_len_mm": 1.0,
+     "life_chart_valid": false,
+     "life_defl_mm": 5.52,
+     "life_note": "0.75 h0 is the maker's design maximum; fatigue charts give bands 1e5, 5e5, >=2e6 cycles at 99 % for series stacks of 10 or fewer, with preload about 15-20 % of the max load; chart values not read",
+     "od_mm": 12.5,
+     "part_no": "DSC 12.5x6.2x0.70 BR",
+     "price": null,
+     "rate_n_mm": 119.6,
+     "supplier": "SPIROL",
+     "tag": "fetch-summary"
+    },
+    "part_no": "DSC 12.5x6.2x0.70 BR",
+    "preload_n": 132.0,
+    "rate_n_mm": 119.6,
+    "site": "side0",
+    "site_spring_fit2": "side_ap0",
+    "source": "spring_fit2 stock unit (fits)",
+    "springs_per_unit": 24,
+    "stack": "24s x 1p",
+    "status": "fits",
+    "target_k_rot_nm_per_deg": 5.008,
+    "travel_ext_mm": 4.327,
+    "travel_flex_mm": 4.327,
+    "unit": "centring_cartridge",
+    "unit_len_mm": 46.9,
+    "unit_od_mm": 16.5
+   }
+  },
+  "L2/3": {
+   "fe": {
+    "nearest_miss": {
+     "ap": 32.5,
+     "iQ": 2538,
+     "iS": 2529,
+     "len_need_mm": 63.32,
+     "len_over_mm": 33.95,
+     "len_room_mm": 29.36,
+     "lever": 31.0,
+     "ml": 24.0,
+     "pair": true,
+     "rate_req_n_mm": [
+      203.9,
+      107.5
+     ],
+     "reason": "too long",
+     "room_d_mm": 24.31,
+     "row": 114,
+     "site": "front_face",
+     "stroke_mm": [
+      4.207,
+      7.89
+     ]
+    },
+    "nearest_miss_push_pull": {
+     "ap": 20.5,
+     "len_need_mm": 46.77,
+     "len_over_mm": 17.41,
+     "len_room_mm": 29.36,
+     "lever": 19.0,
+     "ml": 24.0,
+     "pair": true,
+     "rate_req_n_mm": [
+      434.6,
+      229.1
+     ],
+     "reason": "too long",
+     "room_d_mm": 23.14,
+     "site": "front_face",
+     "stroke_mm": [
+      3.595,
+      5.852
+     ]
+    },
+    "site": "front_face",
+    "status": "does_not_fit"
+   },
+   "fe_back": {
+    "canal_room_d_mm": 8.663,
+    "nearest_miss": {
+     "ap": -17.35,
+     "disc_od_max_mm": 5.26,
+     "lever": 20.18,
+     "rate_req_n_mm": [
+      542.1,
+      1029.0
+     ],
+     "reason": "no stock disc meets rate and stroke within the OD",
+     "room_d_mm": 6.26,
+     "site": "canal",
+     "stroke_mm": [
+      3.425,
+      1.029
+     ]
+    },
+    "site": "canal",
+    "smallest_stock_canal_unit_d_mm": 13.5,
+    "status": "does_not_fit"
+   },
+   "lb": {
+    "ap_mm": -11.0,
+    "arm": {
+     "al_allow_mpa": 184.0,
+     "arm_b_mm": 12.0,
+     "arm_h_al_mm": 5.697,
+     "arm_h_petg_mm": 21.17,
+     "arm_len_mm": 16.75,
+     "force_max_n": 713.0,
+     "mass_g": 86.57,
+     "moment_nm": 11.94,
+     "segment": "abdomen",
+     "volume_ml": 43.63
+    },
+    "axis_swing_deg": 4.32,
+    "ball_ends": true,
+    "count": 2,
+    "force_full_ext_n": 713.0,
+    "force_full_flex_n": 713.0,
+    "k_rot_nm_per_deg": 4.375,
+    "lever_mm": 35.0,
+    "ml_mm": 35.0,
+    "mode": "span",
+    "pair": true,
+    "part": {
+     "arrangement": "19s x 1p",
+     "count": 19,
+     "free_len_mm": 1.25,
+     "life_chart_valid": false,
+     "life_defl_mm": 7.79,
+     "life_note": "0.75 h0 is the maker's design maximum; fatigue charts give bands 1e5, 5e5, >=2e6 cycles at 99 % for series stacks of 10 or fewer, with preload about 15-20 % of the max load; chart values not read",
+     "od_mm": 15.0,
+     "part_no": "DSC 15.0x5.2x0.70 BR",
+     "price": null,
+     "rate_n_mm": 102.3,
+     "supplier": "SPIROL",
+     "tag": "fetch-summary"
+    },
+    "part_no": "DSC 15.0x5.2x0.70 BR",
+    "preload_n": 159.4,
+    "rate_n_mm": 102.3,
+    "site": "side0",
+    "site_spring_fit2": "side_ap0",
+    "source": "spring_fit2 stock unit (fits)",
+    "springs_per_unit": 19,
+    "stack": "19s x 1p",
+    "status": "fits",
+    "target_k_rot_nm_per_deg": 5.063,
+    "travel_ext_mm": 5.952,
+    "travel_flex_mm": 5.952,
+    "unit": "centring_cartridge",
+    "unit_len_mm": 46.19,
+    "unit_od_mm": 19.0
+   }
+  },
+  "L3/4": {
+   "fe": {
+    "nearest_miss": {
+     "ap": 30.7,
+     "iQ": 2541,
+     "iS": 2567,
+     "len_need_mm": 72.48,
+     "len_over_mm": 40.22,
+     "len_room_mm": 32.26,
+     "lever": 30.7,
+     "ml": 24.0,
+     "pair": true,
+     "rate_req_n_mm": [
+      615.6,
+      90.1
+     ],
+     "reason": "too long",
+     "room_d_mm": 23.05,
+     "row": 114,
+     "site": "front_face",
+     "stroke_mm": [
+      3.18,
+      9.263
+     ]
+    },
+    "nearest_miss_push_pull": {
+     "ap": 24.7,
+     "len_need_mm": 47.45,
+     "len_over_mm": 15.19,
+     "len_room_mm": 32.26,
+     "lever": 24.7,
+     "ml": 24.0,
+     "pair": true,
+     "rate_req_n_mm": [
+      865.6,
+      126.7
+     ],
+     "reason": "too long",
+     "room_d_mm": 22.27,
+     "site": "front_face",
+     "stroke_mm": [
+      3.072,
+      7.966
+     ]
+    },
+    "site": "front_face",
+    "status": "does_not_fit"
+   },
+   "fe_back": {
+    "canal_room_d_mm": 9.446,
+    "nearest_miss": {
+     "ap": -21.0,
+     "disc_od_max_mm": 5.141,
+     "lever": 21.0,
+     "rate_req_n_mm": [
+      404.1,
+      2761.0
+     ],
+     "reason": "no stock disc meets rate and stroke within the OD",
+     "room_d_mm": 6.141,
+     "site": "canal",
+     "stroke_mm": [
+      4.54,
+      0.3787
+     ]
+    },
+    "site": "canal",
+    "smallest_stock_canal_unit_d_mm": 13.5,
+    "status": "does_not_fit"
+   },
+   "lb": {
+    "ap_mm": 11.0,
+    "arm": {
+     "al_allow_mpa": 184.0,
+     "arm_b_mm": 12.0,
+     "arm_h_al_mm": 5.598,
+     "arm_h_petg_mm": 20.8,
+     "arm_len_mm": 15.65,
+     "force_max_n": 736.8,
+     "mass_g": 85.71,
+     "moment_nm": 11.53,
+     "segment": "abdomen",
+     "volume_ml": 43.31
+    },
+    "axis_swing_deg": 5.816,
+    "ball_ends": true,
+    "count": 2,
+    "force_full_ext_n": 736.8,
+    "force_full_flex_n": 736.8,
+    "k_rot_nm_per_deg": 4.375,
+    "lever_mm": 35.0,
+    "ml_mm": 35.0,
+    "mode": "span",
+    "pair": true,
+    "part": {
+     "arrangement": "19s x 1p",
+     "count": 19,
+     "free_len_mm": 1.25,
+     "life_chart_valid": false,
+     "life_defl_mm": 7.79,
+     "life_note": "0.75 h0 is the maker's design maximum; fatigue charts give bands 1e5, 5e5, >=2e6 cycles at 99 % for series stacks of 10 or fewer, with preload about 15-20 % of the max load; chart values not read",
+     "od_mm": 15.0,
+     "part_no": "DSC 15.0x5.2x0.70 BR",
+     "price": null,
+     "rate_n_mm": 102.3,
+     "supplier": "SPIROL",
+     "tag": "fetch-summary"
+    },
+    "part_no": "DSC 15.0x5.2x0.70 BR",
+    "preload_n": 159.4,
+    "rate_n_mm": 102.3,
+    "site": "side0",
+    "site_spring_fit2": "side_ap0",
+    "source": "spring_fit2 stock unit (fits)",
+    "springs_per_unit": 19,
+    "stack": "19s x 1p",
+    "status": "fits",
+    "target_k_rot_nm_per_deg": 5.589,
+    "travel_ext_mm": 6.208,
+    "travel_flex_mm": 6.208,
+    "unit": "centring_cartridge",
+    "unit_len_mm": 46.19,
+    "unit_od_mm": 19.0
+   }
+  },
+  "L4/5": {
+   "fe": {
+    "nearest_miss": {
+     "ap": 34.6,
+     "iQ": 2424,
+     "iS": 2407,
+     "len_need_mm": 68.15,
+     "len_over_mm": 35.38,
+     "len_room_mm": 32.77,
+     "lever": 34.6,
+     "ml": 24.0,
+     "pair": true,
+     "rate_req_n_mm": [
+      232.0,
+      62.43
+     ],
+     "reason": "too long",
+     "room_d_mm": 24.93,
+     "row": 113,
+     "site": "front_face",
+     "stroke_mm": [
+      3.28,
+      10.45
+     ]
+    },
+    "nearest_miss_push_pull": {
+     "ap": 24.6,
+     "len_need_mm": 50.2,
+     "len_over_mm": 17.43,
+     "len_room_mm": 32.77,
+     "lever": 24.6,
+     "ml": 24.0,
+     "pair": true,
+     "rate_req_n_mm": [
+      384.0,
+      103.3
+     ],
+     "reason": "too long",
+     "room_d_mm": 21.43,
+     "site": "front_face",
+     "stroke_mm": [
+      2.905,
+      8.001
+     ]
+    },
+    "site": "front_face",
+    "status": "does_not_fit"
+   },
+   "fe_back": {
+    "canal_room_d_mm": 11.8,
+    "nearest_miss": {
+     "ap": -22.83,
+     "disc_od_max_mm": 5.128,
+     "lever": 23.56,
+     "rate_req_n_mm": [
+      292.8,
+      1088.0
+     ],
+     "reason": "no stock disc meets rate and stroke within the OD",
+     "room_d_mm": 6.128,
+     "site": "canal",
+     "stroke_mm": [
+      5.766,
+      0.8845
+     ]
+    },
+    "site": "canal",
+    "smallest_stock_canal_unit_d_mm": 13.5,
+    "status": "does_not_fit"
+   },
+   "lb": {
+    "ap_mm": 0.0,
+    "axis_swing_deg": 12.17,
+    "breakaway_n": 85.2,
+    "breakaway_nm": 8.861,
+    "count": 2,
+    "departure_from_outline_mm": 40.45,
+    "ends": "spherical (rod end + spherical washer)",
+    "fe_lever_signed_mm": 0.0,
+    "inside_bone_outline": false,
+    "internal_preload_n": 85.2,
+    "knee_mm": [
+     1.08,
+     1.08
+    ],
+    "lever_mm": 52.0,
+    "mass_g": 126.6,
+    "ml_mm": 52.0,
+    "mount": {
+     "allow_mpa": 184.0,
+     "force_n": 423.9,
+     "pass": true,
+     "rule": "plate tab cantilever 6 F L / (b t^2) <= 6061-T6 typical yield / 1.5",
+     "stress_mpa": 90.72,
+     "tab_arm_mm": 27.2,
+     "tab_t_mm": 5.0,
+     "tab_width_mm": 30.5
+    },
+    "n_hi": 31.28,
+    "n_lo": -1.498,
+    "n_units": 2,
+    "pair": true,
+    "part_no": "DSC 22.5x11.2x0.60 BR",
+    "part_tag": "fetch-summary",
+    "preload_n": 85.2,
+    "rate_ext_n_mm": 78.89,
+    "rate_flex_n_mm": 78.89,
+    "rate_n_mm": 78.89,
+    "rate_near_zero_n_mm": 78.89,
+    "rate_short_n_mm": 78.89,
+    "rate_stretch_n_mm": 78.89,
+    "room_d_mm": 33.4,
+    "room_limit": "tendon",
+    "site": "side0",
+    "skin_clear_mm": 11.0,
+    "source": "spring_fit3 disc stack unit (fits)",
+    "span_mm": 32.77,
+    "springs_per_unit": 9,
+    "stack": "9s x 1p",
+    "stack_detail": "one stack 9s x 1p DSC 22.5x11.2x0.60 BR in a push-pull cage",
+    "stack_force_max_n": 423.9,
+    "stacks": {
+     "Q": {
+      "cap_0_75h0_mm": 5.4,
+      "force_at_0_75h0_n": 426.0,
+      "life_chart_valid": true,
+      "parallel": 1,
+      "part_no": "DSC 22.5x11.2x0.60 BR",
+      "rate_n_mm": 78.89,
+      "series": 9
+     },
+     "S": {
+      "cap_0_75h0_mm": 5.4,
+      "force_at_0_75h0_n": 426.0,
+      "life_chart_valid": true,
+      "parallel": 1,
+      "part_no": "DSC 22.5x11.2x0.60 BR",
+      "rate_n_mm": 78.89,
+      "series": 9
+     }
+    },
+    "status": "fits",
+    "strap_room_r_mm": null,
+    "supplier": "SPIROL",
+    "travel_ext_mm": 4.293,
+    "travel_flex_mm": 4.293,
+    "travel_short_mm": 4.293,
+    "travel_stretch_mm": 4.293,
+    "unit": "push_pull_disc_cartridge",
+    "unit_kind": "push_pull",
+    "unit_len_mm": 28.81,
+    "unit_od_mm": 26.5,
+    "visible_under_skin": false,
+    "volume_ml": 42.24
+   }
+  },
+  "L5/S1": {
+   "fe": {
+    "nearest_miss": {
+     "ap": 28.6,
+     "iQ": 2415,
+     "iS": 2410,
+     "len_need_mm": 56.36,
+     "len_over_mm": 19.17,
+     "len_room_mm": 37.19,
+     "lever": 29.6,
+     "ml": 24.0,
+     "pair": true,
+     "rate_req_n_mm": [
+      111.7,
+      108.8
+     ],
+     "reason": "too long",
+     "room_d_mm": 22.22,
+     "row": 113,
+     "site": "front_face",
+     "stroke_mm": [
+      4.099,
+      6.423
+     ]
+    },
+    "nearest_miss_push_pull": {
+     "ap": 28.6,
+     "len_need_mm": 40.13,
+     "len_over_mm": 2.94,
+     "len_room_mm": 37.19,
+     "lever": 29.6,
+     "ml": 24.0,
+     "pair": true,
+     "rate_req_n_mm": [
+      111.7,
+      108.8
+     ],
+     "reason": "too long",
+     "room_d_mm": 22.22,
+     "site": "front_face",
+     "stroke_mm": [
+      4.099,
+      6.423
+     ]
+    },
+    "site": "front_face",
+    "status": "does_not_fit"
+   },
+   "fe_back": {
+    "canal_room_d_mm": 12.82,
+    "nearest_miss": {
+     "ap": -29.54,
+     "disc_od_max_mm": 5.134,
+     "lever": 23.1,
+     "rate_req_n_mm": [
+      328.7,
+      337.5
+     ],
+     "reason": "no stock disc meets rate and stroke within the OD",
+     "room_d_mm": 6.134,
+     "site": "canal",
+     "stroke_mm": [
+      4.078,
+      2.264
+     ]
+    },
+    "site": "canal",
+    "smallest_stock_canal_unit_d_mm": 13.5,
+    "status": "does_not_fit"
+   },
+   "lb": {
+    "nearest_miss": {
+     "reason": "no side position with room"
+    },
+    "nearest_miss_push_pull": {
+     "reason": "no side position with room"
+    },
+    "site": "side0",
+    "status": "does_not_fit"
+   }
+  },
+  "T10/11": {
+   "fe": {
+    "ap_mm": 37.0,
+    "arm": {
+     "al_allow_mpa": 184.0,
+     "arm_b_mm": 12.0,
+     "arm_h_al_mm": 9.263,
+     "arm_h_petg_mm": 34.42,
+     "arm_len_mm": 22.3,
+     "force_max_n": 1416.0,
+     "mass_g": 39.29,
+     "moment_nm": 31.58,
+     "segment": "thorax",
+     "volume_ml": 19.87
+    },
+    "axis_swing_deg": 1.055,
+    "ball_ends": false,
+    "count": 1,
+    "force_full_ext_n": 1125.0,
+    "force_full_flex_n": 1416.0,
+    "k_rot_nm_per_deg": [
+     14.45,
+     14.45
+    ],
+    "lever_mm": 35.75,
+    "ml_mm": -11.0,
+    "mode": "span_s11",
+    "pair": false,
+    "part": {
+     "arrangement": "6s x 2p",
+     "count": 12,
+     "free_len_mm": 1.25,
+     "life_chart_valid": true,
+     "life_defl_mm": 2.46,
+     "life_note": "0.75 h0 is the maker's design maximum; fatigue charts give bands 1e5, 5e5, >=2e6 cycles at 99 % for series stacks of 10 or fewer, with preload about 15-20 % of the max load; chart values not read",
+     "od_mm": 15.0,
+     "part_no": "DSC 15.0x5.2x0.70 BR",
+     "price": null,
+     "rate_n_mm": 648.0,
+     "supplier": "SPIROL",
+     "tag": "fetch-summary"
+    },
+    "part_no": "DSC 15.0x5.2x0.70 BR",
+    "preload_n": 318.8,
+    "rate_n_mm": 648.0,
+    "site": "front_outrigger",
+    "site_spring_fit2": "front",
+    "source": "spring_fit2 stock unit (fits)",
+    "springs_per_unit": 12,
+    "stack": "6s x 2p",
+    "status": "fits",
+    "target_k_rot_nm_per_deg": [
+     18.69,
+     15.98
+    ],
+    "travel_ext_mm": 1.368,
+    "travel_flex_mm": 1.863,
+    "unit": "centring_cartridge",
+    "unit_len_mm": 35.21,
+    "unit_od_mm": 19.0
+   },
+   "lb": {
+    "ap_mm": -11.0,
+    "arm": {
+     "al_allow_mpa": 184.0,
+     "arm_b_mm": 12.0,
+     "arm_h_al_mm": 5.429,
+     "arm_h_petg_mm": 20.17,
+     "arm_len_mm": 40.45,
+     "force_max_n": 268.1,
+     "mass_g": 67.89,
+     "moment_nm": 10.84,
+     "segment": "thorax",
+     "volume_ml": 37.49
+    },
+    "axis_swing_deg": 1.056,
+    "ball_ends": false,
+    "count": 2,
+    "force_full_ext_n": 268.1,
+    "force_full_flex_n": 268.1,
+    "k_rot_nm_per_deg": 10.32,
+    "lever_mm": 56.0,
+    "ml_mm": 56.0,
+    "mode": "span",
+    "pair": true,
+    "part": {
+     "arrangement": "12s x 1p",
+     "count": 12,
+     "free_len_mm": 0.85,
+     "life_chart_valid": false,
+     "life_defl_mm": 3.12,
+     "life_note": "0.75 h0 is the maker's design maximum; fatigue charts give bands 1e5, 5e5, >=2e6 cycles at 99 % for series stacks of 10 or fewer, with preload about 15-20 % of the max load; chart values not read",
+     "od_mm": 12.5,
+     "part_no": "DSC 12.5x6.2x0.50 BR",
+     "price": null,
+     "rate_n_mm": 94.23,
+     "supplier": "SPIROL",
+     "tag": "fetch-summary"
+    },
+    "part_no": "DSC 12.5x6.2x0.50 BR",
+    "preload_n": 58.8,
+    "rate_n_mm": 94.23,
+    "site": "side0",
+    "site_spring_fit2": "side_ap0",
+    "source": "spring_fit2 stock unit (fits)",
+    "springs_per_unit": 12,
+    "stack": "12s x 1p",
+    "status": "fits",
+    "target_k_rot_nm_per_deg": 14.43,
+    "travel_ext_mm": 2.443,
+    "travel_flex_mm": 2.443,
+    "unit": "centring_cartridge",
+    "unit_len_mm": 33.58,
+    "unit_od_mm": 16.5
+   }
+  },
+  "T11/12": {
+   "fe": {
+    "ap_mm": 61.0,
+    "arm": {
+     "al_allow_mpa": 184.0,
+     "arm_b_mm": 12.0,
+     "arm_h_al_mm": 9.37,
+     "arm_h_petg_mm": 34.81,
+     "arm_len_mm": 45.8,
+     "force_max_n": 705.5,
+     "mass_g": 52.22,
+     "moment_nm": 32.31,
+     "segment": "thorax",
+     "volume_ml": 28.01
+    },
+    "axis_swing_deg": 1.116,
+    "ball_ends": false,
+    "count": 1,
+    "force_full_ext_n": 552.1,
+    "force_full_flex_n": 705.5,
+    "k_rot_nm_per_deg": [
+     12.01,
+     12.01
+    ],
+    "lever_mm": 59.5,
+    "ml_mm": 11.0,
+    "mode": "span_s11",
+    "pair": false,
+    "part": {
+     "arrangement": "10s x 1p",
+     "count": 10,
+     "free_len_mm": 1.25,
+     "life_chart_valid": true,
+     "life_defl_mm": 4.1,
+     "life_note": "0.75 h0 is the maker's design maximum; fatigue charts give bands 1e5, 5e5, >=2e6 cycles at 99 % for series stacks of 10 or fewer, with preload about 15-20 % of the max load; chart values not read",
+     "od_mm": 15.0,
+     "part_no": "DSC 15.0x5.2x0.70 BR",
+     "price": null,
+     "rate_n_mm": 194.4,
+     "supplier": "SPIROL",
+     "tag": "fetch-summary"
+    },
+    "part_no": "DSC 15.0x5.2x0.70 BR",
+    "preload_n": 159.4,
+    "rate_n_mm": 194.4,
+    "site": "front_outrigger",
+    "site_spring_fit2": "front",
+    "source": "spring_fit2 stock unit (fits)",
+    "springs_per_unit": 10,
+    "stack": "10s x 1p",
+    "status": "fits",
+    "target_k_rot_nm_per_deg": [
+     17.85,
+     15.26
+    ],
+    "travel_ext_mm": 2.222,
+    "travel_flex_mm": 3.09,
+    "unit": "centring_cartridge",
+    "unit_len_mm": 35.68,
+    "unit_od_mm": 19.0
+   },
+   "lb": {
+    "ap_mm": 14.0,
+    "arm": {
+     "al_allow_mpa": 184.0,
+     "arm_b_mm": 12.0,
+     "arm_h_al_mm": 4.33,
+     "arm_h_petg_mm": 16.09,
+     "arm_len_mm": 9.95,
+     "force_max_n": 693.4,
+     "mass_g": 51.79,
+     "moment_nm": 6.9,
+     "segment": "thorax",
+     "volume_ml": 27.22
+    },
+    "axis_swing_deg": 1.116,
+    "ball_ends": false,
+    "count": 2,
+    "force_full_ext_n": 693.4,
+    "force_full_flex_n": 693.4,
+    "k_rot_nm_per_deg": 8.177,
+    "lever_mm": 26.0,
+    "ml_mm": 26.0,
+    "mode": "span",
+    "pair": true,
+    "part": {
+     "arrangement": "10s x 1p",
+     "count": 10,
+     "free_len_mm": 1.1,
+     "life_chart_valid": true,
+     "life_defl_mm": 2.3,
+     "life_note": "0.75 h0 is the maker's design maximum; fatigue charts give bands 1e5, 5e5, >=2e6 cycles at 99 % for series stacks of 10 or fewer, with preload about 15-20 % of the max load; chart values not read",
+     "od_mm": 14.0,
+     "part_no": "DSC 14.0x7.2x0.80 BR",
+     "price": null,
+     "rate_n_mm": 346.5,
+     "supplier": "SPIROL",
+     "tag": "fetch-summary"
+    },
+    "part_no": "DSC 14.0x7.2x0.80 BR",
+    "preload_n": 159.4,
+    "rate_n_mm": 346.5,
+    "site": "side0",
+    "site_spring_fit2": "side_ap0",
+    "source": "spring_fit2 stock unit (fits)",
+    "springs_per_unit": 10,
+    "stack": "10s x 1p",
+    "status": "fits",
+    "target_k_rot_nm_per_deg": 11.45,
+    "travel_ext_mm": 1.695,
+    "travel_flex_mm": 1.695,
+    "unit": "centring_cartridge",
+    "unit_len_mm": 34.54,
+    "unit_od_mm": 18.0
+   }
+  },
+  "T12/L1": {
+   "fe": {
+    "ap_mm": 73.0,
+    "arm": {
+     "al_allow_mpa": 184.0,
+     "arm_b_mm": 12.0,
+     "arm_h_al_mm": 10.74,
+     "arm_h_petg_mm": 39.9,
+     "arm_len_mm": 57.7,
+     "force_max_n": 735.5,
+     "mass_g": 67.31,
+     "moment_nm": 42.44,
+     "segment": "thorax",
+     "volume_ml": 35.1
+    },
+    "axis_swing_deg": 1.155,
+    "ball_ends": false,
+    "count": 1,
+    "force_full_ext_n": 566.2,
+    "force_full_flex_n": 735.5,
+    "k_rot_nm_per_deg": [
+     14.35,
+     14.35
+    ],
+    "lever_mm": 71.25,
+    "ml_mm": -11.0,
+    "mode": "span_s11",
+    "pair": false,
+    "part": {
+     "arrangement": "12s x 1p",
+     "count": 12,
+     "free_len_mm": 1.25,
+     "life_chart_valid": false,
+     "life_defl_mm": 4.92,
+     "life_note": "0.75 h0 is the maker's design maximum; fatigue charts give bands 1e5, 5e5, >=2e6 cycles at 99 % for series stacks of 10 or fewer, with preload about 15-20 % of the max load; chart values not read",
+     "od_mm": 15.0,
+     "part_no": "DSC 15.0x5.2x0.70 BR",
+     "price": null,
+     "rate_n_mm": 162.0,
+     "supplier": "SPIROL",
+     "tag": "fetch-summary"
+    },
+    "part_no": "DSC 15.0x5.2x0.70 BR",
+    "preload_n": 159.4,
+    "rate_n_mm": 162.0,
+    "site": "front_outrigger",
+    "site_spring_fit2": "front",
+    "source": "spring_fit2 stock unit (fits)",
+    "springs_per_unit": 12,
+    "stack": "12s x 1p",
+    "status": "fits",
+    "target_k_rot_nm_per_deg": [
+     18.34,
+     15.68
+    ],
+    "travel_ext_mm": 2.763,
+    "travel_flex_mm": 3.912,
+    "unit": "centring_cartridge",
+    "unit_len_mm": 38.02,
+    "unit_od_mm": 19.0
+   },
+   "lb": {
+    "ap_mm": -11.0,
+    "arm": {
+     "al_allow_mpa": 184.0,
+     "arm_b_mm": 12.0,
+     "arm_h_al_mm": 5.593,
+     "arm_h_petg_mm": 20.78,
+     "arm_len_mm": 42.35,
+     "force_max_n": 271.9,
+     "mass_g": 73.52,
+     "moment_nm": 11.51,
+     "segment": "thorax",
+     "volume_ml": 39.98
+    },
+    "axis_swing_deg": 1.162,
+    "ball_ends": false,
+    "count": 2,
+    "force_full_ext_n": 271.9,
+    "force_full_flex_n": 271.9,
+    "k_rot_nm_per_deg": 9.16,
+    "lever_mm": 59.0,
+    "ml_mm": 59.0,
+    "mode": "span",
+    "pair": true,
+    "part": {
+     "arrangement": "15s x 1p",
+     "count": 15,
+     "free_len_mm": 0.85,
+     "life_chart_valid": false,
+     "life_defl_mm": 3.9,
+     "life_note": "0.75 h0 is the maker's design maximum; fatigue charts give bands 1e5, 5e5, >=2e6 cycles at 99 % for series stacks of 10 or fewer, with preload about 15-20 % of the max load; chart values not read",
+     "od_mm": 12.5,
+     "part_no": "DSC 12.5x6.2x0.50 BR",
+     "price": null,
+     "rate_n_mm": 75.39,
+     "supplier": "SPIROL",
+     "tag": "fetch-summary"
+    },
+    "part_no": "DSC 12.5x6.2x0.50 BR",
+    "preload_n": 58.8,
+    "rate_n_mm": 75.39,
+    "site": "side0",
+    "site_spring_fit2": "side_ap0",
+    "source": "spring_fit2 stock unit (fits)",
+    "springs_per_unit": 15,
+    "stack": "15s x 1p",
+    "status": "fits",
+    "target_k_rot_nm_per_deg": 12.38,
+    "travel_ext_mm": 3.109,
+    "travel_flex_mm": 3.109,
+    "unit": "centring_cartridge",
+    "unit_len_mm": 35.97,
+    "unit_od_mm": 16.5
+   }
+  },
+  "T9/10": {
+   "fe": {
+    "ap_mm": 43.0,
+    "arm": {
+     "al_allow_mpa": 184.0,
+     "arm_b_mm": 12.0,
+     "arm_h_al_mm": 9.007,
+     "arm_h_petg_mm": 33.46,
+     "arm_len_mm": 27.8,
+     "force_max_n": 1074.0,
+     "mass_g": 40.51,
+     "moment_nm": 29.85,
+     "segment": "thorax",
+     "volume_ml": 20.48
+    },
+    "axis_swing_deg": 0.9563,
+    "ball_ends": false,
+    "count": 1,
+    "force_full_ext_n": 846.4,
+    "force_full_flex_n": 1074.0,
+    "k_rot_nm_per_deg": [
+     14.39,
+     14.39
+    ],
+    "lever_mm": 41.75,
+    "ml_mm": 11.0,
+    "mode": "span_s11",
+    "pair": false,
+    "part": {
+     "arrangement": "10s x 1p",
+     "count": 10,
+     "free_len_mm": 1.25,
+     "life_chart_valid": true,
+     "life_defl_mm": 2.6,
+     "life_note": "0.75 h0 is the maker's design maximum; fatigue charts give bands 1e5, 5e5, >=2e6 cycles at 99 % for series stacks of 10 or fewer, with preload about 15-20 % of the max load; chart values not read",
+     "od_mm": 14.0,
+     "part_no": "DSC 14.0x6.2x0.90 BR",
+     "price": null,
+     "rate_n_mm": 473.1,
+     "supplier": "SPIROL",
+     "tag": "fetch-summary"
+    },
+    "part_no": "DSC 14.0x6.2x0.90 BR",
+    "preload_n": 246.0,
+    "rate_n_mm": 473.1,
+    "site": "front_outrigger",
+    "site_spring_fit2": "front",
+    "source": "spring_fit2 stock unit (fits)",
+    "springs_per_unit": 10,
+    "stack": "10s x 1p",
+    "status": "fits",
+    "target_k_rot_nm_per_deg": [
+     20.33,
+     17.38
+    ],
+    "travel_ext_mm": 1.396,
+    "travel_flex_mm": 1.925,
+    "unit": "centring_cartridge",
+    "unit_len_mm": 35.98,
+    "unit_od_mm": 18.0
+   },
+   "lb": {
+    "ap_mm": 11.0,
+    "arm": {
+     "al_allow_mpa": 184.0,
+     "arm_b_mm": 12.0,
+     "arm_h_al_mm": 4.7,
+     "arm_h_petg_mm": 17.46,
+     "arm_len_mm": 13.5,
+     "force_max_n": 602.1,
+     "mass_g": 42.94,
+     "moment_nm": 8.129,
+     "segment": "thorax",
+     "volume_ml": 23.22
+    },
+    "axis_swing_deg": 0.9572,
+    "ball_ends": false,
+    "count": 2,
+    "force_full_ext_n": 602.1,
+    "force_full_flex_n": 602.1,
+    "k_rot_nm_per_deg": 12.03,
+    "lever_mm": 29.0,
+    "ml_mm": 29.0,
+    "mode": "span",
+    "pair": true,
+    "part": {
+     "arrangement": "7s x 1p",
+     "count": 7,
+     "free_len_mm": 1.0,
+     "life_chart_valid": true,
+     "life_defl_mm": 1.61,
+     "life_note": "0.75 h0 is the maker's design maximum; fatigue charts give bands 1e5, 5e5, >=2e6 cycles at 99 % for series stacks of 10 or fewer, with preload about 15-20 % of the max load; chart values not read",
+     "od_mm": 12.5,
+     "part_no": "DSC 12.5x6.2x0.70 BR",
+     "price": null,
+     "rate_n_mm": 409.9,
+     "supplier": "SPIROL",
+     "tag": "fetch-summary"
+    },
+    "part_no": "DSC 12.5x6.2x0.70 BR",
+    "preload_n": 132.0,
+    "rate_n_mm": 409.9,
+    "site": "side0",
+    "site_spring_fit2": "side_ap0",
+    "source": "spring_fit2 stock unit (fits)",
+    "springs_per_unit": 7,
+    "stack": "7s x 1p",
+    "status": "fits",
+    "target_k_rot_nm_per_deg": 16.01,
+    "travel_ext_mm": 1.261,
+    "travel_flex_mm": 1.261,
+    "unit": "centring_cartridge",
+    "unit_len_mm": 30.68,
+    "unit_od_mm": 16.5
+   }
+  }
+ },
+ "levers_back_mm": [
+  33.55,
+  33.65,
+  33.92,
+  38.51,
+  40.96,
+  43.86,
+  46.84,
+  48.8,
+  45.4
+ ],
+ "levers_named": [
+  {
+   "buys": "the L2/3..L5/S1 forward/back units; their length shortfall at 600 to 1200 N is 11 to 46 mm (sweep[..].levels[..].misses.fe.front.len_over_mm)",
+   "costs": "a third column of arms in the abdomen, more volume claimed, arms crossing each other; side units at L4/5 and L5/S1 still short",
+   "lever": "eye span for the lumbar forward/back units: a third column of outriggers (units at ml -s, 0, +s by level, arms reaching past the neighbouring vertebra) gives each unit about one more pitch of length",
+   "source": "dg-007 spring_fit2 (this run); new, not yet in docs/levers.md"
+  },
+  {
+   "buys": "a spring sized to the span",
+   "costs": "not a stock part (Joe prefers stock); lead time and a drawing per level",
+   "lever": "custom-wound springs (bought to drawing) instead of stock",
+   "source": "dg-007 spring_fit2; new"
+  },
+  {
+   "buys": "mid-range sharing: unloaded share error 126 % with the stock preloads, 26 % with none (round 2 basis, 1200 N, evaluations[..1200|as_selected / no_breakaway])",
+   "costs": "two springs per direction, longer units: worsens the length shortfall",
+   "lever": "zero-breakaway units (opposed pairs, preload >= stroke) instead of captive centring cartridges",
+   "source": "dg-007 spring_fit2; new"
+  },
+  {
+   "buys": "spring energy scales with K x range^2",
+   "costs": "range is a requirement (rom-table.md)",
+   "lever": "lumbar flexion range (V1 target)",
+   "source": "dg-007 spring_fit2; new"
+  },
+  {
+   "buys": "the plate-to-plate span (21 to 37 mm) stops limiting the stack: lumbar front units are over it by 19 to 40 mm (opposed stacks) and 3 to 17 mm (one stack, push-pull) at 1200 N",
+   "costs": "a crank, two pins and a bearing per unit (about 9 x 3 parts), pin friction and play at reversal (G2 risk), unmodelled here",
+   "lever": "turn the stack's axis across the column (a bell crank or rocker per unit, stack lying in ml or ap)",
+   "numbers": {
+    "lumbar_front_len_over_opposed_mm": [
+     19.17,
+     40.22
+    ],
+    "lumbar_front_len_over_push_pull_mm": [
+     2.94,
+     17.43
+    ]
+   },
+   "source": "dg-007 spring_fit3 (this run); new, not yet in docs/levers.md"
+  },
+  {
+   "buys": "a canal unit at all: canal room over the range is 8.2 to 12.8 mm against 13.5 mm for the smallest stock disc + gap; with discs scaled to 8 / 10 mm the canal unit fits at no level, length over by 70 to 70 mm elsewhere",
+   "costs": "not stock (Joe prefers stock); discs made to drawing; scaled ratings are not a maker's",
+   "lever": "non-stock discs under 12.5 mm OD in the canal (8 or 10 mm, made to order)",
+   "numbers": {
+    "canal_need_d_mm": 13.5,
+    "canal_room_d_mm": [
+     8.18,
+     12.82
+    ]
+   },
+   "source": "dg-007 spring_fit3; new"
+  },
+  {
+   "buys": "shorter units: side pairs fit at ['T9/10', 'T10/11', 'T11/12', 'T12/L1', 'L4/5'] and front units alone at ['T11/12', 'T12/L1'] (1200 N) against none with opposed stacks",
+   "costs": "a breakaway step at zero (20 % of the stack's max force): the share error spring_fit2 measured (126 % unloaded with stock preloads); front units alone unload the pivot (see pivot_by_arrangement)",
+   "lever": "accept a breakaway (one stack in a push-pull cage) instead of opposed preloaded stacks",
+   "source": "dg-007 spring_fit3; new"
+  }
+ ],
+ "parts_count": {
+  "basis": "disc unit: discs + rod, rod end, spherical washer pair, cage tube, 2 caps [design count]",
+  "disc_units": 30,
+  "spring_fit2_units": {
+   "basis": "fitting units at 1200 N; per unit: springs, 2 retaining rings, 2 shoulder bolts, 1 rod bought; tube, 2 caps, 2 washers, a piston (dual), 2 arms custom [design count]",
+   "bought": 370,
+   "custom": 133,
+   "total": 503
+  }
+ },
+ "pivot_by_arrangement": {
+  "canal": {
+   "highest_N_pivot_n": 4352.0,
+   "largest_spring_axial_n": 2446.0,
+   "lowest_N_pivot_n": 1380.0,
+   "note": "required rates (hypothetical), fe units only, same total stiffness per level; every hold of record 0049, round 2 basis, 1200 N",
+   "worst_redistribution_deg": 11.75
+  },
+  "couple": {
+   "highest_N_pivot_n": 3949.0,
+   "largest_spring_axial_n": 2.274e-13,
+   "lowest_N_pivot_n": 1428.0,
+   "note": "required rates (hypothetical), fe units only, same total stiffness per level; every hold of record 0049, round 2 basis, 1200 N",
+   "worst_redistribution_deg": 6.62
+  },
+  "front": {
+   "highest_N_pivot_n": 5306.0,
+   "largest_spring_axial_n": 1841.0,
+   "lowest_N_pivot_n": -412.9,
+   "note": "required rates (hypothetical), fe units only, same total stiffness per level; every hold of record 0049, round 2 basis, 1200 N",
+   "worst_redistribution_deg": 5.185
+  }
+ },
+ "results": {
+  "best_buildable": {
+   "added_disc_units": {
+    "L4/5": {
+     "kind": "push_pull",
+     "units": [
+      "side0 right",
+      "side0 left"
+     ]
+    }
+   },
+   "invivo_basis": {
+    "cable_factor_min": 5.099,
+    "g2_dead_band_deg": 0.07734,
+    "hang_lean_60": {
+     "chest_shift_mm": 44.07,
+     "error_deg": [
+      -2.265,
+      -2.873,
+      -3.831,
+      -3.831,
+      -3.238,
+      0.4967,
+      5.272,
+      5.965,
+      4.306
+     ],
+     "redistribution_deg": 16.04
+    },
+    "highest_N_pivot_n": 4818.0,
+    "holds_levels_on_stops_max": 4,
+    "lift_off": false,
+    "lowest_N_pivot_n": 610.1,
+    "nod": {
+     "gov_largest_deg": 0.3876,
+     "pass": false,
+     "walk_p95_sealed_deg": 1.736,
+     "walk_p95_unsealed_deg": 0.1881
+    },
+    "pivot_materials_pass": {
+     "peek_bearing (Ketron HPV)": true,
+     "pet_p_tx (Ertalyte TX)": true,
+     "pom_c (ISO 604 x K_POM)": false
+    },
+    "unloaded_levels_on_stops": {
+     "ext@-0.25": 1,
+     "ext@-0.5": 3,
+     "ext@-0.75": 4,
+     "flex@0.25": 1,
+     "flex@0.5": 2,
+     "flex@0.75": 4,
+     "lb@0.25": 1,
+     "lb@0.5": 1,
+     "lb@0.75": 1
+    },
+    "unloaded_share_error_pct_worst": 515.6,
+    "unloaded_share_worst_at": [
+     "L5/S1",
+     "lb",
+     0.25
+    ],
+    "worst_chest_hold": "side lean 60",
+    "worst_chest_shift_mm": 44.17,
+    "worst_hold": "hang lean 30",
+    "worst_kink_deg": 13.29,
+    "worst_redistribution_deg": 16.11
+   },
+   "label": "partial_stock + disc units that fit (1200 N)",
+   "round2_basis": {
+    "cable_factor_min": 5.099,
+    "g2_dead_band_deg": 0.07734,
+    "hang_lean_60": {
+     "chest_shift_mm": 27.94,
+     "error_deg": [
+      -1.672,
+      -1.44,
+      -1.52,
+      -1.68,
+      -4.059,
+      -0.6962,
+      3.754,
+      4.248,
+      3.065
+     ],
+     "redistribution_deg": 11.07
+    },
+    "highest_N_pivot_n": 4818.0,
+    "holds_levels_on_stops_max": 4,
+    "lift_off": false,
+    "lowest_N_pivot_n": 610.1,
+    "nod": {
+     "gov_largest_deg": 0.3876,
+     "pass": false,
+     "walk_p95_sealed_deg": 1.736,
+     "walk_p95_unsealed_deg": 0.1881
+    },
+    "pivot_materials_pass": {
+     "peek_bearing (Ketron HPV)": true,
+     "pet_p_tx (Ertalyte TX)": true,
+     "pom_c (ISO 604 x K_POM)": false
+    },
+    "unloaded_levels_on_stops": {
+     "ext@-0.25": 1,
+     "ext@-0.5": 3,
+     "ext@-0.75": 4,
+     "flex@0.25": 1,
+     "flex@0.5": 2,
+     "flex@0.75": 4,
+     "lb@0.25": 1,
+     "lb@0.5": 1,
+     "lb@0.75": 1
+    },
+    "unloaded_share_error_pct_worst": 300.0,
+    "unloaded_share_worst_at": [
+     "L5/S1",
+     "ext",
+     -0.25
+    ],
+    "worst_chest_hold": "side lean 45",
+    "worst_chest_shift_mm": 28.62,
+    "worst_hold": "hang lean 30",
+    "worst_kink_deg": 13.19,
+    "worst_redistribution_deg": 14.63
+   }
+  },
+  "reference_ring": {
+   "invivo_basis": {
+    "hang_lean_60": {
+     "chest_shift_mm": 32.4,
+     "error_deg": [
+      -1.794,
+      -2.387,
+      -2.983,
+      -2.732,
+      -0.2416,
+      0.2327,
+      1.963,
+      3.637,
+      4.306
+     ],
+     "redistribution_deg": 10.14
+    },
+    "holds_levels_on_stops_max": 2,
+    "nod": {
+     "gov_largest_deg": 0.5266,
+     "pass": true,
+     "walk_p95_sealed_deg": 0.9707,
+     "walk_p95_unsealed_deg": 0.8536
+    },
+    "unloaded_levels_on_stops": {
+     "ext@-0.25": 0,
+     "ext@-0.5": 0,
+     "ext@-0.75": 0,
+     "flex@0.25": 0,
+     "flex@0.5": 0,
+     "flex@0.75": 0,
+     "lb@0.25": 0,
+     "lb@0.5": 0,
+     "lb@0.75": 0
+    },
+    "unloaded_share_error_pct_worst": 60.9,
+    "unloaded_share_worst_at": [
+     "T11/12",
+     "flex",
+     0.25
+    ],
+    "worst_chest_hold": "side lean 75",
+    "worst_chest_shift_mm": 34.03,
+    "worst_hold": "side lean 75",
+    "worst_kink_deg": 3.373,
+    "worst_redistribution_deg": 11.41
+   },
+   "memo_121": {
+    "hang_lean_60_chest_shift_mm": 16.21,
+    "hang_lean_60_redistribution_deg": 5.43
+   },
+   "round2_basis": {
+    "hang_lean_60": {
+     "chest_shift_mm": 16.21,
+     "error_deg": [
+      -1.201,
+      -0.9539,
+      -0.6715,
+      -0.581,
+      -1.063,
+      -0.9602,
+      0.4447,
+      1.92,
+      3.065
+     ],
+     "redistribution_deg": 5.43
+    },
+    "holds_levels_on_stops_max": 2,
+    "nod": {
+     "gov_largest_deg": 0.5266,
+     "pass": true,
+     "walk_p95_sealed_deg": 0.9707,
+     "walk_p95_unsealed_deg": 0.8536
+    },
+    "unloaded_levels_on_stops": {
+     "ext@-0.25": 0,
+     "ext@-0.5": 0,
+     "ext@-0.75": 0,
+     "flex@0.25": 0,
+     "flex@0.5": 0,
+     "flex@0.75": 0,
+     "lb@0.25": 0,
+     "lb@0.5": 0,
+     "lb@0.75": 0
+    },
+    "unloaded_share_error_pct_worst": 1.513,
+    "unloaded_share_worst_at": [
+     "T9/10",
+     "flex",
+     0.25
+    ],
+    "worst_chest_hold": "side lean 60",
+    "worst_chest_shift_mm": 16.46,
+    "worst_hold": "side lean 60",
+    "worst_kink_deg": 1.898,
+    "worst_redistribution_deg": 5.531
+   },
+   "what": "round 2's lead WITH its ring (does not fit: round 2's claim C39, quoted by the ticket), round 2's tendon levers and preload (springlib.reference_set: memo 121's column, for comparison only)"
+  }
+ },
+ "room_sources_note": "Which room study rules for side-bend units: spring_fit2.json (side0 sites, and this file's disc units) supersedes spring_room.json. They disagree at L4/5 and T9/10 because they searched different sites against different checks: spring_room.py put a cylinder at the posterior sites (midline, gutters, transverse processes 25 to 35 mm behind the pivot) about round 2's pivot (or 2.5 mm forward), checked against bone and skin only, with no unit length; spring_fit2.py searched the sites the units use (side0 on the pivot's frontal plane, ap within 14 mm; front outriggers) about detail.json's moved pivots, with tendon tubes + 4 mm, bone over the full-range poses and the real stack length. A spring_room 'fits' at a transverse site (L4/5) is not a unit that fits; spring_room was not rerun.",
+ "schema": "dg-007-spring-set/1",
+ "status": "final",
+ "t_full_n": 1200.0,
+ "verdict": "fallback"
+}

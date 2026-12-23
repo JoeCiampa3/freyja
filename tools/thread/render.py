@@ -245,6 +245,17 @@ class Context:
             users = [f"{w} ({b.recs[w]['status']}, {b.work[w]['status']})" for w in b.docs[i]["consumed_by"]]
             L.append(f"- {self.link(i).replace('](', '](dossiers/')}: {', '.join(users) or 'no consumers'}")
         L += ([""] if unsourced else ["None.", ""])
+        L += ["## Requirements", ""]
+        reqs = sorted(b.requirements.items(), key=lambda kv: (kv[1]["segment"], kv[0]))
+        if reqs:
+            L += ["| requirement | segment | kind | bound | value | status |", "|---|---|---|---|---|---|"]
+            for i, r in reqs:
+                value = f"`{r['address']}`" if "address" in r else f"{r['value']}"
+                flag = ", advisory" if r.get("advisory") else ""
+                L.append(f"| {i} | {r['segment']} | {r['kind']}{flag} | {r['bound']} | {value} {r['unit']} | {r['status']} |")
+            L.append("")
+        else:
+            L += ["None.", ""]
         L += ["## Proposed records", ""]
         proposed = [f"- {self.link(i).replace('](', '](dossiers/')} ({r['kind']})" for i, r in sorted(b.recs.items()) if r["status"] == "proposed"]
         L += proposed or ["None."]

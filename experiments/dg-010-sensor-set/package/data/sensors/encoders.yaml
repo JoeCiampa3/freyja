@@ -1,0 +1,554 @@
+schema: sensor-candidates/1
+read_date: 2026-12-22
+entries:
+- id: encoder.ams-as5047p
+  kind: encoder
+  maker: ams OSRAM (PDF hosted by Infineon)
+  part: AS5047P (TSSOP-14) on adapter board
+  measures: on-axis magnetic absolute angle, 14 bit
+  interface:
+  - SPI
+  - ABI
+  - UVW
+  - PWM
+  max_rate_hz: null
+  mass_g: null
+  dims_mm:
+  - 5.0
+  - 6.4
+  - 1.2
+  shape: box
+  supply: 4.5 to 5.5 V, or 3.0 to 3.6 V (-40 to 125 C)
+  figures:
+    resolution_bits:
+      value: 14
+      unit: bit
+      conditions: core
+      source: https://www.infineon.com/row/public/documents/24/49/infineon-as5047p-datasheet-en.pdf
+      quote: RES Core resolution 14 bit
+      read: fetch-summary
+    accuracy_deg:
+      value: 1.2
+      unit: deg
+      conditions: INL, factory (no user calibration), -40 to 150 C, N35H 8x3 mm magnet, 500 um x/y displacement, z 2000 um
+      source: https://www.infineon.com/row/public/documents/24/49/infineon-as5047p-datasheet-en.pdf
+      quote: ±1.2 degree
+      read: fetch-summary
+    accuracy_optimum_deg:
+      value: 0.8
+      unit: deg
+      conditions: INL, 25 C, optimum magnet placement, no user calibration
+      source: https://www.infineon.com/row/public/documents/24/49/infineon-as5047p-datasheet-en.pdf
+      quote: ±0.8 degree
+      read: fetch-summary
+    noise_rms_deg:
+      value: 0.068
+      unit: deg
+      conditions: 1 sigma, angle output, guaranteed by design
+      source: https://www.infineon.com/row/public/documents/24/49/infineon-as5047p-datasheet-en.pdf
+      quote: 0.068 degree
+      read: fetch-summary
+    max_speed_rpm:
+      value: 28000
+      unit: rpm
+      conditions: ''
+      source: https://www.infineon.com/row/public/documents/24/49/infineon-as5047p-datasheet-en.pdf
+      quote: 28000 RPM
+      read: fetch-summary
+    latency_us:
+      value: 110
+      unit: us
+      conditions: max core propagation delay via SPI (min 90)
+      source: https://www.infineon.com/row/public/documents/24/49/infineon-as5047p-datasheet-en.pdf
+      quote: 90 110 μs
+      read: fetch-summary
+    latency_after_dae_us:
+      value: 1.9
+      unit: us
+      conditions: max, after dynamic angle error compensation, ABI/UVW
+      source: https://www.infineon.com/row/public/documents/24/49/infineon-as5047p-datasheet-en.pdf
+      quote: 1.5 1.9 μs
+      read: fetch-summary
+  price:
+    value: null
+    currency: null
+    qty: 1
+    seller: null
+    source: null
+    read_date: '2026-12-22'
+    stock: null
+    read: null
+  buyable_singly: unknown
+  notes: 'dims_mm is the bare package (body 5.0 long, 6.4 lead span, 1.2 max height), not the adapter board. No mass found.
+    Adapter-board size and price were not read: price null. The session WebFetch budget ran out (proxy 403) before this could
+    be read.'
+- id: encoder.ams-as5048a
+  kind: encoder
+  maker: ams OSRAM (PDF hosted by Infineon)
+  part: AS5048A on AS5048A-TS_EK_AB adapter board
+  measures: on-axis magnetic absolute angle, 14 bit
+  interface:
+  - SPI
+  - PWM
+  max_rate_hz: 11250
+  mass_g: null
+  dims_mm:
+  - 5.0
+  - 6.4
+  - null
+  shape: box
+  supply: 3.0 to 5.5 V
+  figures:
+    resolution_bits:
+      value: 14
+      unit: bit
+      conditions: ''
+      source: https://www.infineon.com/row/public/documents/24/49/infineon-as5048a-as5048b-datasheet-en.pdf
+      quote: Output resolution 14 Bit
+      read: fetch-summary
+    accuracy_deg:
+      value: 1.2
+      unit: deg
+      conditions: INL, -40 to 150 C, N35H 8x3 mm magnet, 500 um x/y displacement, z 2000 um; before user zero/linearisation
+      source: https://www.infineon.com/row/public/documents/24/49/infineon-as5048a-as5048b-datasheet-en.pdf
+      quote: ±1.2 deg
+      read: fetch-summary
+    accuracy_optimum_deg:
+      value: 0.8
+      unit: deg
+      conditions: INL, 25 C, optimum placement
+      source: https://www.infineon.com/row/public/documents/24/49/infineon-as5048a-as5048b-datasheet-en.pdf
+      quote: Non-linearity, optimum placement of the magnet ± 0.8 deg
+      read: fetch-summary
+    noise_rms_deg:
+      value: 0.06
+      unit: deg
+      conditions: rms
+      source: https://www.infineon.com/row/public/documents/24/49/infineon-as5048a-as5048b-datasheet-en.pdf
+      quote: Sensor output noise 2.73LSB@14bit, rms value 0.06 deg.
+      read: fetch-summary
+    latency_us:
+      value: 110.2
+      unit: us
+      conditions: max system propagation delay (typ 100)
+      source: https://www.infineon.com/row/public/documents/24/49/infineon-as5048a-as5048b-datasheet-en.pdf
+      quote: System propagation delay 90.7 100 110.2 μs
+      read: fetch-summary
+    sample_rate_khz:
+      value: 11.25
+      unit: kHz
+      conditions: typical
+      source: https://www.infineon.com/row/public/documents/24/49/infineon-as5048a-as5048b-datasheet-en.pdf
+      quote: Output sampling rate 10.2 11.25 12.4 kHz
+      read: fetch-summary
+  price:
+    value: null
+    currency: null
+    qty: 1
+    seller: null
+    source: null
+    read_date: '2026-12-22'
+    stock: null
+    read: null
+  buyable_singly: unknown
+  notes: Max speed not stated in the fetched text. dims_mm is the bare TSSOP-14 body x lead span. Adapter board seen listed
+    at https://azcus.digikey.com/en/products/detail/ams-osram-usa-inc/AS5048A-ADAPTERBOARD/3188612 and https://www.digikey.fi/en/products/detail/AS5048A-TS_EK_AB/AS5048A-AB-1.0-ND/3188612
+    ; price and stock not read. The session WebFetch budget ran out (proxy 403) before this could be read.
+- id: encoder.mps-ma732
+  kind: encoder
+  maker: Monolithic Power Systems
+  part: MA732GQ (QFN-16); TBMA732 eval boards
+  measures: on-axis (side-shaft with bias trim) magnetic absolute angle
+  interface:
+  - SPI
+  - SSI
+  - ABZ
+  - PWM
+  max_rate_hz: 980000
+  mass_g: null
+  dims_mm:
+  - 3.0
+  - 3.0
+  - null
+  shape: box
+  supply: 3.0 to 3.6 V, 11.7 mA typ
+  figures:
+    resolution_bits:
+      value: 14.5
+      unit: bit
+      conditions: max effective resolution (3 sigma) at tau 16 ms; only 9.0 to 10.5 bit at tau 64 us; 45-100 mT
+      source: https://www.farnell.com/datasheets/3437340.pdf
+      quote: 13.0 / 13.8 / 14.5 bit (summariser table, tau = 16 ms)
+      read: fetch-summary
+    resolution_fast_bits:
+      value: 9.8
+      unit: bit
+      conditions: typical effective resolution at tau 64 us
+      source: https://www.farnell.com/datasheets/3437340.pdf
+      quote: 9.0 / 9.8 / 10.5 bit (summariser table, tau = 64 us)
+      read: fetch-summary
+    accuracy_deg:
+      value: 1.1
+      unit: deg
+      conditions: INL, -40 to 125 C, full field range, before user calibration
+      source: https://www.farnell.com/datasheets/3437340.pdf
+      quote: 1.1 deg
+      read: fetch-summary
+    accuracy_optimum_deg:
+      value: 0.7
+      unit: deg
+      conditions: INL at 25 C, N35 D5x3 mm magnet, 1.5 mm gap, 0.5 mm positioning
+      source: https://www.farnell.com/datasheets/3437340.pdf
+      quote: At room temperature over the full field range 0.7 deg.
+      read: fetch-summary
+    noise_rms_deg:
+      value: 0.07
+      unit: deg
+      conditions: typical, tau 64 us (0.004 deg at tau 16 ms)
+      source: https://www.farnell.com/datasheets/3437340.pdf
+      quote: 0.04 / 0.07 / 0.12 deg
+      read: fetch-summary
+    max_speed_rpm:
+      value: 60000
+      unit: rpm
+      conditions: ''
+      source: https://www.farnell.com/datasheets/3437340.pdf
+      quote: speeds from 0rpm to 60,000rpm.
+      read: fetch-summary
+    latency_us:
+      value: 10
+      unit: us
+      conditions: constant-speed propagation delay (8 and 10 given)
+      source: https://www.farnell.com/datasheets/3437340.pdf
+      quote: 8 / 10 µs
+      read: fetch-summary
+  price:
+    value: null
+    currency: null
+    qty: 1
+    seller: null
+    source: null
+    read_date: '2026-12-22'
+    stock: null
+    read: null
+  buyable_singly: unknown
+  notes: 'No post-calibration INL figure. Package height and mass not read. Eval boards: https://www.digikey.jp/en/products/detail/monolithic-power-systems-inc/TBMA732-Q-LT-00A/14563164
+    , https://www.digikey.ie/en/products/detail/monolithic-power-systems-inc/TBMA732-Q-RD-00A/14563168 ; price and stock not
+    read. The session WebFetch budget ran out (proxy 403) before this could be read.'
+- id: encoder.magntek-mt6835
+  kind: encoder
+  maker: MagnTek
+  part: MT6835GT (TSSOP-16)
+  measures: on-axis magnetic absolute angle, 21 bit
+  interface:
+  - SPI
+  - ABZ
+  - UVW
+  - PWM
+  max_rate_hz: null
+  mass_g: null
+  dims_mm:
+  - 5.0
+  - 6.4
+  - 1.2
+  shape: box
+  supply: 3.0 to 5.5 V, 15 mA typ
+  figures:
+    resolution_bits:
+      value: 21
+      unit: bit
+      conditions: core
+      source: https://cdn.promelec.ru/upload/items/2026/01/26/magntek~mt6835gt-std.pdf
+      quote: 21-bit Core Resolution.
+      read: fetch-summary
+    accuracy_deg:
+      value: 1.0
+      unit: deg
+      conditions: 'INL max, factory calibration only: over temperature, max air gap, worst misalignment (0.3 mm)'
+      source: https://cdn.promelec.ru/upload/items/2026/01/26/magntek~mt6835gt-std.pdf
+      quote: 'Integral Non-Linearity with Factory Calibration: typical ±0.5°, maximum ±1.0° (summariser wording)'
+      read: fetch-summary
+    accuracy_user_autocal_deg:
+      value: 0.07
+      unit: deg
+      conditions: after user auto-calibration, typical at 25 C
+      source: https://cdn.promelec.ru/upload/items/2026/01/26/magntek~mt6835gt-std.pdf
+      quote: INL<±0.07°
+      read: fetch-summary
+    accuracy_user_nlc_deg:
+      value: 0.02
+      unit: deg
+      conditions: after user NLC calibration, typical at 25 C; needs a >=21 bit reference encoder
+      source: https://cdn.promelec.ru/upload/items/2026/01/26/magntek~mt6835gt-std.pdf
+      quote: INL<±0.02°
+      read: fetch-summary
+    noise_rms_deg:
+      value: 0.0015
+      unit: deg
+      conditions: transition noise, ABZ mode, 25 C, BW=5
+      source: https://cdn.promelec.ru/upload/items/2026/01/26/magntek~mt6835gt-std.pdf
+      quote: 0.0015°rms
+      read: fetch-summary
+    max_speed_rpm:
+      value: 120000
+      unit: rpm
+      conditions: rated; ABZ output limited to about 7500 rpm at 16384 PPR
+      source: https://cdn.promelec.ru/upload/items/2026/01/26/magntek~mt6835gt-std.pdf
+      quote: 'Rotation Speed: 120,000 RPM'
+      read: fetch-summary
+    latency_us:
+      value: 10
+      unit: us
+      conditions: propagation delay at constant speed; step response 100 us at BW=5
+      source: https://cdn.promelec.ru/upload/items/2026/01/26/magntek~mt6835gt-std.pdf
+      quote: Output Propagation Delay <10 us
+      read: fetch-summary
+  price:
+    value: null
+    currency: null
+    qty: 1
+    seller: null
+    source: null
+    read_date: '2026-12-22'
+    stock: null
+    read: null
+  buyable_singly: unknown
+  notes: 'Recommended magnet D10x2.5 mm diametric, air gap 1.0 to 3.0 mm, misalignment max 0.3 mm. dims_mm is the bare package.
+    LCSC sells the chip: https://www.lcsc.com/product-detail/Position-Sensors_Magn-Tek-MT6835GT-STD_C2932578.html (price not
+    read). No breakout board was found or searched further. The session WebFetch budget ran out (proxy 403) before this could
+    be read.'
+- id: encoder.rls-aksim-2-mb029
+  kind: encoder
+  maker: RLS
+  part: AksIM-2 MB029 readhead + MRA029BC010DSE00 ring
+  measures: off-axis absolute angle, 17 to 20 bit
+  interface:
+  - BiSS-C
+  - SPI
+  - SSI
+  - asynchronous serial RS422
+  - PWM
+  max_rate_hz: 44000
+  mass_g: null
+  dims_mm:
+  - 29
+  - 10
+  - 2.0
+  shape: ring
+  supply: 4.5 to 5.5 V, 130 mA typ, 150 mA max
+  figures:
+    resolution_bits:
+      value: 20
+      unit: bit
+      conditions: 17 to 20 bit depending on ring and readhead; high options may show noise
+      source: https://cdn.rls.si/documents/datasheets/MBD01_07_ds.pdf
+      quote: 17 to 20 bits per revolution (summariser wording)
+      read: fetch-summary
+    accuracy_deg:
+      value: 0.15
+      unit: deg
+      conditions: worst case with H7/g6 fit, MB022/029/039
+      source: https://cdn.rls.si/documents/datasheets/MBD01_07_ds.pdf
+      quote: about ±0.15° (summariser wording)
+      read: fetch-summary
+    accuracy_before_install_deg:
+      value: 0.05
+      unit: deg
+      conditions: excludes mounting errors
+      source: https://cdn.rls.si/documents/datasheets/MBD01_07_ds.pdf
+      quote: ±0.05° / 180 arcsec
+      read: fetch-summary
+    accuracy_self_cal_deg:
+      value: 0.025
+      unit: deg
+      conditions: typical after self-calibration
+      source: https://cdn.rls.si/documents/datasheets/MBD01_07_ds.pdf
+      quote: ±0.025° / 90 arcsec.
+      read: fetch-summary
+    repeatability_deg:
+      value: null
+      unit: deg
+      conditions: less than one LSB
+      source: https://cdn.rls.si/documents/datasheets/MBD01_07_ds.pdf
+      quote: Less than unit of resolution.
+      read: fetch-summary
+    max_speed_rpm:
+      value: 10000
+      unit: rpm
+      conditions: ''
+      source: https://cdn.rls.si/documents/datasheets/MBD01_07_ds.pdf
+      quote: 10,000 RPM (summariser wording)
+      read: fetch-summary
+    latency_us:
+      value: 10
+      unit: us
+      conditions: BiSS, UART, SPI (PWM/SSI 55 to 110 us)
+      source: https://cdn.rls.si/documents/datasheets/MBD01_07_ds.pdf
+      quote: under 10 µs (summariser wording)
+      read: fetch-summary
+  price:
+    value: 221.27
+    currency: EUR
+    qty: 1
+    seller: MAB Robotics
+    source: https://www.mabrobotics.pl/product-page/rls-aksim-2
+    read_date: '2026-12-22'
+    stock: InStock (page metadata), no quantity
+    read: fetch-summary
+  buyable_singly: 'true'
+  notes: 'Datasheet MBD01_07 (issue 7, 2021-10-12); newer issues (MBD01_10/11) exist and were not read. Ring ID/OD/thickness
+    mm: MRA022 8/21.5/5.4; MRA029BC 10/29/2.0; MRA029GP 12.7/29/7.0; MRA039 20/39/2.0; MRA049 25/49/2.0, 25/49/3.9, 34/49/2.0;
+    MRA053 30/53/2.0, 40/53/2.0; MRA064 40/64/2.0; MRA080 55/80/2.0, 55/80/3.9, 64/80/2.0; MRA080DF 68/95/4.9. Mass: only
+    the MRA022 row was legible (7.0 g, system thickness 12.45 mm); MB029 readhead and ring masses not sourced. Mounting limits:
+    tangential +-0.3 mm, radial +-0.1 (MB022) to +-0.5 mm (MB049 and up), tilt <0.2 deg, ride height 0.05 to 0.35 mm. Price
+    is a set (encoder PCB, cable, ring magnet), size chosen from a dropdown; page does not say which sizes share the price.
+    No CAN. RLS web-shop price not read.'
+- id: encoder.rls-orbis-br10
+  kind: encoder
+  maker: RLS
+  part: Orbis BR10
+  measures: through-hole true absolute angle, 14 bit
+  interface:
+  - BiSS-C
+  - SSI
+  - SPI
+  - asynchronous serial RS422
+  - PWM
+  max_rate_hz: 50000
+  mass_g: null
+  dims_mm:
+  - 45
+  - 15.8
+  - 6.9
+  shape: ring
+  supply: 4.5 to 5.5 V, 65 mA typ
+  figures:
+    resolution_bits:
+      value: 14
+      unit: bit
+      conditions: 16 bit multiturn counter optional
+      source: https://cdn.asp.events/CLIENT_Nineteen_F7A1E73F_5056_B725_6BE81DEAAC036B43/sites/MEWeek_2024/media/libraries/exhibitor-products/95128-BRD01_11.pdf
+      quote: 14 bit
+      read: fetch-summary
+    accuracy_deg:
+      value: 0.25
+      unit: deg
+      conditions: BR10; BR20 0.3, BR30 0.5; calibration state and mounting tolerance not read
+      source: https://cdn.asp.events/CLIENT_Nineteen_F7A1E73F_5056_B725_6BE81DEAAC036B43/sites/MEWeek_2024/media/libraries/exhibitor-products/95128-BRD01_11.pdf
+      quote: ±0.25° (BR10)
+      read: fetch-summary
+    repeatability_deg:
+      value: null
+      unit: deg
+      conditions: +-2 LSB, unidirectional
+      source: https://cdn.asp.events/CLIENT_Nineteen_F7A1E73F_5056_B725_6BE81DEAAC036B43/sites/MEWeek_2024/media/libraries/exhibitor-products/95128-BRD01_11.pdf
+      quote: ±2 LSB
+      read: fetch-summary
+    max_speed_rpm:
+      value: 12000
+      unit: rpm
+      conditions: ''
+      source: https://cdn.asp.events/CLIENT_Nineteen_F7A1E73F_5056_B725_6BE81DEAAC036B43/sites/MEWeek_2024/media/libraries/exhibitor-products/95128-BRD01_11.pdf
+      quote: 12,000 rpm
+      read: fetch-summary
+    latency_us:
+      value: 10
+      unit: us
+      conditions: stated for the Orbis BBM (battery multiturn) variant only
+      source: https://cdn.rls.si/documents/datasheets/BRD16.pdf
+      quote: 10 µs (summariser wording)
+      read: fetch-summary
+  price:
+    value: null
+    currency: null
+    qty: 1
+    seller: null
+    source: null
+    read_date: '2026-12-22'
+    stock: null
+    read: null
+  buyable_singly: unknown
+  notes: 'Datasheet BRD01_11 (issue 11, 2022-10-27). dims_mm: BR10 readhead max OD, min ID, height with connector (3.7 without),
+    from drawings. Magnet rings OD/ID/H: 19/12/3, 24/16/3.5, 32/22/4, 44/30/4. Readhead 5.3 g; magnets 3.8 g (12 mm), 6.4
+    g (16), 12.7 g (22), 16.8 g (30). Price not searched on a shop page. The session WebFetch budget ran out (proxy 403) before
+    this could be read.'
+- id: encoder.same-sky-amt222b
+  kind: encoder
+  maker: Same Sky (CUI Devices)
+  part: AMT222B-V
+  measures: modular absolute shaft-end angle, 12 or 14 bit
+  interface:
+  - SPI
+  max_rate_hz: 10000
+  mass_g: 15.7
+  dims_mm: null
+  shape: box
+  supply: 3.8 to 5.5 V
+  figures:
+    resolution_bits:
+      value: 14
+      unit: bit
+      conditions: 12 or 14 bit by model
+      source: https://www.sameskydevices.com/product/resource/amt22.pdf
+      quote: resolution 12 or 14-bit
+      read: fetch-summary
+    accuracy_deg:
+      value: 0.2
+      unit: deg
+      conditions: calibration state and mounting assumption not stated in the fetched text
+      source: https://www.sameskydevices.com/product/resource/amt22.pdf
+      quote: accuracy 0.2 degrees
+      read: fetch-summary
+    max_speed_rpm:
+      value: 4000
+      unit: rpm
+      conditions: 14 bit; 8000 rpm at 12 bit
+      source: https://www.sameskydevices.com/product/resource/amt22.pdf
+      quote: 8,000 RPM at 12-bit and 4,000 RPM at 14-bit (summariser wording)
+      read: fetch-summary
+    update_period_us:
+      value: 100
+      unit: us
+      conditions: 14 bit (25 us at 12 bit); propagation delay not stated
+      source: https://www.sameskydevices.com/product/resource/amt22.pdf
+      quote: absolute position update rate
+      read: fetch-summary
+  price:
+    value: null
+    currency: null
+    qty: 1
+    seller: null
+    source: null
+    read_date: '2026-12-22'
+    stock: null
+    read: null
+  buyable_singly: unknown
+  notes: Series datasheet figures. Bore sizes 2 to 8 mm (solid shaft end, not a large through-hole). Overall dimensions not
+    summarised (one drawing value 28.58 mm, not assigned). Digi-Key listing https://www.digikey.com/en/products/detail/cui-devices/AMT222B-V/9838236
+    not read; the azcus mirror failed on robots.txt. The session WebFetch budget ran out (proxy 403) before this could be
+    read.
+- id: encoder.netzer-ds-25
+  kind: encoder
+  maker: Netzer
+  part: DS-25
+  measures: absolute capacitive hollow-shaft angle
+  interface: []
+  max_rate_hz: null
+  mass_g: null
+  dims_mm: null
+  shape: ring
+  supply: null
+  figures: {}
+  price:
+    value: null
+    currency: null
+    qty: 1
+    seller: null
+    source: null
+    read_date: '2026-12-22'
+    stock: null
+    read: null
+  buyable_singly: unknown
+  notes: 'No figure read: nothing fetched. Candidate sources: https://www.slideshare.net/slideshow/netzer-ds-25specsheet/40435862
+    (V2.0b, June 2013), https://pdf.directindustry.com/pdf/netzer-precision-position-sensors/absolute-position-rotary-electric-encoder-ds-25-data-sheet/14673-297383.html
+    , https://shop.mev-elektronik.com/?p=10012 . The session WebFetch budget ran out (proxy 403) before this could be read.'
