@@ -1,0 +1,477 @@
+{
+ "demand": {
+  "FAR": {
+   "a_filtered": {
+    "adduction": {
+     "angle_deg": [
+      -25.7,
+      11.3
+     ],
+     "p95_of_stride_peaks_nm": 87.0,
+     "peak_neg_nm": -122.6,
+     "peak_nm": 122.6,
+     "peak_pos_nm": 65.3,
+     "power_max_w": 147.0,
+     "rms_nm": 34.2,
+     "speed_max_rad_s": 2.87
+    },
+    "flexion": {
+     "angle_deg": [
+      -32.6,
+      49.7
+     ],
+     "p95_of_stride_peaks_nm": 70.7,
+     "peak_neg_nm": -106.2,
+     "peak_nm": 138.7,
+     "peak_pos_nm": 138.7,
+     "power_max_w": 414.0,
+     "rms_nm": 21.4,
+     "speed_max_rad_s": 5.33
+    },
+    "rotation": {
+     "angle_deg": [
+      -31.7,
+      18.5
+     ],
+     "p95_of_stride_peaks_nm": 23.5,
+     "peak_neg_nm": -26.8,
+     "peak_nm": 57.0,
+     "peak_pos_nm": 57.0,
+     "power_max_w": 54.0,
+     "rms_nm": 5.7,
+     "speed_max_rad_s": 4.24
+    }
+   },
+   "dataset_direct_fe": {
+    "adduction": {
+     "angle_deg": [
+      -25.7,
+      11.3
+     ],
+     "p95_of_stride_peaks_nm": 87.0,
+     "peak_neg_nm": -122.6,
+     "peak_nm": 122.6,
+     "peak_pos_nm": 65.3,
+     "power_max_w": 147.0,
+     "rms_nm": 34.2,
+     "speed_max_rad_s": 2.87
+    },
+    "flexion": {
+     "angle_deg": [
+      -32.6,
+      49.7
+     ],
+     "p95_of_stride_peaks_nm": 66.9,
+     "peak_neg_nm": -82.0,
+     "peak_nm": 82.0,
+     "peak_pos_nm": 72.8,
+     "power_max_w": 265.0,
+     "rms_nm": 27.8,
+     "speed_max_rad_s": 5.33
+    },
+    "rotation": {
+     "angle_deg": [
+      -31.7,
+      18.5
+     ],
+     "p95_of_stride_peaks_nm": 23.5,
+     "peak_neg_nm": -26.8,
+     "peak_nm": 57.0,
+     "peak_pos_nm": 57.0,
+     "power_max_w": 54.0,
+     "rms_nm": 5.7,
+     "speed_max_rad_s": 4.24
+    }
+   }
+  },
+  "YRP": {
+   "a_filtered": {
+    "flexion": {
+     "angle_deg": [
+      -30.1,
+      50.2
+     ],
+     "p95_of_stride_peaks_nm": 68.4,
+     "peak_neg_nm": -103.4,
+     "peak_nm": 136.0,
+     "peak_pos_nm": 136.0,
+     "power_max_w": 406.0,
+     "rms_nm": 21.4,
+     "speed_max_rad_s": 5.02
+    },
+    "side swing": {
+     "angle_deg": [
+      -27.2,
+      11.9
+     ],
+     "p95_of_stride_peaks_nm": 84.6,
+     "peak_neg_nm": -125.5,
+     "peak_nm": 125.5,
+     "peak_pos_nm": 67.7,
+     "power_max_w": 146.0,
+     "rms_nm": 33.7,
+     "speed_max_rad_s": 2.77
+    },
+    "turn": {
+     "angle_deg": [
+      -32.0,
+      15.1
+     ],
+     "p95_of_stride_peaks_nm": 33.2,
+     "peak_neg_nm": -46.2,
+     "peak_nm": 67.5,
+     "peak_pos_nm": 67.5,
+     "power_max_w": 58.0,
+     "rms_nm": 8.3,
+     "speed_max_rad_s": 3.27
+    }
+   },
+   "dataset_direct_fe": {
+    "flexion": {
+     "angle_deg": [
+      -30.1,
+      50.2
+     ],
+     "p95_of_stride_peaks_nm": 68.3,
+     "peak_neg_nm": -82.2,
+     "peak_nm": 87.5,
+     "peak_pos_nm": 87.5,
+     "power_max_w": 253.0,
+     "rms_nm": 27.9,
+     "speed_max_rad_s": 5.02
+    },
+    "side swing": {
+     "angle_deg": [
+      -27.2,
+      11.9
+     ],
+     "p95_of_stride_peaks_nm": 85.1,
+     "peak_neg_nm": -120.3,
+     "peak_nm": 120.3,
+     "peak_pos_nm": 59.8,
+     "power_max_w": 141.0,
+     "rms_nm": 33.5,
+     "speed_max_rad_s": 2.77
+    },
+    "turn": {
+     "angle_deg": [
+      -32.0,
+      15.1
+     ],
+     "p95_of_stride_peaks_nm": 32.7,
+     "peak_neg_nm": -48.5,
+     "peak_nm": 61.0,
+     "peak_pos_nm": 61.0,
+     "power_max_w": 53.0,
+     "rms_nm": 8.5,
+     "speed_max_rad_s": 3.27
+    }
+   }
+  }
+ },
+ "drives": {
+  "a_filtered": {
+   "flexion: AKE90-8 on a rope wheel": {
+    "at_43V2": {
+     "u": 1.3364,
+     "u_envelope": 1.3364,
+     "u_recurring_peak": 0.6513,
+     "u_speed": 0.9894,
+     "u_tail_boundary": 0.891,
+     "u_tail_peak": 0.2646,
+     "u_thermal": 0.2405
+    },
+    "at_48V": {
+     "u": 1.2267,
+     "u_envelope": 1.2267,
+     "u_recurring_peak": 0.6513,
+     "u_speed": 0.8905,
+     "u_tail_boundary": 0.5605,
+     "u_tail_peak": 0.2646,
+     "u_thermal": 0.2405
+    },
+    "ratio_by_rule": 3.2,
+    "window_43V2": null,
+    "window_48V": null
+   },
+   "reference: flexion first (the model's order), AKE90-8": {
+    "at_48V": {
+     "u": 1.335,
+     "u_envelope": 1.335,
+     "u_recurring_peak": 0.7098,
+     "u_speed": 0.8856,
+     "u_tail_boundary": 0.4732,
+     "u_tail_peak": 0.2879,
+     "u_thermal": 0.2565
+    },
+    "ratio_by_rule": 3.0
+   },
+   "side swing: RI85 on a 4.0 mm screw, crank 50.0 mm": {
+    "at_43V2": {
+     "motor_rpm_max": 2073.8935,
+     "screw_force_walk_max_n": 2540.5693,
+     "u": 0.5682,
+     "u_envelope": 0.5682,
+     "u_recurring_peak": 0.3943,
+     "u_speed": 0.5648,
+     "u_tail_boundary": 0.3788,
+     "u_tail_peak": 0.3788,
+     "u_thermal": 0.2981
+    },
+    "at_48V": {
+     "motor_rpm_max": 2073.8935,
+     "screw_force_walk_max_n": 2540.5693,
+     "u": 0.5682,
+     "u_envelope": 0.5682,
+     "u_recurring_peak": 0.3943,
+     "u_speed": 0.5083,
+     "u_tail_boundary": 0.3788,
+     "u_tail_peak": 0.3788,
+     "u_thermal": 0.2981
+    }
+   },
+   "side swing: RO60 lite on a 4.0 mm screw, crank 50.0 mm": {
+    "at_43V2": {
+     "motor_rpm_max": 2073.8935,
+     "screw_force_walk_max_n": 2540.5693,
+     "u": 1.1975,
+     "u_envelope": 1.1975,
+     "u_recurring_peak": 0.83,
+     "u_speed": 0.4175,
+     "u_tail_boundary": 0.7983,
+     "u_tail_peak": 0.7983,
+     "u_thermal": 0.7548
+    },
+    "at_48V": {
+     "motor_rpm_max": 2073.8935,
+     "screw_force_walk_max_n": 2540.5693,
+     "u": 1.1975,
+     "u_envelope": 1.1975,
+     "u_recurring_peak": 0.83,
+     "u_speed": 0.3757,
+     "u_tail_boundary": 0.7983,
+     "u_tail_peak": 0.7983,
+     "u_thermal": 0.7548
+    }
+   },
+   "turn: RI85 on a 4.0 mm screw, crank 40.0 mm": {
+    "at_43V2": {
+     "motor_rpm_max": 1941.2221,
+     "screw_force_walk_max_n": 1812.1353,
+     "u": 0.3808,
+     "u_envelope": 0.3808,
+     "u_recurring_peak": 0.2047,
+     "u_speed": 0.5287,
+     "u_tail_boundary": 0.2539,
+     "u_tail_peak": 0.2539,
+     "u_thermal": 0.0999
+    },
+    "at_48V": {
+     "motor_rpm_max": 1941.2221,
+     "screw_force_walk_max_n": 1812.1353,
+     "u": 0.3808,
+     "u_envelope": 0.3808,
+     "u_recurring_peak": 0.2047,
+     "u_speed": 0.4758,
+     "u_tail_boundary": 0.2539,
+     "u_tail_peak": 0.2539,
+     "u_thermal": 0.0999
+    }
+   },
+   "turn: RO60 lite on a 4.0 mm screw, crank 40.0 mm": {
+    "at_43V2": {
+     "motor_rpm_max": 1941.2221,
+     "screw_force_walk_max_n": 1812.1353,
+     "u": 0.8261,
+     "u_envelope": 0.8261,
+     "u_recurring_peak": 0.4408,
+     "u_speed": 0.3907,
+     "u_tail_boundary": 0.5507,
+     "u_tail_peak": 0.5507,
+     "u_thermal": 0.2606
+    },
+    "at_48V": {
+     "motor_rpm_max": 1941.2221,
+     "screw_force_walk_max_n": 1812.1353,
+     "u": 0.8261,
+     "u_envelope": 0.8261,
+     "u_recurring_peak": 0.4408,
+     "u_speed": 0.3517,
+     "u_tail_boundary": 0.5507,
+     "u_tail_peak": 0.5507,
+     "u_thermal": 0.2606
+    }
+   }
+  },
+  "dataset_direct_fe": {
+   "flexion: AKE90-8 on a rope wheel": {
+    "at_43V2": {
+     "u": 3.1453,
+     "u_envelope": 3.1453,
+     "u_recurring_peak": 0.6511,
+     "u_speed": 0.9894,
+     "u_tail_boundary": 2.0969,
+     "u_tail_peak": 0.18,
+     "u_thermal": 0.2405
+    },
+    "at_48V": {
+     "u": 0.8344,
+     "u_envelope": 0.8344,
+     "u_recurring_peak": 0.6511,
+     "u_speed": 0.8905,
+     "u_tail_boundary": 0.4274,
+     "u_tail_peak": 0.18,
+     "u_thermal": 0.2405
+    },
+    "ratio_by_rule": 3.2,
+    "window_43V2": [
+     2.65,
+     3.05
+    ],
+    "window_48V": [
+     2.65,
+     3.4
+    ]
+   },
+   "reference: flexion first (the model's order), AKE90-8": {
+    "at_48V": {
+     "u": 0.7771,
+     "u_envelope": 0.7771,
+     "u_recurring_peak": 0.6762,
+     "u_speed": 0.8856,
+     "u_tail_boundary": 0.4403,
+     "u_tail_peak": 0.1676,
+     "u_thermal": 0.2565
+    },
+    "ratio_by_rule": 3.0
+   },
+   "side swing: RI85 on a 4.0 mm screw, crank 50.0 mm": {
+    "at_43V2": {
+     "motor_rpm_max": 2073.8935,
+     "screw_force_walk_max_n": 2479.6245,
+     "u": 0.5561,
+     "u_envelope": 0.5561,
+     "u_recurring_peak": 0.3962,
+     "u_speed": 0.5648,
+     "u_tail_boundary": 0.3707,
+     "u_tail_peak": 0.3707,
+     "u_thermal": 0.2969
+    },
+    "at_48V": {
+     "motor_rpm_max": 2073.8935,
+     "screw_force_walk_max_n": 2479.6245,
+     "u": 0.5561,
+     "u_envelope": 0.5561,
+     "u_recurring_peak": 0.3962,
+     "u_speed": 0.5083,
+     "u_tail_boundary": 0.3707,
+     "u_tail_peak": 0.3707,
+     "u_thermal": 0.2969
+    }
+   },
+   "side swing: RO60 lite on a 4.0 mm screw, crank 50.0 mm": {
+    "at_43V2": {
+     "motor_rpm_max": 2073.8935,
+     "screw_force_walk_max_n": 2479.6245,
+     "u": 1.1726,
+     "u_envelope": 1.1726,
+     "u_recurring_peak": 0.8391,
+     "u_speed": 0.4175,
+     "u_tail_boundary": 0.7817,
+     "u_tail_peak": 0.7817,
+     "u_thermal": 0.7519
+    },
+    "at_48V": {
+     "motor_rpm_max": 2073.8935,
+     "screw_force_walk_max_n": 2479.6245,
+     "u": 1.1726,
+     "u_envelope": 1.1726,
+     "u_recurring_peak": 0.8391,
+     "u_speed": 0.3757,
+     "u_tail_boundary": 0.7817,
+     "u_tail_peak": 0.7817,
+     "u_thermal": 0.7519
+    }
+   },
+   "turn: RI85 on a 4.0 mm screw, crank 40.0 mm": {
+    "at_43V2": {
+     "motor_rpm_max": 1941.2221,
+     "screw_force_walk_max_n": 1530.4322,
+     "u": 0.3524,
+     "u_envelope": 0.3524,
+     "u_recurring_peak": 0.199,
+     "u_speed": 0.5287,
+     "u_tail_boundary": 0.2349,
+     "u_tail_peak": 0.2349,
+     "u_thermal": 0.1001
+    },
+    "at_48V": {
+     "motor_rpm_max": 1941.2221,
+     "screw_force_walk_max_n": 1530.4322,
+     "u": 0.3524,
+     "u_envelope": 0.3524,
+     "u_recurring_peak": 0.199,
+     "u_speed": 0.4758,
+     "u_tail_boundary": 0.2349,
+     "u_tail_peak": 0.2349,
+     "u_thermal": 0.1001
+    }
+   },
+   "turn: RO60 lite on a 4.0 mm screw, crank 40.0 mm": {
+    "at_43V2": {
+     "motor_rpm_max": 1941.2221,
+     "screw_force_walk_max_n": 1530.4322,
+     "u": 0.7554,
+     "u_envelope": 0.7554,
+     "u_recurring_peak": 0.43,
+     "u_speed": 0.3907,
+     "u_tail_boundary": 0.5036,
+     "u_tail_peak": 0.5036,
+     "u_thermal": 0.2603
+    },
+    "at_48V": {
+     "motor_rpm_max": 1941.2221,
+     "screw_force_walk_max_n": 1530.4322,
+     "u": 0.7554,
+     "u_envelope": 0.7554,
+     "u_recurring_peak": 0.43,
+     "u_speed": 0.3517,
+     "u_tail_boundary": 0.5036,
+     "u_tail_peak": 0.5036,
+     "u_thermal": 0.2603
+    }
+   }
+  }
+ },
+ "eta": {
+  "cable": 0.95,
+  "screw": 0.9
+ },
+ "factors": {
+  "envelope": 1.5,
+  "recurring_peak": 1.5,
+  "tail": 1.0,
+  "thermal": 1.25
+ },
+ "generated_by": "experiments/dg-015-hips-spine-base/package/scripts/hiploads.py",
+ "schema": "dg-015-hip-loads/1",
+ "units": {
+  "AKE90-8": {
+   "t_mom": 170.0,
+   "t_rep": 55.0,
+   "w_free_rad_s": 18.05
+  },
+  "RI85": {
+   "inertia_kgm2": 6.52e-05,
+   "t_cont": 2.0,
+   "t_rep": 5.0,
+   "w_free_rad_s": 427.3
+  },
+  "RO60 lite": {
+   "inertia_kgm2": 7.999999999999999e-05,
+   "t_cont": 0.8,
+   "t_rep": 2.4,
+   "w_free_rad_s": 578.1
+  }
+ }
+}
