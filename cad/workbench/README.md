@@ -8,6 +8,7 @@ Freyja's numbers as Fusion user parameters with short names, kept in step with t
 | `params.json` | generated (`fy cad workbench`, `fy build`, the pre-commit hook) | what the add-in applies |
 | `PARAMS.md` | generated | the same list as a table to read |
 | `FreyjaWorkbench/` | authored | the Fusion add-in (`FreyjaWorkbench.py` does the Fusion calls, `wbsync.py` decides what to change and is tested offline) |
+| `FreyjaClaude/` | authored | the Claude panel, a second add-in (below: Claude inside Fusion) |
 
 ## Set up once (Joe's PC)
 
@@ -55,11 +56,27 @@ there changes what Fusion sees. To keep Fusion on `main` only: `git worktree add
 
 Add a row to `workbench.yaml` (a scalar with `address` and `address_unit`, or `expr` over earlier names), run `python tools/fy cad workbench`, and commit the three files. A point needs the model joint it stands for; the build refuses when it is more than 0.001 mm off.
 
-## Later: a Claude Code terminal inside Fusion (not built)
+## Claude inside Fusion
 
-A design path, recorded so a later brief can pick it up:
+`FreyjaClaude/` is a second add-in, separate from the workbench one: a panel on the right of Fusion where you message a Claude Code session that runs
+in the clone the add-in was installed from (memo 150). **It has not run in Fusion yet**; the tests use a stand-in for Fusion's API.
 
-1. A second command in this add-in opens a Fusion **palette** (an HTML panel, `ui.palettes.add`) holding a small chat view.
-2. The palette talks to a local process the add-in starts: `claude -p --output-format stream-json` (Claude Code's headless mode) run with the clone as its working directory, so it reads `CLAUDE.md`, `CONVENTIONS.md` and the repo like any session.
-3. Live Fusion context comes from the add-in writing a context file outside the repo on each sync and selection change (active document, its user parameters with expressions and values, the timeline's health, the current selection), which the prompt points Claude at. Reading Fusion further goes through the existing Autodesk Fusion MCP server (`tools/cad/transport.py`), added to that session's MCP config.
-4. Writes stay under CONVENTIONS rule 12: the terminal may answer and propose, but parameter changes go through `workbench.yaml` and the add-in, and bound documents through `fy cad push`.
+First try:
+
+1. Get this folder into the clone Fusion uses: `git -C ..\freyja-cad pull` once the change is on `main`.
+2. In a terminal, run `claude` once and check that it is signed in. The add-in uses that sign-in and stores none.
+3. In Fusion: Utilities > Add-Ins > Scripts and Add-Ins > Add-Ins tab > the green **+** > pick `cad\workbench\FreyjaClaude` in that clone > **Run**.
+4. Open any design, select a face, and press **Ask Claude** (Utilities > Add-Ins). The panel opens on the right.
+5. Send "What have I selected, and what is this document?". The answer should name the face's body.
+6. Send "Look at the view and tell me what you see."
+7. For the commands, open the upper arm document (`Upper Arm v0`) with Fusion's MCP server on, and send "Is the upper arm part in step with the
+   repo?". Then ask for a pull: a yellow card must appear, and **Refuse** must stop it.
+
+If the panel stays blank, the Text Commands palette (File > View > Show Text Commands) has a line with an address that shows the same chat in a browser.
+
+- It reads the active document and never changes it. It reads the repo's files and never edits them.
+- `fy cad status`, `validate`, `drift` and `workbench --check` run without asking. `push`, `pull` and `stamp` show a card and run only when you press
+  **Allow once**. `pull` and `stamp` write files in the clone Fusion uses, so commit them from there.
+- **Stop** ends the answer. A command you already allowed still finishes, so that a push is never cut off half way.
+- Each message uses your Claude plan's limits, like Claude Code in a terminal; an API key in the environment is ignored.
+- The chat ends when Fusion closes or you press **New chat**.
