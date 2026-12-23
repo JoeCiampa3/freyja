@@ -1,0 +1,14 @@
+# Memo 148 (body plans brief 3): upper arm with what holds its parts. Sizes from memo 143, estimates unless marked known.
+schema: fitout/1
+id: fo.upper_arm.humerus-a
+segment: seg.upper_arm
+status: proposed
+summary: "A 22 mm humerus tube; motors beside it or in line with it."
+source: "memo 148; memo 143"
+answers: null
+supports:
+  jnt.elbow: [sp.elbow.ri30-screw-mounted, sp.elbow.k044050-screw-mounted]
+  jnt.shoulder: [sp.shoulder.chest-mounted]
+tenants:
+  - {id: sensors, name: "Sensors (per side): 1 x Magnet-and-chip encoder on the joint (MagnTek MT6835)", volume_l: 0.0015, mass_kg: 0.003, confidence: estimate, source: "data/sensors/sensor-list.md (memo 139, set R)"}
+  - {id: bone, name: "Humerus, a straight tube from joint to joint", volume_l: 0.0971, mass_kg: 0.18, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe), 22 mm across, 255.4 mm from joint to joint"}

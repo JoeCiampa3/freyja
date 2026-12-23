@@ -18,3 +18,12 @@ splits:
     hosts:
       seg.thorax:
         - {id: devkit, name: Jetson AGX Thor developer kit, primitive: {type: box, half: [121.595, 56.2, 28.44]}, mass_kg: 1.6, heat_w: 130, confidence: estimate, source: "size known (NVIDIA), mass an estimate", zone: inside-cage}
+  # Memo 148 (body plans brief 3): parts that are held. Sizes from memo 143, estimates unless marked known.
+  - id: sp.compute.carrier-chest
+    status: proposed
+    summary: "Jetson T5000 on the Auvidea X242 carrier, its heat sink and fan, mounted to the ribs."
+    source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe), case compute-carrier; Joe 2026-12-23 (mounts built into the ribcage)"
+    hosts:
+      seg.thorax:
+        - {id: computer, name: "Jetson T5000 on an Auvidea X242 carrier", primitive: {type: box, half: [62.5, 52.3, 22.5]}, mass_kg: 0.6, heat_w: 130, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe): 125 x 104.6 x 45 mm", zone: inside-cage}
+        - {id: computer-cooling, name: "Heat sink and 80 mm fan", volume_l: 0.531, mass_kg: 0.45, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe)", zone: inside-cage}

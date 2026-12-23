@@ -21,10 +21,11 @@ def margins(problem, X) -> list:
     """Every rule's verified margin at a state, least first: {rule, a, b, margin_mm, asks_slack}. A pair further than 30 mm apart is left out."""
     sp = problem.space
     B = problem.bodies(X)
+    middle = lambda s: bd.core(s, 1.0)
     out, P, F, reach = [], [], [], []
     for k, (b, R, t, i, mir) in enumerate(B):
-        sh = problem.choices[i][X[i][2]].shapes if i >= 0 else b.shapes
-        P.append(np.vstack([oracle.sample_shape(s) + o for s, o in sh]) @ R.T + t)
+        sh = problem.shapes(X, B[k])
+        P.append(np.vstack([np.zeros((0, 3))] + [f(s) + o for s, o in sh for f in ((oracle.sample_shape, middle) if problem.core else (oracle.sample_shape,))]) @ R.T + t)
         reach.append(b_reach(sh))
         e = bd.euler_deg(R)
         F.append([occupancy.shape_sdf(s, [*(t + R @ o), *e]) for s, o in sh])
@@ -32,34 +33,49 @@ def margins(problem, X) -> list:
     wall = cKDTree(sp.cage.points()) if sp.cage is not None else None
     for k, (b, R, t, i, mir) in enumerate(B):
         name = _names(B[k], k)
-        if i < 0:
+        if i < 0 or not len(P[k]):
             continue
         region = problem.choices[i][X[i][2]].region
+        base = sp.base(region)
         Q = P[k]
         add = lambda rule, m, other=None, asks=True: out.append({"rule": rule, "a": name, "b": other, "margin_mm": float(m), "asks_slack": asks})
+        for what, c, piece, pose in sp.pieces(region):
+            gap = min(float(occupancy.shape_sdf(piece, pose)(Q).min()), float(dist(k, oracle.pose_points(oracle.sample_shape(piece), pose)).min()))
+            add("tool room" if b.air else "bone", gap - (0.0 if b.air else max(c, b.clearance)), what)
+        if b.air:
+            for cname, comp, pose in sp.spine_items:
+                S = oracle.pose_points(oracle.sample_shape(comp.primitive), pose)
+                add("tool room", min(float(occupancy.shape_sdf(comp.primitive, pose)(Q).min()), float(dist(k, S).min())), cname)
+            continue
         add("skin", sp.seg.signed_distance(Q).min() - sp.shell)
         for cname, comp, pose in sp.spine_items:
             S = oracle.pose_points(oracle.sample_shape(comp.primitive), pose)
             gap = min(float(occupancy.shape_sdf(comp.primitive, pose)(Q).min()), float(dist(k, S).min()))
             add("spine", gap - comp.clearance_mm, cname)
         if wall is not None:
-            est = sp.wall_field(Q) * (1 if region == "inside-cage" else -1)          # the grid says which samples can be the nearest; only they are measured
+            est = sp.wall_field(Q) * (1 if base == "inside-cage" else -1)          # the grid says which samples can be the nearest; only they are measured
             W = Q[est <= est.min() + 4.0]
             inside, _ = sp.cage.at(W)
             d = wall.query(W, workers=1)[0]
-            if region == "inside-cage":
-                add("ribcage", np.where(inside, d, -d).min() - sp.rib_depth - b.clearance)
+            if base == "inside-cage":
+                add("ribcage", np.where(inside, d, -d).min() - sp.rib_depth - sp.wall_mm(region, b.clearance))
             else:
-                add("ribcage", np.where(inside, -d, d).min() - b.clearance)
-        if region != "hull":
+                add("ribcage", np.where(inside, -d, d).min() - sp.wall_mm(region, b.clearance))
+        if base != "hull":
             z0, z1 = sp.seg.z_top - sp.seg.length, sp.seg.z_top
             add("end planes", min(z1 - Q[:, 2].max(), Q[:, 2].min() - z0), None, False)
             if sp.plane_y is not None:
                 add("shoulder plane", sp.plane_y - np.abs(Q[:, 1]).max(), None, False)
         add("planes and zones", sp.margin(region, b.clearance, Q)[1][0].min(), None, False)
+    entry = {(e[3], e[4]): k for k, e in reversed(list(enumerate(B))) if e[3] >= 0 and not e[0].air}
+    for h in held(problem, X):
+        k = entry[h["mover"], h["mirrored"]]
+        out.append({"rule": "held", "a": _names(B[k], k), "b": h["holder"], "margin_mm": h["reach_mm"] - h["gap_mm"], "asks_slack": False})
     for a in range(len(B)):
         for c in range(a + 1, len(B)):
             ba, bc = B[a][0], B[c][0]
+            if ba.air and (bc.air or bc.room) or bc.air and ba.room or (ba.air or bc.air) and B[a][3:] == B[c][3:]:
+                continue
             if B[a][3] < 0 and B[c][3] < 0 or bc.tenant in ba.ignores or ba.tenant in bc.ignores:
                 continue
             near = lambda Q, k: Q[((Q - B[k][2]) ** 2).sum(1) < (reach[k] + 30.0) ** 2]
@@ -68,8 +84,21 @@ def margins(problem, X) -> list:
                 continue
             gap = min(float(dist(c, Qa).min()), float(dist(a, Qc).min()))
             if gap < 30:
-                out.append({"rule": "part to part", "a": _names(B[a], a), "b": _names(B[c], c), "margin_mm": gap - max(ba.clearance, bc.clearance), "asks_slack": True})
+                air = ba.air or bc.air
+                out.append({"rule": "tool room" if air else "part to part", "a": _names(B[a], a), "b": _names(B[c], c),
+                            "margin_mm": gap - (0.0 if air else max(ba.clearance, bc.clearance)), "asks_slack": True})
     out.sort(key=lambda e: (e["margin_mm"], e["rule"], e["a"], e["b"] or ""))
+    return out
+
+
+def held(problem, X) -> list:
+    """How far each held part's grip is from what holds it, measured on the holder: {mover, mirrored, holder, gap_mm, reach_mm}."""
+    out = []
+    for i, mir, Q in problem.held(X, 1.0):
+        ch = problem.choices[i][X[i][2]]
+        gaps = [(float(f(Q).min()), name) for name, f in problem.space.holders(ch.region)]
+        gap, name = min(gaps)
+        out.append({"mover": i, "mirrored": mir, "holder": name, "gap_mm": gap, "reach_mm": ch.reach_mm})
     return out
 
 
@@ -79,7 +108,7 @@ ZONE_TOL_MM = 1.0          # the zone and side masks are 2 mm cells, so their ow
 def slack(rows) -> float:
     """The verified slack: the least margin of the rules that ask for slack; a plane broken by more than it can be resolved to counts too."""
     soft = min((r["margin_mm"] for r in rows if r["asks_slack"]), default=np.inf)
-    hard = min((r["margin_mm"] + (ZONE_TOL_MM if r["rule"] == "planes and zones" else 0.05) for r in rows if not r["asks_slack"]), default=0.0)
+    hard = min((r["margin_mm"] + (ZONE_TOL_MM if r["rule"] in ("planes and zones", "held") else 0.05) for r in rows if not r["asks_slack"]), default=0.0)
     return float(min(soft, hard) if hard < 0 else soft)
 
 
@@ -101,12 +130,16 @@ def spread(problem, X, needs: dict) -> dict:
     w = seg.zweight[ii[2]] * sp.h ** 3 / 1e6
     P = sp.P
     for b, R, t, i, mir in problem.bodies(X):
-        sh = problem.choices[i][X[i][2]].shapes if i >= 0 else b.shapes
+        if b.air:
+            continue
+        sh = problem.shapes(X, (b, R, t, i, mir))
         near = np.linalg.norm(P - t, axis=1) < b_reach(sh) + b.clearance
         k = np.flatnonzero(near & ok)
         for s, o in sh:
             d, _ = bd.sdf(s, (P[k] - t) @ R - o)
             ok[k[d < b.clearance]] = False
+    for piece, pose in {repr(p): p for ch in problem.choices for c in ch for _, _, *p in sp.pieces(c.region)}.values():
+        ok &= occupancy.shape_sdf(piece, pose)(P) > 0
     if sp.spine_sd is not None:
         for _, comp, pose in sp.spine_items:
             ok &= occupancy.shape_sdf(comp.primitive, pose)(P) > 0
@@ -126,7 +159,7 @@ def spread(problem, X, needs: dict) -> dict:
 
 
 def b_reach(shapes) -> float:
-    return max(float(np.linalg.norm(o)) + bd.reach_mm(s) for s, o in shapes)
+    return max((float(np.linalg.norm(o)) + bd.reach_mm(s) for s, o in shapes), default=0.0)
 
 
 # ---- proofs -----------------------------------------------------------------------------------------------------------------------------
@@ -151,7 +184,7 @@ def proofs(problem) -> list:
             if best + PROOF_MARGIN_MM / 2 < 0:
                 out.append(f"{b.name}: nowhere on its line does it clear the skin, the spine, the cage and the fixed rooms; the best is {best:.1f} mm")
     need = sum(min(sum(bd.volume_mm3(s) for s, _ in ch.shapes) for ch in problem.choices[i]) * (2 if b.side else 1) for i, b in enumerate(problem.movers)
-               if all(ch.region != "hull" for ch in problem.choices[i])) / 1e6
+               if all(sp.base(ch.region) != "hull" for ch in problem.choices[i])) / 1e6
     room = sp.litres((sp.skin >= 0) & (sp.hard("any") >= -sp.h))
     if need > room:
         out.append(f"the parts' bare volume is {need:.2f} l and the room is {room:.2f} l")

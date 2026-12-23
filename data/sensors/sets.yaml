@@ -1,0 +1,183 @@
+# The living sensor list's source (memo 148): the sensor sets as parts lists. Copied from experiments/dg-010-sensor-set (memo 139), whose folder is
+# read-only; edit here, then run `python analysis/sensor_list.py`. Every part id is an entry of data/sensors/catalogue/*.yaml.
+# place is a Harmonia segment (seg.<name>); "per side" items are counted for both sides in count.
+schema: sensor-sets/1
+
+# Joint groups of the model (sim/models/freyja.xml), by the gates' lists (inputs/controller/gates.yaml, common.joints).
+joint_groups:
+  leg: [hip_fe, hip_aa, hip_ier, knee, ankle_pdflex, ankle_ie]      # x 2 sides = 12, actuated
+  spine: [lsj_fe, lsj_lat, lsj_ax]                                   # 3, actuated (the three drive shafts of the lumbar column)
+  arm: [shoulder_fe, shoulder_aa, shoulder_ier, elbow]               # x 2 sides = 8, actuated
+  toe: [toe]                                                         # x 2 sides = 2, passive, read by the controller
+  locked: [tj_fe, tj_lat, tj_ax, cj_fe, cj_lat, cj_ax, wrist]        # 8 hinges the gates lock (held within 2 deg, not rigid)
+
+# Gear ratios between the motor-side encoder and the joint, for the speed estimate. unsourced: no drive is selected; the values span the
+# concepts on file (hip AKE90-8: 8, catalog/actuators/cubemars-ake90-8-kv35.md; screw drives at knee and ankle: tens to one).
+motor_ratio: {leg: 8, spine: 8, arm: 8, toe: 1, locked: 8}
+
+sets:
+  A1:
+    title: "Lean: motor encoders, one hobby IMU, no foot sensor"
+    joint_angle: {leg: motor-only, spine: motor-only, arm: motor-only, toe: none, locked: none}
+    joint_speed: motor
+    imu_pelvis: imu.ceva-bno085-adafruit-4754
+    imu_l1: imu.ceva-bno085-adafruit-4754
+    imu_extra: []
+    foot: none
+    joint_torque: current
+    bus: can-fd
+  A2:
+    title: "Core: absolute joint encoders, two industrial IMU modules, load cells in the feet"
+    joint_angle: {leg: encoder.rls-aksim-2-mb029, spine: encoder.rls-aksim-2-mb029, arm: encoder.magntek-mt6835, toe: encoder.magntek-mt6835, locked: none}
+    joint_speed: motor
+    imu_pelvis: imu.xsens-mti-3
+    imu_l1: imu.xsens-mti-3
+    imu_extra: []
+    foot: load-cells
+    joint_torque: current
+    bus: can-fd
+    # P2 change: the pelvis IMU was the MicroStrain 3DM-CV7-AHRS in the first run; its seller showed 0 in stock (backorder into
+    # 2027), and the ticket asks for parts buyable singly now. kin_error.py's gyro mode passes with either (ledger.md).
+  A2b:
+    title: "A2 with each foot's cells on two converter boards (heel pair, ball pair)"
+    joint_angle: {leg: encoder.rls-aksim-2-mb029, spine: encoder.rls-aksim-2-mb029, arm: encoder.magntek-mt6835, toe: encoder.magntek-mt6835, locked: none}
+    joint_speed: motor
+    imu_pelvis: imu.xsens-mti-3
+    imu_l1: imu.xsens-mti-3
+    imu_extra: []
+    foot: load-cells
+    converters_per_foot: 2
+    joint_torque: current
+    bus: can-fd
+  A2c:
+    title: "A2b with the ring encoder on every driven joint and on the toes"
+    joint_angle: {leg: encoder.rls-aksim-2-mb029, spine: encoder.rls-aksim-2-mb029, arm: encoder.rls-aksim-2-mb029, toe: encoder.rls-aksim-2-mb029, locked: none}
+    joint_speed: motor
+    imu_pelvis: imu.xsens-mti-3
+    imu_l1: imu.xsens-mti-3
+    imu_extra: []
+    foot: load-cells
+    converters_per_foot: 2
+    joint_torque: current
+    bus: can-fd
+  R:
+    title: "Recommended after review 1: ring encoders on legs and spine, calibrated on-axis chips elsewhere (two on each toe)"
+    # A value "part@figure" reads that figure of the part in place of accuracy_deg: here the MT6835's figure after its own
+    # calibration run, which has to be done on a jig before the joint is assembled (the joints do not turn a full circle).
+    joint_angle: {leg: encoder.rls-aksim-2-mb029, spine: encoder.rls-aksim-2-mb029, arm: encoder.magntek-mt6835@accuracy_user_autocal_deg,
+                  toe: encoder.magntek-mt6835@accuracy_user_autocal_deg, locked: encoder.magntek-mt6835@accuracy_user_autocal_deg}
+    toe_encoders: 2
+    # Review 2: a locked joint has no drive, so its chips need a reader of their own: one small board per group, [design].
+    # A toe's two chips are read one by each of the foot's two converter boards.
+    reader_boards: [{place: seg.thorax, count: 1}, {place: seg.head_neck, count: 1}, {place: seg.forearm, count: 2}]
+    joint_speed: motor
+    imu_pelvis: imu.xsens-mti-3
+    imu_l1: imu.xsens-mti-3
+    imu_extra: []
+    foot: load-cells
+    converters_per_foot: 2
+    joint_torque: current
+    bus: can-fd
+  A3:
+    title: "Instrumented: six-axis force-torque at the ankles"
+    joint_angle: {leg: encoder.rls-aksim-2-mb029, spine: encoder.rls-aksim-2-mb029, arm: encoder.magntek-mt6835, toe: encoder.magntek-mt6835, locked: none}
+    joint_speed: motor
+    imu_pelvis: imu.xsens-mti-3
+    imu_l1: imu.xsens-mti-3
+    imu_extra: []
+    foot: six-axis
+    joint_torque: current
+    bus: can-fd
+  A4:
+    title: "A2 with a spare IMU on each foot"
+    joint_angle: {leg: encoder.rls-aksim-2-mb029, spine: encoder.rls-aksim-2-mb029, arm: encoder.magntek-mt6835, toe: encoder.magntek-mt6835, locked: none}
+    joint_speed: motor
+    imu_pelvis: imu.xsens-mti-3
+    imu_l1: imu.xsens-mti-3
+    imu_extra: [{part: imu.ceva-bno085-adafruit-4754, count: 2, place: seg.foot}]
+    foot: load-cells
+    joint_torque: current
+    bus: can-fd
+
+# The foot options. [design]: four cells per foot at the sole's corners (two under the heel, two under the ball), each sized to carry a
+# whole foot's walking peak alone, because at heel strike and toe-off one pair carries it and a floor edge can load one cell.
+foot_options:
+  none: {parts: []}
+  load-cells:
+    cell: foot.te-fx29
+    priced_as: foot.te-fx29-100lbf
+    cells_per_foot: 4
+    cell_capacity_n: 444.8         # the 100 lbf range, the one a price was read for (review 1: the largest range is 200 lbf = 889.6 N,
+                                   # not 1000 N). A pair sharing the walking peak sees 478 N each, 7 % over the range: the reading
+                                   # clips there; the cell survives (2.5 x rated). The 200 lbf range is scored beside it.
+    alternative_capacity_n: 889.6
+    adc: foot.ti-ads131m04         # one four-channel converter per foot
+    adc_rate_sps: 4000             # the rate its noise figure is read at
+    excitation_v: 3.3              # [design]: the converter board's supply as the bridge excitation
+  six-axis:
+    sensor: foot.bota-sensone-t15
+    per_foot: 1
+
+# Design choices the scripts read, each [design] with its reason.
+design:
+  control_rate_hz: 500             # inputs/controller/stand.yaml rate_hz
+  accuracy_to_sigma: 0.5774        # a maker's accuracy bound read as a uniform error: sigma = bound / sqrt(3)
+  gyro_bandwidth_hz: 100           # the band a 500 Hz controller can use (a fifth of the rate)
+  single_support_s: 0.4            # how long the gyro carries the attitude alone between flat-foot references; about one single
+                                   # support at 1.4 m/s (sim/benchmarks/walk_spatiotemporal.json gives the cadence band 116.9 to 138.0
+                                   # steps a minute at memo 128; half a stride at 117 a minute is 0.51 s, of which about 0.4 s single)
+  peak_foot_load_bw: 1.5           # vertical walking peak per foot, body weights; unsourced, the ticket helpers' working figure
+  bus_load_limit: 0.5              # proposal S4
+  currency_to_usd: {USD: 1.0, EUR: 1.08, GBP: 1.27, CAD: 0.72, ZAR: 0.055}   # unsourced, approximate; prices are also kept as read
+
+# Where each joint's encoder sits, by Harmonia segment. [design]: the hip's three at the pelvis, the knee's in the thigh, the ankle's
+# two in the shank, the spine's three at the drive shafts under the pelvis plate (memo 137), the shoulder's three in the thorax, the
+# elbow's in the upper arm, the toe's in the foot.
+encoder_places:
+  hip_fe: seg.pelvis
+  hip_aa: seg.pelvis
+  hip_ier: seg.pelvis
+  knee: seg.thigh
+  ankle_pdflex: seg.shank
+  ankle_ie: seg.shank
+  lsj_fe: seg.pelvis
+  lsj_lat: seg.pelvis
+  lsj_ax: seg.pelvis
+  shoulder_fe: seg.thorax
+  shoulder_aa: seg.thorax
+  shoulder_ier: seg.thorax
+  elbow: seg.upper_arm
+  toe: seg.foot
+  tj_fe: seg.thorax
+  tj_lat: seg.thorax
+  tj_ax: seg.thorax
+  cj_fe: seg.head_neck
+  cj_lat: seg.head_neck
+  cj_ax: seg.head_neck
+  wrist: seg.forearm
+
+# Mass and volume where no source gave one. Every value here is an estimate, tagged so in every output that uses it.
+estimates:
+  encoder.rls-aksim-2-mb029: {mass_g: 12.0, volume_cm3: 3.0, note: "ring 29 x 10 x 2 mm is 1.2 cm3 by its dimensions; the readhead's size and both masses were not read"}
+  encoder.magntek-mt6835: {mass_g: 3.0, volume_cm3: 1.5, price_usd: 15.0, to_be_made: true, note: "the chip on a small board with its magnet; no board with a read price. The bare chip was read at LCSC on 2026-12-22 (stored copy of 2026-12-21, fetch-summary): 'From $3.5628', 'Out of Stock' (https://www.lcsc.com/product-detail/C2932578.html)"}
+  encoder-reader-board: {mass_g: 4.0, volume_cm3: 3.0, to_be_made: true, note: "a small board that reads up to three chips over SPI and reports on the bus; a board to be made, no price"}
+  foot.ti-ads131m04: {mass_g: 4.0, volume_cm3: 3.0, to_be_made: true, note: "the converter on a small board with a bus transceiver; a board to be made"}
+  imu.tdk-icm-42688-p: {mass_g: 2.0, volume_cm3: 1.0, note: "the chip on a small board"}
+  foot.te-fx29-100lbf: {note: "priced as the 100 lbf part; the 200 lbf range the sizing uses has no read price"}
+  cell-plates: {mass_g: 40.0, height_mm: 6.0, note: "per foot: the two plates the four cells sit between, 3 mm each; a guess until the foot is designed"}
+
+# Conductors that cross each joint for the sensors, [design]: every sensor reports to a board in its own segment (its joint's
+# drive, or the foot's converter board), and the boards share the limb's bus, so what crosses a joint is the bus pair and a supply
+# pair, whatever the sensor count beyond it. The two IMUs report straight to the computer (serial, 4 conductors each).
+wiring:
+  bus_conductors: 4               # CAN FD pair plus a logic supply pair; motor power is not counted here
+  imu_conductors: 4               # serial pair plus supply pair, per IMU, to the computer
+  computer_segment: seg.thorax    # unsourced: project memory places the computer in the chest; no record fixes it
+  crossings:                      # joint: what lies beyond it on the same bus
+    hip: {bus: 1}
+    knee: {bus: 1}
+    ankle: {bus: 1}
+    shoulder: {bus: 1}
+    elbow: {bus: 1}
+    lumbar: {bus: 2, imu: 1}      # the two leg buses go down from the computer; the pelvis IMU's serial line goes up (the trunk bus's drives sit below the lumbar joint too, on a leg bus's side: counted with them)
+    l1: {imu: 1}                  # the L1 IMU's serial line, from the spine to the computer

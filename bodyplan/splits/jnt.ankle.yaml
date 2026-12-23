@@ -23,3 +23,24 @@ splits:
         - {id: ankle-motor, name: "Ankle motor, three RO60 lite kits on one shaft, housed", primitive: {type: cylinder, diameter: 80.5, length: 77}, mass_kg: 0.98, confidence: estimate, source: "record 0016 D9 housing rule (24 + 3 x 15 + 2 x 4 mm); motors 0.585 kg (catalog), memo 110's share of the record's 1.92 kg"}
         - {id: ankle-screw, name: "Ball screw 16 mm, guided nut and connecting rod", volume_l: 0.12, mass_kg: 0.94, confidence: estimate, source: "record 0016 D3; mass the rest of the record's 1.92 kg; volume a guess as for four kits"}
       seg.foot: []
+  # Memo 148 (body plans brief 3): parts that are held. Sizes from memo 143, estimates unless marked known.
+  - id: sp.ankle.ro60-mounted-3
+    status: proposed
+    summary: "3 RO60 lite kits on one shaft, housed, on a 16 mm ball screw, with a driver board a kit."
+    source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe); record 0016 (proposed)"
+    hosts:
+      seg.shank:
+        - {id: ankle-drive, name: "Ankle motor, 3 RO60 lite kits, housed", primitive: {type: cylinder, diameter: 80.5, length: 77}, mass_kg: 0.995, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe); record 0016 D9"}
+        - {id: ankle-drive-screw, name: "Ball screw 16 mm, guided nut, connecting rod, rod ends and bearings", volume_l: 0.151, mass_kg: 0.952, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe)"}
+        - {id: ankle-boards, name: "3 driver boards, one a kit", volume_l: 0.1714, mass_kg: 0.42, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe): ODrive Pro with its case and spreader, 64 x 51 x 17.5 mm"}
+      seg.foot: []
+  - id: sp.ankle.ro60-mounted-4
+    status: proposed
+    summary: "4 RO60 lite kits on one shaft, housed, on a 16 mm ball screw, with a driver board a kit."
+    source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe); record 0016 (proposed)"
+    hosts:
+      seg.shank:
+        - {id: ankle-drive, name: "Ankle motor, 4 RO60 lite kits, housed", primitive: {type: cylinder, diameter: 80.5, length: 96}, mass_kg: 1.309, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe); record 0016 D9"}
+        - {id: ankle-drive-screw, name: "Ball screw 16 mm, guided nut, connecting rod, rod ends and bearings", volume_l: 0.151, mass_kg: 0.96, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe)"}
+        - {id: ankle-boards, name: "4 driver boards, one a kit", volume_l: 0.2285, mass_kg: 0.56, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe): ODrive Pro with its case and spreader, 64 x 51 x 17.5 mm"}
+      seg.foot: []

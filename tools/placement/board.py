@@ -11,6 +11,12 @@ OUT_JSON = "bodyplan/derived/level1.json"
 OUT_MD = "bodyplan/PLACEMENT.md"
 SCHEMA = "bodyplan-level1/1"
 STRICT_MM = 5.0
+TRUNK = ("seg.thorax", "seg.abdomen", "seg.pelvis")
+SHOWN = {"mounted": 20, "bare": 20, "mixed": 3}
+KINDS = {"mounted": ("Body plans whose parts are held", "body plans brief 3, memo 148: every motor with its mounting plate, drum and tool room, within 25 mm of a bone or frame, beside or in line with the limb bones; "
+                     "cables, bracket shapes, assembly, heat and strength are not checked"),
+         "bare": ("Body plans of bare motors", "body plans brief 2, memo 136: motors without mounts, boards, bones or bearings; every fit is **motors only**; overlap is read on the parts' outsides alone, so a shortfall can be larger than it says where one part sits inside another"),
+         "mixed": ("Body plans that join the two", "the bare trunk with every spine motor in the chest shares no choice with the pelvis, so it also pairs with the mounted legs")}
 
 
 def build_doc(root) -> dict:
@@ -23,9 +29,9 @@ def build_doc(root) -> dict:
     names = {}
     cs = rl.contents(l0, rules)
     for c in cs:
-        inputs = runs.segment_inputs(root, c.segment, rules)
+        inputs = runs.segment_inputs(root, c.segment, rules, c.mounted)
         f = runs._have(root, c, rules, inputs, runs.solve.Settings(), None)
-        row = {"segment": c.segment, "run": f.stem, "splits": c.splits, "plans": len(c.plans)}
+        row = {"segment": c.segment, "run": f.stem, "mounted": c.mounted, "splits": c.splits, "plans": len(c.plans)}
         if not f.is_file():
             row["outcome"] = None
             missing.append(f.stem)
@@ -34,6 +40,9 @@ def build_doc(root) -> dict:
             row.update({k: d[k] for k in ("outcome", "slack_mm", "seeds", "converged", "spread", "proofs")})
             row["motors_only"] = [m["tenant"] for m in d["not_placed"]]
             row["strict"] = d["slack_mm"] is None or d["slack_mm"] >= STRICT_MM
+            if c.mounted:
+                row["alone"] = [[a["part"], a["best_mm"]] for a in d["room_alone"] if a["best_mm"] < 0]
+                row["held_most_mm"] = max((h["gap_mm"] for h in d["held"]), default=None)
             row["binding"] = [[b["rule"], b["a"], b["b"]] for b in d["binding"][:4]]
             probes = []
             if d["parts"]:
@@ -49,7 +58,8 @@ def build_doc(root) -> dict:
     plans = []
     for p in l0["plans"]:
         rows = [contents[i] for i in by_plan[p["id"]]]
-        e = {"id": p["id"], "level0_rank": p["rank"], "level0_band": p["band"], "contents": by_plan[p["id"]]}
+        own = {r["mounted"] for r in rows if r["segment"] in TRUNK}
+        e = {"id": p["id"], "parts": "mounted" if own == {True} else "mixed" if any(r["mounted"] for r in rows) else "bare", "level0_rank": p["rank"], "level0_band": p["band"], "contents": by_plan[p["id"]]}
         if any(r["outcome"] is None for r in rows):
             e.update(outcome=None, slack_mm=None, worst_segment=None, short=[])
         else:
@@ -60,8 +70,7 @@ def build_doc(root) -> dict:
     plans.sort(key=lambda e: (e["outcome"] is None, runs.OUTCOMES.index(e["outcome"]) if e["outcome"] else 9, -(e["slack_mm"] or 0.0), len(e["short"]), e["level0_rank"]))
     for i, e in enumerate(plans, 1):
         e["rank"] = i
-    trunk = ("seg.thorax", "seg.abdomen", "seg.pelvis")
-    placed = {"segments": len({r["segment"] for r in contents if r["outcome"]}), "trunk_missing": sum(r["outcome"] is None and r["segment"] in trunk for r in contents), "missing": len(missing)}
+    placed = {"segments": len({r["segment"] for r in contents if r["outcome"]}), "trunk_missing": sum(r["outcome"] is None and r["segment"] in TRUNK for r in contents), "missing": len(missing)}
     counts = {o: sum(e["outcome"] == o for e in plans) for o in runs.OUTCOMES}
     return {"schema": SCHEMA, "generated_by": "fy bodyplan place --board (tools/placement/board.py)", "level0_inputs": l0["inputs"], "counts": {"plans": len(plans), **counts},
             "placed": placed, "contents": contents, "plans": plans, "missing": missing}
@@ -81,13 +90,21 @@ def _bind(b) -> str:
 
 
 def say(v: dict) -> str:
-    lever = [f"{v['swap'][0]} {v['swap'][1]['diameter']} x {v['swap'][1]['length']} mm"] if "swap" in v else []
-    lever += [f"{v['halves']} as two half packs"] if "halves" in v else []
+    lever = []
+    if "swap" in v:
+        s = v["swap"][1]
+        size = [2 * h for h in s["half"]] if s["type"] == "box" else [s["diameter"], s["length"]]
+        lever += [f"{v['swap'][0]} {' x '.join(f'{x:g}' for x in size)} mm"]
+    lever += [f"{v['halves']} as two half " + ("packs" if "battery" in v["halves"] else "boxes")] if "halves" in v else []
     lever += [f"spine column {v['spine_less_mm']:g} mm slimmer all round"] if "spine_less_mm" in v else []
     if lever:
         return "lever: " + ", ".join(lever)
     if "without" in v:
-        return f"without {v['without']}"
+        return f"without {v['without']}" if isinstance(v["without"], str) else "outside the body: " + ", ".join(v["without"])
+    if "rule_off" in v:
+        return {"held": "parts need not be held", "bend": "the belly need not bend", "built-in": "packs and computer keep 5 mm from the ribs"}[v["rule_off"]]
+    if "column" in v:
+        return "the upper spine as it was"
     if "shape" in v:
         return f"{v['shape'][0]} only as \"{v['shape'][1]}\""
     return f"{v['scale'][0]} at {round(100 * v['scale'][1])} % of its volume"
@@ -98,26 +115,40 @@ def render(doc: dict) -> str:
     out = ["<!-- Generated by fy bodyplan place --board (tools/placement/board.py). Do not edit. -->", "# Harmonia level 1: do the parts physically fit?", "",
            f"{c['plans']} body plans: **{c['fits']} fit, {c['no fit found']} have no fit found within the search budget, {c['impossible']} are proved impossible.**", "",
            "The slack is one number in mm: how much every rule (5 mm to the skin shell, 5 mm between parts, 5 mm to the spine, the ribcage) could be tightened at once. "
-           "Below zero it is how far the best placement found is short. *No fit found* is not a proof. Motion, cables, brackets, assembly, heat and loads are not checked, "
-           "and a motor is placed without its transmission: every fit below is **motors only** unless the last column is empty.", ""]
+           "Below zero it is how far the best placement found is short. *No fit found* is not a proof. Motion, cables, assembly, heat and loads are not checked.", ""]
     if doc["missing"]:
         out += [f"**{len(doc['missing'])} contents have no run:** {', '.join(doc['missing'])}", ""]
-    out += ["## The best body plans", "", "| Rank | Body plan | Result | Slack, mm | Worst segment | Segments that do not fit | Level 0 rank |", "|---|---|---|---|---|---|---|"]
-    for e in doc["plans"][:20]:
-        out.append(f"| {e['rank']} | {e['id']} | {e['outcome'] or 'not run'} | {mm(e['slack_mm'])} | {(e['worst_segment'] or '').replace('seg.', '')} | "
-                   f"{', '.join(s.replace('seg.', '') for s in e['short'])} | {e['level0_rank']} |")
-    out += ["", "## Each segment's distinct contents", ""]
+    for kind, (title, words) in KINDS.items():
+        rows = [e for e in doc["plans"] if e["parts"] == kind]
+        if not rows:
+            continue
+        n = {o: sum(e["outcome"] == o for e in rows) for o in runs.OUTCOMES}
+        out += [f"## {title}", "", f"{len(rows)} body plans, {n['fits']} fit, {n['no fit found']} no fit found, {n['impossible']} proved impossible ({words}).", "",
+                "| Rank | Body plan | Result | Slack, mm | Worst segment | Segments that do not fit | Level 0 rank |", "|---|---|---|---|---|---|---|"]
+        for e in rows[:SHOWN[kind]]:
+            out.append(f"| {e['rank']} | {e['id']} | {e['outcome'] or 'not run'} | {mm(e['slack_mm'])} | {(e['worst_segment'] or '').replace('seg.', '')} | "
+                       f"{', '.join(s.replace('seg.', '') for s in e['short'])} | {e['level0_rank']} |")
+        out.append("")
+    out += ["## Each segment's distinct contents", ""]
     for seg in dict.fromkeys(r["segment"] for r in doc["contents"]):
         rows = sorted((r for r in doc["contents"] if r["segment"] == seg), key=lambda r: (r["outcome"] is None, runs.OUTCOMES.index(r["outcome"]) if r["outcome"] else 9, -(r.get("slack_mm") or 0)))
-        out += [f"### {seg}", "", "| Chosen splits | Result | Slack, mm | Two searches, mm | What binds | Not placed | Run |", "|---|---|---|---|---|---|---|"]
+        out += [f"### {seg}", "", "| Chosen splits | Parts | Result | Slack, mm | Two searches, mm | What binds | Not placed | Run |", "|---|---|---|---|---|---|---|---|"]
         for r in rows:
+            kind = "mounted" if r["mounted"] else "bare"
             if r["outcome"] is None:
-                out.append(f"| {short(r['splits'])} | not run | | | | | {r['run']} |")
+                out.append(f"| {short(r['splits'])} | {kind} | not run | | | | | {r['run']} |")
                 continue
             seeds = " and ".join(mm(s) for s in r["seeds"]) + ("" if r["converged"] else " (not converged)")
             full = [f"gap room short in {z}: {e['left_l']} l left for {e['need_l']} l" for z, e in r["spread"].items() if not e["ok"]]
-            out.append(f"| {short(r['splits'])} | {r['outcome']} | {mm(r['slack_mm'])} | {seeds} | {'; '.join([_bind(b) for b in r['binding'][:2]] + full)} | {', '.join(r['motors_only'])} | {r['run']} |")
+            out.append(f"| {short(r['splits'])} | {kind} | {r['outcome']} | {mm(r['slack_mm'])} | {seeds} | {'; '.join([_bind(b) for b in r['binding'][:2]] + full)} | {', '.join(r['motors_only'])} | {r['run']} |")
         out.append("")
+        if any(r.get("mounted") and r["outcome"] and r.get("alone") for r in rows):
+            out += ["Parts that miss even with nothing else in the segment, the best place found for each, mm:", ""]
+            seen = {}
+            for r in rows:
+                for part, v in r.get("alone") or []:
+                    seen.setdefault((part, v), []).append(r["run"])
+            out += [f"- {part}: {mm(v)} ({len(k)} of {sum(bool(r.get('mounted')) for r in rows)} mounted contents)" for (part, v), k in sorted(seen.items(), key=lambda e: e[0][1])] + [""]
         for r in rows:
             for p in r.get("proofs") or []:
                 line = f"- Proved ({short(r['splits'])}): {p}."

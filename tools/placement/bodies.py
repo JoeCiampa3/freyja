@@ -1,12 +1,14 @@
 """Rigid bodies for the placement search (body plans brief 2, sections 1 and 2).
 
 A body is one or more oracle shapes (cylinder, capsule, box) rigid with each other, posed by a rotation R and a translation t in the segment's
-oracle frame, mm. A mirrored body is the master's image in the plane y = 0 and has no pose of its own. `free` says what the pose rule leaves:
+oracle frame, mm. A shape may be turned in its body (`rpy_deg`, as the oracle's).
+A mirrored body is the master's image in the plane y = 0 and has no pose of its own. `free` says what the pose rule leaves:
 "six" (all six degrees of freedom), "slide" (along one line) or "none".
 """
 from __future__ import annotations
 
 from dataclasses import dataclass, field as dc_field
+from functools import lru_cache
 
 import numpy as np
 
@@ -68,13 +70,29 @@ def reach_mm(shape: dict) -> float:
     return h + r if shape["type"] == "capsule" else float(np.hypot(h, r))
 
 
+def _turn(shape: dict):
+    """The rotation of a turned shape in its body, or None."""
+    rpy = shape.get("rpy_deg", ())
+    return _matrix(tuple(rpy)) if any(rpy) else None
+
+
+@lru_cache(maxsize=None)
+def _matrix(rpy: tuple) -> np.ndarray:
+    from scipy.spatial.transform import Rotation
+    R = Rotation.from_euler("xyz", rpy, degrees=True).as_matrix()
+    R.flags.writeable = False
+    return R
+
+
 def _spread(lo, hi, step):
     return np.linspace(lo, hi, max(2, int(np.ceil((hi - lo) / step)) + 1))
 
 
 def samples(shape: dict, step: float) -> np.ndarray:
     """Surface points of a shape about `step` mm apart, its edges and corners always among them (the search's samples; the verification uses the
-    oracle's 1 mm ones). In the shape's own frame."""
+    oracle's 1 mm ones). About the shape's own centre, along the body's axes."""
+    if (R := _turn(shape)) is not None:
+        return samples({k: v for k, v in shape.items() if k != "rpy_deg"}, step) @ R.T
     if shape["type"] == "box":
         h = np.asarray(shape["half"], float)
         G = np.stack(np.meshgrid(*[_spread(-x, x, step) for x in h], indexing="ij"), axis=-1).reshape(-1, 3)
@@ -93,8 +111,31 @@ def samples(shape: dict, step: float) -> np.ndarray:
     return np.vstack(parts)
 
 
+def core(shape: dict, step: float) -> np.ndarray:
+    """The points of a shape furthest from its outside, about `step` apart: a box's middle sheet, a cylinder's axis or middle disc, a capsule's axis.
+    Its outside alone reads two parts about one centre as barely touching; with these the deepest point of either inside the other counts."""
+    if (R := _turn(shape)) is not None:
+        return core({k: v for k, v in shape.items() if k != "rpy_deg"}, step) @ R.T
+    line = lambda x: np.linspace(-x, x, 2 * int(np.ceil(x / step)) + 1) if x > 1e-9 else np.zeros(1)       # its centre always among them
+    if shape["type"] == "box":
+        h = np.asarray(shape["half"], float)
+        return np.stack(np.meshgrid(*[line(x - h.min()) for x in h], indexing="ij"), axis=-1).reshape(-1, 3)
+    r, half = radius(shape), float(shape["length"]) / 2
+    if shape["type"] == "capsule" or half >= r:
+        z = line(half if shape["type"] == "capsule" else half - r)
+        return np.column_stack([np.zeros((len(z), 2)), z])
+    out = [np.zeros((1, 3))]
+    for rr in np.arange(r - half, step / 4, -step):
+        a = np.linspace(0, 2 * np.pi, max(6, int(np.ceil(2 * np.pi * rr / step))), endpoint=False)
+        out.append(np.column_stack([rr * np.cos(a), rr * np.sin(a), np.zeros(len(a))]))
+    return np.vstack(out)
+
+
 def sdf(shape: dict, Q) -> tuple:
-    """(signed distance, outward unit gradient) of points Q in the shape's own frame."""
+    """(signed distance, outward unit gradient) of points Q about the shape's own centre, along the body's axes."""
+    if (R := _turn(shape)) is not None:
+        d, g = sdf({k: v for k, v in shape.items() if k != "rpy_deg"}, Q @ R)
+        return d, g @ R.T
     if shape["type"] == "box":
         h = np.asarray(shape["half"], float)
         d = np.abs(Q) - h
@@ -144,6 +185,8 @@ class Body:
     side: int = 0                           # -1: a right-hand master (y < 0) whose image is another body
     image_of: int | None = None             # index of the master of a mirrored body
     estimate: bool = False
+    room: bool = False                      # reserved emptiness: a hand tool may pass through it, a part may not
+    air: bool = False                       # room for a tool: keeps other parts out, may overlap other air, the skin and the ribs
     R0: np.ndarray = dc_field(default_factory=lambda: np.eye(3))      # `slide` and `none`: the attitude it keeps
     R: np.ndarray = dc_field(default_factory=lambda: np.eye(3))
     t: np.ndarray = dc_field(default_factory=lambda: np.zeros(3))

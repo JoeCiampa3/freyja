@@ -1,0 +1,20 @@
+# Memo 148 (body plans brief 3): thorax with what holds its parts. Sizes from memo 143, estimates unless marked known.
+schema: fitout/1
+id: fo.thorax.ribs-mounted-a
+segment: seg.thorax
+status: proposed
+summary: "Ribcage and rigid upper spine as the frame every part is held by, with the two clavicles."
+source: "memo 148; memo 143"
+answers: null
+supports:
+  jnt.shoulder: [sp.shoulder.chest-mounted]
+  jnt.cervicothoracic: [sp.cervicothoracic.rigid, sp.cervicothoracic.ak45-mounted]
+  sys.compute: [sp.compute.carrier-chest]
+  sys.battery: [sp.battery.six-packs-6-0, sp.battery.six-packs-4-2, sp.battery.six-packs-2-4]
+  sys.spine: [sp.spine.belly-4to1, sp.spine.belly-5p65to1, sp.spine.pelvis-4to1, sp.spine.pelvis-5p65to1, sp.spine.split-4to1, sp.spine.split-5p65to1]
+restates: [harness, comms-imu]
+tenants:
+  - {id: harness, name: "Harness", volume_l: 0.309, mass_kg: 0.414, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe)", zone: inside-cage}
+  - {id: comms-imu, name: "Comms hubs and IMU", volume_l: 0.077, mass_kg: 0.066, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe): two hubs and the IMU", zone: inside-cage}
+  - {id: sensors, name: "Sensors: 1 x Reader board for the locked joints' chips, to be made; 9 x Magnet-and-chip encoder on the joint (MagnTek MT6835)", volume_l: 0.0165, mass_kg: 0.031, confidence: estimate, source: "data/sensors/sensor-list.md (memo 139, set R)"}
+  - {id: clavicle, name: "Clavicle tube, sternal pivot to shoulder centre", primitive: {type: cylinder, diameter: 26.72, length: 176.4}, count: 2, mass_kg: 0.14, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe): 26.7 x 176.4 mm; data/shoulder/fall_arc.json (c = 25 mm); mass with its sternal ball", zone: shoulder}

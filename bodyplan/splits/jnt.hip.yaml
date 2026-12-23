@@ -29,3 +29,21 @@ splits:
       seg.thigh:
         - {id: hip-unit-2, name: "Hip unit 2, AKE90-8", primitive: {type: cylinder, diameter: 107.5, length: 43.5}, count: 1, mass_kg: 1.4, confidence: known, source: catalog/actuators/cubemars-ake90-8-kv35.md}
         - {id: rotation-unit, name: "Hip rotation unit on the thigh axis, AKE90-8 (its ratio stage not placed)", primitive: {type: cylinder, diameter: 107.5, length: 43.5}, count: 1, mass_kg: 1.4, confidence: known, source: "record 0010 D3(b) (proposed, PR 103); catalog/actuators/cubemars-ake90-8-kv35.md"}
+  # Memo 148 (body plans brief 3): parts that are held. Sizes from memo 143, estimates unless marked known.
+  - id: sp.hip.ake90-mounted
+    status: proposed
+    summary: "AKE90-8 on every axis with its cable stage, mount and driver board: 3.35:1 in the pelvis, 4.2:1 in the thigh, 3:1 for rotation."
+    source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe); record 0010 (proposed) for the places"
+    hosts:
+      seg.pelvis:
+        - {id: hip1-motor, name: "Hip unit 1, AKE90-8", primitive: {type: cylinder, diameter: 107.5, length: 43.5}, count: 2, mass_kg: 1.4, confidence: known, source: "catalog/actuators/cubemars-ake90-8-kv35.md"}
+        - {id: hip1-mount, name: "Hip unit 1: mounting plate, 30 mm drum, outboard bearing", volume_l: 0.0981, count: 2, mass_kg: 0.26, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe)"}
+        - {id: hip1-board, name: "Hip unit 1 driver board", primitive: {type: box, half: [32, 25.5, 8.75]}, count: 2, mass_kg: 0.14, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe): ODrive Pro with its case and spreader, 64 x 51 x 17.5 mm"}
+        - {id: hip-balls, name: "Room about each hip centre for the joint, its bearings and the 100.5 mm wheel (the half in the pelvis)", volume_l: 0.6343, mass_kg: 0.34, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe): the wheel's rim corner is 53.3 mm from the hip centre"}
+      seg.thigh:
+        - {id: hip2-motor, name: "Hip unit 2, AKE90-8", primitive: {type: cylinder, diameter: 107.5, length: 43.5}, mass_kg: 1.4, confidence: known, source: "catalog/actuators/cubemars-ake90-8-kv35.md"}
+        - {id: hip2-mount, name: "Hip unit 2: mounting plate, 30 mm drum, outboard bearing", volume_l: 0.0955, mass_kg: 0.25, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe)"}
+        - {id: rotation-motor, name: "Hip rotation unit, AKE90-8", primitive: {type: cylinder, diameter: 107.5, length: 43.5}, mass_kg: 1.4, confidence: known, source: "catalog/actuators/cubemars-ake90-8-kv35.md"}
+        - {id: rotation-mount, name: "Rotation unit: mounting plate, 30 mm drum, outboard bearing", volume_l: 0.0959, mass_kg: 0.25, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe)"}
+        - {id: rotation-stage, name: "Rotation wheel 90 mm (3:1) and its bearing pair on the thigh axis", volume_l: 0.2844, mass_kg: 0.54, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe): wheel 90 x 32.1 mm, two 32006 X bearings 55 x 17 mm"}
+        - {id: hip-boards, name: "Driver boards of hip unit 2 and the rotation unit", primitive: {type: box, half: [32, 25.5, 8.75]}, count: 2, mass_kg: 0.14, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe): ODrive Pro with its case and spreader, 64 x 51 x 17.5 mm"}

@@ -119,8 +119,12 @@ def test_g1_the_seed_validates():
 
 
 def test_g2_the_body_plans_and_their_bands(fresh):
-    """Memo 110: 12 trunk plans x 3 shoulder x 2 hip x 2 knee x 2 ankle splits (elbow and neck have one each) = 288."""
-    assert fresh["counts"] == {"plans": 288, "clear": 0, "tight": 88, "over": 200, "blocked": 0}   # memo 115: the spine column (was 24 / 104 / 160 after memo 109c)
+    """Memo 110: 12 trunk plans x 3 shoulder x 2 hip x 2 knee x 2 ankle splits (elbow and neck have one each) = 288. Memo 148 adds the mounted parts:
+    6 spine x 3 battery x 2 neck x 2 ankle x 2 elbow = 144, and 24 that join the bare all-thorax trunk (2 battery x 2 compute x 3 shoulder), whose spine
+    split does not involve the pelvis, to the mounted legs (2 ankle)."""
+    bare = [p for p in fresh["plans"] if p["fitouts"]["seg.thorax"] == p["fitouts"]["seg.pelvis"].replace("pelvis.torque-box-a", "thorax.frame-a")]
+    assert {b: sum(p["band"] == b for p in bare) for b in ("clear", "tight", "over", "blocked")} == {"clear": 0, "tight": 88, "over": 200, "blocked": 0}   # memo 115 (was 24 / 104 / 160 after memo 109c)
+    assert fresh["counts"] == {"plans": 288 + 144 + 24, "clear": 0, "tight": 96, "over": 360, "blocked": 0}
     assert fresh["scope"] == SCOPE
 
 
