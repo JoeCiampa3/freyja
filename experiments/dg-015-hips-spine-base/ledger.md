@@ -24,3 +24,10 @@ Mistakes, stated plainly:
 - `fitlib.check()` (pair gaps over hip poses) was written and not used for a verdict. Gaps inside one drive are not checked anywhere.
 - The pair search in `cases.py` joins only the best 40 layouts of each drive, so "both together" (-22.4) is a weak number; the bound that matters is
   the side drive alone.
+
+## After referee round 1
+
+- 11: screw boxes redrawn clear of their own shaft set. My first drawings overlapped the wheel by about 19 mm and I had noted "gaps inside a drive not checked" without looking. Best forward-back went from -1.4 (wrong) to -1.7, side to -3.2, both at moved shafts.
+- 12: slot scan rerun on the floor rule the claims state. Quoting the other rule's numbers was my mistake.
+- 13: both drives joined with the shafts free (`pairs.py`). I had been reporting each drive alone at places that nearly coincide.
+- 14: a first draft of C21 said smaller joint rooms close neither drive. My own fine search says 35 mm closes the forward-back one. Corrected before the package went out.

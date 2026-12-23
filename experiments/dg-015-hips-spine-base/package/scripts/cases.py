@@ -107,15 +107,35 @@ def side_set(shaft, psi_deg, end, R=67.5, extra=3.0):
     return parts, {"motor_centre": [round(float(v), 1) for v in Mc], "pulley_radius_mm": R, "centre_distance_mm": d}
 
 
-def fe_band(shaft, beta_deg, y0, e, m, R=50.0, motor=(80.0, 48.0), slim=True):
+BAND_T = 3.2                    # mm: the band's thickness on the arc (three 3.18 mm cables side by side)
+SELF_GAP = 1.0                  # mm kept between a drive's own screw, motor and belt and its shaft set [design]
+
+
+def _screw_place(R, at, r_bearing, r_wheel=None):
+    """Where the screw's 40 x 40 box sits against the band's line, which is tangent to the arc at radius R + BAND_T / 2.
+    "radial": outside the arc, its inner face on the band (the carriage clamps the band on that face). With the arc beside the tendon
+    wheel the box is moved 12 mm along the shaft, clear of the wheel's side; with the arc cut into the wheel (r_wheel given) it sits
+    outside the wheel's rim instead. "beside": level with the band's line but past the arc along the shaft, over the bearing, which it
+    must clear. Returns (how far the box centre is outside radius R, how far along the shaft from the arc's middle, the distance from
+    the band's line to the screw's axis: the arm of the moment the carriage's guide has to carry)."""
+    if at == "radial":
+        dr, dy = (20.0 + BAND_T, 12.0) if r_wheel is None else (max(20.0 + BAND_T, r_wheel + SELF_GAP + 20.0 - R), 0.0)
+    else:
+        dr, dy = max(BAND_T / 2, r_bearing + SELF_GAP + 20.0 - R), 30.0
+    return dr, dy, float(np.hypot(dr - BAND_T / 2, dy))
+
+
+def fe_band(shaft, beta_deg, y0, e, m, R=50.0, motor=(80.0, 48.0), at="radial", arc="separate"):
     """The forward-back drive as a screw lying along a tangent of a small arc on the shaft, two bands (or cable sets) from its carriage onto
     the arc, one for each way, and the motor beside the screw on a toothed belt or in line with it. beta: the direction from the shaft to
     the tangent point. e: the end of the screw the motor is at (+1: the forward-bend end). m: where the motor lies ("out": beside the
     screw, away from the shaft; "left", "right": beside it, along the shaft; "inline": on the screw's own axis past that end).
+    at: where the screw sits against the band's line (see _screw_place).
     The two bands leave the same tangent point in opposite directions and wrap opposite ways, so they share one groove width (18 mm for
-    three 3.18 mm cables). slim: the tendon sectors and the drive arc on one 34 mm wheel between two needle bearings of 38 x 20
-    (NKI 25/20 size; its rating is not in the project's sources); otherwise memo 148's stack (30 mm disc, 62 x 17 bearings) with the arc
-    beside it."""
+    three 3.18 mm cables). The shaft set, along the shaft, arc "separate": a needle bearing of 38 x 20 (NKI 25/20 size; its rating is not
+    in the project's sources), the tendon wheel (94.8 across, 34 wide), the drive arc (18 wide) and the second bearing, 100 mm in all
+    [design]. arc "shared": the arc cut into the tendon wheel's own width, 80 mm in all; whether the band and the tendon sectors can
+    share that wheel is not drawn, so this set is a lower bound on size, not a design."""
     S = np.array(shaft, float) + y0 * Y
     ux, uz = np.array([1.0, 0, 0]), np.array([0, 0, 1.0])
     b = np.radians(beta_deg)
@@ -124,17 +144,18 @@ def fe_band(shaft, beta_deg, y0, e, m, R=50.0, motor=(80.0, 48.0), slim=True):
     stroke = np.radians(FE_STROKE) * R
     L = stroke + 70.0                                                  # carriage 40 and a bearing block at each end [design]
     half = (FE_STROKE + 2 * PAST) / 2 + FE_STROKE / 2
-    if slim:
-        yb = 8.0
+    if arc == "separate":
+        ya = 26.0                                                      # the arc's middle along the shaft: wheel to 17, arc 17 to 35
+        parts = [cyl("fe.shaft", S + 9 * Y, Y, 25, 100), cyl("fe.wheel", S, Y, 94.8, 34),
+                 cyl("fe.bearing-a", S - 29 * Y, Y, 38, 20), cyl("fe.bearing-b", S + 47 * Y, Y, 38, 20)]
+        dr, dy, arm = _screw_place(R, at, 19.0)
+    else:
+        ya = 8.0                                                       # the arc inside the wheel's width, at its +y side
         parts = [cyl("fe.shaft", S, Y, 25, 80), cyl("fe.wheel", S, Y, 94.8, 34),
                  cyl("fe.bearing-a", S - 29 * Y, Y, 38, 20), cyl("fe.bearing-b", S + 29 * Y, Y, 38, 20)]
-        parts += fan("fe", S + yb * Y, Y, ux, uz, beta_deg, half, R, 18.0, n=6)
-    else:
-        yb = 16.0
-        parts = [cyl("fe.shaft", S, Y, 25, 105), cyl("fe.tendon-disc", S - 17 * Y, Y, 94.8, 30),
-                 cyl("fe.bearing-a", S - 42.5 * Y, Y, 62, 17), cyl("fe.bearing-b", S + 42.5 * Y, Y, 62, 17)]
-        parts += fan("fe", S + yb * Y, Y, ux, uz, beta_deg, half, R, 32.0, n=6)
-    mid = S + yb * Y + R * nvec + t * np.radians((49.3 - 17.1) / 2) * R + 4.0 * nvec
+        dr, dy, arm = _screw_place(R, at, 19.0, r_wheel=47.4)
+    parts += fan("fe", S + ya * Y, Y, ux, uz, beta_deg, half, R, 18.0, n=6)
+    mid = S + (ya + dy) * Y + (R + dr) * nvec + t * np.radians((49.3 - 17.1) / 2) * R
     scr = box("fe.screw", "pelvis", mid, Y, t, (L / 2, 20.0, 20.0))
     scr.mirror = False
     parts.append(scr)
@@ -148,10 +169,11 @@ def fe_band(shaft, beta_deg, y0, e, m, R=50.0, motor=(80.0, 48.0), slim=True):
         belt.mirror = False
         parts += [belt, cyl("fe.motor", mc, t, motor[0], motor[1])]
     return parts, {"arc_radius_mm": R, "screw_stroke_mm": round(float(stroke), 1), "screw_unit_length_mm": round(float(L), 1),
-                   "motor_centre": [round(float(v), 1) for v in mc], "motor_where": m, "motor_end": int(e), "slim_shaft_set": bool(slim)}
+                   "motor_centre": [round(float(v), 1) for v in mc], "motor_where": m, "motor_end": int(e), "screw_at": at,
+                   "arc": arc, "band_line_to_screw_axis_mm": round(arm, 1)}
 
 
-def side_band(shaft, psi_deg, end, e, m, R=45.0, motor=(80.0, 30.0)):
+def side_band(shaft, psi_deg, end, e, m, R=45.0, motor=(80.0, 30.0), at="radial"):
     """The side drive the same way: a tangent screw across the shaft, in the plane of an arc at one end of the shaft."""
     S = np.array(shaft, float)
     ax = SIDE_AXIS
@@ -163,39 +185,79 @@ def side_band(shaft, psi_deg, end, e, m, R=45.0, motor=(80.0, 30.0)):
     t = np.cross(ax, nvec)
     stroke = np.radians(SIDE_STROKE) * R
     L = stroke + 70.0
-    s0 = 34.0 * end
-    mid = S + s0 * ax + R * nvec
+    s0 = 37.0 * end                                                    # disc to 10, bearing 11.5 to 26.5, arc 28 to 46
+    dr, dy, arm = _screw_place(R, at, 26.0 if at == "radial" else 12.5)
+    mid = S + (s0 + dy * end) * ax + (R + dr) * nvec
     half = (SIDE_STROKE + 2 * PAST) / 2 + SIDE_STROKE / 2
     parts = [cyl("side.shaft", S, ax, 25, 110), cyl("side.tendon-disc", S, ax, 70.7, 20),
              cyl("side.bearing-a", S - 19 * ax, ax, 52, 15), cyl("side.bearing-b", S + 19 * ax, ax, 52, 15)]
     parts += fan("side", S + s0 * ax, ax, u, v, psi_deg, half, R, 18.0, n=6)
-    scr = box("side.screw", "pelvis", mid + 4.0 * nvec, ax, t, (L / 2, 20.0, 20.0))
+    scr = box("side.screw", "pelvis", mid, ax, t, (L / 2, 20.0, 20.0))
     scr.mirror = False
     parts.append(scr)
     if m == "inline":
-        mc = mid + 4.0 * nvec + e * t * (L / 2 + 8.0 + motor[1] / 2)
+        mc = mid + e * t * (L / 2 + 8.0 + motor[1] / 2)
         parts.append(cyl("side.motor", mc, t, motor[0], motor[1]))
     else:
         off = {"out": nvec, "fore": ax, "aft": -ax}[m] * (motor[0] / 2 + 20.0 + f.CLEAR)
-        mc = mid + 4.0 * nvec + e * t * (L / 2 - motor[1] / 2) + off
-        belt = box("side.belt", "pelvis", mid + 4.0 * nvec + e * t * (L / 2 + 6.0) + off / 2, t, off, (np.linalg.norm(off) / 2 + 20.0, 20.0, 6.0))
+        mc = mid + e * t * (L / 2 - motor[1] / 2) + off
+        belt = box("side.belt", "pelvis", mid + e * t * (L / 2 + 6.0) + off / 2, t, off, (np.linalg.norm(off) / 2 + 20.0, 20.0, 6.0))
         belt.mirror = False
         parts += [belt, cyl("side.motor", mc, t, motor[0], motor[1])]
     return parts, {"arc_radius_mm": R, "screw_stroke_mm": round(float(stroke), 1), "screw_unit_length_mm": round(float(L), 1),
-                   "motor_centre": [round(float(v), 1) for v in mc], "motor_where": m, "motor_end": int(e), "arc_end": "front" if end > 0 else "rear"}
+                   "motor_centre": [round(float(v), 1) for v in mc], "motor_where": m, "motor_end": int(e), "arc_end": "front" if end > 0 else "rear",
+                   "screw_at": at, "band_line_to_screw_axis_mm": round(arm, 1)}
 
 
-def solve_band(F, pose, r_ball, floor_mode, fe_motor=(80.0, 48.0), side_motor=(80.0, 30.0), fe_R=50.0, side_R=45.0, slim=True):
+def self_gap(parts):
+    """The smallest gap between a drive's own screw, motor and belt and its shaft, wheel and bearings (the arc's own swept wedges are left
+    out: the band runs on them and on the carriage's face). A layout counts only when this is SELF_GAP or more."""
+    mov = [p for p in parts if p.name.split(".")[1] in ("screw", "motor", "belt")]
+    fix = [p for p in parts if p.name.split(".")[1] in ("shaft", "wheel", "tendon-disc", "bearing-a", "bearing-b")]
+    g = np.inf
+    for a in mov:
+        sa = surf(a)
+        for b_ in fix:
+            g = min(g, float(b_.sdf(sa).min()), float(a.sdf(surf(b_)).min()))
+    return g
+
+
+def best_band(kind, shaft, F, r_ball, floor_mode, Rs, ms, step=15, y0s=(0,), motor=None, ats=("radial", "beside"), arc="separate"):
+    """The best layout of one tangent-screw drive alone in the room: (slack, binding part and rule, the layout's settings, parts), over
+    the tangent point's direction, the motor's end and place, the arc radius and the screw's place. Layouts whose own parts touch
+    are left out."""
+    best = (-np.inf, ("", ""), None, None)
+    if kind == "fe":
+        grid = itertools.product(Rs, ats, ms, range(0, 360, step), y0s, (1, -1))
+    else:
+        grid = itertools.product(Rs, ats, ms, range(0, 360, step), (1, -1), (1, -1))
+    for R, at, m, ang, q, e in grid:
+        if kind == "fe":
+            parts, info = fe_band(shaft, ang, q, e, m, R=R, at=at, arc=arc, **({"motor": motor} if motor else {}))
+            info = dict(beta_deg=ang, y0_mm=q, **info)
+        else:
+            parts, info = side_band(shaft, ang, q, e, m, R=R, at=at, **({"motor": motor} if motor else {}))
+            info = dict(psi_deg=ang, end=q, **info)
+        mm = room(parts, F, r_ball, floor_mode, bound=best[0])
+        if mm[0] > best[0] and self_gap(parts) >= SELF_GAP:
+            best = (mm[0], mm[1:], info, parts)
+    return best
+
+
+def solve_band(F, pose, r_ball, floor_mode, fe_motor=(80.0, 48.0), side_motor=(80.0, 30.0), fe_R=50.0, side_R=45.0):
+    """Both tangent-screw drives at one shaft pose: each alone, then together (the 40 best layouts of each joined, a weak search)."""
     fe_shaft, side_shaft = POSES[pose]
     fes, sds = [], []
-    for be, y0, e, m in itertools.product(range(0, 360, 15), (-8, 0, 8), (1, -1), ("out", "left", "right", "inline")):
-        parts, info = fe_band(fe_shaft, be, y0, e, m, R=fe_R, motor=fe_motor, slim=slim)
+    for at, be, y0, e, m in itertools.product(("radial", "beside"), range(0, 360, 15), (-8, 0, 8), (1, -1), ("out", "left", "right", "inline")):
+        parts, info = fe_band(fe_shaft, be, y0, e, m, R=fe_R, motor=fe_motor, at=at)
         mm = room(parts, F, r_ball, floor_mode)
-        fes.append((mm[0], dict(beta_deg=be, y0_mm=y0, **info), parts, mm))
-    for psi, end, e, m in itertools.product(range(0, 360, 15), (1, -1), (1, -1), ("out", "fore", "aft", "inline")):
-        parts, info = side_band(side_shaft, psi, end, e, m, R=side_R, motor=side_motor)
+        if mm[0] > -40 and self_gap(parts) >= SELF_GAP:
+            fes.append((mm[0], dict(beta_deg=be, y0_mm=y0, **info), parts, mm))
+    for at, psi, end, e, m in itertools.product(("radial", "beside"), range(0, 360, 15), (1, -1), (1, -1), ("out", "fore", "aft", "inline")):
+        parts, info = side_band(side_shaft, psi, end, e, m, R=side_R, motor=side_motor, at=at)
         mm = room(parts, F, r_ball, floor_mode)
-        sds.append((mm[0], dict(psi_deg=psi, **info), parts, mm))
+        if mm[0] > -40 and self_gap(parts) >= SELF_GAP:
+            sds.append((mm[0], dict(psi_deg=psi, **info), parts, mm))
     fes.sort(key=lambda q: -q[0])
     sds.sort(key=lambda q: -q[0])
     out = {"fe_alone": {"slack_mm": round(fes[0][0], 1), "binds": list(fes[0][3][1:]), **fes[0][1]},
@@ -215,14 +277,17 @@ def solve_band(F, pose, r_ball, floor_mode, fe_motor=(80.0, 48.0), side_motor=(8
     return out, a[2] + b[2]
 
 
-def room(parts, F, r_ball, floor_mode):
-    """(the smallest margin of the parts in the room, the part and the rule that bind)."""
+def room(parts, F, r_ball, floor_mode, bound=-np.inf):
+    """(the smallest margin of the parts in the room, the part and the rule that bind). bound: a search's best so far; the count stops
+    as soon as the margin is at or under it (the value returned is then only known to be no better than the bound)."""
     worst = (np.inf, "", "")
-    for p in parts:
+    for p in sorted(parts, key=lambda q: 0 if q.name.endswith(("motor", "screw", "belt")) else 1):
         S = surf(p)
         for rule, v in (("room", rf.sample(F, S).min()), ("hip joint room", rf.ball(S, r_ball).min()), ("floor", rf.floor(S, floor_mode).min())):
             if v < worst[0]:
                 worst = (float(v), p.name, rule)
+        if worst[0] <= bound:
+            return worst
     return worst
 
 
@@ -323,15 +388,14 @@ def main() -> int:
             draw(parts, w, kw["r_ball"], PKG / f"figures/case-{i}.png", f"{name}: slack {res['both']['slack_mm']:+.1f} mm")
     doc["band"] = {}
     bands = {
-        "tangent screws, slim shaft set, RO60 lite motors (two on forward-back, one on side), 53.3 mm joint rooms": dict(r_ball=53.3),
+        "tangent screws, RO60 lite motors (two on forward-back, one on side), 53.3 mm joint rooms": dict(r_ball=53.3),
         "the same, 45 mm joint rooms": dict(r_ball=45.0),
         "the same, 35 mm joint rooms": dict(r_ball=35.0),
         "the same, no joint rooms": dict(r_ball=0.0),
         "the same, 53.3 mm, no floor under the pelvis but the skin": dict(r_ball=53.3, floor_mode="none"),
         "the same, 53.3 mm, hip plane as the floor everywhere": dict(r_ball=53.3, floor_mode="plane"),
-        "the same, 53.3 mm, memo 148's shaft set (wide)": dict(r_ball=53.3, slim=False),
         "the same, 53.3 mm, memo 148's lower shaft pose": dict(r_ball=53.3, pose="low (memo 148, bearings 30 apart)"),
-        "tangent screws, slim shaft set, one RI85 on each, 53.3 mm": dict(r_ball=53.3, fe_motor=(91.0, 56.0), side_motor=(91.0, 56.0)),
+        "tangent screws, one RI85 on each, 53.3 mm": dict(r_ball=53.3, fe_motor=(91.0, 56.0), side_motor=(91.0, 56.0)),
     }
     from multiprocessing import Pool
     jobs = [(name, {**dict(pose=base["pose"], r_ball=53.3, floor_mode="perineum"), **ch}) for name, ch in bands.items()]
@@ -343,8 +407,8 @@ def main() -> int:
         if i in (0, 1, 2):
             fe_shaft, side_shaft = POSES[kw["pose"]]
             a, b = res["both"]["fe"], res["both"]["side"]
-            parts = fe_band(fe_shaft, a["beta_deg"], a["y0_mm"], a["motor_end"], a["motor_where"], R=a["arc_radius_mm"], motor=kw.get("fe_motor", (80.0, 48.0)), slim=kw.get("slim", True))[0] + \
-                side_band(side_shaft, b["psi_deg"], 1 if b["arc_end"] == "front" else -1, b["motor_end"], b["motor_where"], R=b["arc_radius_mm"], motor=kw.get("side_motor", (80.0, 30.0)))[0]
+            parts = fe_band(fe_shaft, a["beta_deg"], a["y0_mm"], a["motor_end"], a["motor_where"], R=a["arc_radius_mm"], motor=kw.get("fe_motor", (80.0, 48.0)), at=a["screw_at"])[0] + \
+                side_band(side_shaft, b["psi_deg"], 1 if b["arc_end"] == "front" else -1, b["motor_end"], b["motor_where"], R=b["arc_radius_mm"], motor=kw.get("side_motor", (80.0, 30.0)), at=b["screw_at"])[0]
             draw(parts, w, kw["r_ball"], PKG / f"figures/band-{i}.png", f"{name}: slack {res['both']['slack_mm']:+.1f} mm")
     (PKG / "data/cases.json").write_text(json.dumps(doc, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
     return 0

@@ -387,7 +387,7 @@ def picture(c: Concept, w: World, out: Path, title: str = "", colours: dict | No
         ax.set_ylim(*zlim)
         ax.set_title(vname, fontsize=11)
         ax.set_xlabel("mm, her right is on the left of the picture" if hax == 1 else "mm, front to the right")
-    fig.suptitle(title or c.name, fontsize=13)
+    fig.suptitle(title or c.name, fontsize=10.5)
     fig.tight_layout()
     out.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out)

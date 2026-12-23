@@ -13,12 +13,15 @@ profile, the rated torque held against it the whole way and the motor doing the 
 A tangent screw: carriage force = torque / arc radius, the same at every angle; motor turns per shaft radian = arc radius x 2 pi / lead x
 the belt's ratio. Efficiencies [design]: screw 0.90, toothed belt 0.95, cable stage 0.95 (memo 137 C20).
 Screw: Steinmeyer 1416, 16 mm, 4 mm lead, Ca 8900 N, C0a 11400 N (dg-002-knee package/sources.md, read there through a fetch summary).
+No screw of a finer lead has a rating in the project's sources: for leads of 2.5 and 2 mm the rows give the load rows and the ratings such
+a screw would need, not a life.
 
 Run from the repo root: python experiments/dg-015-hips-spine-base/package/scripts/spineloads.py
 Writes package/data/spine_drives.json.
 """
 from __future__ import annotations
 
+import itertools
 import json
 import sys
 from pathlib import Path
@@ -63,16 +66,25 @@ def score(unit, k, G, eta, ax):
     return {a: round(float(b), 3) for a, b in out.items()}
 
 
-def tangent(ax, R_mm, belt):
-    G = R_mm / SCREW["lead_mm"] * 2 * np.pi * belt
+def tangent(ax, R_mm, belt, lead=None):
+    """A tangent screw's gearing and what it asks of the screw. Life is counted only for the 4 mm lead, the one screw with a sourced
+    rating; for any lead the dynamic rating a year of bends needs is given (L10 = (Ca / F)^3 x 1e6 turns at the everyday force)."""
+    lead = SCREW["lead_mm"] if lead is None else lead
+    G = R_mm / lead * 2 * np.pi * belt
     F = ax["rated"] / (R_mm * 1e-3)
     stroke = np.radians(ax["stroke_deg"]) * R_mm
     fm = ax["everyday"] / (R_mm * 1e-3)
-    revs = (SCREW["Ca_N"] / fm) ** 3 * 1e6
-    return G, {"carriage_force_rated_n": round(F), "screw_static_share": round(F / SCREW["C0a_N"], 3), "stroke_mm": round(float(stroke), 1),
-               "screw_life_bends": int(revs / (2 * stroke / SCREW["lead_mm"])), "screw_life_years_at_200_a_day": round(revs / (2 * stroke / SCREW["lead_mm"]) / BENDS_YEAR, 1),
-               "band_as_three_3.18_cables_share": round(2 * F / (3 * CABLE_BREAK_N), 3), "cable_D_over_d": round(2 * R_mm / 3.18, 1),
-               "shaft_bearing_load_n": {"pull opposing the tendons": round(abs(ax["tendon_pull_n"] - F)), "pull adding to them": round(ax["tendon_pull_n"] + F)}}
+    turns_a_year = BENDS_YEAR * 2 * stroke / lead
+    out = {"lead_mm": lead, "carriage_force_rated_n": round(F), "stroke_mm": round(float(stroke), 1),
+           "screw_dynamic_rating_needed_for_one_year_n": round(float(fm * (turns_a_year / 1e6) ** (1 / 3))),
+           "screw_static_rating_needed_n": round(F),
+           "band_as_three_3.18_cables_share": round(2 * F / (3 * CABLE_BREAK_N), 3), "cable_D_over_d": round(2 * R_mm / 3.18, 1),
+           "shaft_bearing_load_n": {"pull opposing the tendons": round(abs(ax["tendon_pull_n"] - F)), "pull adding to them": round(ax["tendon_pull_n"] + F)}}
+    if lead == SCREW["lead_mm"]:
+        revs = (SCREW["Ca_N"] / fm) ** 3 * 1e6
+        out.update({"screw_static_share": round(F / SCREW["C0a_N"], 3), "screw_life_bends": int(revs / (2 * stroke / lead)),
+                    "screw_life_years_at_200_a_day": round(revs / (2 * stroke / lead) / BENDS_YEAR, 1)})
+    return G, out
 
 
 def main() -> int:
@@ -96,11 +108,19 @@ def main() -> int:
                 G, extra = tangent(ax, R, belt)
                 key = f"{label}: tangent screw on a {R:g} mm arc, {k} x {kit}, belt {belt:g}:1"
                 d[key] = {**score(kits[kit], k, G, ETA_SCREW * ETA_BELT, ax), "motor_turns_per_shaft_radian": round(float(G), 1), **extra}
+        # the motor in line with the screw (no belt), by arc and lead: the form the fit search likes best
+        for label, ax, Rs, cases in (("forward-back", fe, (36.0, 40.0, 50.0), (("RO60 lite", 2), ("RI85", 1))),
+                                     ("side", sd, (30.0, 35.0, 45.0), (("RO60 lite", 1), ("RO60 lite", 2)))):
+            for R, lead, (kit, k) in itertools.product(Rs, (4.0, 2.5, 2.0), cases):
+                G, extra = tangent(ax, R, 1.0, lead)
+                key = f"{label}: tangent screw on a {R:g} mm arc, {k} x {kit}, in line, lead {lead:g} mm"
+                d[key] = {**score(kits[kit], k, G, ETA_SCREW, ax), "motor_turns_per_shaft_radian": round(float(G), 1), **extra}
     (PKG / "data/spine_drives.json").write_text(json.dumps(doc, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
     for v, d in doc["drives"].items():
         for k, r in d.items():
             print(f"{v:7s} {k:66s} u {r['u']:6.3f}  rep {r['rated_against_T_rep_in_the_speed_boundary']:6.3f} hold {r['hold_against_T_cont']:6.3f} rpm {r['motor_rpm_peak']:6.0f}"
-                  + (f"  F {r['carriage_force_rated_n']} N, screw {r['screw_static_share']}, life {r['screw_life_years_at_200_a_day']} y, band {r['band_as_three_3.18_cables_share']}" if "carriage_force_rated_n" in r else ""))
+                  + (f"  F {r['carriage_force_rated_n']} N, Ca for a year {r['screw_dynamic_rating_needed_for_one_year_n']} N"
+                     + (f", life {r['screw_life_years_at_200_a_day']} y" if "screw_life_years_at_200_a_day" in r else "") if "carriage_force_rated_n" in r else ""))
     return 0
 
 
