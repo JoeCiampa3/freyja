@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import json
 import sys
+import tempfile
 from pathlib import Path
 
 import numpy as np
@@ -33,7 +34,7 @@ CAGE = "data/skeleton/cage_wall.json"
 RESERVED = "data/envelope/reserved/thorax.yaml"
 U1 = ("data/shoulder/axis_search.json", ("basins", 1, "u1"))
 SHELL_T = 5.0           # frozen: decisions/0007 D4
-CACHE_DIR = "/tmp/dg016"   # a scratch copy of the sampled fields (rebuilt when absent; never tracked)
+CACHE_DIR = str(Path(tempfile.gettempdir()) / "dg016")   # a scratch copy of the sampled fields (rebuilt when absent; never tracked)
 RIB_GAP = 2.0           # [design] clearance of any part to the ribcage wall's outer face; stated, not tuned
 
 
