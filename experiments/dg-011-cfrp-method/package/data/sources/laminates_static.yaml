@@ -1,0 +1,3369 @@
+# value_si units: strengths MPa, moduli GPa, lengths mm, percentages as fractions, counts and ratios unchanged.
+# In ncamp-im7-8552-sar the CVs of Tables 3-1/3-2 are modified CVs; use the raw CVs from ncamp-im7-8552-mpdr for scatter.
+schema: cfrp-source-extract/1
+reader: laminates_static
+sources:
+- key: ncamp-im7-8552-sar
+  title: Hexcel 8552 IM7 Unidirectional Prepreg Qualification Statistical Analysis Report
+  report: NCP-RP-2009-028 Rev B
+  year: 2019
+  url: https://wichita.edu/industry_and_defense/NIAR/Documents/NCP-RP-2009-028-Rev-B-HEXCEL-8552-IM7-Uni-SAR-4-16-2019.pdf
+  access: fetch-summary
+  notes: unidirectional prepreg, autoclave cure (see ncamp-8552-nps). CVs in its summary Tables 3-1/3-2 are MODIFIED CVs. Text cut at 120000 characters,
+    after Table 5-8. Title paraphrased from the file name, not read as printed
+- key: ncamp-im7-8552-mpdr
+  title: Hexcel 8552 IM7 Unidirectional Prepreg Material Property Data Report
+  report: CAM-RP-2009-015 (number from the task brief, not read in the document)
+  year: null
+  url: https://www.wichita.edu/industry_and_defense/NIAR/Research/hexcel-8552/IM7-Unitape-2.pdf
+  access: fetch-summary
+  notes: 'unidirectional prepreg, NPS 81228 ''M'' cure cycle, normalized to CPT 0.0072 in. Section 1.5.8: void content about 0 % except one panel near 4
+    %. Year not read. Title paraphrased'
+- key: ncamp-8552-nps
+  title: 8552 NCAMP Process Specification
+  report: NPS 81228
+  year: null
+  url: https://wichita.edu/industry_and_defense/NIAR/Research/hexcel-8552/8552-NCAMP-Process-Specification.pdf
+  access: fetch-summary
+  notes: 'baseline ''M'' cycle: AUTOCLAVE, 85-100 psig, vacuum at least 22 inHg vented at 20 +/-10 psig, 355 +/-10 F for 120 (+60/-0) min. Year not read'
+- key: ncamp-im7-mtm451-mpdr
+  title: MTM45-1 IM7 Unidirectional Material Property Data Report (ACG, now Cytec/Solvay)
+  report: CAM-RP-2008-007 Rev C
+  year: 2024
+  url: https://wichita.edu/industry_and_defense/NIAR/Research/cytec-mtm45-1/ACG-IM7-Uni-CAM-RP-2008-007-Rev-C-2.12.2024-MPDR-FINAL.pdf
+  access: fetch-summary
+  notes: unidirectional prepreg, 'MH' cycle, vacuum-bag-only oven cure (see ncamp-mtm451-nps), normalized to CPT 0.0055 in. Title paraphrased
+- key: ncamp-im7-mtm451-sar
+  title: MTM45-1 IM7 Unidirectional Qualification Statistical Analysis Report
+  report: NCP-RP-2008-006 Rev B
+  year: 2024
+  url: https://wichita.edu/industry_and_defense/NIAR/Research/cytec-mtm45-1/MTM45-1-IM7-UNI-NCP-RP-2008-006-Rev-B-1.26.2024-SAR-FINAL.pdf
+  access: fetch-summary
+  notes: same tests as ncamp-im7-mtm451-mpdr. Text cut at Table 5-7. Title paraphrased
+- key: ncamp-mtm451-nps
+  title: NCAMP Process Specification, MTM45-1
+  report: NPS 81451 Rev D
+  year: 2022
+  url: https://www.wichita.edu/industry_and_defense/NIAR/Research/cytec-mtm45-1/NPS-81451-Rev-D-September-23-2022.pdf
+  access: fetch-summary
+  notes: 'baseline ''MH'' cycle: forced-air OVEN, VACUUM BAG ONLY (at least 28 inHg throughout), 175-190 F for 3-5 h, 250 +/-10 F for 3-5 h, freestanding
+    postcure 350 +/-10 F for 1-2 h. The reports cite ACGP 1001-02 Rev E with NPS 81451 as the NCAMP equivalent'
+- key: nasa-thinply-im7-8552
+  title: Characterization of IM7/8552 Thin-ply and Hybrid Thin-ply Composites
+  report: NTRS 20200002400 (Lovejoy, Scotti, Miller, Heimann, Miller)
+  year: null
+  url: https://ntrs.nasa.gov/api/citations/20200002400/downloads/20200002400.pdf
+  access: fetch-summary
+  notes: tabulates NCAMP reference values beside its own thin-ply tests; all RTD. Year not printed in the text read
+- key: faa-ar-95-109
+  title: Comparative Evaluation of Failure Analysis Methods for Composite Laminates
+  report: DOT/FAA/AR-95/109 (Sun, Quinn, Tao, Oplinger)
+  year: 1996
+  url: https://corpora.tika.apache.org/base/docs/govdocs1/279/279825.pdf
+  access: fetch-summary
+  notes: AS4/3501-6 lamina sets. NOT the World-Wide Failure Exercise set
+entries:
+- id: ncamp-im7-8552-sar.F1tu-LT.rtd.mean
+  source: ncamp-im7-8552-sar
+  quantity: 0 deg tension strength F1tu, direct LT specimens
+  layup: '[0]6'
+  condition: RTD (70 F dry)
+  statistic: mean
+  value: 362.69
+  unit: ksi
+  value_si: 2500.66
+  where: Table 3-1
+  confirmed_twice: true
+  note: normalized
+- id: ncamp-im7-8552-sar.F1tu-UNT0.rtd.mean
+  source: ncamp-im7-8552-sar
+  quantity: 0 deg tension strength F1tu backed out of UNT0 cross-ply
+  layup: lamina, from [0/90]2S
+  condition: RTD (70 F dry)
+  statistic: mean
+  value: 324.62
+  unit: ksi
+  value_si: 2238.18
+  where: Table 3-1
+  confirmed_twice: true
+  note: normalized; conflicts with LT 362.69 by method, both published
+- id: ncamp-im7-8552-sar.F2tu.rtd.mean
+  source: ncamp-im7-8552-sar
+  quantity: 90 deg tension strength F2tu
+  layup: '[90]11'
+  condition: RTD (70 F dry)
+  statistic: mean
+  value: 9.29
+  unit: ksi
+  value_si: 64.0523
+  where: Table 3-1
+  confirmed_twice: true
+  note: as measured
+- id: ncamp-im7-8552-sar.F1cu.rtd.mean
+  source: ncamp-im7-8552-sar
+  quantity: 0 deg compression strength F1cu backed out of UNC0 cross-ply
+  layup: lamina, from UNC0
+  condition: RTD (70 F dry)
+  statistic: mean
+  value: 248.94
+  unit: ksi
+  value_si: 1716.38
+  where: Table 3-1
+  confirmed_twice: true
+  note: normalized; no direct 0 deg compression strength exists
+- id: ncamp-im7-8552-sar.F2cu.rtd.mean
+  source: ncamp-im7-8552-sar
+  quantity: 90 deg compression strength F2cu
+  layup: '[90]14'
+  condition: RTD (70 F dry)
+  statistic: mean
+  value: 41.44
+  unit: ksi
+  value_si: 285.719
+  where: Table 3-1
+  confirmed_twice: true
+  note: as measured
+- id: ncamp-im7-8552-sar.IPS02.rtd.mean
+  source: ncamp-im7-8552-sar
+  quantity: in-plane shear strength, 0.2 % offset
+  layup: '[45/-45]3S'
+  condition: RTD (70 F dry)
+  statistic: mean
+  value: 7.76
+  unit: ksi
+  value_si: 53.5033
+  where: Table 3-1
+  confirmed_twice: true
+  note: as measured
+- id: ncamp-im7-8552-sar.IPS5.rtd.mean
+  source: ncamp-im7-8552-sar
+  quantity: in-plane shear strength at 5 % strain
+  layup: '[45/-45]3S'
+  condition: RTD (70 F dry)
+  statistic: mean
+  value: 13.22
+  unit: ksi
+  value_si: 91.1487
+  where: Table 3-1
+  confirmed_twice: true
+  note: as measured; one fetch labelled this SAR column 'max shear', the data report labels it 5 % strain
+- id: ncamp-im7-8552-sar.SBS.rtd.mean
+  source: ncamp-im7-8552-sar
+  quantity: short beam strength
+  layup: '[0]34'
+  condition: RTD (70 F dry)
+  statistic: mean
+  value: 17.13
+  unit: ksi
+  value_si: 118.107
+  where: Table 3-1
+  confirmed_twice: true
+  note: as measured; apparent value, not a design shear allowable
+- id: ncamp-im7-8552-sar.F1tu-LT.rtd.b-basis
+  source: ncamp-im7-8552-sar
+  quantity: F1tu, LT specimens
+  layup: '[0]6'
+  condition: RTD (70 F dry)
+  statistic: B-basis
+  value: 323.09
+  unit: ksi
+  value_si: 2227.63
+  where: Table 3-1
+  confirmed_twice: false
+  note: NCAMP recommended; computed with modified CV where applicable. Table text partly misaligned in extraction
+- id: ncamp-im7-8552-sar.F1tu-UNT0.rtd.b-basis
+  source: ncamp-im7-8552-sar
+  quantity: F1tu from UNT0
+  layup: lamina, from [0/90]2S
+  condition: RTD (70 F dry)
+  statistic: B-basis
+  value: 289.28
+  unit: ksi
+  value_si: 1994.52
+  where: Table 3-1
+  confirmed_twice: false
+  note: NCAMP recommended; computed with modified CV where applicable. Table text partly misaligned in extraction
+- id: ncamp-im7-8552-sar.F2tu.rtd.b-basis
+  source: ncamp-im7-8552-sar
+  quantity: F2tu
+  layup: '[90]11'
+  condition: RTD (70 F dry)
+  statistic: B-basis
+  value: 7.59
+  unit: ksi
+  value_si: 52.3312
+  where: Table 3-1
+  confirmed_twice: false
+  note: NCAMP recommended; computed with modified CV where applicable. Table text partly misaligned in extraction
+- id: ncamp-im7-8552-sar.F2cu.rtd.b-basis
+  source: ncamp-im7-8552-sar
+  quantity: F2cu
+  layup: '[90]14'
+  condition: RTD (70 F dry)
+  statistic: B-basis
+  value: 36.45
+  unit: ksi
+  value_si: 251.314
+  where: Table 3-1
+  confirmed_twice: false
+  note: NCAMP recommended; computed with modified CV where applicable. Table text partly misaligned in extraction
+- id: ncamp-im7-8552-sar.SBS.rtd.b-basis
+  source: ncamp-im7-8552-sar
+  quantity: short beam strength
+  layup: '[0]34'
+  condition: RTD (70 F dry)
+  statistic: B-basis
+  value: 15.1
+  unit: ksi
+  value_si: 104.111
+  where: Table 3-1
+  confirmed_twice: false
+  note: NCAMP recommended; computed with modified CV where applicable. Table text partly misaligned in extraction
+- id: ncamp-im7-8552-sar.IPS02.rtd.b-basis
+  source: ncamp-im7-8552-sar
+  quantity: in-plane shear, 0.2 % offset
+  layup: '[45/-45]3S'
+  condition: RTD (70 F dry)
+  statistic: B-basis
+  value: 6.87
+  unit: ksi
+  value_si: 47.367
+  where: Table 3-1
+  confirmed_twice: false
+  note: NCAMP recommended; computed with modified CV where applicable. Table text partly misaligned in extraction
+- id: ncamp-im7-8552-sar.F1tu-LT.rtd.mod-cv
+  source: ncamp-im7-8552-sar
+  quantity: F1tu, LT specimens
+  layup: lamina
+  condition: RTD (70 F dry)
+  statistic: CV
+  value: 6.21
+  unit: '%'
+  value_si: 0.0621
+  where: Table 3-1
+  confirmed_twice: false
+  note: 'modified CV (CMH-17: 4 % + CV/2, floor 6 %), not the measured scatter; use the raw CV entry for scatter'
+- id: ncamp-im7-8552-sar.F1tu-UNT0.rtd.mod-cv
+  source: ncamp-im7-8552-sar
+  quantity: F1tu from UNT0
+  layup: lamina
+  condition: RTD (70 F dry)
+  statistic: CV
+  value: 6.71
+  unit: '%'
+  value_si: 0.0671
+  where: Table 3-1
+  confirmed_twice: false
+  note: 'modified CV (CMH-17: 4 % + CV/2, floor 6 %), not the measured scatter; use the raw CV entry for scatter'
+- id: ncamp-im7-8552-sar.F1cu.rtd.mod-cv
+  source: ncamp-im7-8552-sar
+  quantity: F1cu from UNC0
+  layup: lamina
+  condition: RTD (70 F dry)
+  statistic: CV
+  value: 6.96
+  unit: '%'
+  value_si: 0.0696
+  where: Table 3-1
+  confirmed_twice: false
+  note: 'modified CV (CMH-17: 4 % + CV/2, floor 6 %), not the measured scatter; use the raw CV entry for scatter'
+- id: ncamp-im7-8552-sar.F2cu.rtd.mod-cv
+  source: ncamp-im7-8552-sar
+  quantity: F2cu
+  layup: lamina
+  condition: RTD (70 F dry)
+  statistic: CV
+  value: 6.25
+  unit: '%'
+  value_si: 0.0625
+  where: Table 3-1
+  confirmed_twice: false
+  note: 'modified CV (CMH-17: 4 % + CV/2, floor 6 %), not the measured scatter; use the raw CV entry for scatter'
+- id: ncamp-im7-8552-sar.SBS.rtd.mod-cv
+  source: ncamp-im7-8552-sar
+  quantity: short beam strength
+  layup: lamina
+  condition: RTD (70 F dry)
+  statistic: CV
+  value: 6.0
+  unit: '%'
+  value_si: 0.06
+  where: Table 3-1
+  confirmed_twice: false
+  note: 'modified CV (CMH-17: 4 % + CV/2, floor 6 %), not the measured scatter; use the raw CV entry for scatter'
+- id: ncamp-im7-8552-sar.IPS02.rtd.mod-cv
+  source: ncamp-im7-8552-sar
+  quantity: in-plane shear 0.2 % offset
+  layup: lamina
+  condition: RTD (70 F dry)
+  statistic: CV
+  value: 6.0
+  unit: '%'
+  value_si: 0.06
+  where: Table 3-1
+  confirmed_twice: false
+  note: 'modified CV (CMH-17: 4 % + CV/2, floor 6 %), not the measured scatter; use the raw CV entry for scatter'
+- id: ncamp-im7-8552-mpdr.F1tu-LT.rtd.cv
+  source: ncamp-im7-8552-mpdr
+  quantity: F1tu, LT specimens
+  layup: '[0]6'
+  condition: RTD (70 F dry)
+  statistic: CV
+  value: 4.43
+  unit: '%'
+  value_si: 0.0443
+  where: p. 35
+  confirmed_twice: true
+  note: normalized, raw CV
+- id: ncamp-im7-8552-mpdr.UNT0.rtd.cv
+  source: ncamp-im7-8552-mpdr
+  quantity: UNT0 cross-ply tension strength (carries to F1tu from UNT0)
+  layup: '[0/90]2S'
+  condition: RTD (70 F dry)
+  statistic: CV
+  value: 5.43
+  unit: '%'
+  value_si: 0.0543
+  where: p. 41
+  confirmed_twice: false
+  note: normalized, raw CV
+- id: ncamp-im7-8552-mpdr.F2tu.rtd.cv
+  source: ncamp-im7-8552-mpdr
+  quantity: F2tu
+  layup: '[90]11'
+  condition: RTD (70 F dry)
+  statistic: CV
+  value: 9.47
+  unit: '%'
+  value_si: 0.0947
+  where: p. 36
+  confirmed_twice: true
+  note: raw CV; SAR prints the same
+- id: ncamp-im7-8552-mpdr.F2cu.rtd.cv
+  source: ncamp-im7-8552-mpdr
+  quantity: F2cu
+  layup: '[90]14'
+  condition: RTD (70 F dry)
+  statistic: CV
+  value: 4.5
+  unit: '%'
+  value_si: 0.045
+  where: p. 38
+  confirmed_twice: false
+  note: raw CV
+- id: ncamp-im7-8552-mpdr.IPS02.rtd.cv
+  source: ncamp-im7-8552-mpdr
+  quantity: in-plane shear 0.2 % offset
+  layup: '[45/-45]3S'
+  condition: RTD (70 F dry)
+  statistic: CV
+  value: 2.81
+  unit: '%'
+  value_si: 0.0281
+  where: p. 39
+  confirmed_twice: false
+  note: raw CV
+- id: ncamp-im7-8552-mpdr.SBS.rtd.cv
+  source: ncamp-im7-8552-mpdr
+  quantity: short beam strength
+  layup: '[0]34'
+  condition: RTD (70 F dry)
+  statistic: CV
+  value: 2.51
+  unit: '%'
+  value_si: 0.0251
+  where: p. 42
+  confirmed_twice: false
+  note: raw CV
+- id: ncamp-im7-8552-mpdr.UNC0.rtd.cv
+  source: ncamp-im7-8552-mpdr
+  quantity: UNC0 cross-ply compression strength (carries to F1cu)
+  layup: '[90/0/90]5'
+  condition: RTD (70 F dry)
+  statistic: CV
+  value: 5.91
+  unit: '%'
+  value_si: 0.0591
+  where: p. 40
+  confirmed_twice: false
+  note: raw CV
+- id: ncamp-im7-8552-mpdr.E1t.rtd.cv
+  source: ncamp-im7-8552-mpdr
+  quantity: E1t
+  layup: '[0]6'
+  condition: RTD (70 F dry)
+  statistic: CV
+  value: 3.53
+  unit: '%'
+  value_si: 0.0353
+  where: p. 35
+  confirmed_twice: false
+  note: raw CV
+- id: ncamp-im7-8552-mpdr.E2t.rtd.cv
+  source: ncamp-im7-8552-mpdr
+  quantity: E2t
+  layup: '[90]11'
+  condition: RTD (70 F dry)
+  statistic: CV
+  value: 3.37
+  unit: '%'
+  value_si: 0.0337
+  where: p. 36
+  confirmed_twice: false
+  note: raw CV
+- id: ncamp-im7-8552-mpdr.E1c.rtd.cv
+  source: ncamp-im7-8552-mpdr
+  quantity: E1c
+  layup: '[0]14'
+  condition: RTD (70 F dry)
+  statistic: CV
+  value: 6.81
+  unit: '%'
+  value_si: 0.0681
+  where: p. 37
+  confirmed_twice: false
+  note: raw CV
+- id: ncamp-im7-8552-mpdr.G12.rtd.cv
+  source: ncamp-im7-8552-mpdr
+  quantity: G12
+  layup: '[45/-45]3S'
+  condition: RTD (70 F dry)
+  statistic: CV
+  value: 3.27
+  unit: '%'
+  value_si: 0.0327
+  where: p. 39
+  confirmed_twice: false
+  note: raw CV
+- id: ncamp-im7-8552-sar.IPS5.rtd.cv
+  source: ncamp-im7-8552-sar
+  quantity: in-plane shear strength at 5 % strain
+  layup: '[45/-45]3S'
+  condition: RTD (70 F dry)
+  statistic: CV
+  value: 1.6
+  unit: '%'
+  value_si: 0.016
+  where: Table 3-1
+  confirmed_twice: false
+  note: no B-basis published at RTD (insufficient data)
+- id: ncamp-im7-8552-mpdr.E1t.rtd.mean
+  source: ncamp-im7-8552-mpdr
+  quantity: 0 deg tension modulus
+  layup: '[0]6'
+  condition: RTD (70 F dry)
+  statistic: mean
+  value: 22.99
+  unit: Msi
+  value_si: 158.51
+  where: p. 35
+  confirmed_twice: true
+  note: normalized
+- id: ncamp-im7-8552-mpdr.E1c.rtd.mean
+  source: ncamp-im7-8552-mpdr
+  quantity: 0 deg compression modulus
+  layup: '[0]14'
+  condition: RTD (70 F dry)
+  statistic: mean
+  value: 20.04
+  unit: Msi
+  value_si: 138.171
+  where: p. 37
+  confirmed_twice: true
+  note: normalized
+- id: ncamp-im7-8552-mpdr.E2t.rtd.mean
+  source: ncamp-im7-8552-mpdr
+  quantity: 90 deg tension modulus
+  layup: '[90]11'
+  condition: RTD (70 F dry)
+  statistic: mean
+  value: 1.3
+  unit: Msi
+  value_si: 8.96318
+  where: p. 36
+  confirmed_twice: true
+  note: as measured
+- id: ncamp-im7-8552-mpdr.E2c.rtd.mean
+  source: ncamp-im7-8552-mpdr
+  quantity: 90 deg compression modulus
+  layup: '[90]14'
+  condition: RTD (70 F dry)
+  statistic: mean
+  value: 1.41
+  unit: Msi
+  value_si: 9.72161
+  where: p. 38
+  confirmed_twice: true
+  note: as measured; NTRS 20200002400 Table 4 repeats it
+- id: ncamp-im7-8552-mpdr.G12.rtd.mean
+  source: ncamp-im7-8552-mpdr
+  quantity: in-plane shear modulus
+  layup: '[45/-45]3S'
+  condition: RTD (70 F dry)
+  statistic: mean
+  value: 0.68
+  unit: Msi
+  value_si: 4.68843
+  where: p. 39
+  confirmed_twice: true
+  note: as measured
+- id: ncamp-im7-8552-mpdr.nu12t.rtd.mean
+  source: ncamp-im7-8552-mpdr
+  quantity: major Poisson ratio, tension
+  layup: '[0]6'
+  condition: RTD (70 F dry)
+  statistic: mean
+  value: 0.316
+  unit: '-'
+  value_si: 0.316
+  where: p. 35, Table 2-1
+  confirmed_twice: true
+  note: row prints 0.270, 0.316, 0.393 with column labels lost; one read guessed RTD = 0.393, but NTRS 20200002400 Table 3 (RTD only) quotes NCAMP 0.316,
+    which settles it
+- id: ncamp-im7-8552-mpdr.nu12c.rtd.mean
+  source: ncamp-im7-8552-mpdr
+  quantity: major Poisson ratio, compression
+  layup: '[0]14'
+  condition: RTD (70 F dry)
+  statistic: mean
+  value: 0.356
+  unit: '-'
+  value_si: 0.356
+  where: p. 37
+  confirmed_twice: true
+  note: NTRS 20200002400 Table 4 repeats it
+- id: ncamp-im7-8552-mpdr.UNT0.rtd.mean
+  source: ncamp-im7-8552-mpdr
+  quantity: UNT0 cross-ply tension strength
+  layup: '[0/90]2S'
+  condition: RTD (70 F dry)
+  statistic: mean
+  value: 171.38
+  unit: ksi
+  value_si: 1181.62
+  where: p. 41
+  confirmed_twice: false
+  note: normalized
+- id: ncamp-im7-8552-mpdr.UNT0-E.rtd.mean
+  source: ncamp-im7-8552-mpdr
+  quantity: UNT0 cross-ply tension modulus
+  layup: '[0/90]2S'
+  condition: RTD (70 F dry)
+  statistic: mean
+  value: 11.99
+  unit: Msi
+  value_si: 82.6681
+  where: p. 41
+  confirmed_twice: false
+  note: normalized
+- id: ncamp-im7-8552-mpdr.UNC0.rtd.mean
+  source: ncamp-im7-8552-mpdr
+  quantity: UNC0 cross-ply compression strength
+  layup: '[90/0/90]5'
+  condition: RTD (70 F dry)
+  statistic: mean
+  value: 94.51
+  unit: ksi
+  value_si: 651.623
+  where: p. 40
+  confirmed_twice: false
+  note: normalized
+- id: ncamp-im7-8552-mpdr.UNC0-E.rtd.mean
+  source: ncamp-im7-8552-mpdr
+  quantity: UNC0 cross-ply compression modulus
+  layup: '[90/0/90]5'
+  condition: RTD (70 F dry)
+  statistic: mean
+  value: 7.47
+  unit: Msi
+  value_si: 51.5038
+  where: p. 40
+  confirmed_twice: false
+  note: normalized
+- id: ncamp-im7-8552-mpdr.F1tu-LT.rtd.n
+  source: ncamp-im7-8552-mpdr
+  quantity: LT specimens
+  layup: lamina
+  condition: RTD (70 F dry)
+  statistic: n
+  value: 18
+  unit: count
+  value_si: 18
+  where: Section 2.3 sheets
+  confirmed_twice: true
+  note: counts hard to read in extraction
+- id: ncamp-im7-8552-mpdr.F2tu.rtd.n
+  source: ncamp-im7-8552-mpdr
+  quantity: 90 deg tension specimens
+  layup: lamina
+  condition: RTD (70 F dry)
+  statistic: n
+  value: 20
+  unit: count
+  value_si: 20
+  where: Section 2.3 sheets
+  confirmed_twice: true
+  note: counts hard to read in extraction
+- id: ncamp-im7-8552-mpdr.F2cu.rtd.n
+  source: ncamp-im7-8552-mpdr
+  quantity: 90 deg compression specimens
+  layup: lamina
+  condition: RTD (70 F dry)
+  statistic: n
+  value: 20
+  unit: count
+  value_si: 20
+  where: Section 2.3 sheets
+  confirmed_twice: false
+  note: counts hard to read in extraction
+- id: ncamp-im7-8552-mpdr.IPS02.rtd.n
+  source: ncamp-im7-8552-mpdr
+  quantity: in-plane shear specimens
+  layup: lamina
+  condition: RTD (70 F dry)
+  statistic: n
+  value: 16
+  unit: count
+  value_si: 16
+  where: Section 2.3 sheets
+  confirmed_twice: false
+  note: counts hard to read in extraction
+- id: ncamp-im7-8552-mpdr.UNT0.rtd.n
+  source: ncamp-im7-8552-mpdr
+  quantity: UNT0 specimens
+  layup: lamina
+  condition: RTD (70 F dry)
+  statistic: n
+  value: 18
+  unit: count
+  value_si: 18
+  where: Section 2.3 sheets
+  confirmed_twice: false
+  note: counts hard to read in extraction
+- id: ncamp-im7-8552-mpdr.UNC0.rtd.n
+  source: ncamp-im7-8552-mpdr
+  quantity: UNC0 specimens
+  layup: lamina
+  condition: RTD (70 F dry)
+  statistic: n
+  value: 9
+  unit: count
+  value_si: 9
+  where: Section 2.3 sheets
+  confirmed_twice: false
+  note: counts hard to read in extraction
+- id: ncamp-im7-8552-mpdr.CPT.nominal
+  source: ncamp-im7-8552-mpdr
+  quantity: nominal cured ply thickness
+  layup: lamina
+  condition: '-'
+  statistic: single
+  value: 0.0072
+  unit: in
+  value_si: 0.18288
+  where: Section 2.3
+  confirmed_twice: true
+  note: normalizing thickness
+- id: ncamp-im7-8552-mpdr.Vf.panels
+  source: ncamp-im7-8552-mpdr
+  quantity: fibre volume, Method I average
+  layup: lamina
+  condition: '-'
+  statistic: mean
+  value: 58.535
+  unit: '%'
+  value_si: 0.58535
+  where: Section 1.5
+  confirmed_twice: false
+  note: Method II prints 59.405 %; per-sheet values 57.30 to 61.15 %
+- id: ncamp-im7-8552-mpdr.UNT1.rtd.mean
+  source: ncamp-im7-8552-mpdr
+  quantity: unnotched tension strength
+  layup: '[45/0/-45/90]2S (25/50/25)'
+  condition: RTD (70 F dry)
+  statistic: mean
+  value: 104.69
+  unit: ksi
+  value_si: 721.812
+  where: Table 2-2 and sheet p. 43
+  confirmed_twice: true
+  note: 'normalized, gross section. min 89.56, max 113.71; CONFLICT: SAR Rev B prints CV 7.48 %, min 88.04, max 114.57 for the same mean and n'
+- id: ncamp-im7-8552-mpdr.UNT1.rtd.cv
+  source: ncamp-im7-8552-mpdr
+  quantity: unnotched tension strength
+  layup: '[45/0/-45/90]2S (25/50/25)'
+  condition: RTD (70 F dry)
+  statistic: CV
+  value: 6.95
+  unit: '%'
+  value_si: 0.0695
+  where: p. 43
+  confirmed_twice: true
+  note: 'raw CV, normalized. min 89.56, max 113.71; CONFLICT: SAR Rev B prints CV 7.48 %, min 88.04, max 114.57 for the same mean and n'
+- id: ncamp-im7-8552-mpdr.UNT1.rtd.n
+  source: ncamp-im7-8552-mpdr
+  quantity: unnotched tension specimens
+  layup: '[45/0/-45/90]2S (25/50/25)'
+  condition: RTD (70 F dry)
+  statistic: n
+  value: 16
+  unit: count
+  value_si: 16
+  where: p. 43
+  confirmed_twice: true
+  note: 3 prepreg lots
+- id: ncamp-im7-8552-mpdr.UNT1-E.rtd.mean
+  source: ncamp-im7-8552-mpdr
+  quantity: unnotched tension modulus
+  layup: '[45/0/-45/90]2S (25/50/25)'
+  condition: RTD (70 F dry)
+  statistic: mean
+  value: 8.39
+  unit: Msi
+  value_si: 57.847
+  where: Table 2-2 and sheet p. 43
+  confirmed_twice: true
+  note: normalized
+- id: ncamp-im7-8552-mpdr.UNT1-E.rtd.cv
+  source: ncamp-im7-8552-mpdr
+  quantity: unnotched tension modulus
+  layup: '[45/0/-45/90]2S (25/50/25)'
+  condition: RTD (70 F dry)
+  statistic: CV
+  value: 5.73
+  unit: '%'
+  value_si: 0.0573
+  where: p. 43
+  confirmed_twice: true
+  note: raw CV, normalized
+- id: ncamp-im7-8552-mpdr.UNT2.rtd.mean
+  source: ncamp-im7-8552-mpdr
+  quantity: unnotched tension strength
+  layup: '[45/-45/0/45/-45/90/45/-45/45/-45]S (10/80/10)'
+  condition: RTD (70 F dry)
+  statistic: mean
+  value: 67.01
+  unit: ksi
+  value_si: 462.018
+  where: Table 2-2 and sheet p. 44
+  confirmed_twice: true
+  note: 'normalized, gross section. '
+- id: ncamp-im7-8552-mpdr.UNT2.rtd.cv
+  source: ncamp-im7-8552-mpdr
+  quantity: unnotched tension strength
+  layup: '[45/-45/0/45/-45/90/45/-45/45/-45]S (10/80/10)'
+  condition: RTD (70 F dry)
+  statistic: CV
+  value: 5.69
+  unit: '%'
+  value_si: 0.0569
+  where: p. 44
+  confirmed_twice: true
+  note: raw CV, normalized
+- id: ncamp-im7-8552-mpdr.UNT2.rtd.n
+  source: ncamp-im7-8552-mpdr
+  quantity: unnotched tension specimens
+  layup: '[45/-45/0/45/-45/90/45/-45/45/-45]S (10/80/10)'
+  condition: RTD (70 F dry)
+  statistic: n
+  value: 18
+  unit: count
+  value_si: 18
+  where: p. 44
+  confirmed_twice: true
+  note: 3 prepreg lots
+- id: ncamp-im7-8552-mpdr.UNT2-E.rtd.mean
+  source: ncamp-im7-8552-mpdr
+  quantity: unnotched tension modulus
+  layup: '[45/-45/0/45/-45/90/45/-45/45/-45]S (10/80/10)'
+  condition: RTD (70 F dry)
+  statistic: mean
+  value: 5.22
+  unit: Msi
+  value_si: 35.9906
+  where: Table 2-2 and sheet p. 44
+  confirmed_twice: true
+  note: normalized
+- id: ncamp-im7-8552-mpdr.UNT2-E.rtd.cv
+  source: ncamp-im7-8552-mpdr
+  quantity: unnotched tension modulus
+  layup: '[45/-45/0/45/-45/90/45/-45/45/-45]S (10/80/10)'
+  condition: RTD (70 F dry)
+  statistic: CV
+  value: 5.27
+  unit: '%'
+  value_si: 0.0527
+  where: p. 44
+  confirmed_twice: true
+  note: raw CV, normalized
+- id: ncamp-im7-8552-mpdr.UNT3.rtd.mean
+  source: ncamp-im7-8552-mpdr
+  quantity: unnotched tension strength
+  layup: '[0/45/0/90/0/-45/0/45/0/-45]S (50/40/10)'
+  condition: RTD (70 F dry)
+  statistic: mean
+  value: 175.63
+  unit: ksi
+  value_si: 1210.93
+  where: Table 2-2 and sheet p. 45
+  confirmed_twice: true
+  note: 'normalized, gross section. '
+- id: ncamp-im7-8552-mpdr.UNT3.rtd.cv
+  source: ncamp-im7-8552-mpdr
+  quantity: unnotched tension strength
+  layup: '[0/45/0/90/0/-45/0/45/0/-45]S (50/40/10)'
+  condition: RTD (70 F dry)
+  statistic: CV
+  value: 4.78
+  unit: '%'
+  value_si: 0.0478
+  where: p. 45
+  confirmed_twice: true
+  note: raw CV, normalized
+- id: ncamp-im7-8552-mpdr.UNT3.rtd.n
+  source: ncamp-im7-8552-mpdr
+  quantity: unnotched tension specimens
+  layup: '[0/45/0/90/0/-45/0/45/0/-45]S (50/40/10)'
+  condition: RTD (70 F dry)
+  statistic: n
+  value: 22
+  unit: count
+  value_si: 22
+  where: p. 45
+  confirmed_twice: true
+  note: 3 prepreg lots
+- id: ncamp-im7-8552-mpdr.UNT3-E.rtd.mean
+  source: ncamp-im7-8552-mpdr
+  quantity: unnotched tension modulus
+  layup: '[0/45/0/90/0/-45/0/45/0/-45]S (50/40/10)'
+  condition: RTD (70 F dry)
+  statistic: mean
+  value: 13.15
+  unit: Msi
+  value_si: 90.6661
+  where: Table 2-2 and sheet p. 45
+  confirmed_twice: true
+  note: normalized
+- id: ncamp-im7-8552-mpdr.UNT3-E.rtd.cv
+  source: ncamp-im7-8552-mpdr
+  quantity: unnotched tension modulus
+  layup: '[0/45/0/90/0/-45/0/45/0/-45]S (50/40/10)'
+  condition: RTD (70 F dry)
+  statistic: CV
+  value: 6.04
+  unit: '%'
+  value_si: 0.0604
+  where: p. 45
+  confirmed_twice: true
+  note: raw CV, normalized
+- id: ncamp-im7-8552-mpdr.UNC1.rtd.mean
+  source: ncamp-im7-8552-mpdr
+  quantity: unnotched compression strength
+  layup: '[45/0/-45/90]2S (25/50/25)'
+  condition: RTD (70 F dry)
+  statistic: mean
+  value: 87.05
+  unit: ksi
+  value_si: 600.189
+  where: Table 2-2 and sheet p. 46
+  confirmed_twice: true
+  note: 'normalized, gross section. '
+- id: ncamp-im7-8552-mpdr.UNC1.rtd.cv
+  source: ncamp-im7-8552-mpdr
+  quantity: unnotched compression strength
+  layup: '[45/0/-45/90]2S (25/50/25)'
+  condition: RTD (70 F dry)
+  statistic: CV
+  value: 9.32
+  unit: '%'
+  value_si: 0.0932
+  where: p. 46
+  confirmed_twice: true
+  note: raw CV, normalized
+- id: ncamp-im7-8552-mpdr.UNC1.rtd.n
+  source: ncamp-im7-8552-mpdr
+  quantity: unnotched compression specimens
+  layup: '[45/0/-45/90]2S (25/50/25)'
+  condition: RTD (70 F dry)
+  statistic: n
+  value: 16
+  unit: count
+  value_si: 16
+  where: p. 46
+  confirmed_twice: true
+  note: 3 prepreg lots
+- id: ncamp-im7-8552-mpdr.UNC1-E.rtd.mean
+  source: ncamp-im7-8552-mpdr
+  quantity: unnotched compression modulus
+  layup: '[45/0/-45/90]2S (25/50/25)'
+  condition: RTD (70 F dry)
+  statistic: mean
+  value: 7.86
+  unit: Msi
+  value_si: 54.1928
+  where: Table 2-2 and sheet p. 46
+  confirmed_twice: true
+  note: normalized
+- id: ncamp-im7-8552-mpdr.UNC1-E.rtd.cv
+  source: ncamp-im7-8552-mpdr
+  quantity: unnotched compression modulus
+  layup: '[45/0/-45/90]2S (25/50/25)'
+  condition: RTD (70 F dry)
+  statistic: CV
+  value: 4.75
+  unit: '%'
+  value_si: 0.0475
+  where: p. 46
+  confirmed_twice: true
+  note: raw CV, normalized
+- id: ncamp-im7-8552-mpdr.UNC2.rtd.mean
+  source: ncamp-im7-8552-mpdr
+  quantity: unnotched compression strength
+  layup: '[45/-45/0/45/-45/90/45/-45/45/-45]S (10/80/10)'
+  condition: RTD (70 F dry)
+  statistic: mean
+  value: 66.44
+  unit: ksi
+  value_si: 458.088
+  where: Table 2-2 and sheet p. 47
+  confirmed_twice: true
+  note: 'normalized, gross section. '
+- id: ncamp-im7-8552-mpdr.UNC2.rtd.cv
+  source: ncamp-im7-8552-mpdr
+  quantity: unnotched compression strength
+  layup: '[45/-45/0/45/-45/90/45/-45/45/-45]S (10/80/10)'
+  condition: RTD (70 F dry)
+  statistic: CV
+  value: 7.36
+  unit: '%'
+  value_si: 0.0736
+  where: p. 47
+  confirmed_twice: false
+  note: raw CV, normalized. Matches the modified CV printed in SAR Table 3-2
+- id: ncamp-im7-8552-mpdr.UNC2.rtd.n
+  source: ncamp-im7-8552-mpdr
+  quantity: unnotched compression specimens
+  layup: '[45/-45/0/45/-45/90/45/-45/45/-45]S (10/80/10)'
+  condition: RTD (70 F dry)
+  statistic: n
+  value: 16
+  unit: count
+  value_si: 16
+  where: p. 47
+  confirmed_twice: false
+  note: 3 prepreg lots
+- id: ncamp-im7-8552-mpdr.UNC2-E.rtd.mean
+  source: ncamp-im7-8552-mpdr
+  quantity: unnotched compression modulus
+  layup: '[45/-45/0/45/-45/90/45/-45/45/-45]S (10/80/10)'
+  condition: RTD (70 F dry)
+  statistic: mean
+  value: 4.9
+  unit: Msi
+  value_si: 33.7843
+  where: Table 2-2 and sheet p. 47
+  confirmed_twice: true
+  note: normalized
+- id: ncamp-im7-8552-mpdr.UNC2-E.rtd.cv
+  source: ncamp-im7-8552-mpdr
+  quantity: unnotched compression modulus
+  layup: '[45/-45/0/45/-45/90/45/-45/45/-45]S (10/80/10)'
+  condition: RTD (70 F dry)
+  statistic: CV
+  value: 6.1
+  unit: '%'
+  value_si: 0.061
+  where: p. 47
+  confirmed_twice: false
+  note: raw CV, normalized
+- id: ncamp-im7-8552-mpdr.UNC3.rtd.mean
+  source: ncamp-im7-8552-mpdr
+  quantity: unnotched compression strength
+  layup: '[45/0/90/0/-45/0/45/0/-45/0]S (50/40/10)'
+  condition: RTD (70 F dry)
+  statistic: mean
+  value: 120.84
+  unit: ksi
+  value_si: 833.162
+  where: Table 2-2 and sheet p. 48
+  confirmed_twice: true
+  note: normalized, gross section. stacking read once, differs in order from UNT3/OHT3/OHC3; n row garbled
+- id: ncamp-im7-8552-mpdr.UNC3.rtd.cv
+  source: ncamp-im7-8552-mpdr
+  quantity: unnotched compression strength
+  layup: '[45/0/90/0/-45/0/45/0/-45/0]S (50/40/10)'
+  condition: RTD (70 F dry)
+  statistic: CV
+  value: 5.86
+  unit: '%'
+  value_si: 0.0586
+  where: p. 48
+  confirmed_twice: false
+  note: raw CV, normalized. Matches the modified CV printed in SAR Table 3-2
+- id: ncamp-im7-8552-mpdr.UNC3.rtd.n
+  source: ncamp-im7-8552-mpdr
+  quantity: unnotched compression specimens
+  layup: '[45/0/90/0/-45/0/45/0/-45/0]S (50/40/10)'
+  condition: RTD (70 F dry)
+  statistic: n
+  value: 16
+  unit: count
+  value_si: 16
+  where: p. 48
+  confirmed_twice: false
+  note: 3 prepreg lots
+- id: ncamp-im7-8552-mpdr.UNC3-E.rtd.mean
+  source: ncamp-im7-8552-mpdr
+  quantity: unnotched compression modulus
+  layup: '[45/0/90/0/-45/0/45/0/-45/0]S (50/40/10)'
+  condition: RTD (70 F dry)
+  statistic: mean
+  value: 11.9
+  unit: Msi
+  value_si: 82.0476
+  where: Table 2-2 and sheet p. 48
+  confirmed_twice: true
+  note: normalized
+- id: ncamp-im7-8552-mpdr.UNC3-E.rtd.cv
+  source: ncamp-im7-8552-mpdr
+  quantity: unnotched compression modulus
+  layup: '[45/0/90/0/-45/0/45/0/-45/0]S (50/40/10)'
+  condition: RTD (70 F dry)
+  statistic: CV
+  value: 4.35
+  unit: '%'
+  value_si: 0.0435
+  where: p. 48
+  confirmed_twice: false
+  note: raw CV, normalized
+- id: ncamp-im7-8552-mpdr.OHT1.rtd.mean
+  source: ncamp-im7-8552-mpdr
+  quantity: open-hole tension strength
+  layup: '[45/0/-45/90]2S (25/50/25)'
+  condition: RTD (70 F dry); hole 0.25 in, width 1.5 in
+  statistic: mean
+  value: 59.0
+  unit: ksi
+  value_si: 406.791
+  where: Table 2-2 and sheet p. 50
+  confirmed_twice: true
+  note: 'normalized, gross section. '
+- id: ncamp-im7-8552-mpdr.OHT1.rtd.cv
+  source: ncamp-im7-8552-mpdr
+  quantity: open-hole tension strength
+  layup: '[45/0/-45/90]2S (25/50/25)'
+  condition: RTD (70 F dry); hole 0.25 in, width 1.5 in
+  statistic: CV
+  value: 3.98
+  unit: '%'
+  value_si: 0.0398
+  where: p. 50
+  confirmed_twice: false
+  note: raw CV, normalized
+- id: ncamp-im7-8552-mpdr.OHT1.rtd.n
+  source: ncamp-im7-8552-mpdr
+  quantity: open-hole tension specimens
+  layup: '[45/0/-45/90]2S (25/50/25)'
+  condition: RTD (70 F dry); hole 0.25 in, width 1.5 in
+  statistic: n
+  value: 19
+  unit: count
+  value_si: 19
+  where: p. 50
+  confirmed_twice: false
+  note: 3 prepreg lots
+- id: ncamp-im7-8552-mpdr.OHT2.rtd.mean
+  source: ncamp-im7-8552-mpdr
+  quantity: open-hole tension strength
+  layup: '[45/-45/0/45/-45/90/45/-45/45/-45]S (10/80/10)'
+  condition: RTD (70 F dry); hole 0.25 in, width 1.5 in
+  statistic: mean
+  value: 43.65
+  unit: ksi
+  value_si: 300.956
+  where: Table 2-2 and sheet p. 51
+  confirmed_twice: true
+  note: 'normalized, gross section. '
+- id: ncamp-im7-8552-mpdr.OHT2.rtd.cv
+  source: ncamp-im7-8552-mpdr
+  quantity: open-hole tension strength
+  layup: '[45/-45/0/45/-45/90/45/-45/45/-45]S (10/80/10)'
+  condition: RTD (70 F dry); hole 0.25 in, width 1.5 in
+  statistic: CV
+  value: 3.28
+  unit: '%'
+  value_si: 0.0328
+  where: p. 51
+  confirmed_twice: false
+  note: raw CV, normalized
+- id: ncamp-im7-8552-mpdr.OHT2.rtd.n
+  source: ncamp-im7-8552-mpdr
+  quantity: open-hole tension specimens
+  layup: '[45/-45/0/45/-45/90/45/-45/45/-45]S (10/80/10)'
+  condition: RTD (70 F dry); hole 0.25 in, width 1.5 in
+  statistic: n
+  value: 19
+  unit: count
+  value_si: 19
+  where: p. 51
+  confirmed_twice: false
+  note: 3 prepreg lots
+- id: ncamp-im7-8552-mpdr.OHT3.rtd.mean
+  source: ncamp-im7-8552-mpdr
+  quantity: open-hole tension strength
+  layup: '[0/45/0/90/0/-45/0/45/0/-45]S (50/40/10)'
+  condition: RTD (70 F dry); hole 0.25 in, width 1.5 in
+  statistic: mean
+  value: 86.59
+  unit: ksi
+  value_si: 597.017
+  where: Table 2-2 and sheet p. 52
+  confirmed_twice: true
+  note: 'normalized, gross section. '
+- id: ncamp-im7-8552-mpdr.OHT3.rtd.cv
+  source: ncamp-im7-8552-mpdr
+  quantity: open-hole tension strength
+  layup: '[0/45/0/90/0/-45/0/45/0/-45]S (50/40/10)'
+  condition: RTD (70 F dry); hole 0.25 in, width 1.5 in
+  statistic: CV
+  value: 5.46
+  unit: '%'
+  value_si: 0.0546
+  where: p. 52
+  confirmed_twice: false
+  note: raw CV, normalized. Matches the modified CV printed in SAR Table 3-2
+- id: ncamp-im7-8552-mpdr.OHT3.rtd.n
+  source: ncamp-im7-8552-mpdr
+  quantity: open-hole tension specimens
+  layup: '[0/45/0/90/0/-45/0/45/0/-45]S (50/40/10)'
+  condition: RTD (70 F dry); hole 0.25 in, width 1.5 in
+  statistic: n
+  value: 19
+  unit: count
+  value_si: 19
+  where: p. 52
+  confirmed_twice: false
+  note: 3 prepreg lots
+- id: ncamp-im7-8552-mpdr.OHC1.rtd.mean
+  source: ncamp-im7-8552-mpdr
+  quantity: open-hole compression strength
+  layup: '[45/0/-45/90]3S (25/50/25)'
+  condition: RTD (70 F dry); hole 0.25 in, width 1.5 in
+  statistic: mean
+  value: 49.08
+  unit: ksi
+  value_si: 338.395
+  where: Table 2-2 and sheet p. 56
+  confirmed_twice: true
+  note: 'normalized, gross section. CONFLICT: SAR Rev B prints mean 49.37 ksi'
+- id: ncamp-im7-8552-mpdr.OHC1.rtd.cv
+  source: ncamp-im7-8552-mpdr
+  quantity: open-hole compression strength
+  layup: '[45/0/-45/90]3S (25/50/25)'
+  condition: RTD (70 F dry); hole 0.25 in, width 1.5 in
+  statistic: CV
+  value: 3.65
+  unit: '%'
+  value_si: 0.0365
+  where: p. 56
+  confirmed_twice: true
+  note: raw CV, normalized
+- id: ncamp-im7-8552-mpdr.OHC1.rtd.n
+  source: ncamp-im7-8552-mpdr
+  quantity: open-hole compression specimens
+  layup: '[45/0/-45/90]3S (25/50/25)'
+  condition: RTD (70 F dry); hole 0.25 in, width 1.5 in
+  statistic: n
+  value: 19
+  unit: count
+  value_si: 19
+  where: p. 56
+  confirmed_twice: true
+  note: 3 prepreg lots
+- id: ncamp-im7-8552-mpdr.OHC2.rtd.mean
+  source: ncamp-im7-8552-mpdr
+  quantity: open-hole compression strength
+  layup: '[45/-45/0/45/-45/90/45/-45/45/-45]S (10/80/10)'
+  condition: RTD (70 F dry); hole 0.25 in, width 1.5 in
+  statistic: mean
+  value: 38.8
+  unit: ksi
+  value_si: 267.517
+  where: Table 2-2 and sheet p. 57
+  confirmed_twice: true
+  note: 'normalized, gross section. '
+- id: ncamp-im7-8552-mpdr.OHC2.rtd.cv
+  source: ncamp-im7-8552-mpdr
+  quantity: open-hole compression strength
+  layup: '[45/-45/0/45/-45/90/45/-45/45/-45]S (10/80/10)'
+  condition: RTD (70 F dry); hole 0.25 in, width 1.5 in
+  statistic: CV
+  value: 3.29
+  unit: '%'
+  value_si: 0.0329
+  where: p. 57
+  confirmed_twice: false
+  note: raw CV, normalized
+- id: ncamp-im7-8552-mpdr.OHC2.rtd.n
+  source: ncamp-im7-8552-mpdr
+  quantity: open-hole compression specimens
+  layup: '[45/-45/0/45/-45/90/45/-45/45/-45]S (10/80/10)'
+  condition: RTD (70 F dry); hole 0.25 in, width 1.5 in
+  statistic: n
+  value: 18
+  unit: count
+  value_si: 18
+  where: p. 57
+  confirmed_twice: false
+  note: 3 prepreg lots
+- id: ncamp-im7-8552-mpdr.OHC3.rtd.mean
+  source: ncamp-im7-8552-mpdr
+  quantity: open-hole compression strength
+  layup: '[0/45/0/90/0/-45/0/45/0/-45]S (50/40/10)'
+  condition: RTD (70 F dry); hole 0.25 in, width 1.5 in
+  statistic: mean
+  value: 63.24
+  unit: ksi
+  value_si: 436.024
+  where: Table 2-2 and sheet p. 58
+  confirmed_twice: true
+  note: 'normalized, gross section. '
+- id: ncamp-im7-8552-mpdr.OHC3.rtd.cv
+  source: ncamp-im7-8552-mpdr
+  quantity: open-hole compression strength
+  layup: '[0/45/0/90/0/-45/0/45/0/-45]S (50/40/10)'
+  condition: RTD (70 F dry); hole 0.25 in, width 1.5 in
+  statistic: CV
+  value: 4.54
+  unit: '%'
+  value_si: 0.0454
+  where: p. 58
+  confirmed_twice: false
+  note: raw CV, normalized. Matches the modified CV printed in SAR Table 3-2
+- id: ncamp-im7-8552-mpdr.OHC3.rtd.n
+  source: ncamp-im7-8552-mpdr
+  quantity: open-hole compression specimens
+  layup: '[0/45/0/90/0/-45/0/45/0/-45]S (50/40/10)'
+  condition: RTD (70 F dry); hole 0.25 in, width 1.5 in
+  statistic: n
+  value: 19
+  unit: count
+  value_si: 19
+  where: p. 58
+  confirmed_twice: false
+  note: 3 prepreg lots
+- id: ncamp-im7-8552-mpdr.UNC1-nu.rtd.mean
+  source: ncamp-im7-8552-mpdr
+  quantity: laminate Poisson ratio, compression
+  layup: '[45/0/-45/90]2S (25/50/25)'
+  condition: RTD (70 F dry)
+  statistic: mean
+  value: 0.334
+  unit: '-'
+  value_si: 0.334
+  where: Table 2-2, p. 46
+  confirmed_twice: true
+  note: as measured
+- id: ncamp-im7-8552-mpdr.UNC2-nu.rtd.mean
+  source: ncamp-im7-8552-mpdr
+  quantity: laminate Poisson ratio, compression
+  layup: '[45/-45/0/45/-45/90/45/-45/45/-45]S (10/80/10)'
+  condition: RTD (70 F dry)
+  statistic: mean
+  value: 0.587
+  unit: '-'
+  value_si: 0.587
+  where: Table 2-2, p. 47
+  confirmed_twice: true
+  note: as measured
+- id: ncamp-im7-8552-mpdr.UNC3-nu.rtd.mean
+  source: ncamp-im7-8552-mpdr
+  quantity: laminate Poisson ratio, compression
+  layup: '[45/0/90/0/-45/0/45/0/-45/0]S (50/40/10)'
+  condition: RTD (70 F dry)
+  statistic: mean
+  value: 0.423
+  unit: '-'
+  value_si: 0.423
+  where: Table 2-2, p. 48
+  confirmed_twice: true
+  note: as measured
+- id: ncamp-im7-8552-mpdr.FHT1.rtd.mean
+  source: ncamp-im7-8552-mpdr
+  quantity: filled-hole tension strength
+  layup: '[45/0/-45/90]2S (25/50/25)'
+  condition: RTD (70 F dry); hole 0.25 in, width 1.5 in
+  statistic: mean
+  value: 65.87
+  unit: ksi
+  value_si: 454.158
+  where: Table 2-2
+  confirmed_twice: false
+  note: normalized
+- id: ncamp-im7-8552-mpdr.FHT2.rtd.mean
+  source: ncamp-im7-8552-mpdr
+  quantity: filled-hole tension strength
+  layup: '[45/-45/0/45/-45/90/45/-45/45/-45]S (10/80/10)'
+  condition: RTD (70 F dry); hole 0.25 in, width 1.5 in
+  statistic: mean
+  value: 48.15
+  unit: ksi
+  value_si: 331.983
+  where: Table 2-2
+  confirmed_twice: false
+  note: normalized
+- id: ncamp-im7-8552-mpdr.FHT3.rtd.mean
+  source: ncamp-im7-8552-mpdr
+  quantity: filled-hole tension strength
+  layup: '[0/45/0/90/0/-45/0/45/0/-45]S (50/40/10)'
+  condition: RTD (70 F dry); hole 0.25 in, width 1.5 in
+  statistic: mean
+  value: 91.95
+  unit: ksi
+  value_si: 633.973
+  where: Table 2-2
+  confirmed_twice: false
+  note: normalized
+- id: ncamp-im7-8552-mpdr.FHC1.rtd.mean
+  source: ncamp-im7-8552-mpdr
+  quantity: filled-hole compression strength
+  layup: '[45/0/-45/90]3S (25/50/25)'
+  condition: RTD (70 F dry); hole 0.25 in, width 1.5 in
+  statistic: mean
+  value: 69.19
+  unit: ksi
+  value_si: 477.048
+  where: Table 2-2
+  confirmed_twice: false
+  note: normalized
+- id: ncamp-im7-8552-mpdr.FHC2.rtd.mean
+  source: ncamp-im7-8552-mpdr
+  quantity: filled-hole compression strength
+  layup: '[45/-45/0/45/-45/90/45/-45/45/-45]S (10/80/10)'
+  condition: RTD (70 F dry); hole 0.25 in, width 1.5 in
+  statistic: mean
+  value: 54.57
+  unit: ksi
+  value_si: 376.247
+  where: Table 2-2
+  confirmed_twice: false
+  note: normalized
+- id: ncamp-im7-8552-mpdr.FHC3.rtd.mean
+  source: ncamp-im7-8552-mpdr
+  quantity: filled-hole compression strength
+  layup: '[0/45/0/90/0/-45/0/45/0/-45]S (50/40/10)'
+  condition: RTD (70 F dry); hole 0.25 in, width 1.5 in
+  statistic: mean
+  value: 98.57
+  unit: ksi
+  value_si: 679.616
+  where: Table 2-2
+  confirmed_twice: false
+  note: normalized
+- id: ncamp-im7-8552-mpdr.hole.diameter
+  source: ncamp-im7-8552-mpdr
+  quantity: hole diameter, open and filled hole tests
+  layup: '-'
+  condition: '-'
+  statistic: single
+  value: 0.25
+  unit: in
+  value_si: 6.35
+  where: Table 1-2 notes 1-2
+  confirmed_twice: false
+  note: ''
+- id: ncamp-im7-8552-mpdr.width.specimen
+  source: ncamp-im7-8552-mpdr
+  quantity: specimen width, open and filled hole tests
+  layup: '-'
+  condition: '-'
+  statistic: single
+  value: 1.5
+  unit: in
+  value_si: 38.1
+  where: Table 1-2 notes 1-3
+  confirmed_twice: false
+  note: width/diameter = 6
+- id: ncamp-im7-8552-sar.UNT1.rtd.cv
+  source: ncamp-im7-8552-sar
+  quantity: unnotched tension strength
+  layup: '[45/0/-45/90]2S (25/50/25)'
+  condition: RTD (70 F dry)
+  statistic: CV
+  value: 7.48
+  unit: '%'
+  value_si: 0.0748
+  where: Table 5-1
+  confirmed_twice: true
+  note: raw CV (SAR gives modified 7.74); CONFLICT with data report 6.95 %
+- id: ncamp-im7-8552-sar.OHC1.rtd.mean
+  source: ncamp-im7-8552-sar
+  quantity: open-hole compression strength
+  layup: '[45/0/-45/90]3S (25/50/25)'
+  condition: RTD (70 F dry); hole 0.25 in, width 1.5 in
+  statistic: mean
+  value: 49.37
+  unit: ksi
+  value_si: 340.394
+  where: Tables 3-2 and 3-4
+  confirmed_twice: true
+  note: CONFLICT with data report 49.08 ksi; the open-hole section of the SAR (which would settle it) is beyond the readable text. NTRS 20200002400 quotes
+    49.08
+- id: ncamp-im7-8552-sar.UNT2.rtd.b-basis
+  source: ncamp-im7-8552-sar
+  quantity: unnotched tension strength
+  layup: '[45/-45/0/45/-45/90/45/-45/45/-45]S (10/80/10)'
+  condition: RTD (70 F dry)
+  statistic: B-basis
+  value: 59.82
+  unit: ksi
+  value_si: 412.444
+  where: Table 3-2
+  confirmed_twice: true
+  note: 'NCAMP recommended, modified CV, normalized. Table 3-2 is scrambled in extraction: B-basis matched to its mean by position'
+- id: ncamp-im7-8552-sar.UNT3.rtd.b-basis
+  source: ncamp-im7-8552-sar
+  quantity: unnotched tension strength
+  layup: '[0/45/0/90/0/-45/0/45/0/-45]S (50/40/10)'
+  condition: RTD (70 F dry)
+  statistic: B-basis
+  value: 155.44
+  unit: ksi
+  value_si: 1071.72
+  where: Table 3-2
+  confirmed_twice: true
+  note: 'NCAMP recommended, modified CV, normalized. Table 3-2 is scrambled in extraction: B-basis matched to its mean by position'
+- id: ncamp-im7-8552-sar.UNC2.rtd.b-basis
+  source: ncamp-im7-8552-sar
+  quantity: unnotched compression strength
+  layup: '[45/-45/0/45/-45/90/45/-45/45/-45]S (10/80/10)'
+  condition: RTD (70 F dry)
+  statistic: B-basis
+  value: 58.02
+  unit: ksi
+  value_si: 400.034
+  where: Table 3-2
+  confirmed_twice: true
+  note: 'NCAMP recommended, modified CV, normalized. Table 3-2 is scrambled in extraction: B-basis matched to its mean by position'
+- id: ncamp-im7-8552-sar.UNC3.rtd.b-basis
+  source: ncamp-im7-8552-sar
+  quantity: unnotched compression strength
+  layup: '[45/0/90/0/-45/0/45/0/-45/0]S (50/40/10)'
+  condition: RTD (70 F dry)
+  statistic: B-basis
+  value: 105.84
+  unit: ksi
+  value_si: 729.741
+  where: Table 3-2
+  confirmed_twice: true
+  note: 'NCAMP recommended, modified CV, normalized. Table 3-2 is scrambled in extraction: B-basis matched to its mean by position'
+- id: ncamp-im7-8552-sar.OHT1.rtd.b-basis
+  source: ncamp-im7-8552-sar
+  quantity: open-hole tension strength
+  layup: '[45/0/-45/90]2S (25/50/25)'
+  condition: RTD (70 F dry); hole 0.25 in, width 1.5 in
+  statistic: B-basis
+  value: 52.44
+  unit: ksi
+  value_si: 361.561
+  where: Table 3-2
+  confirmed_twice: false
+  note: 'NCAMP recommended, modified CV, normalized. Table 3-2 is scrambled in extraction: B-basis matched to its mean by position'
+- id: ncamp-im7-8552-sar.OHT2.rtd.b-basis
+  source: ncamp-im7-8552-sar
+  quantity: open-hole tension strength
+  layup: '[45/-45/0/45/-45/90/45/-45/45/-45]S (10/80/10)'
+  condition: RTD (70 F dry); hole 0.25 in, width 1.5 in
+  statistic: B-basis
+  value: 39.19
+  unit: ksi
+  value_si: 270.206
+  where: Table 3-2
+  confirmed_twice: false
+  note: 'NCAMP recommended, modified CV, normalized. Table 3-2 is scrambled in extraction: B-basis matched to its mean by position'
+- id: ncamp-im7-8552-sar.OHT3.rtd.b-basis
+  source: ncamp-im7-8552-sar
+  quantity: open-hole tension strength
+  layup: '[0/45/0/90/0/-45/0/45/0/-45]S (50/40/10)'
+  condition: RTD (70 F dry); hole 0.25 in, width 1.5 in
+  statistic: B-basis
+  value: 73.93
+  unit: ksi
+  value_si: 509.729
+  where: Table 3-2
+  confirmed_twice: false
+  note: 'NCAMP recommended, modified CV, normalized. Table 3-2 is scrambled in extraction: B-basis matched to its mean by position'
+- id: ncamp-im7-8552-sar.OHC1.rtd.b-basis
+  source: ncamp-im7-8552-sar
+  quantity: open-hole compression strength
+  layup: '[45/0/-45/90]3S (25/50/25)'
+  condition: RTD (70 F dry); hole 0.25 in, width 1.5 in
+  statistic: B-basis
+  value: 44.69
+  unit: ksi
+  value_si: 308.127
+  where: Table 3-2
+  confirmed_twice: true
+  note: 'NCAMP recommended, modified CV, normalized. Table 3-2 is scrambled in extraction: B-basis matched to its mean by position. Belongs to the SAR mean
+    49.37'
+- id: ncamp-im7-8552-sar.OHC2.rtd.b-basis
+  source: ncamp-im7-8552-sar
+  quantity: open-hole compression strength
+  layup: '[45/-45/0/45/-45/90/45/-45/45/-45]S (10/80/10)'
+  condition: RTD (70 F dry); hole 0.25 in, width 1.5 in
+  statistic: B-basis
+  value: 35.15
+  unit: ksi
+  value_si: 242.351
+  where: Table 3-2
+  confirmed_twice: false
+  note: 'NCAMP recommended, modified CV, normalized. Table 3-2 is scrambled in extraction: B-basis matched to its mean by position'
+- id: ncamp-im7-8552-sar.OHC3.rtd.b-basis
+  source: ncamp-im7-8552-sar
+  quantity: open-hole compression strength
+  layup: '[0/45/0/90/0/-45/0/45/0/-45]S (50/40/10)'
+  condition: RTD (70 F dry); hole 0.25 in, width 1.5 in
+  statistic: B-basis
+  value: 57.0
+  unit: ksi
+  value_si: 393.001
+  where: Table 3-2
+  confirmed_twice: false
+  note: 'NCAMP recommended, modified CV, normalized. Table 3-2 is scrambled in extraction: B-basis matched to its mean by position'
+- id: ncamp-im7-8552-sar.UNT1.rtd.b-estimate
+  source: ncamp-im7-8552-sar
+  quantity: unnotched tension strength
+  layup: '[45/0/-45/90]2S (25/50/25)'
+  condition: RTD (70 F dry)
+  statistic: B-estimate
+  value: 89.96
+  unit: ksi
+  value_si: 620.252
+  where: Table 5-1
+  confirmed_twice: false
+  note: Weibull; Table 3-2 prints NA. Modified-CV pooled B-estimate printed as 91.92
+- id: ncamp-im7-8552-sar.UNC1.rtd.b-estimate
+  source: ncamp-im7-8552-sar
+  quantity: unnotched compression strength
+  layup: '[45/0/-45/90]2S (25/50/25)'
+  condition: RTD (70 F dry)
+  statistic: B-estimate
+  value: 70.54
+  unit: ksi
+  value_si: 486.356
+  where: Table 5-7
+  confirmed_twice: false
+  note: 'normal; Table 3-2 prints ''NA: I'' (insufficient data). Pooled with ADK override 74.39'
+- id: ncamp-im7-mtm451-sar.F1tu.rtd.mean
+  source: ncamp-im7-mtm451-sar
+  quantity: 0 deg tension strength F1tu backed out of UNT0 cross-ply
+  layup: lamina, from [0/90]4S
+  condition: RTD (75 F dry)
+  statistic: mean
+  value: 357.65
+  unit: ksi
+  value_si: 2465.91
+  where: Table 4-1
+  confirmed_twice: true
+  note: 'normalized. BACKED OUT, not a direct 0 deg test: same CV and n as UNT0. The data report lists it in the LT sheet'
+- id: ncamp-im7-mtm451-sar.F1tu.rtd.cv
+  source: ncamp-im7-mtm451-sar
+  quantity: 0 deg tension strength F1tu backed out of UNT0 cross-ply
+  layup: lamina, from [0/90]4S
+  condition: RTD (75 F dry)
+  statistic: CV
+  value: 4.94
+  unit: '%'
+  value_si: 0.0494
+  where: Table 4-1
+  confirmed_twice: false
+  note: raw CV
+- id: ncamp-im7-mtm451-sar.F1tu.rtd.n
+  source: ncamp-im7-mtm451-sar
+  quantity: 0 deg tension strength F1tu backed out of UNT0 cross-ply specimens
+  layup: lamina, from [0/90]4S
+  condition: RTD (75 F dry)
+  statistic: n
+  value: 19
+  unit: count
+  value_si: 19
+  where: Table 4-1
+  confirmed_twice: true
+  note: ''
+- id: ncamp-im7-mtm451-sar.E1t.rtd.mean
+  source: ncamp-im7-mtm451-sar
+  quantity: 0 deg tension modulus
+  layup: '[0]16'
+  condition: RTD (75 F dry)
+  statistic: mean
+  value: 22.9
+  unit: Msi
+  value_si: 157.89
+  where: Table 4-2
+  confirmed_twice: true
+  note: normalized
+- id: ncamp-im7-mtm451-sar.E1t.rtd.cv
+  source: ncamp-im7-mtm451-sar
+  quantity: 0 deg tension modulus
+  layup: '[0]16'
+  condition: RTD (75 F dry)
+  statistic: CV
+  value: 5.28
+  unit: '%'
+  value_si: 0.0528
+  where: Table 4-2
+  confirmed_twice: true
+  note: raw CV
+- id: ncamp-im7-mtm451-sar.E1t.rtd.n
+  source: ncamp-im7-mtm451-sar
+  quantity: 0 deg tension modulus specimens
+  layup: '[0]16'
+  condition: RTD (75 F dry)
+  statistic: n
+  value: 16
+  unit: count
+  value_si: 16
+  where: Table 4-2
+  confirmed_twice: false
+  note: ''
+- id: ncamp-im7-mtm451-sar.F1cu.rtd.mean
+  source: ncamp-im7-mtm451-sar
+  quantity: 0 deg compression strength F1cu backed out of UNC0 cross-ply
+  layup: lamina, from [90/0]4S
+  condition: RTD (75 F dry)
+  statistic: mean
+  value: 181.54
+  unit: ksi
+  value_si: 1251.67
+  where: Table 4-3
+  confirmed_twice: true
+  note: normalized; backed out of UNC0
+- id: ncamp-im7-mtm451-sar.F1cu.rtd.cv
+  source: ncamp-im7-mtm451-sar
+  quantity: 0 deg compression strength F1cu backed out of UNC0 cross-ply
+  layup: lamina, from [90/0]4S
+  condition: RTD (75 F dry)
+  statistic: CV
+  value: 9.69
+  unit: '%'
+  value_si: 0.0969
+  where: Table 4-3
+  confirmed_twice: false
+  note: raw CV
+- id: ncamp-im7-mtm451-sar.F1cu.rtd.n
+  source: ncamp-im7-mtm451-sar
+  quantity: 0 deg compression strength F1cu backed out of UNC0 cross-ply specimens
+  layup: lamina, from [90/0]4S
+  condition: RTD (75 F dry)
+  statistic: n
+  value: 8
+  unit: count
+  value_si: 8
+  where: Table 4-3
+  confirmed_twice: false
+  note: SAR count; the data-report count was unreadable or differs
+- id: ncamp-im7-mtm451-sar.E1c.rtd.mean
+  source: ncamp-im7-mtm451-sar
+  quantity: 0 deg compression modulus
+  layup: '[0]16'
+  condition: RTD (75 F dry)
+  statistic: mean
+  value: 20.24
+  unit: Msi
+  value_si: 139.55
+  where: Table 4-4
+  confirmed_twice: true
+  note: normalized
+- id: ncamp-im7-mtm451-sar.E1c.rtd.cv
+  source: ncamp-im7-mtm451-sar
+  quantity: 0 deg compression modulus
+  layup: '[0]16'
+  condition: RTD (75 F dry)
+  statistic: CV
+  value: 4.86
+  unit: '%'
+  value_si: 0.0486
+  where: Table 4-4
+  confirmed_twice: true
+  note: raw CV
+- id: ncamp-im7-mtm451-sar.E1c.rtd.n
+  source: ncamp-im7-mtm451-sar
+  quantity: 0 deg compression modulus specimens
+  layup: '[0]16'
+  condition: RTD (75 F dry)
+  statistic: n
+  value: 23
+  unit: count
+  value_si: 23
+  where: Table 4-4
+  confirmed_twice: false
+  note: SAR count; the data-report count was unreadable or differs
+- id: ncamp-im7-mtm451-sar.F2tu.rtd.mean
+  source: ncamp-im7-mtm451-sar
+  quantity: 90 deg tension strength
+  layup: '[90]16'
+  condition: RTD (75 F dry)
+  statistic: mean
+  value: 7.59
+  unit: ksi
+  value_si: 52.3312
+  where: Table 4-5
+  confirmed_twice: true
+  note: as measured; very high scatter
+- id: ncamp-im7-mtm451-sar.F2tu.rtd.cv
+  source: ncamp-im7-mtm451-sar
+  quantity: 90 deg tension strength
+  layup: '[90]16'
+  condition: RTD (75 F dry)
+  statistic: CV
+  value: 16.97
+  unit: '%'
+  value_si: 0.1697
+  where: Table 4-5
+  confirmed_twice: true
+  note: raw CV
+- id: ncamp-im7-mtm451-sar.F2tu.rtd.n
+  source: ncamp-im7-mtm451-sar
+  quantity: 90 deg tension strength specimens
+  layup: '[90]16'
+  condition: RTD (75 F dry)
+  statistic: n
+  value: 21
+  unit: count
+  value_si: 21
+  where: Table 4-5
+  confirmed_twice: false
+  note: SAR count; the data-report count was unreadable or differs
+- id: ncamp-im7-mtm451-sar.E2t.rtd.mean
+  source: ncamp-im7-mtm451-sar
+  quantity: 90 deg tension modulus
+  layup: '[90]16'
+  condition: RTD (75 F dry)
+  statistic: mean
+  value: 1.11
+  unit: Msi
+  value_si: 7.65318
+  where: Table 4-6
+  confirmed_twice: true
+  note: as measured
+- id: ncamp-im7-mtm451-sar.E2t.rtd.cv
+  source: ncamp-im7-mtm451-sar
+  quantity: 90 deg tension modulus
+  layup: '[90]16'
+  condition: RTD (75 F dry)
+  statistic: CV
+  value: 5.08
+  unit: '%'
+  value_si: 0.0508
+  where: Table 4-6
+  confirmed_twice: true
+  note: raw CV
+- id: ncamp-im7-mtm451-sar.E2t.rtd.n
+  source: ncamp-im7-mtm451-sar
+  quantity: 90 deg tension modulus specimens
+  layup: '[90]16'
+  condition: RTD (75 F dry)
+  statistic: n
+  value: 23
+  unit: count
+  value_si: 23
+  where: Table 4-6
+  confirmed_twice: false
+  note: SAR count; the data-report count was unreadable or differs
+- id: ncamp-im7-mtm451-sar.F2cu.rtd.mean
+  source: ncamp-im7-mtm451-sar
+  quantity: 90 deg compression strength
+  layup: '[90]16'
+  condition: RTD (75 F dry)
+  statistic: mean
+  value: 27.96
+  unit: ksi
+  value_si: 192.777
+  where: Table 4-7
+  confirmed_twice: true
+  note: as measured
+- id: ncamp-im7-mtm451-sar.F2cu.rtd.cv
+  source: ncamp-im7-mtm451-sar
+  quantity: 90 deg compression strength
+  layup: '[90]16'
+  condition: RTD (75 F dry)
+  statistic: CV
+  value: 3.29
+  unit: '%'
+  value_si: 0.0329
+  where: Table 4-7
+  confirmed_twice: true
+  note: raw CV
+- id: ncamp-im7-mtm451-sar.F2cu.rtd.n
+  source: ncamp-im7-mtm451-sar
+  quantity: 90 deg compression strength specimens
+  layup: '[90]16'
+  condition: RTD (75 F dry)
+  statistic: n
+  value: 18
+  unit: count
+  value_si: 18
+  where: Table 4-7
+  confirmed_twice: false
+  note: SAR count; the data-report count was unreadable or differs
+- id: ncamp-im7-mtm451-sar.E2c.rtd.mean
+  source: ncamp-im7-mtm451-sar
+  quantity: 90 deg compression modulus
+  layup: '[90]16'
+  condition: RTD (75 F dry)
+  statistic: mean
+  value: 1.22
+  unit: Msi
+  value_si: 8.4116
+  where: Table 4-8
+  confirmed_twice: true
+  note: as measured
+- id: ncamp-im7-mtm451-sar.E2c.rtd.cv
+  source: ncamp-im7-mtm451-sar
+  quantity: 90 deg compression modulus
+  layup: '[90]16'
+  condition: RTD (75 F dry)
+  statistic: CV
+  value: 3.07
+  unit: '%'
+  value_si: 0.0307
+  where: Table 4-8
+  confirmed_twice: true
+  note: raw CV
+- id: ncamp-im7-mtm451-sar.E2c.rtd.n
+  source: ncamp-im7-mtm451-sar
+  quantity: 90 deg compression modulus specimens
+  layup: '[90]16'
+  condition: RTD (75 F dry)
+  statistic: n
+  value: 18
+  unit: count
+  value_si: 18
+  where: Table 4-8
+  confirmed_twice: false
+  note: SAR count; the data-report count was unreadable or differs
+- id: ncamp-im7-mtm451-sar.UNT0.rtd.mean
+  source: ncamp-im7-mtm451-sar
+  quantity: UNT0 cross-ply tension strength
+  layup: '[0/90]4S'
+  condition: RTD (75 F dry)
+  statistic: mean
+  value: 181.55
+  unit: ksi
+  value_si: 1251.74
+  where: Table 4-9
+  confirmed_twice: true
+  note: normalized; data report read as n = 20
+- id: ncamp-im7-mtm451-sar.UNT0.rtd.cv
+  source: ncamp-im7-mtm451-sar
+  quantity: UNT0 cross-ply tension strength
+  layup: '[0/90]4S'
+  condition: RTD (75 F dry)
+  statistic: CV
+  value: 4.94
+  unit: '%'
+  value_si: 0.0494
+  where: Table 4-9
+  confirmed_twice: true
+  note: raw CV
+- id: ncamp-im7-mtm451-sar.UNT0.rtd.n
+  source: ncamp-im7-mtm451-sar
+  quantity: UNT0 cross-ply tension strength specimens
+  layup: '[0/90]4S'
+  condition: RTD (75 F dry)
+  statistic: n
+  value: 19
+  unit: count
+  value_si: 19
+  where: Table 4-9
+  confirmed_twice: false
+  note: SAR count; the data-report count was unreadable or differs
+- id: ncamp-im7-mtm451-sar.UNT0-E.rtd.mean
+  source: ncamp-im7-mtm451-sar
+  quantity: UNT0 cross-ply tension modulus
+  layup: '[0/90]4S'
+  condition: RTD (75 F dry)
+  statistic: mean
+  value: 11.62
+  unit: Msi
+  value_si: 80.1171
+  where: Table 4-10
+  confirmed_twice: true
+  note: normalized
+- id: ncamp-im7-mtm451-sar.UNT0-E.rtd.cv
+  source: ncamp-im7-mtm451-sar
+  quantity: UNT0 cross-ply tension modulus
+  layup: '[0/90]4S'
+  condition: RTD (75 F dry)
+  statistic: CV
+  value: 4.48
+  unit: '%'
+  value_si: 0.0448
+  where: Table 4-10
+  confirmed_twice: true
+  note: raw CV
+- id: ncamp-im7-mtm451-sar.UNT0-E.rtd.n
+  source: ncamp-im7-mtm451-sar
+  quantity: UNT0 cross-ply tension modulus specimens
+  layup: '[0/90]4S'
+  condition: RTD (75 F dry)
+  statistic: n
+  value: 20
+  unit: count
+  value_si: 20
+  where: Table 4-10
+  confirmed_twice: false
+  note: ''
+- id: ncamp-im7-mtm451-sar.UNC0.rtd.mean
+  source: ncamp-im7-mtm451-sar
+  quantity: UNC0 cross-ply compression strength
+  layup: '[90/0]4S'
+  condition: RTD (75 F dry)
+  statistic: mean
+  value: 99.65
+  unit: ksi
+  value_si: 687.063
+  where: Table 4-11
+  confirmed_twice: true
+  note: normalized; 2 batches, data report read as about 11 specimens
+- id: ncamp-im7-mtm451-sar.UNC0.rtd.cv
+  source: ncamp-im7-mtm451-sar
+  quantity: UNC0 cross-ply compression strength
+  layup: '[90/0]4S'
+  condition: RTD (75 F dry)
+  statistic: CV
+  value: 9.69
+  unit: '%'
+  value_si: 0.0969
+  where: Table 4-11
+  confirmed_twice: true
+  note: raw CV
+- id: ncamp-im7-mtm451-sar.UNC0.rtd.n
+  source: ncamp-im7-mtm451-sar
+  quantity: UNC0 cross-ply compression strength specimens
+  layup: '[90/0]4S'
+  condition: RTD (75 F dry)
+  statistic: n
+  value: 8
+  unit: count
+  value_si: 8
+  where: Table 4-11
+  confirmed_twice: false
+  note: SAR count; the data-report count was unreadable or differs
+- id: ncamp-im7-mtm451-sar.UNC0-E.rtd.mean
+  source: ncamp-im7-mtm451-sar
+  quantity: UNC0 cross-ply compression modulus
+  layup: '[90/0]4S'
+  condition: RTD (75 F dry)
+  statistic: mean
+  value: 11.11
+  unit: Msi
+  value_si: 76.6008
+  where: Table 4-12
+  confirmed_twice: true
+  note: normalized
+- id: ncamp-im7-mtm451-sar.UNC0-E.rtd.cv
+  source: ncamp-im7-mtm451-sar
+  quantity: UNC0 cross-ply compression modulus
+  layup: '[90/0]4S'
+  condition: RTD (75 F dry)
+  statistic: CV
+  value: 6.54
+  unit: '%'
+  value_si: 0.0654
+  where: Table 4-12
+  confirmed_twice: true
+  note: raw CV
+- id: ncamp-im7-mtm451-sar.UNC0-E.rtd.n
+  source: ncamp-im7-mtm451-sar
+  quantity: UNC0 cross-ply compression modulus specimens
+  layup: '[90/0]4S'
+  condition: RTD (75 F dry)
+  statistic: n
+  value: 8
+  unit: count
+  value_si: 8
+  where: Table 4-12
+  confirmed_twice: false
+  note: ''
+- id: ncamp-im7-mtm451-mpdr.IPS02.rtd.mean
+  source: ncamp-im7-mtm451-mpdr
+  quantity: in-plane shear strength, 0.2 % offset
+  layup: '[45/-45]2S'
+  condition: RTD (75 F dry)
+  statistic: mean
+  value: 6.386
+  unit: ksi
+  value_si: 44.0299
+  where: Table 2-1, p. 28
+  confirmed_twice: true
+  note: as measured. SAR prints 6.39
+- id: ncamp-im7-mtm451-mpdr.IPS02.rtd.cv
+  source: ncamp-im7-mtm451-mpdr
+  quantity: in-plane shear strength, 0.2 % offset
+  layup: '[45/-45]2S'
+  condition: RTD (75 F dry)
+  statistic: CV
+  value: 2.741
+  unit: '%'
+  value_si: 0.02741
+  where: p. 28
+  confirmed_twice: false
+  note: raw CV
+- id: ncamp-im7-mtm451-mpdr.G12.rtd.mean
+  source: ncamp-im7-mtm451-mpdr
+  quantity: in-plane shear modulus
+  layup: '[45/-45]2S'
+  condition: RTD (75 F dry)
+  statistic: mean
+  value: 0.566
+  unit: Msi
+  value_si: 3.90243
+  where: Table 2-1, p. 28
+  confirmed_twice: true
+  note: 'as measured. '
+- id: ncamp-im7-mtm451-mpdr.G12.rtd.cv
+  source: ncamp-im7-mtm451-mpdr
+  quantity: in-plane shear modulus
+  layup: '[45/-45]2S'
+  condition: RTD (75 F dry)
+  statistic: CV
+  value: 3.379
+  unit: '%'
+  value_si: 0.03379
+  where: p. 28
+  confirmed_twice: false
+  note: raw CV
+- id: ncamp-im7-mtm451-mpdr.IPS5.rtd.mean
+  source: ncamp-im7-mtm451-mpdr
+  quantity: in-plane shear strength at 5 % strain
+  layup: '[45/-45]2S'
+  condition: RTD (75 F dry)
+  statistic: mean
+  value: 10.45
+  unit: ksi
+  value_si: 72.0502
+  where: Table 2-1, p. 28
+  confirmed_twice: true
+  note: as measured. SAR summary prints modified CV 6.00
+- id: ncamp-im7-mtm451-mpdr.SBS.rtd.mean
+  source: ncamp-im7-mtm451-mpdr
+  quantity: short beam strength
+  layup: '[0]16'
+  condition: RTD (75 F dry)
+  statistic: mean
+  value: 14.47
+  unit: ksi
+  value_si: 99.7671
+  where: Table 2-1, p. 37
+  confirmed_twice: true
+  note: as measured. apparent value; no recommended B-basis
+- id: ncamp-im7-mtm451-mpdr.SBS.rtd.cv
+  source: ncamp-im7-mtm451-mpdr
+  quantity: short beam strength
+  layup: '[0]16'
+  condition: RTD (75 F dry)
+  statistic: CV
+  value: 3.75
+  unit: '%'
+  value_si: 0.0375
+  where: p. 37
+  confirmed_twice: true
+  note: raw CV
+- id: ncamp-im7-mtm451-mpdr.nu12c.rtd.mean
+  source: ncamp-im7-mtm451-mpdr
+  quantity: major Poisson ratio, COMPRESSION
+  layup: '[0]16'
+  condition: RTD (75 F dry)
+  statistic: mean
+  value: 0.361
+  unit: '-'
+  value_si: 0.361
+  where: Table 2-1
+  confirmed_twice: true
+  note: no tension nu12 is reported
+- id: ncamp-im7-mtm451-sar.F1tu.rtd.b-basis
+  source: ncamp-im7-mtm451-sar
+  quantity: F1tu from UNT0
+  layup: lamina
+  condition: RTD (75 F dry)
+  statistic: B-basis
+  value: 315.11
+  unit: ksi
+  value_si: 2172.61
+  where: Table 3-1
+  confirmed_twice: true
+  note: NCAMP recommended, modified CV
+- id: ncamp-im7-mtm451-sar.F2cu.rtd.b-basis
+  source: ncamp-im7-mtm451-sar
+  quantity: F2cu
+  layup: lamina
+  condition: RTD (75 F dry)
+  statistic: B-basis
+  value: 24.92
+  unit: ksi
+  value_si: 171.817
+  where: Table 3-1
+  confirmed_twice: true
+  note: NCAMP recommended, modified CV
+- id: ncamp-im7-mtm451-sar.IPS02.rtd.b-basis
+  source: ncamp-im7-mtm451-sar
+  quantity: in-plane shear 0.2 % offset
+  layup: lamina
+  condition: RTD (75 F dry)
+  statistic: B-basis
+  value: 5.63
+  unit: ksi
+  value_si: 38.8175
+  where: Table 3-1
+  confirmed_twice: true
+  note: NCAMP recommended, modified CV
+- id: ncamp-im7-mtm451-sar.IPS5.rtd.b-basis
+  source: ncamp-im7-mtm451-sar
+  quantity: in-plane shear at 5 % strain
+  layup: lamina
+  condition: RTD (75 F dry)
+  statistic: B-basis
+  value: 9.29
+  unit: ksi
+  value_si: 64.0523
+  where: Table 3-1
+  confirmed_twice: true
+  note: NCAMP recommended, modified CV
+- id: ncamp-im7-mtm451-sar.F2tu.rtd.b-estimate
+  source: ncamp-im7-mtm451-sar
+  quantity: F2tu
+  layup: '[90]16'
+  condition: RTD (75 F dry)
+  statistic: B-estimate
+  value: 1.53
+  unit: ksi
+  value_si: 10.549
+  where: Table 4-5
+  confirmed_twice: false
+  note: ANOVA, 3 batches; no recommended B-basis (large batch-to-batch variation)
+- id: ncamp-im7-mtm451-sar.F1cu.rtd.b-estimate
+  source: ncamp-im7-mtm451-sar
+  quantity: F1cu from UNC0
+  layup: lamina
+  condition: RTD (75 F dry)
+  statistic: B-estimate
+  value: 149.59
+  unit: ksi
+  value_si: 1031.39
+  where: Table 4-3
+  confirmed_twice: false
+  note: modified CV (pooled 149.84); insufficient data for a B-basis
+- id: ncamp-im7-mtm451-mpdr.CPT.nominal
+  source: ncamp-im7-mtm451-mpdr
+  quantity: nominal cured ply thickness
+  layup: lamina
+  condition: '-'
+  statistic: single
+  value: 0.0055
+  unit: in
+  value_si: 0.1397
+  where: Table 2-1
+  confirmed_twice: false
+  note: normalizing thickness; panel average 0.0056 in, range 0.0050-0.0066 in
+- id: ncamp-im7-mtm451-mpdr.Vf-min.panels
+  source: ncamp-im7-mtm451-mpdr
+  quantity: fibre volume, lowest individual sheet
+  layup: '-'
+  condition: '-'
+  statistic: single
+  value: 56.8
+  unit: '%'
+  value_si: 0.568
+  where: Section 2.3
+  confirmed_twice: false
+  note: read as 'about'; no overall average given
+- id: ncamp-im7-mtm451-mpdr.Vf-max.panels
+  source: ncamp-im7-mtm451-mpdr
+  quantity: fibre volume, highest individual sheet
+  layup: '-'
+  condition: '-'
+  statistic: single
+  value: 59.1
+  unit: '%'
+  value_si: 0.591
+  where: Section 2.3
+  confirmed_twice: false
+  note: read as 'about'
+- id: ncamp-im7-mtm451-mpdr.UNT1.rtd.mean
+  source: ncamp-im7-mtm451-mpdr
+  quantity: unnotched tension strength
+  layup: '[45/0/-45/90]3S (25/50/25)'
+  condition: RTD (75 F dry)
+  statistic: mean
+  value: 132.81
+  unit: ksi
+  value_si: 915.693
+  where: Table 2-2 and p. 30
+  confirmed_twice: true
+  note: 'normalized, gross section. '
+- id: ncamp-im7-mtm451-mpdr.UNT1.rtd.cv
+  source: ncamp-im7-mtm451-mpdr
+  quantity: unnotched tension strength
+  layup: '[45/0/-45/90]3S (25/50/25)'
+  condition: RTD (75 F dry)
+  statistic: CV
+  value: 4.94
+  unit: '%'
+  value_si: 0.0494
+  where: p. 30
+  confirmed_twice: false
+  note: 'raw CV, normalized. '
+- id: ncamp-im7-mtm451-mpdr.UNT1.rtd.n
+  source: ncamp-im7-mtm451-mpdr
+  quantity: unnotched tension specimens
+  layup: '[45/0/-45/90]3S (25/50/25)'
+  condition: RTD (75 F dry)
+  statistic: n
+  value: 18
+  unit: count
+  value_si: 18
+  where: p. 30
+  confirmed_twice: false
+  note: 3 batches
+- id: ncamp-im7-mtm451-mpdr.UNT1-E.rtd.mean
+  source: ncamp-im7-mtm451-mpdr
+  quantity: unnotched tension modulus
+  layup: '[45/0/-45/90]3S (25/50/25)'
+  condition: RTD (75 F dry)
+  statistic: mean
+  value: 8.13
+  unit: Msi
+  value_si: 56.0544
+  where: Table 2-2 and p. 30
+  confirmed_twice: true
+  note: normalized
+- id: ncamp-im7-mtm451-mpdr.UNT1-E.rtd.cv
+  source: ncamp-im7-mtm451-mpdr
+  quantity: unnotched tension modulus
+  layup: '[45/0/-45/90]3S (25/50/25)'
+  condition: RTD (75 F dry)
+  statistic: CV
+  value: 2.33
+  unit: '%'
+  value_si: 0.0233
+  where: p. 30
+  confirmed_twice: false
+  note: raw CV, normalized
+- id: ncamp-im7-mtm451-mpdr.UNT2.rtd.mean
+  source: ncamp-im7-mtm451-mpdr
+  quantity: unnotched tension strength
+  layup: '[45/-45/0/45/-45/90/45/-45/45/-45]S (10/80/10)'
+  condition: RTD (75 F dry)
+  statistic: mean
+  value: 75.11
+  unit: ksi
+  value_si: 517.865
+  where: Table 2-2 and p. 31
+  confirmed_twice: true
+  note: normalized, gross section. ONE BATCH. SAR Table 3-2 as read swaps the 10/80/10 and 50/40/10 labels; layup taken from the data report, which was
+    read three times
+- id: ncamp-im7-mtm451-mpdr.UNT2.rtd.cv
+  source: ncamp-im7-mtm451-mpdr
+  quantity: unnotched tension strength
+  layup: '[45/-45/0/45/-45/90/45/-45/45/-45]S (10/80/10)'
+  condition: RTD (75 F dry)
+  statistic: CV
+  value: 1.95
+  unit: '%'
+  value_si: 0.0195
+  where: p. 31
+  confirmed_twice: true
+  note: 'raw CV, normalized. ONE BATCH. '
+- id: ncamp-im7-mtm451-mpdr.UNT2.rtd.n
+  source: ncamp-im7-mtm451-mpdr
+  quantity: unnotched tension specimens
+  layup: '[45/-45/0/45/-45/90/45/-45/45/-45]S (10/80/10)'
+  condition: RTD (75 F dry)
+  statistic: n
+  value: 6
+  unit: count
+  value_si: 6
+  where: p. 31
+  confirmed_twice: false
+  note: 1 batch
+- id: ncamp-im7-mtm451-mpdr.UNT2-E.rtd.mean
+  source: ncamp-im7-mtm451-mpdr
+  quantity: unnotched tension modulus
+  layup: '[45/-45/0/45/-45/90/45/-45/45/-45]S (10/80/10)'
+  condition: RTD (75 F dry)
+  statistic: mean
+  value: 4.91
+  unit: Msi
+  value_si: 33.8533
+  where: Table 2-2 and p. 31
+  confirmed_twice: true
+  note: normalized
+- id: ncamp-im7-mtm451-mpdr.UNT2-E.rtd.cv
+  source: ncamp-im7-mtm451-mpdr
+  quantity: unnotched tension modulus
+  layup: '[45/-45/0/45/-45/90/45/-45/45/-45]S (10/80/10)'
+  condition: RTD (75 F dry)
+  statistic: CV
+  value: 2.35
+  unit: '%'
+  value_si: 0.0235
+  where: p. 31
+  confirmed_twice: false
+  note: raw CV, normalized
+- id: ncamp-im7-mtm451-mpdr.UNT3.rtd.mean
+  source: ncamp-im7-mtm451-mpdr
+  quantity: unnotched tension strength
+  layup: '[0/0/45/0/90/-45/0/45/0/-45]S (50/40/10)'
+  condition: RTD (75 F dry)
+  statistic: mean
+  value: 206.81
+  unit: ksi
+  value_si: 1425.9
+  where: Table 2-2 and p. 32
+  confirmed_twice: true
+  note: normalized, gross section. ONE BATCH. SAR Table 3-2 as read swaps the 10/80/10 and 50/40/10 labels; layup taken from the data report, which was
+    read three times
+- id: ncamp-im7-mtm451-mpdr.UNT3.rtd.cv
+  source: ncamp-im7-mtm451-mpdr
+  quantity: unnotched tension strength
+  layup: '[0/0/45/0/90/-45/0/45/0/-45]S (50/40/10)'
+  condition: RTD (75 F dry)
+  statistic: CV
+  value: 5.08
+  unit: '%'
+  value_si: 0.0508
+  where: p. 32
+  confirmed_twice: true
+  note: 'raw CV, normalized. ONE BATCH. '
+- id: ncamp-im7-mtm451-mpdr.UNT3.rtd.n
+  source: ncamp-im7-mtm451-mpdr
+  quantity: unnotched tension specimens
+  layup: '[0/0/45/0/90/-45/0/45/0/-45]S (50/40/10)'
+  condition: RTD (75 F dry)
+  statistic: n
+  value: 6
+  unit: count
+  value_si: 6
+  where: p. 32
+  confirmed_twice: false
+  note: 1 batch
+- id: ncamp-im7-mtm451-mpdr.UNT3-E.rtd.mean
+  source: ncamp-im7-mtm451-mpdr
+  quantity: unnotched tension modulus
+  layup: '[0/0/45/0/90/-45/0/45/0/-45]S (50/40/10)'
+  condition: RTD (75 F dry)
+  statistic: mean
+  value: 12.68
+  unit: Msi
+  value_si: 87.4255
+  where: Table 2-2 and p. 32
+  confirmed_twice: true
+  note: normalized
+- id: ncamp-im7-mtm451-mpdr.UNT3-E.rtd.cv
+  source: ncamp-im7-mtm451-mpdr
+  quantity: unnotched tension modulus
+  layup: '[0/0/45/0/90/-45/0/45/0/-45]S (50/40/10)'
+  condition: RTD (75 F dry)
+  statistic: CV
+  value: 4.3
+  unit: '%'
+  value_si: 0.043
+  where: p. 32
+  confirmed_twice: false
+  note: raw CV, normalized
+- id: ncamp-im7-mtm451-mpdr.UNC1.rtd.mean
+  source: ncamp-im7-mtm451-mpdr
+  quantity: unnotched compression strength
+  layup: '[45/0/-45/90]3S (25/50/25)'
+  condition: RTD (75 F dry)
+  statistic: mean
+  value: 80.93
+  unit: ksi
+  value_si: 557.993
+  where: Table 2-2 and p. 34
+  confirmed_twice: true
+  note: 'normalized, gross section. '
+- id: ncamp-im7-mtm451-mpdr.UNC1.rtd.cv
+  source: ncamp-im7-mtm451-mpdr
+  quantity: unnotched compression strength
+  layup: '[45/0/-45/90]3S (25/50/25)'
+  condition: RTD (75 F dry)
+  statistic: CV
+  value: 3.57
+  unit: '%'
+  value_si: 0.0357
+  where: p. 34
+  confirmed_twice: true
+  note: 'raw CV, normalized. '
+- id: ncamp-im7-mtm451-mpdr.UNC1-E.rtd.mean
+  source: ncamp-im7-mtm451-mpdr
+  quantity: unnotched compression modulus
+  layup: '[45/0/-45/90]3S (25/50/25)'
+  condition: RTD (75 F dry)
+  statistic: mean
+  value: 7.59
+  unit: Msi
+  value_si: 52.3312
+  where: Table 2-2 and p. 34
+  confirmed_twice: true
+  note: normalized
+- id: ncamp-im7-mtm451-mpdr.UNC1-E.rtd.cv
+  source: ncamp-im7-mtm451-mpdr
+  quantity: unnotched compression modulus
+  layup: '[45/0/-45/90]3S (25/50/25)'
+  condition: RTD (75 F dry)
+  statistic: CV
+  value: 3.05
+  unit: '%'
+  value_si: 0.0305
+  where: p. 34
+  confirmed_twice: false
+  note: raw CV, normalized
+- id: ncamp-im7-mtm451-mpdr.UNC2.rtd.mean
+  source: ncamp-im7-mtm451-mpdr
+  quantity: unnotched compression strength
+  layup: '[45/-45/0/45/-45/90/45/-45/45/-45]S (10/80/10)'
+  condition: RTD (75 F dry)
+  statistic: mean
+  value: 58.08
+  unit: ksi
+  value_si: 400.447
+  where: Table 2-2 and p. 35
+  confirmed_twice: true
+  note: normalized, gross section. ONE BATCH. SAR Table 3-2 as read swaps the 10/80/10 and 50/40/10 labels; layup taken from the data report, which was
+    read three times
+- id: ncamp-im7-mtm451-mpdr.UNC2.rtd.cv
+  source: ncamp-im7-mtm451-mpdr
+  quantity: unnotched compression strength
+  layup: '[45/-45/0/45/-45/90/45/-45/45/-45]S (10/80/10)'
+  condition: RTD (75 F dry)
+  statistic: CV
+  value: 5.63
+  unit: '%'
+  value_si: 0.0563
+  where: p. 35
+  confirmed_twice: true
+  note: 'raw CV, normalized. ONE BATCH. '
+- id: ncamp-im7-mtm451-mpdr.UNC2.rtd.n
+  source: ncamp-im7-mtm451-mpdr
+  quantity: unnotched compression specimens
+  layup: '[45/-45/0/45/-45/90/45/-45/45/-45]S (10/80/10)'
+  condition: RTD (75 F dry)
+  statistic: n
+  value: 7
+  unit: count
+  value_si: 7
+  where: p. 35
+  confirmed_twice: false
+  note: planned 6; count garbled, verify
+- id: ncamp-im7-mtm451-mpdr.UNC2-E.rtd.mean
+  source: ncamp-im7-mtm451-mpdr
+  quantity: unnotched compression modulus
+  layup: '[45/-45/0/45/-45/90/45/-45/45/-45]S (10/80/10)'
+  condition: RTD (75 F dry)
+  statistic: mean
+  value: 4.81
+  unit: Msi
+  value_si: 33.1638
+  where: Table 2-2 and p. 35
+  confirmed_twice: true
+  note: normalized
+- id: ncamp-im7-mtm451-mpdr.UNC2-E.rtd.cv
+  source: ncamp-im7-mtm451-mpdr
+  quantity: unnotched compression modulus
+  layup: '[45/-45/0/45/-45/90/45/-45/45/-45]S (10/80/10)'
+  condition: RTD (75 F dry)
+  statistic: CV
+  value: 2.71
+  unit: '%'
+  value_si: 0.0271
+  where: p. 35
+  confirmed_twice: false
+  note: raw CV, normalized
+- id: ncamp-im7-mtm451-mpdr.UNC3.rtd.mean
+  source: ncamp-im7-mtm451-mpdr
+  quantity: unnotched compression strength
+  layup: '[0/0/45/0/90/-45/0/45/0/-45]S (50/40/10)'
+  condition: RTD (75 F dry)
+  statistic: mean
+  value: 93.43
+  unit: ksi
+  value_si: 644.177
+  where: Table 2-2 and p. 36
+  confirmed_twice: true
+  note: normalized, gross section. ONE BATCH. SAR Table 3-2 as read swaps the 10/80/10 and 50/40/10 labels; layup taken from the data report, which was
+    read three times
+- id: ncamp-im7-mtm451-mpdr.UNC3.rtd.cv
+  source: ncamp-im7-mtm451-mpdr
+  quantity: unnotched compression strength
+  layup: '[0/0/45/0/90/-45/0/45/0/-45]S (50/40/10)'
+  condition: RTD (75 F dry)
+  statistic: CV
+  value: 4.63
+  unit: '%'
+  value_si: 0.0463
+  where: p. 36
+  confirmed_twice: true
+  note: 'raw CV, normalized. ONE BATCH. '
+- id: ncamp-im7-mtm451-mpdr.UNC3.rtd.n
+  source: ncamp-im7-mtm451-mpdr
+  quantity: unnotched compression specimens
+  layup: '[0/0/45/0/90/-45/0/45/0/-45]S (50/40/10)'
+  condition: RTD (75 F dry)
+  statistic: n
+  value: 6
+  unit: count
+  value_si: 6
+  where: p. 36
+  confirmed_twice: false
+  note: 1 batch
+- id: ncamp-im7-mtm451-mpdr.UNC3-E.rtd.mean
+  source: ncamp-im7-mtm451-mpdr
+  quantity: unnotched compression modulus
+  layup: '[0/0/45/0/90/-45/0/45/0/-45]S (50/40/10)'
+  condition: RTD (75 F dry)
+  statistic: mean
+  value: 12.25
+  unit: Msi
+  value_si: 84.4608
+  where: Table 2-2 and p. 36
+  confirmed_twice: true
+  note: normalized
+- id: ncamp-im7-mtm451-mpdr.UNC3-E.rtd.cv
+  source: ncamp-im7-mtm451-mpdr
+  quantity: unnotched compression modulus
+  layup: '[0/0/45/0/90/-45/0/45/0/-45]S (50/40/10)'
+  condition: RTD (75 F dry)
+  statistic: CV
+  value: 3.14
+  unit: '%'
+  value_si: 0.0314
+  where: p. 36
+  confirmed_twice: false
+  note: raw CV, normalized
+- id: ncamp-im7-mtm451-mpdr.OHT1.rtd.mean
+  source: ncamp-im7-mtm451-mpdr
+  quantity: open-hole tension strength
+  layup: '[45/0/-45/90]3S (25/50/25)'
+  condition: RTD (75 F dry); hole 0.25 in, width 1.5 in
+  statistic: mean
+  value: 68.01
+  unit: ksi
+  value_si: 468.912
+  where: Table 2-2 and p. 39
+  confirmed_twice: true
+  note: 'normalized, gross section. '
+- id: ncamp-im7-mtm451-mpdr.OHT1.rtd.cv
+  source: ncamp-im7-mtm451-mpdr
+  quantity: open-hole tension strength
+  layup: '[45/0/-45/90]3S (25/50/25)'
+  condition: RTD (75 F dry); hole 0.25 in, width 1.5 in
+  statistic: CV
+  value: 3.67
+  unit: '%'
+  value_si: 0.0367
+  where: p. 39
+  confirmed_twice: true
+  note: 'raw CV, normalized. '
+- id: ncamp-im7-mtm451-mpdr.OHT1.rtd.n
+  source: ncamp-im7-mtm451-mpdr
+  quantity: open-hole tension specimens
+  layup: '[45/0/-45/90]3S (25/50/25)'
+  condition: RTD (75 F dry); hole 0.25 in, width 1.5 in
+  statistic: n
+  value: 18
+  unit: count
+  value_si: 18
+  where: p. 39
+  confirmed_twice: false
+  note: 'CONFLICT: SAR Table 5-1 read as 19'
+- id: ncamp-im7-mtm451-mpdr.OHT2.rtd.mean
+  source: ncamp-im7-mtm451-mpdr
+  quantity: open-hole tension strength
+  layup: '[45/-45/0/45/-45/90/45/-45/45/-45]S (10/80/10)'
+  condition: RTD (75 F dry); hole 0.25 in, width 1.5 in
+  statistic: mean
+  value: 46.98
+  unit: ksi
+  value_si: 323.916
+  where: Table 2-2 and p. 40
+  confirmed_twice: true
+  note: normalized, gross section. ONE BATCH. SAR Table 3-2 as read swaps the 10/80/10 and 50/40/10 labels; layup taken from the data report, which was
+    read three times
+- id: ncamp-im7-mtm451-mpdr.OHT2.rtd.cv
+  source: ncamp-im7-mtm451-mpdr
+  quantity: open-hole tension strength
+  layup: '[45/-45/0/45/-45/90/45/-45/45/-45]S (10/80/10)'
+  condition: RTD (75 F dry); hole 0.25 in, width 1.5 in
+  statistic: CV
+  value: 3.5
+  unit: '%'
+  value_si: 0.035
+  where: p. 40
+  confirmed_twice: true
+  note: 'raw CV, normalized. ONE BATCH. '
+- id: ncamp-im7-mtm451-mpdr.OHT2.rtd.n
+  source: ncamp-im7-mtm451-mpdr
+  quantity: open-hole tension specimens
+  layup: '[45/-45/0/45/-45/90/45/-45/45/-45]S (10/80/10)'
+  condition: RTD (75 F dry); hole 0.25 in, width 1.5 in
+  statistic: n
+  value: 6
+  unit: count
+  value_si: 6
+  where: p. 40
+  confirmed_twice: true
+  note: 1 batch
+- id: ncamp-im7-mtm451-mpdr.OHT3.rtd.mean
+  source: ncamp-im7-mtm451-mpdr
+  quantity: open-hole tension strength
+  layup: '[0/0/45/0/90/-45/0/45/0/-45]S (50/40/10)'
+  condition: RTD (75 F dry); hole 0.25 in, width 1.5 in
+  statistic: mean
+  value: 115.39
+  unit: ksi
+  value_si: 795.586
+  where: Table 2-2 and p. 41
+  confirmed_twice: true
+  note: normalized, gross section. ONE BATCH. SAR Table 3-2 as read swaps the 10/80/10 and 50/40/10 labels; layup taken from the data report, which was
+    read three times
+- id: ncamp-im7-mtm451-mpdr.OHT3.rtd.cv
+  source: ncamp-im7-mtm451-mpdr
+  quantity: open-hole tension strength
+  layup: '[0/0/45/0/90/-45/0/45/0/-45]S (50/40/10)'
+  condition: RTD (75 F dry); hole 0.25 in, width 1.5 in
+  statistic: CV
+  value: 3.8
+  unit: '%'
+  value_si: 0.038
+  where: p. 41
+  confirmed_twice: true
+  note: 'raw CV, normalized. ONE BATCH. '
+- id: ncamp-im7-mtm451-mpdr.OHT3.rtd.n
+  source: ncamp-im7-mtm451-mpdr
+  quantity: open-hole tension specimens
+  layup: '[0/0/45/0/90/-45/0/45/0/-45]S (50/40/10)'
+  condition: RTD (75 F dry); hole 0.25 in, width 1.5 in
+  statistic: n
+  value: 6
+  unit: count
+  value_si: 6
+  where: p. 41
+  confirmed_twice: false
+  note: 'CONFLICT: SAR Table 5-3 read as 8'
+- id: ncamp-im7-mtm451-mpdr.OHC1.rtd.mean
+  source: ncamp-im7-mtm451-mpdr
+  quantity: open-hole compression strength
+  layup: '[45/0/-45/90]3S (25/50/25)'
+  condition: RTD (75 F dry); hole 0.25 in, width 1.5 in
+  statistic: mean
+  value: 42.87
+  unit: ksi
+  value_si: 295.578
+  where: Table 2-2 and p. 45
+  confirmed_twice: true
+  note: 'normalized, gross section. '
+- id: ncamp-im7-mtm451-mpdr.OHC1.rtd.cv
+  source: ncamp-im7-mtm451-mpdr
+  quantity: open-hole compression strength
+  layup: '[45/0/-45/90]3S (25/50/25)'
+  condition: RTD (75 F dry); hole 0.25 in, width 1.5 in
+  statistic: CV
+  value: 2.44
+  unit: '%'
+  value_si: 0.0244
+  where: p. 45
+  confirmed_twice: true
+  note: 'raw CV, normalized. '
+- id: ncamp-im7-mtm451-mpdr.OHC1.rtd.n
+  source: ncamp-im7-mtm451-mpdr
+  quantity: open-hole compression specimens
+  layup: '[45/0/-45/90]3S (25/50/25)'
+  condition: RTD (75 F dry); hole 0.25 in, width 1.5 in
+  statistic: n
+  value: 18
+  unit: count
+  value_si: 18
+  where: p. 45
+  confirmed_twice: true
+  note: 3 batches
+- id: ncamp-im7-mtm451-mpdr.OHC2.rtd.mean
+  source: ncamp-im7-mtm451-mpdr
+  quantity: open-hole compression strength
+  layup: '[45/-45/0/45/-45/90/45/-45/45/-45]S (10/80/10)'
+  condition: RTD (75 F dry); hole 0.25 in, width 1.5 in
+  statistic: mean
+  value: 38.05
+  unit: ksi
+  value_si: 262.346
+  where: Table 2-2 and p. 46
+  confirmed_twice: true
+  note: normalized, gross section. ONE BATCH. SAR Table 3-2 as read swaps the 10/80/10 and 50/40/10 labels; layup taken from the data report, which was
+    read three times
+- id: ncamp-im7-mtm451-mpdr.OHC2.rtd.cv
+  source: ncamp-im7-mtm451-mpdr
+  quantity: open-hole compression strength
+  layup: '[45/-45/0/45/-45/90/45/-45/45/-45]S (10/80/10)'
+  condition: RTD (75 F dry); hole 0.25 in, width 1.5 in
+  statistic: CV
+  value: 3.26
+  unit: '%'
+  value_si: 0.0326
+  where: p. 46
+  confirmed_twice: true
+  note: 'raw CV, normalized. ONE BATCH. '
+- id: ncamp-im7-mtm451-mpdr.OHC2.rtd.n
+  source: ncamp-im7-mtm451-mpdr
+  quantity: open-hole compression specimens
+  layup: '[45/-45/0/45/-45/90/45/-45/45/-45]S (10/80/10)'
+  condition: RTD (75 F dry); hole 0.25 in, width 1.5 in
+  statistic: n
+  value: 6
+  unit: count
+  value_si: 6
+  where: p. 46
+  confirmed_twice: true
+  note: 1 batch
+- id: ncamp-im7-mtm451-mpdr.OHC3.rtd.mean
+  source: ncamp-im7-mtm451-mpdr
+  quantity: open-hole compression strength
+  layup: '[0/0/45/0/90/-45/0/45/0/-45]S (50/40/10)'
+  condition: RTD (75 F dry); hole 0.25 in, width 1.5 in
+  statistic: mean
+  value: 49.93
+  unit: ksi
+  value_si: 344.255
+  where: Table 2-2 and p. 47
+  confirmed_twice: true
+  note: normalized, gross section. ONE BATCH. SAR Table 3-2 as read swaps the 10/80/10 and 50/40/10 labels; layup taken from the data report, which was
+    read three times
+- id: ncamp-im7-mtm451-mpdr.OHC3.rtd.cv
+  source: ncamp-im7-mtm451-mpdr
+  quantity: open-hole compression strength
+  layup: '[0/0/45/0/90/-45/0/45/0/-45]S (50/40/10)'
+  condition: RTD (75 F dry); hole 0.25 in, width 1.5 in
+  statistic: CV
+  value: 7.64
+  unit: '%'
+  value_si: 0.0764
+  where: p. 47
+  confirmed_twice: true
+  note: 'raw CV, normalized. ONE BATCH. '
+- id: ncamp-im7-mtm451-mpdr.OHC3.rtd.n
+  source: ncamp-im7-mtm451-mpdr
+  quantity: open-hole compression specimens
+  layup: '[0/0/45/0/90/-45/0/45/0/-45]S (50/40/10)'
+  condition: RTD (75 F dry); hole 0.25 in, width 1.5 in
+  statistic: n
+  value: 7
+  unit: count
+  value_si: 7
+  where: p. 47
+  confirmed_twice: true
+  note: 1 batch
+- id: ncamp-im7-mtm451-mpdr.UNC1-nu.rtd.mean
+  source: ncamp-im7-mtm451-mpdr
+  quantity: laminate Poisson ratio, compression
+  layup: '[45/0/-45/90]3S (25/50/25)'
+  condition: RTD (75 F dry)
+  statistic: mean
+  value: 0.292
+  unit: '-'
+  value_si: 0.292
+  where: Table 2-2
+  confirmed_twice: false
+  note: as measured
+- id: ncamp-im7-mtm451-mpdr.UNC2-nu.rtd.mean
+  source: ncamp-im7-mtm451-mpdr
+  quantity: laminate Poisson ratio, compression
+  layup: '[45/-45/0/45/-45/90/45/-45/45/-45]S (10/80/10)'
+  condition: RTD (75 F dry)
+  statistic: mean
+  value: 0.574
+  unit: '-'
+  value_si: 0.574
+  where: Table 2-2
+  confirmed_twice: false
+  note: as measured
+- id: ncamp-im7-mtm451-mpdr.UNC3-nu.rtd.mean
+  source: ncamp-im7-mtm451-mpdr
+  quantity: laminate Poisson ratio, compression
+  layup: '[0/0/45/0/90/-45/0/45/0/-45]S (50/40/10)'
+  condition: RTD (75 F dry)
+  statistic: mean
+  value: 0.447
+  unit: '-'
+  value_si: 0.447
+  where: Table 2-2
+  confirmed_twice: false
+  note: as measured
+- id: ncamp-im7-mtm451-sar.OHT1.rtd.n
+  source: ncamp-im7-mtm451-sar
+  quantity: open-hole tension specimens
+  layup: '[45/0/-45/90]3S (25/50/25)'
+  condition: RTD (75 F dry); hole 0.25 in, width 1.5 in
+  statistic: n
+  value: 19
+  unit: count
+  value_si: 19
+  where: Table 5-1
+  confirmed_twice: false
+  note: CONFLICT with data report 18
+- id: ncamp-im7-mtm451-sar.OHT3.rtd.n
+  source: ncamp-im7-mtm451-sar
+  quantity: open-hole tension specimens
+  layup: '[0/0/45/0/90/-45/0/45/0/-45]S (50/40/10)'
+  condition: RTD (75 F dry); hole 0.25 in, width 1.5 in
+  statistic: n
+  value: 8
+  unit: count
+  value_si: 8
+  where: Table 5-3
+  confirmed_twice: false
+  note: CONFLICT with data report 6
+- id: ncamp-im7-mtm451-sar.UNT1.rtd.b-basis
+  source: ncamp-im7-mtm451-sar
+  quantity: unnotched tension strength
+  layup: '[45/0/-45/90]3S (25/50/25)'
+  condition: RTD (75 F dry)
+  statistic: B-basis
+  value: 115.85
+  unit: ksi
+  value_si: 798.758
+  where: Table 3-2
+  confirmed_twice: false
+  note: 'NCAMP recommended, modified CV, normalized; table scrambled in extraction. '
+- id: ncamp-im7-mtm451-sar.OHT1.rtd.b-basis
+  source: ncamp-im7-mtm451-sar
+  quantity: open-hole tension strength
+  layup: '[45/0/-45/90]3S (25/50/25)'
+  condition: RTD (75 F dry); hole 0.25 in, width 1.5 in
+  statistic: B-basis
+  value: 60.46
+  unit: ksi
+  value_si: 416.857
+  where: Table 3-2
+  confirmed_twice: false
+  note: 'NCAMP recommended, modified CV, normalized; table scrambled in extraction. Table 5-1 pooled, unmodified: 62.92'
+- id: ncamp-im7-mtm451-sar.OHC1.rtd.b-basis
+  source: ncamp-im7-mtm451-sar
+  quantity: open-hole compression strength
+  layup: '[45/0/-45/90]3S (25/50/25)'
+  condition: RTD (75 F dry); hole 0.25 in, width 1.5 in
+  statistic: B-basis
+  value: 37.79
+  unit: ksi
+  value_si: 260.553
+  where: Table 3-2
+  confirmed_twice: false
+  note: 'NCAMP recommended, modified CV, normalized; table scrambled in extraction. Table 5-4 ANOVA B-estimate: 36.58'
+- id: ncamp-im7-mtm451-sar.OHT2.rtd.b-estimate
+  source: ncamp-im7-mtm451-sar
+  quantity: open-hole tension strength
+  layup: '[45/-45/0/45/-45/90/45/-45/45/-45]S (10/80/10)'
+  condition: RTD (75 F dry); hole 0.25 in, width 1.5 in
+  statistic: B-estimate
+  value: 42.0
+  unit: ksi
+  value_si: 289.58
+  where: Table 5-2
+  confirmed_twice: false
+  note: 'LVM method, one batch; Table 3-2 prints ''NA: I''. RTD column inferred by the reader where two values share a row'
+- id: ncamp-im7-mtm451-sar.OHT3.rtd.b-estimate
+  source: ncamp-im7-mtm451-sar
+  quantity: open-hole tension strength
+  layup: '[0/0/45/0/90/-45/0/45/0/-45]S (50/40/10)'
+  condition: RTD (75 F dry); hole 0.25 in, width 1.5 in
+  statistic: B-estimate
+  value: 107.21
+  unit: ksi
+  value_si: 739.187
+  where: Table 5-3
+  confirmed_twice: false
+  note: 'LVM method, one batch; Table 3-2 prints ''NA: I''. RTD column inferred by the reader where two values share a row'
+- id: ncamp-im7-mtm451-sar.OHC2.rtd.b-estimate
+  source: ncamp-im7-mtm451-sar
+  quantity: open-hole compression strength
+  layup: '[45/-45/0/45/-45/90/45/-45/45/-45]S (10/80/10)'
+  condition: RTD (75 F dry); hole 0.25 in, width 1.5 in
+  statistic: B-estimate
+  value: 29.42
+  unit: ksi
+  value_si: 202.844
+  where: Table 5-5
+  confirmed_twice: false
+  note: 'LVM method, one batch; Table 3-2 prints ''NA: I''. RTD column inferred by the reader where two values share a row'
+- id: ncamp-im7-mtm451-sar.OHC3.rtd.b-estimate
+  source: ncamp-im7-mtm451-sar
+  quantity: open-hole compression strength
+  layup: '[0/0/45/0/90/-45/0/45/0/-45]S (50/40/10)'
+  condition: RTD (75 F dry); hole 0.25 in, width 1.5 in
+  statistic: B-estimate
+  value: 38.98
+  unit: ksi
+  value_si: 268.758
+  where: Table 5-6
+  confirmed_twice: false
+  note: 'LVM method, one batch; Table 3-2 prints ''NA: I''. RTD column inferred by the reader where two values share a row'
+- id: ncamp-im7-mtm451-mpdr.hole.diameter
+  source: ncamp-im7-mtm451-mpdr
+  quantity: hole diameter, open-hole tests
+  layup: '-'
+  condition: '-'
+  statistic: single
+  value: 0.25
+  unit: in
+  value_si: 6.35
+  where: test matrix notes
+  confirmed_twice: false
+  note: +/-0.003 in
+- id: ncamp-im7-mtm451-mpdr.width.specimen
+  source: ncamp-im7-mtm451-mpdr
+  quantity: specimen width, open and filled hole tests
+  layup: '-'
+  condition: '-'
+  statistic: single
+  value: 1.5
+  unit: in
+  value_si: 38.1
+  where: test matrix notes
+  confirmed_twice: false
+  note: ''
+- id: nasa-thinply-im7-8552.UNT-30gsm.rtd.mean
+  source: nasa-thinply-im7-8552
+  quantity: unnotched tension strength, 30gsm thin ply
+  layup: quasi-isotropic (sequence not read)
+  condition: RTD
+  statistic: mean
+  value: 137.9
+  unit: ksi
+  value_si: 950.787
+  where: Table 3
+  confirmed_twice: false
+  note: IM7/8552 thin-ply panels, compare the NCAMP quasi-isotropic value
+- id: nasa-thinply-im7-8552.UNT-70gsm.rtd.mean
+  source: nasa-thinply-im7-8552
+  quantity: unnotched tension strength, 70gsm thin ply
+  layup: quasi-isotropic (sequence not read)
+  condition: RTD
+  statistic: mean
+  value: 135.2
+  unit: ksi
+  value_si: 932.171
+  where: Table 3
+  confirmed_twice: false
+  note: IM7/8552 thin-ply panels, compare the NCAMP quasi-isotropic value
+- id: nasa-thinply-im7-8552.UNC-30gsm.rtd.mean
+  source: nasa-thinply-im7-8552
+  quantity: unnotched compression strength, 30gsm thin ply
+  layup: quasi-isotropic (sequence not read)
+  condition: RTD
+  statistic: mean
+  value: 118.1
+  unit: ksi
+  value_si: 814.271
+  where: Table 4
+  confirmed_twice: false
+  note: IM7/8552 thin-ply panels, compare the NCAMP quasi-isotropic value
+- id: nasa-thinply-im7-8552.UNC-70gsm.rtd.mean
+  source: nasa-thinply-im7-8552
+  quantity: unnotched compression strength, 70gsm thin ply
+  layup: quasi-isotropic (sequence not read)
+  condition: RTD
+  statistic: mean
+  value: 114.1
+  unit: ksi
+  value_si: 786.692
+  where: Table 4
+  confirmed_twice: false
+  note: IM7/8552 thin-ply panels, compare the NCAMP quasi-isotropic value
+- id: nasa-thinply-im7-8552.OHT-30gsm.rtd.mean
+  source: nasa-thinply-im7-8552
+  quantity: open-hole tension strength, 30gsm thin ply
+  layup: quasi-isotropic (sequence not read)
+  condition: RTD
+  statistic: mean
+  value: 58.67
+  unit: ksi
+  value_si: 404.515
+  where: Table 5
+  confirmed_twice: false
+  note: IM7/8552 thin-ply panels, compare the NCAMP quasi-isotropic value
+- id: nasa-thinply-im7-8552.OHT-70gsm.rtd.mean
+  source: nasa-thinply-im7-8552
+  quantity: open-hole tension strength, 70gsm thin ply
+  layup: quasi-isotropic (sequence not read)
+  condition: RTD
+  statistic: mean
+  value: 58.82
+  unit: ksi
+  value_si: 405.55
+  where: Table 5
+  confirmed_twice: false
+  note: IM7/8552 thin-ply panels, compare the NCAMP quasi-isotropic value
+- id: nasa-thinply-im7-8552.OHC-30gsm.rtd.mean
+  source: nasa-thinply-im7-8552
+  quantity: open-hole compression strength, 30gsm thin ply
+  layup: quasi-isotropic (sequence not read)
+  condition: RTD
+  statistic: mean
+  value: 52.85
+  unit: ksi
+  value_si: 364.388
+  where: Table 6
+  confirmed_twice: false
+  note: IM7/8552 thin-ply panels, compare the NCAMP quasi-isotropic value
+- id: nasa-thinply-im7-8552.OHC-70gsm.rtd.mean
+  source: nasa-thinply-im7-8552
+  quantity: open-hole compression strength, 70gsm thin ply
+  layup: quasi-isotropic (sequence not read)
+  condition: RTD
+  statistic: mean
+  value: 48.55
+  unit: ksi
+  value_si: 334.74
+  where: Table 6
+  confirmed_twice: false
+  note: IM7/8552 thin-ply panels, compare the NCAMP quasi-isotropic value
+- id: faa-ar-95-109.AS4-3501-6-E1.t1
+  source: faa-ar-95-109
+  quantity: AS4/3501-6 lamina E1
+  layup: lamina
+  condition: room temperature assumed, not stated in the text read
+  statistic: single
+  value: 138.9
+  unit: GPa
+  value_si: 138.9
+  where: Table 1 (Sun and Zhou)
+  confirmed_twice: false
+  note: NOT the WWFE set
+- id: faa-ar-95-109.AS4-3501-6-E2.t1
+  source: faa-ar-95-109
+  quantity: AS4/3501-6 lamina E2
+  layup: lamina
+  condition: room temperature assumed, not stated in the text read
+  statistic: single
+  value: 9.86
+  unit: GPa
+  value_si: 9.86
+  where: Table 1 (Sun and Zhou)
+  confirmed_twice: false
+  note: NOT the WWFE set
+- id: faa-ar-95-109.AS4-3501-6-G12.t1
+  source: faa-ar-95-109
+  quantity: AS4/3501-6 lamina G12
+  layup: lamina
+  condition: room temperature assumed, not stated in the text read
+  statistic: single
+  value: 5.24
+  unit: GPa
+  value_si: 5.24
+  where: Table 1 (Sun and Zhou)
+  confirmed_twice: false
+  note: NOT the WWFE set
+- id: faa-ar-95-109.AS4-3501-6-nu12.t1
+  source: faa-ar-95-109
+  quantity: AS4/3501-6 lamina nu12
+  layup: lamina
+  condition: room temperature assumed, not stated in the text read
+  statistic: single
+  value: 0.3
+  unit: '-'
+  value_si: 0.3
+  where: Table 1 (Sun and Zhou)
+  confirmed_twice: false
+  note: NOT the WWFE set
+- id: faa-ar-95-109.AS4-3501-6-Xt.t1
+  source: faa-ar-95-109
+  quantity: AS4/3501-6 lamina Xt
+  layup: lamina
+  condition: room temperature assumed, not stated in the text read
+  statistic: single
+  value: 2206.0
+  unit: MPa
+  value_si: 2206.0
+  where: Table 1 (Sun and Zhou)
+  confirmed_twice: false
+  note: NOT the WWFE set
+- id: faa-ar-95-109.AS4-3501-6-Xc.t1
+  source: faa-ar-95-109
+  quantity: AS4/3501-6 lamina Xc
+  layup: lamina
+  condition: room temperature assumed, not stated in the text read
+  statistic: single
+  value: 2013.0
+  unit: MPa
+  value_si: 2013.0
+  where: Table 1 (Sun and Zhou)
+  confirmed_twice: false
+  note: NOT the WWFE set; printed negative
+- id: faa-ar-95-109.AS4-3501-6-Yt.t1
+  source: faa-ar-95-109
+  quantity: AS4/3501-6 lamina Yt
+  layup: lamina
+  condition: room temperature assumed, not stated in the text read
+  statistic: single
+  value: 56.5
+  unit: MPa
+  value_si: 56.5
+  where: Table 1 (Sun and Zhou)
+  confirmed_twice: false
+  note: NOT the WWFE set
+- id: faa-ar-95-109.AS4-3501-6-Yc.t1
+  source: faa-ar-95-109
+  quantity: AS4/3501-6 lamina Yc
+  layup: lamina
+  condition: room temperature assumed, not stated in the text read
+  statistic: single
+  value: 206.8
+  unit: MPa
+  value_si: 206.8
+  where: Table 1 (Sun and Zhou)
+  confirmed_twice: false
+  note: NOT the WWFE set; printed negative
+- id: faa-ar-95-109.AS4-3501-6-S12.t1
+  source: faa-ar-95-109
+  quantity: AS4/3501-6 lamina S12
+  layup: lamina
+  condition: room temperature assumed, not stated in the text read
+  statistic: single
+  value: 110.3
+  unit: MPa
+  value_si: 110.3
+  where: Table 1 (Sun and Zhou)
+  confirmed_twice: false
+  note: NOT the WWFE set
+- id: faa-ar-95-109.AS4-3501-6-E1.t6
+  source: faa-ar-95-109
+  quantity: AS4/3501-6 lamina E1
+  layup: lamina
+  condition: room temperature assumed, not stated in the text read
+  statistic: single
+  value: 134.6
+  unit: GPa
+  value_si: 134.6
+  where: Table 6 (Swanson et al.)
+  confirmed_twice: false
+  note: NOT the WWFE set
+- id: faa-ar-95-109.AS4-3501-6-E2.t6
+  source: faa-ar-95-109
+  quantity: AS4/3501-6 lamina E2
+  layup: lamina
+  condition: room temperature assumed, not stated in the text read
+  statistic: single
+  value: 11.03
+  unit: GPa
+  value_si: 11.03
+  where: Table 6 (Swanson et al.)
+  confirmed_twice: false
+  note: NOT the WWFE set
+- id: faa-ar-95-109.AS4-3501-6-G12.t6
+  source: faa-ar-95-109
+  quantity: AS4/3501-6 lamina G12
+  layup: lamina
+  condition: room temperature assumed, not stated in the text read
+  statistic: single
+  value: 5.52
+  unit: GPa
+  value_si: 5.52
+  where: Table 6 (Swanson et al.)
+  confirmed_twice: false
+  note: NOT the WWFE set
+- id: faa-ar-95-109.AS4-3501-6-nu12.t6
+  source: faa-ar-95-109
+  quantity: AS4/3501-6 lamina nu12
+  layup: lamina
+  condition: room temperature assumed, not stated in the text read
+  statistic: single
+  value: 0.28
+  unit: '-'
+  value_si: 0.28
+  where: Table 6 (Swanson et al.)
+  confirmed_twice: false
+  note: NOT the WWFE set
+- id: faa-ar-95-109.AS4-3501-6-Xt.t6
+  source: faa-ar-95-109
+  quantity: AS4/3501-6 lamina Xt
+  layup: lamina
+  condition: room temperature assumed, not stated in the text read
+  statistic: single
+  value: 1986.0
+  unit: MPa
+  value_si: 1986.0
+  where: Table 6 (Swanson et al.)
+  confirmed_twice: false
+  note: NOT the WWFE set
+- id: faa-ar-95-109.AS4-3501-6-Xc.t6
+  source: faa-ar-95-109
+  quantity: AS4/3501-6 lamina Xc
+  layup: lamina
+  condition: room temperature assumed, not stated in the text read
+  statistic: single
+  value: 1193.0
+  unit: MPa
+  value_si: 1193.0
+  where: Table 6 (Swanson et al.)
+  confirmed_twice: false
+  note: NOT the WWFE set; printed negative
+- id: faa-ar-95-109.AS4-3501-6-Yt.t6
+  source: faa-ar-95-109
+  quantity: AS4/3501-6 lamina Yt
+  layup: lamina
+  condition: room temperature assumed, not stated in the text read
+  statistic: single
+  value: 47.9
+  unit: MPa
+  value_si: 47.9
+  where: Table 6 (Swanson et al.)
+  confirmed_twice: false
+  note: NOT the WWFE set
+- id: faa-ar-95-109.AS4-3501-6-Yc.t6
+  source: faa-ar-95-109
+  quantity: AS4/3501-6 lamina Yc
+  layup: lamina
+  condition: room temperature assumed, not stated in the text read
+  statistic: single
+  value: 168.0
+  unit: MPa
+  value_si: 168.0
+  where: Table 6 (Swanson et al.)
+  confirmed_twice: false
+  note: NOT the WWFE set; printed negative
+- id: faa-ar-95-109.AS4-3501-6-S12.t6
+  source: faa-ar-95-109
+  quantity: AS4/3501-6 lamina S12
+  layup: lamina
+  condition: room temperature assumed, not stated in the text read
+  statistic: single
+  value: 95.7
+  unit: MPa
+  value_si: 95.7
+  where: Table 6 (Swanson et al.)
+  confirmed_twice: false
+  note: NOT the WWFE set
+- id: faa-ar-95-109.AS4-3501-6-E1.t9
+  source: faa-ar-95-109
+  quantity: AS4/3501-6 lamina E1
+  layup: lamina
+  condition: room temperature assumed, not stated in the text read
+  statistic: single
+  value: 153.7
+  unit: GPa
+  value_si: 153.7
+  where: Table 9 (authors' tests; Xc, Yc, S from Table 1 source)
+  confirmed_twice: false
+  note: NOT the WWFE set
+- id: faa-ar-95-109.AS4-3501-6-E2.t9
+  source: faa-ar-95-109
+  quantity: AS4/3501-6 lamina E2
+  layup: lamina
+  condition: room temperature assumed, not stated in the text read
+  statistic: single
+  value: 11.0
+  unit: GPa
+  value_si: 11.0
+  where: Table 9 (authors' tests; Xc, Yc, S from Table 1 source)
+  confirmed_twice: false
+  note: NOT the WWFE set
+- id: faa-ar-95-109.AS4-3501-6-G12.t9
+  source: faa-ar-95-109
+  quantity: AS4/3501-6 lamina G12
+  layup: lamina
+  condition: room temperature assumed, not stated in the text read
+  statistic: single
+  value: 6.9
+  unit: GPa
+  value_si: 6.9
+  where: Table 9 (authors' tests; Xc, Yc, S from Table 1 source)
+  confirmed_twice: false
+  note: NOT the WWFE set
+- id: faa-ar-95-109.AS4-3501-6-nu12.t9
+  source: faa-ar-95-109
+  quantity: AS4/3501-6 lamina nu12
+  layup: lamina
+  condition: room temperature assumed, not stated in the text read
+  statistic: single
+  value: 0.32
+  unit: '-'
+  value_si: 0.32
+  where: Table 9 (authors' tests; Xc, Yc, S from Table 1 source)
+  confirmed_twice: false
+  note: NOT the WWFE set
+- id: faa-ar-95-109.AS4-3501-6-Xt.t9
+  source: faa-ar-95-109
+  quantity: AS4/3501-6 lamina Xt
+  layup: lamina
+  condition: room temperature assumed, not stated in the text read
+  statistic: single
+  value: 2171.0
+  unit: MPa
+  value_si: 2171.0
+  where: Table 9 (authors' tests; Xc, Yc, S from Table 1 source)
+  confirmed_twice: false
+  note: NOT the WWFE set
+- id: faa-ar-95-109.AS4-3501-6-Xc.t9
+  source: faa-ar-95-109
+  quantity: AS4/3501-6 lamina Xc
+  layup: lamina
+  condition: room temperature assumed, not stated in the text read
+  statistic: single
+  value: 2013.0
+  unit: MPa
+  value_si: 2013.0
+  where: Table 9 (authors' tests; Xc, Yc, S from Table 1 source)
+  confirmed_twice: false
+  note: NOT the WWFE set; printed negative
+- id: faa-ar-95-109.AS4-3501-6-Yt.t9
+  source: faa-ar-95-109
+  quantity: AS4/3501-6 lamina Yt
+  layup: lamina
+  condition: room temperature assumed, not stated in the text read
+  statistic: single
+  value: 67.0
+  unit: MPa
+  value_si: 67.0
+  where: Table 9 (authors' tests; Xc, Yc, S from Table 1 source)
+  confirmed_twice: false
+  note: NOT the WWFE set
+- id: faa-ar-95-109.AS4-3501-6-Yc.t9
+  source: faa-ar-95-109
+  quantity: AS4/3501-6 lamina Yc
+  layup: lamina
+  condition: room temperature assumed, not stated in the text read
+  statistic: single
+  value: 206.8
+  unit: MPa
+  value_si: 206.8
+  where: Table 9 (authors' tests; Xc, Yc, S from Table 1 source)
+  confirmed_twice: false
+  note: NOT the WWFE set; printed negative
+- id: faa-ar-95-109.AS4-3501-6-S12.t9
+  source: faa-ar-95-109
+  quantity: AS4/3501-6 lamina S12
+  layup: lamina
+  condition: room temperature assumed, not stated in the text read
+  statistic: single
+  value: 110.3
+  unit: MPa
+  value_si: 110.3
+  where: Table 9 (authors' tests; Xc, Yc, S from Table 1 source)
+  confirmed_twice: false
+  note: NOT the WWFE set
+gaps:
+- 'IM7/8552 UNT1 and UNC1 RTD recommended B-basis: do not exist (Table 3-2 prints NA); B-estimates entered instead'
+- 'IM7/8552 F1cu and IPS 5 % strain RTD B-basis: do not exist (NA: I)'
+- 'IM7/8552 specimen counts for F1cu strength, E1c and SBS: garbled in the data report'
+- 'IM7/8552 OHC1 RTD mean, 49.37 (SAR) or 49.08 (data report), and UNT1 scatter, CV 7.48 % (SAR) or 6.95 % (data report): conflicts not resolved; SAR text
+  past Table 5-8 and data report raw tables (Section 4) are cut off'
+- 'IM7/8552 FHT/FHC CV, n and B-basis: not asked for in a fetch'
+- 'MTM45-1/IM7 void content: not in the readable text (tried offset 0 and 90000 of CAM-RP-2008-007 Rev C)'
+- 'MTM45-1/IM7 tension Poisson ratio nu12: not reported at RTD, only compression 0.361'
+- 'MTM45-1/IM7 UNC1 RTD specimen count, IPS and SBS counts, IPS 5 % strain raw CV: garbled or cut off'
+- 'MTM45-1/IM7 RTD B-basis for UNC1 and for all laminate 2 and 3 tests: printed NA: I; UNT2, UNT3, UNC1-3 B-estimates are past the readable text of the
+  SAR'
+- 'WWFE AS4/3501-6 [90/+45/-45/0]s: neither the WWFE lamina table nor the measured failure stresses (uniaxial, 2:1) found in an open source. Tried FAA AR-95/109
+  (Swanson biaxial data only as plots, Figs 29-31), NASA/TM-2003-212663, DTIC ADA440127, Southampton 415082, Virginia Tech Khan 2015 (first 100000 characters),
+  an Oxford thesis'
+- 'T700SC/#2510 (wp3.3-033051-134): no laminate data between characters 100000 and the end of the served part; companion laminate report not searched for
+  once MTM45-1 was found'

@@ -1,0 +1,2679 @@
+schema: cfrp-source-extract/1
+reader: forged_and_quality
+sources:
+- key: feraboli-2009-notched
+  title: Notched behavior of prepreg-based discontinuous carbon fiber/epoxy systems
+  report: Composites Part A 40 (2009)
+  year: 2009
+  url: https://www.lambolab.org/wp-content/uploads/03research/pub/05chop/2009-JCOMA-notched-chopped-PF-et-al.pdf
+  access: fetch-summary
+  notes: compression-moulded prepreg chips 50.8 x 8.4 mm, 177 C cure
+- key: feraboli-2009-char
+  title: Characterization of prepreg-based discontinuous carbon fiber/epoxy systems
+  report: J Reinf Plast Compos 28(10)
+  year: 2009
+  url: https://www.lambolab.org/wp-content/uploads/03research/pub/05chop/2009-JRPC-PF-chopped1.pdf
+  access: fetch-summary
+  notes: prepreg chips press-moulded at 270 F (132 C), 1 h, 80 psi (0.55 MPa); strength v chip length is in figures only
+- key: feraboli-2010-defects
+  title: Defect and damage analysis of advanced discontinuous carbon/epoxy composite materials
+  report: Composites Part A (2010)
+  year: 2010
+  url: https://www.lambolab.org/wp-content/uploads/03research/pub/05chop/2010-JCOMA-chopped5-defects-PF-et-al.pdf
+  access: fetch-summary
+  notes: ultrasonic hot spots v failure location, 24 specimens
+- key: feraboli-2009-modulus
+  title: Modulus measurement for prepreg-based discontinuous carbon fiber/epoxy systems
+  report: J Composite Materials 43(19), 1947-1965
+  year: 2009
+  url: https://scispace.com/pdf/modulus-measurement-for-prepreg-based-discontinuous-carbon-56y035y8c2.pdf
+  access: fetch-summary
+  notes: prepreg chips; the typeset.io link redirects here
+- key: hexcel-hexmci-m77
+  title: HexMC-i C 2000 M77 RA data sheet
+  report: Hexcel data sheet, updated October 2020 per file name
+  year: 2020
+  url: https://hexcel.com/wp-content/uploads/2025/12/HexMCi_C_2000_M77_RA_DataSheet_updatedOctober20.pdf
+  access: fetch-summary
+  notes: 4 mm moulded plate, 3 min at 150 C, 50 mm fibre; nominal/typical values, no scatter
+- key: boursier-2010
+  title: Failure Initiation and Effect of Defects in Structural Discontinuous Fiber Composites
+  report: Boursier and Lopez, Hexcel, SAMPE 2010
+  year: 2010
+  url: https://hexcel.com/wp-content/uploads/2026/01/FailureInitiationandEffectofDefectsinStructuralDiscontinuousFiberComposites.pdf
+  access: fetch-summary
+  notes: HexMC panels, 3 plies, nominal 3.0 mm
+- key: easycomposites-forged
+  title: Mechanical properties of forged carbon fibre
+  report: Easy Composites web article
+  year: null
+  url: https://www.easycomposites.co.uk/learning/mechanical-properties-of-forged-carbon-fibre
+  access: fetch-summary
+  notes: 'home process: 12 mm chopped tow, IN2 infusion epoxy (FAST), FDM-printed two-part mould; page says no formal ISO or ASTM standard
+    was applied'
+- key: mhanna-thesis
+  title: Thesis, Houssein Mhanna (title not extracted)
+  report: University of Bologna thesis 37402
+  year: null
+  url: https://amslaurea.unibo.it/37402/1/Thesis%20Houssein%20Mhanna.pdf
+  access: fetch-summary
+  notes: 'home-type process: 6K T300 tow chopped to about 12 mm, IN2 epoxy with AT30 fast, room-temperature cure, printed ABS mould
+    closed in a vice'
+- key: martulli-2020
+  title: Morphology-induced fatigue crack arresting in carbon fibre sheet moulding compounds
+  report: Int J Fatigue 105520 (Martulli et al.)
+  year: 2020
+  url: https://core.ac.uk/download/287580299.pdf
+  access: fetch-summary
+  notes: 'VINYL ESTER matrix, not epoxy: CF-SMC STR120N131, Vf 42 %, 2.5 mm plates'
+- key: summerscales-mats347
+  title: Composites Design and Manufacture, MATS347 A3 (quotes Judd and Wright)
+  report: Plymouth University teaching page
+  year: null
+  url: https://ecm-academics.plymouth.ac.uk/jsummerscales/MATS347/MATS347A3%20IfaceMeso.htm
+  access: fetch-summary
+  notes: secondary source quoting Judd and Wright
+- key: bergant-2018
+  title: Effects of manufacturing technology on static, multi-frequency dynamic mechanical analysis and fracture energy of cross-ply
+    and quasi-isotropic carbon/epoxy laminates
+  report: Bergant, Savin, Grum (2018), doi 10.1177/0967391118798266
+  year: 2018
+  url: https://journals.sagepub.com/doi/full/10.1177/0967391118798266
+  access: fetch-summary
+  notes: wet layup + vacuum bag (CW200 plain weave, MGS 285/LH 285, 80 C 8 h post-cure) v autoclave prepreg (CC202 ET445, T300, 130
+    C, 400 kPa)
+- key: ncamp-repair-5320-1
+  title: NCAMP repair statistical report
+  report: NCP-RP-2020-010 Rev NC
+  year: 2021
+  url: https://wichita.edu/industry_and_defense/NIAR/Documents/NCAMP-Repair-stats-report-NCP-RP-2020-010-RevNC-2-8-2021.pdf
+  access: fetch-summary
+  notes: 'PREPREG, not wet layup: Solvay 5320-1 T650 3k plain weave; kept only as a prepreg scatter reference'
+- key: west-105
+  title: 105 epoxy resin with 205, 206, 207, 209 hardeners, technical data
+  report: West System data sheets
+  year: null
+  url: https://www.westsystem.com/app/uploads/2022/09/105_205-207-Combined.pdf
+  access: fetch-summary
+  notes: no post-cure mentioned; the cure behind the cured properties is not stated
+- key: ec-el2
+  title: EL2 Epoxy Laminating Resin technical data sheet
+  report: Easy Composites data sheet
+  year: null
+  url: https://media.easycomposites.eu/datasheets/EC-TDS-EL2-Epoxy-Laminating-Resin.pdf
+  access: fetch-summary
+  notes: typical values, not minimums
+- key: compositesworld-env
+  title: Environmental testing of composites
+  report: CompositesWorld column, cites CMH-17 Vol 1
+  year: null
+  url: https://compositesworld.com/articles/environmental-testing-of-composites
+  access: fetch-summary
+  notes: secondary source; not the handbook text
+entries:
+- id: feraboli-2009-notched.UNT.A.mean
+  source: feraboli-2009-notched
+  quantity: unnotched tensile strength
+  layup: random chips
+  condition: RTD; family A; UNT; thickness 4.19 mm; width 38.1 mm
+  statistic: mean
+  value: 257
+  unit: MPa
+  value_si: 257.0
+  where: Table 1, p. 291
+  confirmed_twice: true
+  note: also printed as 37.3 ksi; test temperature not checked; width and hole size read in one fetch
+- id: feraboli-2009-notched.UNT.A.cv
+  source: feraboli-2009-notched
+  quantity: unnotched tensile strength, scatter
+  layup: random chips
+  condition: RTD; family A; UNT; thickness 4.19 mm; width 38.1 mm
+  statistic: CV
+  value: 9
+  unit: '%'
+  value_si: 0.09
+  where: Table 1, p. 291
+  confirmed_twice: true
+  note: ''
+- id: feraboli-2009-notched.UNT.A.n
+  source: feraboli-2009-notched
+  quantity: unnotched tensile specimens
+  layup: random chips
+  condition: RTD; family A; UNT; thickness 4.19 mm; width 38.1 mm
+  statistic: n
+  value: 7
+  unit: specimens
+  value_si: 7
+  where: Table 1, p. 291
+  confirmed_twice: false
+  note: read in one fetch by this reader
+- id: feraboli-2009-notched.UNT.A.modulus
+  source: feraboli-2009-notched
+  quantity: tensile modulus
+  layup: random chips
+  condition: RTD; family A; UNT; thickness 4.19 mm; width 38.1 mm
+  statistic: mean
+  value: 44.0
+  unit: GPa
+  value_si: 44.0
+  where: Table 1, p. 291
+  confirmed_twice: false
+  note: ''
+- id: feraboli-2009-notched.UNT.A.modulus-cv
+  source: feraboli-2009-notched
+  quantity: tensile modulus, scatter
+  layup: random chips
+  condition: RTD; family A; UNT; thickness 4.19 mm; width 38.1 mm
+  statistic: CV
+  value: 19
+  unit: '%'
+  value_si: 0.19
+  where: Table 1, p. 291
+  confirmed_twice: false
+  note: ''
+- id: feraboli-2009-notched.UNT.B.mean
+  source: feraboli-2009-notched
+  quantity: unnotched tensile strength
+  layup: random chips
+  condition: RTD; family B; UNT; thickness 4.34 mm; width 25.4 mm
+  statistic: mean
+  value: 262
+  unit: MPa
+  value_si: 262.0
+  where: Table 1, p. 291
+  confirmed_twice: true
+  note: also printed as 38.0 ksi; test temperature not checked; width and hole size read in one fetch
+- id: feraboli-2009-notched.UNT.B.cv
+  source: feraboli-2009-notched
+  quantity: unnotched tensile strength, scatter
+  layup: random chips
+  condition: RTD; family B; UNT; thickness 4.34 mm; width 25.4 mm
+  statistic: CV
+  value: 4
+  unit: '%'
+  value_si: 0.04
+  where: Table 1, p. 291
+  confirmed_twice: true
+  note: ''
+- id: feraboli-2009-notched.UNT.B.n
+  source: feraboli-2009-notched
+  quantity: unnotched tensile specimens
+  layup: random chips
+  condition: RTD; family B; UNT; thickness 4.34 mm; width 25.4 mm
+  statistic: n
+  value: 7
+  unit: specimens
+  value_si: 7
+  where: Table 1, p. 291
+  confirmed_twice: false
+  note: read in one fetch by this reader
+- id: feraboli-2009-notched.UNT.B.modulus
+  source: feraboli-2009-notched
+  quantity: tensile modulus
+  layup: random chips
+  condition: RTD; family B; UNT; thickness 4.34 mm; width 25.4 mm
+  statistic: mean
+  value: 46.9
+  unit: GPa
+  value_si: 46.9
+  where: Table 1, p. 291
+  confirmed_twice: false
+  note: ''
+- id: feraboli-2009-notched.UNT.B.modulus-cv
+  source: feraboli-2009-notched
+  quantity: tensile modulus, scatter
+  layup: random chips
+  condition: RTD; family B; UNT; thickness 4.34 mm; width 25.4 mm
+  statistic: CV
+  value: 13
+  unit: '%'
+  value_si: 0.13
+  where: Table 1, p. 291
+  confirmed_twice: false
+  note: ''
+- id: feraboli-2009-notched.UNT.C.mean
+  source: feraboli-2009-notched
+  quantity: unnotched tensile strength
+  layup: random chips
+  condition: RTD; family C; UNT; thickness 5.59 mm; width 38.1 mm
+  statistic: mean
+  value: 280
+  unit: MPa
+  value_si: 280.0
+  where: Table 1, p. 291
+  confirmed_twice: true
+  note: also printed as 40.6 ksi; test temperature not checked; width and hole size read in one fetch
+- id: feraboli-2009-notched.UNT.C.cv
+  source: feraboli-2009-notched
+  quantity: unnotched tensile strength, scatter
+  layup: random chips
+  condition: RTD; family C; UNT; thickness 5.59 mm; width 38.1 mm
+  statistic: CV
+  value: 9
+  unit: '%'
+  value_si: 0.09
+  where: Table 1, p. 291
+  confirmed_twice: true
+  note: ''
+- id: feraboli-2009-notched.UNT.C.n
+  source: feraboli-2009-notched
+  quantity: unnotched tensile specimens
+  layup: random chips
+  condition: RTD; family C; UNT; thickness 5.59 mm; width 38.1 mm
+  statistic: n
+  value: 7
+  unit: specimens
+  value_si: 7
+  where: Table 1, p. 291
+  confirmed_twice: false
+  note: read in one fetch by this reader
+- id: feraboli-2009-notched.UNT.C.modulus
+  source: feraboli-2009-notched
+  quantity: tensile modulus
+  layup: random chips
+  condition: RTD; family C; UNT; thickness 5.59 mm; width 38.1 mm
+  statistic: mean
+  value: 47.4
+  unit: GPa
+  value_si: 47.4
+  where: Table 1, p. 291
+  confirmed_twice: false
+  note: ''
+- id: feraboli-2009-notched.UNT.C.modulus-cv
+  source: feraboli-2009-notched
+  quantity: tensile modulus, scatter
+  layup: random chips
+  condition: RTD; family C; UNT; thickness 5.59 mm; width 38.1 mm
+  statistic: CV
+  value: 9
+  unit: '%'
+  value_si: 0.09
+  where: Table 1, p. 291
+  confirmed_twice: false
+  note: ''
+- id: feraboli-2009-notched.UNT.D.mean
+  source: feraboli-2009-notched
+  quantity: unnotched tensile strength
+  layup: random chips
+  condition: RTD; family D; UNT; thickness 1.93 mm; width 38.1 mm
+  statistic: mean
+  value: 234
+  unit: MPa
+  value_si: 234.0
+  where: Table 1, p. 291
+  confirmed_twice: true
+  note: also printed as 33.9 ksi; test temperature not checked; width and hole size read in one fetch
+- id: feraboli-2009-notched.UNT.D.cv
+  source: feraboli-2009-notched
+  quantity: unnotched tensile strength, scatter
+  layup: random chips
+  condition: RTD; family D; UNT; thickness 1.93 mm; width 38.1 mm
+  statistic: CV
+  value: 19
+  unit: '%'
+  value_si: 0.19
+  where: Table 1, p. 291
+  confirmed_twice: true
+  note: ''
+- id: feraboli-2009-notched.UNT.D.n
+  source: feraboli-2009-notched
+  quantity: unnotched tensile specimens
+  layup: random chips
+  condition: RTD; family D; UNT; thickness 1.93 mm; width 38.1 mm
+  statistic: n
+  value: 7
+  unit: specimens
+  value_si: 7
+  where: Table 1, p. 291
+  confirmed_twice: false
+  note: read in one fetch by this reader
+- id: feraboli-2009-notched.UNT.D.modulus
+  source: feraboli-2009-notched
+  quantity: tensile modulus
+  layup: random chips
+  condition: RTD; family D; UNT; thickness 1.93 mm; width 38.1 mm
+  statistic: mean
+  value: 47.0
+  unit: GPa
+  value_si: 47.0
+  where: Table 1, p. 291
+  confirmed_twice: false
+  note: ''
+- id: feraboli-2009-notched.UNT.D.modulus-cv
+  source: feraboli-2009-notched
+  quantity: tensile modulus, scatter
+  layup: random chips
+  condition: RTD; family D; UNT; thickness 1.93 mm; width 38.1 mm
+  statistic: CV
+  value: 15
+  unit: '%'
+  value_si: 0.15
+  where: Table 1, p. 291
+  confirmed_twice: false
+  note: ''
+- id: feraboli-2009-notched.UNT.E.mean
+  source: feraboli-2009-notched
+  quantity: unnotched tensile strength
+  layup: random chips
+  condition: RTD; family E; UNT; thickness 4.45 mm; width 12.7 mm
+  statistic: mean
+  value: 284
+  unit: MPa
+  value_si: 284.0
+  where: Table 1, p. 291
+  confirmed_twice: true
+  note: also printed as 41.2 ksi; test temperature not checked; width and hole size read in one fetch
+- id: feraboli-2009-notched.UNT.E.cv
+  source: feraboli-2009-notched
+  quantity: unnotched tensile strength, scatter
+  layup: random chips
+  condition: RTD; family E; UNT; thickness 4.45 mm; width 12.7 mm
+  statistic: CV
+  value: 13
+  unit: '%'
+  value_si: 0.13
+  where: Table 1, p. 291
+  confirmed_twice: true
+  note: ''
+- id: feraboli-2009-notched.UNT.E.n
+  source: feraboli-2009-notched
+  quantity: unnotched tensile specimens
+  layup: random chips
+  condition: RTD; family E; UNT; thickness 4.45 mm; width 12.7 mm
+  statistic: n
+  value: 7
+  unit: specimens
+  value_si: 7
+  where: Table 1, p. 291
+  confirmed_twice: false
+  note: read in one fetch by this reader
+- id: feraboli-2009-notched.UNT.E.modulus
+  source: feraboli-2009-notched
+  quantity: tensile modulus
+  layup: random chips
+  condition: RTD; family E; UNT; thickness 4.45 mm; width 12.7 mm
+  statistic: mean
+  value: 44.5
+  unit: GPa
+  value_si: 44.5
+  where: Table 1, p. 291
+  confirmed_twice: false
+  note: ''
+- id: feraboli-2009-notched.UNT.E.modulus-cv
+  source: feraboli-2009-notched
+  quantity: tensile modulus, scatter
+  layup: random chips
+  condition: RTD; family E; UNT; thickness 4.45 mm; width 12.7 mm
+  statistic: CV
+  value: 11
+  unit: '%'
+  value_si: 0.11
+  where: Table 1, p. 291
+  confirmed_twice: false
+  note: ''
+- id: feraboli-2009-notched.UNT.F.mean
+  source: feraboli-2009-notched
+  quantity: unnotched tensile strength
+  layup: random chips
+  condition: RTD; family F; UNT; thickness 4.27 mm; width 50.8 mm
+  statistic: mean
+  value: 231
+  unit: MPa
+  value_si: 231.0
+  where: Table 1, p. 291
+  confirmed_twice: true
+  note: also printed as 33.5 ksi; test temperature not checked; width and hole size read in one fetch
+- id: feraboli-2009-notched.UNT.F.cv
+  source: feraboli-2009-notched
+  quantity: unnotched tensile strength, scatter
+  layup: random chips
+  condition: RTD; family F; UNT; thickness 4.27 mm; width 50.8 mm
+  statistic: CV
+  value: 14
+  unit: '%'
+  value_si: 0.14
+  where: Table 1, p. 291
+  confirmed_twice: true
+  note: ''
+- id: feraboli-2009-notched.UNT.F.n
+  source: feraboli-2009-notched
+  quantity: unnotched tensile specimens
+  layup: random chips
+  condition: RTD; family F; UNT; thickness 4.27 mm; width 50.8 mm
+  statistic: n
+  value: 7
+  unit: specimens
+  value_si: 7
+  where: Table 1, p. 291
+  confirmed_twice: false
+  note: read in one fetch by this reader
+- id: feraboli-2009-notched.UNT.F.modulus
+  source: feraboli-2009-notched
+  quantity: tensile modulus
+  layup: random chips
+  condition: RTD; family F; UNT; thickness 4.27 mm; width 50.8 mm
+  statistic: mean
+  value: 43.9
+  unit: GPa
+  value_si: 43.9
+  where: Table 1, p. 291
+  confirmed_twice: false
+  note: ''
+- id: feraboli-2009-notched.UNT.F.modulus-cv
+  source: feraboli-2009-notched
+  quantity: tensile modulus, scatter
+  layup: random chips
+  condition: RTD; family F; UNT; thickness 4.27 mm; width 50.8 mm
+  statistic: CV
+  value: 9
+  unit: '%'
+  value_si: 0.09
+  where: Table 1, p. 291
+  confirmed_twice: false
+  note: ''
+- id: feraboli-2009-notched.OHT.G.mean
+  source: feraboli-2009-notched
+  quantity: open-hole tensile (gross) strength
+  layup: random chips
+  condition: RTD; family G; OHT; thickness 4.32 mm; width 38.1 mm; hole 3.18 mm
+  statistic: mean
+  value: 262
+  unit: MPa
+  value_si: 262.0
+  where: Table 1, p. 291
+  confirmed_twice: true
+  note: also printed as 38.0 ksi; test temperature not checked; width and hole size read in one fetch
+- id: feraboli-2009-notched.OHT.G.cv
+  source: feraboli-2009-notched
+  quantity: open-hole tensile (gross) strength, scatter
+  layup: random chips
+  condition: RTD; family G; OHT; thickness 4.32 mm; width 38.1 mm; hole 3.18 mm
+  statistic: CV
+  value: 8
+  unit: '%'
+  value_si: 0.08
+  where: Table 1, p. 291
+  confirmed_twice: true
+  note: ''
+- id: feraboli-2009-notched.OHT.G.n
+  source: feraboli-2009-notched
+  quantity: open-hole tensile (gross) specimens
+  layup: random chips
+  condition: RTD; family G; OHT; thickness 4.32 mm; width 38.1 mm; hole 3.18 mm
+  statistic: n
+  value: 7
+  unit: specimens
+  value_si: 7
+  where: Table 1, p. 291
+  confirmed_twice: false
+  note: read in one fetch by this reader
+- id: feraboli-2009-notched.OHT.H.mean
+  source: feraboli-2009-notched
+  quantity: open-hole tensile (gross) strength
+  layup: random chips
+  condition: RTD; family H; OHT; thickness 4.27 mm; width 38.1 mm; hole 6.35 mm
+  statistic: mean
+  value: 239
+  unit: MPa
+  value_si: 239.0
+  where: Table 1, p. 291
+  confirmed_twice: true
+  note: also printed as 34.6 ksi; test temperature not checked; width and hole size read in one fetch
+- id: feraboli-2009-notched.OHT.H.cv
+  source: feraboli-2009-notched
+  quantity: open-hole tensile (gross) strength, scatter
+  layup: random chips
+  condition: RTD; family H; OHT; thickness 4.27 mm; width 38.1 mm; hole 6.35 mm
+  statistic: CV
+  value: 10
+  unit: '%'
+  value_si: 0.1
+  where: Table 1, p. 291
+  confirmed_twice: true
+  note: ''
+- id: feraboli-2009-notched.OHT.H.n
+  source: feraboli-2009-notched
+  quantity: open-hole tensile (gross) specimens
+  layup: random chips
+  condition: RTD; family H; OHT; thickness 4.27 mm; width 38.1 mm; hole 6.35 mm
+  statistic: n
+  value: 7
+  unit: specimens
+  value_si: 7
+  where: Table 1, p. 291
+  confirmed_twice: false
+  note: read in one fetch by this reader
+- id: feraboli-2009-notched.OHT.I.mean
+  source: feraboli-2009-notched
+  quantity: open-hole tensile (gross) strength
+  layup: random chips
+  condition: RTD; family I; OHT; thickness 4.32 mm; width 38.1 mm; hole 9.53 mm
+  statistic: mean
+  value: 203
+  unit: MPa
+  value_si: 203.0
+  where: Table 1, p. 291
+  confirmed_twice: true
+  note: also printed as 29.4 ksi; test temperature not checked; width and hole size read in one fetch
+- id: feraboli-2009-notched.OHT.I.cv
+  source: feraboli-2009-notched
+  quantity: open-hole tensile (gross) strength, scatter
+  layup: random chips
+  condition: RTD; family I; OHT; thickness 4.32 mm; width 38.1 mm; hole 9.53 mm
+  statistic: CV
+  value: 8
+  unit: '%'
+  value_si: 0.08
+  where: Table 1, p. 291
+  confirmed_twice: true
+  note: ''
+- id: feraboli-2009-notched.OHT.I.n
+  source: feraboli-2009-notched
+  quantity: open-hole tensile (gross) specimens
+  layup: random chips
+  condition: RTD; family I; OHT; thickness 4.32 mm; width 38.1 mm; hole 9.53 mm
+  statistic: n
+  value: 7
+  unit: specimens
+  value_si: 7
+  where: Table 1, p. 291
+  confirmed_twice: false
+  note: read in one fetch by this reader
+- id: feraboli-2009-notched.OHT.J.mean
+  source: feraboli-2009-notched
+  quantity: open-hole tensile (gross) strength
+  layup: random chips
+  condition: RTD; family J; OHT; thickness 4.32 mm; width 38.1 mm; hole 12.7 mm
+  statistic: mean
+  value: 188
+  unit: MPa
+  value_si: 188.0
+  where: Table 1, p. 291
+  confirmed_twice: true
+  note: also printed as 27.3 ksi; test temperature not checked; width and hole size read in one fetch
+- id: feraboli-2009-notched.OHT.J.cv
+  source: feraboli-2009-notched
+  quantity: open-hole tensile (gross) strength, scatter
+  layup: random chips
+  condition: RTD; family J; OHT; thickness 4.32 mm; width 38.1 mm; hole 12.7 mm
+  statistic: CV
+  value: 9
+  unit: '%'
+  value_si: 0.09
+  where: Table 1, p. 291
+  confirmed_twice: true
+  note: ''
+- id: feraboli-2009-notched.OHT.J.n
+  source: feraboli-2009-notched
+  quantity: open-hole tensile (gross) specimens
+  layup: random chips
+  condition: RTD; family J; OHT; thickness 4.32 mm; width 38.1 mm; hole 12.7 mm
+  statistic: n
+  value: 7
+  unit: specimens
+  value_si: 7
+  where: Table 1, p. 291
+  confirmed_twice: false
+  note: read in one fetch by this reader
+- id: feraboli-2009-notched.OHT.K.mean
+  source: feraboli-2009-notched
+  quantity: open-hole tensile (gross) strength
+  layup: random chips
+  condition: RTD; family K; OHT; thickness 4.32 mm; width 25.4 mm; hole 6.35 mm
+  statistic: mean
+  value: 235
+  unit: MPa
+  value_si: 235.0
+  where: Table 1, p. 291
+  confirmed_twice: true
+  note: also printed as 34.1 ksi; test temperature not checked; width and hole size read in one fetch
+- id: feraboli-2009-notched.OHT.K.cv
+  source: feraboli-2009-notched
+  quantity: open-hole tensile (gross) strength, scatter
+  layup: random chips
+  condition: RTD; family K; OHT; thickness 4.32 mm; width 25.4 mm; hole 6.35 mm
+  statistic: CV
+  value: 8
+  unit: '%'
+  value_si: 0.08
+  where: Table 1, p. 291
+  confirmed_twice: true
+  note: ''
+- id: feraboli-2009-notched.OHT.K.n
+  source: feraboli-2009-notched
+  quantity: open-hole tensile (gross) specimens
+  layup: random chips
+  condition: RTD; family K; OHT; thickness 4.32 mm; width 25.4 mm; hole 6.35 mm
+  statistic: n
+  value: 7
+  unit: specimens
+  value_si: 7
+  where: Table 1, p. 291
+  confirmed_twice: false
+  note: read in one fetch by this reader
+- id: feraboli-2009-notched.OHT.L.mean
+  source: feraboli-2009-notched
+  quantity: open-hole tensile (gross) strength
+  layup: random chips
+  condition: RTD; family L; OHT; thickness 3.86 mm; width 25.4 mm; hole 3.18 mm
+  statistic: mean
+  value: 273
+  unit: MPa
+  value_si: 273.0
+  where: Table 1, p. 291
+  confirmed_twice: true
+  note: also printed as 39.6 ksi; test temperature not checked; width and hole size read in one fetch
+- id: feraboli-2009-notched.OHT.L.cv
+  source: feraboli-2009-notched
+  quantity: open-hole tensile (gross) strength, scatter
+  layup: random chips
+  condition: RTD; family L; OHT; thickness 3.86 mm; width 25.4 mm; hole 3.18 mm
+  statistic: CV
+  value: 6
+  unit: '%'
+  value_si: 0.06
+  where: Table 1, p. 291
+  confirmed_twice: true
+  note: ''
+- id: feraboli-2009-notched.OHT.L.n
+  source: feraboli-2009-notched
+  quantity: open-hole tensile (gross) specimens
+  layup: random chips
+  condition: RTD; family L; OHT; thickness 3.86 mm; width 25.4 mm; hole 3.18 mm
+  statistic: n
+  value: 7
+  unit: specimens
+  value_si: 7
+  where: Table 1, p. 291
+  confirmed_twice: false
+  note: read in one fetch by this reader
+- id: feraboli-2009-notched.OHT.M.mean
+  source: feraboli-2009-notched
+  quantity: open-hole tensile (gross) strength
+  layup: random chips
+  condition: RTD; family M; OHT; thickness 3.96 mm; width 50.8 mm; hole 12.7 mm
+  statistic: mean
+  value: 194
+  unit: MPa
+  value_si: 194.0
+  where: Table 1, p. 291
+  confirmed_twice: true
+  note: also printed as 28.1 ksi; test temperature not checked; width and hole size read in one fetch
+- id: feraboli-2009-notched.OHT.M.cv
+  source: feraboli-2009-notched
+  quantity: open-hole tensile (gross) strength, scatter
+  layup: random chips
+  condition: RTD; family M; OHT; thickness 3.96 mm; width 50.8 mm; hole 12.7 mm
+  statistic: CV
+  value: 8
+  unit: '%'
+  value_si: 0.08
+  where: Table 1, p. 291
+  confirmed_twice: true
+  note: ''
+- id: feraboli-2009-notched.OHT.M.n
+  source: feraboli-2009-notched
+  quantity: open-hole tensile (gross) specimens
+  layup: random chips
+  condition: RTD; family M; OHT; thickness 3.96 mm; width 50.8 mm; hole 12.7 mm
+  statistic: n
+  value: 7
+  unit: specimens
+  value_si: 7
+  where: Table 1, p. 291
+  confirmed_twice: false
+  note: read in one fetch by this reader
+- id: feraboli-2009-notched.OHT.N.mean
+  source: feraboli-2009-notched
+  quantity: open-hole tensile (gross) strength
+  layup: random chips
+  condition: RTD; family N; OHT; thickness 3.81 mm; width 50.8 mm; hole 6.35 mm
+  statistic: mean
+  value: 231
+  unit: MPa
+  value_si: 231.0
+  where: Table 1, p. 291
+  confirmed_twice: true
+  note: also printed as 33.6 ksi; test temperature not checked; width and hole size read in one fetch
+- id: feraboli-2009-notched.OHT.N.cv
+  source: feraboli-2009-notched
+  quantity: open-hole tensile (gross) strength, scatter
+  layup: random chips
+  condition: RTD; family N; OHT; thickness 3.81 mm; width 50.8 mm; hole 6.35 mm
+  statistic: CV
+  value: 5
+  unit: '%'
+  value_si: 0.05
+  where: Table 1, p. 291
+  confirmed_twice: true
+  note: ''
+- id: feraboli-2009-notched.OHT.N.n
+  source: feraboli-2009-notched
+  quantity: open-hole tensile (gross) specimens
+  layup: random chips
+  condition: RTD; family N; OHT; thickness 3.81 mm; width 50.8 mm; hole 6.35 mm
+  statistic: n
+  value: 7
+  unit: specimens
+  value_si: 7
+  where: Table 1, p. 291
+  confirmed_twice: false
+  note: read in one fetch by this reader
+- id: feraboli-2009-notched.UNC.O.mean
+  source: feraboli-2009-notched
+  quantity: unnotched compressive strength
+  layup: random chips
+  condition: RTD; family O; UNC; thickness 4.19 mm; width 38.1 mm
+  statistic: mean
+  value: 349
+  unit: MPa
+  value_si: 349.0
+  where: Table 1, p. 291
+  confirmed_twice: true
+  note: also printed as 50.6 ksi; test temperature not checked; width and hole size read in one fetch
+- id: feraboli-2009-notched.UNC.O.cv
+  source: feraboli-2009-notched
+  quantity: unnotched compressive strength, scatter
+  layup: random chips
+  condition: RTD; family O; UNC; thickness 4.19 mm; width 38.1 mm
+  statistic: CV
+  value: 3
+  unit: '%'
+  value_si: 0.03
+  where: Table 1, p. 291
+  confirmed_twice: true
+  note: ''
+- id: feraboli-2009-notched.UNC.O.n
+  source: feraboli-2009-notched
+  quantity: unnotched compressive specimens
+  layup: random chips
+  condition: RTD; family O; UNC; thickness 4.19 mm; width 38.1 mm
+  statistic: n
+  value: 7
+  unit: specimens
+  value_si: 7
+  where: Table 1, p. 291
+  confirmed_twice: false
+  note: read in one fetch by this reader
+- id: feraboli-2009-notched.UNC.O.modulus
+  source: feraboli-2009-notched
+  quantity: compressive modulus
+  layup: random chips
+  condition: RTD; family O; UNC; thickness 4.19 mm; width 38.1 mm
+  statistic: mean
+  value: 44.2
+  unit: GPa
+  value_si: 44.2
+  where: Table 1, p. 291
+  confirmed_twice: false
+  note: ''
+- id: feraboli-2009-notched.UNC.O.modulus-cv
+  source: feraboli-2009-notched
+  quantity: compressive modulus, scatter
+  layup: random chips
+  condition: RTD; family O; UNC; thickness 4.19 mm; width 38.1 mm
+  statistic: CV
+  value: 13
+  unit: '%'
+  value_si: 0.13
+  where: Table 1, p. 291
+  confirmed_twice: false
+  note: ''
+- id: feraboli-2009-notched.UNC.P.mean
+  source: feraboli-2009-notched
+  quantity: unnotched compressive strength
+  layup: random chips
+  condition: RTD; family P; UNC; thickness 5.59 mm; width 38.1 mm
+  statistic: mean
+  value: 354
+  unit: MPa
+  value_si: 354.0
+  where: Table 1, p. 291
+  confirmed_twice: true
+  note: also printed as 51.4 ksi; test temperature not checked; width and hole size read in one fetch
+- id: feraboli-2009-notched.UNC.P.cv
+  source: feraboli-2009-notched
+  quantity: unnotched compressive strength, scatter
+  layup: random chips
+  condition: RTD; family P; UNC; thickness 5.59 mm; width 38.1 mm
+  statistic: CV
+  value: 5
+  unit: '%'
+  value_si: 0.05
+  where: Table 1, p. 291
+  confirmed_twice: true
+  note: ''
+- id: feraboli-2009-notched.UNC.P.n
+  source: feraboli-2009-notched
+  quantity: unnotched compressive specimens
+  layup: random chips
+  condition: RTD; family P; UNC; thickness 5.59 mm; width 38.1 mm
+  statistic: n
+  value: 7
+  unit: specimens
+  value_si: 7
+  where: Table 1, p. 291
+  confirmed_twice: false
+  note: read in one fetch by this reader
+- id: feraboli-2009-notched.UNC.P.modulus
+  source: feraboli-2009-notched
+  quantity: compressive modulus
+  layup: random chips
+  condition: RTD; family P; UNC; thickness 5.59 mm; width 38.1 mm
+  statistic: mean
+  value: 43.1
+  unit: GPa
+  value_si: 43.1
+  where: Table 1, p. 291
+  confirmed_twice: false
+  note: ''
+- id: feraboli-2009-notched.UNC.P.modulus-cv
+  source: feraboli-2009-notched
+  quantity: compressive modulus, scatter
+  layup: random chips
+  condition: RTD; family P; UNC; thickness 5.59 mm; width 38.1 mm
+  statistic: CV
+  value: 14
+  unit: '%'
+  value_si: 0.14
+  where: Table 1, p. 291
+  confirmed_twice: false
+  note: ''
+- id: feraboli-2009-notched.UNC.Q.mean
+  source: feraboli-2009-notched
+  quantity: unnotched compressive strength
+  layup: random chips
+  condition: RTD; family Q; UNC; thickness 1.93 mm; width 38.1 mm
+  statistic: mean
+  value: 295
+  unit: MPa
+  value_si: 295.0
+  where: Table 1, p. 291
+  confirmed_twice: true
+  note: also printed as 42.8 ksi; test temperature not checked; width and hole size read in one fetch
+- id: feraboli-2009-notched.UNC.Q.cv
+  source: feraboli-2009-notched
+  quantity: unnotched compressive strength, scatter
+  layup: random chips
+  condition: RTD; family Q; UNC; thickness 1.93 mm; width 38.1 mm
+  statistic: CV
+  value: 9
+  unit: '%'
+  value_si: 0.09
+  where: Table 1, p. 291
+  confirmed_twice: true
+  note: ''
+- id: feraboli-2009-notched.UNC.Q.n
+  source: feraboli-2009-notched
+  quantity: unnotched compressive specimens
+  layup: random chips
+  condition: RTD; family Q; UNC; thickness 1.93 mm; width 38.1 mm
+  statistic: n
+  value: 7
+  unit: specimens
+  value_si: 7
+  where: Table 1, p. 291
+  confirmed_twice: false
+  note: read in one fetch by this reader
+- id: feraboli-2009-notched.UNC.Q.modulus
+  source: feraboli-2009-notched
+  quantity: compressive modulus
+  layup: random chips
+  condition: RTD; family Q; UNC; thickness 1.93 mm; width 38.1 mm
+  statistic: mean
+  value: 41.5
+  unit: GPa
+  value_si: 41.5
+  where: Table 1, p. 291
+  confirmed_twice: false
+  note: ''
+- id: feraboli-2009-notched.UNC.Q.modulus-cv
+  source: feraboli-2009-notched
+  quantity: compressive modulus, scatter
+  layup: random chips
+  condition: RTD; family Q; UNC; thickness 1.93 mm; width 38.1 mm
+  statistic: CV
+  value: 12
+  unit: '%'
+  value_si: 0.12
+  where: Table 1, p. 291
+  confirmed_twice: false
+  note: ''
+- id: feraboli-2009-notched.UNC.R.mean
+  source: feraboli-2009-notched
+  quantity: unnotched compressive strength
+  layup: random chips
+  condition: RTD; family R; UNC; thickness 4.19 mm; width 25.4 mm
+  statistic: mean
+  value: 285
+  unit: MPa
+  value_si: 285.0
+  where: Table 1, p. 291
+  confirmed_twice: true
+  note: also printed as 41.4 ksi; test temperature not checked; width and hole size read in one fetch
+- id: feraboli-2009-notched.UNC.R.cv
+  source: feraboli-2009-notched
+  quantity: unnotched compressive strength, scatter
+  layup: random chips
+  condition: RTD; family R; UNC; thickness 4.19 mm; width 25.4 mm
+  statistic: CV
+  value: 10
+  unit: '%'
+  value_si: 0.1
+  where: Table 1, p. 291
+  confirmed_twice: true
+  note: ''
+- id: feraboli-2009-notched.UNC.R.n
+  source: feraboli-2009-notched
+  quantity: unnotched compressive specimens
+  layup: random chips
+  condition: RTD; family R; UNC; thickness 4.19 mm; width 25.4 mm
+  statistic: n
+  value: 7
+  unit: specimens
+  value_si: 7
+  where: Table 1, p. 291
+  confirmed_twice: false
+  note: read in one fetch by this reader
+- id: feraboli-2009-notched.UNC.S.mean
+  source: feraboli-2009-notched
+  quantity: unnotched compressive strength
+  layup: random chips
+  condition: RTD; family S; UNC; thickness 4.19 mm; width 12.7 mm
+  statistic: mean
+  value: 257
+  unit: MPa
+  value_si: 257.0
+  where: Table 1, p. 291
+  confirmed_twice: true
+  note: also printed as 37.3 ksi; test temperature not checked; width and hole size read in one fetch
+- id: feraboli-2009-notched.UNC.S.cv
+  source: feraboli-2009-notched
+  quantity: unnotched compressive strength, scatter
+  layup: random chips
+  condition: RTD; family S; UNC; thickness 4.19 mm; width 12.7 mm
+  statistic: CV
+  value: 8
+  unit: '%'
+  value_si: 0.08
+  where: Table 1, p. 291
+  confirmed_twice: true
+  note: ''
+- id: feraboli-2009-notched.UNC.S.n
+  source: feraboli-2009-notched
+  quantity: unnotched compressive specimens
+  layup: random chips
+  condition: RTD; family S; UNC; thickness 4.19 mm; width 12.7 mm
+  statistic: n
+  value: 7
+  unit: specimens
+  value_si: 7
+  where: Table 1, p. 291
+  confirmed_twice: false
+  note: read in one fetch by this reader
+- id: feraboli-2009-notched.OHC.T.mean
+  source: feraboli-2009-notched
+  quantity: open-hole compressive strength
+  layup: random chips
+  condition: RTD; family T; OHC; thickness 2.11 mm; width 38.1 mm; hole 3.18 mm
+  statistic: mean
+  value: 308
+  unit: MPa
+  value_si: 308.0
+  where: Table 1, p. 291
+  confirmed_twice: true
+  note: also printed as 44.7 ksi; test temperature not checked; width and hole size read in one fetch; thickness 2.11 mm differs from
+    the other OHC families, so do not compare hole size against U, V, W directly
+- id: feraboli-2009-notched.OHC.T.cv
+  source: feraboli-2009-notched
+  quantity: open-hole compressive strength, scatter
+  layup: random chips
+  condition: RTD; family T; OHC; thickness 2.11 mm; width 38.1 mm; hole 3.18 mm
+  statistic: CV
+  value: 5
+  unit: '%'
+  value_si: 0.05
+  where: Table 1, p. 291
+  confirmed_twice: true
+  note: ''
+- id: feraboli-2009-notched.OHC.T.n
+  source: feraboli-2009-notched
+  quantity: open-hole compressive specimens
+  layup: random chips
+  condition: RTD; family T; OHC; thickness 2.11 mm; width 38.1 mm; hole 3.18 mm
+  statistic: n
+  value: 7
+  unit: specimens
+  value_si: 7
+  where: Table 1, p. 291
+  confirmed_twice: false
+  note: read in one fetch by this reader
+- id: feraboli-2009-notched.OHC.U.mean
+  source: feraboli-2009-notched
+  quantity: open-hole compressive strength
+  layup: random chips
+  condition: RTD; family U; OHC; thickness 4.19 mm; width 38.1 mm; hole 6.35 mm
+  statistic: mean
+  value: 247
+  unit: MPa
+  value_si: 247.0
+  where: Table 1, p. 291
+  confirmed_twice: true
+  note: also printed as 35.8 ksi; test temperature not checked; width and hole size read in one fetch
+- id: feraboli-2009-notched.OHC.U.cv
+  source: feraboli-2009-notched
+  quantity: open-hole compressive strength, scatter
+  layup: random chips
+  condition: RTD; family U; OHC; thickness 4.19 mm; width 38.1 mm; hole 6.35 mm
+  statistic: CV
+  value: 5
+  unit: '%'
+  value_si: 0.05
+  where: Table 1, p. 291
+  confirmed_twice: true
+  note: ''
+- id: feraboli-2009-notched.OHC.U.n
+  source: feraboli-2009-notched
+  quantity: open-hole compressive specimens
+  layup: random chips
+  condition: RTD; family U; OHC; thickness 4.19 mm; width 38.1 mm; hole 6.35 mm
+  statistic: n
+  value: 7
+  unit: specimens
+  value_si: 7
+  where: Table 1, p. 291
+  confirmed_twice: false
+  note: read in one fetch by this reader
+- id: feraboli-2009-notched.OHC.V.mean
+  source: feraboli-2009-notched
+  quantity: open-hole compressive strength
+  layup: random chips
+  condition: RTD; family V; OHC; thickness 4.19 mm; width 38.1 mm; hole 9.53 mm
+  statistic: mean
+  value: 222
+  unit: MPa
+  value_si: 222.0
+  where: Table 1, p. 291
+  confirmed_twice: true
+  note: also printed as 32.2 ksi; test temperature not checked; width and hole size read in one fetch
+- id: feraboli-2009-notched.OHC.V.cv
+  source: feraboli-2009-notched
+  quantity: open-hole compressive strength, scatter
+  layup: random chips
+  condition: RTD; family V; OHC; thickness 4.19 mm; width 38.1 mm; hole 9.53 mm
+  statistic: CV
+  value: 4
+  unit: '%'
+  value_si: 0.04
+  where: Table 1, p. 291
+  confirmed_twice: true
+  note: ''
+- id: feraboli-2009-notched.OHC.V.n
+  source: feraboli-2009-notched
+  quantity: open-hole compressive specimens
+  layup: random chips
+  condition: RTD; family V; OHC; thickness 4.19 mm; width 38.1 mm; hole 9.53 mm
+  statistic: n
+  value: 7
+  unit: specimens
+  value_si: 7
+  where: Table 1, p. 291
+  confirmed_twice: false
+  note: read in one fetch by this reader
+- id: feraboli-2009-notched.OHC.W.mean
+  source: feraboli-2009-notched
+  quantity: open-hole compressive strength
+  layup: random chips
+  condition: RTD; family W; OHC; thickness 4.19 mm; width 38.1 mm; hole 12.7 mm
+  statistic: mean
+  value: 181
+  unit: MPa
+  value_si: 181.0
+  where: Table 1, p. 291
+  confirmed_twice: true
+  note: also printed as 26.3 ksi; test temperature not checked; width and hole size read in one fetch
+- id: feraboli-2009-notched.OHC.W.cv
+  source: feraboli-2009-notched
+  quantity: open-hole compressive strength, scatter
+  layup: random chips
+  condition: RTD; family W; OHC; thickness 4.19 mm; width 38.1 mm; hole 12.7 mm
+  statistic: CV
+  value: 6
+  unit: '%'
+  value_si: 0.06
+  where: Table 1, p. 291
+  confirmed_twice: true
+  note: ''
+- id: feraboli-2009-notched.OHC.W.n
+  source: feraboli-2009-notched
+  quantity: open-hole compressive specimens
+  layup: random chips
+  condition: RTD; family W; OHC; thickness 4.19 mm; width 38.1 mm; hole 12.7 mm
+  statistic: n
+  value: 7
+  unit: specimens
+  value_si: 7
+  where: Table 1, p. 291
+  confirmed_twice: false
+  note: read in one fetch by this reader
+- id: feraboli-2009-notched.OHC.X.mean
+  source: feraboli-2009-notched
+  quantity: open-hole compressive strength
+  layup: random chips
+  condition: RTD; family X; OHC; thickness 4.19 mm; width 25.4 mm; hole 6.35 mm
+  statistic: mean
+  value: 209
+  unit: MPa
+  value_si: 209.0
+  where: Table 1, p. 291
+  confirmed_twice: true
+  note: also printed as 30.3 ksi; test temperature not checked; width and hole size read in one fetch
+- id: feraboli-2009-notched.OHC.X.cv
+  source: feraboli-2009-notched
+  quantity: open-hole compressive strength, scatter
+  layup: random chips
+  condition: RTD; family X; OHC; thickness 4.19 mm; width 25.4 mm; hole 6.35 mm
+  statistic: CV
+  value: 11
+  unit: '%'
+  value_si: 0.11
+  where: Table 1, p. 291
+  confirmed_twice: true
+  note: ''
+- id: feraboli-2009-notched.OHC.X.n
+  source: feraboli-2009-notched
+  quantity: open-hole compressive specimens
+  layup: random chips
+  condition: RTD; family X; OHC; thickness 4.19 mm; width 25.4 mm; hole 6.35 mm
+  statistic: n
+  value: 7
+  unit: specimens
+  value_si: 7
+  where: Table 1, p. 291
+  confirmed_twice: false
+  note: read in one fetch by this reader
+- id: feraboli-2009-notched.OHC.Y.mean
+  source: feraboli-2009-notched
+  quantity: open-hole compressive strength
+  layup: random chips
+  condition: RTD; family Y; OHC; thickness 4.19 mm; width 25.4 mm; hole 3.18 mm
+  statistic: mean
+  value: 291
+  unit: MPa
+  value_si: 291.0
+  where: Table 1, p. 291
+  confirmed_twice: true
+  note: also printed as 42.2 ksi; test temperature not checked; width and hole size read in one fetch
+- id: feraboli-2009-notched.OHC.Y.cv
+  source: feraboli-2009-notched
+  quantity: open-hole compressive strength, scatter
+  layup: random chips
+  condition: RTD; family Y; OHC; thickness 4.19 mm; width 25.4 mm; hole 3.18 mm
+  statistic: CV
+  value: 7
+  unit: '%'
+  value_si: 0.07
+  where: Table 1, p. 291
+  confirmed_twice: true
+  note: ''
+- id: feraboli-2009-notched.OHC.Y.n
+  source: feraboli-2009-notched
+  quantity: open-hole compressive specimens
+  layup: random chips
+  condition: RTD; family Y; OHC; thickness 4.19 mm; width 25.4 mm; hole 3.18 mm
+  statistic: n
+  value: 7
+  unit: specimens
+  value_si: 7
+  where: Table 1, p. 291
+  confirmed_twice: false
+  note: read in one fetch by this reader
+- id: feraboli-2009-notched.UNT.AA.mean
+  source: feraboli-2009-notched
+  quantity: unnotched tensile strength
+  layup: continuous quasi-isotropic (25/50/25) reference
+  condition: RTD; family AA; UNT; thickness 1.52 mm; width 38.1 mm
+  statistic: mean
+  value: 605
+  unit: MPa
+  value_si: 605.0
+  where: Table 1, p. 291
+  confirmed_twice: true
+  note: also printed as 87.7 ksi; test temperature not checked; width and hole size read in one fetch
+- id: feraboli-2009-notched.UNT.AA.modulus
+  source: feraboli-2009-notched
+  quantity: tensile modulus
+  layup: continuous quasi-isotropic (25/50/25) reference
+  condition: RTD; family AA; UNT; thickness 1.52 mm; width 38.1 mm
+  statistic: mean
+  value: 49.6
+  unit: GPa
+  value_si: 49.6
+  where: Table 1, p. 291
+  confirmed_twice: false
+  note: ''
+- id: feraboli-2009-notched.OHT.BB.mean
+  source: feraboli-2009-notched
+  quantity: open-hole tensile (gross) strength
+  layup: continuous quasi-isotropic (25/50/25) reference
+  condition: RTD; family BB; OHT; thickness 1.52 mm; width 38.1 mm; hole 6.35 mm
+  statistic: mean
+  value: 359
+  unit: MPa
+  value_si: 359.0
+  where: Table 1, p. 291
+  confirmed_twice: true
+  note: also printed as 52.0 ksi; test temperature not checked; width and hole size read in one fetch
+- id: feraboli-2009-notched.UNC.CC.mean
+  source: feraboli-2009-notched
+  quantity: unnotched compressive strength
+  layup: continuous quasi-isotropic (25/50/25) reference
+  condition: RTD; family CC; UNC; thickness 1.52 mm; width 38.1 mm
+  statistic: mean
+  value: 481
+  unit: MPa
+  value_si: 481.0
+  where: Table 1, p. 291
+  confirmed_twice: true
+  note: also printed as 69.7 ksi; test temperature not checked; width and hole size read in one fetch
+- id: feraboli-2009-notched.UNC.CC.modulus
+  source: feraboli-2009-notched
+  quantity: compressive modulus
+  layup: continuous quasi-isotropic (25/50/25) reference
+  condition: RTD; family CC; UNC; thickness 1.52 mm; width 38.1 mm
+  statistic: mean
+  value: 45.5
+  unit: GPa
+  value_si: 45.5
+  where: Table 1, p. 291
+  confirmed_twice: false
+  note: ''
+- id: feraboli-2009-notched.OHC.DD.mean
+  source: feraboli-2009-notched
+  quantity: open-hole compressive strength
+  layup: continuous quasi-isotropic (25/50/25) reference
+  condition: RTD; family DD; OHC; thickness 1.52 mm; width 38.1 mm; hole 6.35 mm
+  statistic: mean
+  value: 276
+  unit: MPa
+  value_si: 276.0
+  where: Table 1, p. 291
+  confirmed_twice: true
+  note: also printed as 40.0 ksi; test temperature not checked; width and hole size read in one fetch
+- id: feraboli-2009-notched.gross-section-failures.d3.18
+  source: feraboli-2009-notched
+  quantity: open-hole tension specimens failing in the gross section, away from the hole
+  layup: random chips
+  condition: RTD; 38.1 mm wide; hole 3.18 mm
+  statistic: n
+  value: 4
+  unit: of 7 specimens
+  value_si: 0.5714
+  where: Section 3.1, Fig. 8
+  confirmed_twice: true
+  note: 'conflicts with the 28 % at-hole statement in the text (see fail-at-hole-pct.d3.18): 4 of 7 gross leaves 3 of 7 = 43 %'
+- id: feraboli-2009-notched.gross-section-failures.d6.35
+  source: feraboli-2009-notched
+  quantity: open-hole tension specimens failing in the gross section, away from the hole
+  layup: random chips
+  condition: RTD; 38.1 mm wide; hole 6.35 mm
+  statistic: n
+  value: 3
+  unit: of 7 specimens
+  value_si: 0.4286
+  where: Section 3.1, Fig. 8
+  confirmed_twice: true
+  note: ''
+- id: feraboli-2009-notched.gross-section-failures.d9.53
+  source: feraboli-2009-notched
+  quantity: open-hole tension specimens failing in the gross section, away from the hole
+  layup: random chips
+  condition: RTD; 38.1 mm wide; hole 9.53 mm
+  statistic: n
+  value: 1
+  unit: of 7 specimens
+  value_si: 0.1429
+  where: Section 3.1, Fig. 8
+  confirmed_twice: true
+  note: ''
+- id: feraboli-2009-notched.gross-section-failures.d12.7
+  source: feraboli-2009-notched
+  quantity: open-hole tension specimens failing in the gross section, away from the hole
+  layup: random chips
+  condition: RTD; 38.1 mm wide; hole 12.7 mm
+  statistic: n
+  value: 0
+  unit: of 7 specimens
+  value_si: 0.0
+  where: Section 3.1, Fig. 8
+  confirmed_twice: true
+  note: printed as "all specimens fail in the net section"
+- id: feraboli-2009-notched.fail-at-hole-pct.d3.18
+  source: feraboli-2009-notched
+  quantity: open-hole tension specimens failing at the hole
+  layup: random chips
+  condition: RTD; hole 3.18 mm
+  statistic: single
+  value: 28
+  unit: '%'
+  value_si: 0.28
+  where: Section 4, referring to Fig. 8
+  confirmed_twice: true
+  note: conflicts with 4 of 7 gross-section failures in Section 3.1
+- id: feraboli-2009-notched.fail-at-hole-pct.d12.7
+  source: feraboli-2009-notched
+  quantity: open-hole tension specimens failing at the hole
+  layup: random chips
+  condition: RTD; hole 12.7 mm
+  statistic: single
+  value: 100
+  unit: '%'
+  value_si: 1.0
+  where: Section 4
+  confirmed_twice: true
+  note: ''
+- id: feraboli-2009-notched.ohc-fail-at-hole
+  source: feraboli-2009-notched
+  quantity: open-hole compression specimens failing at the hole
+  layup: random chips
+  condition: RTD; all hole sizes
+  statistic: single
+  value: all
+  unit: specimens
+  value_si: 1.0
+  where: text, Fig. 16
+  confirmed_twice: false
+  note: 'quoted: all OHC specimens failed at the hole'
+- id: feraboli-2009-notched.point-stress-d0
+  source: feraboli-2009-notched
+  quantity: point-stress characteristic distance d0
+  layup: random chips
+  condition: open-hole tension
+  statistic: curve-fit constant
+  value: 4.9
+  unit: mm
+  value_si: 4.9
+  where: not re-read
+  confirmed_twice: false
+  note: supplied by the lead reader; NOT re-confirmed by this reader
+- id: feraboli-2009-notched.chip-length
+  source: feraboli-2009-notched
+  quantity: chip length
+  layup: random chips
+  condition: as moulded
+  statistic: single
+  value: 50.8
+  unit: mm
+  value_si: 50.8
+  where: not re-read
+  confirmed_twice: false
+  note: supplied by the lead reader; not re-confirmed
+- id: feraboli-2009-notched.chip-width
+  source: feraboli-2009-notched
+  quantity: chip width
+  layup: random chips
+  condition: as moulded
+  statistic: single
+  value: 8.4
+  unit: mm
+  value_si: 8.4
+  where: not re-read
+  confirmed_twice: false
+  note: supplied by the lead reader; not re-confirmed
+- id: feraboli-2009-char.variation.low
+  source: feraboli-2009-char
+  quantity: variation of strength and modulus, lower end
+  layup: random chips
+  condition: all loadings and properties
+  statistic: CV
+  value: 8
+  unit: '%'
+  value_si: 0.08
+  where: p. 1210
+  confirmed_twice: false
+  note: text says "variation"; the summary says it is not labelled a CoV; mostly n = 3 per configuration
+- id: feraboli-2009-char.variation.high
+  source: feraboli-2009-char
+  quantity: variation of strength and modulus, upper end
+  layup: random chips
+  condition: all loadings and properties
+  statistic: CV
+  value: 43
+  unit: '%'
+  value_si: 0.43
+  where: p. 1210
+  confirmed_twice: false
+  note: as variation.low
+- id: feraboli-2009-char.chip-length-ratio.low
+  source: feraboli-2009-char
+  quantity: strength, longest over shortest chip, lower end
+  layup: random chips
+  condition: depends on loading
+  statistic: single
+  value: 1.3
+  unit: ratio
+  value_si: 1.3
+  where: p. 1208
+  confirmed_twice: false
+  note: ''
+- id: feraboli-2009-char.chip-length-ratio.high
+  source: feraboli-2009-char
+  quantity: strength, longest over shortest chip, upper end
+  layup: random chips
+  condition: depends on loading
+  statistic: single
+  value: 2.2
+  unit: ratio
+  value_si: 2.2
+  where: p. 1208
+  confirmed_twice: false
+  note: ''
+- id: feraboli-2009-char.thickness-effect.strength
+  source: feraboli-2009-char
+  quantity: tensile strength at 0.24 in over 0.08 in thickness
+  layup: random chips
+  condition: thickness 2 to 6 mm
+  statistic: single
+  value: 2
+  unit: ratio, approximate
+  value_si: 2
+  where: p. 1211
+  confirmed_twice: false
+  note: printed as "roughly doubles"; actual values only in Fig. 32. Much larger than the 16 % drop from 5.59 to 1.93 mm in feraboli-2009-notched
+- id: feraboli-2009-char.thickness-effect.modulus
+  source: feraboli-2009-char
+  quantity: tensile modulus rise from 0.08 in to 0.24 in thickness
+  layup: random chips
+  condition: thickness 2 to 6 mm
+  statistic: single
+  value: 50
+  unit: '%, approximate'
+  value_si: 0.5
+  where: p. 1211
+  confirmed_twice: false
+  note: actual values only in Fig. 33
+- id: feraboli-2009-char.voids
+  source: feraboli-2009-char
+  quantity: void content of typical panel
+  layup: random chips
+  condition: press-moulded
+  statistic: single
+  value: 0.48
+  unit: '%'
+  value_si: 0.0048
+  where: p. 1194
+  confirmed_twice: false
+  note: ''
+- id: feraboli-2009-char.resin-content
+  source: feraboli-2009-char
+  quantity: resin content of typical panel
+  layup: random chips
+  condition: press-moulded
+  statistic: single
+  value: 28
+  unit: '%'
+  value_si: 0.28
+  where: p. 1194
+  confirmed_twice: false
+  note: weight or volume basis not extracted
+- id: feraboli-2010-defects.strength-cv
+  source: feraboli-2010-defects
+  quantity: tensile strength scatter
+  layup: random chips
+  condition: unnotched
+  statistic: CV
+  value: 8
+  unit: '%'
+  value_si: 0.08
+  where: p. 888
+  confirmed_twice: false
+  note: printed "around 8%"
+- id: feraboli-2010-defects.tape-cv.low
+  source: feraboli-2010-defects
+  quantity: strength scatter of the continuous tape precursor, lower
+  layup: continuous tape
+  condition: unnotched
+  statistic: CV
+  value: 4
+  unit: '%'
+  value_si: 0.04
+  where: p. 888
+  confirmed_twice: false
+  note: ''
+- id: feraboli-2010-defects.tape-cv.high
+  source: feraboli-2010-defects
+  quantity: strength scatter of the continuous tape precursor, upper
+  layup: continuous tape
+  condition: unnotched
+  statistic: CV
+  value: 6
+  unit: '%'
+  value_si: 0.06
+  where: p. 888
+  confirmed_twice: false
+  note: ''
+- id: feraboli-2010-defects.local-modulus.min
+  source: feraboli-2010-defects
+  quantity: local tensile modulus, lowest
+  layup: random chips
+  condition: local readings
+  statistic: single
+  value: 3.0
+  unit: Msi
+  value_si: 20.68
+  where: p. 888
+  confirmed_twice: false
+  note: ''
+- id: feraboli-2010-defects.local-modulus.max
+  source: feraboli-2010-defects
+  quantity: local tensile modulus, highest
+  layup: random chips
+  condition: local readings
+  statistic: single
+  value: 9.0
+  unit: Msi
+  value_si: 62.05
+  where: p. 888
+  confirmed_twice: false
+  note: ''
+- id: feraboli-2010-defects.modulus-cv
+  source: feraboli-2010-defects
+  quantity: specimen-to-specimen modulus scatter, upper bound
+  layup: random chips
+  condition: gauge or extensometer
+  statistic: CV
+  value: 19
+  unit: '%'
+  value_si: 0.19
+  where: p. 888
+  confirmed_twice: false
+  note: printed "up to 19%"
+- id: feraboli-2010-defects.modulus-cv-dic
+  source: feraboli-2010-defects
+  quantity: modulus scatter with full-field DIC average
+  layup: random chips
+  condition: DIC
+  statistic: CV
+  value: 5
+  unit: '%'
+  value_si: 0.05
+  where: p. 888
+  confirmed_twice: false
+  note: ''
+- id: feraboli-2010-defects.vf.pristine
+  source: feraboli-2010-defects
+  quantity: fibre volume fraction by ultrasonic attenuation
+  layup: random chips
+  condition: pristine
+  statistic: single
+  value: 59
+  unit: '%'
+  value_si: 0.59
+  where: p. 893, Fig. 8
+  confirmed_twice: false
+  note: ''
+- id: feraboli-2010-defects.vf.modest
+  source: feraboli-2010-defects
+  quantity: fibre volume fraction by ultrasonic attenuation
+  layup: random chips
+  condition: modest attenuation
+  statistic: single
+  value: 55.5
+  unit: '%'
+  value_si: 0.555
+  where: p. 893, Fig. 8
+  confirmed_twice: false
+  note: ''
+- id: feraboli-2010-defects.vf.high
+  source: feraboli-2010-defects
+  quantity: fibre volume fraction by ultrasonic attenuation
+  layup: random chips
+  condition: high attenuation
+  statistic: single
+  value: 53.7
+  unit: '%'
+  value_si: 0.537
+  where: p. 893, Fig. 8
+  confirmed_twice: false
+  note: ''
+- id: feraboli-2010-defects.failure-not-at-worst-hotspot
+  source: feraboli-2010-defects
+  quantity: cases failing away from the worst detected defect, lower bound
+  layup: random chips
+  condition: ultrasonic hot spots
+  statistic: single
+  value: 50
+  unit: '%'
+  value_si: 0.5
+  where: p. 895
+  confirmed_twice: false
+  note: 'printed "at least 50% of the cases": failure in lower-intensity hot spots or apparently pristine areas'
+- id: feraboli-2010-defects.notched-away-from-hole
+  source: feraboli-2010-defects
+  quantity: notched specimens failing away from the open hole
+  layup: random chips
+  condition: open-hole tension
+  statistic: n
+  value: 6
+  unit: of 7 specimens
+  value_si: 0.8571
+  where: p. 897
+  confirmed_twice: false
+  note: hole size not extracted
+- id: feraboli-2009-modulus.modulus.mean
+  source: feraboli-2009-modulus
+  quantity: tensile modulus, all gauge and extensometer readings
+  layup: random chips
+  condition: 77 values
+  statistic: mean
+  value: 6.26
+  unit: Msi
+  value_si: 43.2
+  where: p. 1963
+  confirmed_twice: false
+  note: 43.2 GPa as printed; Results section p. 1951 prints 6.1 Msi (separate entry)
+- id: feraboli-2009-modulus.modulus.mean-results
+  source: feraboli-2009-modulus
+  quantity: tensile modulus, as given in the Results section
+  layup: random chips
+  condition: see modulus.mean
+  statistic: mean
+  value: 6.1
+  unit: Msi
+  value_si: 42.06
+  where: p. 1951
+  confirmed_twice: false
+  note: conflicts with 6.26 Msi on p. 1963
+- id: feraboli-2009-modulus.modulus.cv
+  source: feraboli-2009-modulus
+  quantity: tensile modulus scatter, all readings
+  layup: random chips
+  condition: 77 values
+  statistic: CV
+  value: 17
+  unit: '%'
+  value_si: 0.17
+  where: p. 1963
+  confirmed_twice: false
+  note: Results section prints 12 to 18 %, abstract up to 19 %
+- id: feraboli-2009-modulus.modulus.local-variation
+  source: feraboli-2009-modulus
+  quantity: local modulus variation, upper
+  layup: random chips
+  condition: within a specimen
+  statistic: single
+  value: 50
+  unit: '%'
+  value_si: 0.5
+  where: p. 1964
+  confirmed_twice: false
+  note: printed "as much as 50%"
+- id: feraboli-2009-modulus.dic-s8.mean
+  source: feraboli-2009-modulus
+  quantity: tensile modulus, full-field DIC average
+  layup: random chips
+  condition: specimen 8
+  statistic: single
+  value: 5.69
+  unit: Msi
+  value_si: 39.23
+  where: Table 1, p. 1951
+  confirmed_twice: false
+  note: ''
+- id: feraboli-2009-modulus.dic-s8.cv
+  source: feraboli-2009-modulus
+  quantity: modulus variation across the DIC field
+  layup: random chips
+  condition: specimen 8
+  statistic: CV
+  value: 13
+  unit: '%'
+  value_si: 0.13
+  where: Table 1, p. 1951
+  confirmed_twice: false
+  note: within one specimen
+- id: feraboli-2009-modulus.dic-s9.mean
+  source: feraboli-2009-modulus
+  quantity: tensile modulus, full-field DIC average
+  layup: random chips
+  condition: specimen 9
+  statistic: single
+  value: 5.57
+  unit: Msi
+  value_si: 38.4
+  where: Table 1, p. 1951
+  confirmed_twice: false
+  note: ''
+- id: feraboli-2009-modulus.dic-s9.cv
+  source: feraboli-2009-modulus
+  quantity: modulus variation across the DIC field
+  layup: random chips
+  condition: specimen 9
+  statistic: CV
+  value: 12
+  unit: '%'
+  value_si: 0.12
+  where: Table 1, p. 1951
+  confirmed_twice: false
+  note: within one specimen
+- id: feraboli-2009-modulus.dic-s10.mean
+  source: feraboli-2009-modulus
+  quantity: tensile modulus, full-field DIC average
+  layup: random chips
+  condition: specimen 10
+  statistic: single
+  value: 5.92
+  unit: Msi
+  value_si: 40.82
+  where: Table 1, p. 1951
+  confirmed_twice: false
+  note: ''
+- id: feraboli-2009-modulus.dic-s10.cv
+  source: feraboli-2009-modulus
+  quantity: modulus variation across the DIC field
+  layup: random chips
+  condition: specimen 10
+  statistic: CV
+  value: 19
+  unit: '%'
+  value_si: 0.19
+  where: Table 1, p. 1951
+  confirmed_twice: false
+  note: within one specimen
+- id: feraboli-2009-modulus.gauge-length
+  source: feraboli-2009-modulus
+  quantity: smallest strain gauge acceptable
+  layup: random chips
+  condition: strain gauge
+  statistic: single
+  value: 0.5
+  unit: in
+  value_si: 12.7
+  where: p. 1963
+  confirmed_twice: false
+  note: 0.125 and 0.25 in gauges should not be used; longer than 0.5 in brings no preference; repeat extensometer readings at six or
+    more locations and average
+- id: hexcel-hexmci-m77.tension
+  source: hexcel-hexmci-m77
+  quantity: tensile strength
+  layup: random chips, 50 mm fibre
+  condition: RTD assumed; 4 mm plate; ASTM D3039; 32 mm wide
+  statistic: single
+  value: 300
+  unit: MPa
+  value_si: 300
+  where: mechanical properties table
+  confirmed_twice: true
+  note: nominal/typical value; not an allowable, no scatter printed
+- id: hexcel-hexmci-m77.tension-modulus
+  source: hexcel-hexmci-m77
+  quantity: tensile modulus
+  layup: random chips, 50 mm fibre
+  condition: RTD assumed; 4 mm plate; ASTM D3039; 32 mm wide
+  statistic: single
+  value: 38
+  unit: GPa
+  value_si: 38
+  where: mechanical properties table
+  confirmed_twice: true
+  note: nominal/typical value; not an allowable, no scatter printed
+- id: hexcel-hexmci-m77.compression
+  source: hexcel-hexmci-m77
+  quantity: compressive strength
+  layup: random chips, 50 mm fibre
+  condition: RTD assumed; 4 mm plate; EN 6036; 32 mm wide
+  statistic: single
+  value: 290
+  unit: MPa
+  value_si: 290
+  where: mechanical properties table
+  confirmed_twice: true
+  note: nominal/typical value; not an allowable, no scatter printed
+- id: hexcel-hexmci-m77.compression-modulus
+  source: hexcel-hexmci-m77
+  quantity: compressive modulus
+  layup: random chips, 50 mm fibre
+  condition: RTD assumed; 4 mm plate; EN 6036; 32 mm wide
+  statistic: single
+  value: 38
+  unit: GPa
+  value_si: 38
+  where: mechanical properties table
+  confirmed_twice: true
+  note: nominal/typical value; not an allowable, no scatter printed
+- id: hexcel-hexmci-m77.flexure
+  source: hexcel-hexmci-m77
+  quantity: flexural strength
+  layup: random chips, 50 mm fibre
+  condition: RTD assumed; 4 mm plate; ASTM D790
+  statistic: single
+  value: 500
+  unit: MPa
+  value_si: 500
+  where: mechanical properties table
+  confirmed_twice: true
+  note: nominal/typical value; not an allowable, no scatter printed
+- id: hexcel-hexmci-m77.flexure-modulus
+  source: hexcel-hexmci-m77
+  quantity: flexural modulus
+  layup: random chips, 50 mm fibre
+  condition: RTD assumed; 4 mm plate; ASTM D790
+  statistic: single
+  value: 30
+  unit: GPa
+  value_si: 30
+  where: mechanical properties table
+  confirmed_twice: true
+  note: nominal/typical value; not an allowable, no scatter printed
+- id: hexcel-hexmci-m77.ilss
+  source: hexcel-hexmci-m77
+  quantity: interlaminar shear strength
+  layup: random chips, 50 mm fibre
+  condition: RTD assumed; 4 mm plate; EN 2563
+  statistic: single
+  value: 70
+  unit: MPa
+  value_si: 70
+  where: mechanical properties table
+  confirmed_twice: true
+  note: nominal/typical value; not an allowable, no scatter printed
+- id: hexcel-hexmci-m77.vf
+  source: hexcel-hexmci-m77
+  quantity: nominal fibre volume
+  layup: random chips, 50 mm fibre
+  condition: cured
+  statistic: single
+  value: 57
+  unit: '%'
+  value_si: 0.57
+  where: properties table
+  confirmed_twice: true
+  note: ''
+- id: hexcel-hexmci-m77.tg
+  source: hexcel-hexmci-m77
+  quantity: glass transition temperature, DMA onset
+  layup: random chips, 50 mm fibre
+  condition: after 3 min at 150 C
+  statistic: single
+  value: 120
+  unit: C
+  value_si: 120
+  where: properties table
+  confirmed_twice: true
+  note: dry or wet not stated
+- id: boursier-2010.tension.nominal
+  source: boursier-2010
+  quantity: nominal tensile strength
+  layup: random chips
+  condition: 3.0 mm thick, 38 mm wide
+  statistic: mean
+  value: 324.1
+  unit: MPa
+  value_si: 324.1
+  where: Table 2
+  confirmed_twice: true
+  note: called nominal strength in the paper; no CoV printed
+- id: boursier-2010.first-ae.mean
+  source: boursier-2010
+  quantity: stress at first acoustic emission peak, no defects
+  layup: random chips
+  condition: tension, 3.0 mm
+  statistic: mean
+  value: 146
+  unit: MPa
+  value_si: 146
+  where: Table 2
+  confirmed_twice: true
+  note: printed 146 +/-34 MPa; early internal cracking, not failure
+- id: boursier-2010.first-ae.sd
+  source: boursier-2010
+  quantity: stress at first acoustic emission peak, no defects, +/- value
+  layup: random chips
+  condition: tension, 3.0 mm
+  statistic: single
+  value: 34
+  unit: MPa
+  value_si: 34
+  where: Table 2
+  confirmed_twice: true
+  note: taken as one standard deviation; the paper label was not seen
+- id: boursier-2010.first-ae-splice.mean
+  source: boursier-2010
+  quantity: stress at first acoustic emission peak, butt splice
+  layup: random chips
+  condition: tension, 3.0 mm
+  statistic: mean
+  value: 122
+  unit: MPa
+  value_si: 122
+  where: Table 2
+  confirmed_twice: true
+  note: printed 122 +/-28 MPa
+- id: boursier-2010.fatigue.overload.stress
+  source: boursier-2010
+  quantity: fatigue peak stress as share of expected ultimate
+  layup: random chips
+  condition: tension-tension; single overload cycle; 1 cycles
+  statistic: single
+  value: 66
+  unit: '% of expected ultimate'
+  value_si: 0.66
+  where: Sections 2 and 3.3
+  confirmed_twice: true
+  note: fatigued specimens later showed no difference in ultimate strength from baseline (values only in Fig. 15); a survived point,
+    not an S-N curve; 11 specimens over all three conditions
+- id: boursier-2010.fatigue.overload.cycles
+  source: boursier-2010
+  quantity: fatigue cycles applied
+  layup: random chips
+  condition: tension-tension; single overload cycle; peak 66 % of expected ultimate
+  statistic: single
+  value: 1
+  unit: cycles
+  value_si: 1
+  where: Sections 2 and 3.3
+  confirmed_twice: true
+  note: ''
+- id: boursier-2010.fatigue.lcf.stress
+  source: boursier-2010
+  quantity: fatigue peak stress as share of expected ultimate
+  layup: random chips
+  condition: tension-tension; R=0.1; 1 Hz; 110 cycles
+  statistic: single
+  value: 60
+  unit: '% of expected ultimate'
+  value_si: 0.6
+  where: Sections 2 and 3.3
+  confirmed_twice: true
+  note: fatigued specimens later showed no difference in ultimate strength from baseline (values only in Fig. 15); a survived point,
+    not an S-N curve; 11 specimens over all three conditions
+- id: boursier-2010.fatigue.lcf.cycles
+  source: boursier-2010
+  quantity: fatigue cycles applied
+  layup: random chips
+  condition: tension-tension; R=0.1; 1 Hz; peak 60 % of expected ultimate
+  statistic: single
+  value: 110
+  unit: cycles
+  value_si: 110
+  where: Sections 2 and 3.3
+  confirmed_twice: true
+  note: ''
+- id: boursier-2010.fatigue.hcf.stress
+  source: boursier-2010
+  quantity: fatigue peak stress as share of expected ultimate
+  layup: random chips
+  condition: tension-tension; R=0.1; 5 Hz; 1000000 cycles
+  statistic: single
+  value: 42
+  unit: '% of expected ultimate'
+  value_si: 0.42
+  where: Sections 2 and 3.3
+  confirmed_twice: true
+  note: fatigued specimens later showed no difference in ultimate strength from baseline (values only in Fig. 15); a survived point,
+    not an S-N curve; 11 specimens over all three conditions; page prints the cycle count as "106", read as 10^6
+- id: boursier-2010.fatigue.hcf.cycles
+  source: boursier-2010
+  quantity: fatigue cycles applied
+  layup: random chips
+  condition: tension-tension; R=0.1; 5 Hz; peak 42 % of expected ultimate
+  statistic: single
+  value: 1000000
+  unit: cycles
+  value_si: 1000000
+  where: Sections 2 and 3.3
+  confirmed_twice: true
+  note: printed "106", read as 10^6
+- id: boursier-2010.fatigue.n
+  source: boursier-2010
+  quantity: fatigue specimens
+  layup: random chips
+  condition: all three conditions together
+  statistic: n
+  value: 11
+  unit: specimens
+  value_si: 11
+  where: Section 3.3
+  confirmed_twice: true
+  note: ''
+- id: easycomposites-forged.tension
+  source: easycomposites-forged
+  quantity: tensile "yield" strength, plain forged carbon
+  layup: random 12 mm chopped tow
+  condition: RTD assumed
+  statistic: single
+  value: 192
+  unit: MPa
+  value_si: 192
+  where: tensile results table
+  confirmed_twice: true
+  note: maker test without a standard, specimen count, scatter, fibre fraction or coupon size; indicative only
+- id: easycomposites-forged.flexure-modulus
+  source: easycomposites-forged
+  quantity: flexural modulus, plain forged carbon
+  layup: random 12 mm chopped tow
+  condition: RTD assumed
+  statistic: single
+  value: 35.5
+  unit: GPa
+  value_si: 35.5
+  where: flexural results table
+  confirmed_twice: true
+  note: maker test without a standard, specimen count, scatter, fibre fraction or coupon size; indicative only
+- id: easycomposites-forged.density
+  source: easycomposites-forged
+  quantity: density, plain forged carbon
+  layup: random 12 mm chopped tow
+  condition: cured
+  statistic: single
+  value: 1.5
+  unit: g/cm3
+  value_si: 1500
+  where: density table
+  confirmed_twice: true
+  note: value_si in kg/m3
+- id: easycomposites-forged.tension-optimised
+  source: easycomposites-forged
+  quantity: tensile "yield" strength, forged carbon with continuous tow added
+  layup: chopped plus continuous lengthways tow
+  condition: RTD assumed
+  statistic: single
+  value: 875
+  unit: MPa
+  value_si: 875
+  where: tensile results table
+  confirmed_twice: true
+  note: maker test without a standard, specimen count, scatter, fibre fraction or coupon size; indicative only; the continuous share
+    is not given; do not use as forged carbon
+- id: easycomposites-forged.aluminium-tension
+  source: easycomposites-forged
+  quantity: tensile "yield" strength, 6082 T6 in the same test
+  layup: aluminium 6082 T6
+  condition: RTD assumed
+  statistic: single
+  value: 304
+  unit: MPa
+  value_si: 304
+  where: tensile results table
+  confirmed_twice: true
+  note: control for the test method
+- id: easycomposites-forged.aluminium-flexure-modulus
+  source: easycomposites-forged
+  quantity: flexural modulus, 6082 T6 in the same test
+  layup: aluminium 6082 T6
+  condition: RTD assumed
+  statistic: single
+  value: 51.9
+  unit: GPa
+  value_si: 51.9
+  where: flexural results table
+  confirmed_twice: true
+  note: 'control: well under the usual handbook modulus of aluminium (about 70 GPa, reader knowledge, not from this source), so the
+    flexural rig appears to read low'
+- id: mhanna-thesis.fibre-weight
+  source: mhanna-thesis
+  quantity: fibre share by weight, later iterations
+  layup: random 12 mm chopped tow
+  condition: as mixed
+  statistic: single
+  value: 50
+  unit: '% by weight'
+  value_si: 0.5
+  where: pp. 63-65
+  confirmed_twice: false
+  note: first iteration was 60:40 fibre to resin; as mixed, before any squeeze-out; no strength values were readable
+- id: martulli-2020.fatigue.retained
+  source: martulli-2020
+  quantity: fatigue strength retained after 10^6 cycles, lower bound
+  layup: random strands (SMC)
+  condition: R=0.1, 5 Hz, tension-tension; runout 10^6
+  statistic: single
+  value: 65
+  unit: '% of UTS'
+  value_si: 0.65
+  where: Conclusions, p. 25
+  confirmed_twice: false
+  note: printed "over 65%"; VINYL ESTER matrix, not epoxy; S-N points only in Fig. 2
+- id: martulli-2020.fatigue.valid-n.0
+  source: martulli-2020
+  quantity: valid fatigue failure points
+  layup: random strands (SMC)
+  condition: R=0.1; 0 deg to flow
+  statistic: n
+  value: 16
+  unit: specimens
+  value_si: 16
+  where: p. 9
+  confirmed_twice: false
+  note: vinyl ester matrix
+- id: martulli-2020.fatigue.runouts.0
+  source: martulli-2020
+  quantity: fatigue runouts at 10^6 cycles
+  layup: random strands (SMC)
+  condition: R=0.1; 0 deg to flow
+  statistic: n
+  value: 1
+  unit: specimens
+  value_si: 1
+  where: p. 9
+  confirmed_twice: false
+  note: vinyl ester matrix
+- id: martulli-2020.fatigue.valid-n.45
+  source: martulli-2020
+  quantity: valid fatigue failure points
+  layup: random strands (SMC)
+  condition: R=0.1; 45 deg to flow
+  statistic: n
+  value: 10
+  unit: specimens
+  value_si: 10
+  where: p. 9
+  confirmed_twice: false
+  note: vinyl ester matrix
+- id: martulli-2020.fatigue.runouts.45
+  source: martulli-2020
+  quantity: fatigue runouts at 10^6 cycles
+  layup: random strands (SMC)
+  condition: R=0.1; 45 deg to flow
+  statistic: n
+  value: 3
+  unit: specimens
+  value_si: 3
+  where: p. 9
+  confirmed_twice: false
+  note: vinyl ester matrix
+- id: martulli-2020.fatigue.valid-n.90
+  source: martulli-2020
+  quantity: valid fatigue failure points
+  layup: random strands (SMC)
+  condition: R=0.1; 90 deg to flow
+  statistic: n
+  value: 10
+  unit: specimens
+  value_si: 10
+  where: p. 9
+  confirmed_twice: false
+  note: vinyl ester matrix
+- id: martulli-2020.fatigue.runouts.90
+  source: martulli-2020
+  quantity: fatigue runouts at 10^6 cycles
+  layup: random strands (SMC)
+  condition: R=0.1; 90 deg to flow
+  statistic: n
+  value: 3
+  unit: specimens
+  value_si: 3
+  where: p. 9
+  confirmed_twice: false
+  note: vinyl ester matrix
+- id: summerscales-mats347.ilss-per-void
+  source: summerscales-mats347
+  quantity: interlaminar shear strength loss per 1 % voids
+  layup: composites in general
+  condition: voids 0 to at least 4 %
+  statistic: single
+  value: 7
+  unit: '% per 1 % voids'
+  value_si: 0.07
+  where: quote of Judd and Wright
+  confirmed_twice: false
+  note: printed "about 7 per cent"; the rate diminishes above 4 %; said to hold for all resins and fibres, with considerable scatter;
+    secondary source
+- id: bergant-2018.autoclave.tension
+  source: bergant-2018
+  quantity: tensile strength, autoclave prepreg
+  layup: '[0]8 plain weave fabric'
+  condition: RTD assumed
+  statistic: mean
+  value: 527
+  unit: MPa
+  value_si: 527
+  where: text, static testing section
+  confirmed_twice: false
+  note: ''
+- id: bergant-2018.autoclave.compression
+  source: bergant-2018
+  quantity: compressive strength, autoclave prepreg
+  layup: '[0]8 plain weave fabric'
+  condition: RTD assumed
+  statistic: mean
+  value: 452
+  unit: MPa
+  value_si: 452
+  where: text, static testing section
+  confirmed_twice: false
+  note: printed as -452
+- id: bergant-2018.autoclave.flexure
+  source: bergant-2018
+  quantity: flexural strength, autoclave prepreg
+  layup: '[0]8 plain weave fabric'
+  condition: RTD assumed
+  statistic: mean
+  value: 771
+  unit: MPa
+  value_si: 771
+  where: text, static testing section
+  confirmed_twice: false
+  note: ''
+- id: bergant-2018.wet-over-autoclave.tension.0-8
+  source: bergant-2018
+  quantity: tension strength, wet layup plus vacuum bag as share of autoclave prepreg
+  layup: '[0]8 plain weave fabric'
+  condition: RTD assumed; 80 C 8 h post-cure
+  statistic: mean
+  value: 76
+  unit: '% of autoclave value'
+  value_si: 0.76
+  where: text, static testing section
+  confirmed_twice: false
+  note: the two materials differ in fabric, resin and fibre fraction, so the ratio is not process quality alone; n and scatter not reported
+    in the text
+- id: bergant-2018.wet-over-autoclave.compression.0-8
+  source: bergant-2018
+  quantity: compression strength, wet layup plus vacuum bag as share of autoclave prepreg
+  layup: '[0]8 plain weave fabric'
+  condition: RTD assumed; 80 C 8 h post-cure
+  statistic: mean
+  value: 58
+  unit: '% of autoclave value'
+  value_si: 0.58
+  where: text, static testing section
+  confirmed_twice: false
+  note: the two materials differ in fabric, resin and fibre fraction, so the ratio is not process quality alone; n and scatter not reported
+    in the text
+- id: bergant-2018.wet-over-autoclave.flexure.0-8
+  source: bergant-2018
+  quantity: flexure strength, wet layup plus vacuum bag as share of autoclave prepreg
+  layup: '[0]8 plain weave fabric'
+  condition: RTD assumed; 80 C 8 h post-cure
+  statistic: mean
+  value: 68
+  unit: '% of autoclave value'
+  value_si: 0.68
+  where: text, static testing section
+  confirmed_twice: false
+  note: the two materials differ in fabric, resin and fibre fraction, so the ratio is not process quality alone; n and scatter not reported
+    in the text
+- id: bergant-2018.wet-over-autoclave.tension.qi
+  source: bergant-2018
+  quantity: tension strength, wet layup plus vacuum bag as share of autoclave prepreg
+  layup: '[(45/0)2]s plain weave fabric'
+  condition: RTD assumed; 80 C 8 h post-cure
+  statistic: mean
+  value: 72
+  unit: '% of autoclave value'
+  value_si: 0.72
+  where: text, static testing section
+  confirmed_twice: false
+  note: the two materials differ in fabric, resin and fibre fraction, so the ratio is not process quality alone; n and scatter not reported
+    in the text
+- id: bergant-2018.wet-over-autoclave.compression.qi
+  source: bergant-2018
+  quantity: compression strength, wet layup plus vacuum bag as share of autoclave prepreg
+  layup: '[(45/0)2]s plain weave fabric'
+  condition: RTD assumed; 80 C 8 h post-cure
+  statistic: mean
+  value: 59
+  unit: '% of autoclave value'
+  value_si: 0.59
+  where: text, static testing section
+  confirmed_twice: false
+  note: the two materials differ in fabric, resin and fibre fraction, so the ratio is not process quality alone; n and scatter not reported
+    in the text
+- id: bergant-2018.wet-over-autoclave.flexure.qi
+  source: bergant-2018
+  quantity: flexure strength, wet layup plus vacuum bag as share of autoclave prepreg
+  layup: '[(45/0)2]s plain weave fabric'
+  condition: RTD assumed; 80 C 8 h post-cure
+  statistic: mean
+  value: 74
+  unit: '% of autoclave value'
+  value_si: 0.74
+  where: text, static testing section
+  confirmed_twice: false
+  note: the two materials differ in fabric, resin and fibre fraction, so the ratio is not process quality alone; n and scatter not reported
+    in the text
+- id: bergant-2018.vf.wet.0-8
+  source: bergant-2018
+  quantity: fibre volume fraction, wet layup plus vacuum bag
+  layup: '[0]8 plain weave fabric'
+  condition: ignition loss, 3 per plate
+  statistic: mean
+  value: 32
+  unit: '%'
+  value_si: 0.32
+  where: Table 1
+  confirmed_twice: false
+  note: ''
+- id: bergant-2018.vf.wet.qi
+  source: bergant-2018
+  quantity: fibre volume fraction, wet layup plus vacuum bag
+  layup: '[(45/0)2]s plain weave fabric'
+  condition: ignition loss, 3 per plate
+  statistic: mean
+  value: 31
+  unit: '%'
+  value_si: 0.31
+  where: Table 1
+  confirmed_twice: false
+  note: Table 2 lists 32 %
+- id: bergant-2018.vf.autoclave.0-8
+  source: bergant-2018
+  quantity: fibre volume fraction, autoclave prepreg
+  layup: '[0]8 plain weave fabric'
+  condition: ignition loss, 3 per plate
+  statistic: mean
+  value: 45
+  unit: '%'
+  value_si: 0.45
+  where: Table 1
+  confirmed_twice: false
+  note: ''
+- id: bergant-2018.vf.autoclave.qi
+  source: bergant-2018
+  quantity: fibre volume fraction, autoclave prepreg
+  layup: '[(45/0)2]s plain weave fabric'
+  condition: ignition loss, 3 per plate
+  statistic: mean
+  value: 44
+  unit: '%'
+  value_si: 0.44
+  where: Table 1
+  confirmed_twice: false
+  note: ''
+- id: bergant-2018.voids.wet.low
+  source: bergant-2018
+  quantity: apparent void content, wet layup plus vacuum bag, lower
+  layup: both layups
+  condition: image analysis
+  statistic: single
+  value: 4.8
+  unit: '%'
+  value_si: 0.048
+  where: text, Fig. 4
+  confirmed_twice: false
+  note: ''
+- id: bergant-2018.voids.wet.high
+  source: bergant-2018
+  quantity: apparent void content, wet layup plus vacuum bag, upper
+  layup: both layups
+  condition: image analysis
+  statistic: single
+  value: 6.8
+  unit: '%'
+  value_si: 0.068
+  where: text, Fig. 4
+  confirmed_twice: false
+  note: autoclave is described only as near void-free
+- id: ncamp-repair-5320-1.unc1.mean
+  source: ncamp-repair-5320-1
+  quantity: unnotched compressive strength, prepreg
+  layup: not extracted (report code UNC1)
+  condition: RTD; as measured
+  statistic: mean
+  value: 79.81
+  unit: ksi
+  value_si: 550.3
+  where: Table 4-1, p. 37
+  confirmed_twice: false
+  note: PREPREG reference, not wet layup
+- id: ncamp-repair-5320-1.unc1.cv
+  source: ncamp-repair-5320-1
+  quantity: unnotched compressive strength scatter, prepreg
+  layup: not extracted (report code UNC1)
+  condition: RTD; as measured
+  statistic: CV
+  value: 4.66
+  unit: '%'
+  value_si: 0.0466
+  where: Table 4-1, p. 37
+  confirmed_twice: false
+  note: 4.252 % when normalized; B-basis was garbled and is not entered
+- id: ncamp-repair-5320-1.unc1.n
+  source: ncamp-repair-5320-1
+  quantity: unnotched compression specimens, prepreg
+  layup: not extracted (report code UNC1)
+  condition: RTD; 3 batches
+  statistic: n
+  value: 18
+  unit: specimens
+  value_si: 18
+  where: Table 4-1, p. 37
+  confirmed_twice: false
+  note: ''
+- id: west-105.tg-onset.205
+  source: west-105
+  quantity: glass transition temperature, onset (DSC)
+  layup: neat resin
+  condition: 105/205; cure schedule not stated, no post-cure mentioned; dry
+  statistic: single
+  value: 129
+  unit: F
+  value_si: 53.9
+  where: physical properties table
+  confirmed_twice: true
+  note: value_si in C; dry is assumed, the sheet does not say wet
+- id: west-105.tg-ultimate.205
+  source: west-105
+  quantity: glass transition temperature, ultimate
+  layup: neat resin
+  condition: 105/205; cure schedule not stated, no post-cure mentioned; dry
+  statistic: single
+  value: 142
+  unit: F
+  value_si: 61.1
+  where: physical properties table
+  confirmed_twice: true
+  note: value_si in C; dry is assumed, the sheet does not say wet
+- id: west-105.hdt.205
+  source: west-105
+  quantity: heat deflection temperature (ASTM D-648)
+  layup: neat resin
+  condition: 105/205; cure schedule not stated, no post-cure mentioned; dry
+  statistic: single
+  value: 118
+  unit: F
+  value_si: 47.8
+  where: physical properties table
+  confirmed_twice: true
+  note: value_si in C; dry is assumed, the sheet does not say wet
+- id: west-105.tg-onset.206
+  source: west-105
+  quantity: glass transition temperature, onset (DSC)
+  layup: neat resin
+  condition: 105/206; cure schedule not stated, no post-cure mentioned; dry
+  statistic: single
+  value: 126
+  unit: F
+  value_si: 52.2
+  where: physical properties table
+  confirmed_twice: true
+  note: value_si in C; dry is assumed, the sheet does not say wet
+- id: west-105.tg-ultimate.206
+  source: west-105
+  quantity: glass transition temperature, ultimate
+  layup: neat resin
+  condition: 105/206; cure schedule not stated, no post-cure mentioned; dry
+  statistic: single
+  value: 139
+  unit: F
+  value_si: 59.4
+  where: physical properties table
+  confirmed_twice: true
+  note: value_si in C; dry is assumed, the sheet does not say wet
+- id: west-105.hdt.206
+  source: west-105
+  quantity: heat deflection temperature (ASTM D-648)
+  layup: neat resin
+  condition: 105/206; cure schedule not stated, no post-cure mentioned; dry
+  statistic: single
+  value: 123
+  unit: F
+  value_si: 50.6
+  where: physical properties table
+  confirmed_twice: true
+  note: value_si in C; dry is assumed, the sheet does not say wet
+- id: west-105.tg-onset.207
+  source: west-105
+  quantity: glass transition temperature, onset (DSC)
+  layup: neat resin
+  condition: 105/207; cure schedule not stated, no post-cure mentioned; dry
+  statistic: single
+  value: 116
+  unit: F
+  value_si: 46.7
+  where: physical properties table
+  confirmed_twice: true
+  note: value_si in C; dry is assumed, the sheet does not say wet
+- id: west-105.tg-ultimate.207
+  source: west-105
+  quantity: glass transition temperature, ultimate
+  layup: neat resin
+  condition: 105/207; cure schedule not stated, no post-cure mentioned; dry
+  statistic: single
+  value: 116
+  unit: F
+  value_si: 46.7
+  where: physical properties table
+  confirmed_twice: true
+  note: value_si in C; dry is assumed, the sheet does not say wet
+- id: west-105.hdt.207
+  source: west-105
+  quantity: heat deflection temperature (ASTM D-648)
+  layup: neat resin
+  condition: 105/207; cure schedule not stated, no post-cure mentioned; dry
+  statistic: single
+  value: 117
+  unit: F
+  value_si: 47.2
+  where: physical properties table
+  confirmed_twice: true
+  note: value_si in C; dry is assumed, the sheet does not say wet
+- id: west-105.tg-onset.209
+  source: west-105
+  quantity: glass transition temperature, onset (DSC)
+  layup: neat resin
+  condition: 105/209; cure schedule not stated, no post-cure mentioned; dry
+  statistic: single
+  value: 122
+  unit: F
+  value_si: 50.0
+  where: physical properties table
+  confirmed_twice: true
+  note: value_si in C; dry is assumed, the sheet does not say wet
+- id: west-105.tg-ultimate.209
+  source: west-105
+  quantity: glass transition temperature, ultimate
+  layup: neat resin
+  condition: 105/209; cure schedule not stated, no post-cure mentioned; dry
+  statistic: single
+  value: 130
+  unit: F
+  value_si: 54.4
+  where: physical properties table
+  confirmed_twice: true
+  note: value_si in C; dry is assumed, the sheet does not say wet
+- id: west-105.hdt.209
+  source: west-105
+  quantity: heat deflection temperature (ASTM D-648)
+  layup: neat resin
+  condition: 105/209; cure schedule not stated, no post-cure mentioned; dry
+  statistic: single
+  value: 117
+  unit: F
+  value_si: 47.2
+  where: physical properties table
+  confirmed_twice: true
+  note: value_si in C; dry is assumed, the sheet does not say wet
+- id: ec-el2.hdt.slow.low
+  source: ec-el2
+  quantity: heat deflection temperature, low end of range
+  layup: neat resin
+  condition: AT30 slow hardener; cure for this value not stated
+  statistic: single
+  value: 82
+  unit: C
+  value_si: 82
+  where: cured properties table
+  confirmed_twice: false
+  note: sheet gives no Tg and no room-temperature-cure value; its post-cure cycle 3 (24 h RT, 2 h each at 40, 50, 60, 70 C, 4 h at 80
+    C) is labelled for the highest HDT
+- id: ec-el2.hdt.slow.high
+  source: ec-el2
+  quantity: heat deflection temperature, high end of range
+  layup: neat resin
+  condition: AT30 slow hardener; cure for this value not stated
+  statistic: single
+  value: 88
+  unit: C
+  value_si: 88
+  where: cured properties table
+  confirmed_twice: false
+  note: sheet gives no Tg and no room-temperature-cure value; its post-cure cycle 3 (24 h RT, 2 h each at 40, 50, 60, 70 C, 4 h at 80
+    C) is labelled for the highest HDT
+- id: ec-el2.hdt.fast.low
+  source: ec-el2
+  quantity: heat deflection temperature, low end of range
+  layup: neat resin
+  condition: AT30 fast hardener; cure for this value not stated
+  statistic: single
+  value: 70
+  unit: C
+  value_si: 70
+  where: cured properties table
+  confirmed_twice: false
+  note: sheet gives no Tg and no room-temperature-cure value; its post-cure cycle 3 (24 h RT, 2 h each at 40, 50, 60, 70 C, 4 h at 80
+    C) is labelled for the highest HDT
+- id: ec-el2.hdt.fast.high
+  source: ec-el2
+  quantity: heat deflection temperature, high end of range
+  layup: neat resin
+  condition: AT30 fast hardener; cure for this value not stated
+  statistic: single
+  value: 76
+  unit: C
+  value_si: 76
+  where: cured properties table
+  confirmed_twice: false
+  note: sheet gives no Tg and no room-temperature-cure value; its post-cure cycle 3 (24 h RT, 2 h each at 40, 50, 60, 70 C, 4 h at 80
+    C) is labelled for the highest HDT
+- id: compositesworld-env.mol-margin
+  source: compositesworld-env
+  quantity: margin of material operational limit below wet Tg
+  layup: polymer matrix composites
+  condition: wet Tg
+  statistic: single
+  value: 50
+  unit: F
+  value_si: 28
+  where: article text
+  confirmed_twice: false
+  note: 'value_si is a temperature difference in C (printed 28 C/50 F); quoted: "the MOL typically is selected to be 28°C/50°F below
+    the wet Tg temperature"; smaller reductions may be acceptable; not the handbook wording'
+gaps:
+- 30-fetch budget is spent; everything marked confirmed_twice false was read once.
+- 'feraboli-2009-notched: d0 = 4.9 mm, chip size and the 177 C cure were supplied by the lead reader and not re-confirmed. The at-hole
+  failure share for the 3.18 mm hole conflicts inside the paper (28 % v 3 of 7).'
+- 'feraboli-2009-char: tension, compression and flexure strength and modulus v chip length (Figs. 18-29) and v thickness (Figs. 32,
+  33) exist only in figures; the fetch could not read them.'
+- 'feraboli-2010-defects: the paper as read gives no strength knock-down for voids, swirls or resin-rich areas. Mean strength not stated;
+  Table 1 per-specimen strengths not extracted.'
+- 'HexMC compression and open-hole test means with scatter from Boursier (Figs. 1-3) are plots only. No measured B-basis for HexMC was
+  found. DOT/FAA/TC-16/35 (Harban and Tuttle 2017, rosap.ntl.bts.gov/view/dot/57685) was read: its strengths and B-basis values are
+  finite-element predictions (n = 5 per case), so none are entered. AMTAS slides (Tuttle, Shifman, Head, Arce) not opened.'
+- 'Fatigue of discontinuous carbon/EPOXY: only the three Boursier survived points; no S-N curve found. The one S-N source read (Martulli)
+  is vinyl ester with points only in Fig. 2. Chalmers 541241 and Polimi S0263822326005167 were search hits, not opened.'
+- 'Home-made forged carbon: no source with scatter, specimen count or measured fibre volume was found. Mhanna thesis Tables 5 and 6
+  (tensile results, section 4.5) lie beyond the text the fetch returned, tried at offsets 0 and 85000. No flexural STRENGTH in MPa and
+  no compression from any home-made source.'
+- 'Ghiorse 1993 (10 % ILSS and flexural per 1 % void): no open source printing it was read. The Mehdikhani 2019 review was tried twice
+  (once rejected, once cut off before the mechanical section); an offset near 100000 is untried. Judd and Wright 7 % is from a secondary
+  page, read once.'
+- 'Wet or hand layup coefficient of variation: NOT FOUND for any property. Bergant gives means only; DOT/FAA/TC-17/63 (dot/57740) has
+  wet layup results from section 4.4.6 p. 63, past the text read (offset 100000 untried); DOT/FAA/AR-00/46 (ADA388309) and Sadhana 47:262
+  failed to load; the JoVE 65376 page was empty.'
+- 'Interlaminar shear strength of wet layup v prepreg: not found.'
+- 'EL2: no Tg and no unpost-cured value printed. No resin pair with and without post-cure was found; PRO-SET not looked up. No wet Tg
+  for any laminating epoxy.'
+- 'CMH-17 / MIL-HDBK-17-1F section 2.2.8 wording not read: ADA426516 returned only front matter and contents (section 2.2.8 is on p.
+  20).'

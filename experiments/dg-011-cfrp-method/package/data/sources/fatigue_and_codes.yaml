@@ -1,0 +1,3095 @@
+schema: cfrp-source-extract/1
+reader: fatigue_and_codes
+sources:
+- key: faa-ar-10-6
+  title: Determining the Fatigue Life of Composite Aircraft Structures Using Life and Load-Enhancement Factors
+  report: DOT/FAA/AR-10/6
+  year: 2011
+  url: https://www.abbottaerospace.com/downloads/dot-faa-ar-10-6-determining-the-fatigue-life-of-composite-aircraft-structures-using-life-and-load-enhancement-factors/?wpdmdl=31824&ind=1488556821128
+  access: fetch-summary
+  notes: Only the first 120000 characters are reachable (stops mid Table 11, about page 44). Year from the task brief, not read from
+    the document. AS4-PW = AS4/E7K8 plain weave; T700-PW = T700/#2510 plain weave.
+- key: amtas-pap18
+  title: pap18 Waruna LEF (title not read)
+  report: AMTAS paper, W. Seneviratne
+  year: null
+  url: https://www.amtas.washington.edu/wordpress/wp-content/uploads/2022/05/pap18-Waruna_LEF.pdf
+  access: fetch-summary
+  notes: AS4-PW compression-after-impact; year and full title not read.
+- key: amtas-slides-4
+  title: 4.Seneviratne (AMTAS slides; title not read)
+  report: AMTAS presentation, W. Seneviratne
+  year: null
+  url: https://www.amtas.washington.edu/wordpress/wp-content/uploads/2022/05/4.Seneviratne.pdf
+  access: fetch-summary
+  notes: Slides; year not read.
+- key: faa-ar-01-24
+  title: 'The Effect of Loading Parameters on Fatigue of Composite Laminates: Part V'
+  report: DOT/FAA/AR-01/24 (Han and Choi, UCLA)
+  year: 2001
+  url: https://rosap.ntl.bts.gov/view/dot/93984/dot_93984_DS1.pdf
+  access: fetch-summary
+  notes: AS4/3501-6 open-hole coupons; stacking sequence not read.
+- key: nasa-cr-166407
+  title: Accelerated Fatigue Durability of a High Performance Composite
+  report: NASA CR-166407 (A. Rotem)
+  year: 1982
+  url: https://ntrs.nasa.gov/api/citations/19820025561/downloads/19820025561.pdf
+  access: fetch-summary
+  notes: T300/5208, OCR scan, S-N data only in plots.
+- key: faa-ar-03-19
+  title: 'Material Qualification and Equivalency for Polymer Matrix Composite Material Systems: Updated Procedure'
+  report: DOT/FAA/AR-03/19
+  year: 2003
+  url: https://rosap.ntl.bts.gov/view/dot/94432/dot_94432_DS1.pdf
+  access: fetch-summary
+  notes: Characters 0 to 100000 read of a text capped at 120000. Title and year from the search and report number, not read from the
+    page.
+- key: ncamp-rp-2015-019
+  title: BT250E-6 IM7 GP Unitape statistical analysis report (title from file name)
+  report: NCP-RP-2015-019 N/C
+  year: 2017
+  url: https://wichita.edu/industry_and_defense/NIAR/Research/tencate-bt250e-6/NCP-RP-2015-019-NC-BT250E-6-IM7-GP-Unitape-Stat-Analysis-UNI-10-20-17.pdf
+  access: fetch-summary
+  notes: NCAMP report restating CMH-17-1G rules; year from file name.
+- key: niar-hybridcert
+  title: HybridCert WSeneviratne (slides; title not read)
+  report: NIAR presentation, W. Seneviratne
+  year: null
+  url: https://wichita.edu/industry_and_defense/NIAR/Documents/HybridCert-WSeneviratne.pdf
+  access: fetch-summary
+  notes: T650/5320 plain weave.
+entries:
+- id: faa-ar-10-6.as4-pw.oht-rta.mean
+  source: faa-ar-10-6
+  quantity: static strength
+  layup: not read for this row; first table group, probably 10/80/10
+  condition: AS4-PW, OHT, RTA
+  statistic: mean
+  value: 43.455
+  unit: ksi
+  value_si: 299.6 MPa
+  where: Table 7, p. 40
+  confirmed_twice: true
+  note: Test abbreviations as printed. Page is the List of Tables page.
+- id: faa-ar-10-6.as4-pw.oht-rta.cv
+  source: faa-ar-10-6
+  quantity: static strength scatter
+  layup: not read for this row; first table group, probably 10/80/10
+  condition: AS4-PW, OHT, RTA
+  statistic: CV
+  value: 1.778
+  unit: '%'
+  value_si: 0.01778
+  where: Table 7, p. 40
+  confirmed_twice: true
+  note: As printed.
+- id: faa-ar-10-6.as4-pw.oht-rta.weibull-shape
+  source: faa-ar-10-6
+  quantity: static strength Weibull shape parameter
+  layup: not read for this row; first table group, probably 10/80/10
+  condition: AS4-PW, OHT, RTA, n=6
+  statistic: curve-fit constant
+  value: 58.036
+  unit: '-'
+  value_si: 58.036
+  where: Table 8, p. 41
+  confirmed_twice: true
+  note: Two-parameter Weibull.
+- id: faa-ar-10-6.as4-pw.oht-rta.weibull-scale
+  source: faa-ar-10-6
+  quantity: static strength Weibull scale parameter
+  layup: not read for this row; first table group, probably 10/80/10
+  condition: AS4-PW, OHT, RTA, n=6
+  statistic: curve-fit constant
+  value: 43.826
+  unit: ksi
+  value_si: 302.2 MPa
+  where: Table 8, p. 41
+  confirmed_twice: true
+  note: Two-parameter Weibull.
+- id: faa-ar-10-6.as4-pw.oht-etw.mean
+  source: faa-ar-10-6
+  quantity: static strength
+  layup: not read for this row; first table group, probably 10/80/10
+  condition: AS4-PW, OHT, ETW
+  statistic: mean
+  value: 35.175
+  unit: ksi
+  value_si: 242.5 MPa
+  where: Table 7, p. 40
+  confirmed_twice: true
+  note: Test abbreviations as printed. Page is the List of Tables page.
+- id: faa-ar-10-6.as4-pw.oht-etw.cv
+  source: faa-ar-10-6
+  quantity: static strength scatter
+  layup: not read for this row; first table group, probably 10/80/10
+  condition: AS4-PW, OHT, ETW
+  statistic: CV
+  value: 0.842
+  unit: '%'
+  value_si: 0.00842
+  where: Table 7, p. 40
+  confirmed_twice: true
+  note: As printed.
+- id: faa-ar-10-6.as4-pw.oht-etw.weibull-shape
+  source: faa-ar-10-6
+  quantity: static strength Weibull shape parameter
+  layup: not read for this row; first table group, probably 10/80/10
+  condition: AS4-PW, OHT, ETW, n=6
+  statistic: curve-fit constant
+  value: 61.97
+  unit: '-'
+  value_si: 61.97
+  where: Table 8, p. 41
+  confirmed_twice: false
+  note: Two-parameter Weibull.
+- id: faa-ar-10-6.as4-pw.oht-etw.weibull-scale
+  source: faa-ar-10-6
+  quantity: static strength Weibull scale parameter
+  layup: not read for this row; first table group, probably 10/80/10
+  condition: AS4-PW, OHT, ETW, n=6
+  statistic: curve-fit constant
+  value: 35.653
+  unit: ksi
+  value_si: 245.8 MPa
+  where: Table 8, p. 41
+  confirmed_twice: false
+  note: Two-parameter Weibull.
+- id: faa-ar-10-6.as4-pw.ohc-rta.mean
+  source: faa-ar-10-6
+  quantity: static strength
+  layup: not read for this row; first table group, probably 10/80/10
+  condition: AS4-PW, OHC, RTA
+  statistic: mean
+  value: 40.472
+  unit: ksi
+  value_si: 279 MPa
+  where: Table 7, p. 40
+  confirmed_twice: true
+  note: Test abbreviations as printed. Page is the List of Tables page.
+- id: faa-ar-10-6.as4-pw.ohc-rta.cv
+  source: faa-ar-10-6
+  quantity: static strength scatter
+  layup: not read for this row; first table group, probably 10/80/10
+  condition: AS4-PW, OHC, RTA
+  statistic: CV
+  value: 3.882
+  unit: '%'
+  value_si: 0.03882
+  where: Table 7, p. 40
+  confirmed_twice: true
+  note: As printed.
+- id: faa-ar-10-6.as4-pw.ohc-rta.weibull-shape
+  source: faa-ar-10-6
+  quantity: static strength Weibull shape parameter
+  layup: not read for this row; first table group, probably 10/80/10
+  condition: AS4-PW, OHC, RTA, n=6
+  statistic: curve-fit constant
+  value: 26.93
+  unit: '-'
+  value_si: 26.93
+  where: Table 8, p. 41
+  confirmed_twice: true
+  note: Two-parameter Weibull.
+- id: faa-ar-10-6.as4-pw.ohc-rta.weibull-scale
+  source: faa-ar-10-6
+  quantity: static strength Weibull scale parameter
+  layup: not read for this row; first table group, probably 10/80/10
+  condition: AS4-PW, OHC, RTA, n=6
+  statistic: curve-fit constant
+  value: 41.205
+  unit: ksi
+  value_si: 284.1 MPa
+  where: Table 8, p. 41
+  confirmed_twice: true
+  note: Two-parameter Weibull.
+- id: faa-ar-10-6.as4-pw.ohc-etw.mean
+  source: faa-ar-10-6
+  quantity: static strength
+  layup: not read for this row; first table group, probably 10/80/10
+  condition: AS4-PW, OHC, ETW
+  statistic: mean
+  value: 28.579
+  unit: ksi
+  value_si: 197 MPa
+  where: Table 7, p. 40
+  confirmed_twice: true
+  note: Test abbreviations as printed. Page is the List of Tables page.
+- id: faa-ar-10-6.as4-pw.ohc-etw.cv
+  source: faa-ar-10-6
+  quantity: static strength scatter
+  layup: not read for this row; first table group, probably 10/80/10
+  condition: AS4-PW, OHC, ETW
+  statistic: CV
+  value: 4.045
+  unit: '%'
+  value_si: 0.04045
+  where: Table 7, p. 40
+  confirmed_twice: true
+  note: As printed.
+- id: faa-ar-10-6.as4-pw.ohc-etw.weibull-shape
+  source: faa-ar-10-6
+  quantity: static strength Weibull shape parameter
+  layup: not read for this row; first table group, probably 10/80/10
+  condition: AS4-PW, OHC, ETW, n=8
+  statistic: curve-fit constant
+  value: 33.29
+  unit: '-'
+  value_si: 33.29
+  where: Table 8, p. 41
+  confirmed_twice: false
+  note: Two-parameter Weibull.
+- id: faa-ar-10-6.as4-pw.ohc-etw.weibull-scale
+  source: faa-ar-10-6
+  quantity: static strength Weibull scale parameter
+  layup: not read for this row; first table group, probably 10/80/10
+  condition: AS4-PW, OHC, ETW, n=8
+  statistic: curve-fit constant
+  value: 29.081
+  unit: ksi
+  value_si: 200.5 MPa
+  where: Table 8, p. 41
+  confirmed_twice: false
+  note: Two-parameter Weibull.
+- id: faa-ar-10-6.as4-pw.slsc-t001-rta.mean
+  source: faa-ar-10-6
+  quantity: static strength
+  layup: not read for this row; first table group, probably 10/80/10
+  condition: AS4-PW, SLS-C (t=0.01 in), RTA
+  statistic: mean
+  value: 5.532
+  unit: ksi
+  value_si: 38.14 MPa
+  where: Table 7, p. 40
+  confirmed_twice: false
+  note: Test abbreviations as printed. Page is the List of Tables page.
+- id: faa-ar-10-6.as4-pw.slsc-t001-rta.cv
+  source: faa-ar-10-6
+  quantity: static strength scatter
+  layup: not read for this row; first table group, probably 10/80/10
+  condition: AS4-PW, SLS-C (t=0.01 in), RTA
+  statistic: CV
+  value: 6.88
+  unit: '%'
+  value_si: 0.0688
+  where: Table 7, p. 40
+  confirmed_twice: false
+  note: As printed.
+- id: faa-ar-10-6.as4-pw.slsc-t001-rta.weibull-shape
+  source: faa-ar-10-6
+  quantity: static strength Weibull shape parameter
+  layup: not read for this row; first table group, probably 10/80/10
+  condition: AS4-PW, SLS-C (t=0.01 in), RTA, n=6
+  statistic: curve-fit constant
+  value: 22.665
+  unit: '-'
+  value_si: 22.665
+  where: Table 8, p. 41
+  confirmed_twice: false
+  note: Two-parameter Weibull.
+- id: faa-ar-10-6.as4-pw.slsc-t001-rta.weibull-scale
+  source: faa-ar-10-6
+  quantity: static strength Weibull scale parameter
+  layup: not read for this row; first table group, probably 10/80/10
+  condition: AS4-PW, SLS-C (t=0.01 in), RTA, n=6
+  statistic: curve-fit constant
+  value: 5.683
+  unit: ksi
+  value_si: 39.18 MPa
+  where: Table 8, p. 41
+  confirmed_twice: false
+  note: Two-parameter Weibull.
+- id: faa-ar-10-6.as4-pw.slst-t001-rta.mean
+  source: faa-ar-10-6
+  quantity: static strength
+  layup: not read for this row; first table group, probably 10/80/10
+  condition: AS4-PW, SLS-T (t=0.01 in), RTA
+  statistic: mean
+  value: 4.528
+  unit: ksi
+  value_si: 31.22 MPa
+  where: Table 7, p. 40
+  confirmed_twice: false
+  note: Test abbreviations as printed. Page is the List of Tables page.
+- id: faa-ar-10-6.as4-pw.slst-t001-rta.cv
+  source: faa-ar-10-6
+  quantity: static strength scatter
+  layup: not read for this row; first table group, probably 10/80/10
+  condition: AS4-PW, SLS-T (t=0.01 in), RTA
+  statistic: CV
+  value: 3.601
+  unit: '%'
+  value_si: 0.03601
+  where: Table 7, p. 40
+  confirmed_twice: false
+  note: As printed.
+- id: faa-ar-10-6.as4-pw.slst-t001-rta.weibull-shape
+  source: faa-ar-10-6
+  quantity: static strength Weibull shape parameter
+  layup: not read for this row; first table group, probably 10/80/10
+  condition: AS4-PW, SLS-T (t=0.01 in), RTA, n=5
+  statistic: curve-fit constant
+  value: 31.165
+  unit: '-'
+  value_si: 31.165
+  where: Table 8, p. 41
+  confirmed_twice: false
+  note: Two-parameter Weibull.
+- id: faa-ar-10-6.as4-pw.slst-t001-rta.weibull-scale
+  source: faa-ar-10-6
+  quantity: static strength Weibull scale parameter
+  layup: not read for this row; first table group, probably 10/80/10
+  condition: AS4-PW, SLS-T (t=0.01 in), RTA, n=5
+  statistic: curve-fit constant
+  value: 4.602
+  unit: ksi
+  value_si: 31.73 MPa
+  where: Table 8, p. 41
+  confirmed_twice: false
+  note: Two-parameter Weibull.
+- id: faa-ar-10-6.as4-pw.slst-t006-rta.mean
+  source: faa-ar-10-6
+  quantity: static strength
+  layup: not read for this row; first table group, probably 10/80/10
+  condition: AS4-PW, SLS-T (t=0.06 in), RTA
+  statistic: mean
+  value: 5.057
+  unit: ksi
+  value_si: 34.87 MPa
+  where: Table 7, p. 40
+  confirmed_twice: false
+  note: Test abbreviations as printed. Page is the List of Tables page.
+- id: faa-ar-10-6.as4-pw.slst-t006-rta.cv
+  source: faa-ar-10-6
+  quantity: static strength scatter
+  layup: not read for this row; first table group, probably 10/80/10
+  condition: AS4-PW, SLS-T (t=0.06 in), RTA
+  statistic: CV
+  value: 11.685
+  unit: '%'
+  value_si: 0.11685
+  where: Table 7, p. 40
+  confirmed_twice: false
+  note: As printed.
+- id: faa-ar-10-6.as4-pw.slst-t006-rta.weibull-shape
+  source: faa-ar-10-6
+  quantity: static strength Weibull shape parameter
+  layup: not read for this row; first table group, probably 10/80/10
+  condition: AS4-PW, SLS-T (t=0.06 in), RTA, n=6
+  statistic: curve-fit constant
+  value: 12.358
+  unit: '-'
+  value_si: 12.358
+  where: Table 8, p. 41
+  confirmed_twice: false
+  note: Two-parameter Weibull.
+- id: faa-ar-10-6.as4-pw.slst-t006-rta.weibull-scale
+  source: faa-ar-10-6
+  quantity: static strength Weibull scale parameter
+  layup: not read for this row; first table group, probably 10/80/10
+  condition: AS4-PW, SLS-T (t=0.06 in), RTA, n=6
+  statistic: curve-fit constant
+  value: 5.286
+  unit: ksi
+  value_si: 36.45 MPa
+  where: Table 8, p. 41
+  confirmed_twice: false
+  note: Two-parameter Weibull.
+- id: faa-ar-10-6.as4-pw.slst-t006-etw.mean
+  source: faa-ar-10-6
+  quantity: static strength
+  layup: not read for this row; first table group, probably 10/80/10
+  condition: AS4-PW, SLS-T (t=0.06 in), ETW
+  statistic: mean
+  value: 2.038
+  unit: ksi
+  value_si: 14.05 MPa
+  where: Table 7, p. 40
+  confirmed_twice: false
+  note: Test abbreviations as printed. Page is the List of Tables page.
+- id: faa-ar-10-6.as4-pw.slst-t006-etw.cv
+  source: faa-ar-10-6
+  quantity: static strength scatter
+  layup: not read for this row; first table group, probably 10/80/10
+  condition: AS4-PW, SLS-T (t=0.06 in), ETW
+  statistic: CV
+  value: 16.196
+  unit: '%'
+  value_si: 0.16196
+  where: Table 7, p. 40
+  confirmed_twice: false
+  note: As printed.
+- id: faa-ar-10-6.as4-pw.slst-t006-etw.weibull-shape
+  source: faa-ar-10-6
+  quantity: static strength Weibull shape parameter
+  layup: not read for this row; first table group, probably 10/80/10
+  condition: AS4-PW, SLS-T (t=0.06 in), ETW, n=8
+  statistic: curve-fit constant
+  value: 6.919
+  unit: '-'
+  value_si: 6.919
+  where: Table 8, p. 41
+  confirmed_twice: false
+  note: Two-parameter Weibull.
+- id: faa-ar-10-6.as4-pw.slst-t006-etw.weibull-scale
+  source: faa-ar-10-6
+  quantity: static strength Weibull scale parameter
+  layup: not read for this row; first table group, probably 10/80/10
+  condition: AS4-PW, SLS-T (t=0.06 in), ETW, n=8
+  statistic: curve-fit constant
+  value: 2.174
+  unit: ksi
+  value_si: 14.99 MPa
+  where: Table 8, p. 41
+  confirmed_twice: false
+  note: Two-parameter Weibull.
+- id: faa-ar-10-6.as4-pw.dnc-rta.mean
+  source: faa-ar-10-6
+  quantity: static strength
+  layup: not read for this row; first table group, probably 10/80/10
+  condition: AS4-PW, DNC, RTA
+  statistic: mean
+  value: 3.988
+  unit: ksi
+  value_si: 27.5 MPa
+  where: Table 7, p. 40
+  confirmed_twice: false
+  note: Test abbreviations as printed. Page is the List of Tables page.
+- id: faa-ar-10-6.as4-pw.dnc-rta.cv
+  source: faa-ar-10-6
+  quantity: static strength scatter
+  layup: not read for this row; first table group, probably 10/80/10
+  condition: AS4-PW, DNC, RTA
+  statistic: CV
+  value: 4.022
+  unit: '%'
+  value_si: 0.04022
+  where: Table 7, p. 40
+  confirmed_twice: false
+  note: As printed.
+- id: faa-ar-10-6.as4-pw.dnc-rta.weibull-shape
+  source: faa-ar-10-6
+  quantity: static strength Weibull shape parameter
+  layup: not read for this row; first table group, probably 10/80/10
+  condition: AS4-PW, DNC, RTA, n=6
+  statistic: curve-fit constant
+  value: 28.13
+  unit: '-'
+  value_si: 28.13
+  where: Table 8, p. 41
+  confirmed_twice: false
+  note: Two-parameter Weibull.
+- id: faa-ar-10-6.as4-pw.dnc-rta.weibull-scale
+  source: faa-ar-10-6
+  quantity: static strength Weibull scale parameter
+  layup: not read for this row; first table group, probably 10/80/10
+  condition: AS4-PW, DNC, RTA, n=6
+  statistic: curve-fit constant
+  value: 4.061
+  unit: ksi
+  value_si: 28 MPa
+  where: Table 8, p. 41
+  confirmed_twice: false
+  note: Two-parameter Weibull.
+- id: faa-ar-10-6.as4-pw.dnc-etw.mean
+  source: faa-ar-10-6
+  quantity: static strength
+  layup: not read for this row; first table group, probably 10/80/10
+  condition: AS4-PW, DNC, ETW
+  statistic: mean
+  value: 3.004
+  unit: ksi
+  value_si: 20.71 MPa
+  where: Table 7, p. 40
+  confirmed_twice: false
+  note: Test abbreviations as printed. Page is the List of Tables page.
+- id: faa-ar-10-6.as4-pw.dnc-etw.cv
+  source: faa-ar-10-6
+  quantity: static strength scatter
+  layup: not read for this row; first table group, probably 10/80/10
+  condition: AS4-PW, DNC, ETW
+  statistic: CV
+  value: 5.13
+  unit: '%'
+  value_si: 0.0513
+  where: Table 7, p. 40
+  confirmed_twice: false
+  note: As printed.
+- id: faa-ar-10-6.as4-pw.dnc-etw.weibull-shape
+  source: faa-ar-10-6
+  quantity: static strength Weibull shape parameter
+  layup: not read for this row; first table group, probably 10/80/10
+  condition: AS4-PW, DNC, ETW, n=6
+  statistic: curve-fit constant
+  value: 23.845
+  unit: '-'
+  value_si: 23.845
+  where: Table 8, p. 41
+  confirmed_twice: false
+  note: Two-parameter Weibull.
+- id: faa-ar-10-6.as4-pw.dnc-etw.weibull-scale
+  source: faa-ar-10-6
+  quantity: static strength Weibull scale parameter
+  layup: not read for this row; first table group, probably 10/80/10
+  condition: AS4-PW, DNC, ETW, n=6
+  statistic: curve-fit constant
+  value: 3.072
+  unit: ksi
+  value_si: 21.18 MPa
+  where: Table 8, p. 41
+  confirmed_twice: false
+  note: Two-parameter Weibull.
+- id: faa-ar-10-6.as4-pw.cai-bvid-20ply-rta.mean
+  source: faa-ar-10-6
+  quantity: static strength
+  layup: 10/80/10 fabric
+  condition: AS4-PW, CAI-BVID (20 plies), RTA
+  statistic: mean
+  value: 34.605
+  unit: ksi
+  value_si: 238.6 MPa
+  where: Table 7, p. 40
+  confirmed_twice: false
+  note: n printed 3*. Test abbreviations as printed. Page is the List of Tables page.
+- id: faa-ar-10-6.as4-pw.cai-bvid-20ply-rta.cv
+  source: faa-ar-10-6
+  quantity: static strength scatter
+  layup: 10/80/10 fabric
+  condition: AS4-PW, CAI-BVID (20 plies), RTA
+  statistic: CV
+  value: 4.454
+  unit: '%'
+  value_si: 0.04454
+  where: Table 7, p. 40
+  confirmed_twice: false
+  note: n printed 3*. As printed.
+- id: faa-ar-10-6.as4-pw.cai-bvid-20ply-rta.weibull-shape
+  source: faa-ar-10-6
+  quantity: static strength Weibull shape parameter
+  layup: 10/80/10 fabric
+  condition: AS4-PW, CAI-BVID (20 plies), RTA, n=3
+  statistic: curve-fit constant
+  value: 35.461
+  unit: '-'
+  value_si: 35.461
+  where: Table 8, p. 41
+  confirmed_twice: false
+  note: n printed 3*. Two-parameter Weibull.
+- id: faa-ar-10-6.as4-pw.cai-bvid-20ply-rta.weibull-scale
+  source: faa-ar-10-6
+  quantity: static strength Weibull scale parameter
+  layup: 10/80/10 fabric
+  condition: AS4-PW, CAI-BVID (20 plies), RTA, n=3
+  statistic: curve-fit constant
+  value: 35.185
+  unit: ksi
+  value_si: 242.6 MPa
+  where: Table 8, p. 41
+  confirmed_twice: false
+  note: n printed 3*. Two-parameter Weibull.
+- id: faa-ar-10-6.as4-pw.cai-vid-40ply-rta.mean
+  source: faa-ar-10-6
+  quantity: static strength
+  layup: 10/80/10 fabric
+  condition: AS4-PW, CAI-VID (40 plies), RTA
+  statistic: mean
+  value: 30.263
+  unit: ksi
+  value_si: 208.7 MPa
+  where: Table 7, p. 40
+  confirmed_twice: false
+  note: Test abbreviations as printed. Page is the List of Tables page.
+- id: faa-ar-10-6.as4-pw.cai-vid-40ply-rta.cv
+  source: faa-ar-10-6
+  quantity: static strength scatter
+  layup: 10/80/10 fabric
+  condition: AS4-PW, CAI-VID (40 plies), RTA
+  statistic: CV
+  value: 2.69
+  unit: '%'
+  value_si: 0.0269
+  where: Table 7, p. 40
+  confirmed_twice: false
+  note: As printed.
+- id: faa-ar-10-6.as4-pw.cai-vid-40ply-rta.weibull-shape
+  source: faa-ar-10-6
+  quantity: static strength Weibull shape parameter
+  layup: 10/80/10 fabric
+  condition: AS4-PW, CAI-VID (40 plies), RTA, n=6
+  statistic: curve-fit constant
+  value: 49.383
+  unit: '-'
+  value_si: 49.383
+  where: Table 8, p. 41
+  confirmed_twice: false
+  note: Two-parameter Weibull.
+- id: faa-ar-10-6.as4-pw.cai-vid-40ply-rta.weibull-scale
+  source: faa-ar-10-6
+  quantity: static strength Weibull scale parameter
+  layup: 10/80/10 fabric
+  condition: AS4-PW, CAI-VID (40 plies), RTA, n=6
+  statistic: curve-fit constant
+  value: 30.608
+  unit: ksi
+  value_si: 211 MPa
+  where: Table 8, p. 41
+  confirmed_twice: false
+  note: Two-parameter Weibull.
+- id: faa-ar-10-6.as4-pw.ohc-b-rta.mean
+  source: faa-ar-10-6
+  quantity: static strength
+  layup: not read for this row; later table group, probably 25/50/25
+  condition: AS4-PW, OHC, RTA
+  statistic: mean
+  value: 45.375
+  unit: ksi
+  value_si: 312.8 MPa
+  where: Table 7, p. 40
+  confirmed_twice: false
+  note: Test abbreviations as printed. Page is the List of Tables page.
+- id: faa-ar-10-6.as4-pw.ohc-b-rta.cv
+  source: faa-ar-10-6
+  quantity: static strength scatter
+  layup: not read for this row; later table group, probably 25/50/25
+  condition: AS4-PW, OHC, RTA
+  statistic: CV
+  value: 3.579
+  unit: '%'
+  value_si: 0.03579
+  where: Table 7, p. 40
+  confirmed_twice: false
+  note: As printed.
+- id: faa-ar-10-6.as4-pw.ohc-b-rta.weibull-shape
+  source: faa-ar-10-6
+  quantity: static strength Weibull shape parameter
+  layup: not read for this row; later table group, probably 25/50/25
+  condition: AS4-PW, OHC, RTA, n=6
+  statistic: curve-fit constant
+  value: 33.424
+  unit: '-'
+  value_si: 33.424
+  where: Table 8, p. 41
+  confirmed_twice: false
+  note: Two-parameter Weibull.
+- id: faa-ar-10-6.as4-pw.ohc-b-rta.weibull-scale
+  source: faa-ar-10-6
+  quantity: static strength Weibull scale parameter
+  layup: not read for this row; later table group, probably 25/50/25
+  condition: AS4-PW, OHC, RTA, n=6
+  statistic: curve-fit constant
+  value: 46.101
+  unit: ksi
+  value_si: 317.9 MPa
+  where: Table 8, p. 41
+  confirmed_twice: false
+  note: Two-parameter Weibull.
+- id: faa-ar-10-6.as4-pw.ohc-b-etw.mean
+  source: faa-ar-10-6
+  quantity: static strength
+  layup: not read for this row; later table group, probably 25/50/25
+  condition: AS4-PW, OHC, ETW
+  statistic: mean
+  value: 32.019
+  unit: ksi
+  value_si: 220.8 MPa
+  where: Table 7, p. 40
+  confirmed_twice: false
+  note: Test abbreviations as printed. Page is the List of Tables page.
+- id: faa-ar-10-6.as4-pw.ohc-b-etw.cv
+  source: faa-ar-10-6
+  quantity: static strength scatter
+  layup: not read for this row; later table group, probably 25/50/25
+  condition: AS4-PW, OHC, ETW
+  statistic: CV
+  value: 4.208
+  unit: '%'
+  value_si: 0.04208
+  where: Table 7, p. 40
+  confirmed_twice: false
+  note: As printed.
+- id: faa-ar-10-6.as4-pw.ohc-b-etw.weibull-shape
+  source: faa-ar-10-6
+  quantity: static strength Weibull shape parameter
+  layup: not read for this row; later table group, probably 25/50/25
+  condition: AS4-PW, OHC, ETW, n=6
+  statistic: curve-fit constant
+  value: 28.157
+  unit: '-'
+  value_si: 28.157
+  where: Table 8, p. 41
+  confirmed_twice: false
+  note: Two-parameter Weibull.
+- id: faa-ar-10-6.as4-pw.ohc-b-etw.weibull-scale
+  source: faa-ar-10-6
+  quantity: static strength Weibull scale parameter
+  layup: not read for this row; later table group, probably 25/50/25
+  condition: AS4-PW, OHC, ETW, n=6
+  statistic: curve-fit constant
+  value: 32.613
+  unit: ksi
+  value_si: 224.9 MPa
+  where: Table 8, p. 41
+  confirmed_twice: false
+  note: Two-parameter Weibull.
+- id: faa-ar-10-6.as4-pw.cai-bvid-b-rta.mean
+  source: faa-ar-10-6
+  quantity: static strength
+  layup: not read for this row; later table group, probably 25/50/25
+  condition: AS4-PW, CAI-BVID, RTA
+  statistic: mean
+  value: 36.025
+  unit: ksi
+  value_si: 248.4 MPa
+  where: Table 7, p. 40
+  confirmed_twice: false
+  note: Shape and scale also in amtas-pap18 Table 1. Test abbreviations as printed. Page is the List of Tables page.
+- id: faa-ar-10-6.as4-pw.cai-bvid-b-rta.cv
+  source: faa-ar-10-6
+  quantity: static strength scatter
+  layup: not read for this row; later table group, probably 25/50/25
+  condition: AS4-PW, CAI-BVID, RTA
+  statistic: CV
+  value: 2.361
+  unit: '%'
+  value_si: 0.02361
+  where: Table 7, p. 40
+  confirmed_twice: false
+  note: Shape and scale also in amtas-pap18 Table 1. As printed.
+- id: faa-ar-10-6.as4-pw.cai-bvid-b-rta.weibull-shape
+  source: faa-ar-10-6
+  quantity: static strength Weibull shape parameter
+  layup: not read for this row; later table group, probably 25/50/25
+  condition: AS4-PW, CAI-BVID, RTA, n=6
+  statistic: curve-fit constant
+  value: 45.771
+  unit: '-'
+  value_si: 45.771
+  where: Table 8, p. 41
+  confirmed_twice: true
+  note: Shape and scale also in amtas-pap18 Table 1. Two-parameter Weibull.
+- id: faa-ar-10-6.as4-pw.cai-bvid-b-rta.weibull-scale
+  source: faa-ar-10-6
+  quantity: static strength Weibull scale parameter
+  layup: not read for this row; later table group, probably 25/50/25
+  condition: AS4-PW, CAI-BVID, RTA, n=6
+  statistic: curve-fit constant
+  value: 36.413
+  unit: ksi
+  value_si: 251.1 MPa
+  where: Table 8, p. 41
+  confirmed_twice: true
+  note: Shape and scale also in amtas-pap18 Table 1. Two-parameter Weibull.
+- id: faa-ar-10-6.as4-pw.cai-vid-b-rta.mean
+  source: faa-ar-10-6
+  quantity: static strength
+  layup: not read for this row; later table group, probably 25/50/25
+  condition: AS4-PW, CAI-VID, RTA
+  statistic: mean
+  value: 29.671
+  unit: ksi
+  value_si: 204.6 MPa
+  where: Table 7, p. 40
+  confirmed_twice: false
+  note: Shape and scale also in amtas-pap18 Table 1. Test abbreviations as printed. Page is the List of Tables page.
+- id: faa-ar-10-6.as4-pw.cai-vid-b-rta.cv
+  source: faa-ar-10-6
+  quantity: static strength scatter
+  layup: not read for this row; later table group, probably 25/50/25
+  condition: AS4-PW, CAI-VID, RTA
+  statistic: CV
+  value: 3.003
+  unit: '%'
+  value_si: 0.03003
+  where: Table 7, p. 40
+  confirmed_twice: false
+  note: Shape and scale also in amtas-pap18 Table 1. As printed.
+- id: faa-ar-10-6.as4-pw.cai-vid-b-rta.weibull-shape
+  source: faa-ar-10-6
+  quantity: static strength Weibull shape parameter
+  layup: not read for this row; later table group, probably 25/50/25
+  condition: AS4-PW, CAI-VID, RTA, n=6
+  statistic: curve-fit constant
+  value: 32.222
+  unit: '-'
+  value_si: 32.222
+  where: Table 8, p. 41
+  confirmed_twice: true
+  note: Shape and scale also in amtas-pap18 Table 1. Two-parameter Weibull.
+- id: faa-ar-10-6.as4-pw.cai-vid-b-rta.weibull-scale
+  source: faa-ar-10-6
+  quantity: static strength Weibull scale parameter
+  layup: not read for this row; later table group, probably 25/50/25
+  condition: AS4-PW, CAI-VID, RTA, n=6
+  statistic: curve-fit constant
+  value: 30.103
+  unit: ksi
+  value_si: 207.6 MPa
+  where: Table 8, p. 41
+  confirmed_twice: true
+  note: Shape and scale also in amtas-pap18 Table 1. Two-parameter Weibull.
+- id: faa-ar-10-6.as4-pw.cai-lid-b-rta.mean
+  source: faa-ar-10-6
+  quantity: static strength
+  layup: not read for this row; later table group, probably 25/50/25
+  condition: AS4-PW, CAI-LID, RTA
+  statistic: mean
+  value: 25.445
+  unit: ksi
+  value_si: 175.4 MPa
+  where: Table 7, p. 40
+  confirmed_twice: false
+  note: Shape and scale also in amtas-pap18 Table 1. Test abbreviations as printed. Page is the List of Tables page.
+- id: faa-ar-10-6.as4-pw.cai-lid-b-rta.cv
+  source: faa-ar-10-6
+  quantity: static strength scatter
+  layup: not read for this row; later table group, probably 25/50/25
+  condition: AS4-PW, CAI-LID, RTA
+  statistic: CV
+  value: 2.721
+  unit: '%'
+  value_si: 0.02721
+  where: Table 7, p. 40
+  confirmed_twice: false
+  note: Shape and scale also in amtas-pap18 Table 1. As printed.
+- id: faa-ar-10-6.as4-pw.cai-lid-b-rta.weibull-shape
+  source: faa-ar-10-6
+  quantity: static strength Weibull shape parameter
+  layup: not read for this row; later table group, probably 25/50/25
+  condition: AS4-PW, CAI-LID, RTA, n=6
+  statistic: curve-fit constant
+  value: 36.676
+  unit: '-'
+  value_si: 36.676
+  where: Table 8, p. 41
+  confirmed_twice: true
+  note: Shape and scale also in amtas-pap18 Table 1. Two-parameter Weibull.
+- id: faa-ar-10-6.as4-pw.cai-lid-b-rta.weibull-scale
+  source: faa-ar-10-6
+  quantity: static strength Weibull scale parameter
+  layup: not read for this row; later table group, probably 25/50/25
+  condition: AS4-PW, CAI-LID, RTA, n=6
+  statistic: curve-fit constant
+  value: 25.776
+  unit: ksi
+  value_si: 177.7 MPa
+  where: Table 8, p. 41
+  confirmed_twice: true
+  note: Shape and scale also in amtas-pap18 Table 1. Two-parameter Weibull.
+- id: faa-ar-10-6.as4-pw.cai-vid-404-rta.mean
+  source: faa-ar-10-6
+  quantity: static strength
+  layup: 40/20/40 fabric
+  condition: AS4-PW, CAI-VID, RTA
+  statistic: mean
+  value: 31.845
+  unit: ksi
+  value_si: 219.6 MPa
+  where: Table 7, p. 40
+  confirmed_twice: false
+  note: Test abbreviations as printed. Page is the List of Tables page.
+- id: faa-ar-10-6.as4-pw.cai-vid-404-rta.cv
+  source: faa-ar-10-6
+  quantity: static strength scatter
+  layup: 40/20/40 fabric
+  condition: AS4-PW, CAI-VID, RTA
+  statistic: CV
+  value: 3.223
+  unit: '%'
+  value_si: 0.03223
+  where: Table 7, p. 40
+  confirmed_twice: false
+  note: As printed.
+- id: faa-ar-10-6.as4-pw.cai-vid-404-rta.weibull-shape
+  source: faa-ar-10-6
+  quantity: static strength Weibull shape parameter
+  layup: 40/20/40 fabric
+  condition: AS4-PW, CAI-VID, RTA, n=6
+  statistic: curve-fit constant
+  value: 32.984
+  unit: '-'
+  value_si: 32.984
+  where: Table 8, p. 41
+  confirmed_twice: false
+  note: Two-parameter Weibull.
+- id: faa-ar-10-6.as4-pw.cai-vid-404-rta.weibull-scale
+  source: faa-ar-10-6
+  quantity: static strength Weibull scale parameter
+  layup: 40/20/40 fabric
+  condition: AS4-PW, CAI-VID, RTA, n=6
+  statistic: curve-fit constant
+  value: 32.324
+  unit: ksi
+  value_si: 222.9 MPa
+  where: Table 8, p. 41
+  confirmed_twice: false
+  note: Two-parameter Weibull.
+- id: faa-ar-10-6.t700-pw.oht-rta.mean
+  source: faa-ar-10-6
+  quantity: static strength
+  layup: not read for this row; first table group, probably 10/80/10
+  condition: T700-PW, OHT, RTA
+  statistic: mean
+  value: 41.686
+  unit: ksi
+  value_si: 287.4 MPa
+  where: Table 10, p. 44
+  confirmed_twice: true
+  note: Test abbreviations as printed. Page is the List of Tables page.
+- id: faa-ar-10-6.t700-pw.oht-rta.cv
+  source: faa-ar-10-6
+  quantity: static strength scatter
+  layup: not read for this row; first table group, probably 10/80/10
+  condition: T700-PW, OHT, RTA
+  statistic: CV
+  value: 2.133
+  unit: '%'
+  value_si: 0.02133
+  where: Table 10, p. 44
+  confirmed_twice: true
+  note: As printed.
+- id: faa-ar-10-6.t700-pw.oht-rta.weibull-shape
+  source: faa-ar-10-6
+  quantity: static strength Weibull shape parameter
+  layup: not read for this row; first table group, probably 10/80/10
+  condition: T700-PW, OHT, RTA, n=6
+  statistic: curve-fit constant
+  value: 48.872
+  unit: '-'
+  value_si: 48.872
+  where: Table 11, p. 44
+  confirmed_twice: true
+  note: Two-parameter Weibull.
+- id: faa-ar-10-6.t700-pw.oht-rta.weibull-scale
+  source: faa-ar-10-6
+  quantity: static strength Weibull scale parameter
+  layup: not read for this row; first table group, probably 10/80/10
+  condition: T700-PW, OHT, RTA, n=6
+  statistic: curve-fit constant
+  value: 42.108
+  unit: ksi
+  value_si: 290.3 MPa
+  where: Table 11, p. 44
+  confirmed_twice: true
+  note: Two-parameter Weibull.
+- id: faa-ar-10-6.t700-pw.oht-etw.mean
+  source: faa-ar-10-6
+  quantity: static strength
+  layup: not read for this row; first table group, probably 10/80/10
+  condition: T700-PW, OHT, ETW
+  statistic: mean
+  value: 38.961
+  unit: ksi
+  value_si: 268.6 MPa
+  where: Table 10, p. 44
+  confirmed_twice: true
+  note: Test abbreviations as printed. Page is the List of Tables page.
+- id: faa-ar-10-6.t700-pw.oht-etw.cv
+  source: faa-ar-10-6
+  quantity: static strength scatter
+  layup: not read for this row; first table group, probably 10/80/10
+  condition: T700-PW, OHT, ETW
+  statistic: CV
+  value: 2.273
+  unit: '%'
+  value_si: 0.02273
+  where: Table 10, p. 44
+  confirmed_twice: true
+  note: As printed.
+- id: faa-ar-10-6.t700-pw.oht-etw.weibull-shape
+  source: faa-ar-10-6
+  quantity: static strength Weibull shape parameter
+  layup: not read for this row; first table group, probably 10/80/10
+  condition: T700-PW, OHT, ETW, n=6
+  statistic: curve-fit constant
+  value: 45.242
+  unit: '-'
+  value_si: 45.242
+  where: Table 11, p. 44
+  confirmed_twice: true
+  note: Two-parameter Weibull.
+- id: faa-ar-10-6.t700-pw.oht-etw.weibull-scale
+  source: faa-ar-10-6
+  quantity: static strength Weibull scale parameter
+  layup: not read for this row; first table group, probably 10/80/10
+  condition: T700-PW, OHT, ETW, n=6
+  statistic: curve-fit constant
+  value: 39.387
+  unit: ksi
+  value_si: 271.6 MPa
+  where: Table 11, p. 44
+  confirmed_twice: true
+  note: Two-parameter Weibull.
+- id: faa-ar-10-6.t700-pw.ohc-rta.mean
+  source: faa-ar-10-6
+  quantity: static strength
+  layup: not read for this row; first table group, probably 10/80/10
+  condition: T700-PW, OHC, RTA
+  statistic: mean
+  value: 34.986
+  unit: ksi
+  value_si: 241.2 MPa
+  where: Table 10, p. 44
+  confirmed_twice: true
+  note: Test abbreviations as printed. Page is the List of Tables page.
+- id: faa-ar-10-6.t700-pw.ohc-rta.cv
+  source: faa-ar-10-6
+  quantity: static strength scatter
+  layup: not read for this row; first table group, probably 10/80/10
+  condition: T700-PW, OHC, RTA
+  statistic: CV
+  value: 2.639
+  unit: '%'
+  value_si: 0.02639
+  where: Table 10, p. 44
+  confirmed_twice: true
+  note: As printed.
+- id: faa-ar-10-6.t700-pw.ohc-rta.weibull-shape
+  source: faa-ar-10-6
+  quantity: static strength Weibull shape parameter
+  layup: not read for this row; first table group, probably 10/80/10
+  condition: T700-PW, OHC, RTA, n=6
+  statistic: curve-fit constant
+  value: 41.54
+  unit: '-'
+  value_si: 41.54
+  where: Table 11, p. 44
+  confirmed_twice: false
+  note: Two-parameter Weibull.
+- id: faa-ar-10-6.t700-pw.ohc-rta.weibull-scale
+  source: faa-ar-10-6
+  quantity: static strength Weibull scale parameter
+  layup: not read for this row; first table group, probably 10/80/10
+  condition: T700-PW, OHC, RTA, n=6
+  statistic: curve-fit constant
+  value: 35.408
+  unit: ksi
+  value_si: 244.1 MPa
+  where: Table 11, p. 44
+  confirmed_twice: false
+  note: Two-parameter Weibull.
+- id: faa-ar-10-6.t700-pw.ohc-etw.mean
+  source: faa-ar-10-6
+  quantity: static strength
+  layup: not read for this row; first table group, probably 10/80/10
+  condition: T700-PW, OHC, ETW
+  statistic: mean
+  value: 28.626
+  unit: ksi
+  value_si: 197.4 MPa
+  where: Table 10, p. 44
+  confirmed_twice: true
+  note: Test abbreviations as printed. Page is the List of Tables page.
+- id: faa-ar-10-6.t700-pw.ohc-etw.cv
+  source: faa-ar-10-6
+  quantity: static strength scatter
+  layup: not read for this row; first table group, probably 10/80/10
+  condition: T700-PW, OHC, ETW
+  statistic: CV
+  value: 2.752
+  unit: '%'
+  value_si: 0.02752
+  where: Table 10, p. 44
+  confirmed_twice: true
+  note: As printed.
+- id: faa-ar-10-6.t700-pw.ohc-etw.weibull-shape
+  source: faa-ar-10-6
+  quantity: static strength Weibull shape parameter
+  layup: not read for this row; first table group, probably 10/80/10
+  condition: T700-PW, OHC, ETW, n=7
+  statistic: curve-fit constant
+  value: 40.17
+  unit: '-'
+  value_si: 40.17
+  where: Table 11, p. 44
+  confirmed_twice: false
+  note: Two-parameter Weibull.
+- id: faa-ar-10-6.t700-pw.ohc-etw.weibull-scale
+  source: faa-ar-10-6
+  quantity: static strength Weibull scale parameter
+  layup: not read for this row; first table group, probably 10/80/10
+  condition: T700-PW, OHC, ETW, n=7
+  statistic: curve-fit constant
+  value: 28.989
+  unit: ksi
+  value_si: 199.9 MPa
+  where: Table 11, p. 44
+  confirmed_twice: false
+  note: Two-parameter Weibull.
+- id: faa-ar-10-6.t700-pw.slst-t006-rta.mean
+  source: faa-ar-10-6
+  quantity: static strength
+  layup: not read for this row; first table group, probably 10/80/10
+  condition: T700-PW, SLS-T (t=0.06 in), RTA
+  statistic: mean
+  value: 5.064
+  unit: ksi
+  value_si: 34.92 MPa
+  where: Table 10, p. 44
+  confirmed_twice: false
+  note: Test abbreviations as printed. Page is the List of Tables page.
+- id: faa-ar-10-6.t700-pw.slst-t006-rta.cv
+  source: faa-ar-10-6
+  quantity: static strength scatter
+  layup: not read for this row; first table group, probably 10/80/10
+  condition: T700-PW, SLS-T (t=0.06 in), RTA
+  statistic: CV
+  value: 3.9
+  unit: '%'
+  value_si: 0.039
+  where: Table 10, p. 44
+  confirmed_twice: false
+  note: As printed.
+- id: faa-ar-10-6.t700-pw.dnc-rta.mean
+  source: faa-ar-10-6
+  quantity: static strength
+  layup: not read for this row; first table group, probably 10/80/10
+  condition: T700-PW, DNC, RTA
+  statistic: mean
+  value: 3.007
+  unit: ksi
+  value_si: 20.73 MPa
+  where: Table 10, p. 44
+  confirmed_twice: false
+  note: RTA is below ETW (3.242) in this read, which is unusual; possible column slip. Test abbreviations as printed. Page is the List
+    of Tables page.
+- id: faa-ar-10-6.t700-pw.dnc-rta.cv
+  source: faa-ar-10-6
+  quantity: static strength scatter
+  layup: not read for this row; first table group, probably 10/80/10
+  condition: T700-PW, DNC, RTA
+  statistic: CV
+  value: 6.568
+  unit: '%'
+  value_si: 0.06568
+  where: Table 10, p. 44
+  confirmed_twice: false
+  note: RTA is below ETW (3.242) in this read, which is unusual; possible column slip. As printed.
+- id: faa-ar-10-6.t700-pw.dnc-etw.mean
+  source: faa-ar-10-6
+  quantity: static strength
+  layup: not read for this row; first table group, probably 10/80/10
+  condition: T700-PW, DNC, ETW
+  statistic: mean
+  value: 3.242
+  unit: ksi
+  value_si: 22.35 MPa
+  where: Table 10, p. 44
+  confirmed_twice: false
+  note: ETW is above RTA (3.007) in this read, which is unusual; possible column slip. Test abbreviations as printed. Page is the List
+    of Tables page.
+- id: faa-ar-10-6.t700-pw.dnc-etw.cv
+  source: faa-ar-10-6
+  quantity: static strength scatter
+  layup: not read for this row; first table group, probably 10/80/10
+  condition: T700-PW, DNC, ETW
+  statistic: CV
+  value: 5.53
+  unit: '%'
+  value_si: 0.0553
+  where: Table 10, p. 44
+  confirmed_twice: false
+  note: ETW is above RTA (3.007) in this read, which is unusual; possible column slip. As printed.
+- id: faa-ar-10-6.t700-pw.cai-bvid-404-rta.mean
+  source: faa-ar-10-6
+  quantity: static strength
+  layup: 40/20/40 fabric
+  condition: T700-PW, CAI-BVID, RTA
+  statistic: mean
+  value: 43.408
+  unit: ksi
+  value_si: 299.3 MPa
+  where: Table 10, p. 44
+  confirmed_twice: false
+  note: Test abbreviations as printed. Page is the List of Tables page.
+- id: faa-ar-10-6.t700-pw.cai-bvid-404-rta.cv
+  source: faa-ar-10-6
+  quantity: static strength scatter
+  layup: 40/20/40 fabric
+  condition: T700-PW, CAI-BVID, RTA
+  statistic: CV
+  value: 1.405
+  unit: '%'
+  value_si: 0.01405
+  where: Table 10, p. 44
+  confirmed_twice: false
+  note: As printed.
+- id: faa-ar-10-6.as4-pw.pooled-static.all.alpha
+  source: faa-ar-10-6
+  quantity: 'pooled static strength Weibull shape: shape of the distribution of shape parameters'
+  layup: AS4-PW, all laminates pooled
+  condition: All, MLE
+  statistic: curve-fit constant
+  value: 2.514
+  unit: '-'
+  value_si: 2.514
+  where: Table 9, p. 42
+  confirmed_twice: true
+  note: Shape parameters of the individual test groups are themselves fitted with a Weibull; the modal value is the pooled design value.
+    The modal value for All (32.193) is also in amtas-pap18 and amtas-slides-4.
+- id: faa-ar-10-6.as4-pw.pooled-static.all.beta
+  source: faa-ar-10-6
+  quantity: 'pooled static strength Weibull shape: scale of the distribution of shape parameters'
+  layup: AS4-PW, all laminates pooled
+  condition: All, MLE
+  statistic: curve-fit constant
+  value: 39.387
+  unit: '-'
+  value_si: 39.387
+  where: Table 9, p. 42
+  confirmed_twice: true
+  note: Shape parameters of the individual test groups are themselves fitted with a Weibull; the modal value is the pooled design value.
+    The modal value for All (32.193) is also in amtas-pap18 and amtas-slides-4.
+- id: faa-ar-10-6.as4-pw.pooled-static.all.modal
+  source: faa-ar-10-6
+  quantity: 'pooled static strength Weibull shape: modal static strength shape parameter'
+  layup: AS4-PW, all laminates pooled
+  condition: All, MLE
+  statistic: curve-fit constant
+  value: 32.193
+  unit: '-'
+  value_si: 32.193
+  where: Table 9, p. 42
+  confirmed_twice: true
+  note: Shape parameters of the individual test groups are themselves fitted with a Weibull; the modal value is the pooled design value.
+    The modal value for All (32.193) is also in amtas-pap18 and amtas-slides-4.
+- id: faa-ar-10-6.as4-pw.pooled-static.rta.alpha
+  source: faa-ar-10-6
+  quantity: 'pooled static strength Weibull shape: shape of the distribution of shape parameters'
+  layup: AS4-PW, all laminates pooled
+  condition: RTA, MLE
+  statistic: curve-fit constant
+  value: 3.1323
+  unit: '-'
+  value_si: 3.1323
+  where: Table 9, p. 42
+  confirmed_twice: false
+  note: Shape parameters of the individual test groups are themselves fitted with a Weibull; the modal value is the pooled design value.
+    The modal value for All (32.193) is also in amtas-pap18 and amtas-slides-4.
+- id: faa-ar-10-6.as4-pw.pooled-static.rta.beta
+  source: faa-ar-10-6
+  quantity: 'pooled static strength Weibull shape: scale of the distribution of shape parameters'
+  layup: AS4-PW, all laminates pooled
+  condition: RTA, MLE
+  statistic: curve-fit constant
+  value: 41.777
+  unit: '-'
+  value_si: 41.777
+  where: Table 9, p. 42
+  confirmed_twice: false
+  note: Shape parameters of the individual test groups are themselves fitted with a Weibull; the modal value is the pooled design value.
+    The modal value for All (32.193) is also in amtas-pap18 and amtas-slides-4.
+- id: faa-ar-10-6.as4-pw.pooled-static.rta.modal
+  source: faa-ar-10-6
+  quantity: 'pooled static strength Weibull shape: modal static strength shape parameter'
+  layup: AS4-PW, all laminates pooled
+  condition: RTA, MLE
+  statistic: curve-fit constant
+  value: 36.95
+  unit: '-'
+  value_si: 36.95
+  where: Table 9, p. 42
+  confirmed_twice: false
+  note: Shape parameters of the individual test groups are themselves fitted with a Weibull; the modal value is the pooled design value.
+    The modal value for All (32.193) is also in amtas-pap18 and amtas-slides-4.
+- id: faa-ar-10-6.as4-pw.pooled-static.etw.alpha
+  source: faa-ar-10-6
+  quantity: 'pooled static strength Weibull shape: shape of the distribution of shape parameters'
+  layup: AS4-PW, all laminates pooled
+  condition: ETW, MLE
+  statistic: curve-fit constant
+  value: 1.782
+  unit: '-'
+  value_si: 1.782
+  where: Table 9, p. 42
+  confirmed_twice: false
+  note: Shape parameters of the individual test groups are themselves fitted with a Weibull; the modal value is the pooled design value.
+    The modal value for All (32.193) is also in amtas-pap18 and amtas-slides-4.
+- id: faa-ar-10-6.as4-pw.pooled-static.etw.beta
+  source: faa-ar-10-6
+  quantity: 'pooled static strength Weibull shape: scale of the distribution of shape parameters'
+  layup: AS4-PW, all laminates pooled
+  condition: ETW, MLE
+  statistic: curve-fit constant
+  value: 33.629
+  unit: '-'
+  value_si: 33.629
+  where: Table 9, p. 42
+  confirmed_twice: false
+  note: Shape parameters of the individual test groups are themselves fitted with a Weibull; the modal value is the pooled design value.
+    The modal value for All (32.193) is also in amtas-pap18 and amtas-slides-4.
+- id: faa-ar-10-6.as4-pw.pooled-static.etw.modal
+  source: faa-ar-10-6
+  quantity: 'pooled static strength Weibull shape: modal static strength shape parameter'
+  layup: AS4-PW, all laminates pooled
+  condition: ETW, MLE
+  statistic: curve-fit constant
+  value: 21.183
+  unit: '-'
+  value_si: 21.183
+  where: Table 9, p. 42
+  confirmed_twice: false
+  note: Shape parameters of the individual test groups are themselves fitted with a Weibull; the modal value is the pooled design value.
+    The modal value for All (32.193) is also in amtas-pap18 and amtas-slides-4.
+- id: faa-ar-10-6.navy.life-shape-composite
+  source: faa-ar-10-6
+  quantity: fatigue life Weibull shape parameter, US Navy
+  layup: composite
+  condition: pooled
+  statistic: curve-fit constant
+  value: 1.25
+  unit: '-'
+  value_si: 1.25
+  where: Section 1.1
+  confirmed_twice: true
+  note: Quoted by the report from the Navy work; also in amtas-slides-4.
+- id: faa-ar-10-6.navy.life-shape-metal
+  source: faa-ar-10-6
+  quantity: fatigue life Weibull shape parameter, US Navy
+  layup: metal
+  condition: pooled
+  statistic: curve-fit constant
+  value: 4.0
+  unit: '-'
+  value_si: 4.0
+  where: Section 1.1
+  confirmed_twice: false
+  note: ''
+- id: amtas-pap18.life-shape.bvid.sendeckyj-with-static
+  source: amtas-pap18
+  quantity: fatigue life Weibull shape parameter
+  layup: AS4-PW, laminate not read
+  condition: CAI-BVID, stress ratio not read, method sendeckyj-with-static
+  statistic: curve-fit constant
+  value: 1.774
+  unit: '-'
+  value_si: 1.774
+  where: Table 1, p. 18
+  confirmed_twice: false
+  note: Damage classes BVID, VID, LID as printed. The method changes the value by up to about 40 %.
+- id: amtas-pap18.life-shape.bvid.sendeckyj-without-static
+  source: amtas-pap18
+  quantity: fatigue life Weibull shape parameter
+  layup: AS4-PW, laminate not read
+  condition: CAI-BVID, stress ratio not read, method sendeckyj-without-static
+  statistic: curve-fit constant
+  value: 2.234
+  unit: '-'
+  value_si: 2.234
+  where: Table 1, p. 18
+  confirmed_twice: false
+  note: Damage classes BVID, VID, LID as printed. The method changes the value by up to about 40 %.
+- id: amtas-pap18.life-shape.bvid.weibull-individual
+  source: amtas-pap18
+  quantity: fatigue life Weibull shape parameter
+  layup: AS4-PW, laminate not read
+  condition: CAI-BVID, stress ratio not read, method weibull-individual
+  statistic: curve-fit constant
+  value: 2.446
+  unit: '-'
+  value_si: 2.446
+  where: Table 1, p. 18
+  confirmed_twice: false
+  note: Damage classes BVID, VID, LID as printed. The method changes the value by up to about 40 %.
+- id: amtas-pap18.life-shape.bvid.weibull-joint
+  source: amtas-pap18
+  quantity: fatigue life Weibull shape parameter
+  layup: AS4-PW, laminate not read
+  condition: CAI-BVID, stress ratio not read, method weibull-joint
+  statistic: curve-fit constant
+  value: 2.355
+  unit: '-'
+  value_si: 2.355
+  where: Table 1, p. 18
+  confirmed_twice: false
+  note: Damage classes BVID, VID, LID as printed. The method changes the value by up to about 40 %.
+- id: amtas-pap18.life-shape.vid.sendeckyj-with-static
+  source: amtas-pap18
+  quantity: fatigue life Weibull shape parameter
+  layup: AS4-PW, laminate not read
+  condition: CAI-VID, stress ratio not read, method sendeckyj-with-static
+  statistic: curve-fit constant
+  value: 2.182
+  unit: '-'
+  value_si: 2.182
+  where: Table 1, p. 18
+  confirmed_twice: false
+  note: Damage classes BVID, VID, LID as printed. The method changes the value by up to about 40 %.
+- id: amtas-pap18.life-shape.vid.sendeckyj-without-static
+  source: amtas-pap18
+  quantity: fatigue life Weibull shape parameter
+  layup: AS4-PW, laminate not read
+  condition: CAI-VID, stress ratio not read, method sendeckyj-without-static
+  statistic: curve-fit constant
+  value: 2.658
+  unit: '-'
+  value_si: 2.658
+  where: Table 1, p. 18
+  confirmed_twice: false
+  note: Damage classes BVID, VID, LID as printed. The method changes the value by up to about 40 %.
+- id: amtas-pap18.life-shape.vid.weibull-individual
+  source: amtas-pap18
+  quantity: fatigue life Weibull shape parameter
+  layup: AS4-PW, laminate not read
+  condition: CAI-VID, stress ratio not read, method weibull-individual
+  statistic: curve-fit constant
+  value: 2.991
+  unit: '-'
+  value_si: 2.991
+  where: Table 1, p. 18
+  confirmed_twice: false
+  note: Damage classes BVID, VID, LID as printed. The method changes the value by up to about 40 %.
+- id: amtas-pap18.life-shape.vid.weibull-joint
+  source: amtas-pap18
+  quantity: fatigue life Weibull shape parameter
+  layup: AS4-PW, laminate not read
+  condition: CAI-VID, stress ratio not read, method weibull-joint
+  statistic: curve-fit constant
+  value: 2.779
+  unit: '-'
+  value_si: 2.779
+  where: Table 1, p. 18
+  confirmed_twice: false
+  note: Damage classes BVID, VID, LID as printed. The method changes the value by up to about 40 %.
+- id: amtas-pap18.life-shape.lid.sendeckyj-with-static
+  source: amtas-pap18
+  quantity: fatigue life Weibull shape parameter
+  layup: AS4-PW, laminate not read
+  condition: CAI-LID, stress ratio not read, method sendeckyj-with-static
+  statistic: curve-fit constant
+  value: 2.466
+  unit: '-'
+  value_si: 2.466
+  where: Table 1, p. 18
+  confirmed_twice: false
+  note: Damage classes BVID, VID, LID as printed. The method changes the value by up to about 40 %.
+- id: amtas-pap18.life-shape.lid.sendeckyj-without-static
+  source: amtas-pap18
+  quantity: fatigue life Weibull shape parameter
+  layup: AS4-PW, laminate not read
+  condition: CAI-LID, stress ratio not read, method sendeckyj-without-static
+  statistic: curve-fit constant
+  value: 2.799
+  unit: '-'
+  value_si: 2.799
+  where: Table 1, p. 18
+  confirmed_twice: false
+  note: Damage classes BVID, VID, LID as printed. The method changes the value by up to about 40 %.
+- id: amtas-pap18.life-shape.lid.weibull-individual
+  source: amtas-pap18
+  quantity: fatigue life Weibull shape parameter
+  layup: AS4-PW, laminate not read
+  condition: CAI-LID, stress ratio not read, method weibull-individual
+  statistic: curve-fit constant
+  value: 3.272
+  unit: '-'
+  value_si: 3.272
+  where: Table 1, p. 18
+  confirmed_twice: false
+  note: Damage classes BVID, VID, LID as printed. The method changes the value by up to about 40 %.
+- id: amtas-pap18.life-shape.lid.weibull-joint
+  source: amtas-pap18
+  quantity: fatigue life Weibull shape parameter
+  layup: AS4-PW, laminate not read
+  condition: CAI-LID, stress ratio not read, method weibull-joint
+  statistic: curve-fit constant
+  value: 3.25
+  unit: '-'
+  value_si: 3.25
+  where: Table 1, p. 18
+  confirmed_twice: false
+  note: Damage classes BVID, VID, LID as printed. The method changes the value by up to about 40 %.
+- id: amtas-pap18.life-factor-b.shape-1.25
+  source: amtas-pap18
+  quantity: B-basis life factor
+  layup: any
+  condition: life shape 1.25
+  statistic: single
+  value: 13.6
+  unit: '-'
+  value_si: 13.6
+  where: Figure 5, p. 12
+  confirmed_twice: false
+  note: Text beside figure.
+- id: amtas-pap18.life-factor-b.shape-2.00
+  source: amtas-pap18
+  quantity: B-basis life factor
+  layup: any
+  condition: life shape 2.00
+  statistic: single
+  value: 4.7
+  unit: '-'
+  value_si: 4.7
+  where: Figure 5, p. 12
+  confirmed_twice: false
+  note: Text beside figure.
+- id: amtas-pap18.static-factor-b.shape-20
+  source: amtas-pap18
+  quantity: B-basis static strength factor
+  layup: any
+  condition: static shape 20
+  statistic: single
+  value: 1.15
+  unit: '-'
+  value_si: 1.15
+  where: Figure 5, p. 12
+  confirmed_twice: false
+  note: Text beside figure.
+- id: amtas-pap18.static-factor-b.shape-30
+  source: amtas-pap18
+  quantity: B-basis static strength factor
+  layup: any
+  condition: static shape 30
+  statistic: single
+  value: 1.1
+  unit: '-'
+  value_si: 1.1
+  where: Figure 5, p. 12
+  confirmed_twice: false
+  note: Text beside figure.
+- id: amtas-slides-4.static-shape.as4-individual-c
+  source: amtas-slides-4
+  quantity: pooled (modal) static strength Weibull shape parameter
+  layup: pooled
+  condition: AS4, individual Weibull, composite
+  statistic: curve-fit constant
+  value: 32.193
+  unit: '-'
+  value_si: 32.193
+  where: Slide 18
+  confirmed_twice: true
+  note: 'Column headings are garbled in extraction ("0 R", "0 L", NF, 0.5, 1.0, 1.5, 3.0). Column meaning is the reader''s inference,
+    checked by arithmetic on the Navy row: the B-basis (90/95, n=1) life factor and LEF formulas with 20 and 1.25 return 13.55, and
+    1.177 and 1.148 at 1 and 1.5 lifetimes. (C) and (A) are read as composite and adhesive.'
+- id: amtas-slides-4.life-shape.as4-individual-c
+  source: amtas-slides-4
+  quantity: pooled (modal) fatigue life Weibull shape parameter
+  layup: pooled
+  condition: AS4, individual Weibull, composite
+  statistic: curve-fit constant
+  value: 4.057
+  unit: '-'
+  value_si: 4.057
+  where: Slide 18
+  confirmed_twice: true
+  note: 'Column headings are garbled in extraction ("0 R", "0 L", NF, 0.5, 1.0, 1.5, 3.0). Column meaning is the reader''s inference,
+    checked by arithmetic on the Navy row: the B-basis (90/95, n=1) life factor and LEF formulas with 20 and 1.25 return 13.55, and
+    1.177 and 1.148 at 1 and 1.5 lifetimes. (C) and (A) are read as composite and adhesive.'
+- id: amtas-slides-4.life-factor.as4-individual-c
+  source: amtas-slides-4
+  quantity: life factor NF
+  layup: pooled
+  condition: AS4, individual Weibull, composite
+  statistic: single
+  value: 2.07
+  unit: '-'
+  value_si: 2.07
+  where: Slide 18
+  confirmed_twice: true
+  note: 'Column headings are garbled in extraction ("0 R", "0 L", NF, 0.5, 1.0, 1.5, 3.0). Column meaning is the reader''s inference,
+    checked by arithmetic on the Navy row: the B-basis (90/95, n=1) life factor and LEF formulas with 20 and 1.25 return 13.55, and
+    1.177 and 1.148 at 1 and 1.5 lifetimes. (C) and (A) are read as composite and adhesive.'
+- id: amtas-slides-4.lef.as4-individual-c.0.5-lifetimes
+  source: amtas-slides-4
+  quantity: load-enhancement factor
+  layup: pooled
+  condition: AS4, individual Weibull, composite, test duration 0.5 lifetimes
+  statistic: single
+  value: 1.196
+  unit: '-'
+  value_si: 1.196
+  where: Slide 18
+  confirmed_twice: true
+  note: 'Column headings are garbled in extraction ("0 R", "0 L", NF, 0.5, 1.0, 1.5, 3.0). Column meaning is the reader''s inference,
+    checked by arithmetic on the Navy row: the B-basis (90/95, n=1) life factor and LEF formulas with 20 and 1.25 return 13.55, and
+    1.177 and 1.148 at 1 and 1.5 lifetimes. (C) and (A) are read as composite and adhesive.'
+- id: amtas-slides-4.lef.as4-individual-c.1.0-lifetimes
+  source: amtas-slides-4
+  quantity: load-enhancement factor
+  layup: pooled
+  condition: AS4, individual Weibull, composite, test duration 1.0 lifetimes
+  statistic: single
+  value: 1.096
+  unit: '-'
+  value_si: 1.096
+  where: Slide 18
+  confirmed_twice: true
+  note: 'Column headings are garbled in extraction ("0 R", "0 L", NF, 0.5, 1.0, 1.5, 3.0). Column meaning is the reader''s inference,
+    checked by arithmetic on the Navy row: the B-basis (90/95, n=1) life factor and LEF formulas with 20 and 1.25 return 13.55, and
+    1.177 and 1.148 at 1 and 1.5 lifetimes. (C) and (A) are read as composite and adhesive.'
+- id: amtas-slides-4.lef.as4-individual-c.1.5-lifetimes
+  source: amtas-slides-4
+  quantity: load-enhancement factor
+  layup: pooled
+  condition: AS4, individual Weibull, composite, test duration 1.5 lifetimes
+  statistic: single
+  value: 1.041
+  unit: '-'
+  value_si: 1.041
+  where: Slide 18
+  confirmed_twice: true
+  note: 'Column headings are garbled in extraction ("0 R", "0 L", NF, 0.5, 1.0, 1.5, 3.0). Column meaning is the reader''s inference,
+    checked by arithmetic on the Navy row: the B-basis (90/95, n=1) life factor and LEF formulas with 20 and 1.25 return 13.55, and
+    1.177 and 1.148 at 1 and 1.5 lifetimes. (C) and (A) are read as composite and adhesive.'
+- id: amtas-slides-4.lef.as4-individual-c.3.0-lifetimes
+  source: amtas-slides-4
+  quantity: load-enhancement factor
+  layup: pooled
+  condition: AS4, individual Weibull, composite, test duration 3.0 lifetimes
+  statistic: single
+  value: 0.954
+  unit: '-'
+  value_si: 0.954
+  where: Slide 18
+  confirmed_twice: true
+  note: 'Column headings are garbled in extraction ("0 R", "0 L", NF, 0.5, 1.0, 1.5, 3.0). Column meaning is the reader''s inference,
+    checked by arithmetic on the Navy row: the B-basis (90/95, n=1) life factor and LEF formulas with 20 and 1.25 return 13.55, and
+    1.177 and 1.148 at 1 and 1.5 lifetimes. (C) and (A) are read as composite and adhesive.'
+- id: amtas-slides-4.static-shape.as4-individual-ca
+  source: amtas-slides-4
+  quantity: pooled (modal) static strength Weibull shape parameter
+  layup: pooled
+  condition: AS4, individual Weibull, composite + adhesive
+  statistic: curve-fit constant
+  value: 32.193
+  unit: '-'
+  value_si: 32.193
+  where: Slide 18
+  confirmed_twice: true
+  note: 'Column headings are garbled in extraction ("0 R", "0 L", NF, 0.5, 1.0, 1.5, 3.0). Column meaning is the reader''s inference,
+    checked by arithmetic on the Navy row: the B-basis (90/95, n=1) life factor and LEF formulas with 20 and 1.25 return 13.55, and
+    1.177 and 1.148 at 1 and 1.5 lifetimes. (C) and (A) are read as composite and adhesive.'
+- id: amtas-slides-4.life-shape.as4-individual-ca
+  source: amtas-slides-4
+  quantity: pooled (modal) fatigue life Weibull shape parameter
+  layup: pooled
+  condition: AS4, individual Weibull, composite + adhesive
+  statistic: curve-fit constant
+  value: 2.083
+  unit: '-'
+  value_si: 2.083
+  where: Slide 18
+  confirmed_twice: true
+  note: 'Column headings are garbled in extraction ("0 R", "0 L", NF, 0.5, 1.0, 1.5, 3.0). Column meaning is the reader''s inference,
+    checked by arithmetic on the Navy row: the B-basis (90/95, n=1) life factor and LEF formulas with 20 and 1.25 return 13.55, and
+    1.177 and 1.148 at 1 and 1.5 lifetimes. (C) and (A) are read as composite and adhesive.'
+- id: amtas-slides-4.life-factor.as4-individual-ca
+  source: amtas-slides-4
+  quantity: life factor NF
+  layup: pooled
+  condition: AS4, individual Weibull, composite + adhesive
+  statistic: single
+  value: 4.418
+  unit: '-'
+  value_si: 4.418
+  where: Slide 18
+  confirmed_twice: true
+  note: 'Column headings are garbled in extraction ("0 R", "0 L", NF, 0.5, 1.0, 1.5, 3.0). Column meaning is the reader''s inference,
+    checked by arithmetic on the Navy row: the B-basis (90/95, n=1) life factor and LEF formulas with 20 and 1.25 return 13.55, and
+    1.177 and 1.148 at 1 and 1.5 lifetimes. (C) and (A) are read as composite and adhesive.'
+- id: amtas-slides-4.lef.as4-individual-ca.0.5-lifetimes
+  source: amtas-slides-4
+  quantity: load-enhancement factor
+  layup: pooled
+  condition: AS4, individual Weibull, composite + adhesive, test duration 0.5 lifetimes
+  statistic: single
+  value: 1.151
+  unit: '-'
+  value_si: 1.151
+  where: Slide 18
+  confirmed_twice: true
+  note: 'Column headings are garbled in extraction ("0 R", "0 L", NF, 0.5, 1.0, 1.5, 3.0). Column meaning is the reader''s inference,
+    checked by arithmetic on the Navy row: the B-basis (90/95, n=1) life factor and LEF formulas with 20 and 1.25 return 13.55, and
+    1.177 and 1.148 at 1 and 1.5 lifetimes. (C) and (A) are read as composite and adhesive.'
+- id: amtas-slides-4.lef.as4-individual-ca.1.0-lifetimes
+  source: amtas-slides-4
+  quantity: load-enhancement factor
+  layup: pooled
+  condition: AS4, individual Weibull, composite + adhesive, test duration 1.0 lifetimes
+  statistic: single
+  value: 1.101
+  unit: '-'
+  value_si: 1.101
+  where: Slide 18
+  confirmed_twice: true
+  note: 'Column headings are garbled in extraction ("0 R", "0 L", NF, 0.5, 1.0, 1.5, 3.0). Column meaning is the reader''s inference,
+    checked by arithmetic on the Navy row: the B-basis (90/95, n=1) life factor and LEF formulas with 20 and 1.25 return 13.55, and
+    1.177 and 1.148 at 1 and 1.5 lifetimes. (C) and (A) are read as composite and adhesive.'
+- id: amtas-slides-4.lef.as4-individual-ca.1.5-lifetimes
+  source: amtas-slides-4
+  quantity: load-enhancement factor
+  layup: pooled
+  condition: AS4, individual Weibull, composite + adhesive, test duration 1.5 lifetimes
+  statistic: single
+  value: 1.072
+  unit: '-'
+  value_si: 1.072
+  where: Slide 18
+  confirmed_twice: true
+  note: 'Column headings are garbled in extraction ("0 R", "0 L", NF, 0.5, 1.0, 1.5, 3.0). Column meaning is the reader''s inference,
+    checked by arithmetic on the Navy row: the B-basis (90/95, n=1) life factor and LEF formulas with 20 and 1.25 return 13.55, and
+    1.177 and 1.148 at 1 and 1.5 lifetimes. (C) and (A) are read as composite and adhesive.'
+- id: amtas-slides-4.lef.as4-individual-ca.3.0-lifetimes
+  source: amtas-slides-4
+  quantity: load-enhancement factor
+  layup: pooled
+  condition: AS4, individual Weibull, composite + adhesive, test duration 3.0 lifetimes
+  statistic: single
+  value: 1.025
+  unit: '-'
+  value_si: 1.025
+  where: Slide 18
+  confirmed_twice: true
+  note: 'Column headings are garbled in extraction ("0 R", "0 L", NF, 0.5, 1.0, 1.5, 3.0). Column meaning is the reader''s inference,
+    checked by arithmetic on the Navy row: the B-basis (90/95, n=1) life factor and LEF formulas with 20 and 1.25 return 13.55, and
+    1.177 and 1.148 at 1 and 1.5 lifetimes. (C) and (A) are read as composite and adhesive.'
+- id: amtas-slides-4.static-shape.as4-sendeckyj-c
+  source: amtas-slides-4
+  quantity: pooled (modal) static strength Weibull shape parameter
+  layup: pooled
+  condition: AS4, Sendeckyj, composite
+  statistic: curve-fit constant
+  value: 32.193
+  unit: '-'
+  value_si: 32.193
+  where: Slide 18
+  confirmed_twice: true
+  note: 'Column headings are garbled in extraction ("0 R", "0 L", NF, 0.5, 1.0, 1.5, 3.0). Column meaning is the reader''s inference,
+    checked by arithmetic on the Navy row: the B-basis (90/95, n=1) life factor and LEF formulas with 20 and 1.25 return 13.55, and
+    1.177 and 1.148 at 1 and 1.5 lifetimes. (C) and (A) are read as composite and adhesive.'
+- id: amtas-slides-4.life-shape.as4-sendeckyj-c
+  source: amtas-slides-4
+  quantity: pooled (modal) fatigue life Weibull shape parameter
+  layup: pooled
+  condition: AS4, Sendeckyj, composite
+  statistic: curve-fit constant
+  value: 1.438
+  unit: '-'
+  value_si: 1.438
+  where: Slide 18
+  confirmed_twice: true
+  note: 'Column headings are garbled in extraction ("0 R", "0 L", NF, 0.5, 1.0, 1.5, 3.0). Column meaning is the reader''s inference,
+    checked by arithmetic on the Navy row: the B-basis (90/95, n=1) life factor and LEF formulas with 20 and 1.25 return 13.55, and
+    1.177 and 1.148 at 1 and 1.5 lifetimes. (C) and (A) are read as composite and adhesive.'
+- id: amtas-slides-4.life-factor.as4-sendeckyj-c
+  source: amtas-slides-4
+  quantity: life factor NF
+  layup: pooled
+  condition: AS4, Sendeckyj, composite
+  statistic: single
+  value: 9.312
+  unit: '-'
+  value_si: 9.312
+  where: Slide 18
+  confirmed_twice: true
+  note: 'Column headings are garbled in extraction ("0 R", "0 L", NF, 0.5, 1.0, 1.5, 3.0). Column meaning is the reader''s inference,
+    checked by arithmetic on the Navy row: the B-basis (90/95, n=1) life factor and LEF formulas with 20 and 1.25 return 13.55, and
+    1.177 and 1.148 at 1 and 1.5 lifetimes. (C) and (A) are read as composite and adhesive.'
+- id: amtas-slides-4.lef.as4-sendeckyj-c.0.5-lifetimes
+  source: amtas-slides-4
+  quantity: load-enhancement factor
+  layup: pooled
+  condition: AS4, Sendeckyj, composite, test duration 0.5 lifetimes
+  statistic: single
+  value: 1.14
+  unit: '-'
+  value_si: 1.14
+  where: Slide 18
+  confirmed_twice: true
+  note: 'Column headings are garbled in extraction ("0 R", "0 L", NF, 0.5, 1.0, 1.5, 3.0). Column meaning is the reader''s inference,
+    checked by arithmetic on the Navy row: the B-basis (90/95, n=1) life factor and LEF formulas with 20 and 1.25 return 13.55, and
+    1.177 and 1.148 at 1 and 1.5 lifetimes. (C) and (A) are read as composite and adhesive.'
+- id: amtas-slides-4.lef.as4-sendeckyj-c.1.0-lifetimes
+  source: amtas-slides-4
+  quantity: load-enhancement factor
+  layup: pooled
+  condition: AS4, Sendeckyj, composite, test duration 1.0 lifetimes
+  statistic: single
+  value: 1.105
+  unit: '-'
+  value_si: 1.105
+  where: Slide 18
+  confirmed_twice: true
+  note: 'Column headings are garbled in extraction ("0 R", "0 L", NF, 0.5, 1.0, 1.5, 3.0). Column meaning is the reader''s inference,
+    checked by arithmetic on the Navy row: the B-basis (90/95, n=1) life factor and LEF formulas with 20 and 1.25 return 13.55, and
+    1.177 and 1.148 at 1 and 1.5 lifetimes. (C) and (A) are read as composite and adhesive.'
+- id: amtas-slides-4.lef.as4-sendeckyj-c.1.5-lifetimes
+  source: amtas-slides-4
+  quantity: load-enhancement factor
+  layup: pooled
+  condition: AS4, Sendeckyj, composite, test duration 1.5 lifetimes
+  statistic: single
+  value: 1.085
+  unit: '-'
+  value_si: 1.085
+  where: Slide 18
+  confirmed_twice: true
+  note: 'Column headings are garbled in extraction ("0 R", "0 L", NF, 0.5, 1.0, 1.5, 3.0). Column meaning is the reader''s inference,
+    checked by arithmetic on the Navy row: the B-basis (90/95, n=1) life factor and LEF formulas with 20 and 1.25 return 13.55, and
+    1.177 and 1.148 at 1 and 1.5 lifetimes. (C) and (A) are read as composite and adhesive.'
+- id: amtas-slides-4.lef.as4-sendeckyj-c.3.0-lifetimes
+  source: amtas-slides-4
+  quantity: load-enhancement factor
+  layup: pooled
+  condition: AS4, Sendeckyj, composite, test duration 3.0 lifetimes
+  statistic: single
+  value: 1.052
+  unit: '-'
+  value_si: 1.052
+  where: Slide 18
+  confirmed_twice: true
+  note: 'Column headings are garbled in extraction ("0 R", "0 L", NF, 0.5, 1.0, 1.5, 3.0). Column meaning is the reader''s inference,
+    checked by arithmetic on the Navy row: the B-basis (90/95, n=1) life factor and LEF formulas with 20 and 1.25 return 13.55, and
+    1.177 and 1.148 at 1 and 1.5 lifetimes. (C) and (A) are read as composite and adhesive.'
+- id: amtas-slides-4.static-shape.as4-sendeckyj-ca
+  source: amtas-slides-4
+  quantity: pooled (modal) static strength Weibull shape parameter
+  layup: pooled
+  condition: AS4, Sendeckyj, composite + adhesive
+  statistic: curve-fit constant
+  value: 32.193
+  unit: '-'
+  value_si: 32.193
+  where: Slide 18
+  confirmed_twice: true
+  note: 'Column headings are garbled in extraction ("0 R", "0 L", NF, 0.5, 1.0, 1.5, 3.0). Column meaning is the reader''s inference,
+    checked by arithmetic on the Navy row: the B-basis (90/95, n=1) life factor and LEF formulas with 20 and 1.25 return 13.55, and
+    1.177 and 1.148 at 1 and 1.5 lifetimes. (C) and (A) are read as composite and adhesive.'
+- id: amtas-slides-4.life-shape.as4-sendeckyj-ca
+  source: amtas-slides-4
+  quantity: pooled (modal) fatigue life Weibull shape parameter
+  layup: pooled
+  condition: AS4, Sendeckyj, composite + adhesive
+  statistic: curve-fit constant
+  value: 0.772
+  unit: '-'
+  value_si: 0.772
+  where: Slide 18
+  confirmed_twice: true
+  note: 'Column headings are garbled in extraction ("0 R", "0 L", NF, 0.5, 1.0, 1.5, 3.0). Column meaning is the reader''s inference,
+    checked by arithmetic on the Navy row: the B-basis (90/95, n=1) life factor and LEF formulas with 20 and 1.25 return 13.55, and
+    1.177 and 1.148 at 1 and 1.5 lifetimes. (C) and (A) are read as composite and adhesive.'
+- id: amtas-slides-4.life-factor.as4-sendeckyj-ca
+  source: amtas-slides-4
+  quantity: life factor NF
+  layup: pooled
+  condition: AS4, Sendeckyj, composite + adhesive
+  statistic: single
+  value: 88.705
+  unit: '-'
+  value_si: 88.705
+  where: Slide 18
+  confirmed_twice: true
+  note: 'Column headings are garbled in extraction ("0 R", "0 L", NF, 0.5, 1.0, 1.5, 3.0). Column meaning is the reader''s inference,
+    checked by arithmetic on the Navy row: the B-basis (90/95, n=1) life factor and LEF formulas with 20 and 1.25 return 13.55, and
+    1.177 and 1.148 at 1 and 1.5 lifetimes. (C) and (A) are read as composite and adhesive.'
+- id: amtas-slides-4.lef.as4-sendeckyj-ca.0.5-lifetimes
+  source: amtas-slides-4
+  quantity: load-enhancement factor
+  layup: pooled
+  condition: AS4, Sendeckyj, composite + adhesive, test duration 0.5 lifetimes
+  statistic: single
+  value: 1.132
+  unit: '-'
+  value_si: 1.132
+  where: Slide 18
+  confirmed_twice: true
+  note: 'Column headings are garbled in extraction ("0 R", "0 L", NF, 0.5, 1.0, 1.5, 3.0). Column meaning is the reader''s inference,
+    checked by arithmetic on the Navy row: the B-basis (90/95, n=1) life factor and LEF formulas with 20 and 1.25 return 13.55, and
+    1.177 and 1.148 at 1 and 1.5 lifetimes. (C) and (A) are read as composite and adhesive.'
+- id: amtas-slides-4.lef.as4-sendeckyj-ca.1.0-lifetimes
+  source: amtas-slides-4
+  quantity: load-enhancement factor
+  layup: pooled
+  condition: AS4, Sendeckyj, composite + adhesive, test duration 1.0 lifetimes
+  statistic: single
+  value: 1.114
+  unit: '-'
+  value_si: 1.114
+  where: Slide 18
+  confirmed_twice: true
+  note: 'Column headings are garbled in extraction ("0 R", "0 L", NF, 0.5, 1.0, 1.5, 3.0). Column meaning is the reader''s inference,
+    checked by arithmetic on the Navy row: the B-basis (90/95, n=1) life factor and LEF formulas with 20 and 1.25 return 13.55, and
+    1.177 and 1.148 at 1 and 1.5 lifetimes. (C) and (A) are read as composite and adhesive.'
+- id: amtas-slides-4.lef.as4-sendeckyj-ca.1.5-lifetimes
+  source: amtas-slides-4
+  quantity: load-enhancement factor
+  layup: pooled
+  condition: AS4, Sendeckyj, composite + adhesive, test duration 1.5 lifetimes
+  statistic: single
+  value: 1.103
+  unit: '-'
+  value_si: 1.103
+  where: Slide 18
+  confirmed_twice: true
+  note: 'Column headings are garbled in extraction ("0 R", "0 L", NF, 0.5, 1.0, 1.5, 3.0). Column meaning is the reader''s inference,
+    checked by arithmetic on the Navy row: the B-basis (90/95, n=1) life factor and LEF formulas with 20 and 1.25 return 13.55, and
+    1.177 and 1.148 at 1 and 1.5 lifetimes. (C) and (A) are read as composite and adhesive.'
+- id: amtas-slides-4.lef.as4-sendeckyj-ca.3.0-lifetimes
+  source: amtas-slides-4
+  quantity: load-enhancement factor
+  layup: pooled
+  condition: AS4, Sendeckyj, composite + adhesive, test duration 3.0 lifetimes
+  statistic: single
+  value: 1.085
+  unit: '-'
+  value_si: 1.085
+  where: Slide 18
+  confirmed_twice: true
+  note: 'Column headings are garbled in extraction ("0 R", "0 L", NF, 0.5, 1.0, 1.5, 3.0). Column meaning is the reader''s inference,
+    checked by arithmetic on the Navy row: the B-basis (90/95, n=1) life factor and LEF formulas with 20 and 1.25 return 13.55, and
+    1.177 and 1.148 at 1 and 1.5 lifetimes. (C) and (A) are read as composite and adhesive.'
+- id: amtas-slides-4.static-shape.as4-sendeckyj-c-individual-a
+  source: amtas-slides-4
+  quantity: pooled (modal) static strength Weibull shape parameter
+  layup: pooled
+  condition: AS4, Sendeckyj composite + individual adhesive
+  statistic: curve-fit constant
+  value: 32.193
+  unit: '-'
+  value_si: 32.193
+  where: Slide 18
+  confirmed_twice: true
+  note: 'Column headings are garbled in extraction ("0 R", "0 L", NF, 0.5, 1.0, 1.5, 3.0). Column meaning is the reader''s inference,
+    checked by arithmetic on the Navy row: the B-basis (90/95, n=1) life factor and LEF formulas with 20 and 1.25 return 13.55, and
+    1.177 and 1.148 at 1 and 1.5 lifetimes. (C) and (A) are read as composite and adhesive.'
+- id: amtas-slides-4.life-shape.as4-sendeckyj-c-individual-a
+  source: amtas-slides-4
+  quantity: pooled (modal) fatigue life Weibull shape parameter
+  layup: pooled
+  condition: AS4, Sendeckyj composite + individual adhesive
+  statistic: curve-fit constant
+  value: 1.421
+  unit: '-'
+  value_si: 1.421
+  where: Slide 18
+  confirmed_twice: true
+  note: 'Column headings are garbled in extraction ("0 R", "0 L", NF, 0.5, 1.0, 1.5, 3.0). Column meaning is the reader''s inference,
+    checked by arithmetic on the Navy row: the B-basis (90/95, n=1) life factor and LEF formulas with 20 and 1.25 return 13.55, and
+    1.177 and 1.148 at 1 and 1.5 lifetimes. (C) and (A) are read as composite and adhesive.'
+- id: amtas-slides-4.life-factor.as4-sendeckyj-c-individual-a
+  source: amtas-slides-4
+  quantity: life factor NF
+  layup: pooled
+  condition: AS4, Sendeckyj composite + individual adhesive
+  statistic: single
+  value: 9.589
+  unit: '-'
+  value_si: 9.589
+  where: Slide 18
+  confirmed_twice: true
+  note: 'Column headings are garbled in extraction ("0 R", "0 L", NF, 0.5, 1.0, 1.5, 3.0). Column meaning is the reader''s inference,
+    checked by arithmetic on the Navy row: the B-basis (90/95, n=1) life factor and LEF formulas with 20 and 1.25 return 13.55, and
+    1.177 and 1.148 at 1 and 1.5 lifetimes. (C) and (A) are read as composite and adhesive.'
+- id: amtas-slides-4.lef.as4-sendeckyj-c-individual-a.0.5-lifetimes
+  source: amtas-slides-4
+  quantity: load-enhancement factor
+  layup: pooled
+  condition: AS4, Sendeckyj composite + individual adhesive, test duration 0.5 lifetimes
+  statistic: single
+  value: 1.139
+  unit: '-'
+  value_si: 1.139
+  where: Slide 18
+  confirmed_twice: true
+  note: 'Column headings are garbled in extraction ("0 R", "0 L", NF, 0.5, 1.0, 1.5, 3.0). Column meaning is the reader''s inference,
+    checked by arithmetic on the Navy row: the B-basis (90/95, n=1) life factor and LEF formulas with 20 and 1.25 return 13.55, and
+    1.177 and 1.148 at 1 and 1.5 lifetimes. (C) and (A) are read as composite and adhesive.'
+- id: amtas-slides-4.lef.as4-sendeckyj-c-individual-a.1.0-lifetimes
+  source: amtas-slides-4
+  quantity: load-enhancement factor
+  layup: pooled
+  condition: AS4, Sendeckyj composite + individual adhesive, test duration 1.0 lifetimes
+  statistic: single
+  value: 1.105
+  unit: '-'
+  value_si: 1.105
+  where: Slide 18
+  confirmed_twice: true
+  note: 'Column headings are garbled in extraction ("0 R", "0 L", NF, 0.5, 1.0, 1.5, 3.0). Column meaning is the reader''s inference,
+    checked by arithmetic on the Navy row: the B-basis (90/95, n=1) life factor and LEF formulas with 20 and 1.25 return 13.55, and
+    1.177 and 1.148 at 1 and 1.5 lifetimes. (C) and (A) are read as composite and adhesive.'
+- id: amtas-slides-4.lef.as4-sendeckyj-c-individual-a.1.5-lifetimes
+  source: amtas-slides-4
+  quantity: load-enhancement factor
+  layup: pooled
+  condition: AS4, Sendeckyj composite + individual adhesive, test duration 1.5 lifetimes
+  statistic: single
+  value: 1.085
+  unit: '-'
+  value_si: 1.085
+  where: Slide 18
+  confirmed_twice: true
+  note: 'Column headings are garbled in extraction ("0 R", "0 L", NF, 0.5, 1.0, 1.5, 3.0). Column meaning is the reader''s inference,
+    checked by arithmetic on the Navy row: the B-basis (90/95, n=1) life factor and LEF formulas with 20 and 1.25 return 13.55, and
+    1.177 and 1.148 at 1 and 1.5 lifetimes. (C) and (A) are read as composite and adhesive.'
+- id: amtas-slides-4.lef.as4-sendeckyj-c-individual-a.3.0-lifetimes
+  source: amtas-slides-4
+  quantity: load-enhancement factor
+  layup: pooled
+  condition: AS4, Sendeckyj composite + individual adhesive, test duration 3.0 lifetimes
+  statistic: single
+  value: 1.053
+  unit: '-'
+  value_si: 1.053
+  where: Slide 18
+  confirmed_twice: true
+  note: 'Column headings are garbled in extraction ("0 R", "0 L", NF, 0.5, 1.0, 1.5, 3.0). Column meaning is the reader''s inference,
+    checked by arithmetic on the Navy row: the B-basis (90/95, n=1) life factor and LEF formulas with 20 and 1.25 return 13.55, and
+    1.177 and 1.148 at 1 and 1.5 lifetimes. (C) and (A) are read as composite and adhesive.'
+- id: amtas-slides-4.static-shape.t700-sendeckyj-c-individual-a
+  source: amtas-slides-4
+  quantity: pooled (modal) static strength Weibull shape parameter
+  layup: pooled
+  condition: T700, Sendeckyj composite + individual adhesive
+  statistic: curve-fit constant
+  value: 32.845
+  unit: '-'
+  value_si: 32.845
+  where: Slide 18
+  confirmed_twice: true
+  note: 'Column headings are garbled in extraction ("0 R", "0 L", NF, 0.5, 1.0, 1.5, 3.0). Column meaning is the reader''s inference,
+    checked by arithmetic on the Navy row: the B-basis (90/95, n=1) life factor and LEF formulas with 20 and 1.25 return 13.55, and
+    1.177 and 1.148 at 1 and 1.5 lifetimes. (C) and (A) are read as composite and adhesive.'
+- id: amtas-slides-4.life-shape.t700-sendeckyj-c-individual-a
+  source: amtas-slides-4
+  quantity: pooled (modal) fatigue life Weibull shape parameter
+  layup: pooled
+  condition: T700, Sendeckyj composite + individual adhesive
+  statistic: curve-fit constant
+  value: 1.576
+  unit: '-'
+  value_si: 1.576
+  where: Slide 18
+  confirmed_twice: true
+  note: 'Column headings are garbled in extraction ("0 R", "0 L", NF, 0.5, 1.0, 1.5, 3.0). Column meaning is the reader''s inference,
+    checked by arithmetic on the Navy row: the B-basis (90/95, n=1) life factor and LEF formulas with 20 and 1.25 return 13.55, and
+    1.177 and 1.148 at 1 and 1.5 lifetimes. (C) and (A) are read as composite and adhesive.'
+- id: amtas-slides-4.life-factor.t700-sendeckyj-c-individual-a
+  source: amtas-slides-4
+  quantity: life factor NF
+  layup: pooled
+  condition: T700, Sendeckyj composite + individual adhesive
+  statistic: single
+  value: 7.516
+  unit: '-'
+  value_si: 7.516
+  where: Slide 18
+  confirmed_twice: true
+  note: 'Column headings are garbled in extraction ("0 R", "0 L", NF, 0.5, 1.0, 1.5, 3.0). Column meaning is the reader''s inference,
+    checked by arithmetic on the Navy row: the B-basis (90/95, n=1) life factor and LEF formulas with 20 and 1.25 return 13.55, and
+    1.177 and 1.148 at 1 and 1.5 lifetimes. (C) and (A) are read as composite and adhesive.'
+- id: amtas-slides-4.lef.t700-sendeckyj-c-individual-a.0.5-lifetimes
+  source: amtas-slides-4
+  quantity: load-enhancement factor
+  layup: pooled
+  condition: T700, Sendeckyj composite + individual adhesive, test duration 0.5 lifetimes
+  statistic: single
+  value: 1.139
+  unit: '-'
+  value_si: 1.139
+  where: Slide 18
+  confirmed_twice: true
+  note: 'Column headings are garbled in extraction ("0 R", "0 L", NF, 0.5, 1.0, 1.5, 3.0). Column meaning is the reader''s inference,
+    checked by arithmetic on the Navy row: the B-basis (90/95, n=1) life factor and LEF formulas with 20 and 1.25 return 13.55, and
+    1.177 and 1.148 at 1 and 1.5 lifetimes. (C) and (A) are read as composite and adhesive.'
+- id: amtas-slides-4.lef.t700-sendeckyj-c-individual-a.1.0-lifetimes
+  source: amtas-slides-4
+  quantity: load-enhancement factor
+  layup: pooled
+  condition: T700, Sendeckyj composite + individual adhesive, test duration 1.0 lifetimes
+  statistic: single
+  value: 1.102
+  unit: '-'
+  value_si: 1.102
+  where: Slide 18
+  confirmed_twice: true
+  note: 'Column headings are garbled in extraction ("0 R", "0 L", NF, 0.5, 1.0, 1.5, 3.0). Column meaning is the reader''s inference,
+    checked by arithmetic on the Navy row: the B-basis (90/95, n=1) life factor and LEF formulas with 20 and 1.25 return 13.55, and
+    1.177 and 1.148 at 1 and 1.5 lifetimes. (C) and (A) are read as composite and adhesive.'
+- id: amtas-slides-4.lef.t700-sendeckyj-c-individual-a.1.5-lifetimes
+  source: amtas-slides-4
+  quantity: load-enhancement factor
+  layup: pooled
+  condition: T700, Sendeckyj composite + individual adhesive, test duration 1.5 lifetimes
+  statistic: single
+  value: 1.08
+  unit: '-'
+  value_si: 1.08
+  where: Slide 18
+  confirmed_twice: true
+  note: 'Column headings are garbled in extraction ("0 R", "0 L", NF, 0.5, 1.0, 1.5, 3.0). Column meaning is the reader''s inference,
+    checked by arithmetic on the Navy row: the B-basis (90/95, n=1) life factor and LEF formulas with 20 and 1.25 return 13.55, and
+    1.177 and 1.148 at 1 and 1.5 lifetimes. (C) and (A) are read as composite and adhesive.'
+- id: amtas-slides-4.lef.t700-sendeckyj-c-individual-a.3.0-lifetimes
+  source: amtas-slides-4
+  quantity: load-enhancement factor
+  layup: pooled
+  condition: T700, Sendeckyj composite + individual adhesive, test duration 3.0 lifetimes
+  statistic: single
+  value: 1.045
+  unit: '-'
+  value_si: 1.045
+  where: Slide 18
+  confirmed_twice: true
+  note: 'Column headings are garbled in extraction ("0 R", "0 L", NF, 0.5, 1.0, 1.5, 3.0). Column meaning is the reader''s inference,
+    checked by arithmetic on the Navy row: the B-basis (90/95, n=1) life factor and LEF formulas with 20 and 1.25 return 13.55, and
+    1.177 and 1.148 at 1 and 1.5 lifetimes. (C) and (A) are read as composite and adhesive.'
+- id: amtas-slides-4.static-shape.7781-sendeckyj-c-individual-a
+  source: amtas-slides-4
+  quantity: pooled (modal) static strength Weibull shape parameter
+  layup: pooled
+  condition: 7781 glass, Sendeckyj composite + individual adhesive
+  statistic: curve-fit constant
+  value: 36.416
+  unit: '-'
+  value_si: 36.416
+  where: Slide 18
+  confirmed_twice: true
+  note: 'Column headings are garbled in extraction ("0 R", "0 L", NF, 0.5, 1.0, 1.5, 3.0). Column meaning is the reader''s inference,
+    checked by arithmetic on the Navy row: the B-basis (90/95, n=1) life factor and LEF formulas with 20 and 1.25 return 13.55, and
+    1.177 and 1.148 at 1 and 1.5 lifetimes. (C) and (A) are read as composite and adhesive.'
+- id: amtas-slides-4.life-shape.7781-sendeckyj-c-individual-a
+  source: amtas-slides-4
+  quantity: pooled (modal) fatigue life Weibull shape parameter
+  layup: pooled
+  condition: 7781 glass, Sendeckyj composite + individual adhesive
+  statistic: curve-fit constant
+  value: 1.66
+  unit: '-'
+  value_si: 1.66
+  where: Slide 18
+  confirmed_twice: true
+  note: 'Column headings are garbled in extraction ("0 R", "0 L", NF, 0.5, 1.0, 1.5, 3.0). Column meaning is the reader''s inference,
+    checked by arithmetic on the Navy row: the B-basis (90/95, n=1) life factor and LEF formulas with 20 and 1.25 return 13.55, and
+    1.177 and 1.148 at 1 and 1.5 lifetimes. (C) and (A) are read as composite and adhesive.'
+- id: amtas-slides-4.life-factor.7781-sendeckyj-c-individual-a
+  source: amtas-slides-4
+  quantity: life factor NF
+  layup: pooled
+  condition: 7781 glass, Sendeckyj composite + individual adhesive
+  statistic: single
+  value: 6.715
+  unit: '-'
+  value_si: 6.715
+  where: Slide 18
+  confirmed_twice: true
+  note: 'Column headings are garbled in extraction ("0 R", "0 L", NF, 0.5, 1.0, 1.5, 3.0). Column meaning is the reader''s inference,
+    checked by arithmetic on the Navy row: the B-basis (90/95, n=1) life factor and LEF formulas with 20 and 1.25 return 13.55, and
+    1.177 and 1.148 at 1 and 1.5 lifetimes. (C) and (A) are read as composite and adhesive.'
+- id: amtas-slides-4.lef.7781-sendeckyj-c-individual-a.0.5-lifetimes
+  source: amtas-slides-4
+  quantity: load-enhancement factor
+  layup: pooled
+  condition: 7781 glass, Sendeckyj composite + individual adhesive, test duration 0.5 lifetimes
+  statistic: single
+  value: 1.126
+  unit: '-'
+  value_si: 1.126
+  where: Slide 18
+  confirmed_twice: true
+  note: 'Column headings are garbled in extraction ("0 R", "0 L", NF, 0.5, 1.0, 1.5, 3.0). Column meaning is the reader''s inference,
+    checked by arithmetic on the Navy row: the B-basis (90/95, n=1) life factor and LEF formulas with 20 and 1.25 return 13.55, and
+    1.177 and 1.148 at 1 and 1.5 lifetimes. (C) and (A) are read as composite and adhesive.'
+- id: amtas-slides-4.lef.7781-sendeckyj-c-individual-a.1.0-lifetimes
+  source: amtas-slides-4
+  quantity: load-enhancement factor
+  layup: pooled
+  condition: 7781 glass, Sendeckyj composite + individual adhesive, test duration 1.0 lifetimes
+  statistic: single
+  value: 1.091
+  unit: '-'
+  value_si: 1.091
+  where: Slide 18
+  confirmed_twice: true
+  note: 'Column headings are garbled in extraction ("0 R", "0 L", NF, 0.5, 1.0, 1.5, 3.0). Column meaning is the reader''s inference,
+    checked by arithmetic on the Navy row: the B-basis (90/95, n=1) life factor and LEF formulas with 20 and 1.25 return 13.55, and
+    1.177 and 1.148 at 1 and 1.5 lifetimes. (C) and (A) are read as composite and adhesive.'
+- id: amtas-slides-4.lef.7781-sendeckyj-c-individual-a.1.5-lifetimes
+  source: amtas-slides-4
+  quantity: load-enhancement factor
+  layup: pooled
+  condition: 7781 glass, Sendeckyj composite + individual adhesive, test duration 1.5 lifetimes
+  statistic: single
+  value: 1.071
+  unit: '-'
+  value_si: 1.071
+  where: Slide 18
+  confirmed_twice: true
+  note: 'Column headings are garbled in extraction ("0 R", "0 L", NF, 0.5, 1.0, 1.5, 3.0). Column meaning is the reader''s inference,
+    checked by arithmetic on the Navy row: the B-basis (90/95, n=1) life factor and LEF formulas with 20 and 1.25 return 13.55, and
+    1.177 and 1.148 at 1 and 1.5 lifetimes. (C) and (A) are read as composite and adhesive.'
+- id: amtas-slides-4.lef.7781-sendeckyj-c-individual-a.3.0-lifetimes
+  source: amtas-slides-4
+  quantity: load-enhancement factor
+  layup: pooled
+  condition: 7781 glass, Sendeckyj composite + individual adhesive, test duration 3.0 lifetimes
+  statistic: single
+  value: 1.037
+  unit: '-'
+  value_si: 1.037
+  where: Slide 18
+  confirmed_twice: true
+  note: 'Column headings are garbled in extraction ("0 R", "0 L", NF, 0.5, 1.0, 1.5, 3.0). Column meaning is the reader''s inference,
+    checked by arithmetic on the Navy row: the B-basis (90/95, n=1) life factor and LEF formulas with 20 and 1.25 return 13.55, and
+    1.177 and 1.148 at 1 and 1.5 lifetimes. (C) and (A) are read as composite and adhesive.'
+- id: amtas-slides-4.static-shape.navy
+  source: amtas-slides-4
+  quantity: pooled (modal) static strength Weibull shape parameter
+  layup: pooled
+  condition: US Navy
+  statistic: curve-fit constant
+  value: 20.0
+  unit: '-'
+  value_si: 20.0
+  where: Slide 18
+  confirmed_twice: true
+  note: 'Column headings are garbled in extraction ("0 R", "0 L", NF, 0.5, 1.0, 1.5, 3.0). Column meaning is the reader''s inference,
+    checked by arithmetic on the Navy row: the B-basis (90/95, n=1) life factor and LEF formulas with 20 and 1.25 return 13.55, and
+    1.177 and 1.148 at 1 and 1.5 lifetimes. (C) and (A) are read as composite and adhesive.'
+- id: amtas-slides-4.life-shape.navy
+  source: amtas-slides-4
+  quantity: pooled (modal) fatigue life Weibull shape parameter
+  layup: pooled
+  condition: US Navy
+  statistic: curve-fit constant
+  value: 1.25
+  unit: '-'
+  value_si: 1.25
+  where: Slide 18
+  confirmed_twice: true
+  note: 'Column headings are garbled in extraction ("0 R", "0 L", NF, 0.5, 1.0, 1.5, 3.0). Column meaning is the reader''s inference,
+    checked by arithmetic on the Navy row: the B-basis (90/95, n=1) life factor and LEF formulas with 20 and 1.25 return 13.55, and
+    1.177 and 1.148 at 1 and 1.5 lifetimes. (C) and (A) are read as composite and adhesive.'
+- id: amtas-slides-4.life-factor.navy
+  source: amtas-slides-4
+  quantity: life factor NF
+  layup: pooled
+  condition: US Navy
+  statistic: single
+  value: 13.558
+  unit: '-'
+  value_si: 13.558
+  where: Slide 18
+  confirmed_twice: true
+  note: 'Column headings are garbled in extraction ("0 R", "0 L", NF, 0.5, 1.0, 1.5, 3.0). Column meaning is the reader''s inference,
+    checked by arithmetic on the Navy row: the B-basis (90/95, n=1) life factor and LEF formulas with 20 and 1.25 return 13.55, and
+    1.177 and 1.148 at 1 and 1.5 lifetimes. (C) and (A) are read as composite and adhesive.'
+- id: amtas-slides-4.lef.navy.0.5-lifetimes
+  source: amtas-slides-4
+  quantity: load-enhancement factor
+  layup: pooled
+  condition: US Navy, test duration 0.5 lifetimes
+  statistic: single
+  value: 1.229
+  unit: '-'
+  value_si: 1.229
+  where: Slide 18
+  confirmed_twice: true
+  note: 'Column headings are garbled in extraction ("0 R", "0 L", NF, 0.5, 1.0, 1.5, 3.0). Column meaning is the reader''s inference,
+    checked by arithmetic on the Navy row: the B-basis (90/95, n=1) life factor and LEF formulas with 20 and 1.25 return 13.55, and
+    1.177 and 1.148 at 1 and 1.5 lifetimes. (C) and (A) are read as composite and adhesive.'
+- id: amtas-slides-4.lef.navy.1.0-lifetimes
+  source: amtas-slides-4
+  quantity: load-enhancement factor
+  layup: pooled
+  condition: US Navy, test duration 1.0 lifetimes
+  statistic: single
+  value: 1.177
+  unit: '-'
+  value_si: 1.177
+  where: Slide 18
+  confirmed_twice: true
+  note: 'Column headings are garbled in extraction ("0 R", "0 L", NF, 0.5, 1.0, 1.5, 3.0). Column meaning is the reader''s inference,
+    checked by arithmetic on the Navy row: the B-basis (90/95, n=1) life factor and LEF formulas with 20 and 1.25 return 13.55, and
+    1.177 and 1.148 at 1 and 1.5 lifetimes. (C) and (A) are read as composite and adhesive.'
+- id: amtas-slides-4.lef.navy.1.5-lifetimes
+  source: amtas-slides-4
+  quantity: load-enhancement factor
+  layup: pooled
+  condition: US Navy, test duration 1.5 lifetimes
+  statistic: single
+  value: 1.148
+  unit: '-'
+  value_si: 1.148
+  where: Slide 18
+  confirmed_twice: true
+  note: 'Column headings are garbled in extraction ("0 R", "0 L", NF, 0.5, 1.0, 1.5, 3.0). Column meaning is the reader''s inference,
+    checked by arithmetic on the Navy row: the B-basis (90/95, n=1) life factor and LEF formulas with 20 and 1.25 return 13.55, and
+    1.177 and 1.148 at 1 and 1.5 lifetimes. (C) and (A) are read as composite and adhesive.'
+- id: amtas-slides-4.lef.navy.3.0-lifetimes
+  source: amtas-slides-4
+  quantity: load-enhancement factor
+  layup: pooled
+  condition: US Navy, test duration 3.0 lifetimes
+  statistic: single
+  value: 1.099
+  unit: '-'
+  value_si: 1.099
+  where: Slide 18
+  confirmed_twice: true
+  note: 'Column headings are garbled in extraction ("0 R", "0 L", NF, 0.5, 1.0, 1.5, 3.0). Column meaning is the reader''s inference,
+    checked by arithmetic on the Navy row: the B-basis (90/95, n=1) life factor and LEF formulas with 20 and 1.25 return 13.55, and
+    1.177 and 1.148 at 1 and 1.5 lifetimes. (C) and (A) are read as composite and adhesive.'
+- id: amtas-slides-4.static-shape.casa
+  source: amtas-slides-4
+  quantity: pooled (modal) static strength Weibull shape parameter
+  layup: pooled
+  condition: CASA
+  statistic: curve-fit constant
+  value: 19.63
+  unit: '-'
+  value_si: 19.63
+  where: Slide 18
+  confirmed_twice: true
+  note: 'Column headings are garbled in extraction ("0 R", "0 L", NF, 0.5, 1.0, 1.5, 3.0). Column meaning is the reader''s inference,
+    checked by arithmetic on the Navy row: the B-basis (90/95, n=1) life factor and LEF formulas with 20 and 1.25 return 13.55, and
+    1.177 and 1.148 at 1 and 1.5 lifetimes. (C) and (A) are read as composite and adhesive.'
+- id: amtas-slides-4.life-shape.casa
+  source: amtas-slides-4
+  quantity: pooled (modal) fatigue life Weibull shape parameter
+  layup: pooled
+  condition: CASA
+  statistic: curve-fit constant
+  value: 2.74
+  unit: '-'
+  value_si: 2.74
+  where: Slide 18
+  confirmed_twice: true
+  note: 'Column headings are garbled in extraction ("0 R", "0 L", NF, 0.5, 1.0, 1.5, 3.0). Column meaning is the reader''s inference,
+    checked by arithmetic on the Navy row: the B-basis (90/95, n=1) life factor and LEF formulas with 20 and 1.25 return 13.55, and
+    1.177 and 1.148 at 1 and 1.5 lifetimes. (C) and (A) are read as composite and adhesive.'
+- id: amtas-slides-4.life-factor.casa
+  source: amtas-slides-4
+  quantity: life factor NF
+  layup: pooled
+  condition: CASA
+  statistic: single
+  value: 3.019
+  unit: '-'
+  value_si: 3.019
+  where: Slide 18
+  confirmed_twice: true
+  note: 'Column headings are garbled in extraction ("0 R", "0 L", NF, 0.5, 1.0, 1.5, 3.0). Column meaning is the reader''s inference,
+    checked by arithmetic on the Navy row: the B-basis (90/95, n=1) life factor and LEF formulas with 20 and 1.25 return 13.55, and
+    1.177 and 1.148 at 1 and 1.5 lifetimes. (C) and (A) are read as composite and adhesive.'
+- id: amtas-slides-4.lef.casa.0.5-lifetimes
+  source: amtas-slides-4
+  quantity: load-enhancement factor
+  layup: pooled
+  condition: CASA, test duration 0.5 lifetimes
+  statistic: single
+  value: 1.285
+  unit: '-'
+  value_si: 1.285
+  where: Slide 18
+  confirmed_twice: true
+  note: 'Column headings are garbled in extraction ("0 R", "0 L", NF, 0.5, 1.0, 1.5, 3.0). Column meaning is the reader''s inference,
+    checked by arithmetic on the Navy row: the B-basis (90/95, n=1) life factor and LEF formulas with 20 and 1.25 return 13.55, and
+    1.177 and 1.148 at 1 and 1.5 lifetimes. (C) and (A) are read as composite and adhesive.'
+- id: amtas-slides-4.lef.casa.1.0-lifetimes
+  source: amtas-slides-4
+  quantity: load-enhancement factor
+  layup: pooled
+  condition: CASA, test duration 1.0 lifetimes
+  statistic: single
+  value: 1.167
+  unit: '-'
+  value_si: 1.167
+  where: Slide 18
+  confirmed_twice: true
+  note: 'Column headings are garbled in extraction ("0 R", "0 L", NF, 0.5, 1.0, 1.5, 3.0). Column meaning is the reader''s inference,
+    checked by arithmetic on the Navy row: the B-basis (90/95, n=1) life factor and LEF formulas with 20 and 1.25 return 13.55, and
+    1.177 and 1.148 at 1 and 1.5 lifetimes. (C) and (A) are read as composite and adhesive.'
+- id: amtas-slides-4.lef.casa.1.5-lifetimes
+  source: amtas-slides-4
+  quantity: load-enhancement factor
+  layup: pooled
+  condition: CASA, test duration 1.5 lifetimes
+  statistic: single
+  value: 1.103
+  unit: '-'
+  value_si: 1.103
+  where: Slide 18
+  confirmed_twice: true
+  note: 'Column headings are garbled in extraction ("0 R", "0 L", NF, 0.5, 1.0, 1.5, 3.0). Column meaning is the reader''s inference,
+    checked by arithmetic on the Navy row: the B-basis (90/95, n=1) life factor and LEF formulas with 20 and 1.25 return 13.55, and
+    1.177 and 1.148 at 1 and 1.5 lifetimes. (C) and (A) are read as composite and adhesive.'
+- id: amtas-slides-4.lef.casa.3.0-lifetimes
+  source: amtas-slides-4
+  quantity: load-enhancement factor
+  layup: pooled
+  condition: CASA, test duration 3.0 lifetimes
+  statistic: single
+  value: 1.001
+  unit: '-'
+  value_si: 1.001
+  where: Slide 18
+  confirmed_twice: true
+  note: 'Column headings are garbled in extraction ("0 R", "0 L", NF, 0.5, 1.0, 1.5, 3.0). Column meaning is the reader''s inference,
+    checked by arithmetic on the Navy row: the B-basis (90/95, n=1) life factor and LEF formulas with 20 and 1.25 return 13.55, and
+    1.177 and 1.148 at 1 and 1.5 lifetimes. (C) and (A) are read as composite and adhesive.'
+- id: amtas-slides-4.t700-pw-database.alpha
+  source: amtas-slides-4
+  quantity: T700SC/#2510 plain weave shared database, Weibull alpha of the static shape parameters
+  layup: pooled
+  condition: 863 specimens
+  statistic: curve-fit constant
+  value: 2.941
+  unit: '-'
+  value_si: 2.941
+  where: Slide 13
+  confirmed_twice: false
+  note: Read as the distribution of shape parameters, as in AR-10/6 Table 9 (inference). Conflicts with the 32.845 for T700 on slide
+    18.
+- id: amtas-slides-4.t700-pw-database.beta
+  source: amtas-slides-4
+  quantity: T700SC/#2510 plain weave shared database, Weibull beta of the static shape parameters
+  layup: pooled
+  condition: 863 specimens
+  statistic: curve-fit constant
+  value: 39.836
+  unit: '-'
+  value_si: 39.836
+  where: Slide 13
+  confirmed_twice: false
+  note: Read as the distribution of shape parameters, as in AR-10/6 Table 9 (inference). Conflicts with the 32.845 for T700 on slide
+    18.
+- id: amtas-slides-4.t700-pw-database.modal
+  source: amtas-slides-4
+  quantity: T700SC/#2510 plain weave shared database, Weibull modal of the static shape parameters
+  layup: pooled
+  condition: 863 specimens
+  statistic: curve-fit constant
+  value: 34.587
+  unit: '-'
+  value_si: 34.587
+  where: Slide 13
+  confirmed_twice: false
+  note: Read as the distribution of shape parameters, as in AR-10/6 Table 9 (inference). Conflicts with the 32.845 for T700 on slide
+    18.
+- id: faa-ar-01-24.sn.r-1.30
+  source: faa-ar-01-24
+  quantity: S-N point
+  layup: not read (open-hole laminate, 32 plies compression, 24 plies tension)
+  condition: AS4/3501-6 open hole, R = -1, constant amplitude, maximum stress 30 % of static, cycles 1000000, runout
+  statistic: single
+  value: 30
+  unit: '% of static'
+  value_si: 0.3
+  where: Table 2, p. 10
+  confirmed_twice: false
+  note: Share of notched compression strength, about 50 ksi (345 MPa); the absolute stress is not printed in what was read, only the
+    share. One narrow fetch only. Ply cracking and a single split.
+- id: faa-ar-01-24.sn.r-1.40
+  source: faa-ar-01-24
+  quantity: S-N point
+  layup: not read (open-hole laminate, 32 plies compression, 24 plies tension)
+  condition: AS4/3501-6 open hole, R = -1, constant amplitude, maximum stress 40 % of static, cycles 1000000, runout
+  statistic: single
+  value: 40
+  unit: '% of static'
+  value_si: 0.4
+  where: Table 2, p. 10
+  confirmed_twice: false
+  note: Share of notched compression strength, about 50 ksi (345 MPa); the absolute stress is not printed in what was read, only the
+    share. One narrow fetch only.
+- id: faa-ar-01-24.sn.r-1.50a
+  source: faa-ar-01-24
+  quantity: S-N point
+  layup: not read (open-hole laminate, 32 plies compression, 24 plies tension)
+  condition: AS4/3501-6 open hole, R = -1, constant amplitude, maximum stress 50 % of static, cycles 326955, failure
+  statistic: single
+  value: 50
+  unit: '% of static'
+  value_si: 0.5
+  where: Table 2, p. 10
+  confirmed_twice: false
+  note: Share of notched compression strength, about 50 ksi (345 MPa); the absolute stress is not printed in what was read, only the
+    share. One narrow fetch only.
+- id: faa-ar-01-24.sn.r-1.50b
+  source: faa-ar-01-24
+  quantity: S-N point
+  layup: not read (open-hole laminate, 32 plies compression, 24 plies tension)
+  condition: AS4/3501-6 open hole, R = -1, constant amplitude, maximum stress 50 % of static, cycles >200000, outcome not clear ("ran
+    past 200,000")
+  statistic: single
+  value: 50
+  unit: '% of static'
+  value_si: 0.5
+  where: Table 2, p. 10
+  confirmed_twice: false
+  note: Share of notched compression strength, about 50 ksi (345 MPa); the absolute stress is not printed in what was read, only the
+    share. One narrow fetch only.
+- id: faa-ar-01-24.sn.r-1.60
+  source: faa-ar-01-24
+  quantity: S-N point
+  layup: not read (open-hole laminate, 32 plies compression, 24 plies tension)
+  condition: AS4/3501-6 open hole, R = -1, constant amplitude, maximum stress 60 % of static, cycles >50000, failure
+  statistic: single
+  value: 60
+  unit: '% of static'
+  value_si: 0.6
+  where: Table 2, p. 10
+  confirmed_twice: false
+  note: Share of notched compression strength, about 50 ksi (345 MPa); the absolute stress is not printed in what was read, only the
+    share. One narrow fetch only. "failure occurred after more than 50,000 cycles".
+- id: faa-ar-01-24.sn.r10.30
+  source: faa-ar-01-24
+  quantity: S-N point
+  layup: not read (open-hole laminate, 32 plies compression, 24 plies tension)
+  condition: AS4/3501-6 open hole, R = 10, constant amplitude, maximum stress 30 % of static, cycles 1000000, runout
+  statistic: single
+  value: 30
+  unit: '% of static'
+  value_si: 0.3
+  where: Table 2, p. 10
+  confirmed_twice: false
+  note: Share of notched compression strength, about 50 ksi (345 MPa); the absolute stress is not printed in what was read, only the
+    share. One narrow fetch only. Residual compressive strength about 44-51 ksi, so no clear loss against about 50 ksi.
+- id: faa-ar-01-24.sn.r10.40
+  source: faa-ar-01-24
+  quantity: S-N point
+  layup: not read (open-hole laminate, 32 plies compression, 24 plies tension)
+  condition: AS4/3501-6 open hole, R = 10, constant amplitude, maximum stress 40 % of static, cycles 1000000, runout
+  statistic: single
+  value: 40
+  unit: '% of static'
+  value_si: 0.4
+  where: Table 2, p. 10
+  confirmed_twice: false
+  note: Share of notched compression strength, about 50 ksi (345 MPa); the absolute stress is not printed in what was read, only the
+    share. One narrow fetch only. Residual compressive strength about 44-51 ksi, so no clear loss against about 50 ksi.
+- id: faa-ar-01-24.sn.r10.50
+  source: faa-ar-01-24
+  quantity: S-N point
+  layup: not read (open-hole laminate, 32 plies compression, 24 plies tension)
+  condition: AS4/3501-6 open hole, R = 10, constant amplitude, maximum stress 50 % of static, cycles 1000000, runout
+  statistic: single
+  value: 50
+  unit: '% of static'
+  value_si: 0.5
+  where: Table 2, p. 10
+  confirmed_twice: false
+  note: Share of notched compression strength, about 50 ksi (345 MPa); the absolute stress is not printed in what was read, only the
+    share. One narrow fetch only. Residual compressive strength about 44-51 ksi, so no clear loss against about 50 ksi.
+- id: faa-ar-01-24.sn.r10.60
+  source: faa-ar-01-24
+  quantity: S-N point
+  layup: not read (open-hole laminate, 32 plies compression, 24 plies tension)
+  condition: AS4/3501-6 open hole, R = 10, constant amplitude, maximum stress 60 % of static, cycles 1000000, runout
+  statistic: single
+  value: 60
+  unit: '% of static'
+  value_si: 0.6
+  where: Table 2, p. 10
+  confirmed_twice: false
+  note: Share of notched compression strength, about 50 ksi (345 MPa); the absolute stress is not printed in what was read, only the
+    share. One narrow fetch only. Residual compressive strength about 43-46 ksi, so no clear loss against about 50 ksi.
+- id: faa-ar-01-24.sn.r10.70
+  source: faa-ar-01-24
+  quantity: S-N point
+  layup: not read (open-hole laminate, 32 plies compression, 24 plies tension)
+  condition: AS4/3501-6 open hole, R = 10, constant amplitude, maximum stress 70 % of static, cycles about 31000-39000, failure
+  statistic: single
+  value: 70
+  unit: '% of static'
+  value_si: 0.7
+  where: Table 2, p. 10
+  confirmed_twice: false
+  note: Share of notched compression strength, about 50 ksi (345 MPa); the absolute stress is not printed in what was read, only the
+    share. One narrow fetch only.
+- id: faa-ar-01-24.sn.r10.80
+  source: faa-ar-01-24
+  quantity: S-N point
+  layup: not read (open-hole laminate, 32 plies compression, 24 plies tension)
+  condition: AS4/3501-6 open hole, R = 10, constant amplitude, maximum stress 80 % of static, cycles about 3900-4900, failure
+  statistic: single
+  value: 80
+  unit: '% of static'
+  value_si: 0.8
+  where: Table 2, p. 10
+  confirmed_twice: false
+  note: Share of notched compression strength, about 50 ksi (345 MPa); the absolute stress is not printed in what was read, only the
+    share. One narrow fetch only.
+- id: faa-ar-01-24.sn.r10.90
+  source: faa-ar-01-24
+  quantity: S-N point
+  layup: not read (open-hole laminate, 32 plies compression, 24 plies tension)
+  condition: AS4/3501-6 open hole, R = 10, constant amplitude, maximum stress 90 % of static, cycles about 27-69, failure
+  statistic: single
+  value: 90
+  unit: '% of static'
+  value_si: 0.9
+  where: Table 2, p. 10
+  confirmed_twice: false
+  note: Share of notched compression strength, about 50 ksi (345 MPa); the absolute stress is not printed in what was read, only the
+    share. One narrow fetch only.
+- id: faa-ar-01-24.sn.r0.1.40
+  source: faa-ar-01-24
+  quantity: S-N point
+  layup: not read (open-hole laminate, 32 plies compression, 24 plies tension)
+  condition: AS4/3501-6 open hole, R = 0.1, constant amplitude, maximum stress 40 % of static, cycles 1000000, runout
+  statistic: single
+  value: 40
+  unit: '% of static'
+  value_si: 0.4
+  where: Table 4, p. 12
+  confirmed_twice: false
+  note: 'Share of notched tension strength, about 60 ksi (414 MPa); the absolute stress is not printed in what was read, only the share.
+    One narrow fetch only. Source conflict: the table header prints R = 10, the text says R = 0.1. Residual tensile strength about 62-72
+    ksi, above the static value.'
+- id: faa-ar-01-24.sn.r0.1.50
+  source: faa-ar-01-24
+  quantity: S-N point
+  layup: not read (open-hole laminate, 32 plies compression, 24 plies tension)
+  condition: AS4/3501-6 open hole, R = 0.1, constant amplitude, maximum stress 50 % of static, cycles 1000000, runout
+  statistic: single
+  value: 50
+  unit: '% of static'
+  value_si: 0.5
+  where: Table 4, p. 12
+  confirmed_twice: false
+  note: 'Share of notched tension strength, about 60 ksi (414 MPa); the absolute stress is not printed in what was read, only the share.
+    One narrow fetch only. Source conflict: the table header prints R = 10, the text says R = 0.1. Residual tensile strength about 62-72
+    ksi, above the static value.'
+- id: faa-ar-01-24.sn.r0.1.60
+  source: faa-ar-01-24
+  quantity: S-N point
+  layup: not read (open-hole laminate, 32 plies compression, 24 plies tension)
+  condition: AS4/3501-6 open hole, R = 0.1, constant amplitude, maximum stress 60 % of static, cycles 1000000, runout
+  statistic: single
+  value: 60
+  unit: '% of static'
+  value_si: 0.6
+  where: Table 4, p. 12
+  confirmed_twice: false
+  note: 'Share of notched tension strength, about 60 ksi (414 MPa); the absolute stress is not printed in what was read, only the share.
+    One narrow fetch only. Source conflict: the table header prints R = 10, the text says R = 0.1. Residual tensile strength about 62-72
+    ksi, above the static value.'
+- id: faa-ar-01-24.sn.r0.1.70
+  source: faa-ar-01-24
+  quantity: S-N point
+  layup: not read (open-hole laminate, 32 plies compression, 24 plies tension)
+  condition: AS4/3501-6 open hole, R = 0.1, constant amplitude, maximum stress 70 % of static, cycles 800000, outcome not labelled (failure
+    or stop)
+  statistic: single
+  value: 70
+  unit: '% of static'
+  value_si: 0.7
+  where: Table 4, p. 12
+  confirmed_twice: false
+  note: 'Share of notched tension strength, about 60 ksi (414 MPa); the absolute stress is not printed in what was read, only the share.
+    One narrow fetch only. Source conflict: the table header prints R = 10, the text says R = 0.1.'
+- id: faa-ar-01-24.sn.r0.1.80
+  source: faa-ar-01-24
+  quantity: S-N point
+  layup: not read (open-hole laminate, 32 plies compression, 24 plies tension)
+  condition: AS4/3501-6 open hole, R = 0.1, constant amplitude, maximum stress 80 % of static, cycles 600000, outcome not labelled (failure
+    or stop)
+  statistic: single
+  value: 80
+  unit: '% of static'
+  value_si: 0.8
+  where: Table 4, p. 12
+  confirmed_twice: false
+  note: 'Share of notched tension strength, about 60 ksi (414 MPa); the absolute stress is not printed in what was read, only the share.
+    One narrow fetch only. Source conflict: the table header prints R = 10, the text says R = 0.1.'
+- id: faa-ar-01-24.static.notched-compression
+  source: faa-ar-01-24
+  quantity: static open-hole strength
+  layup: not read (open-hole laminate, 32 plies compression, 24 plies tension)
+  condition: AS4/3501-6, open hole compression
+  statistic: mean
+  value: 50
+  unit: ksi
+  value_si: 345 MPa
+  where: p. 8
+  confirmed_twice: false
+  note: Printed as "about".
+- id: faa-ar-01-24.static.notched-tension
+  source: faa-ar-01-24
+  quantity: static open-hole strength
+  layup: not read (open-hole laminate, 32 plies compression, 24 plies tension)
+  condition: AS4/3501-6, open hole tension
+  statistic: mean
+  value: 60
+  unit: ksi
+  value_si: 414 MPa
+  where: p. 8
+  confirmed_twice: false
+  note: Printed as "about".
+- id: nasa-cr-166407.fibre-fatigue-function.intercept
+  source: nasa-cr-166407
+  quantity: normalised S-N line, constant 1
+  layup: fibre direction of T300/5208 plies inside [0,+-theta,0]s laminates
+  condition: R = 0.1, 10 Hz, tension-tension
+  statistic: curve-fit constant
+  value: 1
+  unit: '-'
+  value_si: 1
+  where: Eq. 9, p. 8
+  confirmed_twice: false
+  note: 'Fibre fatigue function f = 1 - 0.033 log10(N), f = strength at N cycles over static strength. OCR scan, single fetch. Support
+    inside the source: the predicted 1360 MPa at 10^3 cycles (p. 8) corresponds to a static 1509 MPa with this slope. Log base 10 is
+    an inference.'
+- id: nasa-cr-166407.fibre-fatigue-function.slope
+  source: nasa-cr-166407
+  quantity: normalised S-N slope, share of static lost per decade
+  layup: fibre direction of T300/5208 plies inside [0,+-theta,0]s laminates
+  condition: R = 0.1, 10 Hz, tension-tension
+  statistic: curve-fit constant
+  value: 0.033
+  unit: per decade
+  value_si: 0.033
+  where: Eq. 9, p. 8
+  confirmed_twice: false
+  note: 'Fibre fatigue function f = 1 - 0.033 log10(N), f = strength at N cycles over static strength. OCR scan, single fetch. Support
+    inside the source: the predicted 1360 MPa at 10^3 cycles (p. 8) corresponds to a static 1509 MPa with this slope. Log base 10 is
+    an inference.'
+- id: nasa-cr-166407.fibre-stress-1e3
+  source: nasa-cr-166407
+  quantity: predicted fibre-direction stress at 10^3 cycles
+  layup: '[0,+-45,90]s'
+  condition: R = 0.1
+  statistic: single
+  value: 1360
+  unit: MPa
+  value_si: 1360 MPa
+  where: p. 8
+  confirmed_twice: false
+  note: Prediction from Eq. 9, not a test point.
+- id: niar-hybridcert.sn.row-1
+  source: niar-hybridcert
+  quantity: S-N point (residual strength specimen, survived)
+  layup: 40/20/40 or 25/50/25, assignment lost in extraction
+  condition: T650/5320 plain weave, open-hole compression, R = 5, cycles 7772, not failed
+  statistic: single
+  value: 35.088
+  unit: ksi
+  value_si: 241.9 MPa
+  where: Sendeckyj Residual Strength table, slide number not read
+  confirmed_twice: true
+  note: Column headed stress amplitude. Residual strengths after n cycles 50.778 and 50.023 ksi (second value possibly a second specimen
+    or checkpoint). Static baseline not on the slides, so no share of static.
+- id: niar-hybridcert.sn.row-2
+  source: niar-hybridcert
+  quantity: S-N point (residual strength specimen, survived)
+  layup: 40/20/40 or 25/50/25, assignment lost in extraction
+  condition: T650/5320 plain weave, open-hole compression, R = -1, cycles 227669, not failed
+  statistic: single
+  value: 30.076
+  unit: ksi
+  value_si: 207.4 MPa
+  where: Sendeckyj Residual Strength table, slide number not read
+  confirmed_twice: true
+  note: Column headed stress amplitude. Residual strengths after n cycles 50.823 and 50.091 ksi (second value possibly a second specimen
+    or checkpoint). Static baseline not on the slides, so no share of static.
+- id: niar-hybridcert.sn.row-3
+  source: niar-hybridcert
+  quantity: S-N point (residual strength specimen, survived)
+  layup: 40/20/40 or 25/50/25, assignment lost in extraction
+  condition: T650/5320 plain weave, open-hole compression, R = 5, cycles 23830, not failed
+  statistic: single
+  value: 30.202
+  unit: ksi
+  value_si: 208.2 MPa
+  where: Sendeckyj Residual Strength table, slide number not read
+  confirmed_twice: true
+  note: Column headed stress amplitude. Residual strengths after n cycles 50.468 and 49.274 ksi (second value possibly a second specimen
+    or checkpoint). Static baseline not on the slides, so no share of static.
+- id: niar-hybridcert.sn.row-4
+  source: niar-hybridcert
+  quantity: S-N point (residual strength specimen, survived)
+  layup: 40/20/40 or 25/50/25, assignment lost in extraction
+  condition: T650/5320 plain weave, open-hole compression, R = -1, cycles 148412, not failed
+  statistic: single
+  value: 25.168
+  unit: ksi
+  value_si: 173.5 MPa
+  where: Sendeckyj Residual Strength table, slide number not read
+  confirmed_twice: true
+  note: Column headed stress amplitude. Residual strengths after n cycles 50.795 and 49.7 ksi (second value possibly a second specimen
+    or checkpoint). Static baseline not on the slides, so no share of static.
+- id: niar-hybridcert.sn.row-5
+  source: niar-hybridcert
+  quantity: S-N point (residual strength specimen, survived)
+  layup: 40/20/40 or 25/50/25, assignment lost in extraction
+  condition: T650/5320 plain weave, open-hole compression, R = 5, cycles 11380, not failed
+  statistic: single
+  value: 35.191
+  unit: ksi
+  value_si: 242.6 MPa
+  where: Sendeckyj Residual Strength table, slide number not read
+  confirmed_twice: true
+  note: Column headed stress amplitude. Residual strengths after n cycles 50.106 and 50.126 ksi (second value possibly a second specimen
+    or checkpoint). Static baseline not on the slides, so no share of static.
+- id: niar-hybridcert.sn.row-6
+  source: niar-hybridcert
+  quantity: S-N point (residual strength specimen, survived)
+  layup: 40/20/40 or 25/50/25, assignment lost in extraction
+  condition: T650/5320 plain weave, open-hole compression, R = -1, cycles 212237, not failed
+  statistic: single
+  value: 30.164
+  unit: ksi
+  value_si: 208 MPa
+  where: Sendeckyj Residual Strength table, slide number not read
+  confirmed_twice: true
+  note: Column headed stress amplitude. Residual strengths after n cycles 50.166 and 50.185 ksi (second value possibly a second specimen
+    or checkpoint). Static baseline not on the slides, so no share of static.
+- id: niar-hybridcert.sn.row-7
+  source: niar-hybridcert
+  quantity: S-N point (residual strength specimen, survived)
+  layup: 40/20/40 or 25/50/25, assignment lost in extraction
+  condition: T650/5320 plain weave, open-hole compression, R = 5, cycles 38591, not failed
+  statistic: single
+  value: 26.344
+  unit: ksi
+  value_si: 181.6 MPa
+  where: Sendeckyj Residual Strength table, slide number not read
+  confirmed_twice: true
+  note: Column headed stress amplitude. Residual strengths after n cycles 40.281 and 42.122 ksi (second value possibly a second specimen
+    or checkpoint). Static baseline not on the slides, so no share of static.
+- id: niar-hybridcert.sn.row-8
+  source: niar-hybridcert
+  quantity: S-N point (residual strength specimen, survived)
+  layup: 40/20/40 or 25/50/25, assignment lost in extraction
+  condition: T650/5320 plain weave, open-hole compression, R = -1, cycles 214055, not failed
+  statistic: single
+  value: 21.953
+  unit: ksi
+  value_si: 151.4 MPa
+  where: Sendeckyj Residual Strength table, slide number not read
+  confirmed_twice: true
+  note: Column headed stress amplitude. Residual strengths after n cycles 44.604 and 42.689 ksi (second value possibly a second specimen
+    or checkpoint). Static baseline not on the slides, so no share of static.
+- id: faa-ar-03-19.robust.batches
+  source: faa-ar-03-19
+  quantity: minimum batches, robust sampling
+  layup: any
+  condition: robust
+  statistic: single
+  value: 5
+  unit: batches
+  value_si: 5
+  where: 3.1.2.1, p. 5
+  confirmed_twice: false
+  note: '"Robust sampling generally requires five unique batches of prepreg material".'
+- id: faa-ar-03-19.robust.per-batch
+  source: faa-ar-03-19
+  quantity: specimens per batch per condition, robust sampling
+  layup: any
+  condition: robust
+  statistic: single
+  value: 11
+  unit: specimens
+  value_si: 11
+  where: 3.1.2.1, p. 5
+  confirmed_twice: false
+  note: 5 x 11 = 55 specimens. This is not the 30 from 5 batches named in the task.
+- id: faa-ar-03-19.reduced.batches
+  source: faa-ar-03-19
+  quantity: minimum batches, reduced sampling
+  layup: any
+  condition: reduced
+  statistic: single
+  value: 3
+  unit: batches
+  value_si: 3
+  where: 3.1.2.2, p. 6
+  confirmed_twice: false
+  note: '"Reduced sampling generally requires three unique batches of prepreg".'
+- id: faa-ar-03-19.reduced.per-batch
+  source: faa-ar-03-19
+  quantity: specimens per batch per condition, reduced sampling
+  layup: any
+  condition: reduced
+  statistic: single
+  value: 6
+  unit: specimens
+  value_si: 6
+  where: 3.1.2.2, p. 6
+  confirmed_twice: false
+  note: 3 x 6 = 18 specimens.
+- id: faa-ar-03-19.cv-low
+  source: faa-ar-03-19
+  quantity: lower end of typical CV
+  layup: any
+  condition: composites
+  statistic: single
+  value: 4
+  unit: '%'
+  value_si: 0.04
+  where: 5.3.1 step g, p. 41
+  confirmed_twice: false
+  note: '"a coefficient of variation between 4% to 10% is typical"; a sample CV below 4 % is called potentially unconservative for allowables.'
+- id: faa-ar-03-19.cv-high
+  source: faa-ar-03-19
+  quantity: upper end of typical CV
+  layup: any
+  condition: composites
+  statistic: single
+  value: 10
+  unit: '%'
+  value_si: 0.1
+  where: 5.3.1 step g, p. 41
+  confirmed_twice: false
+  note: See cv-low.
+- id: faa-ar-03-19.zb
+  source: faa-ar-03-19
+  quantity: standard normal quantile for B-basis
+  layup: any
+  condition: 90 % probability
+  statistic: single
+  value: 1.28115
+  unit: '-'
+  value_si: 1.28115
+  where: 5.3.1, p. 42
+  confirmed_twice: false
+  note: As printed; the exact normal quantile is 1.28155.
+- id: faa-ar-03-19.za
+  source: faa-ar-03-19
+  quantity: standard normal quantile for A-basis
+  layup: any
+  condition: 99 % probability
+  statistic: single
+  value: 2.32635
+  unit: '-'
+  value_si: 2.32635
+  where: 5.3.1, p. 42
+  confirmed_twice: false
+  note: As printed.
+- id: faa-ar-03-19.a-probability
+  source: faa-ar-03-19
+  quantity: 'A-basis level: share of population above the value'
+  layup: any
+  condition: 95 % confidence, single load path (14 CFR 23.613 summary)
+  statistic: single
+  value: 99
+  unit: '%'
+  value_si: 0.99
+  where: pp. 2-3
+  confirmed_twice: false
+  note: '"99 percent probability with 95 percent confidence".'
+- id: faa-ar-03-19.b-probability
+  source: faa-ar-03-19
+  quantity: 'B-basis level: share of population above the value'
+  layup: any
+  condition: 95 % confidence, redundant structure (14 CFR 23.613 summary)
+  statistic: single
+  value: 90
+  unit: '%'
+  value_si: 0.9
+  where: pp. 2-3
+  confirmed_twice: false
+  note: '"90 percent probability with 95 percent confidence".'
+- id: ncamp-rp-2015-019.b.batches
+  source: ncamp-rp-2015-019
+  quantity: minimum batches for a B-basis value (CMH-17-1G, small sample)
+  layup: any
+  condition: NCAMP
+  statistic: single
+  value: 3
+  unit: batches
+  value_si: 3
+  where: 2.2.3.2, p. 22
+  confirmed_twice: false
+  note: '"at least three batches represented in the data and at least 18 data points".'
+- id: ncamp-rp-2015-019.b.specimens
+  source: ncamp-rp-2015-019
+  quantity: minimum specimens for a B-basis value (CMH-17-1G, small sample)
+  layup: any
+  condition: NCAMP
+  statistic: single
+  value: 18
+  unit: specimens
+  value_si: 18
+  where: 2.2.3.2, p. 22
+  confirmed_twice: false
+  note: See b.batches. Below this the result is labelled an estimate (Section 1, p. 5).
+- id: ncamp-rp-2015-019.a.batches
+  source: ncamp-rp-2015-019
+  quantity: minimum batches for an A-basis value (CMH-17-1G, small sample)
+  layup: any
+  condition: NCAMP
+  statistic: single
+  value: 5
+  unit: batches
+  value_si: 5
+  where: 2.2.3.2, p. 22
+  confirmed_twice: false
+  note: '"at least five batches represented in the data and at least 55 data points".'
+- id: ncamp-rp-2015-019.a.specimens
+  source: ncamp-rp-2015-019
+  quantity: minimum specimens for an A-basis value (CMH-17-1G, small sample)
+  layup: any
+  condition: NCAMP
+  statistic: single
+  value: 55
+  unit: specimens
+  value_si: 55
+  where: 2.2.3.2, p. 22
+  confirmed_twice: false
+  note: See a.batches.
+- id: ncamp-rp-2015-019.b.nonparametric
+  source: ncamp-rp-2015-019
+  quantity: minimum sample, nonparametric B-basis
+  layup: any
+  condition: NCAMP
+  statistic: single
+  value: 29
+  unit: specimens
+  value_si: 29
+  where: 2.2.3.1, p. 21
+  confirmed_twice: false
+  note: Large-sample method.
+- id: ncamp-rp-2015-019.a.nonparametric
+  source: ncamp-rp-2015-019
+  quantity: minimum sample, nonparametric A-basis
+  layup: any
+  condition: NCAMP
+  statistic: single
+  value: 299
+  unit: specimens
+  value_si: 299
+  where: 2.2.3.1, p. 21
+  confirmed_twice: false
+  note: Large-sample method.
+- id: ncamp-rp-2015-019.modified-cv.upper-threshold
+  source: ncamp-rp-2015-019
+  quantity: 'modified CV rule: CV above which it changes nothing'
+  layup: any
+  condition: NCAMP
+  statistic: single
+  value: 8
+  unit: '%'
+  value_si: 0.08
+  where: 1.4, pp. 8-9
+  confirmed_twice: false
+  note: Stated in clean prose. The formula itself (Eq. 14, p. 12) is garbled, see gaps.
+gaps:
+- 'AR-10/6 fatigue half (Tables 26-43: life shape per material, S-N per laminate and stress ratio, Sendeckyj constants) is beyond the
+  120000-character limit of the fetch tool; the text ends mid Table 11. Same limit on DOT/FAA/TC-13/26 (stops at p. 50, its scatter
+  tables are pp. 53-71).'
+- AR-10/6 Tables 12-22 (T700-PW FAA-LVM, 7781, T700-UT, AS4C per-laminate static shapes) not reachable. Pooled values only, from amtas-slides-4.
+- 'AR-10/6 Table 7/8 rows for tension after impact, 0/100/0 OHC, unimpacted, 4PB sandwich and SLS-T without antibuckling not entered:
+  labels unclear, or means and Weibull scales did not pair up in the extraction.'
+- No source statement found giving a stress level that survives 10^6 cycles as a share of static; only the individual runouts in faa-ar-01-24.
+- No 10^7-cycle data found. No numeric S-N slope found for R = -1 or R = 10.
+- 'faa-ar-01-24: stacking sequence, absolute stresses and individual specimen rows not read; its S-N points rest on one fetch. A second
+  fetch of Tables 2 and 4 (pp. 10, 12) is the most useful next step.'
+- 'SAND2010-7052 (https://digital.library.unt.edu/ark:/67531/metadc836635/m2/1/high_res_d/1034894.pdf): fits for the carbon/glass hybrid
+  P2B are in Tables A3-A5 (pp. 186-189) and Tables 13-14 (pp. 102, 123), beyond the text limit.'
+- 'SAND2011-8344C and M. Scott thesis (Montana State, 1997) read: no carbon S-N table. arXiv 2403.05356 (IM7/8552 open-hole tension)
+  gives stress levels but its S-N points are only plotted.'
+- 'MIL-HDBK-17-3F fatigue chapter, Harris, Kawai and Vassilopoulos: not fetched.'
+- 'Germanischer Lloyd 2010 section 5.5: no factor or slope obtained (gamma_M0, C1a-C4a, C1b-C5b, m, Goodman equation). Tried TNO c01116,
+  core.ac.uk 162673213 and 18600685, TU Delft Bortolotti thesis (its Chapter 9 is beyond the text limit), scribd mscThesis-Neelabh (landing
+  page only), tore.tuhh.de (metadata only), mechanics-industry mi120032 (two fetches, answer dropped by the tool; content unknown).'
+- 'DNV-ST-0376 and DNVGL-ST-C501: not fetched.'
+- 'Modified CV formula: ncamp-rp-2015-019 Eq. 14, p. 12 was reported as garbled. The apparent reading (0.06 below 4 %, CV/2 + 0.04 from
+  4 % to 8 %, CV above) agrees with the task text and is continuous at both thresholds, but is not entered as an extract.'
+- 'B-basis from 30 specimens in 5 batches: not found. Sources read give 55 from 5 (robust) and 18 from 3 (reduced). MIL-HDBK-17-1F itself
+  not fetched, and no verbatim A/B-basis definition was found.'
+- 'Matrix-dominated fatigue: nasa-cr-166407 Eq. 7 (p. 7) appears to hold slopes per decade, but the text is garbled and is not entered.
+  No interlaminar shear, +-45 or transverse S-N numbers obtained.'
