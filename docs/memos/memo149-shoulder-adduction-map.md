@@ -1,6 +1,6 @@
 # Memo 149: how shoulder adduction is treated
 
-STATE: base d6c55d4fbdd6 | brief architecture sha256:1b95d98f2eda, ariadne sha256:97e5b717332b | snapshot sha256:08f442c49af1 | tests 4809/4889 | dirty no
+STATE: base 15331184e5b9 | brief architecture sha256:1b95d98f2eda, ariadne sha256:97e5b717332b | snapshot sha256:08f442c49af1 | tests 4838/4926 | dirty no
 
 ## Decision summary
 
