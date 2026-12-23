@@ -62,7 +62,7 @@ def main():
                 print("ok " if r["ok"] else "BAD", r["name"], {k: v for k, v in r.items() if k not in ("name", "native", "ok")}, flush=True)
         (out / f"{tag}_fusion_result.json").write_text(json.dumps(rows, indent=1) + "\n", encoding="utf-8")
     if a.body:
-        look = [dict(name=k, path=v, rgb=SKIN_RGB if k == "body skin" else BONE_RGB, opacity=0.35 if k == "body skin" else 0.6) for k, v in meshes.items()]
+        look = [dict(name=k, path=v, rgb=SKIN_RGB if k == "body skin" else BONE_RGB, opacity=0.12 if k == "body skin" else 0.35) for k, v in meshes.items()]
         print(json.dumps(call("add_meshes", meshes=look), indent=1))
     end = call("finish", ranges=plan["ranges_deg"])
     print(end)
