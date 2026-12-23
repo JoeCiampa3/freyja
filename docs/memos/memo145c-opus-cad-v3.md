@@ -59,7 +59,8 @@ What would change the conclusion: a different side cable arrangement (one cable,
 - The side ears took the cables' places from memo 144's L4/5 row only; the tubes aim at its L3/4 and L5/S1 rows.
 - **L4 and L5 run into the fitted bones above and below** (surface samples, depth to the nearest bone surface). L4's frame plate, tail, back cable bushes and one
   M4 screw reach 2 to 4 mm into L3's spinous process; the Fusion check gave up to 7 mm by its own measure. L5's frame plate, two M3 screws and a side cable reach up to 4 mm
-  into the top of the sacrum. These are bones, not Freyja's L3 and pelvis parts, so it is a space claim, not a clash. The overlap runs through the
+  into the top of the sacrum. These are bones, not Freyja's L3 and pelvis parts, so it is a space claim, not a clash.
+  (The Fusion check also listed a forward strap nut against the sacrum; the offline samples have it 3.5 mm clear.) The overlap runs through the
   plate's whole 10 mm, so a thinner plate alone does not clear it; the outline has to change, or the neighbours do.
 
 ## Built in Fusion (2026-12-23)
