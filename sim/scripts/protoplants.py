@@ -28,7 +28,7 @@ OVER, UNDER = 1.2, 0.8
 
 def _foot(n, y, fz):
     return {"fz": np.asarray(fz, dtype=float).copy(), "cop_sole": np.tile([0.03, 0.0], (n, 1)), "sole_rect": np.array(SOLE),
-            "corner_z": np.zeros((n, 4)), "centre_xy": np.tile([0.03, y], (n, 1)), "slip_vel_xy": np.zeros((n, 2)),
+            "corner_z": np.zeros((n, 4)), "low_z": np.zeros(n), "centre_xy": np.tile([0.03, y], (n, 1)), "slip_vel_xy": np.zeros((n, 2)),
             "yaw": np.zeros(n), "roll": np.zeros(n)}
 
 
@@ -74,6 +74,7 @@ def clean_walk(speed=0.5, step_s=0.75, double_support=0.3, stand_s=1.0, steps=24
         f["cop_sole"][f["fz"] == 0] = np.nan
         air = f["fz"] == 0
         f["corner_z"][air] = 0.03
+        f["low_z"][air] = 0.03
         # each stance is planted one stride further on
         f["centre_xy"][:, 0] = 0.03 + speed * 2 * step_s * np.floor((walking + (step_s if side == "left" else 0.0)) / (2 * step_s))
         tr["feet"][side] = f

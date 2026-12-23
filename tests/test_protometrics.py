@@ -331,3 +331,72 @@ def test_final_heading_and_drift_are_changes_from_the_start():
     assert pm.final_heading(tr, 10)["value"] == pytest.approx(0.0) and pm.lateral_deviation(tr, 0.2)["value"] == pytest.approx(0.0)
     tr["pelvis_yaw"][-1] = math.radians(40.0 + 180.0 + 4.0)
     assert pm.final_heading(tr, 10, target_deg=180.0)["value"] == pytest.approx(4.0)
+
+
+def _fine_walk(step_s=0.00025):
+    """clean_walk sampled at the simulator's own step (its feet only), so that a gap can be shorter than 2 ms."""
+    tr = pp.clean_walk()
+    k = int(round(pp.DT / step_s))
+    n = len(tr["t"]) * k
+    tr["t"] = np.arange(n) * step_s
+    for f in tr["feet"].values():
+        for key, v in f.items():
+            if key != "sole_rect":
+                f[key] = np.repeat(v, k, axis=0)
+    return tr
+
+
+def test_a_foot_is_off_the_floor_only_after_2_ms_or_a_tenth_of_a_millimetre():
+    """Memo 129j (Joe's decision of 2026-12-23: "ignore gaps under 2 ms", one step of the 500 Hz controller). Walking at 1.4 m/s
+    the simulator lost the pressed toe's contact for exactly one of its own steps (0.25 ms; 0.125 at half the step) in every stride,
+    the toe's lowest edge at most 0.025 mm up. The height limit is what a foot leaving at 0.05 m/s has reached in those 2 ms."""
+    assert pm.CONTACT_BLINK_S == 0.002 and pm.CONTACT_BLINK_LIFT_M == 0.0001
+    tr = _fine_walk()
+    f = tr["feet"]["left"]
+    eps = [e for e in pm.contact_episodes(f["fz"], pm.contact_n(tr)) if not (e[2] or e[3])]
+    b = eps[1][1] - 60                                # 15 ms before the end of a stance
+    keep, low = f["fz"].copy(), f["low_z"].copy()
+    clean = (len(pm.touchdowns(tr)), len(pm.foot_contacts(tr, "left")))
+    assert pm.scuff(tr, 0.1)["ok"] and pm.scuff(tr, 0.1)["detail"] in pm.SIDES
+
+    def judged(steps, lift_m):
+        f["fz"][:], f["low_z"][:] = keep, low
+        f["fz"][b:b + steps] = 0.0
+        f["low_z"][b:b + steps] = lift_m
+        s = pm.scuff(tr, 0.1)
+        return s, (len(pm.touchdowns(tr)), len(pm.foot_contacts(tr, "left")))
+
+    s, n = judged(1, 0.000025)
+    assert s["ok"] and n == clean and "1 gap under 2 ms ignored" in s["detail"] and "without that 1 contact under 0.1 s" in s["detail"]
+    s, n = judged(7, 0.0001)                          # 1.75 ms, at the height limit
+    assert s["ok"] and n == clean
+    for steps, lift in ((8, 0.0), (1, 0.00011), (40, 0.0)):       # 2 ms; one step but higher; long and never lifted
+        s, n = judged(steps, lift)
+        assert not s["ok"] and n[1] == clean[1] + 1, (steps, lift)
+    del f["low_z"]                                    # a trace that does not know the foot's height is judged strictly
+    f["fz"][:] = keep
+    f["fz"][b] = 0.0
+    assert not pm.scuff(tr, 0.1)["ok"]
+
+
+def test_flight_ignores_the_same_blink_and_nothing_longer_or_higher():
+    tr = _fine_walk()
+    r, l = tr["feet"]["right"], tr["feet"]["left"]
+    k = int(np.argmax((l["fz"] == 0) & (tr["t"] > 5.0))) + 400     # the right foot stands alone
+    assert r["fz"][k - 5:k + 40].min() > 0.9 * tr["weight_n"] and l["fz"][k - 5:k + 40].max() == 0.0
+    keep = r["fz"].copy()
+
+    def judged(steps, force, lift_m):
+        r["fz"][:] = keep
+        r["low_z"][:] = 0.0
+        r["fz"][k:k + steps] = force * tr["weight_n"]
+        r["low_z"][k:k + steps] = lift_m
+        return pm.flight(tr, 0.2)
+
+    assert pm.flight(tr, 0.2)["ok"] and pm.flight(tr, 0.2)["detail"] == ""
+    f = judged(7, 0.1, -0.0005)
+    assert f["ok"] and f["value"] == 0 and "7 steps in 1 gap under 2 ms ignored" in f["detail"]
+    f = judged(8, 0.1, 0.0)
+    assert not f["ok"] and f["value"] == 8
+    f = judged(2, 0.0, 0.0002)
+    assert not f["ok"] and f["value"] == 2

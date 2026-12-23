@@ -20,8 +20,20 @@ import simrun  # noqa: E402
 
 GATES = proto.load_gates()
 OPTIONS = proto.load_options()
-WALK = proto.load_scenario("walk-0p5")
-P = WALK["params"]
+SHIPPED = proto.load_scenario("walk-0p5")
+
+# M4 (memo 129j) added parts to the walk and changed six of its values. The tests of one part at a time keep the parameter set of
+# gate M3, on which they were written: every M4 part off (absent) and those six as they were. test_proto_walk_fast.py tests M4's parts
+# and holds this list to the scenario file; the short walk at the end of this file runs the parameters as they are shipped
+M4_CHANGED = {"walk_pushoff_from": 3, "walk_swing_knee_release_from": 0.35, "walk_swing_knee_release_share": 0.45, "walk_unload_s": 0.03,
+              "walk_shift_min_s": 0.05, "walk_swing_fold_s": 0.4}
+M4_ADDED = ("walk_command_lag_s", "walk_slow_lag_s", "walk_reach_m", "walk_width_min_m", "walk_touchdown_from_swing", "walk_force_lean_w",
+            "walk_miss_gain", "walk_miss_max_m", "walk_miss_start_m", "walk_side_gain", "walk_side_max_m", "walk_line_gain", "walk_late_gain",
+            "walk_boost_gain", "walk_boost_aim", "walk_boost_aim_fast", "walk_boost_max", "walk_boost_max_fast", "walk_carry_gain_per_s",
+            "walk_roll_from", "walk_roll_to", "walk_roll_min_mps", "walk_roll_full_mps", "walk_roll_ramp_s", "walk_tip_share_fast",
+            "walk_tip_holds_roll", "walk_swing_clear_m", "walk_knee_extend_share", "walk_knee_horizon_s", "walk_overrides")
+P = {**{k: v for k, v in SHIPPED["params"].items() if k not in M4_ADDED}, **M4_CHANGED}
+WALK = {**SHIPPED, "params": P}
 G = 9.81
 
 
@@ -104,7 +116,7 @@ class _FakeStepper:
     """The few Stepper attributes Walker._plan and Walker.landing read, mid-swing."""
 
     def __init__(self, swing, rem):
-        self.state, self.swing, self.rem, self.t_phase = "swing", swing, rem, 0.0
+        self.state, self.swing, self.rem, self.t_phase, self.t_lift = "swing", swing, rem, 0.0, 0.0
 
     def stance(self):
         return "left" if self.swing == "right" else "right"
@@ -158,15 +170,15 @@ def test_the_touchdown_landing_of_a_capture_point_on_plan_is_the_planned_footste
         assert np.allclose(spot, nxt, atol=1e-3), law
 
 
-def test_the_walk_lands_by_the_along_law_and_the_three_scenarios_agree():
+def test_the_walk_lands_by_the_along_law_and_every_scenario_agrees():
     # M3 pass 2: the touchdown law walked 0.417 to 0.422 m/s at the frozen timestep but fell at half of it (seed 1).
     # M3 pass 3: it fell sideways (its sideways solve moves the foot 1 / 0.3 of the capture point's error); "along" solves along
     # the heading only
     assert P["walk_landing"] == "along"
-    for scn in ("stand", "step"):
+    for scn in ("stand", "step", "walk-1p4"):
         q = proto.load_scenario(scn)["params"]
         for k in ("walk_landing", "walk_w_com_xy", "walk_swing_fold_s", "walk_unload_s", "walk_trail_cop_share"):
-            assert q[k] == P[k], (scn, k)
+            assert q[k] == SHIPPED["params"][k], (scn, k)
 
 
 def test_the_other_landing_laws_stay_selectable():
@@ -964,10 +976,11 @@ def test_a_pushing_off_legs_knee_may_not_straighten_past_the_landing_knee_before
     assert dn[k][0] == pytest.approx(min(want, float(P["joint_limit_acc_max"])), abs=1e-9) and dn[k][0] > dn0[k][0]
 
 
-def test_the_push_offs_parameters_are_the_same_in_the_three_scenarios():
+def test_the_push_offs_parameters_are_the_same_in_every_scenario():
+    P = SHIPPED["params"]
     keys = [k for k in P if k.startswith(("walk_pushoff", "walk_tip", "walk_handover", "walk_swing_knee", "walk_swing_horizontal"))]
-    assert len(keys) == 12 and "walk_preswing" not in P
-    for scn in ("stand", "step"):
+    assert len(keys) == 14 and "walk_preswing" not in P
+    for scn in ("stand", "step", "walk-1p4"):
         q = proto.load_scenario(scn)["params"]
         assert {k: q[k] for k in keys} == {k: P[k] for k in keys}, scn
 
@@ -976,9 +989,10 @@ def test_the_push_offs_parameters_are_the_same_in_the_three_scenarios():
 def test_a_short_walk_starts_walks_stops_and_stands_without_a_fall():
     # M3 pass 3: the stop window was 1.0 s. A stop is the step under way and one closing step, at most two of the plan's steps
     # (2 x 0.76 s); with the plan's timing executed (steps 0.79 s, before 0.67 s) this walk hands back 1.006 s after the command
-    # reaches zero, 6 ms past the old window. The window is two planned steps and a margin; the gate's own is 3 s.
+    # reaches zero, 6 ms past the old window. The window is two planned steps and a margin; the gate's own is 3 s. M4: she walks
+    # walk_command_lag_s (1 s) behind the command, so the window is the gate's own.
     case = {"id": "walk-short", "milestone": "walk-0p5", "kind": "walk", "held_out": False, "band_mps": [0.0, 1.0],
-            "command": {"stand_s": 1.0, "accel_mps2": 0.25, "speed_mps": 0.5, "distance_m": 1.5, "stop_stand_s": 2.0}}
+            "command": {"stand_s": 1.0, "accel_mps2": 0.25, "speed_mps": 0.5, "distance_m": 1.5, "stop_stand_s": 3.0}}
     mod = wbc()
     act, landed, was = mod.act, [], [None]
 
@@ -994,7 +1008,7 @@ def test_a_short_walk_starts_walks_stops_and_stands_without_a_fall():
 
     mod.act = watch
     try:
-        r = proto.run_case(case, 0, WALK, gates=GATES, options=OPTIONS, controller=mod)
+        r = proto.run_case(case, 0, SHIPPED, gates=GATES, options=OPTIONS, controller=mod)
     finally:
         mod.act = act
     assert r["outcome"] == "completed", r["outcome"]
@@ -1005,7 +1019,9 @@ def test_a_short_walk_starts_walks_stops_and_stands_without_a_fall():
     # M3 session 2 (2026-12-22): the QP has a solution at every control step. Until then it had none for the last 20 to 30 ms of
     # every walking step's double support (398 of 14,285 solves of the published walk, seed 0): the unloading foot's planned load
     # was led to zero while its bent toe's spring still pressed the floor, and the controller held the last solution
-    assert mod.controller().stats()["qp_failures"] == 0
+    # (M4: but for the one step in which a leaving toe's tip is let go, wbc.Controller._solve, at most once in a walking step)
+    stats = mod.controller().stats()
+    assert stats["qp_failures"] == 0 and stats["qp_tip_held"] <= walker.steps_taken, stats
     # and a push-off step lands on a bent knee, in the 5 to 15 deg Joe asked for (the first three landed at -0.1, -1.2 and -1.6 deg,
     # the knee's stop); the stop's short steps land on more bend, 12 to 17 deg before and after
     assert len(landed) >= 3 and all(5.0 <= k <= 15.0 for k in landed[:3]) and min(landed) >= 5.0, landed
@@ -1033,6 +1049,12 @@ def test_a_step_without_a_solution_is_solved_again_with_a_rolling_foots_toe_set_
     seen.clear()
     c.toe = {"right": False, "left": False}
     assert not c._solve(None, [], rows)["ok"] and len(seen) == 1 and c.stats()["qp_failures"] == 1
+    # M4: the step before a leaving toe's tip is let go keeps the last solution; a second one in a row is a failure
+    c.toe_state = {"right": "tip", "left": "locked"}
+    for held, failed in ((1, 1), (1, 2), (2, 2)):
+        seen.clear()
+        assert not c._solve(None, [], rows)["ok"] and len(seen) == 1
+        assert c.stats()["qp_tip_held"] == held and c.stats()["qp_failures"] == failed
 
 
 def test_the_unloading_foots_falling_load_leaves_its_bent_toe_what_the_spring_presses():
