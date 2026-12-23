@@ -1,4 +1,4 @@
-STATE: base 266925be37ce | brief architecture sha256:1b95d98f2eda, ariadne sha256:97e5b717332b | snapshot sha256:08f442c49af1 | tests not finished (see Resume) | dirty yes (this memo)
+STATE: base 8693b3d5fb8e | brief architecture sha256:1b95d98f2eda, ariadne sha256:97e5b717332b | snapshot sha256:08f442c49af1 | tests 4863/4951 | dirty yes (this memo)
 
 # Memo 154: the model's shoulder joint is about 42 mm too far forward in her body; the mesh's is about right
 
@@ -127,8 +127,6 @@ Sources: collarbone angle, upright CT, [PMC7491173](https://pmc.ncbi.nlm.nih.gov
 [PMC5405352](https://pmc.ncbi.nlm.nih.gov/articles/PMC5405352); humeral head, [PMC4064510](https://pmc.ncbi.nlm.nih.gov/articles/PMC4064510);
 [Amabile 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC4894247).
 
-## Resume (saved early, 2026-12-23, usage pause at Joe's request)
-
-The work and this memo are complete. Left: finish `fy test` (`FY_SHARE_DIR=/mnt/project-files/fy-records`; a requirements change voided the shared
-records, so 209 files run fresh), run `fy state`, put its line at the top here, remove this section, open the pull request. So far 12 files
-finished; the one failure is `tests/test_workbench.py`, 2 tests, not yet looked at.
+Tests: the full cloud run gave 3916 passed, 2 failed, 67 skipped, 4 xfailed in 211 files, with 969 tests reused in 49 files (4353 s, 2 workers).
+The 2 failures are `tests/test_workbench.py::test_t2_the_top_bar_has_room_for_the_panes` at widths 1100 and 1280, already known to fail in the
+cloud only; this branch touches no app code.
