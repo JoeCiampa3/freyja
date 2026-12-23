@@ -2,7 +2,7 @@
   "schema": "agent-status/1",
   "goal": "dg-014-shoulder-adduction-map",
   "title": "A map for how shoulder adduction is treated, from the joint to the sheet, the model and the tools",
-  "phase": "p2-execute",
+  "phase": "p3-review",
   "placement": "cloud",
   "models": {
     "daedalus": "fable",
@@ -13,44 +13,70 @@
       "id": "A1",
       "title": "Two-part map: the body in the way (computed) and the joint's own end (sourced)",
       "idea": "Per flexion angle, first contact of the arm's skin with the rest of the body from the envelope cache, capped by the sourced horizontal adduction; the limit is the smaller.",
-      "state": "running",
-      "why": "",
+      "state": "promising",
+      "why": "Free line and hard line over the whole flexion range, converged at 2 mm, 25-row table within 0.79 and 1.37 degrees (claims C3 to C11).",
       "athena": null,
       "links": [
-        "experiments/dg-014-shoulder-adduction-map/proposal.md"
+        "experiments/dg-014-shoulder-adduction-map/package/claims.md"
       ]
     },
     {
       "id": "A2",
       "title": "The joint's own limit from a published three-dimensional range envelope",
       "idea": "Read the medial edge of a published humerothoracic envelope in the model's two angles and use it as the shape of A1's joint cap.",
-      "state": "running",
-      "why": "",
+      "state": "disproven",
+      "why": "No published envelope could be read from its own text; Klopcar 2007 limits allow 10 degrees at fe 90 against 47 measured (C2).",
       "athena": null,
       "links": [
-        "experiments/dg-014-shoulder-adduction-map/proposal.md"
+        "experiments/dg-014-shoulder-adduction-map/package/sources.md"
       ]
     },
     {
       "id": "A3",
       "title": "One box value and nothing else",
       "idea": "Horizontal adduction at 90 degrees of flexion as the sheet value, no map; the baseline for the treatment options.",
-      "state": "approved",
-      "why": "",
+      "state": "disproven",
+      "why": "Box alone: rom_sweep's adduction leg would put the arm 96.9 mm inside the body (C16).",
       "athena": null,
       "links": [
-        "experiments/dg-014-shoulder-adduction-map/proposal.md"
+        "experiments/dg-014-shoulder-adduction-map/package/claims.md"
       ]
     }
   ],
-  "findings": [],
+  "findings": [
+    {
+      "text": "Sheet value 47.1 degrees: women's horizontal flexion 137.1 (SD 9.2, n 36) less 90, Moromizato 2016 Table 1.",
+      "verdict": null,
+      "links": [
+        "experiments/dg-014-shoulder-adduction-map/package/claims.md"
+      ]
+    },
+    {
+      "text": "With hard skin the arm first touches the chest at 0 degrees hanging, 13.6 at 90 of flexion, 28.1 at 135; daily cross-body tasks need 10 to 25 mm of give.",
+      "verdict": null,
+      "links": [
+        "experiments/dg-014-shoulder-adduction-map/package/figures/adduction_map.png"
+      ]
+    },
+    {
+      "text": "At the zero pose the mesh hand's thumb is 23.7 mm inside the thigh.",
+      "verdict": null,
+      "links": [
+        "experiments/dg-014-shoulder-adduction-map/package/claims.md"
+      ]
+    }
+  ],
   "questions": [],
   "rounds": 0,
   "clock": {
     "p1-explore": {
       "minutes": 35,
       "turns": 22
+    },
+    "p2-execute": {
+      "minutes": 75,
+      "turns": 40
     }
   },
-  "updated_commit": "7684ad0327f0"
+  "updated_commit": "bf103b4fd882"
 }

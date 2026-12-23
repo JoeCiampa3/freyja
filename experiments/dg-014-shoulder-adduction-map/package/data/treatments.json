@@ -1,0 +1,279 @@
+{
+ "T3b_fixed_tendons": {
+  "cut_through_hanging_arm_to_front_maximum_slope": 0.204,
+  "free_at_back_end_deg": 13.6,
+  "free_at_hanging_arm_deg": 0.02,
+  "free_maximum_at_fe_deg": 137.5,
+  "free_maximum_deg": 28.1,
+  "reading": "a cut steep enough to follow the front of the map forbids aa = 0 at 20 degrees of extension, which the arm swing uses; a flat cut is today's box",
+  "that_cut_at_fe_minus_20_deg": -4.1
+ },
+ "generated_by": "experiments/dg-014-shoulder-adduction-map/package/scripts/treatments.py",
+ "hold_s": 1.5,
+ "map": "experiments/dg-014-shoulder-adduction-map/package/data/adduction_map.json",
+ "schema": "dg-014-treatments/1",
+ "timing_note": "microseconds per step are wall clock on the machine that ran this and are not reproducible to the digit; the ratio is the result",
+ "torque_nm": 5.0,
+ "variants": {
+  "T0_box_today": {
+   "hold": [
+    {
+     "fe_deg": -40.0,
+     "free_line_deg": 8.67,
+     "past_free_line_deg": -8.62,
+     "rest_aa_deg": 0.04
+    },
+    {
+     "fe_deg": -20.0,
+     "free_line_deg": 3.2,
+     "past_free_line_deg": -3.16,
+     "rest_aa_deg": 0.04
+    },
+    {
+     "fe_deg": 0.0,
+     "free_line_deg": 0.23,
+     "past_free_line_deg": -0.19,
+     "rest_aa_deg": 0.04
+    },
+    {
+     "fe_deg": 20.0,
+     "free_line_deg": -1.4,
+     "past_free_line_deg": 1.44,
+     "rest_aa_deg": 0.04
+    },
+    {
+     "fe_deg": 45.0,
+     "free_line_deg": 1.6,
+     "past_free_line_deg": -1.56,
+     "rest_aa_deg": 0.04
+    },
+    {
+     "fe_deg": 60.0,
+     "free_line_deg": 3.55,
+     "past_free_line_deg": -3.51,
+     "rest_aa_deg": 0.04
+    },
+    {
+     "fe_deg": 90.0,
+     "free_line_deg": 13.91,
+     "past_free_line_deg": -13.86,
+     "rest_aa_deg": 0.04
+    },
+    {
+     "fe_deg": 120.0,
+     "free_line_deg": 26.13,
+     "past_free_line_deg": -26.09,
+     "rest_aa_deg": 0.04
+    },
+    {
+     "fe_deg": 150.0,
+     "free_line_deg": 24.4,
+     "past_free_line_deg": -24.36,
+     "rest_aa_deg": 0.04
+    }
+   ],
+   "largest_past_free_line_deg": 1.44,
+   "microseconds_per_step": 22.9,
+   "step_time_ratio_to_T0": 1.0,
+   "sweep_120_to_minus_40": {
+    "largest_past_free_line_deg": 1.54,
+    "mean_past_free_line_deg": -4.03
+   }
+  },
+  "T1_box_joint_end": {
+   "hold": [
+    {
+     "fe_deg": -40.0,
+     "free_line_deg": 8.67,
+     "past_free_line_deg": 38.48,
+     "rest_aa_deg": 47.14
+    },
+    {
+     "fe_deg": -20.0,
+     "free_line_deg": 3.2,
+     "past_free_line_deg": 43.94,
+     "rest_aa_deg": 47.14
+    },
+    {
+     "fe_deg": 0.0,
+     "free_line_deg": 0.23,
+     "past_free_line_deg": 46.91,
+     "rest_aa_deg": 47.14
+    },
+    {
+     "fe_deg": 20.0,
+     "free_line_deg": -1.4,
+     "past_free_line_deg": 48.54,
+     "rest_aa_deg": 47.14
+    },
+    {
+     "fe_deg": 45.0,
+     "free_line_deg": 1.6,
+     "past_free_line_deg": 45.54,
+     "rest_aa_deg": 47.14
+    },
+    {
+     "fe_deg": 60.0,
+     "free_line_deg": 3.55,
+     "past_free_line_deg": 43.59,
+     "rest_aa_deg": 47.14
+    },
+    {
+     "fe_deg": 90.0,
+     "free_line_deg": 13.91,
+     "past_free_line_deg": 33.24,
+     "rest_aa_deg": 47.14
+    },
+    {
+     "fe_deg": 120.0,
+     "free_line_deg": 26.13,
+     "past_free_line_deg": 21.01,
+     "rest_aa_deg": 47.14
+    },
+    {
+     "fe_deg": 150.0,
+     "free_line_deg": 24.4,
+     "past_free_line_deg": 22.74,
+     "rest_aa_deg": 47.14
+    }
+   ],
+   "largest_past_free_line_deg": 48.54,
+   "microseconds_per_step": 20.6,
+   "step_time_ratio_to_T0": 0.9,
+   "sweep_120_to_minus_40": {
+    "largest_past_free_line_deg": 48.64,
+    "mean_past_free_line_deg": 43.07
+   }
+  },
+  "T3a_primitive_contact": {
+   "hold": [
+    {
+     "fe_deg": -40.0,
+     "free_line_deg": 8.67,
+     "past_free_line_deg": 35.99,
+     "rest_aa_deg": 44.65
+    },
+    {
+     "fe_deg": -20.0,
+     "free_line_deg": 3.2,
+     "past_free_line_deg": 26.26,
+     "rest_aa_deg": 29.46
+    },
+    {
+     "fe_deg": 0.0,
+     "free_line_deg": 0.23,
+     "past_free_line_deg": 4.19,
+     "rest_aa_deg": 4.42
+    },
+    {
+     "fe_deg": 20.0,
+     "free_line_deg": -1.4,
+     "past_free_line_deg": 38.63,
+     "rest_aa_deg": 37.23
+    },
+    {
+     "fe_deg": 45.0,
+     "free_line_deg": 1.6,
+     "past_free_line_deg": 45.54,
+     "rest_aa_deg": 47.14
+    },
+    {
+     "fe_deg": 60.0,
+     "free_line_deg": 3.55,
+     "past_free_line_deg": 43.59,
+     "rest_aa_deg": 47.14
+    },
+    {
+     "fe_deg": 90.0,
+     "free_line_deg": 13.91,
+     "past_free_line_deg": 33.24,
+     "rest_aa_deg": 47.14
+    },
+    {
+     "fe_deg": 120.0,
+     "free_line_deg": 26.13,
+     "past_free_line_deg": 21.01,
+     "rest_aa_deg": 47.14
+    },
+    {
+     "fe_deg": 150.0,
+     "free_line_deg": 24.4,
+     "past_free_line_deg": 22.74,
+     "rest_aa_deg": 47.14
+    }
+   ],
+   "largest_past_free_line_deg": 45.54,
+   "microseconds_per_step": 24.9,
+   "step_time_ratio_to_T0": 1.09,
+   "sweep_120_to_minus_40": {
+    "largest_past_free_line_deg": 47.51,
+    "mean_past_free_line_deg": 34.43
+   }
+  },
+  "T3c_stop_from_table": {
+   "hold": [
+    {
+     "fe_deg": -40.0,
+     "free_line_deg": 8.67,
+     "past_free_line_deg": 0.04,
+     "rest_aa_deg": 8.71
+    },
+    {
+     "fe_deg": -20.0,
+     "free_line_deg": 3.2,
+     "past_free_line_deg": 0.04,
+     "rest_aa_deg": 3.24
+    },
+    {
+     "fe_deg": 0.0,
+     "free_line_deg": 0.23,
+     "past_free_line_deg": 0.04,
+     "rest_aa_deg": 0.28
+    },
+    {
+     "fe_deg": 20.0,
+     "free_line_deg": -1.4,
+     "past_free_line_deg": 0.04,
+     "rest_aa_deg": -1.36
+    },
+    {
+     "fe_deg": 45.0,
+     "free_line_deg": 1.6,
+     "past_free_line_deg": 0.04,
+     "rest_aa_deg": 1.64
+    },
+    {
+     "fe_deg": 60.0,
+     "free_line_deg": 3.55,
+     "past_free_line_deg": 0.04,
+     "rest_aa_deg": 3.59
+    },
+    {
+     "fe_deg": 90.0,
+     "free_line_deg": 13.91,
+     "past_free_line_deg": 0.04,
+     "rest_aa_deg": 13.95
+    },
+    {
+     "fe_deg": 120.0,
+     "free_line_deg": 26.13,
+     "past_free_line_deg": 0.04,
+     "rest_aa_deg": 26.18
+    },
+    {
+     "fe_deg": 150.0,
+     "free_line_deg": 24.4,
+     "past_free_line_deg": 0.04,
+     "rest_aa_deg": 24.44
+    }
+   ],
+   "largest_past_free_line_deg": 0.04,
+   "microseconds_per_step": 24.8,
+   "step_time_ratio_to_T0": 1.08,
+   "sweep_120_to_minus_40": {
+    "largest_past_free_line_deg": 0.41,
+    "mean_past_free_line_deg": 0.14
+   }
+  }
+ }
+}

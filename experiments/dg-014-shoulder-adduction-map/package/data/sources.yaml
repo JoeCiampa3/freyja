@@ -1,0 +1,631 @@
+quote_note: Pages were read through a fetch tool that extracts text with a small model. verbatim holds what it returned
+  as a quote or table row; table rows are reassembled from its extraction. fetch_report holds paraphrase. verbatim
+  null = no quote obtained. Spot-check any value on the original page before it enters the sheet.
+sources:
+- id: moromizato_2016
+  citation: 'Moromizato K, Kimura R, Fukase H, Yamaguchi K, Ishida H. 2016. Whole-body patterns of the range of
+    joint motion in young adults: masculine type and feminine type. J Physiol Anthropol 35:23.'
+  doi_or_url: 10.1186/s40101-016-0112-8
+  read: paper_full_text
+  route:
+  - https://pmc.ncbi.nlm.nih.gov/articles/PMC5045662
+  - https://link.springer.com/content/pdf/10.1186/s40101-016-0112-8.pdf
+  values:
+  - quantity: shoulder flexion
+    value: 178.4
+    sd: 3.2
+    n: 36
+    unit: deg
+    sex: female
+    age: 20-29
+    active_or_passive: passive
+    start_position: not stated in the paper
+    verbatim: Shoulder flexion 176.4 5.6 178.4 3.2 174.7 6.5
+  - quantity: shoulder extension
+    value: 67.6
+    sd: 7.1
+    n: 36
+    unit: deg
+    sex: female
+    age: 20-29
+    active_or_passive: passive
+    start_position: not stated in the paper
+    verbatim: Shoulder extension 66.5 6.2 67.6 7.1 65.7 5.4
+  - quantity: shoulder abduction
+    value: 179.6
+    sd: 0.9
+    n: 36
+    unit: deg
+    sex: female
+    age: 20-29
+    active_or_passive: passive
+    start_position: not stated in the paper
+    verbatim: Shoulder abduction 179.7 1.0 179.6 0.9 179.8 1.2
+  - quantity: shoulder external rotation
+    value: 94.5
+    sd: 8.2
+    n: 36
+    unit: deg
+    sex: female
+    age: 20-29
+    active_or_passive: passive
+    start_position: not stated in the paper
+    verbatim: Shoulder external rotation 92.9 9.3 94.5 8.2 91.5 10.1
+  - quantity: shoulder internal rotation
+    value: 67.4
+    sd: 9.2
+    n: 36
+    unit: deg
+    sex: female
+    age: 20-29
+    active_or_passive: passive
+    start_position: not stated in the paper
+    verbatim: Shoulder internal rotation 62.5 11.0 67.4 9.2 58.4 10.9
+  - quantity: shoulder horizontal flexion
+    value: 137.1
+    sd: 9.2
+    n: 36
+    unit: deg
+    sex: female
+    age: 20-29
+    active_or_passive: passive
+    start_position: not stated in the paper
+    verbatim: Shoulder horizontal flexion 133.6 9.4 137.1 9.2 130.7 8.6
+  - quantity: shoulder horizontal extension
+    value: 58.3
+    sd: 8.5
+    n: 36
+    unit: deg
+    sex: female
+    age: 20-29
+    active_or_passive: passive
+    start_position: not stated in the paper
+    verbatim: Shoulder horizontal extension 56.1 8.6 58.3 8.5 54.3 8.3
+  - quantity: shoulder horizontal flexion
+    value: 130.7
+    sd: 8.6
+    n: 42
+    unit: deg
+    sex: male
+    age: 20-29
+    active_or_passive: passive
+    start_position: not stated in the paper
+    verbatim: Shoulder horizontal flexion 133.6 9.4 137.1 9.2 130.7 8.6
+  convention: 'Table 1 columns: All mean, SD, Female mean, SD, Male mean, SD; ''The average of dominant and non-dominant
+    is shown.'' There is no shoulder adduction row. The Methods give no start position or reference axis and name
+    no standard; the Introduction cites the AAOS method. Subtracting 90 (female 47.1, male 40.7) therefore ASSUMES
+    zero = arm abducted 90 deg in the frontal plane, as in the JARM standard. The two check rows match the repo
+    (ER 94.5/8.2, IR 67.4/9.2).'
+- id: boone_azen_1979
+  citation: Boone DC, Azen SP. 1979. Normal range of motion of joints in male subjects. J Bone Joint Surg Am 61(5):756-759.
+  doi_or_url: 10.2106/00004623-197961050-00017
+  read: not_found
+  route:
+  - https://musculoskeletalkey.com/shoulder-range-of-motion/
+  values: []
+  convention: 'No table row was read, in the paper or in a secondary source. The only thing read is a secondary
+    description of the cohort: 109 healthy males, 53 under age 19 and 56 over 19. The age group of the sheet''s
+    182.7, 57.3, 99.6 and 67.1 is neither confirmed nor refuted.'
+- id: jarm_joa_standard
+  citation: Japanese Association of Rehabilitation Medicine, Japanese Orthopaedic Association, Japanese Society
+    for Surgery of the Foot. Joint range of motion display and measurement method (April 2022 revision).
+  doi_or_url: https://www.jarm.or.jp/member/document/kadou/03.pdf
+  read: paper_full_text
+  route:
+  - https://www.jarm.or.jp/member/document/kadou/02.pdf
+  - https://www.jarm.or.jp/member/document/kadou/03.pdf
+  values:
+  - quantity: horizontal flexion (reference)
+    value: 135
+    sd: null
+    n: null
+    unit: deg
+    sex: null
+    age: null
+    active_or_passive: null
+    start_position: shoulder abducted 90 deg
+    verbatim: 肩関節水平屈曲・伸展については肩関節外転90°の肢位
+    fetch_report: Quote is the start-position rule in 02.pdf; 0-135 is from 03.pdf, whose table text extracts scrambled.
+  - quantity: horizontal extension (reference)
+    value: 30
+    sd: null
+    n: null
+    unit: deg
+    sex: null
+    age: null
+    active_or_passive: null
+    start_position: shoulder abducted 90 deg
+    verbatim: null
+    fetch_report: 0-30 in 03.pdf; same caveat
+  convention: Zero = 90 deg abduction, so 135 minus 90 = 45 deg past the sagittal plane. Row assignment cross-checked
+    in jarm_table_reprints. The 1995 edition itself was not read. Reference values, not a population mean.
+- id: jarm_table_reprints
+  citation: Igaku-Shoin correction sheet 201403_04 and Shijonawate Gakuen University open resource OT01, both reproducing
+    the JOA/JARM table.
+  doi_or_url: https://www.igaku-shoin.co.jp/seigo/201403_04.pdf
+  read: secondary
+  route:
+  - https://www.igaku-shoin.co.jp/seigo/201403_04.pdf
+  - https://www.un.shijonawate-gakuen.ac.jp/feature/file/open-resource_ot01.pdf
+  values:
+  - quantity: horizontal flexion (reference)
+    value: 135
+    sd: null
+    n: null
+    unit: deg
+    sex: null
+    age: null
+    active_or_passive: null
+    start_position: shoulder abducted 90 deg
+    verbatim: 肩峰を通る矢状面への垂直線; 上腕骨; 肩 90°外転位で行う
+  - quantity: adduction, main table (reference)
+    value: 0
+    sd: null
+    n: null
+    unit: deg
+    sex: null
+    age: null
+    active_or_passive: null
+    start_position: arm at side
+    verbatim: 肩峰を通る床への垂直線; 上腕骨
+  - quantity: adduction, supplementary test (reference)
+    value: 75
+    sd: null
+    n: null
+    unit: deg
+    sex: null
+    age: null
+    active_or_passive: null
+    start_position: standing, shoulder flexed 20 or 45 deg
+    verbatim: 20°または 45°屈曲位で行う
+    fetch_report: 75 is from the Igaku-Shoin sheet, section VI (other tests); the quoted note is from the Shijonawate
+      sheet.
+  convention: 'Horizontal flexion: base axis = through the acromion, perpendicular to the sagittal plane; moving
+    axis = humerus. Adduction: base axis = vertical through the acromion. The 75 is an angle from vertical, NOT
+    past the sagittal plane at 90 deg elevation. See sources.md for its conversion.'
+- id: aaos_1965
+  citation: 'American Academy of Orthopaedic Surgeons. 1965. Joint Motion: Method of Measuring and Recording.'
+  doi_or_url: original not located online
+  read: secondary
+  route:
+  - https://www.collegesidekick.com/study-docs/6439076 (search-result title only)
+  - https://goniometer.io/shoulder-range-of-motion
+  - https://www.chirocredit.com/downloads/rehab/rehab163ch3.pdf
+  values:
+  - quantity: horizontal adduction
+    value: 135
+    sd: null
+    n: null
+    unit: deg
+    sex: null
+    age: null
+    active_or_passive: null
+    start_position: null
+    verbatim: Horizontal Abduction 0-45 Horizontal Adduction 0-135
+    fetch_report: Document title of an uploaded handout labelled AAOS ROM
+  - quantity: adduction
+    value: 40
+    sd: null
+    n: null
+    unit: deg
+    sex: null
+    age: null
+    active_or_passive: null
+    start_position: null
+    verbatim: null
+    fetch_report: goniometer.io attributes 40 to AAOS 1965
+  - quantity: adduction
+    value: 0
+    sd: null
+    n: null
+    unit: deg
+    sex: null
+    age: null
+    active_or_passive: null
+    start_position: null
+    verbatim: 'Adduction: 0'
+    fetch_report: chirocredit table, footnoted to AAOS
+  convention: No definition of the zero was read. Weak sources, and they disagree on plain adduction (0 against
+    40; Physiopedia lists 30). AMA Guides values were not found.
+- id: klopcar_2007
+  citation: Klopcar N, Tomsic M, Lenarcic J. 2007. A kinematic model of the shoulder complex to evaluate the arm-reachable
+    workspace. J Biomech 40:86-91.
+  doi_or_url: https://www.ece.uvic.ca/~bctill/papers/mocap/Klopcar_etal_2007.pdf
+  read: paper_full_text
+  route:
+  - https://www.ece.uvic.ca/~bctill/papers/mocap/Klopcar_etal_2007.pdf
+  values:
+  - quantity: flexion limits as a function of abduction (A.2)
+    value: '[jFmin + jA/3, jFmax - jA/6]'
+    sd: null
+    n: null
+    unit: deg
+    sex: null
+    age: null
+    active_or_passive: null
+    start_position: null
+    verbatim: jF = [jFmin + jA/3, jFmax − jA/6]
+  - quantity: abduction/adduction limits (A.1)
+    value: '[jAmin, jAmax], constant'
+    sd: null
+    n: null
+    unit: deg
+    sex: null
+    age: null
+    active_or_passive: null
+    start_position: null
+    verbatim: null
+    fetch_report: The paper calls them independent
+  - quantity: rotation limits (A.3)
+    value: '[jRmin + 7jA/9 - jF/9 + 2 jA jF/810, jRmax + 4jA/9 - 5jF/9 + 5 jA jF/810]'
+    sd: null
+    n: null
+    unit: deg
+    sex: null
+    age: null
+    active_or_passive: null
+    start_position: null
+    verbatim: null
+    fetch_report: Transcribed by the fetch tool, which doubted 810; the 2004 paper also extracts as 810. Check on
+      the PDF image.
+  - quantity: elevation angle (A.4)
+    value: arccos(cos jA cos jF)
+    sd: null
+    n: null
+    unit: deg
+    sex: null
+    age: null
+    active_or_passive: null
+    start_position: null
+    verbatim: j = arccos(cos jA cos jF)
+  convention: 'Model product RA RF RR: jF about x, jA about y, jR about z; zero = arm hanging. (A.2) and (A.3) are
+    attributed to Lenarcic and Umek 1994. Sign inferred from its Table 1: flexion and abduction positive, adduction
+    negative. NOT a map of adduction against flexion: the adduction limit is a constant, and it is flexion that
+    varies with abduction.'
+- id: klopcar_2004
+  citation: Klopcar N, Lenarcic J. 2004. A System for Evaluation of Human Upper Extremity. Informatica 28:315-321.
+  doi_or_url: https://dlib.si/stream/URN:NBN:SI:DOC-PXH2621S/5a8d581a-007d-41d3-bb99-61d998bf7ddf/TEXT
+  read: paper_full_text
+  route:
+  - https://dlib.si/stream/URN:NBN:SI:DOC-PXH2621S/5a8d581a-007d-41d3-bb99-61d998bf7ddf/TEXT
+  values:
+  - quantity: healthy right shoulder (WR0) abduction range
+    value: -10 to 170
+    sd: null
+    n: 1
+    unit: deg
+    sex: null
+    age: null
+    active_or_passive: null
+    start_position: null
+    verbatim: null
+    fetch_report: Its Table 1
+  - quantity: healthy right shoulder (WR0) flexion range
+    value: -60 to 170
+    sd: null
+    n: 1
+    unit: deg
+    sex: null
+    age: null
+    active_or_passive: null
+    start_position: null
+    verbatim: null
+    fetch_report: Its Table 1
+  convention: Same limits as klopcar_2007, credited to Lenarcic and Umek 1994. The fetch reports the product as
+    Rr Ra Rf (Eq. 12), a different written order from 2007; whether that is a row-vector convention was not resolved.
+    The -10 adduction is a frontal-plane value from the hanging arm.
+- id: lenarcic_umek_1994
+  citation: Lenarcic J, Umek A. 1994. Simple model of human arm reachable workspace. IEEE Trans Syst Man Cybern
+    24(8):1239-1246.
+  doi_or_url: bibliographic record only
+  read: not_found
+  route: []
+  values: []
+  convention: Known only through klopcar_2004 and klopcar_2007.
+- id: engin_chen_1986
+  citation: Engin AE, Chen SM. 1986. Statistical data base for the biomechanical properties of the human shoulder
+    complex-I. J Biomech Eng 108:215-221.
+  doi_or_url: https://asmedigitalcollection.asme.org/biomechanical/article-abstract/108/3/215/399181
+  read: not_found
+  route: []
+  values: []
+  convention: Publisher page failed and PubMed was rate-limited twice. No sinus values or coefficients read, here
+    or in a later paper. Wilhelms and Van Gelder (reach cones, UCSC report) use 25 shoulder boundary points from
+    Wang et al. but do not list them.
+- id: wang_1998
+  citation: Wang X et al. 1998. Three-dimensional modelling of the motion range of axial rotation of the upper arm.
+    J Biomech 31:899-908.
+  doi_or_url: https://pubmed.ncbi.nlm.nih.gov/9840755/
+  read: not_found
+  route: []
+  values: []
+  convention: PubMed and ScienceDirect both failed. Concerns axial rotation, by its title.
+- id: haering_2014
+  citation: Haering D, Raison M, Begon M. 2014. Measurement and description of three-dimensional shoulder range
+    of motion with degrees of freedom interactions. J Biomech Eng 136(8):084502.
+  doi_or_url: 10.1115/1.4027665
+  read: paper_abstract
+  route:
+  - https://scilit.net/publications/e6f5179fdfd3c9737feb0397d1e9781f
+  values:
+  - quantity: thoracohumeral RoM volume, overall series
+    value: 3.46
+    sd: 0.89
+    n: 16
+    unit: million cubic degrees
+    sex: null
+    age: null
+    active_or_passive: null
+    start_position: null
+    verbatim: The overall series measured the largest RoM with an average volume of 3.46 ± 0.89 million cubic degrees.
+  convention: 'The abstract gives a volume only, with no boundary angle. It proposes a normalised 3D hull of poses
+    common to more than 50% of participants: the right kind of data for this map, but the full text was not reached.'
+- id: sheikhzadeh_2008
+  citation: Sheikhzadeh A, Yoon J, Pinto VJ, Kwon YW. 2008. Three-dimensional motion of the scapula and shoulder
+    during activities of daily living. J Shoulder Elbow Surg 17(6):936-942.
+  doi_or_url: 10.1016/j.jse.2008.04.008
+  read: paper_full_text
+  route:
+  - https://stacks.cdc.gov/view/cdc/187058/cdc_187058_DS1.pdf
+  values:
+  - quantity: humerothoracic plane of elevation, touch contralateral shoulder
+    value: 111
+    sd: 8
+    n: 8
+    unit: deg
+    sex: 6 male, 2 female
+    age: null
+    active_or_passive: active
+    start_position: null
+    verbatim: the maximum HT plane of elevation was observed during touching the contralateral shoulder, 111 (8).
+  - quantity: humerothoracic elevation, same task
+    value: 54
+    sd: 9
+    n: 8
+    unit: deg
+    sex: 6 male, 2 female
+    age: null
+    active_or_passive: active
+    start_position: null
+    verbatim: null
+    fetch_report: Table II
+  - quantity: humerothoracic plane of elevation, touch contralateral ear
+    value: 102
+    sd: 12
+    n: 8
+    unit: deg
+    sex: 6 male, 2 female
+    age: null
+    active_or_passive: active
+    start_position: null
+    verbatim: null
+    fetch_report: Table II
+  - quantity: humerothoracic elevation, same task
+    value: 62
+    sd: 3
+    n: 8
+    unit: deg
+    sex: 6 male, 2 female
+    age: null
+    active_or_passive: active
+    start_position: null
+    verbatim: null
+    fetch_report: Table II
+  convention: Plane 0 = abduction, +90 = flexion, so past sagittal = plane minus 90 (21 and 12). Mean age 32; the
+    paper gives two different age ranges.
+- id: gates_2016
+  citation: Gates DH, Walters LS, Cowley J, Wilken JM, Resnik L. 2016. Range of motion requirements for upper-limb
+    activities of daily living. Am J Occup Ther 70(1).
+  doi_or_url: 10.5014/ajot.2016.015487
+  read: paper_full_text
+  route:
+  - https://pmc.ncbi.nlm.nih.gov/articles/PMC4690598
+  values:
+  - quantity: plane of elevation, perineal care, contralateral limb
+    value: 105
+    sd: null
+    n: 15
+    unit: deg
+    sex: 8 male, 7 female
+    age: 26 (SD 6)
+    active_or_passive: active
+    start_position: null
+    verbatim: 105 | 105 | [96, 115]
+  - quantity: humeral elevation, same task
+    value: 63
+    sd: null
+    n: 15
+    unit: deg
+    sex: null
+    age: null
+    active_or_passive: active
+    start_position: null
+    verbatim: 63 | 67 | [48, 77]
+  - quantity: plane of elevation, deodorant, ipsilateral limb
+    value: 100
+    sd: null
+    n: 15
+    unit: deg
+    sex: null
+    age: null
+    active_or_passive: active
+    start_position: null
+    verbatim: 100 | 99 | [95, 104]
+  - quantity: humeral elevation, same task
+    value: 55
+    sd: null
+    n: 15
+    unit: deg
+    sex: null
+    age: null
+    active_or_passive: active
+    start_position: null
+    verbatim: 55 | 52 | [50, 60]
+  - quantity: plane of elevation, box off shelf, fixed height
+    value: 90
+    sd: null
+    n: 15
+    unit: deg
+    sex: null
+    age: null
+    active_or_passive: active
+    start_position: null
+    verbatim: 90 | 88 | [86, 94]
+  - quantity: humeral elevation, same task
+    value: 86
+    sd: null
+    n: 15
+    unit: deg
+    sex: null
+    age: null
+    active_or_passive: active
+    start_position: null
+    verbatim: 86 | 85 | [80, 92]
+  convention: Rows are mean | median | 95% CI; no SD. Plane 0 = abduction, 90 = flexion. Only the first two tasks
+    exceed 90. Plane and elevation are each peak values and need not occur at the same instant.
+- id: namdari_2012
+  citation: Namdari S et al. 2012. Defining functional shoulder range of motion for activities of daily living.
+    J Shoulder Elbow Surg 21:1177-1183.
+  doi_or_url: https://researchdiscovery.drexel.edu/esploro/outputs/journalArticle/Defining-functional-shoulder-range-of-motion/991019276220704721
+  read: paper_abstract
+  route:
+  - https://researchdiscovery.drexel.edu/esploro/outputs/journalArticle/Defining-functional-shoulder-range-of-motion/991019276220704721
+  values:
+  - quantity: cross-body adduction needed for functional tasks
+    value: 116
+    sd: null
+    n: 40 shoulders, 20 subjects
+    unit: deg
+    sex: null
+    age: null
+    active_or_passive: active
+    start_position: null
+    verbatim: null
+    fetch_report: 'The fetch paraphrased the abstract: about 116 cross-body adduction. SD not read.'
+  convention: The zero is not defined in what was read. If zero = 90 deg abduction, it is 26 past sagittal; the
+    elevation is unknown.
+- id: doorenbosch_2003
+  citation: 'Doorenbosch CAM, Veeger HEJ, Harlaar J. 2003. The globe system: an unambiguous description of shoulder
+    positions in daily life movements. J Rehabil Res Dev 40(2):147-155.'
+  doi_or_url: 10.1682/JRRD.2003.03.0149
+  read: paper_full_text
+  route:
+  - https://research.vu.nl/ws/portalfiles/portal/1927552/160710.pdf
+  values:
+  - quantity: plane of elevation, contralateral axilla
+    value: 101
+    sd: null
+    n: 1
+    unit: deg
+    sex: male
+    age: '31'
+    active_or_passive: active
+    start_position: null
+    verbatim: from 101° for the contralateral axilla to –68° for reaching the back pocket.
+  convention: Plane 0 = coronal, +90 = sagittal flexion; 11 past sagittal. Elevation for the task is only in a figure,
+    not read.
+- id: volleyball_stretch_abstract
+  citation: 'Effect of Scapular Stabilization During Horizontal Adduction Stretching on Passive Internal Rotation
+    and Posterior Shoulder Tightness in Young Women Volleyball Athletes: A Randomized Controlled Trial (author list
+    not read).'
+  doi_or_url: https://nsuworks.nova.edu/hpd_pt_facarticles/128/
+  read: paper_abstract
+  route:
+  - https://nsuworks.nova.edu/hpd_pt_facarticles/128/
+  values:
+  - quantity: posterior shoulder tightness angle, baseline
+    value: 62
+    sd: 14
+    n: 60
+    unit: deg
+    sex: female
+    age: null
+    active_or_passive: null
+    start_position: null
+    verbatim: Baseline mean angular measurements of PST and IR for all athletes involved in the study were 62°±14°
+      and 40°±10°
+  convention: Zero and start position of the PST angle were not read, so it is NOT converted. Do not use as a horizontal
+    adduction limit without the full text.
+- id: howell_2022
+  citation: Howell AJ et al. 2022. Effectiveness of Scapular Stabilization Versus Non-Stabilization Stretching on
+    Shoulder Range of Motion. Int J Sports Phys Ther 17(4):695-706.
+  doi_or_url: 10.26603/001c.34439
+  read: paper_full_text
+  route:
+  - https://ijspt.org/wp-content/uploads/2022/05/16-Uhl.pdf
+  values:
+  - quantity: passive horizontal adduction, scapula blocked, baseline
+    value: -25
+    sd: 5
+    n: 8
+    unit: deg
+    sex: 3 male, 5 female
+    age: null
+    active_or_passive: passive
+    start_position: supine, zero = humerus vertical
+    verbatim: null
+    fetch_report: Stabilised group
+  - quantity: passive horizontal adduction, scapula blocked, baseline
+    value: -21
+    sd: 5
+    n: 8
+    unit: deg
+    sex: 4 male, 4 female
+    age: null
+    active_or_passive: passive
+    start_position: supine, zero = humerus vertical
+    verbatim: null
+    fetch_report: Non-stabilised group
+  convention: Zero is already the sagittal plane. PATIENTS with shoulder pain and a blocked scapula, so not a norm.
+    It shows how strongly the scapula and the patient group change the number.
+- id: pmc3785041_table2
+  citation: Table 2 of PMC3785041, The Range of Motion at the Shoulder Joint in the Healthy Adult Population, citing
+    its reference 7 (not identified).
+  doi_or_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3785041/table/T2
+  read: secondary
+  route:
+  - https://pmc.ncbi.nlm.nih.gov/articles/PMC3785041/table/T2
+  values:
+  - quantity: adduction, passive, dominant
+    value: 52.5
+    sd: 6.0
+    n: null
+    unit: deg
+    sex: null
+    age: null
+    active_or_passive: passive
+    start_position: null
+    verbatim: Dominant 52.5 ± 6.0
+  - quantity: adduction, active, dominant
+    value: 48.8
+    sd: 6.0
+    n: null
+    unit: deg
+    sex: null
+    age: null
+    active_or_passive: active
+    start_position: null
+    verbatim: Dominant 48.8 ± 6.0
+  convention: Start position and plane not stated in the table; not convertible.
+from_memory_unverified:
+- source: boone_azen_1979
+  quantity: shoulder horizontal flexion, older male group
+  value: 140.7
+  sd: 5.9
+  note: From model memory; searched for and not found in any page. Do not use.
+- source: boone_azen_1979
+  quantity: shoulder horizontal extension, older male group
+  value: 45.4
+  sd: 6.2
+  note: Same.
+not_found:
+- Boone and Azen 1979 table rows, and the age group of the four sheet values
+- Lenarcic and Umek 1994 original
+- Engin and Chen 1986 sinus values or coefficients; Maurel and Thalmann 2000 was not reached
+- Wang 1998 abstract and full text
+- Haering 2014 full text (hull boundary)
+- Any paper tabulating maximum horizontal adduction at several flexion angles
+- AAOS 1965 original; any AMA Guides value
+- JOA/JARM 1995 edition (the 2022 revision was read)
+- Namdari 2012 full text, SD and definition
+- Magermans 2005 values; Aizawa 2010 values (abstract gives none)
