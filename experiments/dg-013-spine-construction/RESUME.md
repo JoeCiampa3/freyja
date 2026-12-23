@@ -16,3 +16,5 @@ State: pull request 178 is open from this branch (merged with main). Memo 144 ho
 Left to do:
 1. Run `python tools/fy test` to the end (after the merge of main it runs the long envelope files; allow over an hour in the cloud, in the foreground or with checks every 10 minutes) and put the result in the pull request's Tests section. It was interrupted when usage ran out.
 2. Nothing else. The next spine round waits on dg-015; the coordinator says when.
+3. Renumber the new record: 0059 to 0063 are reserved for Brisingamen. Use 0064 or the next free number above it after checking main and the open branches; update the file name, its id, memo 144, `docs/levers.md` and the pull request text.
+4. Phase B squeeze set point: write 2847 N into the record as the coordinator's pick (not Joe's own word yet).
