@@ -1,0 +1,366 @@
+{
+ "axes": {
+  "forward-back": {
+   "everyday": 175.8,
+   "hold": 143.4,
+   "rated": 294.2,
+   "speed": 1.98,
+   "stroke_deg": 66.4,
+   "tendon_pull_n": 7137.0
+  },
+  "side": {
+   "everyday": 102.6,
+   "hold": 72.4,
+   "rated": 187.3,
+   "speed": 0.855,
+   "stroke_deg": 45.0,
+   "tendon_pull_n": 5617.0
+  }
+ },
+ "drives": {
+  "43.2 V": {
+   "forward-back: AKE90-8, cable stage 4.0:1": {
+    "hold_against_T_cont": 0.858,
+    "motor_rpm_peak": 75.63,
+    "rated_against_T_mom": 0.4,
+    "rated_against_T_rep_in_the_speed_boundary": 1.408,
+    "speed_share_of_no_load": 0.488,
+    "u": 1.408
+   },
+   "forward-back: AKE90-8, cable stage 5.65:1": {
+    "hold_against_T_cont": 0.607,
+    "motor_rpm_peak": 106.828,
+    "rated_against_T_mom": 0.491,
+    "rated_against_T_rep_in_the_speed_boundary": 0.997,
+    "speed_share_of_no_load": 0.689,
+    "u": 0.997
+   },
+   "forward-back: tangent screw on a 50 mm arc, 1 x RI85, belt 1.5:1": {
+    "band_as_three_3.18_cables_share": 0.501,
+    "cable_D_over_d": 31.4,
+    "carriage_force_rated_n": 5884,
+    "hold_against_T_cont": 0.89,
+    "motor_rpm_peak": 2227.5,
+    "motor_turns_per_shaft_radian": 117.8,
+    "rated_against_T_mom": 0.63,
+    "rated_against_T_rep_in_the_speed_boundary": 0.944,
+    "screw_life_bends": 559806,
+    "screw_life_years_at_200_a_day": 7.7,
+    "screw_static_share": 0.516,
+    "shaft_bearing_load_n": {
+     "pull adding to them": 13021,
+     "pull opposing the tendons": 1253
+    },
+    "speed_share_of_no_load": 0.607,
+    "stroke_mm": 57.9,
+    "u": 0.944
+   },
+   "forward-back: tangent screw on a 50 mm arc, 1 x RI85, belt 1:1": {
+    "band_as_three_3.18_cables_share": 0.501,
+    "cable_D_over_d": 31.4,
+    "carriage_force_rated_n": 5884,
+    "hold_against_T_cont": 1.335,
+    "motor_rpm_peak": 1485.0,
+    "motor_turns_per_shaft_radian": 78.5,
+    "rated_against_T_mom": 0.624,
+    "rated_against_T_rep_in_the_speed_boundary": 0.936,
+    "screw_life_bends": 559806,
+    "screw_life_years_at_200_a_day": 7.7,
+    "screw_static_share": 0.516,
+    "shaft_bearing_load_n": {
+     "pull adding to them": 13021,
+     "pull opposing the tendons": 1253
+    },
+    "speed_share_of_no_load": 0.404,
+    "stroke_mm": 57.9,
+    "u": 1.335
+   },
+   "forward-back: tangent screw on a 50 mm arc, 2 x RO60 lite, belt 2:1": {
+    "band_as_three_3.18_cables_share": 0.501,
+    "cable_D_over_d": 31.4,
+    "carriage_force_rated_n": 5884,
+    "hold_against_T_cont": 0.834,
+    "motor_rpm_peak": 2970.0,
+    "motor_turns_per_shaft_radian": 157.1,
+    "rated_against_T_mom": 0.543,
+    "rated_against_T_rep_in_the_speed_boundary": 0.814,
+    "screw_life_bends": 559806,
+    "screw_life_years_at_200_a_day": 7.7,
+    "screw_static_share": 0.516,
+    "shaft_bearing_load_n": {
+     "pull adding to them": 13021,
+     "pull opposing the tendons": 1253
+    },
+    "speed_share_of_no_load": 0.598,
+    "stroke_mm": 57.9,
+    "u": 0.834
+   },
+   "forward-back: tangent screw on a 50 mm arc, 3 x RO60 lite, belt 1.5:1": {
+    "band_as_three_3.18_cables_share": 0.501,
+    "cable_D_over_d": 31.4,
+    "carriage_force_rated_n": 5884,
+    "hold_against_T_cont": 0.741,
+    "motor_rpm_peak": 2227.5,
+    "motor_turns_per_shaft_radian": 117.8,
+    "rated_against_T_mom": 0.352,
+    "rated_against_T_rep_in_the_speed_boundary": 0.528,
+    "screw_life_bends": 559806,
+    "screw_life_years_at_200_a_day": 7.7,
+    "screw_static_share": 0.516,
+    "shaft_bearing_load_n": {
+     "pull adding to them": 13021,
+     "pull opposing the tendons": 1253
+    },
+    "speed_share_of_no_load": 0.448,
+    "stroke_mm": 57.9,
+    "u": 0.741
+   },
+   "side: AKH70-48, cable stage 3:1": {
+    "hold_against_T_cont": 0.429,
+    "motor_rpm_peak": 24.494,
+    "rated_against_T_mom": 0.532,
+    "rated_against_T_rep_in_the_speed_boundary": 0.888,
+    "speed_share_of_no_load": 0.778,
+    "u": 0.888
+   },
+   "side: tangent screw on a 45 mm arc, 1 x RI85, belt 1:1": {
+    "band_as_three_3.18_cables_share": 0.354,
+    "cable_D_over_d": 28.3,
+    "carriage_force_rated_n": 4162,
+    "hold_against_T_cont": 0.749,
+    "motor_rpm_peak": 577.125,
+    "motor_turns_per_shaft_radian": 70.7,
+    "rated_against_T_mom": 0.413,
+    "rated_against_T_rep_in_the_speed_boundary": 0.62,
+    "screw_life_bends": 3365836,
+    "screw_life_years_at_200_a_day": 46.1,
+    "screw_static_share": 0.365,
+    "shaft_bearing_load_n": {
+     "pull adding to them": 9779,
+     "pull opposing the tendons": 1455
+    },
+    "speed_share_of_no_load": 0.157,
+    "stroke_mm": 35.3,
+    "u": 0.749
+   },
+   "side: tangent screw on a 45 mm arc, 1 x RO60 lite, belt 2:1": {
+    "band_as_three_3.18_cables_share": 0.354,
+    "cable_D_over_d": 28.3,
+    "carriage_force_rated_n": 4162,
+    "hold_against_T_cont": 0.936,
+    "motor_rpm_peak": 1154.25,
+    "motor_turns_per_shaft_radian": 141.4,
+    "rated_against_T_mom": 0.43,
+    "rated_against_T_rep_in_the_speed_boundary": 0.646,
+    "screw_life_bends": 3365836,
+    "screw_life_years_at_200_a_day": 46.1,
+    "screw_static_share": 0.365,
+    "shaft_bearing_load_n": {
+     "pull adding to them": 9779,
+     "pull opposing the tendons": 1455
+    },
+    "speed_share_of_no_load": 0.232,
+    "stroke_mm": 35.3,
+    "u": 0.936
+   },
+   "side: tangent screw on a 45 mm arc, 2 x RO60 lite, belt 1:1": {
+    "band_as_three_3.18_cables_share": 0.354,
+    "cable_D_over_d": 28.3,
+    "carriage_force_rated_n": 4162,
+    "hold_against_T_cont": 0.936,
+    "motor_rpm_peak": 577.125,
+    "motor_turns_per_shaft_radian": 70.7,
+    "rated_against_T_mom": 0.43,
+    "rated_against_T_rep_in_the_speed_boundary": 0.646,
+    "screw_life_bends": 3365836,
+    "screw_life_years_at_200_a_day": 46.1,
+    "screw_static_share": 0.365,
+    "shaft_bearing_load_n": {
+     "pull adding to them": 9779,
+     "pull opposing the tendons": 1455
+    },
+    "speed_share_of_no_load": 0.116,
+    "stroke_mm": 35.3,
+    "u": 0.936
+   }
+  },
+  "48 V": {
+   "forward-back: AKE90-8, cable stage 4.0:1": {
+    "hold_against_T_cont": 0.858,
+    "motor_rpm_peak": 75.63,
+    "rated_against_T_mom": 0.367,
+    "rated_against_T_rep_in_the_speed_boundary": 1.408,
+    "speed_share_of_no_load": 0.439,
+    "u": 1.408
+   },
+   "forward-back: AKE90-8, cable stage 5.65:1": {
+    "hold_against_T_cont": 0.607,
+    "motor_rpm_peak": 106.828,
+    "rated_against_T_mom": 0.395,
+    "rated_against_T_rep_in_the_speed_boundary": 0.997,
+    "speed_share_of_no_load": 0.62,
+    "u": 0.997
+   },
+   "forward-back: tangent screw on a 50 mm arc, 1 x RI85, belt 1.5:1": {
+    "band_as_three_3.18_cables_share": 0.501,
+    "cable_D_over_d": 31.4,
+    "carriage_force_rated_n": 5884,
+    "hold_against_T_cont": 0.89,
+    "motor_rpm_peak": 2227.5,
+    "motor_turns_per_shaft_radian": 117.8,
+    "rated_against_T_mom": 0.546,
+    "rated_against_T_rep_in_the_speed_boundary": 0.818,
+    "screw_life_bends": 559806,
+    "screw_life_years_at_200_a_day": 7.7,
+    "screw_static_share": 0.516,
+    "shaft_bearing_load_n": {
+     "pull adding to them": 13021,
+     "pull opposing the tendons": 1253
+    },
+    "speed_share_of_no_load": 0.546,
+    "stroke_mm": 57.9,
+    "u": 0.89
+   },
+   "forward-back: tangent screw on a 50 mm arc, 1 x RI85, belt 1:1": {
+    "band_as_three_3.18_cables_share": 0.501,
+    "cable_D_over_d": 31.4,
+    "carriage_force_rated_n": 5884,
+    "hold_against_T_cont": 1.335,
+    "motor_rpm_peak": 1485.0,
+    "motor_turns_per_shaft_radian": 78.5,
+    "rated_against_T_mom": 0.584,
+    "rated_against_T_rep_in_the_speed_boundary": 0.876,
+    "screw_life_bends": 559806,
+    "screw_life_years_at_200_a_day": 7.7,
+    "screw_static_share": 0.516,
+    "shaft_bearing_load_n": {
+     "pull adding to them": 13021,
+     "pull opposing the tendons": 1253
+    },
+    "speed_share_of_no_load": 0.364,
+    "stroke_mm": 57.9,
+    "u": 1.335
+   },
+   "forward-back: tangent screw on a 50 mm arc, 2 x RO60 lite, belt 2:1": {
+    "band_as_three_3.18_cables_share": 0.501,
+    "cable_D_over_d": 31.4,
+    "carriage_force_rated_n": 5884,
+    "hold_against_T_cont": 0.834,
+    "motor_rpm_peak": 2970.0,
+    "motor_turns_per_shaft_radian": 157.1,
+    "rated_against_T_mom": 0.472,
+    "rated_against_T_rep_in_the_speed_boundary": 0.709,
+    "screw_life_bends": 559806,
+    "screw_life_years_at_200_a_day": 7.7,
+    "screw_static_share": 0.516,
+    "shaft_bearing_load_n": {
+     "pull adding to them": 13021,
+     "pull opposing the tendons": 1253
+    },
+    "speed_share_of_no_load": 0.538,
+    "stroke_mm": 57.9,
+    "u": 0.834
+   },
+   "forward-back: tangent screw on a 50 mm arc, 3 x RO60 lite, belt 1.5:1": {
+    "band_as_three_3.18_cables_share": 0.501,
+    "cable_D_over_d": 31.4,
+    "carriage_force_rated_n": 5884,
+    "hold_against_T_cont": 0.741,
+    "motor_rpm_peak": 2227.5,
+    "motor_turns_per_shaft_radian": 117.8,
+    "rated_against_T_mom": 0.325,
+    "rated_against_T_rep_in_the_speed_boundary": 0.488,
+    "screw_life_bends": 559806,
+    "screw_life_years_at_200_a_day": 7.7,
+    "screw_static_share": 0.516,
+    "shaft_bearing_load_n": {
+     "pull adding to them": 13021,
+     "pull opposing the tendons": 1253
+    },
+    "speed_share_of_no_load": 0.404,
+    "stroke_mm": 57.9,
+    "u": 0.741
+   },
+   "side: AKH70-48, cable stage 3:1": {
+    "hold_against_T_cont": 0.429,
+    "motor_rpm_peak": 24.494,
+    "rated_against_T_mom": 0.394,
+    "rated_against_T_rep_in_the_speed_boundary": 0.888,
+    "speed_share_of_no_load": 0.7,
+    "u": 0.888
+   },
+   "side: tangent screw on a 45 mm arc, 1 x RI85, belt 1:1": {
+    "band_as_three_3.18_cables_share": 0.354,
+    "cable_D_over_d": 28.3,
+    "carriage_force_rated_n": 4162,
+    "hold_against_T_cont": 0.749,
+    "motor_rpm_peak": 577.125,
+    "motor_turns_per_shaft_radian": 70.7,
+    "rated_against_T_mom": 0.413,
+    "rated_against_T_rep_in_the_speed_boundary": 0.62,
+    "screw_life_bends": 3365836,
+    "screw_life_years_at_200_a_day": 46.1,
+    "screw_static_share": 0.365,
+    "shaft_bearing_load_n": {
+     "pull adding to them": 9779,
+     "pull opposing the tendons": 1455
+    },
+    "speed_share_of_no_load": 0.141,
+    "stroke_mm": 35.3,
+    "u": 0.749
+   },
+   "side: tangent screw on a 45 mm arc, 1 x RO60 lite, belt 2:1": {
+    "band_as_three_3.18_cables_share": 0.354,
+    "cable_D_over_d": 28.3,
+    "carriage_force_rated_n": 4162,
+    "hold_against_T_cont": 0.936,
+    "motor_rpm_peak": 1154.25,
+    "motor_turns_per_shaft_radian": 141.4,
+    "rated_against_T_mom": 0.43,
+    "rated_against_T_rep_in_the_speed_boundary": 0.646,
+    "screw_life_bends": 3365836,
+    "screw_life_years_at_200_a_day": 46.1,
+    "screw_static_share": 0.365,
+    "shaft_bearing_load_n": {
+     "pull adding to them": 9779,
+     "pull opposing the tendons": 1455
+    },
+    "speed_share_of_no_load": 0.209,
+    "stroke_mm": 35.3,
+    "u": 0.936
+   },
+   "side: tangent screw on a 45 mm arc, 2 x RO60 lite, belt 1:1": {
+    "band_as_three_3.18_cables_share": 0.354,
+    "cable_D_over_d": 28.3,
+    "carriage_force_rated_n": 4162,
+    "hold_against_T_cont": 0.936,
+    "motor_rpm_peak": 577.125,
+    "motor_turns_per_shaft_radian": 70.7,
+    "rated_against_T_mom": 0.43,
+    "rated_against_T_rep_in_the_speed_boundary": 0.646,
+    "screw_life_bends": 3365836,
+    "screw_life_years_at_200_a_day": 46.1,
+    "screw_static_share": 0.365,
+    "shaft_bearing_load_n": {
+     "pull adding to them": 9779,
+     "pull opposing the tendons": 1455
+    },
+    "speed_share_of_no_load": 0.105,
+    "stroke_mm": 35.3,
+    "u": 0.936
+   }
+  }
+ },
+ "eta": {
+  "belt": 0.95,
+  "cable": 0.95,
+  "screw": 0.9
+ },
+ "generated_by": "experiments/dg-015-hips-spine-base/package/scripts/spineloads.py",
+ "schema": "dg-015-spine-drives/1",
+ "screw": {
+  "C0a_N": 11400.0,
+  "Ca_N": 8900.0,
+  "lead_mm": 4.0
+ }
+}
