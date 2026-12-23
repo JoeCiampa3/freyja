@@ -2,7 +2,7 @@
  "schema": "agent-status/1",
  "goal": "dg-011-cfrp-method",
  "title": "How we prove a carbon-fibre part is strong enough",
- "phase": "p3-review",
+ "phase": "j2-awaiting-joe",
  "placement": "cloud",
  "models": {
   "daedalus": "fable",
@@ -48,7 +48,7 @@
    "idea": "Full peak stress, a fitted distance from the edge, or the open-hole coupon value.",
    "state": "promising",
    "why": "Rounds 1 and 2 broke the hole check's wording twice. Now two reads, scored as worded: section strain against the open-hole value up to the coupon's hole, fibre strain a fixed distance in from the edge against the plain value above it. On a published hole-size series: 1.00 to 1.10 on average values, 1.17 to 1.59 on design values (C17).",
-   "athena": "weakened",
+   "athena": "upheld",
    "links": [
     "experiments/dg-011-cfrp-method/package/claims.md"
    ]
@@ -58,7 +58,7 @@
    "title": "F1: Forged carbon: own coupons, principal stress, net section",
    "idea": "Plain and notched coupons at the part's thickness; stress on the net section.",
    "state": "promising",
-   "why": "With the notched coupon: 1.13 to 1.62 on design values over 21 cases at 90 % coverage, up to 2.09 at 99 %; the plain coupon alone is unsafe in compression (C8, C18).",
+   "why": "With the notched coupon: 1.13 to 1.62 on design values over 21 cases at 90 % coverage, up to 2.09 at 99 %; the plain coupon alone is unsafe in compression. The compression half was shaped by the cases it is scored on; the 12 tension cases are blind (C8, C18).",
    "athena": "weakened",
    "links": [
     "experiments/dg-011-cfrp-method/package/claims.md"
@@ -87,9 +87,58 @@
    ]
   }
  ],
- "findings": [],
- "questions": [],
- "rounds": 2,
+ "findings": [
+  {
+   "text": "A laminate's own coupons with a fibre-strain check is the only laminate route found that is both safe and not wasteful: design value over measured average 1.09 to 1.21 at 90 % coverage and 1.20 to 1.49 at 99 %, on its own 24 coupon sets. Nothing tests it under a load that is not along the strip.",
+   "verdict": "weakened",
+   "links": [
+    "experiments/dg-011-cfrp-method/package/claims.md"
+   ]
+  },
+  {
+   "text": "Both textbook routes fail on published tests: first ply failure is up to 3.76 times too conservative on design values; the fibre-strain shortcut is unsafe in 5 of 6 cases, by up to 30 %.",
+   "verdict": "upheld",
+   "links": [
+    "experiments/dg-011-cfrp-method/package/claims.md"
+   ]
+  },
+  {
+   "text": "An open-hole coupon's value is unsafe for a bigger hole (16 to 34 % too much); reading the fibre strain a fixed distance in from the edge follows holes two to eight times bigger within +0.1 to +3 %. One laminate, tension only.",
+   "verdict": "upheld",
+   "links": [
+    "experiments/dg-011-cfrp-method/package/claims.md"
+   ]
+  },
+  {
+   "text": "Forged carbon: own plain and notched strips with stress on the net section give 1.13 to 1.62 on 21 published cases; the full peak at a notch is 2.14 to 4.31 times too conservative. The compression half of the rule has no blind test.",
+   "verdict": "weakened",
+   "links": [
+    "experiments/dg-011-cfrp-method/package/claims.md"
+   ]
+  },
+  {
+   "text": "Fatigue rests on one published data set that stops at 1e6 cycles; adr-0019 asks for 5e7 and 1e8. After the factor 1.5 a leg member may cycle at 36 % of its design value pulling only and 15 % with any compression.",
+   "verdict": "upheld",
+   "links": [
+    "experiments/dg-011-cfrp-method/package/claims.md"
+   ]
+  },
+  {
+   "text": "The written method (C15) was refuted in all three rounds on its wording, with fewer and smaller errors each time; the corrections after round 3 are not refereed.",
+   "verdict": "refuted",
+   "links": [
+    "experiments/dg-011-cfrp-method/report.md"
+   ]
+  }
+ ],
+ "questions": [
+  "Take the draft as the direction for adr-0019's carbon sections, kept proposed until the first coupons exist?",
+  "Keep adr-0019's 95 and 99 % reliability classes for carbon, or one 90 % basis?",
+  "Send the first panel's coupons to a lab to learn the scatter before buying a test frame?",
+  "Run a PC job to check the web-summary numbers against the raw source files?",
+  "Should carbon fatigue carry its own scatter factor?"
+ ],
+ "rounds": 3,
  "clock": {
   "p1-explore": {
    "minutes": 30,
@@ -100,9 +149,9 @@
    "turns": 20
   },
   "p3-review": {
-   "minutes": 110,
-   "turns": 60
+   "minutes": 130,
+   "turns": 75
   }
  },
- "updated_commit": "56ddaa292500"
+ "updated_commit": "0467f2f992f0"
 }
