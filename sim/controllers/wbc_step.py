@@ -872,7 +872,7 @@ class Stepper:
         since = self.t_phase if self.walking() and p.get("walk_touchdown_from_swing", False) else self.t_lift
         if t - since >= float(p["step_touchdown_after"]) * T and fz[self.swing] > float(p["step_touchdown_n"]):
             if self.walking():
-                self.planner.learn(t, xi)
+                self.planner.learn(t, xi, self.swing)
             self.touchdown(t)
             return
         if tau < float(p["step_retarget_until"]) * T:

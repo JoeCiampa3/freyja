@@ -1,7 +1,7 @@
 """
 Controller prototype brief 1, M4: what walking above 0.7 m/s added to the walk (sim/controllers/wbc_walk.py, wbc_step.py,
-wbc_qp.py, wbc.py). Every part is off without its own parameter (today no scenario sets one): the gates passed at 0.5 m/s keep
-their controller to the last bit.
+wbc_qp.py, wbc.py). Every part is off without its own parameter. The tests here add one part at a time to the parameter set of
+gate M3 (test_proto_walk.P); the scenarios hold them all.
 """
 import copy
 import math
@@ -79,7 +79,7 @@ def test_a_landing_prediction_that_runs_ahead_is_taken_back_step_by_step_and_nev
     w = 3.3
     spot0 = wk.landing(0.0, st, xi_plan, w, centres, np.eye(2))
     raw = np.array(wk.last["xi_td"])
-    wk.learn(0.3, raw - 0.04 * f + 0.02 * n)                                 # she came 40 mm short (sideways is not its business)
+    wk.learn(0.3, raw - 0.04 * f + 0.02 * n, "left")                         # she came 40 mm short (sideways is not its business)
     assert wk.miss == pytest.approx(-0.02, abs=1e-12)
     spot1 = wk.landing(0.0, st, xi_plan, w, centres, np.eye(2))
     assert np.allclose(wk.last["xi_td"], raw - 0.02 * f, atol=1e-12)
@@ -87,11 +87,11 @@ def test_a_landing_prediction_that_runs_ahead_is_taken_back_step_by_step_and_nev
     # the same shortfall again and again: the correction settles on it, it does not add up
     for _ in range(20):
         wk.landing(0.0, st, xi_plan, w, centres, np.eye(2))
-        wk.learn(0.3, raw - 0.04 * f)
+        wk.learn(0.3, raw - 0.04 * f, "left")
     assert wk.miss == pytest.approx(-0.04, abs=1e-6)
     for _ in range(20):
         wk.landing(0.0, st, xi_plan, w, centres, np.eye(2))
-        wk.learn(0.3, raw - 0.50 * f)
+        wk.learn(0.3, raw - 0.50 * f, "left")
     assert wk.miss == pytest.approx(-0.10, abs=1e-12)
 
 
@@ -99,15 +99,15 @@ def test_steps_slower_than_a_steady_command_lengthen_the_planned_ones_and_a_chan
     wk = base._walker(walk_boost_gain=0.1, walk_boost_max=0.25)
     wk.v = 1.0
     for k in range(3):                                                       # 0.45 m every 0.5 s: 10 % slow
-        wk.learn(0.5 * k, np.array([0.45 * k, 0.0]))
+        wk.learn(0.5 * k, np.array([0.45 * k, 0.0]), "left")
     assert wk.boost == pytest.approx(0.02, abs=1e-12)
     a = wk._footstep((0.0, 0.0), "left", 0.5)
     assert a[0] == pytest.approx(0.5 * 1.02, abs=1e-12)
     wk.v = 0.8
-    wk.learn(1.5, np.array([1.0, 0.0]))
+    wk.learn(1.5, np.array([1.0, 0.0]), "left")
     assert wk.boost == pytest.approx(0.02, abs=1e-12)
     for k in range(200):
-        wk.learn(2.0 + 0.5 * k, np.array([1.0 + 0.1 * k, 0.0]))
+        wk.learn(2.0 + 0.5 * k, np.array([1.0 + 0.1 * k, 0.0]), "left")
     assert wk.boost == 0.25
 
 
@@ -194,3 +194,190 @@ def test_the_lines_run_from_each_foots_pressure_to_its_hip_and_only_while_she_wa
     cop = f @ q / f.sum()
     assert w == 0.3 and np.allclose(cop + np.array([*slope, 1.0]) * (top[2] - cop[2]), top, atol=1e-9)
     assert math.hypot(*slope) < 0.3
+
+
+# ------------------------------------------------------------------------------ the scenarios
+
+def test_the_m3_parameter_set_of_the_tests_is_the_scenarios_without_what_m4_added():
+    have = base.SHIPPED["params"]
+    assert set(base.M4_ADDED) <= set(have) and set(have) - set(P) == set(base.M4_ADDED)
+    assert {k for k in P if P[k] != have[k]} == set(base.M4_CHANGED)
+    # what the whole controller uses while she walks replaces parameters that it has, never names a new one
+    assert set(have["walk_overrides"]) <= set(have) and not any(k.startswith("walk_") for k in have["walk_overrides"])
+
+
+# ------------------------------------------------------------------------------ fading in with speed
+
+FADE = {"walk_roll_min_mps": 0.5, "walk_roll_full_mps": 1.2}
+
+
+def test_a_parameter_with_a_fast_value_changes_linearly_between_the_two_speeds():
+    wk = base._walker(**FADE, walk_tip_share=0.1, walk_tip_share_fast=0.3)
+    for v, share in ((0.3, 0.0), (0.5, 0.0), (0.85, 0.5), (1.2, 1.0), (1.4, 1.0)):
+        wk.v = v
+        assert wk.roll_share() == pytest.approx(share, abs=1e-12)
+        assert wk.by_speed("walk_tip_share") == pytest.approx(0.1 + 0.2 * share, abs=1e-12)
+        assert wk.by_speed("walk_tip_s") == P["walk_tip_s"] and wk.by_speed("no_such", default=1.0) == 1.0
+    with pytest.raises(KeyError):
+        wk.by_speed("no_such")
+
+
+def test_the_landing_expects_a_speed_error_to_last_at_full_speed_and_to_fade_as_before_at_the_slow_one():
+    # 20 mm ahead of the plan with 0.3 s to go: with the balance law's gain (1.5 per s) 12.8 mm at the touchdown, with 0 all 20.
+    # The reference: 1.4 m/s at half the timestep, seed 0, fell with 1.5 and finished with 1.0, 0.5, 0, -1 and -2.5 (memo 129j)
+    for v, k in ((0.5, float(P["dcm_gain_per_s"])), (1.4, 0.0)):
+        wk, st, centres, _, _, f, n = base._swing_case(0.4, **FADE, walk_carry_gain_per_s=0.0)
+        wk.v = v
+        segs, end, _, i_td = wk._plan(0.0, st, centres)
+        dcm = base.ww().dcm_start
+        xi, td = dcm(segs, end, 3.3), dcm(segs[i_td + 1:], end, 3.3)
+        wk.landing(0.0, st, xi + 0.02 * f, 3.3, centres, np.eye(2))
+        assert float((wk.last["xi_td"] - td) @ f) == pytest.approx(0.02 * math.exp(-0.3 * k), abs=1e-9), v
+
+
+# ------------------------------------------------------------------------------ the roll onto the ball
+
+ROLL = {**FADE, "walk_pushoff": True, "walk_roll_from": 0.6, "walk_roll_to": 0.88, "walk_roll_ramp_s": 0.03}
+
+
+def test_late_in_a_fast_steps_single_support_the_plan_moves_the_pressure_to_the_ball():
+    wk = base._walker(**ROLL)
+    c = np.array([0.40, -0.085])
+    ball = c + float(P["walk_trail_cop_share"]) * base.BALL * np.array([1.0, 0.0])
+    wk.v = 1.4
+    T = wk.phases()[2]
+    for D in (T, 0.5 * T, 0.3 * T, 0.05 * T):
+        segs = wk._hold(c, D)
+        assert sum(s[2] for s in segs) == pytest.approx(D, abs=1e-12) and np.allclose(segs[-1][1], ball)
+        assert all(np.allclose(a[1], b[0]) for a, b in zip(segs, segs[1:]))                    # the pressure never jumps
+    segs = wk._hold(c, T)
+    assert [round(s[2] / T, 9) for s in segs] == [0.6, 0.28, 0.12] and np.allclose(segs[0][0], c) and np.allclose(segs[0][1], c)
+    u = (0.4 - 0.3) / 0.28                                                                     # entered part way: where it is by now
+    assert np.allclose(wk._hold(c, 0.3 * T)[0][0], c + u * (ball - c))
+    wk.v = 0.5                                                                                 # the slow walk stands on the centre
+    (a, b, D), = [s for s in wk._hold(c, 0.4) if not np.allclose(s[0], s[1])] or [(c, c, 0.4)]
+    assert np.allclose(a, c) and np.allclose(b, c)
+
+
+def test_the_heel_lets_go_at_the_end_of_the_roll_after_its_back_edge_came_forward():
+    wk = base._walker(**ROLL)
+    wk.v = 1.4
+    to = wk.roll_s()[1]
+    for rem, on, u in ((to + 0.05, False, 0.0), (to + 0.03, False, 0.0), (to + 0.015, False, 0.5), (to, True, 1.0), (0.0, True, 1.0)):
+        st = base._FakeStepper("left", rem)
+        assert wk.rolls(0.0, st) is on and wk.heel_release(0.0, st) == pytest.approx(u, abs=1e-9), rem
+    st = base._FakeStepper("left", 0.0)
+    for change in ({"v": 0.8}, {"closing": True}, {"steps_taken": 0}):                          # slow; the last step; no push-off yet
+        wk = base._walker(**ROLL)
+        wk.v = 1.4
+        for k, x in change.items():
+            setattr(wk, k, x)
+        assert not wk.rolls(0.0, st) and wk.heel_release(0.0, st) == 0.0, change
+    assert not base._walker(walk_pushoff=True).rolls(0.0, st)                                  # without the parameters
+
+
+# ------------------------------------------------------------------------------ sideways
+
+def test_what_swings_pull_her_inward_puts_the_next_foot_that_much_further_out_shared_as_the_pendulum_shares_it():
+    w = 3.3
+    wk, st, centres, xi_plan, _, f, n = base._swing_case(0.4, walk_side_gain=0.5, walk_side_max_m=0.05)
+    spot0 = wk.landing(0.0, st, xi_plan, w, centres, np.eye(2))
+    first = np.array(wk.last["xi_td"])
+    wk.learn(0.3, first - 0.02 * n, "left")                                   # the left foot's outward side is +n: 20 mm further in
+    assert wk.miss_side == pytest.approx(-0.01, abs=1e-12) and wk.pull == pytest.approx(0.01, abs=1e-12) and wk.miss == 0.0
+    st.t_lift = 1.0
+    spot1 = wk.landing(0.0, st, xi_plan, w, centres, np.eye(2))
+    want = -0.01 + 0.01 / (1.0 + math.exp(w * sum(wk.phases())))
+    assert float((spot1 - spot0) @ n) == pytest.approx(want, abs=1e-9) and abs(float((spot1 - spot0) @ f)) < 1e-6
+    for _ in range(40):
+        wk.learn(0.3, first - 0.5 * n, "left")
+    assert wk.miss_side == pytest.approx(-0.05, abs=1e-9) and wk.pull == pytest.approx(0.10, abs=1e-9)
+
+
+def test_beside_the_line_the_foot_lands_a_share_further_off():
+    w = 3.3
+    spots = []
+    for g in (0.0, 0.1):
+        wk, st, centres, xi_plan, _, f, n = base._swing_case(0.4, walk_line_gain=g)
+        spots.append(wk.landing(0.0, st, xi_plan + 0.01 * n, w, centres, np.eye(2)))
+        off = float((wk.last["xi_td"] - wk.last["xi_td_plan"]) @ n)
+    assert off > 0.01
+    assert float((spots[1] - spots[0]) @ n) == pytest.approx(0.1 * off, abs=1e-9) and abs(float((spots[1] - spots[0]) @ f)) < 1e-9
+
+
+# ------------------------------------------------------------------------------ slowing down
+
+def test_while_the_command_falls_her_steps_stay_as_quick_as_they_were():
+    wk = base._walker(walk_slow_lag_s=1.0)
+    _ramp(wk, 0.0, 10, 1.4)
+    _ramp(wk, -0.5, 500, 1.4)                                                 # 1 s: from 1.4 to 0.9 m/s
+    assert wk.v == pytest.approx(0.901, abs=1e-9) and wk.brisk > 1.39 and wk.slowing()
+    assert wk.phases() == pytest.approx(wk.phases(wk.brisk)) and sum(wk.phases()) < sum(base._walker().phases(0.9)) - 0.02
+    _ramp(wk, 0.0, 600, 0.9)                                                  # steady again: the line's own time
+    assert not wk.slowing() and sum(wk.phases()) == pytest.approx(sum(base._walker().phases(0.9)), abs=1e-12)
+
+
+# ------------------------------------------------------------------------------ the legs (wbc.Controller)
+
+def _swinging(over, command=(0.5, 0.0, 0.0)):
+    scn = {**base.WALK, "params": {**P, **over}}
+    su, c = base._controller(scn)
+    k, obs = base._to_swing(c, su, command)
+    c.act(obs(k))
+    return c, k, obs
+
+
+def test_the_landed_knee_straightens_over_its_share_of_the_step_and_not_at_once():
+    c, k, obs = _swinging({"walk_knee_extend_share": 0.8})
+    side, t = c.stepper.stance(), 1.0
+    c.stepper.t_touchdown, c.walker.v = 1.0, 1.4
+    T = 0.8 * _module("wbc_walk").step_timing(1.4, P)[0]
+    a, b = math.radians(3.0), math.radians(25.0)
+    got = [c._knee_extend(t + u * T, side, a, b, 0.0) for u in (0.0, 0.25, 0.5, 0.75, 1.0)]
+    ang = [x[0] for x in got]
+    assert ang[0] == pytest.approx(b) and ang[2] == pytest.approx(0.5 * (a + b)) and ang[4] == a and np.all(np.diff(ang) < 0.0)
+    d = 1e-5                                                                  # its speed is that of the angle
+    num = (c._knee_extend(t + 0.5 * T + d, side, a, b, 0.0)[0] - c._knee_extend(t + 0.5 * T - d, side, a, b, 0.0)[0]) / (2.0 * d)
+    assert got[2][1] == pytest.approx(num, rel=1e-5) and got[0][1] == pytest.approx(0.0, abs=1e-9) and got[4][1] == 0.0
+    assert c._knee_extend(t + 2.0, side, a, math.radians(1.0), 0.0) == (a, 0.0)                # a knee already straighter: at once
+
+
+def test_a_swing_foots_lowest_point_is_what_the_path_lifts():
+    c, k, obs = _swinging({"walk_swing_clear_m": 0.045})
+    st, side = c.stepper, c.stepper.swing
+    rot = lambda deg: np.array([[math.cos(math.radians(deg)), 0.0, math.sin(math.radians(deg))], [0.0, 1.0, 0.0],
+                                [-math.sin(math.radians(deg)), 0.0, math.cos(math.radians(deg))]])
+    hx, thx = float(c.robot.sole_half(side)[0]), float(c.robot.toe_half(side)[0])
+    assert c._sole_lift(side, rot(0.0)) == 0.0                                # flat; toe down: the toe's tip; heel down: the heel
+    assert c._sole_lift(side, rot(20.0)) == pytest.approx((hx + 2.0 * thx) * math.sin(math.radians(20.0)))
+    assert c._sole_lift(side, rot(-20.0)) == pytest.approx(hx * math.sin(math.radians(20.0)))
+    floor = float(c.ref["floor_z"])
+    tau, R = 0.05, rot(30.0)
+    centre = np.array([0.0, 0.0, floor + c._sole_lift(side, R)])              # the toe's tip on the floor, the foot at rest
+    c._low = c._low_path(side, tau, centre, R, np.zeros(6))
+    rest = st.T_swing - tau
+    for u, low in ((0.0, 0.0), (0.5, 0.045), (1.0, 0.0)):
+        z, _, _ = c._low_height(side, tau + u * rest, lambda x: R)
+        assert z - floor - c._sole_lift(side, R) == pytest.approx(low, abs=1e-9), u
+    _, v, _ = c._low_height(side, tau + rest, lambda x: R)
+    assert v == pytest.approx(-float(P["step_touchdown_speed_mps"]), abs=1e-9)
+    assert _swinging({})[0]._low is None                                      # without the parameter
+
+
+def test_the_balance_law_sees_the_stance_foot_shrink_to_the_strip_it_will_roll_onto():
+    c, k, obs = _swinging({**ROLL})
+    st, side = c.stepper, c.stepper.stance()
+    frames = {s: c.robot.sole_frame(s) for s in ("right", "left")}
+    c0, R0 = frames[side]
+    c.walker.v, margin = 1.4, 0.01
+    c.walker.heel_release = lambda t, s: 0.0
+    full = c._balance_foot(side, frames, margin)
+    front = lambda x: float(x[0] @ x[1][:, 0] + x[2][0])
+    back = lambda x: float(x[0] @ x[1][:, 0] - x[2][0])
+    c.walker.heel_release = lambda t, s: 0.5
+    half = c._balance_foot(side, frames, margin)
+    c.walker.heel_release = lambda t, s: 1.0
+    last = c._balance_foot(side, frames, margin)
+    assert front(half) == pytest.approx(front(full)) and front(last) == pytest.approx(front(full))
+    assert back(full) < back(half) < back(last) and last[2][0] == pytest.approx(margin + 0.005)
+    assert back(half) == pytest.approx(0.5 * (back(full) + back(last)))
