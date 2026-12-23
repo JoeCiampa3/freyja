@@ -1,0 +1,1389 @@
+{
+ "flexion_motor_in_the_thigh": {
+  "AKE90-8 with its plate, no drum | joint room 35.0": {
+   "below_the_hip_centre_mm": 106,
+   "centre": [
+    4,
+    -98,
+    -204
+   ],
+   "slack_mm": 9.6
+  },
+  "AKE90-8 with its plate, no drum | joint room 45.0": {
+   "below_the_hip_centre_mm": 122,
+   "centre": [
+    4,
+    -94,
+    -220
+   ],
+   "slack_mm": 9.1
+  },
+  "AKE90-8 with its plate, no drum | joint room 53.3": {
+   "below_the_hip_centre_mm": 126,
+   "centre": [
+    4,
+    -94,
+    -224
+   ],
+   "slack_mm": 8.9
+  },
+  "AKE90-8, plate and a 25 mm drum | joint room 35.0": {
+   "below_the_hip_centre_mm": 106,
+   "centre": [
+    4,
+    -98,
+    -204
+   ],
+   "slack_mm": 1.0
+  },
+  "AKE90-8, plate and a 25 mm drum | joint room 45.0": {
+   "below_the_hip_centre_mm": 110,
+   "centre": [
+    4,
+    -98,
+    -208
+   ],
+   "slack_mm": 0.9
+  },
+  "AKE90-8, plate and a 25 mm drum | joint room 53.3": {
+   "below_the_hip_centre_mm": 118,
+   "centre": [
+    4,
+    -98,
+    -216
+   ],
+   "slack_mm": -0.3
+  },
+  "AKE90-8, plate and a 35.3 mm drum (memo 143's two 3 mm ropes) | joint room 35.0": {
+   "below_the_hip_centre_mm": 98,
+   "centre": [
+    0,
+    -98,
+    -196
+   ],
+   "slack_mm": -2.3
+  },
+  "AKE90-8, plate and a 35.3 mm drum (memo 143's two 3 mm ropes) | joint room 45.0": {
+   "below_the_hip_centre_mm": 106,
+   "centre": [
+    4,
+    -98,
+    -204
+   ],
+   "slack_mm": -3.1
+  },
+  "AKE90-8, plate and a 35.3 mm drum (memo 143's two 3 mm ropes) | joint room 53.3": {
+   "below_the_hip_centre_mm": 118,
+   "centre": [
+    0,
+    -94,
+    -216
+   ],
+   "slack_mm": -3.6
+  }
+ },
+ "floor": "perineum",
+ "forward_back_tangent_screw_alone": {
+  "joint room 0.0": {
+   "arc 40 mm, motor inline": {
+    "arc_radius_mm": 40.0,
+    "beta_deg": 310,
+    "binds": [
+     "fe.motor",
+     "room"
+    ],
+    "motor_centre": [
+     41.1,
+     8.0,
+     -37.2
+    ],
+    "motor_end": -1,
+    "motor_where": "inline",
+    "screw_stroke_mm": 46.4,
+    "screw_unit_length_mm": 116.4,
+    "slack_mm": -1.4,
+    "slim_shaft_set": true,
+    "y0_mm": 0
+   },
+   "arc 40 mm, motor left": {
+    "arc_radius_mm": 40.0,
+    "beta_deg": 335,
+    "binds": [
+     "fe.wheel",
+     "room"
+    ],
+    "motor_centre": [
+     1.9,
+     73.0,
+     -52.0
+    ],
+    "motor_end": -1,
+    "motor_where": "left",
+    "screw_stroke_mm": 46.4,
+    "screw_unit_length_mm": 116.4,
+    "slack_mm": 4.8,
+    "slim_shaft_set": true,
+    "y0_mm": 0
+   },
+   "arc 40 mm, motor out": {
+    "arc_radius_mm": 40.0,
+    "beta_deg": 5,
+    "binds": [
+     "fe.motor",
+     "room"
+    ],
+    "motor_centre": [
+     58.9,
+     -2.0,
+     -21.8
+    ],
+    "motor_end": -1,
+    "motor_where": "out",
+    "screw_stroke_mm": 46.4,
+    "screw_unit_length_mm": 116.4,
+    "slack_mm": -14.3,
+    "slim_shaft_set": true,
+    "y0_mm": -10
+   },
+   "arc 40 mm, motor right": {
+    "arc_radius_mm": 40.0,
+    "beta_deg": 335,
+    "binds": [
+     "fe.wheel",
+     "room"
+    ],
+    "motor_centre": [
+     1.9,
+     -57.0,
+     -52.0
+    ],
+    "motor_end": -1,
+    "motor_where": "right",
+    "screw_stroke_mm": 46.4,
+    "screw_unit_length_mm": 116.4,
+    "slack_mm": 4.8,
+    "slim_shaft_set": true,
+    "y0_mm": 0
+   },
+   "arc 50 mm, motor inline": {
+    "arc_radius_mm": 50.0,
+    "beta_deg": 320,
+    "binds": [
+     "fe.motor",
+     "room"
+    ],
+    "motor_centre": [
+     46.3,
+     8.0,
+     -26.2
+    ],
+    "motor_end": -1,
+    "motor_where": "inline",
+    "screw_stroke_mm": 57.9,
+    "screw_unit_length_mm": 127.9,
+    "slack_mm": -5.3,
+    "slim_shaft_set": true,
+    "y0_mm": 0
+   },
+   "arc 50 mm, motor left": {
+    "arc_radius_mm": 50.0,
+    "beta_deg": 335,
+    "binds": [
+     "fe.wheel",
+     "room"
+    ],
+    "motor_centre": [
+     12.2,
+     73.0,
+     -53.5
+    ],
+    "motor_end": -1,
+    "motor_where": "left",
+    "screw_stroke_mm": 57.9,
+    "screw_unit_length_mm": 127.9,
+    "slack_mm": 4.8,
+    "slim_shaft_set": true,
+    "y0_mm": 0
+   },
+   "arc 50 mm, motor out": {
+    "arc_radius_mm": 50.0,
+    "beta_deg": 10,
+    "binds": [
+     "fe.belt",
+     "room"
+    ],
+    "motor_centre": [
+     65.0,
+     -2.0,
+     -8.0
+    ],
+    "motor_end": -1,
+    "motor_where": "out",
+    "screw_stroke_mm": 57.9,
+    "screw_unit_length_mm": 127.9,
+    "slack_mm": -20.2,
+    "slim_shaft_set": true,
+    "y0_mm": -10
+   },
+   "arc 50 mm, motor right": {
+    "arc_radius_mm": 50.0,
+    "beta_deg": 335,
+    "binds": [
+     "fe.wheel",
+     "room"
+    ],
+    "motor_centre": [
+     12.2,
+     -57.0,
+     -53.5
+    ],
+    "motor_end": -1,
+    "motor_where": "right",
+    "screw_stroke_mm": 57.9,
+    "screw_unit_length_mm": 127.9,
+    "slack_mm": 4.8,
+    "slim_shaft_set": true,
+    "y0_mm": 0
+   }
+  },
+  "joint room 25.0": {
+   "arc 40 mm, motor inline": {
+    "arc_radius_mm": 40.0,
+    "beta_deg": 310,
+    "binds": [
+     "fe.motor",
+     "room"
+    ],
+    "motor_centre": [
+     41.1,
+     8.0,
+     -37.2
+    ],
+    "motor_end": -1,
+    "motor_where": "inline",
+    "screw_stroke_mm": 46.4,
+    "screw_unit_length_mm": 116.4,
+    "slack_mm": -1.4,
+    "slim_shaft_set": true,
+    "y0_mm": 0
+   },
+   "arc 40 mm, motor left": {
+    "arc_radius_mm": 40.0,
+    "beta_deg": 345,
+    "binds": [
+     "fe.motor",
+     "hip joint room"
+    ],
+    "motor_centre": [
+     0.7,
+     63.0,
+     -43.4
+    ],
+    "motor_end": -1,
+    "motor_where": "left",
+    "screw_stroke_mm": 46.4,
+    "screw_unit_length_mm": 116.4,
+    "slack_mm": -1.3,
+    "slim_shaft_set": true,
+    "y0_mm": -10
+   },
+   "arc 40 mm, motor out": {
+    "arc_radius_mm": 40.0,
+    "beta_deg": 5,
+    "binds": [
+     "fe.motor",
+     "room"
+    ],
+    "motor_centre": [
+     58.9,
+     -2.0,
+     -21.8
+    ],
+    "motor_end": -1,
+    "motor_where": "out",
+    "screw_stroke_mm": 46.4,
+    "screw_unit_length_mm": 116.4,
+    "slack_mm": -14.3,
+    "slim_shaft_set": true,
+    "y0_mm": -10
+   },
+   "arc 40 mm, motor right": {
+    "arc_radius_mm": 40.0,
+    "beta_deg": 345,
+    "binds": [
+     "fe.motor",
+     "hip joint room"
+    ],
+    "motor_centre": [
+     0.7,
+     -62.0,
+     -43.4
+    ],
+    "motor_end": -1,
+    "motor_where": "right",
+    "screw_stroke_mm": 46.4,
+    "screw_unit_length_mm": 116.4,
+    "slack_mm": -1.3,
+    "slim_shaft_set": true,
+    "y0_mm": -5
+   },
+   "arc 50 mm, motor inline": {
+    "arc_radius_mm": 50.0,
+    "beta_deg": 320,
+    "binds": [
+     "fe.motor",
+     "room"
+    ],
+    "motor_centre": [
+     46.3,
+     8.0,
+     -26.2
+    ],
+    "motor_end": -1,
+    "motor_where": "inline",
+    "screw_stroke_mm": 57.9,
+    "screw_unit_length_mm": 127.9,
+    "slack_mm": -5.3,
+    "slim_shaft_set": true,
+    "y0_mm": 0
+   },
+   "arc 50 mm, motor left": {
+    "arc_radius_mm": 50.0,
+    "beta_deg": 345,
+    "binds": [
+     "fe.belt",
+     "room"
+    ],
+    "motor_centre": [
+     11.2,
+     68.0,
+     -43.1
+    ],
+    "motor_end": -1,
+    "motor_where": "left",
+    "screw_stroke_mm": 57.9,
+    "screw_unit_length_mm": 127.9,
+    "slack_mm": -1.1,
+    "slim_shaft_set": true,
+    "y0_mm": -5
+   },
+   "arc 50 mm, motor out": {
+    "arc_radius_mm": 50.0,
+    "beta_deg": 10,
+    "binds": [
+     "fe.belt",
+     "room"
+    ],
+    "motor_centre": [
+     65.0,
+     -2.0,
+     -8.0
+    ],
+    "motor_end": -1,
+    "motor_where": "out",
+    "screw_stroke_mm": 57.9,
+    "screw_unit_length_mm": 127.9,
+    "slack_mm": -20.2,
+    "slim_shaft_set": true,
+    "y0_mm": -10
+   },
+   "arc 50 mm, motor right": {
+    "arc_radius_mm": 50.0,
+    "beta_deg": 345,
+    "binds": [
+     "fe.belt",
+     "room"
+    ],
+    "motor_centre": [
+     11.2,
+     -57.0,
+     -43.1
+    ],
+    "motor_end": -1,
+    "motor_where": "right",
+    "screw_stroke_mm": 57.9,
+    "screw_unit_length_mm": 127.9,
+    "slack_mm": -1.2,
+    "slim_shaft_set": true,
+    "y0_mm": 0
+   }
+  },
+  "joint room 35.0": {
+   "arc 40 mm, motor inline": {
+    "arc_radius_mm": 40.0,
+    "beta_deg": 310,
+    "binds": [
+     "fe.motor",
+     "room"
+    ],
+    "motor_centre": [
+     41.1,
+     8.0,
+     -37.2
+    ],
+    "motor_end": -1,
+    "motor_where": "inline",
+    "screw_stroke_mm": 46.4,
+    "screw_unit_length_mm": 116.4,
+    "slack_mm": -1.4,
+    "slim_shaft_set": true,
+    "y0_mm": 0
+   },
+   "arc 40 mm, motor left": {
+    "arc_radius_mm": 40.0,
+    "beta_deg": 355,
+    "binds": [
+     "fe.belt",
+     "room"
+    ],
+    "motor_centre": [
+     -1.9,
+     73.0,
+     -35.2
+    ],
+    "motor_end": -1,
+    "motor_where": "left",
+    "screw_stroke_mm": 46.4,
+    "screw_unit_length_mm": 116.4,
+    "slack_mm": -4.9,
+    "slim_shaft_set": true,
+    "y0_mm": 0
+   },
+   "arc 40 mm, motor out": {
+    "arc_radius_mm": 40.0,
+    "beta_deg": 5,
+    "binds": [
+     "fe.motor",
+     "room"
+    ],
+    "motor_centre": [
+     58.9,
+     -2.0,
+     -21.8
+    ],
+    "motor_end": -1,
+    "motor_where": "out",
+    "screw_stroke_mm": 46.4,
+    "screw_unit_length_mm": 116.4,
+    "slack_mm": -14.3,
+    "slim_shaft_set": true,
+    "y0_mm": -10
+   },
+   "arc 40 mm, motor right": {
+    "arc_radius_mm": 40.0,
+    "beta_deg": 355,
+    "binds": [
+     "fe.belt",
+     "room"
+    ],
+    "motor_centre": [
+     -1.9,
+     -67.0,
+     -35.2
+    ],
+    "motor_end": -1,
+    "motor_where": "right",
+    "screw_stroke_mm": 46.4,
+    "screw_unit_length_mm": 116.4,
+    "slack_mm": -5.1,
+    "slim_shaft_set": true,
+    "y0_mm": -10
+   },
+   "arc 50 mm, motor inline": {
+    "arc_radius_mm": 50.0,
+    "beta_deg": 320,
+    "binds": [
+     "fe.motor",
+     "room"
+    ],
+    "motor_centre": [
+     46.3,
+     8.0,
+     -26.2
+    ],
+    "motor_end": -1,
+    "motor_where": "inline",
+    "screw_stroke_mm": 57.9,
+    "screw_unit_length_mm": 127.9,
+    "slack_mm": -5.3,
+    "slim_shaft_set": true,
+    "y0_mm": 0
+   },
+   "arc 50 mm, motor left": {
+    "arc_radius_mm": 50.0,
+    "beta_deg": 350,
+    "binds": [
+     "fe.belt",
+     "room"
+    ],
+    "motor_centre": [
+     10.0,
+     68.0,
+     -38.0
+    ],
+    "motor_end": -1,
+    "motor_where": "left",
+    "screw_stroke_mm": 57.9,
+    "screw_unit_length_mm": 127.9,
+    "slack_mm": -4.5,
+    "slim_shaft_set": true,
+    "y0_mm": -5
+   },
+   "arc 50 mm, motor out": {
+    "arc_radius_mm": 50.0,
+    "beta_deg": 10,
+    "binds": [
+     "fe.belt",
+     "room"
+    ],
+    "motor_centre": [
+     65.0,
+     -2.0,
+     -8.0
+    ],
+    "motor_end": -1,
+    "motor_where": "out",
+    "screw_stroke_mm": 57.9,
+    "screw_unit_length_mm": 127.9,
+    "slack_mm": -20.2,
+    "slim_shaft_set": true,
+    "y0_mm": -10
+   },
+   "arc 50 mm, motor right": {
+    "arc_radius_mm": 50.0,
+    "beta_deg": 350,
+    "binds": [
+     "fe.belt",
+     "room"
+    ],
+    "motor_centre": [
+     10.0,
+     -57.0,
+     -38.0
+    ],
+    "motor_end": -1,
+    "motor_where": "right",
+    "screw_stroke_mm": 57.9,
+    "screw_unit_length_mm": 127.9,
+    "slack_mm": -4.6,
+    "slim_shaft_set": true,
+    "y0_mm": 0
+   }
+  },
+  "joint room 45.0": {
+   "arc 40 mm, motor inline": {
+    "arc_radius_mm": 40.0,
+    "beta_deg": 310,
+    "binds": [
+     "fe.motor",
+     "room"
+    ],
+    "motor_centre": [
+     41.1,
+     8.0,
+     -37.2
+    ],
+    "motor_end": -1,
+    "motor_where": "inline",
+    "screw_stroke_mm": 46.4,
+    "screw_unit_length_mm": 116.4,
+    "slack_mm": -1.4,
+    "slim_shaft_set": true,
+    "y0_mm": 0
+   },
+   "arc 40 mm, motor left": {
+    "arc_radius_mm": 40.0,
+    "beta_deg": 0,
+    "binds": [
+     "fe.belt",
+     "room"
+    ],
+    "motor_centre": [
+     -3.7,
+     63.0,
+     -31.3
+    ],
+    "motor_end": -1,
+    "motor_where": "left",
+    "screw_stroke_mm": 46.4,
+    "screw_unit_length_mm": 116.4,
+    "slack_mm": -9.4,
+    "slim_shaft_set": true,
+    "y0_mm": -10
+   },
+   "arc 40 mm, motor out": {
+    "arc_radius_mm": 40.0,
+    "beta_deg": 5,
+    "binds": [
+     "fe.motor",
+     "room"
+    ],
+    "motor_centre": [
+     58.9,
+     -2.0,
+     -21.8
+    ],
+    "motor_end": -1,
+    "motor_where": "out",
+    "screw_stroke_mm": 46.4,
+    "screw_unit_length_mm": 116.4,
+    "slack_mm": -14.3,
+    "slim_shaft_set": true,
+    "y0_mm": -10
+   },
+   "arc 40 mm, motor right": {
+    "arc_radius_mm": 40.0,
+    "beta_deg": 0,
+    "binds": [
+     "fe.belt",
+     "room"
+    ],
+    "motor_centre": [
+     -3.7,
+     -57.0,
+     -31.3
+    ],
+    "motor_end": -1,
+    "motor_where": "right",
+    "screw_stroke_mm": 46.4,
+    "screw_unit_length_mm": 116.4,
+    "slack_mm": -9.4,
+    "slim_shaft_set": true,
+    "y0_mm": 0
+   },
+   "arc 50 mm, motor inline": {
+    "arc_radius_mm": 50.0,
+    "beta_deg": 320,
+    "binds": [
+     "fe.motor",
+     "room"
+    ],
+    "motor_centre": [
+     46.3,
+     8.0,
+     -26.2
+    ],
+    "motor_end": -1,
+    "motor_where": "inline",
+    "screw_stroke_mm": 57.9,
+    "screw_unit_length_mm": 127.9,
+    "slack_mm": -5.3,
+    "slim_shaft_set": true,
+    "y0_mm": 0
+   },
+   "arc 50 mm, motor left": {
+    "arc_radius_mm": 50.0,
+    "beta_deg": 355,
+    "binds": [
+     "fe.motor",
+     "hip joint room"
+    ],
+    "motor_centre": [
+     8.4,
+     73.0,
+     -33.1
+    ],
+    "motor_end": -1,
+    "motor_where": "left",
+    "screw_stroke_mm": 57.9,
+    "screw_unit_length_mm": 127.9,
+    "slack_mm": -8.8,
+    "slim_shaft_set": true,
+    "y0_mm": 0
+   },
+   "arc 50 mm, motor out": {
+    "arc_radius_mm": 50.0,
+    "beta_deg": 10,
+    "binds": [
+     "fe.belt",
+     "room"
+    ],
+    "motor_centre": [
+     65.0,
+     -2.0,
+     -8.0
+    ],
+    "motor_end": -1,
+    "motor_where": "out",
+    "screw_stroke_mm": 57.9,
+    "screw_unit_length_mm": 127.9,
+    "slack_mm": -20.2,
+    "slim_shaft_set": true,
+    "y0_mm": -10
+   },
+   "arc 50 mm, motor right": {
+    "arc_radius_mm": 50.0,
+    "beta_deg": 355,
+    "binds": [
+     "fe.motor",
+     "hip joint room"
+    ],
+    "motor_centre": [
+     8.4,
+     -62.0,
+     -33.1
+    ],
+    "motor_end": -1,
+    "motor_where": "right",
+    "screw_stroke_mm": 57.9,
+    "screw_unit_length_mm": 127.9,
+    "slack_mm": -8.8,
+    "slim_shaft_set": true,
+    "y0_mm": -5
+   }
+  },
+  "joint room 53.3": {
+   "arc 40 mm, motor inline": {
+    "arc_radius_mm": 40.0,
+    "beta_deg": 310,
+    "binds": [
+     "fe.motor",
+     "room"
+    ],
+    "motor_centre": [
+     41.1,
+     8.0,
+     -37.2
+    ],
+    "motor_end": -1,
+    "motor_where": "inline",
+    "screw_stroke_mm": 46.4,
+    "screw_unit_length_mm": 116.4,
+    "slack_mm": -1.4,
+    "slim_shaft_set": true,
+    "y0_mm": 0
+   },
+   "arc 40 mm, motor left": {
+    "arc_radius_mm": 40.0,
+    "beta_deg": 5,
+    "binds": [
+     "fe.belt",
+     "room"
+    ],
+    "motor_centre": [
+     -5.9,
+     63.0,
+     -27.5
+    ],
+    "motor_end": -1,
+    "motor_where": "left",
+    "screw_stroke_mm": 46.4,
+    "screw_unit_length_mm": 116.4,
+    "slack_mm": -13.7,
+    "slim_shaft_set": true,
+    "y0_mm": -10
+   },
+   "arc 40 mm, motor out": {
+    "arc_radius_mm": 40.0,
+    "beta_deg": 5,
+    "binds": [
+     "fe.motor",
+     "room"
+    ],
+    "motor_centre": [
+     58.9,
+     -2.0,
+     -21.8
+    ],
+    "motor_end": -1,
+    "motor_where": "out",
+    "screw_stroke_mm": 46.4,
+    "screw_unit_length_mm": 116.4,
+    "slack_mm": -14.3,
+    "slim_shaft_set": true,
+    "y0_mm": -10
+   },
+   "arc 40 mm, motor right": {
+    "arc_radius_mm": 40.0,
+    "beta_deg": 5,
+    "binds": [
+     "fe.belt",
+     "room"
+    ],
+    "motor_centre": [
+     -5.9,
+     -67.0,
+     -27.5
+    ],
+    "motor_end": -1,
+    "motor_where": "right",
+    "screw_stroke_mm": 46.4,
+    "screw_unit_length_mm": 116.4,
+    "slack_mm": -13.8,
+    "slim_shaft_set": true,
+    "y0_mm": -10
+   },
+   "arc 50 mm, motor inline": {
+    "arc_radius_mm": 50.0,
+    "beta_deg": 320,
+    "binds": [
+     "fe.motor",
+     "room"
+    ],
+    "motor_centre": [
+     46.3,
+     8.0,
+     -26.2
+    ],
+    "motor_end": -1,
+    "motor_where": "inline",
+    "screw_stroke_mm": 57.9,
+    "screw_unit_length_mm": 127.9,
+    "slack_mm": -5.3,
+    "slim_shaft_set": true,
+    "y0_mm": 0
+   },
+   "arc 50 mm, motor left": {
+    "arc_radius_mm": 50.0,
+    "beta_deg": 0,
+    "binds": [
+     "fe.motor",
+     "hip joint room"
+    ],
+    "motor_centre": [
+     6.3,
+     68.0,
+     -28.3
+    ],
+    "motor_end": -1,
+    "motor_where": "left",
+    "screw_stroke_mm": 57.9,
+    "screw_unit_length_mm": 127.9,
+    "slack_mm": -12.8,
+    "slim_shaft_set": true,
+    "y0_mm": -5
+   },
+   "arc 50 mm, motor out": {
+    "arc_radius_mm": 50.0,
+    "beta_deg": 10,
+    "binds": [
+     "fe.belt",
+     "room"
+    ],
+    "motor_centre": [
+     65.0,
+     -2.0,
+     -8.0
+    ],
+    "motor_end": -1,
+    "motor_where": "out",
+    "screw_stroke_mm": 57.9,
+    "screw_unit_length_mm": 127.9,
+    "slack_mm": -20.2,
+    "slim_shaft_set": true,
+    "y0_mm": -10
+   },
+   "arc 50 mm, motor right": {
+    "arc_radius_mm": 50.0,
+    "beta_deg": 0,
+    "binds": [
+     "fe.motor",
+     "hip joint room"
+    ],
+    "motor_centre": [
+     6.3,
+     -67.0,
+     -28.3
+    ],
+    "motor_end": -1,
+    "motor_where": "right",
+    "screw_stroke_mm": 57.9,
+    "screw_unit_length_mm": 127.9,
+    "slack_mm": -12.8,
+    "slim_shaft_set": true,
+    "y0_mm": -10
+   }
+  }
+ },
+ "generated_by": "experiments/dg-015-hips-spine-base/package/scripts/refine.py",
+ "pose": "high (memo 137, bearings 60 apart)",
+ "schema": "dg-015-refined/1",
+ "side_tangent_screw_alone": {
+  "joint room 0.0": {
+   "arc 35 mm, motor aft": {
+    "arc_end": "front",
+    "arc_radius_mm": 35.0,
+    "binds": [
+     "side.screw",
+     "room"
+    ],
+    "end": 1,
+    "motor_centre": [
+     -1.6,
+     -50.0,
+     -44.0
+    ],
+    "motor_end": 1,
+    "motor_where": "aft",
+    "psi_deg": 125,
+    "screw_stroke_mm": 27.5,
+    "screw_unit_length_mm": 97.5,
+    "slack_mm": -11.1
+   },
+   "arc 35 mm, motor fore": {
+    "arc_end": "rear",
+    "arc_radius_mm": 35.0,
+    "binds": [
+     "side.motor",
+     "room"
+    ],
+    "end": -1,
+    "motor_centre": [
+     52.0,
+     51.6,
+     -77.4
+    ],
+    "motor_end": 1,
+    "motor_where": "fore",
+    "psi_deg": 320,
+    "screw_stroke_mm": 27.5,
+    "screw_unit_length_mm": 97.5,
+    "slack_mm": -20.1
+   },
+   "arc 35 mm, motor inline": {
+    "arc_end": "rear",
+    "arc_radius_mm": 35.0,
+    "binds": [
+     "side.screw",
+     "floor"
+    ],
+    "end": -1,
+    "motor_centre": [
+     -5.6,
+     -81.1,
+     -46.0
+    ],
+    "motor_end": -1,
+    "motor_where": "inline",
+    "psi_deg": 235,
+    "screw_stroke_mm": 27.5,
+    "screw_unit_length_mm": 97.5,
+    "slack_mm": -10.2
+   },
+   "arc 35 mm, motor out": {
+    "arc_end": "rear",
+    "arc_radius_mm": 35.0,
+    "binds": [
+     "side.belt",
+     "room"
+    ],
+    "end": -1,
+    "motor_centre": [
+     3.3,
+     104.0,
+     -23.2
+    ],
+    "motor_end": 1,
+    "motor_where": "out",
+    "psi_deg": 0,
+    "screw_stroke_mm": 27.5,
+    "screw_unit_length_mm": 97.5,
+    "slack_mm": -12.1
+   },
+   "arc 45 mm, motor aft": {
+    "arc_end": "front",
+    "arc_radius_mm": 45.0,
+    "binds": [
+     "side.screw",
+     "room"
+    ],
+    "end": 1,
+    "motor_centre": [
+     0.6,
+     -59.0,
+     -38.4
+    ],
+    "motor_end": 1,
+    "motor_where": "aft",
+    "psi_deg": 125,
+    "screw_stroke_mm": 35.3,
+    "screw_unit_length_mm": 105.3,
+    "slack_mm": -13.5
+   },
+   "arc 45 mm, motor fore": {
+    "arc_end": "rear",
+    "arc_radius_mm": 45.0,
+    "binds": [
+     "side.screw",
+     "room"
+    ],
+    "end": -1,
+    "motor_centre": [
+     50.7,
+     -61.7,
+     -80.7
+    ],
+    "motor_end": 1,
+    "motor_where": "fore",
+    "psi_deg": 145,
+    "screw_stroke_mm": 35.3,
+    "screw_unit_length_mm": 105.3,
+    "slack_mm": -22.3
+   },
+   "arc 45 mm, motor inline": {
+    "arc_end": "rear",
+    "arc_radius_mm": 45.0,
+    "binds": [
+     "side.screw",
+     "room"
+    ],
+    "end": -1,
+    "motor_centre": [
+     8.8,
+     -75.7,
+     -8.9
+    ],
+    "motor_end": 1,
+    "motor_where": "inline",
+    "psi_deg": 90,
+    "screw_stroke_mm": 35.3,
+    "screw_unit_length_mm": 105.3,
+    "slack_mm": -19.7
+   },
+   "arc 45 mm, motor out": {
+    "arc_end": "rear",
+    "arc_radius_mm": 45.0,
+    "binds": [
+     "side.belt",
+     "floor"
+    ],
+    "end": -1,
+    "motor_centre": [
+     -11.4,
+     -119.9,
+     -61.0
+    ],
+    "motor_end": 1,
+    "motor_where": "out",
+    "psi_deg": 165,
+    "screw_stroke_mm": 35.3,
+    "screw_unit_length_mm": 105.3,
+    "slack_mm": -15.3
+   }
+  },
+  "joint room 45.0": {
+   "arc 35 mm, motor aft": {
+    "arc_end": "front",
+    "arc_radius_mm": 35.0,
+    "binds": [
+     "side.belt",
+     "room"
+    ],
+    "end": 1,
+    "motor_centre": [
+     3.0,
+     -45.0,
+     -32.3
+    ],
+    "motor_end": 1,
+    "motor_where": "aft",
+    "psi_deg": 110,
+    "screw_stroke_mm": 27.5,
+    "screw_unit_length_mm": 97.5,
+    "slack_mm": -12.2
+   },
+   "arc 35 mm, motor fore": {
+    "arc_end": "rear",
+    "arc_radius_mm": 35.0,
+    "binds": [
+     "side.motor",
+     "hip joint room"
+    ],
+    "end": -1,
+    "motor_centre": [
+     53.6,
+     51.3,
+     -73.2
+    ],
+    "motor_end": 1,
+    "motor_where": "fore",
+    "psi_deg": 325,
+    "screw_stroke_mm": 27.5,
+    "screw_unit_length_mm": 97.5,
+    "slack_mm": -21.9
+   },
+   "arc 35 mm, motor inline": {
+    "arc_end": "rear",
+    "arc_radius_mm": 35.0,
+    "binds": [
+     "side.screw",
+     "room"
+    ],
+    "end": -1,
+    "motor_centre": [
+     5.2,
+     -71.7,
+     -18.3
+    ],
+    "motor_end": 1,
+    "motor_where": "inline",
+    "psi_deg": 90,
+    "screw_stroke_mm": 27.5,
+    "screw_unit_length_mm": 97.5,
+    "slack_mm": -10.7
+   },
+   "arc 35 mm, motor out": {
+    "arc_end": "rear",
+    "arc_radius_mm": 35.0,
+    "binds": [
+     "side.screw",
+     "hip joint room"
+    ],
+    "end": -1,
+    "motor_centre": [
+     -0.0,
+     -106.5,
+     -31.7
+    ],
+    "motor_end": -1,
+    "motor_where": "out",
+    "psi_deg": 185,
+    "screw_stroke_mm": 27.5,
+    "screw_unit_length_mm": 97.5,
+    "slack_mm": -18.1
+   },
+   "arc 45 mm, motor aft": {
+    "arc_end": "front",
+    "arc_radius_mm": 45.0,
+    "binds": [
+     "side.belt",
+     "room"
+    ],
+    "end": 1,
+    "motor_centre": [
+     4.2,
+     54.9,
+     -29.1
+    ],
+    "motor_end": -1,
+    "motor_where": "aft",
+    "psi_deg": 65,
+    "screw_stroke_mm": 35.3,
+    "screw_unit_length_mm": 105.3,
+    "slack_mm": -14.0
+   },
+   "arc 45 mm, motor fore": {
+    "arc_end": "rear",
+    "arc_radius_mm": 45.0,
+    "binds": [
+     "side.motor",
+     "room"
+    ],
+    "end": -1,
+    "motor_centre": [
+     58.4,
+     59.0,
+     -60.8
+    ],
+    "motor_end": -1,
+    "motor_where": "fore",
+    "psi_deg": 55,
+    "screw_stroke_mm": 35.3,
+    "screw_unit_length_mm": 105.3,
+    "slack_mm": -22.8
+   },
+   "arc 45 mm, motor inline": {
+    "arc_end": "rear",
+    "arc_radius_mm": 45.0,
+    "binds": [
+     "side.screw",
+     "room"
+    ],
+    "end": -1,
+    "motor_centre": [
+     8.8,
+     -75.7,
+     -8.9
+    ],
+    "motor_end": 1,
+    "motor_where": "inline",
+    "psi_deg": 90,
+    "screw_stroke_mm": 35.3,
+    "screw_unit_length_mm": 105.3,
+    "slack_mm": -19.7
+   },
+   "arc 45 mm, motor out": {
+    "arc_end": "rear",
+    "arc_radius_mm": 45.0,
+    "binds": [
+     "side.motor",
+     "room"
+    ],
+    "end": -1,
+    "motor_centre": [
+     30.9,
+     -47.5,
+     48.2
+    ],
+    "motor_end": 1,
+    "motor_where": "out",
+    "psi_deg": 95,
+    "screw_stroke_mm": 35.3,
+    "screw_unit_length_mm": 105.3,
+    "slack_mm": -21.9
+   }
+  },
+  "joint room 53.3": {
+   "arc 35 mm, motor aft": {
+    "arc_end": "front",
+    "arc_radius_mm": 35.0,
+    "binds": [
+     "side.motor",
+     "room"
+    ],
+    "end": 1,
+    "motor_centre": [
+     4.3,
+     42.7,
+     -28.7
+    ],
+    "motor_end": -1,
+    "motor_where": "aft",
+    "psi_deg": 75,
+    "screw_stroke_mm": 27.5,
+    "screw_unit_length_mm": 97.5,
+    "slack_mm": -14.5
+   },
+   "arc 35 mm, motor fore": {
+    "arc_end": "rear",
+    "arc_radius_mm": 35.0,
+    "binds": [
+     "side.screw",
+     "room"
+    ],
+    "end": -1,
+    "motor_centre": [
+     59.3,
+     47.1,
+     -58.4
+    ],
+    "motor_end": -1,
+    "motor_where": "fore",
+    "psi_deg": 65,
+    "screw_stroke_mm": 27.5,
+    "screw_unit_length_mm": 97.5,
+    "slack_mm": -22.3
+   },
+   "arc 35 mm, motor inline": {
+    "arc_end": "rear",
+    "arc_radius_mm": 35.0,
+    "binds": [
+     "side.screw",
+     "room"
+    ],
+    "end": -1,
+    "motor_centre": [
+     7.4,
+     68.1,
+     -12.6
+    ],
+    "motor_end": -1,
+    "motor_where": "inline",
+    "psi_deg": 95,
+    "screw_stroke_mm": 27.5,
+    "screw_unit_length_mm": 97.5,
+    "slack_mm": -13.6
+   },
+   "arc 35 mm, motor out": {
+    "arc_end": "rear",
+    "arc_radius_mm": 35.0,
+    "binds": [
+     "side.motor",
+     "room"
+    ],
+    "end": -1,
+    "motor_centre": [
+     24.2,
+     59.5,
+     30.9
+    ],
+    "motor_end": -1,
+    "motor_where": "out",
+    "psi_deg": 75,
+    "screw_stroke_mm": 27.5,
+    "screw_unit_length_mm": 97.5,
+    "slack_mm": -19.4
+   },
+   "arc 45 mm, motor aft": {
+    "arc_end": "front",
+    "arc_radius_mm": 45.0,
+    "binds": [
+     "side.belt",
+     "room"
+    ],
+    "end": 1,
+    "motor_centre": [
+     5.9,
+     -52.2,
+     -24.8
+    ],
+    "motor_end": 1,
+    "motor_where": "aft",
+    "psi_deg": 110,
+    "screw_stroke_mm": 35.3,
+    "screw_unit_length_mm": 105.3,
+    "slack_mm": -15.7
+   },
+   "arc 45 mm, motor fore": {
+    "arc_end": "rear",
+    "arc_radius_mm": 45.0,
+    "binds": [
+     "side.motor",
+     "room"
+    ],
+    "end": -1,
+    "motor_centre": [
+     60.2,
+     57.1,
+     -56.1
+    ],
+    "motor_end": -1,
+    "motor_where": "fore",
+    "psi_deg": 60,
+    "screw_stroke_mm": 35.3,
+    "screw_unit_length_mm": 105.3,
+    "slack_mm": -24.0
+   },
+   "arc 45 mm, motor inline": {
+    "arc_end": "rear",
+    "arc_radius_mm": 45.0,
+    "binds": [
+     "side.screw",
+     "room"
+    ],
+    "end": -1,
+    "motor_centre": [
+     8.8,
+     -75.7,
+     -8.9
+    ],
+    "motor_end": 1,
+    "motor_where": "inline",
+    "psi_deg": 90,
+    "screw_stroke_mm": 35.3,
+    "screw_unit_length_mm": 105.3,
+    "slack_mm": -19.7
+   },
+   "arc 45 mm, motor out": {
+    "arc_end": "rear",
+    "arc_radius_mm": 45.0,
+    "binds": [
+     "side.motor",
+     "room"
+    ],
+    "end": -1,
+    "motor_centre": [
+     30.9,
+     -47.5,
+     48.2
+    ],
+    "motor_end": 1,
+    "motor_where": "out",
+    "psi_deg": 95,
+    "screw_stroke_mm": 35.3,
+    "screw_unit_length_mm": 105.3,
+    "slack_mm": -21.9
+   }
+  }
+ }
+}

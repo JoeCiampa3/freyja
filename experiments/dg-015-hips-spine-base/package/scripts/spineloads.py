@@ -89,7 +89,9 @@ def main() -> int:
             d[f"forward-back: AKE90-8, cable stage {n}:1"] = score(ake, 1, n, ETA_CABLE, fe)
         d["side: AKH70-48, cable stage 3:1"] = score(akh, 1, 3.0, ETA_CABLE, sd)
         for label, ax, R, cases in (("forward-back", fe, 50.0, (("RO60 lite", 2, 2.0), ("RO60 lite", 3, 1.5), ("RI85", 1, 1.5), ("RI85", 1, 1.0))),
-                                    ("side", sd, 45.0, (("RO60 lite", 1, 2.0), ("RO60 lite", 2, 1.0), ("RI85", 1, 1.0)))):
+                                    ("forward-back", fe, 40.0, (("RO60 lite", 2, 1.0), ("RO60 lite", 2, 2.5), ("RI85", 1, 1.0))),
+                                    ("side", sd, 45.0, (("RO60 lite", 1, 2.0), ("RO60 lite", 2, 1.0), ("RI85", 1, 1.0))),
+                                    ("side", sd, 35.0, (("RO60 lite", 1, 1.0), ("RO60 lite", 2, 1.0), ("RO60 lite", 1, 2.5)))):
             for kit, k, belt in cases:
                 G, extra = tangent(ax, R, belt)
                 key = f"{label}: tangent screw on a {R:g} mm arc, {k} x {kit}, belt {belt:g}:1"

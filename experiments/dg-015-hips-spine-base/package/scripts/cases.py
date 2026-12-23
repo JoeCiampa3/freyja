@@ -188,11 +188,11 @@ def side_band(shaft, psi_deg, end, e, m, R=45.0, motor=(80.0, 30.0)):
 def solve_band(F, pose, r_ball, floor_mode, fe_motor=(80.0, 48.0), side_motor=(80.0, 30.0), fe_R=50.0, side_R=45.0, slim=True):
     fe_shaft, side_shaft = POSES[pose]
     fes, sds = [], []
-    for be, y0, e, m in itertools.product(range(0, 360, 10), (-12, -6, 0, 6, 12), (1, -1), ("out", "left", "right", "inline")):
+    for be, y0, e, m in itertools.product(range(0, 360, 15), (-8, 0, 8), (1, -1), ("out", "left", "right", "inline")):
         parts, info = fe_band(fe_shaft, be, y0, e, m, R=fe_R, motor=fe_motor, slim=slim)
         mm = room(parts, F, r_ball, floor_mode)
         fes.append((mm[0], dict(beta_deg=be, y0_mm=y0, **info), parts, mm))
-    for psi, end, e, m in itertools.product(range(0, 360, 10), (1, -1), (1, -1), ("out", "fore", "aft", "inline")):
+    for psi, end, e, m in itertools.product(range(0, 360, 15), (1, -1), (1, -1), ("out", "fore", "aft", "inline")):
         parts, info = side_band(side_shaft, psi, end, e, m, R=side_R, motor=side_motor)
         mm = room(parts, F, r_ball, floor_mode)
         sds.append((mm[0], dict(psi_deg=psi, **info), parts, mm))
@@ -201,8 +201,8 @@ def solve_band(F, pose, r_ball, floor_mode, fe_motor=(80.0, 48.0), side_motor=(8
     out = {"fe_alone": {"slack_mm": round(fes[0][0], 1), "binds": list(fes[0][3][1:]), **fes[0][1]},
            "side_alone": {"slack_mm": round(sds[0][0], 1), "binds": list(sds[0][3][1:]), **sds[0][1]}}
     best = (-np.inf, None, None, "")
-    for a in fes[:80]:
-        for b in sds[:60]:
+    for a in fes[:40]:
+        for b in sds[:40]:
             cap = min(a[0], b[0])
             if cap <= best[0]:
                 continue
@@ -219,18 +219,24 @@ def room(parts, F, r_ball, floor_mode):
     """(the smallest margin of the parts in the room, the part and the rule that bind)."""
     worst = (np.inf, "", "")
     for p in parts:
-        S = p.surface()
+        S = surf(p)
         for rule, v in (("room", rf.sample(F, S).min()), ("hip joint room", rf.ball(S, r_ball).min()), ("floor", rf.floor(S, floor_mode).min())):
             if v < worst[0]:
                 worst = (float(v), p.name, rule)
     return worst
 
 
+def surf(p):
+    if getattr(p, "_S", None) is None:
+        p._S = p.surface()
+    return p._S
+
+
 def between(A, B):
     """The smallest gap between two sets, less the clearance."""
     best = (np.inf, "")
-    SA = [(p, p.surface()) for p in A]
-    SB = [(p, p.surface()) for p in B]
+    SA = [(p, surf(p)) for p in A]
+    SB = [(p, surf(p)) for p in B]
     for (a, sa), (b, sb) in itertools.product(SA, SB):
         if np.linalg.norm(a.at - b.at) - a.reach() - b.reach() > 30:
             continue
@@ -273,6 +279,11 @@ def solve(F, pose, n, r_ball, floor_mode, side=True):
     out["both"] = {"slack_mm": round(float(s), 1), "binds": why, "fe": {"theta_deg": a[1], "y0_mm": a[2], **a[4]},
                    "side": {"psi_deg": b[1], "pulley_end": "front" if b[2] > 0 else "rear", **b[4]}}
     return out, a[3] + b[3]
+
+
+def _band_job(job):
+    name, kw = job
+    return solve_band(rf.cached()["M"], **kw)[0]
 
 
 COLOURS = {"fe": "#c0392b", "side": "#2874a6", "hip": "#7f8c8d"}
@@ -322,12 +333,18 @@ def main() -> int:
         "the same, 53.3 mm, memo 148's lower shaft pose": dict(r_ball=53.3, pose="low (memo 148, bearings 30 apart)"),
         "tangent screws, slim shaft set, one RI85 on each, 53.3 mm": dict(r_ball=53.3, fe_motor=(91.0, 56.0), side_motor=(91.0, 56.0)),
     }
-    for i, (name, ch) in enumerate(bands.items()):
-        kw = {**dict(pose=base["pose"], r_ball=53.3, floor_mode="perineum"), **ch}
-        res, parts = solve_band(F, **kw)
+    from multiprocessing import Pool
+    jobs = [(name, {**dict(pose=base["pose"], r_ball=53.3, floor_mode="perineum"), **ch}) for name, ch in bands.items()]
+    with Pool(4) as pool:
+        results = pool.map(_band_job, jobs)
+    for i, ((name, kw), res) in enumerate(zip(jobs, results)):
         doc["band"][name] = {"settings": {k: (list(v) if isinstance(v, tuple) else v) for k, v in kw.items()}, **res}
         print(f"{name:80s} fe alone {res['fe_alone']['slack_mm']:+6.1f}  side alone {res['side_alone']['slack_mm']:+6.1f}  both {res['both']['slack_mm']:+6.1f}  ({res['both']['binds']})", flush=True)
         if i in (0, 1, 2):
+            fe_shaft, side_shaft = POSES[kw["pose"]]
+            a, b = res["both"]["fe"], res["both"]["side"]
+            parts = fe_band(fe_shaft, a["beta_deg"], a["y0_mm"], a["motor_end"], a["motor_where"], R=a["arc_radius_mm"], motor=kw.get("fe_motor", (80.0, 48.0)), slim=kw.get("slim", True))[0] + \
+                side_band(side_shaft, b["psi_deg"], 1 if b["arc_end"] == "front" else -1, b["motor_end"], b["motor_where"], R=b["arc_radius_mm"], motor=kw.get("side_motor", (80.0, 30.0)))[0]
             draw(parts, w, kw["r_ball"], PKG / f"figures/band-{i}.png", f"{name}: slack {res['both']['slack_mm']:+.1f} mm")
     (PKG / "data/cases.json").write_text(json.dumps(doc, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
     return 0
