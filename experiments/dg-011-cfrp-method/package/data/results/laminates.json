@@ -1,0 +1,1280 @@
+{
+ "cases": [
+  {
+   "calibration": {
+    "L3 tested strain, ref own": true,
+    "L3 tested strain, ref qi": true
+   },
+   "layup": "qi",
+   "material": "im7-8552",
+   "measured_MPa": 721.81211033,
+   "r": {
+    "L1 max-stress first ply|design": 1.87553182393899,
+    "L1 max-stress first ply|mean": 1.5334510518431093,
+    "L1 tsai-wu first ply|design": 2.1349436732243365,
+    "L1 tsai-wu first ply|mean": 1.7531289218172346,
+    "L2 fibre strain, 0 deg coupon|design": 0.8700313059709867,
+    "L2 fibre strain, 0 deg coupon|mean": 0.7669954974563474,
+    "L2 fibre strain, cross-ply coupon|design": 0.9720647352677504,
+    "L2 fibre strain, cross-ply coupon|mean": 0.8569453421614276,
+    "L3 tested strain, ref hard|design": 1.0216054296216486,
+    "L3 tested strain, ref hard|mean": 0.905975547666163,
+    "L3 tested strain, ref own|design": 1.1292794138700535,
+    "L3 tested strain, ref own|mean": 0.9697196269218101,
+    "L3 tested strain, ref qi|design": 1.1292794138700535,
+    "L3 tested strain, ref qi|mean": 0.9697196269218101
+   },
+   "test": "UNT"
+  },
+  {
+   "calibration": {
+    "N-b point stress, ref own, d0 from qi": true,
+    "N-b point stress, ref qi, d0 same ref": true,
+    "N-c open-hole strain, ref own": true,
+    "N-c open-hole strain, ref qi": true
+   },
+   "layup": "qi",
+   "material": "im7-8552",
+   "measured_MPa": 406.790663,
+   "r": {
+    "N-a full Kt, ref hard|design": 1.7816102160694658,
+    "N-a full Kt, ref hard|mean": 1.5799595855994473,
+    "N-a full Kt, ref own|design": 1.969386303372473,
+    "N-a full Kt, ref own|mean": 1.691124913741705,
+    "N-a full Kt, ref qi|design": 1.969386303372473,
+    "N-a full Kt, ref qi|mean": 1.691124913741705,
+    "N-b point stress, ref hard, d0 same ref|design": 1.1875566030561886,
+    "N-b point stress, ref hard, d0 same ref|mean": 1.053143623401509,
+    "N-b point stress, ref own, d0 from other material qi|design": 1.2428142521854733,
+    "N-b point stress, ref own, d0 from other material qi|mean": 1.0672127359802261,
+    "N-b point stress, ref own, d0 from qi|design": 1.129279413870054,
+    "N-b point stress, ref own, d0 from qi|mean": 0.9697196269218106,
+    "N-b point stress, ref qi, d0 same ref|design": 1.129279413870054,
+    "N-b point stress, ref qi, d0 same ref|mean": 0.9697196269218106,
+    "N-c open-hole strain, ref hard|design": 1.1727222953657404,
+    "N-c open-hole strain, ref hard|mean": 1.0356052650232759,
+    "N-c open-hole strain, ref own|design": 1.098113214709656,
+    "N-c open-hole strain, ref own|mean": 0.9697196269218101,
+    "N-c open-hole strain, ref qi|design": 1.098113214709656,
+    "N-c open-hole strain, ref qi|mean": 0.9697196269218101
+   },
+   "test": "OHT"
+  },
+  {
+   "calibration": {
+    "L3 tested strain, ref own": true,
+    "L3 tested strain, ref qi": true
+   },
+   "layup": "qi",
+   "material": "im7-8552",
+   "measured_MPa": 600.18859685,
+   "r": {
+    "L1 max-stress first ply|design": 1.0675304510257169,
+    "L1 max-stress first ply|mean": 0.9103629368588494,
+    "L1 tsai-wu first ply|design": 1.0149566704931303,
+    "L1 tsai-wu first ply|mean": 0.86777965476167,
+    "L2 fibre strain, 0 deg coupon|design": 1.0665561450730283,
+    "L2 fibre strain, 0 deg coupon|mean": 0.9095320734135617,
+    "L2 fibre strain, cross-ply coupon|design": 1.0665561450730283,
+    "L2 fibre strain, cross-ply coupon|mean": 0.9095320734135617,
+    "L3 tested strain, ref hard|design": 1.26720477955416,
+    "L3 tested strain, ref hard|mean": 1.1126311927747068,
+    "L3 tested strain, ref own|design": 1.2586431872181403,
+    "L3 tested strain, ref own|mean": 1.0201610947173985,
+    "L3 tested strain, ref qi|design": 1.2586431872181403,
+    "L3 tested strain, ref qi|mean": 1.0201610947173985
+   },
+   "test": "UNC"
+  },
+  {
+   "calibration": {
+    "N-b point stress, ref own, d0 from qi": true,
+    "N-b point stress, ref qi, d0 same ref": true,
+    "N-c open-hole strain, ref own": true,
+    "N-c open-hole strain, ref qi": true
+   },
+   "layup": "qi",
+   "material": "im7-8552",
+   "measured_MPa": 338.39467356,
+   "r": {
+    "N-a full Kt, ref hard|design": 2.210880508861358,
+    "N-a full Kt, ref hard|mean": 1.9411973955166322,
+    "N-a full Kt, ref own|design": 2.195943177558691,
+    "N-a full Kt, ref own|mean": 1.7798656670178412,
+    "N-a full Kt, ref qi|design": 2.195943177558691,
+    "N-a full Kt, ref qi|mean": 1.7798656670178412,
+    "N-b point stress, ref hard, d0 same ref|design": 1.401368904417481,
+    "N-b point stress, ref hard, d0 same ref|mean": 1.230429983217062,
+    "N-b point stress, ref own, d0 from other material qi|design": 1.3396596132673033,
+    "N-b point stress, ref own, d0 from other material qi|mean": 1.0858268900180335,
+    "N-b point stress, ref own, d0 from qi|design": 1.2586431872181396,
+    "N-b point stress, ref own, d0 from qi|mean": 1.020161094717398,
+    "N-b point stress, ref qi, d0 same ref|design": 1.2586431872181396,
+    "N-b point stress, ref qi, d0 same ref|mean": 1.020161094717398,
+    "N-c open-hole strain, ref hard|design": 1.3573967260878326,
+    "N-c open-hole strain, ref hard|mean": 1.1986871928818483,
+    "N-c open-hole strain, ref own|design": 1.155233273763749,
+    "N-c open-hole strain, ref own|mean": 1.0201610947173987,
+    "N-c open-hole strain, ref qi|design": 1.155233273763749,
+    "N-c open-hole strain, ref qi|mean": 1.0201610947173987
+   },
+   "test": "OHC"
+  },
+  {
+   "calibration": {
+    "L3 tested strain, ref own": true,
+    "L3 tested strain, ref soft": true
+   },
+   "layup": "soft",
+   "material": "im7-8552",
+   "measured_MPa": 462.0176665700001,
+   "r": {
+    "L1 max-stress first ply|design": 1.7450208984531026,
+    "L1 max-stress first ply|mean": 1.4267441896033453,
+    "L1 tsai-wu first ply|design": 2.2830089768887163,
+    "L1 tsai-wu first ply|mean": 1.884248608467778,
+    "L2 fibre strain, 0 deg coupon|design": 0.8894497233165926,
+    "L2 fibre strain, 0 deg coupon|mean": 0.784114236252977,
+    "L2 fibre strain, cross-ply coupon|design": 0.9937604588432473,
+    "L2 fibre strain, cross-ply coupon|mean": 0.876071691043658,
+    "L3 tested strain, ref hard|design": 1.0444068626951286,
+    "L3 tested strain, ref hard|mean": 0.9261962123350752,
+    "L3 tested strain, ref own|design": 1.0930723272632292,
+    "L3 tested strain, ref own|mean": 0.9636222830733238,
+    "L3 tested strain, ref qi|design": 1.154484045942294,
+    "L3 tested strain, ref qi|mean": 0.9913630095157012
+   },
+   "test": "UNT"
+  },
+  {
+   "calibration": {
+    "N-b point stress, ref soft, d0 same ref": true,
+    "N-c open-hole strain, ref own": true,
+    "N-c open-hole strain, ref soft": true
+   },
+   "layup": "soft",
+   "material": "im7-8552",
+   "measured_MPa": 300.95614305,
+   "r": {
+    "N-a full Kt, ref hard|design": 1.6875439817267572,
+    "N-a full Kt, ref hard|mean": 1.4965401893193289,
+    "N-a full Kt, ref own|design": 1.7661772373891222,
+    "N-a full Kt, ref own|mean": 1.5570129252711293,
+    "N-a full Kt, ref qi|design": 1.8654057851572967,
+    "N-a full Kt, ref qi|mean": 1.601836161912603,
+    "N-b point stress, ref hard, d0 same ref|design": 1.423929582504677,
+    "N-b point stress, ref hard, d0 same ref|mean": 1.2627628494745702,
+    "N-b point stress, ref own, d0 from other material qi|design": 1.4242523793516553,
+    "N-b point stress, ref own, d0 from other material qi|mean": 1.2555814425379284,
+    "N-b point stress, ref own, d0 from qi|design": 1.3053255594977067,
+    "N-b point stress, ref own, d0 from qi|mean": 1.1507388527037845,
+    "N-b point stress, ref qi, d0 same ref|design": 1.3786622308643417,
+    "N-b point stress, ref qi, d0 same ref|mean": 1.1838662847694479,
+    "N-c open-hole strain, ref hard|design": 1.3857328887671092,
+    "N-c open-hole strain, ref hard|mean": 1.2237102348903255,
+    "N-c open-hole strain, ref own|design": 1.091208565500992,
+    "N-c open-hole strain, ref own|mean": 0.9636222830733236,
+    "N-c open-hole strain, ref qi|design": 1.2975719854787733,
+    "N-c open-hole strain, ref qi|mean": 1.1458572802945108
+   },
+   "test": "OHT"
+  },
+  {
+   "calibration": {
+    "L3 tested strain, ref own": true,
+    "L3 tested strain, ref soft": true
+   },
+   "layup": "soft",
+   "material": "im7-8552",
+   "measured_MPa": 458.08765508,
+   "r": {
+    "L1 max-stress first ply|design": 1.3232538042427144,
+    "L1 max-stress first ply|mean": 1.0845713758080724,
+    "L1 tsai-wu first ply|design": 1.6646282321220276,
+    "L1 tsai-wu first ply|mean": 1.4022493932073177,
+    "L2 fibre strain, 0 deg coupon|design": 1.2720526837579922,
+    "L2 fibre strain, 0 deg coupon|mean": 1.0847743180650589,
+    "L2 fibre strain, cross-ply coupon|design": 1.2720526837579922,
+    "L2 fibre strain, cross-ply coupon|mean": 1.0847743180650589,
+    "L3 tested strain, ref hard|design": 1.5113608862967567,
+    "L3 tested strain, ref hard|mean": 1.3270051476802591,
+    "L3 tested strain, ref own|design": 1.1686763350369902,
+    "L3 tested strain, ref own|mean": 0.99380875652493,
+    "L3 tested strain, ref qi|design": 1.5011497065491304,
+    "L3 tested strain, ref qi|mean": 1.2167185613204665
+   },
+   "test": "UNC"
+  },
+  {
+   "calibration": {
+    "N-b point stress, ref soft, d0 same ref": true,
+    "N-c open-hole strain, ref own": true,
+    "N-c open-hole strain, ref soft": true
+   },
+   "layup": "soft",
+   "material": "im7-8552",
+   "measured_MPa": 267.51657159999996,
+   "r": {
+    "N-a full Kt, ref hard|design": 2.2066738608801564,
+    "N-a full Kt, ref hard|mean": 1.9375038742827912,
+    "N-a full Kt, ref own|design": 1.7063346972504492,
+    "N-a full Kt, ref own|mean": 1.4510179703742678,
+    "N-a full Kt, ref qi|design": 2.1917649508758443,
+    "N-a full Kt, ref qi|mean": 1.7764791120751564,
+    "N-b point stress, ref hard, d0 same ref|design": 1.770850862281488,
+    "N-b point stress, ref hard, d0 same ref|mean": 1.5548425470898088,
+    "N-b point stress, ref own, d0 from other material qi|design": 1.3239881523021626,
+    "N-b point stress, ref own, d0 from other material qi|mean": 1.1258814607994139,
+    "N-b point stress, ref own, d0 from qi|design": 1.249378758737103,
+    "N-b point stress, ref own, d0 from qi|mean": 1.0624357774899935,
+    "N-b point stress, ref qi, d0 same ref|design": 1.6048109308105025,
+    "N-b point stress, ref qi, d0 same ref|mean": 1.3007385195549834,
+    "N-c open-hole strain, ref hard|design": 1.6768510875588332,
+    "N-c open-hole strain, ref hard|mean": 1.4807903131016615,
+    "N-c open-hole strain, ref own|design": 1.12731395841603,
+    "N-c open-hole strain, ref own|mean": 0.99380875652493,
+    "N-c open-hole strain, ref qi|design": 1.4271098008892258,
+    "N-c open-hole strain, ref qi|mean": 1.260249275900632
+   },
+   "test": "OHC"
+  },
+  {
+   "calibration": {
+    "L3 tested strain, ref hard": true,
+    "L3 tested strain, ref own": true
+   },
+   "layup": "hard",
+   "material": "im7-8552",
+   "measured_MPa": 1210.92617191,
+   "r": {
+    "L1 max-stress first ply|design": 1.946164034534344,
+    "L1 max-stress first ply|mean": 1.591200558542481,
+    "L1 tsai-wu first ply|design": 2.356768523625258,
+    "L1 tsai-wu first ply|mean": 1.939696015615786,
+    "L2 fibre strain, 0 deg coupon|design": 0.9422097312626638,
+    "L2 fibre strain, 0 deg coupon|mean": 0.8306259976834873,
+    "L2 fibre strain, cross-ply coupon|design": 1.0527079275203484,
+    "L2 fibre strain, cross-ply coupon|mean": 0.9280381464476126,
+    "L3 tested strain, ref hard|design": 1.106358553645414,
+    "L3 tested strain, ref hard|mean": 0.9811359332000243,
+    "L3 tested strain, ref own|design": 1.106358553645414,
+    "L3 tested strain, ref own|mean": 0.9811359332000243,
+    "L3 tested strain, ref qi|design": 1.2229652493659162,
+    "L3 tested strain, ref qi|mean": 1.0501682672928991
+   },
+   "test": "UNT"
+  },
+  {
+   "calibration": {
+    "N-b point stress, ref hard, d0 same ref": true,
+    "N-c open-hole strain, ref hard": true,
+    "N-c open-hole strain, ref own": true
+   },
+   "layup": "hard",
+   "material": "im7-8552",
+   "measured_MPa": 597.0170086300001,
+   "r": {
+    "N-a full Kt, ref hard|design": 2.0665476225610484,
+    "N-a full Kt, ref hard|mean": 1.8326464991688007,
+    "N-a full Kt, ref own|design": 2.0665476225610484,
+    "N-a full Kt, ref own|mean": 1.8326464991688007,
+    "N-a full Kt, ref qi|design": 2.2843552121728474,
+    "N-a full Kt, ref qi|mean": 1.9615907780641146,
+    "N-b point stress, ref hard, d0 same ref|design": 1.106358553645414,
+    "N-b point stress, ref hard, d0 same ref|mean": 0.9811359332000241,
+    "N-b point stress, ref own, d0 from other material qi|design": 1.0358897898963675,
+    "N-b point stress, ref own, d0 from other material qi|mean": 0.9186431400141619,
+    "N-b point stress, ref own, d0 from qi|design": 0.9315715415803162,
+    "N-b point stress, ref own, d0 from qi|mean": 0.8261320986577046,
+    "N-b point stress, ref qi, d0 same ref|design": 1.029756238515149,
+    "N-b point stress, ref qi, d0 same ref|mean": 0.8842584245923597,
+    "N-c open-hole strain, ref hard|design": 1.1110410718337547,
+    "N-c open-hole strain, ref hard|mean": 0.9811359332000241,
+    "N-c open-hole strain, ref own|design": 1.1110410718337547,
+    "N-c open-hole strain, ref own|mean": 0.9811359332000241,
+    "N-c open-hole strain, ref qi|design": 1.0403561762977533,
+    "N-c open-hole strain, ref qi|mean": 0.9187156566656944
+   },
+   "test": "OHT"
+  },
+  {
+   "calibration": {
+    "L3 tested strain, ref hard": true,
+    "L3 tested strain, ref own": true
+   },
+   "layup": "hard",
+   "material": "im7-8552",
+   "measured_MPa": 833.1624358800001,
+   "r": {
+    "L1 max-stress first ply|design": 0.9656939722186881,
+    "L1 max-stress first ply|mean": 0.8235193664135719,
+    "L1 tsai-wu first ply|design": 1.0767087081854128,
+    "L1 tsai-wu first ply|mean": 0.9133868049226467,
+    "L2 fibre strain, 0 deg coupon|design": 0.9676473500962268,
+    "L2 fibre strain, 0 deg coupon|mean": 0.8251851576045234,
+    "L2 fibre strain, cross-ply coupon|design": 0.9676473500962268,
+    "L2 fibre strain, cross-ply coupon|mean": 0.8251851576045234,
+    "L3 tested strain, ref hard|design": 1.1496885115981366,
+    "L3 tested strain, ref hard|mean": 1.009449554340274,
+    "L3 tested strain, ref own|design": 1.1496885115981366,
+    "L3 tested strain, ref own|mean": 1.009449554340274,
+    "L3 tested strain, ref qi|design": 1.1419208922610538,
+    "L3 tested strain, ref qi|mean": 0.9255548191576587
+   },
+   "test": "UNC"
+  },
+  {
+   "calibration": {
+    "N-b point stress, ref hard, d0 same ref": true,
+    "N-c open-hole strain, ref hard": true,
+    "N-c open-hole strain, ref own": true
+   },
+   "layup": "hard",
+   "material": "im7-8552",
+   "measured_MPa": 436.02443268,
+   "r": {
+    "N-a full Kt, ref hard|design": 2.2643071288703704,
+    "N-a full Kt, ref hard|mean": 1.9881070386190378,
+    "N-a full Kt, ref own|design": 2.2643071288703704,
+    "N-a full Kt, ref own|mean": 1.9881070386190378,
+    "N-a full Kt, ref qi|design": 2.2490088322779664,
+    "N-a full Kt, ref qi|mean": 1.8228766783672625,
+    "N-b point stress, ref hard, d0 same ref|design": 1.149688511598136,
+    "N-b point stress, ref hard, d0 same ref|mean": 1.0094495543402735,
+    "N-b point stress, ref own, d0 from other material qi|design": 1.1005323441872277,
+    "N-b point stress, ref own, d0 from other material qi|mean": 0.966289454204071,
+    "N-b point stress, ref own, d0 from qi|design": 1.0285601064542012,
+    "N-b point stress, ref own, d0 from qi|mean": 0.9030963870632288,
+    "N-b point stress, ref qi, d0 same ref|design": 1.0216108647320763,
+    "N-b point stress, ref qi, d0 same ref|mean": 0.8280405985780256,
+    "N-c open-hole strain, ref hard|design": 1.1431034955150048,
+    "N-c open-hole strain, ref hard|mean": 1.009449554340274,
+    "N-c open-hole strain, ref own|design": 1.1431034955150048,
+    "N-c open-hole strain, ref own|mean": 1.009449554340274,
+    "N-c open-hole strain, ref qi|design": 0.9728557377477685,
+    "N-c open-hole strain, ref qi|mean": 0.8591075040536194
+   },
+   "test": "OHC"
+  },
+  {
+   "calibration": {
+    "L3 tested strain, ref own": true,
+    "L3 tested strain, ref qi": true
+   },
+   "layup": "qi",
+   "material": "im7-mtm451",
+   "measured_MPa": 915.69267717,
+   "r": {
+    "L1 max-stress first ply|design": 3.0154191611398127,
+    "L1 max-stress first ply|mean": 2.040434824426858,
+    "L1 tsai-wu first ply|design": 3.6445435251519522,
+    "L1 tsai-wu first ply|mean": 2.4962893302432816,
+    "L2 fibre strain, 0 deg coupon|design": 1.1373835895621476,
+    "L2 fibre strain, 0 deg coupon|mean": 1.0043984312025753,
+    "L2 fibre strain, cross-ply coupon|design": 1.1373835895621476,
+    "L2 fibre strain, cross-ply coupon|mean": 1.0043984312025753,
+    "L3 tested strain, ref hard|design": 1.1734416653298465,
+    "L3 tested strain, ref hard|mean": 0.9617816607190113,
+    "L3 tested strain, ref own|design": 1.0892576208096834,
+    "L3 tested strain, ref own|mean": 0.9602593435401056,
+    "L3 tested strain, ref qi|design": 1.0892576208096834,
+    "L3 tested strain, ref qi|mean": 0.9602593435401056
+   },
+   "test": "UNT"
+  },
+  {
+   "calibration": {
+    "N-b point stress, ref own, d0 from qi": true,
+    "N-b point stress, ref qi, d0 same ref": true,
+    "N-c open-hole strain, ref own": true,
+    "N-c open-hole strain, ref qi": true
+   },
+   "layup": "qi",
+   "material": "im7-mtm451",
+   "measured_MPa": 468.91242357000004,
+   "r": {
+    "N-a full Kt, ref hard|design": 1.8594572273719827,
+    "N-a full Kt, ref hard|mean": 1.5240568943621826,
+    "N-a full Kt, ref own|design": 1.7260576433641823,
+    "N-a full Kt, ref own|mean": 1.5216446025846677,
+    "N-a full Kt, ref qi|design": 1.7260576433641823,
+    "N-a full Kt, ref qi|mean": 1.5216446025846677,
+    "N-b point stress, ref hard, d0 same ref|design": 1.1161068220752552,
+    "N-b point stress, ref hard, d0 same ref|mean": 0.9147886124987876,
+    "N-b point stress, ref own, d0 from other material qi|design": 0.9897506448919254,
+    "N-b point stress, ref own, d0 from other material qi|mean": 0.872536750145331,
+    "N-b point stress, ref own, d0 from qi|design": 1.089257620809683,
+    "N-b point stress, ref own, d0 from qi|mean": 0.9602593435401052,
+    "N-b point stress, ref qi, d0 same ref|design": 1.089257620809683,
+    "N-b point stress, ref qi, d0 same ref|mean": 0.9602593435401052,
+    "N-c open-hole strain, ref hard|design": 1.0769780798753048,
+    "N-c open-hole strain, ref hard|mean": 0.882717732652932,
+    "N-c open-hole strain, ref own|design": 1.0892576208096834,
+    "N-c open-hole strain, ref own|mean": 0.9602593435401056,
+    "N-c open-hole strain, ref qi|design": 1.0892576208096834,
+    "N-c open-hole strain, ref qi|mean": 0.9602593435401056
+   },
+   "test": "OHT"
+  },
+  {
+   "calibration": {
+    "L3 tested strain, ref own": true,
+    "L3 tested strain, ref qi": true
+   },
+   "layup": "qi",
+   "material": "im7-mtm451",
+   "measured_MPa": 557.9926840100001,
+   "r": {
+    "L1 max-stress first ply|design": 1.5818161597640603,
+    "L1 max-stress first ply|mean": 1.1860663868319463,
+    "L1 tsai-wu first ply|design": 1.5104878370029402,
+    "L1 tsai-wu first ply|mean": 1.1399279910449223,
+    "L2 fibre strain, 0 deg coupon|design": 1.5805253726240394,
+    "L2 fibre strain, 0 deg coupon|mean": 1.1850985377997536,
+    "L2 fibre strain, cross-ply coupon|design": 1.5805253726240394,
+    "L2 fibre strain, cross-ply coupon|mean": 1.1850985377997536,
+    "L3 tested strain, ref hard|design": 1.7003997718508086,
+    "L3 tested strain, ref hard|mean": 1.3936894903055916,
+    "L3 tested strain, ref own|design": 1.216279911025875,
+    "L3 tested strain, ref own|mean": 0.9968929409003178,
+    "L3 tested strain, ref qi|design": 1.216279911025875,
+    "L3 tested strain, ref qi|mean": 0.9968929409003178
+   },
+   "test": "UNC"
+  },
+  {
+   "calibration": {
+    "N-b point stress, ref own, d0 from qi": true,
+    "N-b point stress, ref qi, d0 same ref": true,
+    "N-c open-hole strain, ref own": true,
+    "N-c open-hole strain, ref qi": true
+   },
+   "layup": "qi",
+   "material": "im7-mtm451",
+   "measured_MPa": 295.57823258999997,
+   "r": {
+    "N-a full Kt, ref hard|design": 2.7872612125787017,
+    "N-a full Kt, ref hard|mean": 2.2845078686873554,
+    "N-a full Kt, ref own|design": 1.9937016434383166,
+    "N-a full Kt, ref own|mean": 1.6340869207719229,
+    "N-a full Kt, ref qi|design": 1.9937016434383166,
+    "N-a full Kt, ref qi|mean": 1.6340869207719229,
+    "N-b point stress, ref hard, d0 same ref|design": 1.7366296658495708,
+    "N-b point stress, ref hard, d0 same ref|mean": 1.423384402841366,
+    "N-b point stress, ref own, d0 from other material qi|design": 1.142724919525919,
+    "N-b point stress, ref own, d0 from other material qi|mean": 0.9366054600913635,
+    "N-b point stress, ref own, d0 from qi|design": 1.216279911025875,
+    "N-b point stress, ref own, d0 from qi|mean": 0.9968929409003178,
+    "N-b point stress, ref qi, d0 same ref|design": 1.216279911025875,
+    "N-b point stress, ref qi, d0 same ref|mean": 0.9968929409003178,
+    "N-c open-hole strain, ref hard|design": 1.7498099020111009,
+    "N-c open-hole strain, ref hard|mean": 1.381448664786455,
+    "N-c open-hole strain, ref own|design": 1.1308124626039597,
+    "N-c open-hole strain, ref own|mean": 0.996892940900318,
+    "N-c open-hole strain, ref qi|design": 1.1308124626039597,
+    "N-c open-hole strain, ref qi|mean": 0.996892940900318
+   },
+   "test": "OHC"
+  },
+  {
+   "calibration": {
+    "L3 tested strain, ref own": true,
+    "L3 tested strain, ref soft": true
+   },
+   "layup": "soft",
+   "material": "im7-mtm451",
+   "measured_MPa": 517.8651982700001,
+   "r": {
+    "L1 max-stress first ply|design": 2.5007988327813924,
+    "L1 max-stress first ply|mean": 1.6922081987979383,
+    "L1 tsai-wu first ply|design": 3.6599481823993365,
+    "L1 tsai-wu first ply|mean": 2.54270969822817,
+    "L2 fibre strain, 0 deg coupon|design": 1.2755626269661229,
+    "L2 fibre strain, 0 deg coupon|mean": 0.9564334937438211,
+    "L2 fibre strain, cross-ply coupon|design": 1.2755626269661229,
+    "L2 fibre strain, cross-ply coupon|mean": 0.9564334937438211,
+    "L3 tested strain, ref hard|design": 1.0917714263279708,
+    "L3 tested strain, ref hard|mean": 0.8948427233867808,
+    "L3 tested strain, ref own|design": 1.164039546429,
+    "L3 tested strain, ref own|mean": 0.954075452734491,
+    "L3 tested strain, ref qi|design": 1.0134464979779954,
+    "L3 tested strain, ref qi|mean": 0.8934263577958502
+   },
+   "test": "UNT"
+  },
+  {
+   "calibration": {
+    "N-b point stress, ref soft, d0 same ref": true,
+    "N-c open-hole strain, ref own": true,
+    "N-c open-hole strain, ref soft": true
+   },
+   "layup": "soft",
+   "material": "im7-mtm451",
+   "measured_MPa": 323.91568386,
+   "r": {
+    "N-a full Kt, ref hard|design": 1.6753261017092098,
+    "N-a full Kt, ref hard|mean": 1.3731384933352149,
+    "N-a full Kt, ref own|design": 1.7862217205237838,
+    "N-a full Kt, ref own|mean": 1.4640312710345333,
+    "N-a full Kt, ref qi|design": 1.5551362948367604,
+    "N-a full Kt, ref qi|mean": 1.3709650766411825,
+    "N-b point stress, ref hard, d0 same ref|design": 1.3082719177818416,
+    "N-b point stress, ref hard, d0 same ref|mean": 1.0722918530445855,
+    "N-b point stress, ref own, d0 from other material qi|design": 1.3366742671710719,
+    "N-b point stress, ref own, d0 from other material qi|mean": 1.0955711174264386,
+    "N-b point stress, ref own, d0 from qi|design": 1.4579175900118202,
+    "N-b point stress, ref own, d0 from qi|mean": 1.1949451279445396,
+    "N-b point stress, ref qi, d0 same ref|design": 1.2693052228944344,
+    "N-b point stress, ref qi, d0 same ref|mean": 1.1189843218013145,
+    "N-c open-hole strain, ref hard|design": 1.223912402022879,
+    "N-c open-hole strain, ref hard|mean": 1.0031487183142367,
+    "N-c open-hole strain, ref own|design": 1.164039546429,
+    "N-c open-hole strain, ref own|mean": 0.9540754527344909,
+    "N-c open-hole strain, ref qi|design": 1.2378672658419028,
+    "N-c open-hole strain, ref qi|mean": 1.0912694897682222
+   },
+   "test": "OHT"
+  },
+  {
+   "calibration": {
+    "L3 tested strain, ref own": true,
+    "L3 tested strain, ref soft": true
+   },
+   "layup": "soft",
+   "material": "im7-mtm451",
+   "measured_MPa": 400.44748656,
+   "r": {
+    "L1 max-stress first ply|design": 1.8237419909483308,
+    "L1 max-stress first ply|mean": 1.3674655302803491,
+    "L1 tsai-wu first ply|design": 2.351120019940225,
+    "L1 tsai-wu first ply|mean": 1.710382083649938,
+    "L2 fibre strain, 0 deg coupon|design": 1.8326024592232604,
+    "L2 fibre strain, 0 deg coupon|mean": 1.3741092249522082,
+    "L2 fibre strain, cross-ply coupon|design": 1.8326024592232604,
+    "L2 fibre strain, cross-ply coupon|mean": 1.3741092249522082,
+    "L3 tested strain, ref hard|design": 1.9715955577371838,
+    "L3 tested strain, ref hard|mean": 1.6159682290245525,
+    "L3 tested strain, ref own|design": 1.22288218746781,
+    "L3 tested strain, ref own|mean": 1.020708066252944,
+    "L3 tested strain, ref qi|design": 1.4102636975382936,
+    "L3 tested strain, ref qi|mean": 1.155886825178351
+   },
+   "test": "UNC"
+  },
+  {
+   "calibration": {
+    "N-b point stress, ref soft, d0 same ref": true,
+    "N-c open-hole strain, ref own": true,
+    "N-c open-hole strain, ref soft": true
+   },
+   "layup": "soft",
+   "material": "im7-mtm451",
+   "measured_MPa": 262.34550385,
+   "r": {
+    "N-a full Kt, ref hard|design": 3.1893966887985647,
+    "N-a full Kt, ref hard|mean": 2.6141079992946596,
+    "N-a full Kt, ref own|design": 1.9782233654334944,
+    "N-a full Kt, ref own|mean": 1.6511717699716386,
+    "N-a full Kt, ref qi|design": 2.281345354837236,
+    "N-a full Kt, ref qi|mean": 1.869846783932115,
+    "N-b point stress, ref hard, d0 same ref|design": 2.55641633205657,
+    "N-b point stress, ref hard, d0 same ref|mean": 2.095301724814282,
+    "N-b point stress, ref own, d0 from other material qi|design": 1.468971348720773,
+    "N-b point stress, ref own, d0 from other material qi|mean": 1.2261123108175356,
+    "N-b point stress, ref own, d0 from qi|design": 1.5563503100576639,
+    "N-b point stress, ref own, d0 from qi|mean": 1.2990452650885016,
+    "N-b point stress, ref qi, d0 same ref|design": 1.7948289421662431,
+    "N-b point stress, ref qi, d0 same ref|mean": 1.471085961668118,
+    "N-c open-hole strain, ref hard|design": 2.509237521485651,
+    "N-c open-hole strain, ref hard|mean": 1.981005376472281,
+    "N-c open-hole strain, ref own|design": 1.2453360487078233,
+    "N-c open-hole strain, ref own|mean": 1.020708066252944,
+    "N-c open-hole strain, ref qi|design": 1.6215916127050491,
+    "N-c open-hole strain, ref qi|mean": 1.4295502439072296
+   },
+   "test": "OHC"
+  },
+  {
+   "calibration": {
+    "L3 tested strain, ref hard": true,
+    "L3 tested strain, ref own": true
+   },
+   "layup": "hard",
+   "material": "im7-mtm451",
+   "measured_MPa": 1425.90469517,
+   "r": {
+    "L1 max-stress first ply|design": 2.8483879703313195,
+    "L1 max-stress first ply|mean": 1.9274103192823366,
+    "L1 tsai-wu first ply|design": 3.7643222644355196,
+    "L1 tsai-wu first ply|mean": 2.5955609847444654,
+    "L2 fibre strain, 0 deg coupon|design": 1.1336031789556782,
+    "L2 fibre strain, 0 deg coupon|mean": 1.0010600337460924,
+    "L2 fibre strain, cross-ply coupon|design": 1.1336031789556782,
+    "L2 fibre strain, cross-ply coupon|mean": 1.0010600337460924,
+    "L3 tested strain, ref hard|design": 1.1695414056827087,
+    "L3 tested strain, ref hard|mean": 0.9585849119487134,
+    "L3 tested strain, ref own|design": 1.1695414056827087,
+    "L3 tested strain, ref own|mean": 0.9585849119487134,
+    "L3 tested strain, ref qi|design": 1.0856371702416636,
+    "L3 tested strain, ref qi|mean": 0.9570676546142279
+   },
+   "test": "UNT"
+  },
+  {
+   "calibration": {
+    "N-b point stress, ref hard, d0 same ref": true,
+    "N-c open-hole strain, ref hard": true,
+    "N-c open-hole strain, ref own": true
+   },
+   "layup": "hard",
+   "material": "im7-mtm451",
+   "measured_MPa": 795.58601023,
+   "r": {
+    "N-a full Kt, ref hard|design": 2.485621632798625,
+    "N-a full Kt, ref hard|mean": 2.0372766474421833,
+    "N-a full Kt, ref own|design": 2.485621632798625,
+    "N-a full Kt, ref own|mean": 2.0372766474421833,
+    "N-a full Kt, ref qi|design": 2.307300299597131,
+    "N-a full Kt, ref qi|mean": 2.0340520265482205,
+    "N-b point stress, ref hard, d0 same ref|design": 1.1695414056827094,
+    "N-b point stress, ref hard, d0 same ref|mean": 0.9585849119487139,
+    "N-b point stress, ref own, d0 from other material qi|design": 1.1131757505370914,
+    "N-b point stress, ref own, d0 from other material qi|mean": 0.9123862341488855,
+    "N-b point stress, ref own, d0 from qi|design": 1.238221289759749,
+    "N-b point stress, ref own, d0 from qi|mean": 1.0148766347648088,
+    "N-b point stress, ref qi, d0 same ref|design": 1.1493898810389347,
+    "N-b point stress, ref qi, d0 same ref|mean": 1.0132702783549583,
+    "N-c open-hole strain, ref hard|design": 1.1695414056827087,
+    "N-c open-hole strain, ref hard|mean": 0.9585849119487134,
+    "N-c open-hole strain, ref own|design": 1.1695414056827087,
+    "N-c open-hole strain, ref own|mean": 0.9585849119487134,
+    "N-c open-hole strain, ref qi|design": 1.182876339637162,
+    "N-c open-hole strain, ref qi|mean": 1.042791012602486
+   },
+   "test": "OHT"
+  },
+  {
+   "calibration": {
+    "L3 tested strain, ref hard": true,
+    "L3 tested strain, ref own": true
+   },
+   "layup": "hard",
+   "material": "im7-mtm451",
+   "measured_MPa": 644.1771465100001,
+   "r": {
+    "L1 max-stress first ply|design": 1.1772853998451775,
+    "L1 max-stress first ply|mean": 0.8827439471048565,
+    "L1 tsai-wu first ply|design": 1.3044336031241388,
+    "L1 tsai-wu first ply|mean": 0.9651768284591098,
+    "L2 fibre strain, 0 deg coupon|design": 1.17949628430809,
+    "L2 fibre strain, 0 deg coupon|mean": 0.8844016971097751,
+    "L2 fibre strain, cross-ply coupon|design": 1.17949628430809,
+    "L2 fibre strain, cross-ply coupon|mean": 0.8844016971097751,
+    "L3 tested strain, ref hard|design": 1.2689547712901097,
+    "L3 tested strain, ref hard|mean": 1.0400665524056132,
+    "L3 tested strain, ref own|design": 1.2689547712901097,
+    "L3 tested strain, ref own|mean": 1.0400665524056132,
+    "L3 tested strain, ref qi|design": 0.9076713734445332,
+    "L3 tested strain, ref qi|mean": 0.7439497903742829
+   },
+   "test": "UNC"
+  },
+  {
+   "calibration": {
+    "N-b point stress, ref hard, d0 same ref": true,
+    "N-c open-hole strain, ref hard": true,
+    "N-c open-hole strain, ref own": true
+   },
+   "layup": "hard",
+   "material": "im7-mtm451",
+   "measured_MPa": 344.25521701,
+   "r": {
+    "N-a full Kt, ref hard|design": 2.5692371871724413,
+    "N-a full Kt, ref hard|mean": 2.1058100131165514,
+    "N-a full Kt, ref own|design": 2.5692371871724413,
+    "N-a full Kt, ref own|mean": 2.1058100131165514,
+    "N-a full Kt, ref qi|design": 1.8377511154433648,
+    "N-a full Kt, ref qi|mean": 1.5062660309598754,
+    "N-b point stress, ref hard, d0 same ref|design": 1.2689547712901095,
+    "N-b point stress, ref hard, d0 same ref|mean": 1.0400665524056132,
+    "N-b point stress, ref own, d0 from other material qi|design": 1.1576390985143128,
+    "N-b point stress, ref own, d0 from other material qi|mean": 0.9488294881445061,
+    "N-b point stress, ref own, d0 from qi|design": 1.2388984106852567,
+    "N-b point stress, ref own, d0 from qi|mean": 1.0154316197355011,
+    "N-b point stress, ref qi, d0 same ref|design": 0.8861723423299608,
+    "N-b point stress, ref qi, d0 same ref|mean": 0.7263286555022646,
+    "N-c open-hole strain, ref hard|design": 1.3173987557700622,
+    "N-c open-hole strain, ref hard|mean": 1.0400665524056132,
+    "N-c open-hole strain, ref own|design": 1.3173987557700622,
+    "N-c open-hole strain, ref own|mean": 1.0400665524056132,
+    "N-c open-hole strain, ref qi|design": 0.8513672996886982,
+    "N-c open-hole strain, ref qi|mean": 0.7505418265541998
+   },
+   "test": "OHC"
+  }
+ ],
+ "d0_mm": {
+  "im7-8552.C.hard": 0.836887960293812,
+  "im7-8552.C.qi": 1.1230592828730352,
+  "im7-8552.T.hard": 0.7139255825682198,
+  "im7-8552.T.qi": 1.1216812285536117,
+  "im7-mtm451.C.hard": 0.8815910628806471,
+  "im7-mtm451.C.qi": 0.9386055489190999,
+  "im7-mtm451.T.hard": 0.9842476961958329,
+  "im7-mtm451.T.qi": 0.8482061945408863
+ },
+ "design": {
+  "coverage": 0.9,
+  "cv_floor": 0.06,
+  "n_assumed": 6
+ },
+ "hole_mm": 6.35,
+ "moduli": [
+  {
+   "ex_measured_MPa": 57847.011230000004,
+   "ex_theory_MPa": 59653.33651503404,
+   "kt_inf": 3.0,
+   "layup": "qi",
+   "material": "im7-8552",
+   "sense": "T",
+   "theory_over_measured": 1.0312259051353938
+  },
+  {
+   "ex_measured_MPa": 54192.79002,
+   "ex_theory_MPa": 53121.796450208974,
+   "kt_inf": 3.0,
+   "layup": "qi",
+   "material": "im7-8552",
+   "sense": "C",
+   "theory_over_measured": 0.9802373421003833
+  },
+  {
+   "ex_measured_MPa": 35990.631539999995,
+   "ex_theory_MPa": 37349.31432387954,
+   "kt_inf": 2.404801965246441,
+   "layup": "soft",
+   "material": "im7-8552",
+   "sense": "T",
+   "theory_over_measured": 1.037751012575856
+  },
+  {
+   "ex_measured_MPa": 33784.3093,
+   "ex_theory_MPa": 33994.77925525052,
+   "kt_inf": 2.423853878131571,
+   "layup": "soft",
+   "material": "im7-8552",
+   "sense": "C",
+   "theory_over_measured": 1.0062298137689178
+  },
+  {
+   "ex_measured_MPa": 90666.05455,
+   "ex_theory_MPa": 92409.26917668595,
+   "kt_inf": 3.6729840826844042,
+   "layup": "hard",
+   "material": "im7-8552",
+   "sense": "T",
+   "theory_over_measured": 1.0192267617173594
+  },
+  {
+   "ex_measured_MPa": 82047.60829999999,
+   "ex_theory_MPa": 81279.55274954005,
+   "kt_inf": 3.6484849760442746,
+   "layup": "hard",
+   "material": "im7-8552",
+   "sense": "C",
+   "theory_over_measured": 0.9906389038465129
+  },
+  {
+   "ex_measured_MPa": 56054.374410000004,
+   "ex_theory_MPa": 58374.20358061725,
+   "kt_inf": 3.0,
+   "layup": "qi",
+   "material": "im7-mtm451",
+   "sense": "T",
+   "theory_over_measured": 1.0413853369167811
+  },
+  {
+   "ex_measured_MPa": 52331.20563,
+   "ex_theory_MPa": 52494.30854905887,
+   "kt_inf": 3.0,
+   "layup": "qi",
+   "material": "im7-mtm451",
+   "sense": "C",
+   "theory_over_measured": 1.0031167430043952
+  },
+  {
+   "ex_measured_MPa": 33853.25687,
+   "ex_theory_MPa": 35482.787837138705,
+   "kt_inf": 2.378433127652426,
+   "layup": "soft",
+   "material": "im7-mtm451",
+   "sense": "T",
+   "theory_over_measured": 1.0481351313817833
+  },
+  {
+   "ex_measured_MPa": 33163.781169999995,
+   "ex_theory_MPa": 32490.956294433363,
+   "kt_inf": 2.393873621981304,
+   "layup": "soft",
+   "material": "im7-mtm451",
+   "sense": "C",
+   "theory_over_measured": 0.9797120577983047
+  },
+  {
+   "ex_measured_MPa": 87425.51875999999,
+   "ex_theory_MPa": 91202.68603255198,
+   "kt_inf": 3.6928472503744314,
+   "layup": "hard",
+   "material": "im7-mtm451",
+   "sense": "T",
+   "theory_over_measured": 1.043204402171419
+  },
+  {
+   "ex_measured_MPa": 84460.77325,
+   "ex_theory_MPa": 81207.08531069205,
+   "kt_inf": 3.6730040209431425,
+   "layup": "hard",
+   "material": "im7-mtm451",
+   "sense": "C",
+   "theory_over_measured": 0.9614769340356715
+  }
+ ],
+ "summary": {
+  "L1 max-stress first ply|design|unnotched": {
+   "S1": false,
+   "S2": false,
+   "above_2": [
+    "im7-mtm451 UNT qi 3.02",
+    "im7-mtm451 UNT soft 2.50",
+    "im7-mtm451 UNT hard 2.85"
+   ],
+   "below_1": [
+    "im7-8552 UNC hard 0.97"
+   ],
+   "max": 3.0154191611398127,
+   "median": 1.7843814447007167,
+   "min": 0.9656939722186881,
+   "n": 12
+  },
+  "L1 max-stress first ply|mean|unnotched": {
+   "S1": false,
+   "S2": false,
+   "above_2": [
+    "im7-mtm451 UNT qi 2.04"
+   ],
+   "below_1": [
+    "im7-8552 UNC qi 0.91",
+    "im7-8552 UNC hard 0.82",
+    "im7-mtm451 UNC hard 0.88"
+   ],
+   "max": 2.040434824426858,
+   "median": 1.3971048599418472,
+   "min": 0.8235193664135719,
+   "n": 12
+  },
+  "L1 tsai-wu first ply|design|unnotched": {
+   "S1": true,
+   "S2": false,
+   "above_2": [
+    "im7-8552 UNT qi 2.13",
+    "im7-8552 UNT soft 2.28",
+    "im7-8552 UNT hard 2.36",
+    "im7-mtm451 UNT qi 3.64",
+    "im7-mtm451 UNT soft 3.66",
+    "im7-mtm451 UNC soft 2.35",
+    "im7-mtm451 UNT hard 3.76"
+   ],
+   "below_1": [],
+   "max": 3.7643222644355196,
+   "median": 2.2089763250565264,
+   "min": 1.0149566704931303,
+   "n": 12
+  },
+  "L1 tsai-wu first ply|mean|unnotched": {
+   "S1": false,
+   "S2": false,
+   "above_2": [
+    "im7-mtm451 UNT qi 2.50",
+    "im7-mtm451 UNT soft 2.54",
+    "im7-mtm451 UNT hard 2.60"
+   ],
+   "below_1": [
+    "im7-8552 UNC qi 0.87",
+    "im7-8552 UNC hard 0.91",
+    "im7-mtm451 UNC hard 0.97"
+   ],
+   "max": 2.5955609847444654,
+   "median": 1.7317555027335862,
+   "min": 0.86777965476167,
+   "n": 12
+  },
+  "L2 fibre strain, 0 deg coupon|design|unnotched": {
+   "S1": false,
+   "S2": true,
+   "above_2": [],
+   "below_1": [
+    "im7-8552 UNT qi 0.87",
+    "im7-8552 UNT soft 0.89",
+    "im7-8552 UNT hard 0.94",
+    "im7-8552 UNC hard 0.97"
+   ],
+   "max": 1.8326024592232604,
+   "median": 1.135493384258913,
+   "min": 0.8700313059709867,
+   "n": 12
+  },
+  "L2 fibre strain, 0 deg coupon|mean|unnotched": {
+   "S1": false,
+   "S2": true,
+   "above_2": [],
+   "below_1": [
+    "im7-8552 UNT qi 0.77",
+    "im7-8552 UNC qi 0.91",
+    "im7-8552 UNT soft 0.78",
+    "im7-8552 UNT hard 0.83",
+    "im7-8552 UNC hard 0.83",
+    "im7-mtm451 UNT soft 0.96",
+    "im7-mtm451 UNC hard 0.88"
+   ],
+   "max": 1.3741092249522082,
+   "median": 0.9329827835786915,
+   "min": 0.7669954974563474,
+   "n": 12
+  },
+  "L2 fibre strain, cross-ply coupon|design|unnotched": {
+   "S1": false,
+   "S2": true,
+   "above_2": [],
+   "below_1": [
+    "im7-8552 UNT qi 0.97",
+    "im7-8552 UNT soft 0.99",
+    "im7-8552 UNC hard 0.97"
+   ],
+   "max": 1.8326024592232604,
+   "median": 1.135493384258913,
+   "min": 0.9676473500962268,
+   "n": 12
+  },
+  "L2 fibre strain, cross-ply coupon|mean|unnotched": {
+   "S1": false,
+   "S2": true,
+   "above_2": [],
+   "below_1": [
+    "im7-8552 UNT qi 0.86",
+    "im7-8552 UNC qi 0.91",
+    "im7-8552 UNT soft 0.88",
+    "im7-8552 UNT hard 0.93",
+    "im7-8552 UNC hard 0.83",
+    "im7-mtm451 UNT soft 0.96",
+    "im7-mtm451 UNC hard 0.88"
+   ],
+   "max": 1.3741092249522082,
+   "median": 0.9422358200957168,
+   "min": 0.8251851576045234,
+   "n": 12
+  },
+  "L3 tested strain, ref hard|design|unnotched": {
+   "S1": true,
+   "S2": true,
+   "above_2": [],
+   "below_1": [],
+   "max": 1.9715955577371838,
+   "median": 1.2203232224420033,
+   "min": 1.0216054296216486,
+   "n": 8
+  },
+  "L3 tested strain, ref hard|mean|unnotched": {
+   "S1": false,
+   "S2": true,
+   "above_2": [],
+   "below_1": [
+    "im7-8552 UNT qi 0.91",
+    "im7-8552 UNT soft 0.93",
+    "im7-mtm451 UNT qi 0.96",
+    "im7-mtm451 UNT soft 0.89"
+   ],
+   "max": 1.6159682290245525,
+   "median": 1.037206426746859,
+   "min": 0.8948427233867808,
+   "n": 8
+  },
+  "L3 tested strain, ref qi|design|unnotched": {
+   "S1": false,
+   "S2": true,
+   "above_2": [],
+   "below_1": [
+    "im7-mtm451 UNC hard 0.91"
+   ],
+   "max": 1.5011497065491304,
+   "median": 1.148202469101674,
+   "min": 0.9076713734445332,
+   "n": 8
+  },
+  "L3 tested strain, ref qi|mean|unnotched": {
+   "S1": false,
+   "S2": true,
+   "above_2": [],
+   "below_1": [
+    "im7-8552 UNT soft 0.99",
+    "im7-8552 UNC hard 0.93",
+    "im7-mtm451 UNT soft 0.89",
+    "im7-mtm451 UNT hard 0.96",
+    "im7-mtm451 UNC hard 0.74"
+   ],
+   "max": 1.2167185613204665,
+   "median": 0.9742153320649646,
+   "min": 0.7439497903742829,
+   "n": 8
+  },
+  "N-a full Kt, ref hard|design|open hole": {
+   "S1": true,
+   "S2": false,
+   "above_2": [
+    "im7-8552 OHC qi 2.21",
+    "im7-8552 OHC soft 2.21",
+    "im7-8552 OHT hard 2.07",
+    "im7-8552 OHC hard 2.26",
+    "im7-mtm451 OHC qi 2.79",
+    "im7-mtm451 OHC soft 3.19",
+    "im7-mtm451 OHT hard 2.49",
+    "im7-mtm451 OHC hard 2.57"
+   ],
+   "below_1": [],
+   "max": 3.1893966887985647,
+   "median": 2.2087771848707574,
+   "min": 1.6753261017092098,
+   "n": 12
+  },
+  "N-a full Kt, ref hard|mean|open hole": {
+   "S1": true,
+   "S2": false,
+   "above_2": [
+    "im7-mtm451 OHC qi 2.28",
+    "im7-mtm451 OHC soft 2.61",
+    "im7-mtm451 OHT hard 2.04",
+    "im7-mtm451 OHC hard 2.11"
+   ],
+   "below_1": [],
+   "max": 2.6141079992946596,
+   "median": 1.9393506348997116,
+   "min": 1.3731384933352149,
+   "n": 12
+  },
+  "N-a full Kt, ref own|design|open hole": {
+   "S1": true,
+   "S2": false,
+   "above_2": [
+    "im7-8552 OHC qi 2.20",
+    "im7-8552 OHT hard 2.07",
+    "im7-8552 OHC hard 2.26",
+    "im7-mtm451 OHT hard 2.49",
+    "im7-mtm451 OHC hard 2.57"
+   ],
+   "below_1": [],
+   "max": 2.5692371871724413,
+   "median": 1.9859625044359055,
+   "min": 1.7063346972504492,
+   "n": 12
+  },
+  "N-a full Kt, ref own|mean|open hole": {
+   "S1": true,
+   "S2": false,
+   "above_2": [
+    "im7-mtm451 OHT hard 2.04",
+    "im7-mtm451 OHC hard 2.11"
+   ],
+   "below_1": [],
+   "max": 2.1058100131165514,
+   "median": 1.671148341856672,
+   "min": 1.4510179703742678,
+   "n": 12
+  },
+  "N-a full Kt, ref qi|design|open hole": {
+   "S1": true,
+   "S2": false,
+   "above_2": [
+    "im7-8552 OHC qi 2.20",
+    "im7-8552 OHC soft 2.19",
+    "im7-8552 OHT hard 2.28",
+    "im7-8552 OHC hard 2.25",
+    "im7-mtm451 OHC soft 2.28",
+    "im7-mtm451 OHT hard 2.31"
+   ],
+   "below_1": [],
+   "max": 2.307300299597131,
+   "median": 2.0927332971570802,
+   "min": 1.5551362948367604,
+   "n": 12
+  },
+  "N-a full Kt, ref qi|mean|open hole": {
+   "S1": true,
+   "S2": false,
+   "above_2": [
+    "im7-mtm451 OHT hard 2.03"
+   ],
+   "below_1": [],
+   "max": 2.0340520265482205,
+   "median": 1.7338020129084306,
+   "min": 1.3709650766411825,
+   "n": 12
+  },
+  "N-b point stress, ref hard, d0 same ref|design|open hole": {
+   "S1": true,
+   "S2": false,
+   "above_2": [
+    "im7-mtm451 OHC soft 2.56"
+   ],
+   "below_1": [],
+   "max": 2.55641633205657,
+   "median": 1.412649243461079,
+   "min": 1.1161068220752552,
+   "n": 8
+  },
+  "N-b point stress, ref hard, d0 same ref|mean|open hole": {
+   "S1": false,
+   "S2": false,
+   "above_2": [
+    "im7-mtm451 OHC soft 2.10"
+   ],
+   "below_1": [
+    "im7-mtm451 OHT qi 0.91"
+   ],
+   "max": 2.095301724814282,
+   "median": 1.246596416345816,
+   "min": 0.9147886124987876,
+   "n": 8
+  },
+  "N-b point stress, ref own, d0 from other material qi|design|open hole": {
+   "S1": false,
+   "S2": true,
+   "above_2": [],
+   "below_1": [
+    "im7-mtm451 OHT qi 0.99"
+   ],
+   "max": 1.468971348720773,
+   "median": 1.2002266753498931,
+   "min": 0.9897506448919254,
+   "n": 12
+  },
+  "N-b point stress, ref own, d0 from other material qi|mean|open hole": {
+   "S1": false,
+   "S2": true,
+   "above_2": [],
+   "below_1": [
+    "im7-8552 OHT hard 0.92",
+    "im7-8552 OHC hard 0.97",
+    "im7-mtm451 OHT qi 0.87",
+    "im7-mtm451 OHC qi 0.94",
+    "im7-mtm451 OHT hard 0.91",
+    "im7-mtm451 OHC hard 0.95"
+   ],
+   "max": 1.2555814425379284,
+   "median": 1.0167510950921486,
+   "min": 0.872536750145331,
+   "n": 12
+  },
+  "N-b point stress, ref own, d0 from qi|design|open hole": {
+   "S1": false,
+   "S2": true,
+   "above_2": [],
+   "below_1": [
+    "im7-8552 OHT hard 0.93"
+   ],
+   "max": 1.5563503100576639,
+   "median": 1.2441385847111799,
+   "min": 0.9315715415803162,
+   "n": 8
+  },
+  "N-b point stress, ref own, d0 from qi|mean|open hole": {
+   "S1": false,
+   "S2": true,
+   "above_2": [],
+   "below_1": [
+    "im7-8552 OHT hard 0.83",
+    "im7-8552 OHC hard 0.90"
+   ],
+   "max": 1.2990452650885016,
+   "median": 1.0389336986127473,
+   "min": 0.8261320986577046,
+   "n": 8
+  },
+  "N-b point stress, ref qi, d0 same ref|design|open hole": {
+   "S1": false,
+   "S2": true,
+   "above_2": [],
+   "below_1": [
+    "im7-mtm451 OHC hard 0.89"
+   ],
+   "max": 1.7948289421662431,
+   "median": 1.2093475519666845,
+   "min": 0.8861723423299608,
+   "n": 8
+  },
+  "N-b point stress, ref qi, d0 same ref|mean|open hole": {
+   "S1": false,
+   "S2": true,
+   "above_2": [],
+   "below_1": [
+    "im7-8552 OHT hard 0.88",
+    "im7-8552 OHC hard 0.83",
+    "im7-mtm451 OHC hard 0.73"
+   ],
+   "max": 1.471085961668118,
+   "median": 1.0661273000781364,
+   "min": 0.7263286555022646,
+   "n": 8
+  },
+  "N-c open-hole strain, ref hard|design|open hole": {
+   "S1": true,
+   "S2": false,
+   "above_2": [
+    "im7-mtm451 OHC soft 2.51"
+   ],
+   "below_1": [],
+   "max": 2.509237521485651,
+   "median": 1.3715648074274709,
+   "min": 1.0769780798753048,
+   "n": 8
+  },
+  "N-c open-hole strain, ref hard|mean|open hole": {
+   "S1": false,
+   "S2": true,
+   "above_2": [],
+   "below_1": [
+    "im7-mtm451 OHT qi 0.88"
+   ],
+   "max": 1.981005376472281,
+   "median": 1.211198713886087,
+   "min": 0.882717732652932,
+   "n": 8
+  },
+  "N-c open-hole strain, ref qi|design|open hole": {
+   "S1": false,
+   "S2": true,
+   "above_2": [],
+   "below_1": [
+    "im7-8552 OHC hard 0.97",
+    "im7-mtm451 OHC hard 0.85"
+   ],
+   "max": 1.6215916127050491,
+   "median": 1.2103718027395325,
+   "min": 0.8513672996886982,
+   "n": 8
+  },
+  "N-c open-hole strain, ref qi|mean|open hole": {
+   "S1": false,
+   "S2": true,
+   "above_2": [],
+   "below_1": [
+    "im7-8552 OHT hard 0.92",
+    "im7-8552 OHC hard 0.86",
+    "im7-mtm451 OHC hard 0.75"
+   ],
+   "max": 1.4295502439072296,
+   "median": 1.0670302511853542,
+   "min": 0.7505418265541998,
+   "n": 8
+  }
+ },
+ "width_mm": 38.099999999999994
+}

@@ -1,0 +1,77 @@
+{
+ "forged": {
+  "coupons": 40,
+  "load_kN_upper": {
+   "compression": 53.808,
+   "tension": 42.56
+  },
+  "strip_mm": [
+   38.0,
+   4.0
+  ],
+  "types": [
+   "tension",
+   "compression",
+   "open-hole tension",
+   "open-hole compression"
+  ]
+ },
+ "laminate": {
+  "coupons": 50,
+  "load_kN_hard_upper": {
+   "UNC": 41.658121794,
+   "UNT": 71.2952347585
+  },
+  "load_kN_quasi_isotropic_upper": {
+   "OHC": 16.919733678,
+   "OHT": 23.4456211785,
+   "UNC": 30.009429842499998,
+   "UNT": 45.78463385850001
+  },
+  "strip_mm": [
+   25.0,
+   2.0
+  ],
+  "types": [
+   "tension",
+   "compression",
+   "open-hole tension",
+   "open-hole compression",
+   "short beam"
+  ]
+ },
+ "n_per_type": 10,
+ "optional": [
+  "in-plane shear (+-45 tension) where a laminate lacks +-45 plies",
+  "pin bearing where a bolt bears on the laminate",
+  "curved-beam (corner opening) where a shell has a loaded corner"
+ ],
+ "panels": 3,
+ "share_of_mean_at_plan": {
+  "cv10": 0.7645359868170941,
+  "cv15": 0.6468039802256411,
+  "cv5": 0.8587215920902564
+ },
+ "share_of_mean_at_plan_cov95": {
+  "cv10": 0.7089036586921833,
+  "cv15": 0.563355488038275,
+  "cv5": 0.82534219521531
+ },
+ "share_of_mean_at_plan_cov99": {
+  "cv10": 0.6018882154726941,
+  "cv15": 0.4028323232090413,
+  "cv5": 0.7611329292836165
+ },
+ "small_strip": {
+  "load_kN_quasi_isotropic_upper": {
+   "OHC": 7.6138801550999995,
+   "OHT": 10.550529530325,
+   "UNC": 13.504243429125,
+   "UNT": 20.603085236325
+  },
+  "strip_mm": [
+   15.0,
+   1.5
+  ]
+ }
+}

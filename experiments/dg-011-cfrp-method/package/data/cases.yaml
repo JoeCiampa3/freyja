@@ -1,0 +1,120 @@
+# Published cases for the scorer. Authored. Every strength, modulus, scatter and count is an entry id in sources/*.yaml;
+# this file types only the stacking sequences (copied from the `layup` field of the entries named beside them), the
+# scorer's own choices (tagged [design]) and counts that the extract could not read (n_assumed, with the reason).
+
+design:
+  cv_floor: 0.06          # [design] smallest scatter the design value may assume. Mirrors the handbook's modified-CV floor,
+                          # which the extract read only as "4 % + CV/2 with a 6 % floor" inferred from printed pairs (fetch-summary).
+  coverage: 0.90          # B-basis: 90 % of the population above the value, 95 % confidence (faa-ar-03-19.b-probability)
+  n_assumed: 6            # [design] where a specimen count was not read, the smallest count read in these two sources (6) is
+                          # used; it lowers the design value.
+
+layups:                   # 0 deg is the load direction
+  qi:   {half: [45, 0, -45, 90], repeat: 2}                            # 25/50/25, ncamp-im7-8552-mpdr.UNT1.rtd.mean
+  soft: {half: [45, -45, 0, 45, -45, 90, 45, -45, 45, -45], repeat: 1} # 10/80/10, ncamp-im7-8552-mpdr.UNT2.rtd.mean
+  hard: {half: [0, 45, 0, 90, 0, -45, 0, 45, 0, -45], repeat: 1}       # 50/40/10, ncamp-im7-8552-mpdr.UNT3.rtd.mean
+  # The MTM45-1 hard laminate is [0/0/45/0/90/-45/0/45/0/-45]S and its quasi-isotropic one is 3S: the same ply shares,
+  # so the in-plane theory used here gives the same numbers. The order of plies differs and is noted in the claims.
+
+hole: {d: ncamp-im7-8552-mpdr.hole.diameter, w: ncamp-im7-8552-mpdr.width.specimen}
+
+materials:
+  im7-8552:
+    name: "IM7 / 8552 unidirectional prepreg, autoclave cure (NCAMP)"
+    p: ncamp-im7-8552-mpdr
+    lamina:
+      E1t: ncamp-im7-8552-mpdr.E1t.rtd.mean
+      E1c: ncamp-im7-8552-mpdr.E1c.rtd.mean
+      E2t: ncamp-im7-8552-mpdr.E2t.rtd.mean
+      E2c: ncamp-im7-8552-mpdr.E2c.rtd.mean
+      G12: ncamp-im7-8552-mpdr.G12.rtd.mean
+      nu12t: ncamp-im7-8552-mpdr.nu12t.rtd.mean
+      nu12c: ncamp-im7-8552-mpdr.nu12c.rtd.mean
+      Xt:  {mean: ncamp-im7-8552-sar.F1tu-LT.rtd.mean, cv: ncamp-im7-8552-mpdr.F1tu-LT.rtd.cv, n: ncamp-im7-8552-mpdr.F1tu-LT.rtd.n}
+      Xtx: {mean: ncamp-im7-8552-sar.F1tu-UNT0.rtd.mean, cv: ncamp-im7-8552-mpdr.UNT0.rtd.cv, n: ncamp-im7-8552-mpdr.UNT0.rtd.n}
+      Xc:  {mean: ncamp-im7-8552-sar.F1cu.rtd.mean, cv: ncamp-im7-8552-mpdr.UNC0.rtd.cv, n: ncamp-im7-8552-mpdr.UNC0.rtd.n}
+      Yt:  {mean: ncamp-im7-8552-sar.F2tu.rtd.mean, cv: ncamp-im7-8552-mpdr.F2tu.rtd.cv, n: ncamp-im7-8552-mpdr.F2tu.rtd.n}
+      Yc:  {mean: ncamp-im7-8552-sar.F2cu.rtd.mean, cv: ncamp-im7-8552-mpdr.F2cu.rtd.cv, n: ncamp-im7-8552-mpdr.F2cu.rtd.n}
+      S:   {mean: ncamp-im7-8552-sar.IPS5.rtd.mean, cv: ncamp-im7-8552-sar.IPS5.rtd.cv, n: null}   # count not read
+    counts_not_read: []
+  im7-mtm451:
+    name: "IM7 / MTM45-1 unidirectional prepreg, vacuum bag and oven only (NCAMP)"
+    p: ncamp-im7-mtm451-mpdr
+    lamina:
+      E1t: ncamp-im7-mtm451-sar.E1t.rtd.mean
+      E1c: ncamp-im7-mtm451-sar.E1c.rtd.mean
+      E2t: ncamp-im7-mtm451-sar.E2t.rtd.mean
+      E2c: ncamp-im7-mtm451-sar.E2c.rtd.mean
+      G12: ncamp-im7-mtm451-mpdr.G12.rtd.mean
+      nu12t: ncamp-im7-mtm451-mpdr.nu12c.rtd.mean      # no tension value is reported; the compression one is used for both
+      nu12c: ncamp-im7-mtm451-mpdr.nu12c.rtd.mean
+      Xt:  {mean: ncamp-im7-mtm451-sar.F1tu.rtd.mean, cv: ncamp-im7-mtm451-sar.F1tu.rtd.cv, n: ncamp-im7-mtm451-sar.F1tu.rtd.n}   # backed out of cross-ply
+      Xtx: {mean: ncamp-im7-mtm451-sar.F1tu.rtd.mean, cv: ncamp-im7-mtm451-sar.F1tu.rtd.cv, n: ncamp-im7-mtm451-sar.F1tu.rtd.n}
+      Xc:  {mean: ncamp-im7-mtm451-sar.F1cu.rtd.mean, cv: ncamp-im7-mtm451-sar.F1cu.rtd.cv, n: ncamp-im7-mtm451-sar.F1cu.rtd.n}
+      Yt:  {mean: ncamp-im7-mtm451-sar.F2tu.rtd.mean, cv: ncamp-im7-mtm451-sar.F2tu.rtd.cv, n: ncamp-im7-mtm451-sar.F2tu.rtd.n}
+      Yc:  {mean: ncamp-im7-mtm451-sar.F2cu.rtd.mean, cv: ncamp-im7-mtm451-sar.F2cu.rtd.cv, n: ncamp-im7-mtm451-sar.F2cu.rtd.n}
+      S:   {mean: ncamp-im7-mtm451-mpdr.IPS5.rtd.mean, cv: null, n: null}                         # scatter and count not read
+    counts_not_read: [UNC1]
+
+# Laminate tests per material: <p>.<TEST><k>.rtd.mean/.cv/.n and <p>.<TEST><k>-E.rtd.mean, k = 1 (qi), 2 (soft), 3 (hard).
+tests: [UNT, UNC, OHT, OHC]
+layup_index: {qi: 1, soft: 2, hard: 3}
+
+forged:
+  source: feraboli-2009-notched
+  coupon_tension: A        # 4.19 mm thick, 38.1 mm wide: the family the hole series is cut beside
+  coupon_compression: O
+  unnotched_tension: [A, B, C, D, E, F]
+  unnotched_compression: [O, P, Q, R, S]
+  open_hole_tension: [G, H, I, J, K, L, M, N]
+  open_hole_compression: [T, U, V, W, X, Y]
+  # hole diameter and strip width per family, mm, copied from the `condition` field of the entries (Table 1 of the paper)
+  geometry:
+    G: {d: 3.18, w: 38.1}
+    H: {d: 6.35, w: 38.1}
+    I: {d: 9.53, w: 38.1}
+    J: {d: 12.7, w: 38.1}
+    K: {d: 6.35, w: 25.4}
+    L: {d: 3.18, w: 25.4}
+    M: {d: 12.7, w: 50.8}
+    N: {d: 6.35, w: 50.8}
+    T: {d: 3.18, w: 38.1}
+    U: {d: 6.35, w: 38.1}
+    V: {d: 9.53, w: 38.1}
+    W: {d: 12.7, w: 38.1}
+    X: {d: 6.35, w: 25.4}
+    Y: {d: 3.18, w: 25.4}
+  notch_reference_tension: J        # the largest hole over width tested (12.7 in 38.1): the notched coupon of the method
+  notch_reference_compression: W
+
+# Fatigue lines (approach G1). share(N) = allowed peak stress in the cycle over the static value of the same sign and the same
+# notch state. All three constants are [design]: each is the smallest round slope that keeps every failure point read from
+# faa-ar-01-24 on or above the line (needed: 0.094 reversed counting the one unclear point as a failure, 0.070 compression-compression, 0.051
+# tension-tension if the two unlabelled points were failures). They are fitted to those points, so those points do not test them.
+fatigue:
+  slope_tension_only: 0.06        # per decade of cycles, cycles with no compression (R >= 0)
+  slope_with_compression: 0.10    # any cycle that goes into compression (R < 0 or R > 1)
+  forged_cap: 0.40                # forged carbon: never above this share, whatever N ([design]; highest level read as surviving 1e6 cycles is 0.42)
+  factor: 1.5                     # adr-0019 D2, unchanged
+  lives: {arms_lifts: 1000000, legs_and_arm_swing: 50000000, pelvis_torso_head: 100000000}   # adr-0019 D2
+  points:
+    laminate_open_hole: faa-ar-01-24.sn.
+    survivors_other_material: niar-hybridcert.sn.
+    fibre_function_slope: nasa-cr-166407.fibre-fatigue-function.slope
+    forged_survivor_share: boursier-2010.fatigue.hcf.stress
+    forged_survivor_cycles: boursier-2010.fatigue.hcf.cycles
+    forged_vinyl_ester_share: martulli-2020.fatigue.retained
+
+# Coupon plan inputs ([design] unless an entry id).
+coupon_plan:
+  n_per_type: 10                  # coupons per type per laminate
+  panels: 3                       # lay-ups the coupons are spread over, so panel-to-panel scatter is in the number
+  strip_width_mm: 25.0
+  laminate_thickness_mm: 2.0
+  small_strip_width_mm: 15.0      # the smaller strip, if the load frame is small
+  small_strip_thickness_mm: 1.5
+  hole_mm: 6.0
+  forged_thickness_mm: 4.0
+  forged_width_mm: 38.0           # as feraboli-2009-notched family A; about three chip widths
+  forged_hole_mm: 12.7
+  short_beam_span_over_thickness: 4.0

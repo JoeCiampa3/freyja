@@ -1,0 +1,687 @@
+{
+ "cases": [
+  {
+   "calibration": {
+    "F1n net section, notched coupon": false
+   },
+   "family": "G",
+   "hole_mm": 3.18,
+   "measured_MPa": 262.0,
+   "r": {
+    "F0 full Kt|design": 4.096967097287577,
+    "F0 full Kt|mean": 3.0809648228712527,
+    "F1 net section|design": 1.4790901504481109,
+    "F1 net section|mean": 1.1122922433043176,
+    "F1n net section, notched coupon|design": 1.4790901504481109,
+    "F1n net section, notched coupon|mean": 1.1122922433043176,
+    "F2 point stress, paper d0|design": 1.4140196222947496,
+    "F2 point stress, paper d0|mean": 1.0633584824306
+   },
+   "test": "OHT",
+   "thickness_mm": 4.32,
+   "width_mm": 38.1
+  },
+  {
+   "calibration": {
+    "F1n net section, notched coupon": false
+   },
+   "family": "H",
+   "hole_mm": 6.35,
+   "measured_MPa": 239.0,
+   "r": {
+    "F0 full Kt|design": 3.826689318089414,
+    "F0 full Kt|mean": 2.8777129269347164,
+    "F1 net section|design": 1.4839585147348535,
+    "F1 net section|mean": 1.115953307392996,
+    "F1n net section, notched coupon|design": 1.4839585147348535,
+    "F1n net section, notched coupon|mean": 1.115953307392996,
+    "F2 point stress, paper d0|design": 1.4198921871271364,
+    "F2 point stress, paper d0|mean": 1.0677747164981355
+   },
+   "test": "OHT",
+   "thickness_mm": 4.27,
+   "width_mm": 38.1
+  },
+  {
+   "calibration": {
+    "F1n net section, notched coupon": false
+   },
+   "family": "I",
+   "hole_mm": 9.53,
+   "measured_MPa": 203.0,
+   "r": {
+    "F0 full Kt|design": 3.3920746682292626,
+    "F0 full Kt|mean": 2.550877876536058,
+    "F1 net section|design": 1.4007266329773331,
+    "F1 net section|mean": 1.0533620066217317,
+    "F1n net section, notched coupon|design": 1.4007266329773331,
+    "F1n net section, notched coupon|mean": 1.0533620066217317,
+    "F2 point stress, paper d0|design": 1.3683099612195617,
+    "F2 point stress, paper d0|mean": 1.0289843089276547
+   },
+   "test": "OHT",
+   "thickness_mm": 4.32,
+   "width_mm": 38.1
+  },
+  {
+   "calibration": {
+    "F1n net section, notched coupon": true
+   },
+   "family": "J",
+   "hole_mm": 12.7,
+   "measured_MPa": 188.0,
+   "r": {
+    "F0 full Kt|design": 3.3505773376238674,
+    "F0 full Kt|mean": 2.5196714223951577,
+    "F1 net section|design": 1.4591223889652323,
+    "F1 net section|mean": 1.0972762645914396,
+    "F1n net section, notched coupon|design": 1.4591223889652323,
+    "F1n net section, notched coupon|mean": 1.0972762645914396,
+    "F2 point stress, paper d0|design": 1.4648225391582914,
+    "F2 point stress, paper d0|mean": 1.101562840932637
+   },
+   "test": "OHT",
+   "thickness_mm": 4.32,
+   "width_mm": 38.1
+  },
+  {
+   "calibration": {
+    "F1n net section, notched coupon": false
+   },
+   "family": "K",
+   "hole_mm": 6.35,
+   "measured_MPa": 235.0,
+   "r": {
+    "F0 full Kt|design": 3.9264578175279694,
+    "F0 full Kt|mean": 2.9527399481193255,
+    "F1 net section|design": 1.6212470988502585,
+    "F1 net section|mean": 1.2191958495460442,
+    "F1n net section, notched coupon|design": 1.6212470988502585,
+    "F1n net section, notched coupon|mean": 1.2191958495460442,
+    "F2 point stress, paper d0|design": 1.456911265787259,
+    "F2 point stress, paper d0|mean": 1.0956134753699
+   },
+   "test": "OHT",
+   "thickness_mm": 4.32,
+   "width_mm": 25.4
+  },
+  {
+   "calibration": {
+    "F1n net section, notched coupon": false
+   },
+   "family": "L",
+   "hole_mm": 3.18,
+   "measured_MPa": 273.0,
+   "r": {
+    "F0 full Kt|design": 4.310423482040551,
+    "F0 full Kt|mean": 3.241486398227956,
+    "F1 net section|design": 1.614711439691211,
+    "F1 net section|mean": 1.214280961170047,
+    "F1n net section, notched coupon|design": 1.614711439691211,
+    "F1n net section, notched coupon|mean": 1.214280961170047,
+    "F2 point stress, paper d0|design": 1.4876915628735818,
+    "F2 point stress, paper d0|mean": 1.1187606011115914
+   },
+   "test": "OHT",
+   "thickness_mm": 3.86,
+   "width_mm": 25.4
+  },
+  {
+   "calibration": {
+    "F1n net section, notched coupon": false
+   },
+   "family": "M",
+   "hole_mm": 12.7,
+   "measured_MPa": 194.0,
+   "r": {
+    "F0 full Kt|design": 3.241416240852877,
+    "F0 full Kt|mean": 2.437581063553826,
+    "F1 net section|design": 1.338391222029575,
+    "F1 net section|mean": 1.006485084306096,
+    "F1n net section, notched coupon|design": 1.338391222029575,
+    "F1n net section, notched coupon|mean": 1.006485084306096,
+    "F2 point stress, paper d0|design": 1.417098932496884,
+    "F2 point stress, paper d0|mean": 1.065674157950124
+   },
+   "test": "OHT",
+   "thickness_mm": 3.96,
+   "width_mm": 50.8
+  },
+  {
+   "calibration": {
+    "F1n net section, notched coupon": false
+   },
+   "family": "N",
+   "hole_mm": 6.35,
+   "measured_MPa": 231.0,
+   "r": {
+    "F0 full Kt|design": 3.647078351540925,
+    "F0 full Kt|mean": 2.7426434824902723,
+    "F1 net section|design": 1.3659869173291541,
+    "F1 net section|mean": 1.027237354085603,
+    "F1n net section, notched coupon|design": 1.3659869173291541,
+    "F1n net section, notched coupon|mean": 1.027237354085603,
+    "F2 point stress, paper d0|design": 1.3532475794975096,
+    "F2 point stress, paper d0|mean": 1.0176572303516451
+   },
+   "test": "OHT",
+   "thickness_mm": 3.81,
+   "width_mm": 50.8
+  },
+  {
+   "calibration": {},
+   "family": "B",
+   "hole_mm": 0.0,
+   "measured_MPa": 262.0,
+   "r": {
+    "F1 net section|design": 1.3556385315918118,
+    "F1 net section|mean": 1.0194552529182879,
+    "F1n net section, notched coupon|design": 1.3556385315918118,
+    "F1n net section, notched coupon|mean": 1.0194552529182879
+   },
+   "test": "UNT",
+   "thickness_mm": 4.34,
+   "width_mm": 25.4
+  },
+  {
+   "calibration": {},
+   "family": "C",
+   "hole_mm": 0.0,
+   "measured_MPa": 280.0,
+   "r": {
+    "F1 net section|design": 1.4487740032278904,
+    "F1 net section|mean": 1.0894941634241244,
+    "F1n net section, notched coupon|design": 1.4487740032278904,
+    "F1n net section, notched coupon|mean": 1.0894941634241244
+   },
+   "test": "UNT",
+   "thickness_mm": 5.59,
+   "width_mm": 38.1
+  },
+  {
+   "calibration": {},
+   "family": "D",
+   "hole_mm": 0.0,
+   "measured_MPa": 234.0,
+   "r": {
+    "F1 net section|design": 1.2107611312690227,
+    "F1 net section|mean": 0.9105058365758755,
+    "F1n net section, notched coupon|design": 1.2107611312690227,
+    "F1n net section, notched coupon|mean": 0.9105058365758755
+   },
+   "test": "UNT",
+   "thickness_mm": 1.93,
+   "width_mm": 38.1
+  },
+  {
+   "calibration": {},
+   "family": "E",
+   "hole_mm": 0.0,
+   "measured_MPa": 284.0,
+   "r": {
+    "F1 net section|design": 1.4694707747025746,
+    "F1 net section|mean": 1.105058365758755,
+    "F1n net section, notched coupon|design": 1.4694707747025746,
+    "F1n net section, notched coupon|mean": 1.105058365758755
+   },
+   "test": "UNT",
+   "thickness_mm": 4.45,
+   "width_mm": 12.7
+  },
+  {
+   "calibration": {},
+   "family": "F",
+   "hole_mm": 0.0,
+   "measured_MPa": 231.0,
+   "r": {
+    "F1 net section|design": 1.1952385526630096,
+    "F1 net section|mean": 0.8988326848249028,
+    "F1n net section, notched coupon|design": 1.1952385526630096,
+    "F1n net section, notched coupon|mean": 0.8988326848249028
+   },
+   "test": "UNT",
+   "thickness_mm": 4.27,
+   "width_mm": 50.8
+  },
+  {
+   "calibration": {
+    "F1n net section, notched coupon": false
+   },
+   "family": "T",
+   "hole_mm": 3.18,
+   "measured_MPa": 308.0,
+   "r": {
+    "F0 full Kt|design": 3.1954125280225183,
+    "F0 full Kt|mean": 2.6671280159145745,
+    "F1 net section|design": 1.1536102401080257,
+    "F1 net section|mean": 0.9628885672367786,
+    "F1n net section, notched coupon|design": 1.4829096640799302,
+    "F1n net section, notched coupon|mean": 1.2377462613835573
+   },
+   "test": "OHC",
+   "thickness_mm": 2.11,
+   "width_mm": 38.1
+  },
+  {
+   "calibration": {
+    "F1n net section, notched coupon": false
+   },
+   "family": "U",
+   "hole_mm": 6.35,
+   "measured_MPa": 247.0,
+   "r": {
+    "F0 full Kt|design": 2.6238396381209292,
+    "F0 full Kt|mean": 2.19005093919134,
+    "F1 net section|design": 1.01750334261063,
+    "F1 net section|mean": 0.8492836676217764,
+    "F1n net section, notched coupon|design": 1.307950889764677,
+    "F1n net section, notched coupon|mean": 1.0917127071823205
+   },
+   "test": "OHC",
+   "thickness_mm": 4.19,
+   "width_mm": 38.1
+  },
+  {
+   "calibration": {
+    "F1n net section, notched coupon": false
+   },
+   "family": "V",
+   "hole_mm": 9.53,
+   "measured_MPa": 222.0,
+   "r": {
+    "F0 full Kt|design": 2.4611459701222227,
+    "F0 full Kt|mean": 2.0542547513358116,
+    "F1 net section|design": 1.0163080253757053,
+    "F1 net section|mean": 0.8482859673069613,
+    "F1n net section, notched coupon|design": 1.3064143677941848,
+    "F1n net section, notched coupon|mean": 1.090430212118341
+   },
+   "test": "OHC",
+   "thickness_mm": 4.19,
+   "width_mm": 38.1
+  },
+  {
+   "calibration": {
+    "F1n net section, notched coupon": true
+   },
+   "family": "W",
+   "hole_mm": 12.7,
+   "measured_MPa": 181.0,
+   "r": {
+    "F0 full Kt|design": 2.1402051489684526,
+    "F0 full Kt|mean": 1.7863737663164598,
+    "F1 net section|design": 0.9320248229378744,
+    "F1 net section|mean": 0.7779369627507162,
+    "F1n net section, notched coupon|design": 1.1980724243289804,
+    "F1n net section, notched coupon|mean": 1.0000000000000002
+   },
+   "test": "OHC",
+   "thickness_mm": 4.19,
+   "width_mm": 38.1
+  },
+  {
+   "calibration": {
+    "F1n net section, notched coupon": false
+   },
+   "family": "X",
+   "hole_mm": 6.35,
+   "measured_MPa": 209.0,
+   "r": {
+    "F0 full Kt|design": 2.316831195447548,
+    "F0 full Kt|mean": 1.9337989493791785,
+    "F1 net section|design": 0.9566270742493101,
+    "F1 net section|mean": 0.7984718242597899,
+    "F1n net section, notched coupon|design": 1.229697417727474,
+    "F1n net section, notched coupon|mean": 1.0263965623081648
+   },
+   "test": "OHC",
+   "thickness_mm": 4.19,
+   "width_mm": 25.4
+  },
+  {
+   "calibration": {
+    "F1n net section, notched coupon": false
+   },
+   "family": "Y",
+   "hole_mm": 3.18,
+   "measured_MPa": 291.0,
+   "r": {
+    "F0 full Kt|design": 3.0483534012614752,
+    "F0 full Kt|mean": 2.544381574401735,
+    "F1 net section|design": 1.1419321395558901,
+    "F1 net section|mean": 0.953141159388145,
+    "F1n net section, notched coupon|design": 1.4678980357458773,
+    "F1n net section, notched coupon|mean": 1.2252164442963636
+   },
+   "test": "OHC",
+   "thickness_mm": 4.19,
+   "width_mm": 25.4
+  },
+  {
+   "calibration": {},
+   "family": "P",
+   "hole_mm": 0.0,
+   "measured_MPa": 354.0,
+   "r": {
+    "F1 net section|design": 1.2152367857090518,
+    "F1 net section|mean": 1.0143266475644699,
+    "F1n net section, notched coupon|design": 1.5621275808930353,
+    "F1n net section, notched coupon|mean": 1.3038674033149174
+   },
+   "test": "UNC",
+   "thickness_mm": 5.59,
+   "width_mm": 38.1
+  },
+  {
+   "calibration": {},
+   "family": "Q",
+   "hole_mm": 0.0,
+   "measured_MPa": 295.0,
+   "r": {
+    "F1 net section|design": 1.0126973214242099,
+    "F1 net section|mean": 0.8452722063037249,
+    "F1n net section, notched coupon|design": 1.3017729840775294,
+    "F1n net section, notched coupon|mean": 1.086556169429098
+   },
+   "test": "UNC",
+   "thickness_mm": 1.93,
+   "width_mm": 38.1
+  },
+  {
+   "calibration": {},
+   "family": "R",
+   "hole_mm": 0.0,
+   "measured_MPa": 285.0,
+   "r": {
+    "F1 net section|design": 0.9783685986640671,
+    "F1 net section|mean": 0.8166189111747851,
+    "F1n net section, notched coupon|design": 1.2576450863121895,
+    "F1n net section, notched coupon|mean": 1.0497237569060776
+   },
+   "test": "UNC",
+   "thickness_mm": 4.19,
+   "width_mm": 25.4
+  },
+  {
+   "calibration": {},
+   "family": "S",
+   "hole_mm": 0.0,
+   "measured_MPa": 257.0,
+   "r": {
+    "F1 net section|design": 0.8822481749356675,
+    "F1 net section|mean": 0.7363896848137536,
+    "F1n net section, notched coupon|design": 1.1340869725692375,
+    "F1n net section, notched coupon|mean": 0.9465930018416209
+   },
+   "test": "UNC",
+   "thickness_mm": 4.19,
+   "width_mm": 12.7
+  }
+ ],
+ "flexure_over_tension_hexmc_datasheet": 1.6666666666666667,
+ "home_made_over_feraboli": 0.7470817120622568,
+ "home_made_tension_MPa": 192.0,
+ "strength_cv": {
+  "max": 0.19,
+  "median": 0.08,
+  "min": 0.03,
+  "n_families": 25
+ },
+ "summary": {
+  "F0 full Kt|design|C|hole": {
+   "S1": true,
+   "S2": false,
+   "above_2": [
+    "OHC T t2.11 w38.1 d3.18 3.20",
+    "OHC U t4.19 w38.1 d6.35 2.62",
+    "OHC V t4.19 w38.1 d9.53 2.46",
+    "OHC W t4.19 w38.1 d12.7 2.14",
+    "OHC X t4.19 w25.4 d6.35 2.32",
+    "OHC Y t4.19 w25.4 d3.18 3.05"
+   ],
+   "below_1": [],
+   "max": 3.1954125280225183,
+   "min": 2.1402051489684526,
+   "n": 6
+  },
+  "F0 full Kt|design|T|hole": {
+   "S1": true,
+   "S2": false,
+   "above_2": [
+    "OHT G t4.32 w38.1 d3.18 4.10",
+    "OHT H t4.27 w38.1 d6.35 3.83",
+    "OHT I t4.32 w38.1 d9.53 3.39",
+    "OHT J t4.32 w38.1 d12.7 3.35",
+    "OHT K t4.32 w25.4 d6.35 3.93",
+    "OHT L t3.86 w25.4 d3.18 4.31",
+    "OHT M t3.96 w50.8 d12.7 3.24",
+    "OHT N t3.81 w50.8 d6.35 3.65"
+   ],
+   "below_1": [],
+   "max": 4.310423482040551,
+   "min": 3.241416240852877,
+   "n": 8
+  },
+  "F0 full Kt|mean|C|hole": {
+   "S1": true,
+   "S2": false,
+   "above_2": [
+    "OHC T t2.11 w38.1 d3.18 2.67",
+    "OHC U t4.19 w38.1 d6.35 2.19",
+    "OHC V t4.19 w38.1 d9.53 2.05",
+    "OHC Y t4.19 w25.4 d3.18 2.54"
+   ],
+   "below_1": [],
+   "max": 2.6671280159145745,
+   "min": 1.7863737663164598,
+   "n": 6
+  },
+  "F0 full Kt|mean|T|hole": {
+   "S1": true,
+   "S2": false,
+   "above_2": [
+    "OHT G t4.32 w38.1 d3.18 3.08",
+    "OHT H t4.27 w38.1 d6.35 2.88",
+    "OHT I t4.32 w38.1 d9.53 2.55",
+    "OHT J t4.32 w38.1 d12.7 2.52",
+    "OHT K t4.32 w25.4 d6.35 2.95",
+    "OHT L t3.86 w25.4 d3.18 3.24",
+    "OHT M t3.96 w50.8 d12.7 2.44",
+    "OHT N t3.81 w50.8 d6.35 2.74"
+   ],
+   "below_1": [],
+   "max": 3.241486398227956,
+   "min": 2.437581063553826,
+   "n": 8
+  },
+  "F1 net section|design|C|hole": {
+   "S1": false,
+   "S2": true,
+   "above_2": [],
+   "below_1": [
+    "OHC W t4.19 w38.1 d12.7 0.93",
+    "OHC X t4.19 w25.4 d6.35 0.96"
+   ],
+   "max": 1.1536102401080257,
+   "min": 0.9320248229378744,
+   "n": 6
+  },
+  "F1 net section|design|C|no hole, other thickness or width": {
+   "S1": false,
+   "S2": true,
+   "above_2": [],
+   "below_1": [
+    "UNC R t4.19 w25.4 d0.0 0.98",
+    "UNC S t4.19 w12.7 d0.0 0.88"
+   ],
+   "max": 1.2152367857090518,
+   "min": 0.8822481749356675,
+   "n": 4
+  },
+  "F1 net section|design|T|hole": {
+   "S1": true,
+   "S2": true,
+   "above_2": [],
+   "below_1": [],
+   "max": 1.6212470988502585,
+   "min": 1.338391222029575,
+   "n": 8
+  },
+  "F1 net section|design|T|no hole, other thickness or width": {
+   "S1": true,
+   "S2": true,
+   "above_2": [],
+   "below_1": [],
+   "max": 1.4694707747025746,
+   "min": 1.1952385526630096,
+   "n": 5
+  },
+  "F1 net section|mean|C|hole": {
+   "S1": false,
+   "S2": true,
+   "above_2": [],
+   "below_1": [
+    "OHC T t2.11 w38.1 d3.18 0.96",
+    "OHC U t4.19 w38.1 d6.35 0.85",
+    "OHC V t4.19 w38.1 d9.53 0.85",
+    "OHC W t4.19 w38.1 d12.7 0.78",
+    "OHC X t4.19 w25.4 d6.35 0.80",
+    "OHC Y t4.19 w25.4 d3.18 0.95"
+   ],
+   "max": 0.9628885672367786,
+   "min": 0.7779369627507162,
+   "n": 6
+  },
+  "F1 net section|mean|C|no hole, other thickness or width": {
+   "S1": false,
+   "S2": true,
+   "above_2": [],
+   "below_1": [
+    "UNC Q t1.93 w38.1 d0.0 0.85",
+    "UNC R t4.19 w25.4 d0.0 0.82",
+    "UNC S t4.19 w12.7 d0.0 0.74"
+   ],
+   "max": 1.0143266475644699,
+   "min": 0.7363896848137536,
+   "n": 4
+  },
+  "F1 net section|mean|T|hole": {
+   "S1": true,
+   "S2": true,
+   "above_2": [],
+   "below_1": [],
+   "max": 1.2191958495460442,
+   "min": 1.006485084306096,
+   "n": 8
+  },
+  "F1 net section|mean|T|no hole, other thickness or width": {
+   "S1": false,
+   "S2": true,
+   "above_2": [],
+   "below_1": [
+    "UNT D t1.93 w38.1 d0.0 0.91",
+    "UNT F t4.27 w50.8 d0.0 0.90"
+   ],
+   "max": 1.105058365758755,
+   "min": 0.8988326848249028,
+   "n": 5
+  },
+  "F1n net section, notched coupon|design|C|hole": {
+   "S1": true,
+   "S2": true,
+   "above_2": [],
+   "below_1": [],
+   "max": 1.4829096640799302,
+   "min": 1.229697417727474,
+   "n": 5
+  },
+  "F1n net section, notched coupon|design|C|no hole, other thickness or width": {
+   "S1": true,
+   "S2": true,
+   "above_2": [],
+   "below_1": [],
+   "max": 1.5621275808930353,
+   "min": 1.1340869725692375,
+   "n": 4
+  },
+  "F1n net section, notched coupon|design|T|hole": {
+   "S1": true,
+   "S2": true,
+   "above_2": [],
+   "below_1": [],
+   "max": 1.6212470988502585,
+   "min": 1.338391222029575,
+   "n": 7
+  },
+  "F1n net section, notched coupon|design|T|no hole, other thickness or width": {
+   "S1": true,
+   "S2": true,
+   "above_2": [],
+   "below_1": [],
+   "max": 1.4694707747025746,
+   "min": 1.1952385526630096,
+   "n": 5
+  },
+  "F1n net section, notched coupon|mean|C|hole": {
+   "S1": true,
+   "S2": true,
+   "above_2": [],
+   "below_1": [],
+   "max": 1.2377462613835573,
+   "min": 1.0263965623081648,
+   "n": 5
+  },
+  "F1n net section, notched coupon|mean|C|no hole, other thickness or width": {
+   "S1": false,
+   "S2": true,
+   "above_2": [],
+   "below_1": [
+    "UNC S t4.19 w12.7 d0.0 0.95"
+   ],
+   "max": 1.3038674033149174,
+   "min": 0.9465930018416209,
+   "n": 4
+  },
+  "F1n net section, notched coupon|mean|T|hole": {
+   "S1": true,
+   "S2": true,
+   "above_2": [],
+   "below_1": [],
+   "max": 1.2191958495460442,
+   "min": 1.006485084306096,
+   "n": 7
+  },
+  "F1n net section, notched coupon|mean|T|no hole, other thickness or width": {
+   "S1": false,
+   "S2": true,
+   "above_2": [],
+   "below_1": [
+    "UNT D t1.93 w38.1 d0.0 0.91",
+    "UNT F t4.27 w50.8 d0.0 0.90"
+   ],
+   "max": 1.105058365758755,
+   "min": 0.8988326848249028,
+   "n": 5
+  },
+  "F2 point stress, paper d0|design|T|hole": {
+   "S1": true,
+   "S2": true,
+   "above_2": [],
+   "below_1": [],
+   "max": 1.4876915628735818,
+   "min": 1.3532475794975096,
+   "n": 8
+  },
+  "F2 point stress, paper d0|mean|T|hole": {
+   "S1": true,
+   "S2": true,
+   "above_2": [],
+   "below_1": [],
+   "max": 1.1187606011115914,
+   "min": 1.0176572303516451,
+   "n": 8
+  }
+ },
+ "thin_cv": 0.19,
+ "thin_over_reference_tension": 0.9105058365758755
+}

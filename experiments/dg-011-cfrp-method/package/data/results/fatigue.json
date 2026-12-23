@@ -1,0 +1,281 @@
+{
+ "failures": {
+  "max_r": 1.2707314604709146,
+  "min_r": 1.0503421725798876,
+  "n": 8
+ },
+ "fibre_function_slope": 0.033,
+ "forged": {
+  "line": 0.3999999999999999,
+  "r": 1.0500000000000003,
+  "survivor_cycles": 1000000.0,
+  "survivor_share": 0.42,
+  "vinyl_ester_share_at_1e6": 0.65
+ },
+ "largest_cycles_in_any_point": 1000000.0,
+ "lines": {
+  "factor": 1.5,
+  "forged_cap": 0.4,
+  "slope_tension_only": 0.06,
+  "slope_with_compression": 0.1
+ },
+ "lives": {
+  "arms_lifts": {
+   "cycles": 1000000,
+   "forged": 0.3999999999999999,
+   "forged_after_factor": 0.2666666666666666,
+   "tension_only": 0.64,
+   "tension_only_after_factor": 0.4266666666666667,
+   "with_compression": 0.3999999999999999,
+   "with_compression_after_factor": 0.2666666666666666
+  },
+  "legs_and_arm_swing": {
+   "cycles": 50000000,
+   "forged": 0.23010299956639813,
+   "forged_after_factor": 0.15340199971093207,
+   "tension_only": 0.5380617997398389,
+   "tension_only_after_factor": 0.35870786649322595,
+   "with_compression": 0.23010299956639813,
+   "with_compression_after_factor": 0.15340199971093207
+  },
+  "pelvis_torso_head": {
+   "cycles": 100000000,
+   "forged": 0.19999999999999996,
+   "forged_after_factor": 0.1333333333333333,
+   "tension_only": 0.52,
+   "tension_only_after_factor": 0.3466666666666667,
+   "with_compression": 0.19999999999999996,
+   "with_compression_after_factor": 0.1333333333333333
+  }
+ },
+ "other_material_survivors": [
+  {
+   "R": 5.0,
+   "cycles": 7772.0,
+   "id": "niar-hybridcert.sn.row-1",
+   "line": 0.6109467208072255,
+   "r": 1.1310444810987128,
+   "share_of_residual": 0.6910079168143685
+  },
+  {
+   "R": -1.0,
+   "cycles": 227669.0,
+   "id": "niar-hybridcert.sn.row-2",
+   "line": 0.46426961000193956,
+   "r": 1.274645808743576,
+   "share_of_residual": 0.5917793125159868
+  },
+  {
+   "R": 5.0,
+   "cycles": 23830.0,
+   "id": "niar-hybridcert.sn.row-3",
+   "line": 0.5622875957653544,
+   "r": 1.0642927552991557,
+   "share_of_residual": 0.5984386145676468
+  },
+  {
+   "R": -1.0,
+   "cycles": 148412.0,
+   "id": "niar-hybridcert.sn.row-4",
+   "line": 0.48285309823246103,
+   "r": 1.0261544154473188,
+   "share_of_residual": 0.4954818387636578
+  },
+  {
+   "R": 5.0,
+   "cycles": 11380.0,
+   "id": "niar-hybridcert.sn.row-5",
+   "line": 0.5943857737940947,
+   "r": 1.1816081224043682,
+   "share_of_residual": 0.7023310581567078
+  },
+  {
+   "R": -1.0,
+   "cycles": 212237.0,
+   "id": "niar-hybridcert.sn.row-6",
+   "line": 0.4673178901796241,
+   "r": 1.2866696324396159,
+   "share_of_residual": 0.6012837379898737
+  },
+  {
+   "R": 5.0,
+   "cycles": 38591.0,
+   "id": "niar-hybridcert.sn.row-7",
+   "line": 0.5413513967506474,
+   "r": 1.2080981309204573,
+   "share_of_residual": 0.654005610585636
+  },
+  {
+   "R": -1.0,
+   "cycles": 214055.0,
+   "id": "niar-hybridcert.sn.row-8",
+   "line": 0.46694746232510775,
+   "r": 1.0540277640282882,
+   "share_of_residual": 0.4921755896332167
+  }
+ ],
+ "points": [
+  {
+   "R": -1.0,
+   "cycles": 1000000.0,
+   "id": "faa-ar-01-24.sn.r-1.30",
+   "line": 0.3999999999999999,
+   "outcome": "survivor",
+   "r": 0.7500000000000001,
+   "share": 0.3
+  },
+  {
+   "R": -1.0,
+   "cycles": 1000000.0,
+   "id": "faa-ar-01-24.sn.r-1.40",
+   "line": 0.3999999999999999,
+   "outcome": "survivor",
+   "r": 1.0000000000000002,
+   "share": 0.4
+  },
+  {
+   "R": -1.0,
+   "cycles": 326955.0,
+   "id": "faa-ar-01-24.sn.r-1.50a",
+   "line": 0.44855120167480567,
+   "outcome": "failure",
+   "r": 1.1146999453643067,
+   "share": 0.5
+  },
+  {
+   "R": -1.0,
+   "cycles": 200000.0,
+   "id": "faa-ar-01-24.sn.r-1.50b",
+   "line": 0.46989700043360183,
+   "outcome": "unclear",
+   "r": 1.0640629745212682,
+   "share": 0.5
+  },
+  {
+   "R": -1.0,
+   "cycles": 50000.0,
+   "id": "faa-ar-01-24.sn.r-1.60",
+   "line": 0.5301029995663982,
+   "outcome": "failure",
+   "r": 1.1318555082517447,
+   "share": 0.6
+  },
+  {
+   "R": 0.1,
+   "cycles": 1000000.0,
+   "id": "faa-ar-01-24.sn.r0.1.40",
+   "line": 0.64,
+   "outcome": "survivor",
+   "r": 0.625,
+   "share": 0.4
+  },
+  {
+   "R": 0.1,
+   "cycles": 1000000.0,
+   "id": "faa-ar-01-24.sn.r0.1.50",
+   "line": 0.64,
+   "outcome": "survivor",
+   "r": 0.78125,
+   "share": 0.5
+  },
+  {
+   "R": 0.1,
+   "cycles": 1000000.0,
+   "id": "faa-ar-01-24.sn.r0.1.60",
+   "line": 0.64,
+   "outcome": "survivor",
+   "r": 0.9375,
+   "share": 0.6
+  },
+  {
+   "R": 0.1,
+   "cycles": 800000.0,
+   "id": "faa-ar-01-24.sn.r0.1.70",
+   "line": 0.6458146007804834,
+   "outcome": "unclear",
+   "r": 1.0839024065947598,
+   "share": 0.7
+  },
+  {
+   "R": 0.1,
+   "cycles": 600000.0,
+   "id": "faa-ar-01-24.sn.r0.1.80",
+   "line": 0.6533109249769814,
+   "outcome": "unclear",
+   "r": 1.224531795527814,
+   "share": 0.8
+  },
+  {
+   "R": 10.0,
+   "cycles": 1000000.0,
+   "id": "faa-ar-01-24.sn.r10.30",
+   "line": 0.3999999999999999,
+   "outcome": "survivor",
+   "r": 0.7500000000000001,
+   "share": 0.3
+  },
+  {
+   "R": 10.0,
+   "cycles": 1000000.0,
+   "id": "faa-ar-01-24.sn.r10.40",
+   "line": 0.3999999999999999,
+   "outcome": "survivor",
+   "r": 1.0000000000000002,
+   "share": 0.4
+  },
+  {
+   "R": 10.0,
+   "cycles": 1000000.0,
+   "id": "faa-ar-01-24.sn.r10.50",
+   "line": 0.3999999999999999,
+   "outcome": "survivor",
+   "r": 1.2500000000000002,
+   "share": 0.5
+  },
+  {
+   "R": 10.0,
+   "cycles": 1000000.0,
+   "id": "faa-ar-01-24.sn.r10.60",
+   "line": 0.3999999999999999,
+   "outcome": "survivor",
+   "r": 1.5000000000000002,
+   "share": 0.6
+  },
+  {
+   "R": 10.0,
+   "cycles": 31000.0,
+   "id": "faa-ar-01-24.sn.r10.70",
+   "line": 0.5508638306165727,
+   "outcome": "failure",
+   "r": 1.2707314604709146,
+   "share": 0.7
+  },
+  {
+   "R": 10.0,
+   "cycles": 3900.0,
+   "id": "faa-ar-01-24.sn.r10.80",
+   "line": 0.64089353929735,
+   "outcome": "failure",
+   "r": 1.2482572392242992,
+   "share": 0.8
+  },
+  {
+   "R": 10.0,
+   "cycles": 27.0,
+   "id": "faa-ar-01-24.sn.r10.90",
+   "line": 0.8568636235841013,
+   "outcome": "failure",
+   "r": 1.0503421725798876,
+   "share": 0.9
+  }
+ ],
+ "slope_needed": {
+  "compression only": 0.0698634424763128,
+  "reversed": 0.09432129235431207,
+  "tension only": 0.05082084140019556
+ },
+ "survivors": {
+  "confirming": 4,
+  "n": 9
+ }
+}
