@@ -1,6 +1,6 @@
 """Place version 2 of the Opus bench rig in the body mesh and measure the room round it.
 
-usage: python body_fit.py STL_DIR SKELETON_DIR [out.json]
+usage: python body_fit.py STL_DIR SKELETON_DIR [out.json [plan_v3.json]]
 
 The body mesh and the fitted bones share the CAD workbench frame (mm). They are moved into the bench frame
 with the layout's own rotation and pivot, so nothing here is placed by eye. Fixture parts are left out.
@@ -27,8 +27,8 @@ def read_obj(path):
     return {n: trimesh.Trimesh(v, f, process=True) for n, f in objects.items()}
 
 
-def load(stl_dir, skel_dir):
-    plan = json.loads((HERE / "plan_v2.json").read_text(encoding="utf-8"))
+def load(stl_dir, skel_dir, name="plan_v2.json"):
+    plan = json.loads((HERE / name).read_text(encoding="utf-8"))
     parts = {p["name"]: trimesh.load(Path(stl_dir) / (p["name"].replace(" ", "_") + ".stl")) for p in plan["parts"] if kept(p)}
     skin = trimesh.util.concatenate(list(read_obj(SKIN).values()))
     bones = {}
@@ -59,7 +59,7 @@ def sample(mesh, step=2.0):
 
 
 def main():
-    plan, parts, skin, bones = load(sys.argv[1], sys.argv[2])
+    plan, parts, skin, bones = load(sys.argv[1], sys.argv[2], *sys.argv[4:5])
     to_skin = signed(skin)
     spine = {n: signed(bones[n]) for n in ("third_lumbar_vertebra", "fourth_lumbar_vertebra", "fifth_lumbar_vertebra", "sacrum_(NIH_3D_female)")}
 

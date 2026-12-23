@@ -31,7 +31,7 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--no-save", action="store_true")
     ap.add_argument("--only", nargs="+", help="build just these parts, never saved: for testing a fix")
-    ap.add_argument("--plan", default="plan.json", choices=["plan.json", "plan_v2.json"])
+    ap.add_argument("--plan", default="plan.json", choices=["plan.json", "plan_v2.json", "plan_v3.json"])
     ap.add_argument("--body", action="store_true", help="L4 and L5 without the fixture, inside the body mesh")
     ap.add_argument("--skeleton", help="folder with freyja-skeleton-lumbar.obj and freyja-skeleton-pelvis.obj")
     a = ap.parse_args()

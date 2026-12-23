@@ -58,7 +58,7 @@ def joined(a, b):
         return (M[a] ^ M[b]).volume() < 6.0
     if P.get("straps"):          # version 2's threads, named screw by screw
         own = (("M5 tower", "L4 frame"), ("M5 riser", "L5 frame"), ("M5 lever", "tower"), ("M6 foot", "base"), ("M3 through L4", "L4 frame"), ("M3 through L5", "L5 frame"),
-               ("M5 block", "back block"), ("M3 block", "back block"), ("M4 fin", "stop fin"), ("M3 facet", "facet"), ("M5 arm", "lever arm"))
+               ("M5 block", "back block"), ("M3 block", "back block"), ("M4 fin", "stop fin"), ("M4 tail", "L4 tail"), ("M5 upright", "lever tower"), ("M5 pedestal", "|riser"), ("M5 pedestal", "riser|"), ("M3 facet", "facet"), ("M5 arm", "lever arm"))
         return any(k in s and t in s for k, t in own)
     return any(k in s and t in s for k, t in (("M5 tower", "upper plate"), ("M5 riser", "lower plate"), ("M5 lever", "tower"), ("M6 foot", "base")))
 
@@ -132,7 +132,7 @@ def main():
     for tag, q in (("neutral", (0, 0, 0)), ("forward", (f, 0, 0)), ("forward + side", (f, s, 0)), ("side right", (0, s, 0)), ("side left", (0, -s, 0)), ("back", (-b, 0, 0)), ("back + side", (-b, s, 0))):
         for i in ("facet pad right L4|facet face right L5", "facet pad left L4|facet face left L5", "spinous pad L4|spinous pad L5", "spinous pad L4|L5 vertebra",
                   "L4 blade|L5 vertebra", "L4 blade|bush back_R L5 mouth", "L4 blade|bush back_L L5 mouth", "dome plate|cup plate", "L4 vertebra|L5 vertebra", "L4 blade|L5 arch plate",
-                  "L4 stop fin|L5 back block", "L4 stop fin|L5 vertebra", "L4 vertebra|L5 back block", "bush front_R L4 mouth|bush front_R L5 mouth", "L4 frame plate|L5 vertebra"):
+                  "L4 tail|L5 back block", "L4 tail|L5 spinous tip", "L4 spinous tip|L5 back block", "L4 spinous tip|L5 spinous tip", "dome plate|L5 back block", "L4 stop fin|L5 back block", "L4 stop fin|L5 vertebra", "L4 vertebra|L5 back block", "bush front_R L4 mouth|bush front_R L5 mouth", "L4 frame plate|L5 vertebra"):
             a, c = i.split("|")
             if a not in M or c not in M:
                 continue

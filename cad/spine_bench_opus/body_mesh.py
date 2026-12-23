@@ -17,7 +17,7 @@ BONES = {"L3 bone": ("freyja-skeleton-lumbar.obj", "third_lumbar_vertebra"), "L4
          "L5 bone": ("freyja-skeleton-lumbar.obj", "fifth_lumbar_vertebra"), "sacrum": ("freyja-skeleton-pelvis.obj", "sacrum_(NIH_3D_female)")}
 LEFT_OUT_GROUPS = {"fixture", "phase A"}
 # M5 and M6 screws hold the fixture; terminals and adjusters end a cable that runs on in the real column
-LEFT_OUT_PREFIX = ("M5 tower", "M5 riser", "M5 arm", "M5 lever", "M6 foot", "terminal ", "adjuster ")
+LEFT_OUT_PREFIX = ("M5 tower", "M5 riser", "M5 arm", "M5 lever", "M5 upright", "M5 pedestal", "M6 foot", "terminal ", "adjuster ")
 
 
 def kept(part):
