@@ -1,0 +1,6534 @@
+{
+ "generated_by": "experiments/dg-014-shoulder-adduction-map/package/scripts/contact_map.py",
+ "inputs": {
+  "body_inputs_sha256_12": {
+   "abdomen": "1fc6d23c4c8f",
+   "forearm_R": "8aff8ba087e4",
+   "hand_R": "8aff8ba087e4",
+   "head_neck": "1fc6d23c4c8f",
+   "pelvis": "1fc6d23c4c8f",
+   "thigh_R": "b6236086cb62",
+   "thorax": "1fc6d23c4c8f",
+   "upper_arm_R": "8aff8ba087e4"
+  },
+  "model": "sim/models/freyja.xml"
+ },
+ "keepout": {
+  "offset_mm": 0.0,
+  "profile": [
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "upper_arm_R",
+    "points": 9,
+    "station_mm": -40.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "upper_arm_R",
+    "points": 56,
+    "station_mm": -35.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "upper_arm_R",
+    "points": 80,
+    "station_mm": -30.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "upper_arm_R",
+    "points": 125,
+    "station_mm": -25.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -9.9764,
+    "deepest_obstacle": "thorax",
+    "deepest_segment": "upper_arm_R",
+    "points": 129,
+    "station_mm": -20.0,
+    "thorax_mm": -9.9764
+   },
+   {
+    "any_mm": -5.5824,
+    "deepest_obstacle": "thorax",
+    "deepest_segment": "upper_arm_R",
+    "points": 147,
+    "station_mm": -15.0,
+    "thorax_mm": -5.5824
+   },
+   {
+    "any_mm": -4.41,
+    "deepest_obstacle": "thorax",
+    "deepest_segment": "upper_arm_R",
+    "points": 160,
+    "station_mm": -10.0,
+    "thorax_mm": -4.41
+   },
+   {
+    "any_mm": -1.8867,
+    "deepest_obstacle": "thorax",
+    "deepest_segment": "upper_arm_R",
+    "points": 162,
+    "station_mm": -5.0,
+    "thorax_mm": -1.8867
+   },
+   {
+    "any_mm": 4.1567,
+    "deepest_obstacle": "thorax",
+    "deepest_segment": "upper_arm_R",
+    "points": 173,
+    "station_mm": 0.0,
+    "thorax_mm": 4.1567
+   },
+   {
+    "any_mm": 4.7451,
+    "deepest_obstacle": "thorax",
+    "deepest_segment": "upper_arm_R",
+    "points": 191,
+    "station_mm": 5.0,
+    "thorax_mm": 4.7451
+   },
+   {
+    "any_mm": 5.8508,
+    "deepest_obstacle": "thorax",
+    "deepest_segment": "upper_arm_R",
+    "points": 202,
+    "station_mm": 10.0,
+    "thorax_mm": 5.8508
+   },
+   {
+    "any_mm": 6.9956,
+    "deepest_obstacle": "thorax",
+    "deepest_segment": "upper_arm_R",
+    "points": 198,
+    "station_mm": 15.0,
+    "thorax_mm": 6.9956
+   },
+   {
+    "any_mm": 36.1688,
+    "deepest_obstacle": "thorax",
+    "deepest_segment": "upper_arm_R",
+    "points": 202,
+    "station_mm": 20.0,
+    "thorax_mm": 36.1688
+   },
+   {
+    "any_mm": 37.5153,
+    "deepest_obstacle": "thorax",
+    "deepest_segment": "upper_arm_R",
+    "points": 263,
+    "station_mm": 25.0,
+    "thorax_mm": 37.5153
+   },
+   {
+    "any_mm": 31.3005,
+    "deepest_obstacle": "thorax",
+    "deepest_segment": "upper_arm_R",
+    "points": 274,
+    "station_mm": 30.0,
+    "thorax_mm": 31.3005
+   },
+   {
+    "any_mm": 27.7956,
+    "deepest_obstacle": "thorax",
+    "deepest_segment": "upper_arm_R",
+    "points": 364,
+    "station_mm": 35.0,
+    "thorax_mm": 27.7956
+   },
+   {
+    "any_mm": 22.668,
+    "deepest_obstacle": "thorax",
+    "deepest_segment": "upper_arm_R",
+    "points": 347,
+    "station_mm": 40.0,
+    "thorax_mm": 22.668
+   },
+   {
+    "any_mm": 20.2461,
+    "deepest_obstacle": "thorax",
+    "deepest_segment": "upper_arm_R",
+    "points": 355,
+    "station_mm": 45.0,
+    "thorax_mm": 20.2461
+   },
+   {
+    "any_mm": 17.1581,
+    "deepest_obstacle": "thorax",
+    "deepest_segment": "upper_arm_R",
+    "points": 337,
+    "station_mm": 50.0,
+    "thorax_mm": 17.1581
+   },
+   {
+    "any_mm": 14.935,
+    "deepest_obstacle": "thorax",
+    "deepest_segment": "upper_arm_R",
+    "points": 344,
+    "station_mm": 55.0,
+    "thorax_mm": 14.935
+   },
+   {
+    "any_mm": 11.9378,
+    "deepest_obstacle": "thorax",
+    "deepest_segment": "upper_arm_R",
+    "points": 347,
+    "station_mm": 60.0,
+    "thorax_mm": 11.9378
+   },
+   {
+    "any_mm": 10.3784,
+    "deepest_obstacle": "thorax",
+    "deepest_segment": "upper_arm_R",
+    "points": 319,
+    "station_mm": 65.0,
+    "thorax_mm": 10.3784
+   },
+   {
+    "any_mm": 8.04,
+    "deepest_obstacle": "thorax",
+    "deepest_segment": "upper_arm_R",
+    "points": 321,
+    "station_mm": 70.0,
+    "thorax_mm": 8.04
+   },
+   {
+    "any_mm": 6.9065,
+    "deepest_obstacle": "thorax",
+    "deepest_segment": "upper_arm_R",
+    "points": 342,
+    "station_mm": 75.0,
+    "thorax_mm": 6.9065
+   },
+   {
+    "any_mm": 5.1403,
+    "deepest_obstacle": "thorax",
+    "deepest_segment": "upper_arm_R",
+    "points": 336,
+    "station_mm": 80.0,
+    "thorax_mm": 5.1403
+   },
+   {
+    "any_mm": 3.4383,
+    "deepest_obstacle": "thorax",
+    "deepest_segment": "upper_arm_R",
+    "points": 318,
+    "station_mm": 85.0,
+    "thorax_mm": 3.4383
+   },
+   {
+    "any_mm": 1.4664,
+    "deepest_obstacle": "thorax",
+    "deepest_segment": "upper_arm_R",
+    "points": 305,
+    "station_mm": 90.0,
+    "thorax_mm": 1.4664
+   },
+   {
+    "any_mm": -0.0441,
+    "deepest_obstacle": "thorax",
+    "deepest_segment": "upper_arm_R",
+    "points": 303,
+    "station_mm": 95.0,
+    "thorax_mm": -0.0441
+   },
+   {
+    "any_mm": -2.4235,
+    "deepest_obstacle": "thorax",
+    "deepest_segment": "upper_arm_R",
+    "points": 315,
+    "station_mm": 100.0,
+    "thorax_mm": -2.4235
+   },
+   {
+    "any_mm": -4.7429,
+    "deepest_obstacle": "thorax",
+    "deepest_segment": "upper_arm_R",
+    "points": 322,
+    "station_mm": 105.0,
+    "thorax_mm": -4.7429
+   },
+   {
+    "any_mm": -7.3108,
+    "deepest_obstacle": "thorax",
+    "deepest_segment": "upper_arm_R",
+    "points": 314,
+    "station_mm": 110.0,
+    "thorax_mm": -7.3108
+   },
+   {
+    "any_mm": -9.4485,
+    "deepest_obstacle": "thorax",
+    "deepest_segment": "upper_arm_R",
+    "points": 313,
+    "station_mm": 115.0,
+    "thorax_mm": -9.4485
+   },
+   {
+    "any_mm": -11.9487,
+    "deepest_obstacle": "thorax",
+    "deepest_segment": "upper_arm_R",
+    "points": 327,
+    "station_mm": 120.0,
+    "thorax_mm": -11.9487
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "upper_arm_R",
+    "points": 310,
+    "station_mm": 125.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "upper_arm_R",
+    "points": 319,
+    "station_mm": 130.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "upper_arm_R",
+    "points": 320,
+    "station_mm": 135.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "upper_arm_R",
+    "points": 319,
+    "station_mm": 140.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "upper_arm_R",
+    "points": 319,
+    "station_mm": 145.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "upper_arm_R",
+    "points": 314,
+    "station_mm": 150.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "upper_arm_R",
+    "points": 308,
+    "station_mm": 155.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "upper_arm_R",
+    "points": 320,
+    "station_mm": 160.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "upper_arm_R",
+    "points": 313,
+    "station_mm": 165.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "upper_arm_R",
+    "points": 319,
+    "station_mm": 170.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "upper_arm_R",
+    "points": 307,
+    "station_mm": 175.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "upper_arm_R",
+    "points": 305,
+    "station_mm": 180.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "upper_arm_R",
+    "points": 312,
+    "station_mm": 185.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "upper_arm_R",
+    "points": 298,
+    "station_mm": 190.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "upper_arm_R",
+    "points": 311,
+    "station_mm": 195.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "upper_arm_R",
+    "points": 305,
+    "station_mm": 200.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "upper_arm_R",
+    "points": 301,
+    "station_mm": 205.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "upper_arm_R",
+    "points": 299,
+    "station_mm": 210.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "upper_arm_R",
+    "points": 303,
+    "station_mm": 215.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "upper_arm_R",
+    "points": 300,
+    "station_mm": 220.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "upper_arm_R",
+    "points": 323,
+    "station_mm": 225.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "upper_arm_R",
+    "points": 310,
+    "station_mm": 230.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "upper_arm_R",
+    "points": 287,
+    "station_mm": 235.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "upper_arm_R",
+    "points": 264,
+    "station_mm": 240.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "upper_arm_R",
+    "points": 203,
+    "station_mm": 245.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "upper_arm_R",
+    "points": 158,
+    "station_mm": 250.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "upper_arm_R",
+    "points": 170,
+    "station_mm": 255.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "forearm_R",
+    "points": 273,
+    "station_mm": 260.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "forearm_R",
+    "points": 225,
+    "station_mm": 265.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "forearm_R",
+    "points": 410,
+    "station_mm": 270.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "forearm_R",
+    "points": 278,
+    "station_mm": 275.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "forearm_R",
+    "points": 405,
+    "station_mm": 280.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "forearm_R",
+    "points": 267,
+    "station_mm": 285.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "forearm_R",
+    "points": 397,
+    "station_mm": 290.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "forearm_R",
+    "points": 266,
+    "station_mm": 295.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "forearm_R",
+    "points": 400,
+    "station_mm": 300.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "forearm_R",
+    "points": 261,
+    "station_mm": 305.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "forearm_R",
+    "points": 387,
+    "station_mm": 310.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "forearm_R",
+    "points": 259,
+    "station_mm": 315.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "forearm_R",
+    "points": 382,
+    "station_mm": 320.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "forearm_R",
+    "points": 248,
+    "station_mm": 325.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "forearm_R",
+    "points": 374,
+    "station_mm": 330.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "forearm_R",
+    "points": 248,
+    "station_mm": 335.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "forearm_R",
+    "points": 376,
+    "station_mm": 340.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "forearm_R",
+    "points": 245,
+    "station_mm": 345.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "forearm_R",
+    "points": 354,
+    "station_mm": 350.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "forearm_R",
+    "points": 235,
+    "station_mm": 355.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "forearm_R",
+    "points": 352,
+    "station_mm": 360.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "forearm_R",
+    "points": 234,
+    "station_mm": 365.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "forearm_R",
+    "points": 337,
+    "station_mm": 370.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "forearm_R",
+    "points": 227,
+    "station_mm": 375.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "forearm_R",
+    "points": 328,
+    "station_mm": 380.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "forearm_R",
+    "points": 221,
+    "station_mm": 385.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "forearm_R",
+    "points": 321,
+    "station_mm": 390.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "forearm_R",
+    "points": 217,
+    "station_mm": 395.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "forearm_R",
+    "points": 320,
+    "station_mm": 400.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "forearm_R",
+    "points": 208,
+    "station_mm": 405.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "forearm_R",
+    "points": 311,
+    "station_mm": 410.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "forearm_R",
+    "points": 204,
+    "station_mm": 415.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "forearm_R",
+    "points": 300,
+    "station_mm": 420.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "forearm_R",
+    "points": 191,
+    "station_mm": 425.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "forearm_R",
+    "points": 290,
+    "station_mm": 430.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "forearm_R",
+    "points": 192,
+    "station_mm": 435.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -12.0,
+    "deepest_obstacle": null,
+    "deepest_segment": "forearm_R",
+    "points": 286,
+    "station_mm": 440.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -11.981,
+    "deepest_obstacle": "pelvis",
+    "deepest_segment": "forearm_R",
+    "points": 188,
+    "station_mm": 445.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -11.3555,
+    "deepest_obstacle": "pelvis",
+    "deepest_segment": "forearm_R",
+    "points": 275,
+    "station_mm": 450.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -11.1344,
+    "deepest_obstacle": "pelvis",
+    "deepest_segment": "forearm_R",
+    "points": 182,
+    "station_mm": 455.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -10.0751,
+    "deepest_obstacle": "pelvis",
+    "deepest_segment": "forearm_R",
+    "points": 274,
+    "station_mm": 460.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -9.1297,
+    "deepest_obstacle": "pelvis",
+    "deepest_segment": "forearm_R",
+    "points": 176,
+    "station_mm": 465.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -9.6299,
+    "deepest_obstacle": "pelvis",
+    "deepest_segment": "forearm_R",
+    "points": 265,
+    "station_mm": 470.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -9.3578,
+    "deepest_obstacle": "thigh_R",
+    "deepest_segment": "forearm_R",
+    "points": 171,
+    "station_mm": 475.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -8.9698,
+    "deepest_obstacle": "thigh_R",
+    "deepest_segment": "forearm_R",
+    "points": 254,
+    "station_mm": 480.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -8.5697,
+    "deepest_obstacle": "thigh_R",
+    "deepest_segment": "forearm_R",
+    "points": 165,
+    "station_mm": 485.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -8.1036,
+    "deepest_obstacle": "thigh_R",
+    "deepest_segment": "forearm_R",
+    "points": 246,
+    "station_mm": 490.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -8.2147,
+    "deepest_obstacle": "thigh_R",
+    "deepest_segment": "forearm_R",
+    "points": 159,
+    "station_mm": 495.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -8.2564,
+    "deepest_obstacle": "thigh_R",
+    "deepest_segment": "forearm_R",
+    "points": 238,
+    "station_mm": 500.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -8.1502,
+    "deepest_obstacle": "thigh_R",
+    "deepest_segment": "forearm_R",
+    "points": 154,
+    "station_mm": 505.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -8.3153,
+    "deepest_obstacle": "thigh_R",
+    "deepest_segment": "forearm_R",
+    "points": 234,
+    "station_mm": 510.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -8.1232,
+    "deepest_obstacle": "thigh_R",
+    "deepest_segment": "hand_R",
+    "points": 175,
+    "station_mm": 515.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -6.9675,
+    "deepest_obstacle": "thigh_R",
+    "deepest_segment": "hand_R",
+    "points": 174,
+    "station_mm": 520.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -4.1709,
+    "deepest_obstacle": "thigh_R",
+    "deepest_segment": "hand_R",
+    "points": 196,
+    "station_mm": 525.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -0.6274,
+    "deepest_obstacle": "thigh_R",
+    "deepest_segment": "hand_R",
+    "points": 232,
+    "station_mm": 530.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": 4.4344,
+    "deepest_obstacle": "thigh_R",
+    "deepest_segment": "hand_R",
+    "points": 242,
+    "station_mm": 535.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": 6.687,
+    "deepest_obstacle": "thigh_R",
+    "deepest_segment": "hand_R",
+    "points": 271,
+    "station_mm": 540.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": 8.3839,
+    "deepest_obstacle": "thigh_R",
+    "deepest_segment": "hand_R",
+    "points": 257,
+    "station_mm": 545.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": 9.7898,
+    "deepest_obstacle": "thigh_R",
+    "deepest_segment": "hand_R",
+    "points": 285,
+    "station_mm": 550.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": 10.5561,
+    "deepest_obstacle": "thigh_R",
+    "deepest_segment": "hand_R",
+    "points": 277,
+    "station_mm": 555.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": 12.5952,
+    "deepest_obstacle": "thigh_R",
+    "deepest_segment": "hand_R",
+    "points": 310,
+    "station_mm": 560.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": 14.2893,
+    "deepest_obstacle": "thigh_R",
+    "deepest_segment": "hand_R",
+    "points": 311,
+    "station_mm": 565.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": 16.5595,
+    "deepest_obstacle": "thigh_R",
+    "deepest_segment": "hand_R",
+    "points": 340,
+    "station_mm": 570.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": 19.2237,
+    "deepest_obstacle": "thigh_R",
+    "deepest_segment": "hand_R",
+    "points": 362,
+    "station_mm": 575.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": 22.4632,
+    "deepest_obstacle": "thigh_R",
+    "deepest_segment": "hand_R",
+    "points": 363,
+    "station_mm": 580.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": 23.4634,
+    "deepest_obstacle": "thigh_R",
+    "deepest_segment": "hand_R",
+    "points": 328,
+    "station_mm": 585.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": 23.702,
+    "deepest_obstacle": "thigh_R",
+    "deepest_segment": "hand_R",
+    "points": 331,
+    "station_mm": 590.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": 21.6077,
+    "deepest_obstacle": "thigh_R",
+    "deepest_segment": "hand_R",
+    "points": 295,
+    "station_mm": 595.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": 17.6839,
+    "deepest_obstacle": "thigh_R",
+    "deepest_segment": "hand_R",
+    "points": 277,
+    "station_mm": 600.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -4.8836,
+    "deepest_obstacle": "thigh_R",
+    "deepest_segment": "hand_R",
+    "points": 243,
+    "station_mm": 605.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -5.7956,
+    "deepest_obstacle": "thigh_R",
+    "deepest_segment": "hand_R",
+    "points": 285,
+    "station_mm": 610.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -6.189,
+    "deepest_obstacle": "thigh_R",
+    "deepest_segment": "hand_R",
+    "points": 291,
+    "station_mm": 615.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -5.501,
+    "deepest_obstacle": "thigh_R",
+    "deepest_segment": "hand_R",
+    "points": 311,
+    "station_mm": 620.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -5.5033,
+    "deepest_obstacle": "thigh_R",
+    "deepest_segment": "hand_R",
+    "points": 265,
+    "station_mm": 625.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -2.8765,
+    "deepest_obstacle": "thigh_R",
+    "deepest_segment": "hand_R",
+    "points": 288,
+    "station_mm": 630.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -1.4805,
+    "deepest_obstacle": "thigh_R",
+    "deepest_segment": "hand_R",
+    "points": 259,
+    "station_mm": 635.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": -0.0914,
+    "deepest_obstacle": "thigh_R",
+    "deepest_segment": "hand_R",
+    "points": 266,
+    "station_mm": 640.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": 1.1992,
+    "deepest_obstacle": "thigh_R",
+    "deepest_segment": "hand_R",
+    "points": 206,
+    "station_mm": 645.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": 2.9142,
+    "deepest_obstacle": "thigh_R",
+    "deepest_segment": "hand_R",
+    "points": 211,
+    "station_mm": 650.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": 4.629,
+    "deepest_obstacle": "thigh_R",
+    "deepest_segment": "hand_R",
+    "points": 184,
+    "station_mm": 655.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": 6.9845,
+    "deepest_obstacle": "thigh_R",
+    "deepest_segment": "hand_R",
+    "points": 193,
+    "station_mm": 660.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": 7.0808,
+    "deepest_obstacle": "thigh_R",
+    "deepest_segment": "hand_R",
+    "points": 165,
+    "station_mm": 665.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": 5.7958,
+    "deepest_obstacle": "thigh_R",
+    "deepest_segment": "hand_R",
+    "points": 155,
+    "station_mm": 670.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": 5.1171,
+    "deepest_obstacle": "thigh_R",
+    "deepest_segment": "hand_R",
+    "points": 77,
+    "station_mm": 675.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": 4.9741,
+    "deepest_obstacle": "thigh_R",
+    "deepest_segment": "hand_R",
+    "points": 52,
+    "station_mm": 680.0,
+    "thorax_mm": -12.0
+   },
+   {
+    "any_mm": 3.3173,
+    "deepest_obstacle": "thigh_R",
+    "deepest_segment": "hand_R",
+    "points": 23,
+    "station_mm": 685.0,
+    "thorax_mm": -12.0
+   }
+  ],
+  "rule": "The keep-out, from the zero pose alone and before any other pose is computed: the station where the arm's skin and the thorax's separate, i.e. the upper edge of the last station bin",
+  "rule_s0_mm": 95.0,
+  "s0_mm": 95.0
+ },
+ "map": [
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -12.0,
+   "fe_deg": -57.3,
+   "tol_0": {
+    "aa_deg": 13.5532,
+    "contact_station_mm": 95.1242,
+    "direction_xyz": [
+     -0.8181,
+     0.2343,
+     -0.5252
+    ],
+    "isb_elevation_deg": 58.3186,
+    "isb_plane_deg": -105.985,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 58.7545,
+    "obstacle": "thorax",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 13.5532,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": 10.7589,
+    "direction_xyz": [
+     -0.8267,
+     0.1867,
+     -0.5307
+    ],
+    "isb_elevation_deg": 57.9443,
+    "isb_plane_deg": -102.7243,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 19.1809,
+    "direction_xyz": [
+     -0.7948,
+     0.3286,
+     -0.5102
+    ],
+    "isb_elevation_deg": 59.3196,
+    "isb_plane_deg": -112.4592,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -12.0,
+   "fe_deg": -55.0,
+   "tol_0": {
+    "aa_deg": 13.1246,
+    "contact_station_mm": 95.1242,
+    "direction_xyz": [
+     -0.7978,
+     0.2271,
+     -0.5586
+    ],
+    "isb_elevation_deg": 56.0414,
+    "isb_plane_deg": -105.8883,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 58.1883,
+    "obstacle": "thorax",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 13.1246,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": 10.2203,
+    "direction_xyz": [
+     -0.8062,
+     0.1774,
+     -0.5645
+    ],
+    "isb_elevation_deg": 55.6341,
+    "isb_plane_deg": -102.4128,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 18.7233,
+    "direction_xyz": [
+     -0.7758,
+     0.321,
+     -0.5432
+    ],
+    "isb_elevation_deg": 57.0967,
+    "isb_plane_deg": -112.478,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -12.0,
+   "fe_deg": -52.5,
+   "tol_0": {
+    "aa_deg": 12.356,
+    "contact_station_mm": 95.1367,
+    "direction_xyz": [
+     -0.775,
+     0.214,
+     -0.5947
+    ],
+    "isb_elevation_deg": 53.5116,
+    "isb_plane_deg": -105.4358,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 57.461,
+    "obstacle": "thorax",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 12.356,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": 9.6915,
+    "direction_xyz": [
+     -0.782,
+     0.1683,
+     -0.6001
+    ],
+    "isb_elevation_deg": 53.1248,
+    "isb_plane_deg": -102.1484,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 18.1568,
+    "direction_xyz": [
+     -0.7539,
+     0.3116,
+     -0.5784
+    ],
+    "isb_elevation_deg": 54.6584,
+    "isb_plane_deg": -112.4587,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -12.0,
+   "fe_deg": -50.0,
+   "tol_0": {
+    "aa_deg": 11.9231,
+    "contact_station_mm": 95.1242,
+    "direction_xyz": [
+     -0.7495,
+     0.2066,
+     -0.6289
+    ],
+    "isb_elevation_deg": 51.0295,
+    "isb_plane_deg": -105.4104,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 56.711,
+    "obstacle": "thorax",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 11.9231,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": 9.1904,
+    "direction_xyz": [
+     -0.7562,
+     0.1597,
+     -0.6345
+    ],
+    "isb_elevation_deg": 50.6144,
+    "isb_plane_deg": -101.9259,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 17.5901,
+    "direction_xyz": [
+     -0.7302,
+     0.3022,
+     -0.6127
+    ],
+    "isb_elevation_deg": 52.2126,
+    "isb_plane_deg": -112.4823,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -12.0,
+   "fe_deg": -47.5,
+   "tol_0": {
+    "aa_deg": 11.3879,
+    "contact_station_mm": 95.1367,
+    "direction_xyz": [
+     -0.7228,
+     0.1975,
+     -0.6623
+    ],
+    "isb_elevation_deg": 48.5253,
+    "isb_plane_deg": -105.2797,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 55.9569,
+    "obstacle": "thorax",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 11.3879,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": 8.6041,
+    "direction_xyz": [
+     -0.729,
+     0.1496,
+     -0.668
+    ],
+    "isb_elevation_deg": 48.0881,
+    "isb_plane_deg": -101.5975,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 17.0599,
+    "direction_xyz": [
+     -0.7048,
+     0.2934,
+     -0.6459
+    ],
+    "isb_elevation_deg": 49.7696,
+    "isb_plane_deg": -112.5983,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -12.0,
+   "fe_deg": -45.0,
+   "tol_0": {
+    "aa_deg": 10.7458,
+    "contact_station_mm": 95.1367,
+    "direction_xyz": [
+     -0.6947,
+     0.1865,
+     -0.6947
+    ],
+    "isb_elevation_deg": 45.9961,
+    "isb_plane_deg": -105.0235,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 54.9919,
+    "obstacle": "thorax",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 10.7458,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": 7.9675,
+    "direction_xyz": [
+     -0.7003,
+     0.1386,
+     -0.7003
+    ],
+    "isb_elevation_deg": 45.5504,
+    "isb_plane_deg": -101.1962,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 16.4679,
+    "direction_xyz": [
+     -0.6781,
+     0.2835,
+     -0.6781
+    ],
+    "isb_elevation_deg": 47.3046,
+    "isb_plane_deg": -112.6873,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -12.0,
+   "fe_deg": -42.5,
+   "tol_0": {
+    "aa_deg": 10.13,
+    "contact_station_mm": 95.1367,
+    "direction_xyz": [
+     -0.6651,
+     0.1759,
+     -0.7258
+    ],
+    "isb_elevation_deg": 43.4659,
+    "isb_plane_deg": -104.8134,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 54.0036,
+    "obstacle": "thorax",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 10.13,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": 7.291,
+    "direction_xyz": [
+     -0.6701,
+     0.1269,
+     -0.7313
+    ],
+    "isb_elevation_deg": 43.0032,
+    "isb_plane_deg": -100.7237,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 15.8496,
+    "direction_xyz": [
+     -0.6499,
+     0.2731,
+     -0.7092
+    ],
+    "isb_elevation_deg": 44.8263,
+    "isb_plane_deg": -112.7939,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -12.0,
+   "fe_deg": -40.0,
+   "tol_0": {
+    "aa_deg": 9.3715,
+    "contact_station_mm": 95.1242,
+    "direction_xyz": [
+     -0.6342,
+     0.1628,
+     -0.7558
+    ],
+    "isb_elevation_deg": 40.9029,
+    "isb_plane_deg": -104.3998,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 52.913,
+    "obstacle": "thorax",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 9.3715,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": 6.5655,
+    "direction_xyz": [
+     -0.6386,
+     0.1143,
+     -0.761
+    ],
+    "isb_elevation_deg": 40.4457,
+    "isb_plane_deg": -100.1514,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 15.1858,
+    "direction_xyz": [
+     -0.6203,
+     0.262,
+     -0.7393
+    ],
+    "isb_elevation_deg": 42.3286,
+    "isb_plane_deg": -112.8928,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -12.0,
+   "fe_deg": -37.5,
+   "tol_0": {
+    "aa_deg": 8.622,
+    "contact_station_mm": 95.0863,
+    "direction_xyz": [
+     -0.6019,
+     0.1499,
+     -0.7844
+    ],
+    "isb_elevation_deg": 38.3359,
+    "isb_plane_deg": -103.9865,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 51.8946,
+    "obstacle": "thorax",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 8.622,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": 5.7392,
+    "direction_xyz": [
+     -0.6057,
+     0.1,
+     -0.7894
+    ],
+    "isb_elevation_deg": 37.8727,
+    "isb_plane_deg": -99.3747,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 14.4473,
+    "direction_xyz": [
+     -0.5895,
+     0.2495,
+     -0.7683
+    ],
+    "isb_elevation_deg": 39.8016,
+    "isb_plane_deg": -112.9388,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -11.9824,
+   "fe_deg": -35.0,
+   "tol_0": {
+    "aa_deg": 7.7105,
+    "contact_station_mm": 95.0863,
+    "direction_xyz": [
+     -0.5684,
+     0.1342,
+     -0.8117
+    ],
+    "isb_elevation_deg": 35.7331,
+    "isb_plane_deg": -103.2815,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 50.6094,
+    "obstacle": "thorax",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 7.7105,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": 4.7735,
+    "direction_xyz": [
+     -0.5716,
+     0.0832,
+     -0.8163
+    ],
+    "isb_elevation_deg": 35.2828,
+    "isb_plane_deg": -98.2835,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 13.5555,
+    "direction_xyz": [
+     -0.5576,
+     0.2344,
+     -0.7963
+    ],
+    "isb_elevation_deg": 37.2186,
+    "isb_plane_deg": -112.7995,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -11.3552,
+   "fe_deg": -32.5,
+   "tol_0": {
+    "aa_deg": 6.7644,
+    "contact_station_mm": 95.0735,
+    "direction_xyz": [
+     -0.5336,
+     0.1178,
+     -0.8375
+    ],
+    "isb_elevation_deg": 33.1208,
+    "isb_plane_deg": -102.4487,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 49.2687,
+    "obstacle": "thorax",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 6.7644,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": 3.8408,
+    "direction_xyz": [
+     -0.5361,
+     0.067,
+     -0.8415
+    ],
+    "isb_elevation_deg": 32.7014,
+    "isb_plane_deg": -97.1222,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 12.5938,
+    "direction_xyz": [
+     -0.5244,
+     0.218,
+     -0.8231
+    ],
+    "isb_elevation_deg": 34.6037,
+    "isb_plane_deg": -112.5779,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -10.1963,
+   "fe_deg": -30.0,
+   "tol_0": {
+    "aa_deg": 5.8428,
+    "contact_station_mm": 95.0863,
+    "direction_xyz": [
+     -0.4974,
+     0.1018,
+     -0.8615
+    ],
+    "isb_elevation_deg": 30.5116,
+    "isb_plane_deg": -101.5666,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 47.884,
+    "obstacle": "thorax",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 5.8428,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": 2.8848,
+    "direction_xyz": [
+     -0.4994,
+     0.0503,
+     -0.8649
+    ],
+    "isb_elevation_deg": 30.1255,
+    "isb_plane_deg": -95.7551,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 11.6925,
+    "direction_xyz": [
+     -0.4896,
+     0.2027,
+     -0.8481
+    ],
+    "isb_elevation_deg": 31.9993,
+    "isb_plane_deg": -112.485,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -8.6092,
+   "fe_deg": -27.5,
+   "tol_0": {
+    "aa_deg": 5.1249,
+    "contact_station_mm": 95.1652,
+    "direction_xyz": [
+     -0.4599,
+     0.0893,
+     -0.8835
+    ],
+    "isb_elevation_deg": 27.9368,
+    "isb_plane_deg": -100.9917,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 46.2824,
+    "obstacle": "thorax",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 5.1249,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": 2.1405,
+    "direction_xyz": [
+     -0.4614,
+     0.0374,
+     -0.8864
+    ],
+    "isb_elevation_deg": 27.5767,
+    "isb_plane_deg": -94.6277,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 10.9167,
+    "direction_xyz": [
+     -0.4534,
+     0.1894,
+     -0.871
+    ],
+    "isb_elevation_deg": 29.4297,
+    "isb_plane_deg": -112.6703,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -7.0905,
+   "fe_deg": -25.0,
+   "tol_0": {
+    "aa_deg": 4.1227,
+    "contact_station_mm": 95.1367,
+    "direction_xyz": [
+     -0.4215,
+     0.0719,
+     -0.904
+    ],
+    "isb_elevation_deg": 25.3161,
+    "isb_plane_deg": -99.6789,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 42.9334,
+    "obstacle": "thorax",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 4.1227,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": 1.1933,
+    "direction_xyz": [
+     -0.4225,
+     0.0208,
+     -0.9061
+    ],
+    "isb_elevation_deg": 25.0266,
+    "isb_plane_deg": -92.8217,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 10.0498,
+    "direction_xyz": [
+     -0.4161,
+     0.1745,
+     -0.8924
+    ],
+    "isb_elevation_deg": 26.8234,
+    "isb_plane_deg": -112.7506,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -6.3372,
+   "fe_deg": -22.5,
+   "tol_0": {
+    "aa_deg": 3.5869,
+    "contact_station_mm": 95.1242,
+    "direction_xyz": [
+     -0.3819,
+     0.0626,
+     -0.9221
+    ],
+    "isb_elevation_deg": 22.7694,
+    "isb_plane_deg": -99.3026,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 38.5886,
+    "obstacle": "thorax",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 3.5869,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": 0.7412,
+    "direction_xyz": [
+     -0.3827,
+     0.0129,
+     -0.9238
+    ],
+    "isb_elevation_deg": 22.5116,
+    "isb_plane_deg": -91.9362,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 9.2316,
+    "direction_xyz": [
+     -0.3777,
+     0.1604,
+     -0.9119
+    ],
+    "isb_elevation_deg": 24.2289,
+    "isb_plane_deg": -113.0116,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -5.8006,
+   "fe_deg": -20.0,
+   "tol_0": {
+    "aa_deg": 3.1981,
+    "contact_station_mm": 95.1242,
+    "direction_xyz": [
+     -0.3415,
+     0.0558,
+     -0.9382
+    ],
+    "isb_elevation_deg": 20.2437,
+    "isb_plane_deg": -99.2783,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 33.4546,
+    "obstacle": "thorax",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 3.1981,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": 0.4455,
+    "direction_xyz": [
+     -0.342,
+     0.0078,
+     -0.9397
+    ],
+    "isb_elevation_deg": 20.0048,
+    "isb_plane_deg": -91.3023,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 8.7954,
+    "direction_xyz": [
+     -0.338,
+     0.1529,
+     -0.9286
+    ],
+    "isb_elevation_deg": 21.7758,
+    "isb_plane_deg": -114.3413,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -5.2085,
+   "fe_deg": -17.5,
+   "tol_0": {
+    "aa_deg": 2.8121,
+    "contact_station_mm": 95.1242,
+    "direction_xyz": [
+     -0.3003,
+     0.0491,
+     -0.9526
+    ],
+    "isb_elevation_deg": 17.7175,
+    "isb_plane_deg": -99.2773,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 21.4703,
+    "obstacle": "thigh_L",
+    "segment": "hand_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 2.8121,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": 0.1157,
+    "direction_xyz": [
+     -0.3007,
+     0.002,
+     -0.9537
+    ],
+    "isb_elevation_deg": 17.5004,
+    "isb_plane_deg": -90.3848,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 8.4813,
+    "direction_xyz": [
+     -0.2974,
+     0.1475,
+     -0.9433
+    ],
+    "isb_elevation_deg": 19.3889,
+    "isb_plane_deg": -116.3764,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -4.5179,
+   "fe_deg": -15.0,
+   "tol_0": {
+    "aa_deg": 2.5063,
+    "contact_station_mm": 95.1242,
+    "direction_xyz": [
+     -0.2586,
+     0.0437,
+     -0.965
+    ],
+    "isb_elevation_deg": 15.2032,
+    "isb_plane_deg": -99.5988,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 11.5632,
+    "obstacle": "pelvis",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 2.5063,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": -0.2688,
+    "direction_xyz": [
+     -0.2588,
+     -0.0047,
+     -0.9659
+    ],
+    "isb_elevation_deg": 15.0024,
+    "isb_plane_deg": -88.9614,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 8.1152,
+    "direction_xyz": [
+     -0.2562,
+     0.1412,
+     -0.9563
+    ],
+    "isb_elevation_deg": 17.0101,
+    "isb_plane_deg": -118.8519,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -3.7531,
+   "fe_deg": -12.5,
+   "tol_0": {
+    "aa_deg": 1.9997,
+    "contact_station_mm": 95.1242,
+    "direction_xyz": [
+     -0.2163,
+     0.0349,
+     -0.9757
+    ],
+    "isb_elevation_deg": 12.6564,
+    "isb_plane_deg": -99.1639,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 5.568,
+    "obstacle": "thigh_R",
+    "segment": "hand_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 1.9997,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": -0.7046,
+    "direction_xyz": [
+     -0.2164,
+     -0.0123,
+     -0.9762
+    ],
+    "isb_elevation_deg": 12.5195,
+    "isb_plane_deg": -86.7478,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 7.6869,
+    "direction_xyz": [
+     -0.2145,
+     0.1338,
+     -0.9675
+    ],
+    "isb_elevation_deg": 14.6423,
+    "isb_plane_deg": -121.9477,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": 7.381,
+   "fe_deg": -10.0,
+   "tol_0": {
+    "aa_deg": -1.1568,
+    "contact_station_mm": 592.3328,
+    "direction_xyz": [
+     -0.1736,
+     -0.0202,
+     -0.9846
+    ],
+    "isb_elevation_deg": 10.066,
+    "isb_plane_deg": -83.3671,
+    "obstacle": "thigh_R",
+    "segment": "hand_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": -1.1568,
+    "obstacle": "thigh_R",
+    "segment": "hand_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 1.6492,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": -1.8867,
+    "direction_xyz": [
+     -0.1736,
+     -0.0329,
+     -0.9843
+    ],
+    "isb_elevation_deg": 10.1746,
+    "isb_plane_deg": -79.2587,
+    "obstacle": "thigh_R",
+    "segment": "hand_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 0.3946,
+    "direction_xyz": [
+     -0.1736,
+     0.0069,
+     -0.9848
+    ],
+    "isb_elevation_deg": 10.0077,
+    "isb_plane_deg": -92.2713,
+    "obstacle": "thigh_R",
+    "segment": "hand_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": 25.22,
+   "fe_deg": -7.5,
+   "tol_0": {
+    "aa_deg": -2.7386,
+    "contact_station_mm": 592.3328,
+    "direction_xyz": [
+     -0.1304,
+     -0.0478,
+     -0.9903
+    ],
+    "isb_elevation_deg": 7.9817,
+    "isb_plane_deg": -69.8735,
+    "obstacle": "thigh_R",
+    "segment": "hand_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": -2.7386,
+    "obstacle": "thigh_R",
+    "segment": "hand_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 1.3255,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": -3.2778,
+    "direction_xyz": [
+     -0.1303,
+     -0.0572,
+     -0.9898
+    ],
+    "isb_elevation_deg": 8.1812,
+    "isb_plane_deg": -66.3098,
+    "obstacle": "thigh_R",
+    "segment": "hand_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": -1.6581,
+    "direction_xyz": [
+     -0.1305,
+     -0.0289,
+     -0.991
+    ],
+    "isb_elevation_deg": 7.6801,
+    "isb_plane_deg": -77.4959,
+    "obstacle": "thigh_R",
+    "segment": "hand_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": 33.194,
+   "fe_deg": -5.0,
+   "tol_0": {
+    "aa_deg": -3.2273,
+    "contact_station_mm": 592.3328,
+    "direction_xyz": [
+     -0.087,
+     -0.0563,
+     -0.9946
+    ],
+    "isb_elevation_deg": 5.9489,
+    "isb_plane_deg": -57.0984,
+    "obstacle": "thigh_R",
+    "segment": "hand_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": -3.2273,
+    "obstacle": "thigh_R",
+    "segment": "hand_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 0.7917,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": -3.7159,
+    "direction_xyz": [
+     -0.087,
+     -0.0648,
+     -0.9941
+    ],
+    "isb_elevation_deg": 6.2268,
+    "isb_plane_deg": -53.308,
+    "obstacle": "thigh_R",
+    "segment": "hand_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": -2.2557,
+    "direction_xyz": [
+     -0.0871,
+     -0.0394,
+     -0.9954
+    ],
+    "isb_elevation_deg": 5.4841,
+    "isb_plane_deg": -65.6796,
+    "obstacle": "thigh_R",
+    "segment": "hand_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": 31.5693,
+   "fe_deg": -2.5,
+   "tol_0": {
+    "aa_deg": -3.0952,
+    "contact_station_mm": 592.1304,
+    "direction_xyz": [
+     -0.0436,
+     -0.054,
+     -0.9976
+    ],
+    "isb_elevation_deg": 3.978,
+    "isb_plane_deg": -38.8919,
+    "obstacle": "thigh_R",
+    "segment": "hand_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": -3.0952,
+    "obstacle": "thigh_R",
+    "segment": "hand_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 0.375,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": -3.5672,
+    "direction_xyz": [
+     -0.0435,
+     -0.0622,
+     -0.9971
+    ],
+    "isb_elevation_deg": 4.3551,
+    "isb_plane_deg": -34.9803,
+    "obstacle": "thigh_R",
+    "segment": "hand_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": -2.1005,
+    "direction_xyz": [
+     -0.0436,
+     -0.0367,
+     -0.9984
+    ],
+    "isb_elevation_deg": 3.2649,
+    "isb_plane_deg": -49.9409,
+    "obstacle": "thigh_R",
+    "segment": "hand_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": 23.702,
+   "fe_deg": 0.0,
+   "tol_0": {
+    "aa_deg": -2.4786,
+    "contact_station_mm": 590.2246,
+    "direction_xyz": [
+     0.0,
+     -0.0432,
+     -0.9991
+    ],
+    "isb_elevation_deg": 2.4786,
+    "isb_plane_deg": 0.0,
+    "obstacle": "thigh_R",
+    "segment": "hand_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": -2.4786,
+    "obstacle": "thigh_R",
+    "segment": "hand_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 0.0204,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": -2.9869,
+    "direction_xyz": [
+     0.0,
+     -0.0521,
+     -0.9986
+    ],
+    "isb_elevation_deg": 2.9869,
+    "isb_plane_deg": 0.0,
+    "obstacle": "thigh_R",
+    "segment": "hand_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": -1.4592,
+    "direction_xyz": [
+     0.0,
+     -0.0255,
+     -0.9997
+    ],
+    "isb_elevation_deg": 1.4592,
+    "isb_plane_deg": 0.0,
+    "obstacle": "thigh_R",
+    "segment": "hand_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": 10.1115,
+   "fe_deg": 2.5,
+   "tol_0": {
+    "aa_deg": -1.2234,
+    "contact_station_mm": 590.0054,
+    "direction_xyz": [
+     0.0436,
+     -0.0214,
+     -0.9988
+    ],
+    "isb_elevation_deg": 2.7831,
+    "isb_plane_deg": 63.9143,
+    "obstacle": "thigh_R",
+    "segment": "hand_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": -1.1976,
+    "obstacle": "thigh_R",
+    "segment": "hand_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": -0.2311,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": -3.0507,
+    "direction_xyz": [
+     0.0436,
+     -0.0532,
+     -0.9976
+    ],
+    "isb_elevation_deg": 3.9435,
+    "isb_plane_deg": 39.2987,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": -0.0131,
+    "direction_xyz": [
+     0.0436,
+     -0.0002,
+     -0.999
+    ],
+    "isb_elevation_deg": 2.5,
+    "isb_plane_deg": 89.6988,
+    "obstacle": "thigh_R",
+    "segment": "hand_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": 3.0438,
+   "fe_deg": 5.0,
+   "tol_0": {
+    "aa_deg": -0.5615,
+    "contact_station_mm": 95.2145,
+    "direction_xyz": [
+     0.0872,
+     -0.0098,
+     -0.9961
+    ],
+    "isb_elevation_deg": 5.0313,
+    "isb_plane_deg": 83.5845,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": -0.2565,
+    "obstacle": "thigh_R",
+    "segment": "hand_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": -0.5615,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": -3.436,
+    "direction_xyz": [
+     0.087,
+     -0.0599,
+     -0.9944
+    ],
+    "isb_elevation_deg": 6.0643,
+    "isb_plane_deg": 55.437,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 0.5947,
+    "direction_xyz": [
+     0.0872,
+     0.0104,
+     -0.9961
+    ],
+    "isb_elevation_deg": 5.0352,
+    "isb_plane_deg": 96.7922,
+    "obstacle": "thigh_R",
+    "segment": "hand_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": 3.018,
+   "fe_deg": 7.5,
+   "tol_0": {
+    "aa_deg": -0.7274,
+    "contact_station_mm": 95.2145,
+    "direction_xyz": [
+     0.1305,
+     -0.0127,
+     -0.9914
+    ],
+    "isb_elevation_deg": 7.535,
+    "isb_plane_deg": 84.4442,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": -0.2682,
+    "obstacle": "thigh_R",
+    "segment": "hand_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": -0.7274,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": -3.5587,
+    "direction_xyz": [
+     0.1303,
+     -0.0621,
+     -0.9895
+    ],
+    "isb_elevation_deg": 8.2971,
+    "isb_plane_deg": 64.5237,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 0.6298,
+    "direction_xyz": [
+     0.1305,
+     0.011,
+     -0.9914
+    ],
+    "isb_elevation_deg": 7.5262,
+    "isb_plane_deg": 94.8139,
+    "obstacle": "thigh_R",
+    "segment": "hand_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": 1.7782,
+   "fe_deg": 10.0,
+   "tol_0": {
+    "aa_deg": -0.9422,
+    "contact_station_mm": 95.1242,
+    "direction_xyz": [
+     0.1736,
+     -0.0164,
+     -0.9847
+    ],
+    "isb_elevation_deg": 10.0438,
+    "isb_plane_deg": 84.5896,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 0.3055,
+    "obstacle": "thigh_R",
+    "segment": "hand_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": -0.9422,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": -3.6679,
+    "direction_xyz": [
+     0.1733,
+     -0.064,
+     -0.9828
+    ],
+    "isb_elevation_deg": 10.645,
+    "isb_plane_deg": 69.7378,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 1.2469,
+    "direction_xyz": [
+     0.1736,
+     0.0218,
+     -0.9846
+    ],
+    "isb_elevation_deg": 10.0766,
+    "isb_plane_deg": 97.1443,
+    "obstacle": "thigh_R",
+    "segment": "hand_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": 2.1386,
+   "fe_deg": 12.5,
+   "tol_0": {
+    "aa_deg": -1.1865,
+    "contact_station_mm": 95.052,
+    "direction_xyz": [
+     0.2164,
+     -0.0207,
+     -0.9761
+    ],
+    "isb_elevation_deg": 12.5553,
+    "isb_plane_deg": 84.534,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 1.7858,
+    "obstacle": "thigh_R",
+    "segment": "hand_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": -1.1865,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": -3.8922,
+    "direction_xyz": [
+     0.2159,
+     -0.0679,
+     -0.974
+    ],
+    "isb_elevation_deg": 13.0827,
+    "isb_plane_deg": 72.5497,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 3.066,
+    "direction_xyz": [
+     0.2161,
+     0.0535,
+     -0.9749
+    ],
+    "isb_elevation_deg": 12.8647,
+    "isb_plane_deg": 103.9001,
+    "obstacle": "thigh_R",
+    "segment": "hand_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": 2.7397,
+   "fe_deg": 15.0,
+   "tol_0": {
+    "aa_deg": -1.4959,
+    "contact_station_mm": 95.2145,
+    "direction_xyz": [
+     0.2587,
+     -0.0261,
+     -0.9656
+    ],
+    "isb_elevation_deg": 15.0727,
+    "isb_plane_deg": 84.2386,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 5.2427,
+    "obstacle": "thigh_R",
+    "segment": "hand_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": -1.4959,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": -4.2161,
+    "direction_xyz": [
+     0.2581,
+     -0.0735,
+     -0.9633
+    ],
+    "isb_elevation_deg": 15.5681,
+    "isb_plane_deg": 74.1018,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 4.0496,
+    "direction_xyz": [
+     0.2582,
+     0.0706,
+     -0.9635
+    ],
+    "isb_elevation_deg": 15.5249,
+    "isb_plane_deg": 105.2982,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": 2.8737,
+   "fe_deg": 17.5,
+   "tol_0": {
+    "aa_deg": -1.5082,
+    "contact_station_mm": 95.2145,
+    "direction_xyz": [
+     0.3006,
+     -0.0263,
+     -0.9534
+    ],
+    "isb_elevation_deg": 17.5628,
+    "isb_plane_deg": 84.9961,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 9.1957,
+    "obstacle": "abdomen",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": -1.5082,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": -4.2615,
+    "direction_xyz": [
+     0.2999,
+     -0.0743,
+     -0.9511
+    ],
+    "isb_elevation_deg": 17.9956,
+    "isb_plane_deg": 76.0824,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 3.9627,
+    "direction_xyz": [
+     0.3,
+     0.0691,
+     -0.9514
+    ],
+    "isb_elevation_deg": 17.9293,
+    "isb_plane_deg": 102.9726,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": 2.5187,
+   "fe_deg": 20.0,
+   "tol_0": {
+    "aa_deg": -1.3993,
+    "contact_station_mm": 95.2145,
+    "direction_xyz": [
+     0.3419,
+     -0.0244,
+     -0.9394
+    ],
+    "isb_elevation_deg": 20.0469,
+    "isb_plane_deg": 85.9149,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 13.501,
+    "obstacle": "abdomen",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": -1.3993,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": -4.0756,
+    "direction_xyz": [
+     0.3412,
+     -0.0711,
+     -0.9373
+    ],
+    "isb_elevation_deg": 20.3944,
+    "isb_plane_deg": 78.232,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 4.1861,
+    "direction_xyz": [
+     0.3411,
+     0.073,
+     -0.9372
+    ],
+    "isb_elevation_deg": 20.4158,
+    "isb_plane_deg": 102.0789,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": 2.2112,
+   "fe_deg": 22.5,
+   "tol_0": {
+    "aa_deg": -1.2703,
+    "contact_station_mm": 95.2145,
+    "direction_xyz": [
+     0.3826,
+     -0.0222,
+     -0.9237
+    ],
+    "isb_elevation_deg": 22.534,
+    "isb_plane_deg": 86.6837,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 14.3088,
+    "obstacle": "thorax",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": -1.2703,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": -3.9007,
+    "direction_xyz": [
+     0.3818,
+     -0.068,
+     -0.9217
+    ],
+    "isb_elevation_deg": 22.8183,
+    "isb_plane_deg": 79.8972,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 4.4134,
+    "direction_xyz": [
+     0.3815,
+     0.077,
+     -0.9211
+    ],
+    "isb_elevation_deg": 22.9067,
+    "isb_plane_deg": 101.4028,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": 1.8711,
+   "fe_deg": 25.0,
+   "tol_0": {
+    "aa_deg": -1.1159,
+    "contact_station_mm": 95.2145,
+    "direction_xyz": [
+     0.4225,
+     -0.0195,
+     -0.9061
+    ],
+    "isb_elevation_deg": 25.0233,
+    "isb_plane_deg": 87.3612,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 15.1418,
+    "obstacle": "thorax",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": -1.1159,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": -3.7041,
+    "direction_xyz": [
+     0.4217,
+     -0.0646,
+     -0.9044
+    ],
+    "isb_elevation_deg": 25.2555,
+    "isb_plane_deg": 81.2908,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 4.6177,
+    "direction_xyz": [
+     0.4212,
+     0.0805,
+     -0.9034
+    ],
+    "isb_elevation_deg": 25.3959,
+    "isb_plane_deg": 100.8196,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": 1.3941,
+   "fe_deg": 27.5,
+   "tol_0": {
+    "aa_deg": -0.7269,
+    "contact_station_mm": 95.2145,
+    "direction_xyz": [
+     0.4617,
+     -0.0127,
+     -0.8869
+    ],
+    "isb_elevation_deg": 27.5089,
+    "isb_plane_deg": 88.4261,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 16.4136,
+    "obstacle": "thorax",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": -0.7269,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": -3.4983,
+    "direction_xyz": [
+     0.4609,
+     -0.061,
+     -0.8854
+    ],
+    "isb_elevation_deg": 27.7044,
+    "isb_plane_deg": 82.4583,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 4.9007,
+    "direction_xyz": [
+     0.4601,
+     0.0854,
+     -0.8838
+    ],
+    "isb_elevation_deg": 27.8997,
+    "isb_plane_deg": 100.5195,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": 0.842,
+   "fe_deg": 30.0,
+   "tol_0": {
+    "aa_deg": -0.4395,
+    "contact_station_mm": 95.1234,
+    "direction_xyz": [
+     0.5,
+     -0.0077,
+     -0.866
+    ],
+    "isb_elevation_deg": 30.0029,
+    "isb_plane_deg": 89.1211,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 17.7585,
+    "obstacle": "thorax",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": -0.4395,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": -3.0939,
+    "direction_xyz": [
+     0.4993,
+     -0.054,
+     -0.8648
+    ],
+    "isb_elevation_deg": 30.1443,
+    "isb_plane_deg": 83.8301,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 5.2991,
+    "direction_xyz": [
+     0.4979,
+     0.0924,
+     -0.8623
+    ],
+    "isb_elevation_deg": 30.4214,
+    "isb_plane_deg": 100.509,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": 0.1236,
+   "fe_deg": 32.5,
+   "tol_0": {
+    "aa_deg": -0.0626,
+    "contact_station_mm": 95.1234,
+    "direction_xyz": [
+     0.5373,
+     -0.0011,
+     -0.8434
+    ],
+    "isb_elevation_deg": 32.5001,
+    "isb_plane_deg": 89.8835,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 19.3516,
+    "obstacle": "thorax",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": -0.0626,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": -2.8368,
+    "direction_xyz": [
+     0.5366,
+     -0.0495,
+     -0.8424
+    ],
+    "isb_elevation_deg": 32.61,
+    "isb_plane_deg": 84.7309,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 5.5599,
+    "direction_xyz": [
+     0.5348,
+     0.0969,
+     -0.8394
+    ],
+    "isb_elevation_deg": 32.9207,
+    "isb_plane_deg": 100.2691,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -0.6654,
+   "fe_deg": 35.0,
+   "tol_0": {
+    "aa_deg": 0.3355,
+    "contact_station_mm": 95.1234,
+    "direction_xyz": [
+     0.5736,
+     0.0059,
+     -0.8191
+    ],
+    "isb_elevation_deg": 35.0014,
+    "isb_plane_deg": 90.5849,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 21.2261,
+    "obstacle": "thorax",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 0.3355,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": -2.4286,
+    "direction_xyz": [
+     0.5731,
+     -0.0424,
+     -0.8184
+    ],
+    "isb_elevation_deg": 35.0734,
+    "isb_plane_deg": 85.771,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 5.9788,
+    "direction_xyz": [
+     0.5705,
+     0.1042,
+     -0.8147
+    ],
+    "isb_elevation_deg": 35.4427,
+    "isb_plane_deg": 100.3477,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -1.3183,
+   "fe_deg": 37.5,
+   "tol_0": {
+    "aa_deg": 0.7018,
+    "contact_station_mm": 95.1234,
+    "direction_xyz": [
+     0.6087,
+     0.0122,
+     -0.7933
+    ],
+    "isb_elevation_deg": 37.5056,
+    "isb_plane_deg": 91.1527,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 23.3143,
+    "obstacle": "thorax",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 0.7018,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": -2.0924,
+    "direction_xyz": [
+     0.6084,
+     -0.0365,
+     -0.7928
+    ],
+    "isb_elevation_deg": 37.5498,
+    "isb_plane_deg": 86.5654,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 6.3855,
+    "direction_xyz": [
+     0.605,
+     0.1112,
+     -0.7884
+    ],
+    "isb_elevation_deg": 37.9608,
+    "isb_plane_deg": 100.4166,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -1.8359,
+   "fe_deg": 40.0,
+   "tol_0": {
+    "aa_deg": 0.985,
+    "contact_station_mm": 95.2145,
+    "direction_xyz": [
+     0.6427,
+     0.0172,
+     -0.7659
+    ],
+    "isb_elevation_deg": 40.0101,
+    "isb_plane_deg": 91.5321,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 25.7244,
+    "obstacle": "thorax",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 0.985,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": -1.8174,
+    "direction_xyz": [
+     0.6425,
+     -0.0317,
+     -0.7657
+    ],
+    "isb_elevation_deg": 40.0343,
+    "isb_plane_deg": 87.174,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 6.7519,
+    "direction_xyz": [
+     0.6383,
+     0.1176,
+     -0.7607
+    ],
+    "isb_elevation_deg": 40.4713,
+    "isb_plane_deg": 100.436,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -2.4341,
+   "fe_deg": 42.5,
+   "tol_0": {
+    "aa_deg": 1.4045,
+    "contact_station_mm": 95.1234,
+    "direction_xyz": [
+     0.6754,
+     0.0245,
+     -0.7371
+    ],
+    "isb_elevation_deg": 42.5188,
+    "isb_plane_deg": 92.0785,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 28.5736,
+    "obstacle": "thorax",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 1.4045,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": -1.4754,
+    "direction_xyz": [
+     0.6754,
+     -0.0257,
+     -0.737
+    ],
+    "isb_elevation_deg": 42.5207,
+    "isb_plane_deg": 87.8168,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 7.0577,
+    "direction_xyz": [
+     0.6705,
+     0.1229,
+     -0.7317
+    ],
+    "isb_elevation_deg": 42.9717,
+    "isb_plane_deg": 100.3846,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -2.9557,
+   "fe_deg": 45.0,
+   "tol_0": {
+    "aa_deg": 1.6514,
+    "contact_station_mm": 95.1234,
+    "direction_xyz": [
+     0.7068,
+     0.0288,
+     -0.7068
+    ],
+    "isb_elevation_deg": 45.0238,
+    "isb_plane_deg": 92.3348,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 31.2126,
+    "obstacle": "thorax",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 1.6514,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": -1.1555,
+    "direction_xyz": [
+     0.707,
+     -0.0202,
+     -0.707
+    ],
+    "isb_elevation_deg": 45.0116,
+    "isb_plane_deg": 88.3661,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 7.3608,
+    "direction_xyz": [
+     0.7013,
+     0.1281,
+     -0.7013
+    ],
+    "isb_elevation_deg": 45.4702,
+    "isb_plane_deg": 100.3532,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -3.5222,
+   "fe_deg": 47.5,
+   "tol_0": {
+    "aa_deg": 1.9518,
+    "contact_station_mm": 95.2145,
+    "direction_xyz": [
+     0.7368,
+     0.0341,
+     -0.6752
+    ],
+    "isb_elevation_deg": 47.5305,
+    "isb_plane_deg": 92.6464,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 34.3587,
+    "obstacle": "thorax",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 1.9518,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": -0.8358,
+    "direction_xyz": [
+     0.7372,
+     -0.0146,
+     -0.6755
+    ],
+    "isb_elevation_deg": 47.5056,
+    "isb_plane_deg": 88.8664,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 7.6167,
+    "direction_xyz": [
+     0.7308,
+     0.1325,
+     -0.6696
+    ],
+    "isb_elevation_deg": 47.9615,
+    "isb_plane_deg": 100.2803,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -3.9844,
+   "fe_deg": 50.0,
+   "tol_0": {
+    "aa_deg": 2.1394,
+    "contact_station_mm": 95.2145,
+    "direction_xyz": [
+     0.7655,
+     0.0373,
+     -0.6423
+    ],
+    "isb_elevation_deg": 50.0335,
+    "isb_plane_deg": 92.7919,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 37.4148,
+    "obstacle": "thorax",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 2.1394,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": -0.5677,
+    "direction_xyz": [
+     0.766,
+     -0.0099,
+     -0.6428
+    ],
+    "isb_elevation_deg": 50.0024,
+    "isb_plane_deg": 89.259,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 7.8297,
+    "direction_xyz": [
+     0.7589,
+     0.1362,
+     -0.6368
+    ],
+    "isb_elevation_deg": 50.4467,
+    "isb_plane_deg": 100.1766,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -4.413,
+   "fe_deg": 52.5,
+   "tol_0": {
+    "aa_deg": 2.361,
+    "contact_station_mm": 95.2145,
+    "direction_xyz": [
+     0.7927,
+     0.0412,
+     -0.6082
+    ],
+    "isb_elevation_deg": 52.5373,
+    "isb_plane_deg": 92.975,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 40.2078,
+    "obstacle": "thorax",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 2.361,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": -0.3251,
+    "direction_xyz": [
+     0.7933,
+     -0.0057,
+     -0.6088
+    ],
+    "isb_elevation_deg": 52.5007,
+    "isb_plane_deg": 89.5903,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 8.0283,
+    "direction_xyz": [
+     0.7856,
+     0.1397,
+     -0.6028
+    ],
+    "isb_elevation_deg": 52.9297,
+    "isb_plane_deg": 100.0809,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -4.9572,
+   "fe_deg": 55.0,
+   "tol_0": {
+    "aa_deg": 2.8144,
+    "contact_station_mm": 95.1234,
+    "direction_xyz": [
+     0.8182,
+     0.0491,
+     -0.5729
+    ],
+    "isb_elevation_deg": 55.0484,
+    "isb_plane_deg": 93.4344,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 43.7868,
+    "obstacle": "thorax",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 2.8144,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": -0.0244,
+    "direction_xyz": [
+     0.8192,
+     -0.0004,
+     -0.5736
+    ],
+    "isb_elevation_deg": 55.0,
+    "isb_plane_deg": 89.9702,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 8.5201,
+    "direction_xyz": [
+     0.8101,
+     0.1482,
+     -0.5672
+    ],
+    "isb_elevation_deg": 55.4416,
+    "isb_plane_deg": 100.364,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -5.6123,
+   "fe_deg": 57.5,
+   "tol_0": {
+    "aa_deg": 3.0427,
+    "contact_station_mm": 95.1234,
+    "direction_xyz": [
+     0.8422,
+     0.0531,
+     -0.5365
+    ],
+    "isb_elevation_deg": 57.5514,
+    "isb_plane_deg": 93.6063,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 44.698,
+    "obstacle": "thorax",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 3.0427,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": 0.3406,
+    "direction_xyz": [
+     0.8434,
+     0.0059,
+     -0.5373
+    ],
+    "isb_elevation_deg": 57.5006,
+    "isb_plane_deg": 90.4038,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 8.7213,
+    "direction_xyz": [
+     0.8336,
+     0.1516,
+     -0.5311
+    ],
+    "isb_elevation_deg": 57.9211,
+    "isb_plane_deg": 100.3086,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -6.1338,
+   "fe_deg": 60.0,
+   "tol_0": {
+    "aa_deg": 3.4283,
+    "contact_station_mm": 95.1605,
+    "direction_xyz": [
+     0.8645,
+     0.0598,
+     -0.4991
+    ],
+    "isb_elevation_deg": 60.0592,
+    "isb_plane_deg": 93.9571,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 45.3362,
+    "obstacle": "thorax",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 3.4283,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": 0.6436,
+    "direction_xyz": [
+     0.866,
+     0.0112,
+     -0.5
+    ],
+    "isb_elevation_deg": 60.0021,
+    "isb_plane_deg": 90.7431,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 9.0636,
+    "direction_xyz": [
+     0.8552,
+     0.1575,
+     -0.4938
+    ],
+    "isb_elevation_deg": 60.4122,
+    "isb_plane_deg": 100.4369,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -7.1805,
+   "fe_deg": 62.5,
+   "tol_0": {
+    "aa_deg": 4.0589,
+    "contact_station_mm": 95.1605,
+    "direction_xyz": [
+     0.8848,
+     0.0708,
+     -0.4606
+    ],
+    "isb_elevation_deg": 62.5748,
+    "isb_plane_deg": 94.5738,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 46.4033,
+    "obstacle": "thorax",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 4.0589,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": 1.2521,
+    "direction_xyz": [
+     0.8868,
+     0.0219,
+     -0.4616
+    ],
+    "isb_elevation_deg": 62.5071,
+    "isb_plane_deg": 91.4115,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 9.7479,
+    "direction_xyz": [
+     0.8742,
+     0.1693,
+     -0.4551
+    ],
+    "isb_elevation_deg": 62.9298,
+    "isb_plane_deg": 100.9612,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -8.5548,
+   "fe_deg": 65.0,
+   "tol_0": {
+    "aa_deg": 4.7511,
+    "contact_station_mm": 95.1605,
+    "direction_xyz": [
+     0.9032,
+     0.0828,
+     -0.4212
+    ],
+    "isb_elevation_deg": 65.0918,
+    "isb_plane_deg": 95.2397,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 47.7696,
+    "obstacle": "thorax",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 4.7511,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": 2.0153,
+    "direction_xyz": [
+     0.9057,
+     0.0352,
+     -0.4224
+    ],
+    "isb_elevation_deg": 65.0165,
+    "isb_plane_deg": 92.2235,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 10.4194,
+    "direction_xyz": [
+     0.8914,
+     0.1809,
+     -0.4156
+    ],
+    "isb_elevation_deg": 65.4398,
+    "isb_plane_deg": 101.4693,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -9.8394,
+   "fe_deg": 67.5,
+   "tol_0": {
+    "aa_deg": 5.5552,
+    "contact_station_mm": 95.1605,
+    "direction_xyz": [
+     0.9195,
+     0.0968,
+     -0.3809
+    ],
+    "isb_elevation_deg": 67.6114,
+    "isb_plane_deg": 96.0096,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 49.1777,
+    "obstacle": "thorax",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 5.5552,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": 2.7176,
+    "direction_xyz": [
+     0.9228,
+     0.0474,
+     -0.3823
+    ],
+    "isb_elevation_deg": 67.5267,
+    "isb_plane_deg": 92.9411,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 11.1115,
+    "direction_xyz": [
+     0.9066,
+     0.1927,
+     -0.3755
+    ],
+    "isb_elevation_deg": 67.9442,
+    "isb_plane_deg": 102.0015,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -11.0677,
+   "fe_deg": 70.0,
+   "tol_0": {
+    "aa_deg": 6.1637,
+    "contact_station_mm": 95.1605,
+    "direction_xyz": [
+     0.9343,
+     0.1074,
+     -0.34
+    ],
+    "isb_elevation_deg": 70.1205,
+    "isb_plane_deg": 96.556,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 50.9918,
+    "obstacle": "thorax",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 6.1637,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": 3.3811,
+    "direction_xyz": [
+     0.9381,
+     0.059,
+     -0.3414
+    ],
+    "isb_elevation_deg": 70.0363,
+    "isb_plane_deg": 93.5976,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 11.7298,
+    "direction_xyz": [
+     0.9201,
+     0.2033,
+     -0.3349
+    ],
+    "isb_elevation_deg": 70.4349,
+    "isb_plane_deg": 102.4598,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -11.7367,
+   "fe_deg": 72.5,
+   "tol_0": {
+    "aa_deg": 6.6802,
+    "contact_station_mm": 95.1234,
+    "direction_xyz": [
+     0.9472,
+     0.1163,
+     -0.2987
+    ],
+    "isb_elevation_deg": 72.6226,
+    "isb_plane_deg": 97.0013,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 52.8173,
+    "obstacle": "thorax",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 6.6802,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": 3.9749,
+    "direction_xyz": [
+     0.9514,
+     0.0693,
+     -0.3
+    ],
+    "isb_elevation_deg": 72.5435,
+    "isb_plane_deg": 94.1672,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 12.2624,
+    "direction_xyz": [
+     0.932,
+     0.2124,
+     -0.2938
+    ],
+    "isb_elevation_deg": 72.9117,
+    "isb_plane_deg": 102.8382,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -11.9048,
+   "fe_deg": 75.0,
+   "tol_0": {
+    "aa_deg": 7.1416,
+    "contact_station_mm": 95.1234,
+    "direction_xyz": [
+     0.9584,
+     0.1243,
+     -0.2568
+    ],
+    "isb_elevation_deg": 75.1191,
+    "isb_plane_deg": 97.3907,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 54.4595,
+    "obstacle": "thorax",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 7.1416,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": 4.4346,
+    "direction_xyz": [
+     0.963,
+     0.0773,
+     -0.258
+    ],
+    "isb_elevation_deg": 75.046,
+    "isb_plane_deg": 94.5904,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 13.2417,
+    "direction_xyz": [
+     0.9402,
+     0.2291,
+     -0.2519
+    ],
+    "isb_elevation_deg": 75.4078,
+    "isb_plane_deg": 103.6915,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -11.9888,
+   "fe_deg": 77.5,
+   "tol_0": {
+    "aa_deg": 8.135,
+    "contact_station_mm": 95.1605,
+    "direction_xyz": [
+     0.9665,
+     0.1415,
+     -0.2143
+    ],
+    "isb_elevation_deg": 77.6278,
+    "isb_plane_deg": 98.3297,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 55.7451,
+    "obstacle": "thorax",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 8.135,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": 4.9579,
+    "direction_xyz": [
+     0.9726,
+     0.0864,
+     -0.2156
+    ],
+    "isb_elevation_deg": 77.5475,
+    "isb_plane_deg": 95.0777,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 13.9595,
+    "direction_xyz": [
+     0.9475,
+     0.2412,
+     -0.21
+    ],
+    "isb_elevation_deg": 77.8749,
+    "isb_plane_deg": 104.2847,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -12.0,
+   "fe_deg": 80.0,
+   "tol_0": {
+    "aa_deg": 8.7926,
+    "contact_station_mm": 95.0132,
+    "direction_xyz": [
+     0.9732,
+     0.1529,
+     -0.1716
+    ],
+    "isb_elevation_deg": 80.1187,
+    "isb_plane_deg": 98.9261,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 56.8714,
+    "obstacle": "thorax",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 8.7926,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": 6.1352,
+    "direction_xyz": [
+     0.9792,
+     0.1069,
+     -0.1727
+    ],
+    "isb_elevation_deg": 80.0579,
+    "isb_plane_deg": 96.2291,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 14.7148,
+    "direction_xyz": [
+     0.9525,
+     0.254,
+     -0.168
+    ],
+    "isb_elevation_deg": 80.3312,
+    "isb_plane_deg": 104.9317,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -12.0,
+   "fe_deg": 82.5,
+   "tol_0": {
+    "aa_deg": 9.7132,
+    "contact_station_mm": 95.0132,
+    "direction_xyz": [
+     0.9772,
+     0.1687,
+     -0.1287
+    ],
+    "isb_elevation_deg": 82.6081,
+    "isb_plane_deg": 99.7954,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 58.0095,
+    "obstacle": "thorax",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 9.7132,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": 6.6076,
+    "direction_xyz": [
+     0.9849,
+     0.1151,
+     -0.1297
+    ],
+    "isb_elevation_deg": 82.5501,
+    "isb_plane_deg": 96.6641,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 16.1402,
+    "direction_xyz": [
+     0.9524,
+     0.278,
+     -0.1254
+    ],
+    "isb_elevation_deg": 82.7972,
+    "isb_plane_deg": 106.2722,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -12.0,
+   "fe_deg": 85.0,
+   "tol_0": {
+    "aa_deg": 11.1,
+    "contact_station_mm": 95.0132,
+    "direction_xyz": [
+     0.9776,
+     0.1925,
+     -0.0855
+    ],
+    "isb_elevation_deg": 85.0938,
+    "isb_plane_deg": 101.1413,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 58.7786,
+    "obstacle": "thorax",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 11.1,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": 7.8723,
+    "direction_xyz": [
+     0.9868,
+     0.137,
+     -0.0863
+    ],
+    "isb_elevation_deg": 85.0472,
+    "isb_plane_deg": 97.902,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 17.4333,
+    "direction_xyz": [
+     0.9504,
+     0.2996,
+     -0.0832
+    ],
+    "isb_elevation_deg": 85.2302,
+    "isb_plane_deg": 107.4959,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -12.0,
+   "fe_deg": 87.5,
+   "tol_0": {
+    "aa_deg": 12.461,
+    "contact_station_mm": 95.0132,
+    "direction_xyz": [
+     0.9755,
+     0.2158,
+     -0.0426
+    ],
+    "isb_elevation_deg": 87.5589,
+    "isb_plane_deg": 102.4725,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 59.6437,
+    "obstacle": "thorax",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 12.461,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": 9.2581,
+    "direction_xyz": [
+     0.986,
+     0.1609,
+     -0.0431
+    ],
+    "isb_elevation_deg": 87.5326,
+    "isb_plane_deg": 99.2668,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 18.631,
+    "direction_xyz": [
+     0.9467,
+     0.3195,
+     -0.0413
+    ],
+    "isb_elevation_deg": 87.6311,
+    "isb_plane_deg": 108.6475,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -12.0,
+   "fe_deg": 90.0,
+   "tol_0": {
+    "aa_deg": 13.6258,
+    "contact_station_mm": 95.0132,
+    "direction_xyz": [
+     0.9719,
+     0.2356,
+     0.0
+    ],
+    "isb_elevation_deg": 90.0,
+    "isb_plane_deg": 103.6258,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 60.4312,
+    "obstacle": "thorax",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 13.6258,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": 10.5254,
+    "direction_xyz": [
+     0.9832,
+     0.1827,
+     0.0
+    ],
+    "isb_elevation_deg": 90.0,
+    "isb_plane_deg": 100.5254,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 19.733,
+    "direction_xyz": [
+     0.9413,
+     0.3376,
+     0.0
+    ],
+    "isb_elevation_deg": 90.0,
+    "isb_plane_deg": 109.733,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -12.0,
+   "fe_deg": 92.5,
+   "tol_0": {
+    "aa_deg": 14.8079,
+    "contact_station_mm": 95.0132,
+    "direction_xyz": [
+     0.9659,
+     0.2556,
+     0.0422
+    ],
+    "isb_elevation_deg": 92.4169,
+    "isb_plane_deg": 104.8214,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 61.3082,
+    "obstacle": "thorax",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 14.8079,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": 11.7064,
+    "direction_xyz": [
+     0.9783,
+     0.2029,
+     0.0427
+    ],
+    "isb_elevation_deg": 92.448,
+    "isb_plane_deg": 101.7172,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 20.839,
+    "direction_xyz": [
+     0.9337,
+     0.3557,
+     0.0408
+    ],
+    "isb_elevation_deg": 92.3364,
+    "isb_plane_deg": 110.8572,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -12.0,
+   "fe_deg": 95.0,
+   "tol_0": {
+    "aa_deg": 15.9247,
+    "contact_station_mm": 95.0132,
+    "direction_xyz": [
+     0.958,
+     0.2744,
+     0.0838
+    ],
+    "isb_elevation_deg": 94.8077,
+    "isb_plane_deg": 105.9825,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 62.1131,
+    "obstacle": "thorax",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 15.9247,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": 12.8357,
+    "direction_xyz": [
+     0.9713,
+     0.2222,
+     0.085
+    ],
+    "isb_elevation_deg": 94.8747,
+    "isb_plane_deg": 102.8831,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 22.2261,
+    "direction_xyz": [
+     0.9222,
+     0.3783,
+     0.0807
+    ],
+    "isb_elevation_deg": 94.6276,
+    "isb_plane_deg": 112.3027,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -12.0,
+   "fe_deg": 97.5,
+   "tol_0": {
+    "aa_deg": 16.9364,
+    "contact_station_mm": 95.0132,
+    "direction_xyz": [
+     0.9484,
+     0.2913,
+     0.1249
+    ],
+    "isb_elevation_deg": 97.173,
+    "isb_plane_deg": 107.0741,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 62.8943,
+    "obstacle": "thorax",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 16.9364,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": 13.8775,
+    "direction_xyz": [
+     0.9625,
+     0.2398,
+     0.1267
+    ],
+    "isb_elevation_deg": 97.2799,
+    "isb_plane_deg": 103.9925,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 23.5581,
+    "direction_xyz": [
+     0.9088,
+     0.3997,
+     0.1196
+    ],
+    "isb_elevation_deg": 96.8718,
+    "isb_plane_deg": 113.7389,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -12.0,
+   "fe_deg": 100.0,
+   "tol_0": {
+    "aa_deg": 18.3655,
+    "contact_station_mm": 95.0213,
+    "direction_xyz": [
+     0.9346,
+     0.3151,
+     0.1648
+    ],
+    "isb_elevation_deg": 99.4858,
+    "isb_plane_deg": 108.6294,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 63.5595,
+    "obstacle": "thorax",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 18.3655,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": 14.932,
+    "direction_xyz": [
+     0.9516,
+     0.2577,
+     0.1678
+    ],
+    "isb_elevation_deg": 99.659,
+    "isb_plane_deg": 105.1518,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 24.8726,
+    "direction_xyz": [
+     0.8935,
+     0.4206,
+     0.1575
+    ],
+    "isb_elevation_deg": 99.0642,
+    "isb_plane_deg": 115.209,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -12.0,
+   "fe_deg": 102.5,
+   "tol_0": {
+    "aa_deg": 19.6248,
+    "contact_station_mm": 95.0132,
+    "direction_xyz": [
+     0.9196,
+     0.3359,
+     0.2039
+    ],
+    "isb_elevation_deg": 101.7632,
+    "isb_plane_deg": 110.0637,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 64.1525,
+    "obstacle": "thorax",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 19.6248,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": 16.2966,
+    "direction_xyz": [
+     0.9371,
+     0.2806,
+     0.2077
+    ],
+    "isb_elevation_deg": 101.9901,
+    "isb_plane_deg": 106.6706,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 26.0658,
+    "direction_xyz": [
+     0.877,
+     0.4394,
+     0.1944
+    ],
+    "isb_elevation_deg": 101.2112,
+    "isb_plane_deg": 116.6123,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -12.0,
+   "fe_deg": 105.0,
+   "tol_0": {
+    "aa_deg": 20.6967,
+    "contact_station_mm": 95.0132,
+    "direction_xyz": [
+     0.9036,
+     0.3534,
+     0.2421
+    ],
+    "isb_elevation_deg": 104.0115,
+    "isb_plane_deg": 111.3619,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 64.687,
+    "obstacle": "thorax",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 20.6967,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": 17.5561,
+    "direction_xyz": [
+     0.9209,
+     0.3016,
+     0.2468
+    ],
+    "isb_elevation_deg": 104.2861,
+    "isb_plane_deg": 108.1355,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 27.1225,
+    "direction_xyz": [
+     0.8597,
+     0.4559,
+     0.2304
+    ],
+    "isb_elevation_deg": 103.3181,
+    "isb_plane_deg": 117.9366,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -12.0,
+   "fe_deg": 107.5,
+   "tol_0": {
+    "aa_deg": 21.9643,
+    "contact_station_mm": 95.0132,
+    "direction_xyz": [
+     0.8845,
+     0.374,
+     0.2789
+    ],
+    "isb_elevation_deg": 106.1933,
+    "isb_plane_deg": 112.9222,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 65.0768,
+    "obstacle": "thorax",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 21.9643,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": 18.7452,
+    "direction_xyz": [
+     0.9031,
+     0.3214,
+     0.2848
+    ],
+    "isb_elevation_deg": 106.5442,
+    "isb_plane_deg": 109.5871,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 28.1094,
+    "direction_xyz": [
+     0.8412,
+     0.4712,
+     0.2652
+    ],
+    "isb_elevation_deg": 105.3811,
+    "isb_plane_deg": 119.2525,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -12.0,
+   "fe_deg": 110.0,
+   "tol_0": {
+    "aa_deg": 23.2332,
+    "contact_station_mm": 95.0132,
+    "direction_xyz": [
+     0.8635,
+     0.3945,
+     0.3143
+    ],
+    "isb_elevation_deg": 108.3176,
+    "isb_plane_deg": 114.5526,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 65.5189,
+    "obstacle": "thorax",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 23.2332,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": 19.9058,
+    "direction_xyz": [
+     0.8835,
+     0.3405,
+     0.3216
+    ],
+    "isb_elevation_deg": 108.7589,
+    "isb_plane_deg": 111.0741,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 29.1092,
+    "direction_xyz": [
+     0.821,
+     0.4865,
+     0.2988
+    ],
+    "isb_elevation_deg": 107.3868,
+    "isb_plane_deg": 120.6484,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -12.0,
+   "fe_deg": 112.5,
+   "tol_0": {
+    "aa_deg": 23.9657,
+    "contact_station_mm": 95.0132,
+    "direction_xyz": [
+     0.8442,
+     0.4062,
+     0.3497
+    ],
+    "isb_elevation_deg": 110.4685,
+    "isb_plane_deg": 115.6939,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 65.9122,
+    "obstacle": "thorax",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 23.9657,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": 20.9694,
+    "direction_xyz": [
+     0.8627,
+     0.3579,
+     0.3573
+    ],
+    "isb_elevation_deg": 110.9369,
+    "isb_plane_deg": 112.53,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 30.0429,
+    "direction_xyz": [
+     0.7998,
+     0.5006,
+     0.3313
+    ],
+    "isb_elevation_deg": 109.3459,
+    "isb_plane_deg": 122.0466,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -12.0,
+   "fe_deg": 115.0,
+   "tol_0": {
+    "aa_deg": 24.8702,
+    "contact_station_mm": 95.1605,
+    "direction_xyz": [
+     0.8223,
+     0.4206,
+     0.3834
+    ],
+    "isb_elevation_deg": 112.546,
+    "isb_plane_deg": 117.0886,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 66.2547,
+    "obstacle": "thorax",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 24.8702,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": 21.9459,
+    "direction_xyz": [
+     0.8406,
+     0.3737,
+     0.392
+    ],
+    "isb_elevation_deg": 113.0786,
+    "isb_plane_deg": 113.969,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 30.8833,
+    "direction_xyz": [
+     0.7778,
+     0.5133,
+     0.3627
+    ],
+    "isb_elevation_deg": 111.2659,
+    "isb_plane_deg": 123.4217,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -12.0,
+   "fe_deg": 117.5,
+   "tol_0": {
+    "aa_deg": 25.7201,
+    "contact_station_mm": 95.1605,
+    "direction_xyz": [
+     0.7991,
+     0.434,
+     0.416
+    ],
+    "isb_elevation_deg": 114.5823,
+    "isb_plane_deg": 118.5046,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 66.5569,
+    "obstacle": "thorax",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 25.7201,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": 22.5248,
+    "direction_xyz": [
+     0.8193,
+     0.3831,
+     0.4265
+    ],
+    "isb_elevation_deg": 115.2471,
+    "isb_plane_deg": 115.0584,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 31.7274,
+    "direction_xyz": [
+     0.7545,
+     0.5259,
+     0.3927
+    ],
+    "isb_elevation_deg": 113.1254,
+    "isb_plane_deg": 124.8776,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -12.0,
+   "fe_deg": 120.0,
+   "tol_0": {
+    "aa_deg": 26.5927,
+    "contact_station_mm": 95.1605,
+    "direction_xyz": [
+     0.7744,
+     0.4476,
+     0.4471
+    ],
+    "isb_elevation_deg": 116.5581,
+    "isb_plane_deg": 120.0299,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 66.7984,
+    "obstacle": "thorax",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 26.5927,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": 23.22,
+    "direction_xyz": [
+     0.7959,
+     0.3943,
+     0.4595
+    ],
+    "isb_elevation_deg": 117.3548,
+    "isb_plane_deg": 116.353,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 32.6902,
+    "direction_xyz": [
+     0.7288,
+     0.5401,
+     0.4208
+    ],
+    "isb_elevation_deg": 114.8852,
+    "isb_plane_deg": 126.5394,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -12.0,
+   "fe_deg": 122.5,
+   "tol_0": {
+    "aa_deg": 27.0973,
+    "contact_station_mm": 95.1234,
+    "direction_xyz": [
+     0.7508,
+     0.4555,
+     0.4783
+    ],
+    "isb_elevation_deg": 118.5759,
+    "isb_plane_deg": 121.2443,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 66.9668,
+    "obstacle": "thorax",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 27.0973,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": 23.9224,
+    "direction_xyz": [
+     0.7709,
+     0.4055,
+     0.4911
+    ],
+    "isb_elevation_deg": 119.4158,
+    "isb_plane_deg": 117.7434,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 33.3048,
+    "direction_xyz": [
+     0.7049,
+     0.5491,
+     0.4491
+    ],
+    "isb_elevation_deg": 116.683,
+    "isb_plane_deg": 127.9184,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -12.0,
+   "fe_deg": 125.0,
+   "tol_0": {
+    "aa_deg": 27.5874,
+    "contact_station_mm": 95.1234,
+    "direction_xyz": [
+     0.726,
+     0.4631,
+     0.5084
+    ],
+    "isb_elevation_deg": 120.5549,
+    "isb_plane_deg": 122.5324,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 67.1123,
+    "obstacle": "thorax",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 27.5874,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": 24.4348,
+    "direction_xyz": [
+     0.7458,
+     0.4137,
+     0.5222
+    ],
+    "isb_elevation_deg": 121.4801,
+    "isb_plane_deg": 119.0155,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 33.7865,
+    "direction_xyz": [
+     0.6808,
+     0.5561,
+     0.4767
+    ],
+    "isb_elevation_deg": 118.4706,
+    "isb_plane_deg": 129.2426,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -12.0,
+   "fe_deg": 127.5,
+   "tol_0": {
+    "aa_deg": 27.7165,
+    "contact_station_mm": 95.2145,
+    "direction_xyz": [
+     0.7023,
+     0.4651,
+     0.5389
+    ],
+    "isb_elevation_deg": 122.6096,
+    "isb_plane_deg": 123.5136,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 46.7524,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 27.7165,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": 24.5,
+    "direction_xyz": [
+     0.7219,
+     0.4147,
+     0.5539
+    ],
+    "isb_elevation_deg": 123.6384,
+    "isb_plane_deg": 119.8744,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 33.9275,
+    "direction_xyz": [
+     0.6583,
+     0.5581,
+     0.5051
+    ],
+    "isb_elevation_deg": 120.3391,
+    "isb_plane_deg": 130.294,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -12.0,
+   "fe_deg": 130.0,
+   "tol_0": {
+    "aa_deg": 27.8271,
+    "contact_station_mm": 95.2145,
+    "direction_xyz": [
+     0.6775,
+     0.4668,
+     0.5685
+    ],
+    "isb_elevation_deg": 124.6426,
+    "isb_plane_deg": 124.5688,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 42.1107,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 27.8271,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": 24.4447,
+    "direction_xyz": [
+     0.6974,
+     0.4138,
+     0.5852
+    ],
+    "isb_elevation_deg": 125.8149,
+    "isb_plane_deg": 120.6843,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 34.1208,
+    "direction_xyz": [
+     0.6342,
+     0.5609,
+     0.5321
+    ],
+    "isb_elevation_deg": 122.1499,
+    "isb_plane_deg": 131.4934,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -12.0,
+   "fe_deg": 132.5,
+   "tol_0": {
+    "aa_deg": 27.9929,
+    "contact_station_mm": 95.2145,
+    "direction_xyz": [
+     0.651,
+     0.4694,
+     0.5966
+    ],
+    "isb_elevation_deg": 126.6232,
+    "isb_plane_deg": 125.7903,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 39.34,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 27.9929,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": 24.4356,
+    "direction_xyz": [
+     0.6712,
+     0.4137,
+     0.6151
+    ],
+    "isb_elevation_deg": 127.9574,
+    "isb_plane_deg": 121.6447,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 34.2607,
+    "direction_xyz": [
+     0.6093,
+     0.563,
+     0.5584
+    ],
+    "isb_elevation_deg": 123.9428,
+    "isb_plane_deg": 132.7339,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -12.0,
+   "fe_deg": 135.0,
+   "tol_0": {
+    "aa_deg": 28.0618,
+    "contact_station_mm": 95.2145,
+    "direction_xyz": [
+     0.624,
+     0.4704,
+     0.624
+    ],
+    "isb_elevation_deg": 128.6073,
+    "isb_plane_deg": 127.013,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 37.2058,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 28.0618,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": 24.5334,
+    "direction_xyz": [
+     0.6433,
+     0.4152,
+     0.6433
+    ],
+    "isb_elevation_deg": 130.036,
+    "isb_plane_deg": 122.8418,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 34.3448,
+    "direction_xyz": [
+     0.5838,
+     0.5642,
+     0.5838
+    ],
+    "isb_elevation_deg": 125.7202,
+    "isb_plane_deg": 134.0191,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -12.0,
+   "fe_deg": 137.5,
+   "tol_0": {
+    "aa_deg": 28.1192,
+    "contact_station_mm": 95.2145,
+    "direction_xyz": [
+     0.5958,
+     0.4713,
+     0.6503
+    ],
+    "isb_elevation_deg": 130.5609,
+    "isb_plane_deg": 128.3434,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 34.6939,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 28.1192,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": 24.5172,
+    "direction_xyz": [
+     0.6147,
+     0.415,
+     0.6708
+    ],
+    "isb_elevation_deg": 132.129,
+    "isb_plane_deg": 124.0232,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 34.3696,
+    "direction_xyz": [
+     0.5576,
+     0.5645,
+     0.6086
+    ],
+    "isb_elevation_deg": 127.4853,
+    "isb_plane_deg": 135.3517,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -12.0,
+   "fe_deg": 140.0,
+   "tol_0": {
+    "aa_deg": 27.9715,
+    "contact_station_mm": 95.1242,
+    "direction_xyz": [
+     0.5677,
+     0.469,
+     0.6766
+    ],
+    "isb_elevation_deg": 132.5751,
+    "isb_plane_deg": 129.5636,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 32.2418,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 27.9715,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": 24.3686,
+    "direction_xyz": [
+     0.5855,
+     0.4126,
+     0.6978
+    ],
+    "isb_elevation_deg": 134.2506,
+    "isb_plane_deg": 125.1716,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 34.4074,
+    "direction_xyz": [
+     0.5303,
+     0.5651,
+     0.632
+    ],
+    "isb_elevation_deg": 129.1992,
+    "isb_plane_deg": 136.8169,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -12.0,
+   "fe_deg": 142.5,
+   "tol_0": {
+    "aa_deg": 27.7519,
+    "contact_station_mm": 95.1242,
+    "direction_xyz": [
+     0.5387,
+     0.4656,
+     0.7021
+    ],
+    "isb_elevation_deg": 134.5954,
+    "isb_plane_deg": 130.8377,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 30.5731,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 27.7519,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": 24.1654,
+    "direction_xyz": [
+     0.5554,
+     0.4094,
+     0.7238
+    ],
+    "isb_elevation_deg": 136.3716,
+    "isb_plane_deg": 126.3923,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 34.0228,
+    "direction_xyz": [
+     0.5046,
+     0.5595,
+     0.6575
+    ],
+    "isb_elevation_deg": 131.1127,
+    "isb_plane_deg": 137.9574,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -12.0,
+   "fe_deg": 145.0,
+   "tol_0": {
+    "aa_deg": 27.3862,
+    "contact_station_mm": 95.1367,
+    "direction_xyz": [
+     0.5093,
+     0.46,
+     0.7273
+    ],
+    "isb_elevation_deg": 136.6644,
+    "isb_plane_deg": 132.0878,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 28.5736,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 27.3862,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": 23.8764,
+    "direction_xyz": [
+     0.5245,
+     0.4048,
+     0.749
+    ],
+    "isb_elevation_deg": 138.5081,
+    "isb_plane_deg": 127.6585,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 32.2654,
+    "direction_xyz": [
+     0.485,
+     0.5338,
+     0.6927
+    ],
+    "isb_elevation_deg": 133.8412,
+    "isb_plane_deg": 137.7441,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -12.0,
+   "fe_deg": 147.5,
+   "tol_0": {
+    "aa_deg": 26.4614,
+    "contact_station_mm": 262.7366,
+    "direction_xyz": [
+     0.481,
+     0.4456,
+     0.755
+    ],
+    "isb_elevation_deg": 139.0283,
+    "isb_plane_deg": 132.8112,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 26.4621,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 26.4614,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": 23.5502,
+    "direction_xyz": [
+     0.4925,
+     0.3996,
+     0.7731
+    ],
+    "isb_elevation_deg": 140.6372,
+    "isb_plane_deg": 129.0487,
+    "obstacle": "thorax",
+    "segment": "upper_arm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 29.5438,
+    "direction_xyz": [
+     0.4674,
+     0.4931,
+     0.7337
+    ],
+    "isb_elevation_deg": 137.2002,
+    "isb_plane_deg": 136.5297,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -12.0,
+   "fe_deg": 150.0,
+   "tol_0": {
+    "aa_deg": 24.4442,
+    "contact_station_mm": 306.4039,
+    "direction_xyz": [
+     0.4552,
+     0.4138,
+     0.7884
+    ],
+    "isb_elevation_deg": 142.0362,
+    "isb_plane_deg": 132.274,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 24.4442,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 24.4442,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": 23.0751,
+    "direction_xyz": [
+     0.46,
+     0.3919,
+     0.7967
+    ],
+    "isb_elevation_deg": 142.8196,
+    "isb_plane_deg": 130.4325,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 27.401,
+    "direction_xyz": [
+     0.4439,
+     0.4602,
+     0.7689
+    ],
+    "isb_elevation_deg": 140.2519,
+    "isb_plane_deg": 136.0336,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -12.0,
+   "fe_deg": 152.5,
+   "tol_0": {
+    "aa_deg": 22.604,
+    "contact_station_mm": 308.4454,
+    "direction_xyz": [
+     0.4263,
+     0.3844,
+     0.8189
+    ],
+    "isb_elevation_deg": 144.9722,
+    "isb_plane_deg": 132.0398,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 22.604,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 22.604,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": 21.6036,
+    "direction_xyz": [
+     0.4293,
+     0.3682,
+     0.8247
+    ],
+    "isb_elevation_deg": 145.5582,
+    "isb_plane_deg": 130.6168,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 25.529,
+    "direction_xyz": [
+     0.4167,
+     0.431,
+     0.8004
+    ],
+    "isb_elevation_deg": 143.1692,
+    "isb_plane_deg": 135.9666,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -12.0,
+   "fe_deg": 155.0,
+   "tol_0": {
+    "aa_deg": 21.5724,
+    "contact_station_mm": 308.4235,
+    "direction_xyz": [
+     0.393,
+     0.3677,
+     0.8428
+    ],
+    "isb_elevation_deg": 147.4395,
+    "isb_plane_deg": 133.0922,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 21.5724,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 21.5724,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": 20.6047,
+    "direction_xyz": [
+     0.3956,
+     0.3519,
+     0.8483
+    ],
+    "isb_elevation_deg": 148.0307,
+    "isb_plane_deg": 131.6569,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 23.8108,
+    "direction_xyz": [
+     0.3866,
+     0.4037,
+     0.8292
+    ],
+    "isb_elevation_deg": 146.0131,
+    "isb_plane_deg": 136.2374,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -12.0,
+   "fe_deg": 157.5,
+   "tol_0": {
+    "aa_deg": 20.6522,
+    "contact_station_mm": 308.4235,
+    "direction_xyz": [
+     0.3581,
+     0.3527,
+     0.8645
+    ],
+    "isb_elevation_deg": 149.8268,
+    "isb_plane_deg": 134.5649,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 20.6522,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 20.6522,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": 19.649,
+    "direction_xyz": [
+     0.3604,
+     0.3363,
+     0.8701
+    ],
+    "isb_elevation_deg": 150.4682,
+    "isb_plane_deg": 133.0153,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 22.6725,
+    "direction_xyz": [
+     0.3531,
+     0.3855,
+     0.8525
+    ],
+    "isb_elevation_deg": 148.483,
+    "isb_plane_deg": 137.5081,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -12.0,
+   "fe_deg": 160.0,
+   "tol_0": {
+    "aa_deg": 19.7561,
+    "contact_station_mm": 328.5438,
+    "direction_xyz": [
+     0.3219,
+     0.338,
+     0.8844
+    ],
+    "isb_elevation_deg": 152.1756,
+    "isb_plane_deg": 136.4,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 19.7561,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 19.7561,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": 18.7938,
+    "direction_xyz": [
+     0.3238,
+     0.3222,
+     0.8896
+    ],
+    "isb_elevation_deg": 152.822,
+    "isb_plane_deg": 134.8562,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 21.6865,
+    "direction_xyz": [
+     0.3178,
+     0.3695,
+     0.8732
+    ],
+    "isb_elevation_deg": 150.8304,
+    "isb_plane_deg": 139.3029,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -12.0,
+   "fe_deg": 162.5,
+   "tol_0": {
+    "aa_deg": 18.8758,
+    "contact_station_mm": 322.362,
+    "direction_xyz": [
+     0.2845,
+     0.3235,
+     0.9024
+    ],
+    "isb_elevation_deg": 154.4791,
+    "isb_plane_deg": 138.6684,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 18.8758,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 18.8758,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": 17.9438,
+    "direction_xyz": [
+     0.2861,
+     0.3081,
+     0.9073
+    ],
+    "isb_elevation_deg": 155.1386,
+    "isb_plane_deg": 137.1209,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 20.7405,
+    "direction_xyz": [
+     0.2812,
+     0.3541,
+     0.8919
+    ],
+    "isb_elevation_deg": 153.1143,
+    "isb_plane_deg": 141.547,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -12.0,
+   "fe_deg": 165.0,
+   "tol_0": {
+    "aa_deg": 18.266,
+    "contact_station_mm": 324.3721,
+    "direction_xyz": [
+     0.2458,
+     0.3134,
+     0.9173
+    ],
+    "isb_elevation_deg": 156.5279,
+    "isb_plane_deg": 141.898,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 18.266,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 18.266,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": 17.3392,
+    "direction_xyz": [
+     0.2471,
+     0.298,
+     0.922
+    ],
+    "isb_elevation_deg": 157.2249,
+    "isb_plane_deg": 140.3422,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 20.0791,
+    "direction_xyz": [
+     0.2431,
+     0.3433,
+     0.9072
+    ],
+    "isb_elevation_deg": 155.1234,
+    "isb_plane_deg": 144.6994,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -12.0,
+   "fe_deg": 167.5,
+   "tol_0": {
+    "aa_deg": 17.6979,
+    "contact_station_mm": 318.4936,
+    "direction_xyz": [
+     0.2062,
+     0.304,
+     0.9301
+    ],
+    "isb_elevation_deg": 158.4489,
+    "isb_plane_deg": 145.8517,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 17.6979,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 17.6979,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": 16.7746,
+    "direction_xyz": [
+     0.2072,
+     0.2886,
+     0.9348
+    ],
+    "isb_elevation_deg": 159.1882,
+    "isb_plane_deg": 144.3204,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 19.5206,
+    "direction_xyz": [
+     0.204,
+     0.3341,
+     0.9202
+    ],
+    "isb_elevation_deg": 156.9524,
+    "isb_plane_deg": 148.5955,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -12.0,
+   "fe_deg": 170.0,
+   "tol_0": {
+    "aa_deg": 17.3919,
+    "contact_station_mm": 318.4936,
+    "direction_xyz": [
+     0.1657,
+     0.2989,
+     0.9398
+    ],
+    "isb_elevation_deg": 160.0154,
+    "isb_plane_deg": 150.9966,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 17.3919,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 17.3919,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": 16.4828,
+    "direction_xyz": [
+     0.1665,
+     0.2837,
+     0.9443
+    ],
+    "isb_elevation_deg": 160.7932,
+    "isb_plane_deg": 149.5924,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 19.2232,
+    "direction_xyz": [
+     0.164,
+     0.3292,
+     0.9299
+    ],
+    "isb_elevation_deg": 158.4189,
+    "isb_plane_deg": 153.5267,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   }
+  },
+  {
+   "contact_intervals_tol_0": 1,
+   "depth_at_aa_0_mm": -12.0,
+   "fe_deg": 172.0,
+   "tol_0": {
+    "aa_deg": 17.1967,
+    "contact_station_mm": 318.4936,
+    "direction_xyz": [
+     0.133,
+     0.2957,
+     0.946
+    ],
+    "isb_elevation_deg": 161.0846,
+    "isb_plane_deg": 155.7872,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_forearm_and_hand_only": {
+    "aa_deg": 17.1967,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_0_without_hand": {
+    "aa_deg": 17.1967,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_minus5": {
+    "aa_deg": 16.287,
+    "direction_xyz": [
+     0.1336,
+     0.2804,
+     0.9505
+    ],
+    "isb_elevation_deg": 161.9022,
+    "isb_plane_deg": 154.5298,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   },
+   "tol_plus10": {
+    "aa_deg": 19.0278,
+    "direction_xyz": [
+     0.1316,
+     0.326,
+     0.9362
+    ],
+    "isb_elevation_deg": 159.4164,
+    "isb_plane_deg": 158.0234,
+    "obstacle": "head_neck",
+    "segment": "forearm_R",
+    "state": "contact"
+   }
+  }
+ ],
+ "schema": "dg-014-contact-map/1",
+ "settings": {
+  "aa_range_deg": [
+   -40.0,
+   90.0
+  ],
+  "aa_step_deg": 0.5,
+  "elbow_deg": 0,
+  "fe_step_deg": 2.5,
+  "ier_deg": 0,
+  "obstacles": [
+   "thorax",
+   "abdomen",
+   "pelvis",
+   "head_neck",
+   "thigh_R",
+   "thigh_L"
+  ],
+  "points": {
+   "forearm_R": 13953,
+   "hand_R": 8500,
+   "upper_arm_R": 9668
+  },
+  "spacing_mm": 2.0,
+  "tolerances_mm": {
+   "tol_0": 0.0,
+   "tol_minus5": -5.0,
+   "tol_plus10": 10.0
+  },
+  "wrist_deg": 0
+ },
+ "zero_pose_contact_outside_keepout": {
+  "any_mm": 23.702,
+  "deepest_obstacle": "thigh_R",
+  "deepest_segment": "hand_R",
+  "points": 331,
+  "station_mm": 590.0,
+  "thorax_mm": -12.0
+ }
+}
