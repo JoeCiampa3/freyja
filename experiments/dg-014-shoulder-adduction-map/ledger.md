@@ -18,6 +18,10 @@ Daedalus's attempt log. Athena never reads it.
 | 12 | answer to round 1: three-arm convergence, reference-arm sensitivity, keep-out grids at 120 and 145 mm, primitive pair filter, computed-line comparison for T3c | reference arm 0.05 / 0.50 / 0.38; fe 90 free line 22.8 and 30.5; two of four tasks free at 145 | 35 min, 5 reruns |
 | 13 | draft record 0043 added to the package; rom_sweep left alone (a cap would fail check.sim.rom_reachable) | D5b | 0 |
 | 14 | claims rewrite script asserted on the last claim before saving | nothing saved; regex fixed and rerun | 5 min lost |
+| 15 | Athena round 2 (Sonnet) | 14 upheld, 7 weakened, 0 refuted | 30 min wall, 174k tokens |
+| 16 | answer to round 2: keep-out 195 grid, sensitivity over the model's ranges (35 combinations), hand cost, sweep torque | shoulder task 10.8 mm at 195; singular end 22.9 deg at 195; bent and rotated arm never clear; sweep end 4.72 N m against 6.45 | 25 min |
+| 17 | sweep torque first computed with contacts on | 173 N m, a contact artefact; the runner's gantry runs have contacts off; redone: 4.72 | 3 min |
+| 18 | clock corrected from commit times | P2 33 min (11:12 to 11:45), not the 75 written at the P2 commit | 0 |
 
 In-run questions answered here (no card to Joe):
 - Is the hand part of the reference arm? No: thumb 23.7 mm in the thigh at the zero pose is a mesh hand-pose artefact; reported as C5 and costed.
@@ -27,3 +31,6 @@ In-run questions answered here (no card to Joe):
 - Move the keep-out because the dip below 0 looks odd? No: that would be tuning toward a result. The sensitivity is carried instead.
 - Cap rom_sweep at the free line? No: it would fail the existing check.sim.rom_reachable. Left alone; a new check names that leg. Joe decides.
 - Ask Joe to open the paper's hosts for this machine? No: two fetches agree, and Joe reads the row on the page when he types the value.
+- Is the 195 mm keep-out a candidate? No: it leaves a third of the upper arm in the test. It is carried as the far end of the sensitivity.
+- Does the ticket's second disproof criterion kill option (b)? As written, yes. Reported as a crossed criterion; the record still takes (b) because the sweep is a contact-off range test and its torque stays under the abduction side's. Joe decides.
+- What is the check's tolerance? The ticket's G3 gate (2.0), fixed before the map; the post-hoc voxel argument is withdrawn.

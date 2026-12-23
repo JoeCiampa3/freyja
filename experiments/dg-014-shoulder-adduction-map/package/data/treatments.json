@@ -12,6 +12,14 @@
  "generated_by": "experiments/dg-014-shoulder-adduction-map/package/scripts/treatments.py",
  "hold_s": 1.5,
  "map": "experiments/dg-014-shoulder-adduction-map/package/data/adduction_map.json",
+ "rom_sweep_static_torque": {
+  "abduction_side_largest_static_torque_nm": 6.45,
+  "adduction_end_deg": 46.63,
+  "adduction_end_static_torque_nm": 4.72,
+  "at_aa_deg": -90.4,
+  "committed_envelope_worst_nm": 6.45,
+  "note": "static torque, contacts off as in the runner's gantry runs, every other joint at neutral as in rom_sweep; 6.45 is sim/runs/ENVELOPE.md's shoulder_aa worst case, from the committed sweep's abduction leg"
+ },
  "schema": "dg-014-treatments/1",
  "timing_note": "microseconds per step are wall clock on the machine that ran this and are not reproducible to the digit; the ratio is the result",
  "torque_nm": 5.0,
@@ -93,7 +101,7 @@
    ],
    "largest_past_computed_free_line_deg": 1.44,
    "largest_past_free_line_deg": 1.44,
-   "microseconds_per_step": 21.7,
+   "microseconds_per_step": 17.7,
    "step_time_ratio_to_T0": 1.0,
    "sweep_120_to_minus_40": {
     "largest_past_free_line_deg": 1.54,
@@ -178,8 +186,8 @@
    ],
    "largest_past_computed_free_line_deg": 48.54,
    "largest_past_free_line_deg": 48.54,
-   "microseconds_per_step": 20.3,
-   "step_time_ratio_to_T0": 0.94,
+   "microseconds_per_step": 20.7,
+   "step_time_ratio_to_T0": 1.17,
    "sweep_120_to_minus_40": {
     "largest_past_free_line_deg": 48.64,
     "mean_past_free_line_deg": 43.07
@@ -263,8 +271,8 @@
    ],
    "largest_past_computed_free_line_deg": 45.49,
    "largest_past_free_line_deg": 45.54,
-   "microseconds_per_step": 25.2,
-   "step_time_ratio_to_T0": 1.16,
+   "microseconds_per_step": 25.4,
+   "step_time_ratio_to_T0": 1.44,
    "sweep_120_to_minus_40": {
     "largest_past_free_line_deg": 47.51,
     "mean_past_free_line_deg": 34.43
@@ -348,8 +356,8 @@
    ],
    "largest_past_computed_free_line_deg": 0.66,
    "largest_past_free_line_deg": 0.04,
-   "microseconds_per_step": 24.6,
-   "step_time_ratio_to_T0": 1.13,
+   "microseconds_per_step": 25.2,
+   "step_time_ratio_to_T0": 1.42,
    "sweep_120_to_minus_40": {
     "largest_past_free_line_deg": 0.41,
     "mean_past_free_line_deg": 0.14

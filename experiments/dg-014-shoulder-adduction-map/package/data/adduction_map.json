@@ -6,6 +6,19 @@
   "reference_arm": "upper arm below the keep-out and forearm; the hand is reported separately"
  },
  "generated_by": "experiments/dg-014-shoulder-adduction-map/package/scripts/adduction_map.py",
+ "hand_left_out": {
+  "at_fe_deg": -7.5,
+  "flexion_angles_where_the_hand_lowers_it_by_over_half_a_degree": [
+   -10.0,
+   -7.5,
+   -5.0,
+   -2.5,
+   0.0,
+   2.5
+  ],
+  "largest_drop_of_the_free_line_with_the_hand_deg": 4.06,
+  "with_the_hand_at_fe_0_deg": -2.48
+ },
  "inputs": {
   "axis_search": {
    "path": "data/shoulder/axis_search.json",
@@ -59,7 +72,7 @@
   },
   "sources": {
    "path": "experiments/dg-014-shoulder-adduction-map/package/data/sources.yaml",
-   "sha256_12": "7b6b0941b78c"
+   "sha256_12": "3bb82554af47"
   }
  },
  "joint": {
@@ -102,6 +115,7 @@
   "keepout120": {
    "b1_edge_points_past_free": 70,
    "b1_largest_depth_mm": 13.2,
+   "b1_largest_shortfall_of_free_deg": 6.0,
    "free_at_fe_90_deg": 22.77,
    "keepout_mm": 120.0,
    "singular_end_angle_to_free_zone_deg": 30.9,
@@ -131,6 +145,7 @@
   "keepout145": {
    "b1_edge_points_past_free": 46,
    "b1_largest_depth_mm": 7.9,
+   "b1_largest_shortfall_of_free_deg": 3.0,
    "free_at_fe_90_deg": 30.49,
    "keepout_mm": 145.0,
    "singular_end_angle_to_free_zone_deg": 27.9,
@@ -152,6 +167,36 @@
     },
     {
      "depth_mm": -2.8,
+     "task": "deodorant",
+     "zone": "free"
+    }
+   ]
+  },
+  "keepout195": {
+   "b1_edge_points_past_free": 8,
+   "b1_largest_depth_mm": 5.3,
+   "b1_largest_shortfall_of_free_deg": 0.6,
+   "free_at_fe_90_deg": 46.97,
+   "keepout_mm": 195.0,
+   "singular_end_angle_to_free_zone_deg": 22.9,
+   "tasks": [
+    {
+     "depth_mm": 10.8,
+     "task": "touch the other shoulder",
+     "zone": "press"
+    },
+    {
+     "depth_mm": -12.0,
+     "task": "touch the other ear",
+     "zone": "free"
+    },
+    {
+     "depth_mm": -9.9,
+     "task": "perineal care, other-side arm",
+     "zone": "free"
+    },
+    {
+     "depth_mm": -12.0,
      "task": "deodorant",
      "zone": "free"
     }

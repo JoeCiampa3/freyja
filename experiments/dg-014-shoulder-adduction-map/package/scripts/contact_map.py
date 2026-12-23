@@ -36,7 +36,7 @@ AA_MIN, AA_MAX = -40.0, 90.0
 TOLS = {"tol_0": 0.0, "tol_minus5": -5.0, "tol_plus10": 10.0}      # mm of depth at which contact is called; 0 is the criterion, the others are sensitivities
 FLOOR_MM = -12.0                 # clearances larger than this are stored as this: no tolerance used here reaches it
 KEEPOUT_BIN_MM = 5.0             # station bins of the zero-pose profile the keep-out is read from
-SENS_IER, SENS_ELBOW, SENS_STEP = (-60.0, -30.0, 0.0, 30.0, 60.0), (0.0, 45.0, 90.0), 10.0
+SENS_IER, SENS_ELBOW, SENS_STEP = (-99.6, -60.0, -30.0, 0.0, 30.0, 60.0, 67.1), (0.0, 45.0, 90.0, 135.0, 157.0), 10.0   # out to the model's own rotation and elbow ranges (review 2)
 
 
 # ---- bodies ------------------------------------------------------------------------------------------------------------------------------

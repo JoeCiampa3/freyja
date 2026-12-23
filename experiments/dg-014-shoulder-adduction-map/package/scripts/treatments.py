@@ -105,6 +105,33 @@ def convexity(doc):
             "reading": "a cut steep enough to follow the front of the map forbids aa = 0 at 20 degrees of extension, which the arm swing uses; a flat cut is today's box"}
 
 
+def sweep_torque(upper_deg):
+    """Static gravity torque on shoulder_aa_right along rom_sweep's leg (every other joint at neutral, the model's own gravity):
+    the largest on the abduction side, which the committed sweep already makes, against the adduction end a box at `upper_deg` would add."""
+    import mujoco
+    m = mujoco.MjModel.from_xml_string(variant_xml(upper_deg))
+    m.opt.disableflags |= int(mujoco.mjtDisableBit.mjDSBL_CONTACT)   # as sim/scripts/simrun.py does for a gantry run
+    d = mujoco.MjData(m)
+    j = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_JOINT, "shoulder_aa_right")
+    q, dof = int(m.jnt_qposadr[j]), int(m.jnt_dofadr[j])
+    lo, hi = np.degrees(m.jnt_range[j]) * 0.99
+    q0 = d.qpos.copy()
+
+    def tau(deg):
+        d.qpos[:] = q0
+        d.qpos[q] = np.radians(deg)
+        d.qvel[:] = 0.0
+        d.qacc[:] = 0.0
+        mujoco.mj_inverse(m, d)
+        return float(d.qfrc_inverse[dof])
+    ab = [(abs(tau(x)), float(x)) for x in np.arange(lo, 0.0 + 1e-9, 0.5)]
+    worst = max(ab)
+    return {"abduction_side_largest_static_torque_nm": round(worst[0], 2), "at_aa_deg": round(worst[1], 1),
+            "adduction_end_deg": round(float(hi), 2), "adduction_end_static_torque_nm": round(abs(tau(hi)), 2),
+            "committed_envelope_worst_nm": 6.45,
+            "note": "static torque, contacts off as in the runner's gantry runs, every other joint at neutral as in rom_sweep; 6.45 is sim/runs/ENVELOPE.md's shoulder_aa worst case, from the committed sweep's abduction leg"}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--map", default=str(am.PACKAGE / "data" / "adduction_map.json"))
@@ -144,7 +171,7 @@ def main(argv=None):
     out = {"schema": "dg-014-treatments/1", "generated_by": am.rel(__file__), "map": am.rel(a.map), "torque_nm": TORQUE_NM, "hold_s": HOLD_S,
            "contacts": "off in T0, T1 and T3c (mjDSBL_CONTACT), on in T3a: the first three show the joint stop alone",
            "timing_note": "microseconds per step are wall clock on the machine that ran this and are not reproducible to the digit; the ratio is the result",
-           "variants": res, "T3b_fixed_tendons": convexity(doc)}
+           "variants": res, "T3b_fixed_tendons": convexity(doc), "rom_sweep_static_torque": sweep_torque(doc["joint"]["value_deg"])}
     Path(a.out).mkdir(parents=True, exist_ok=True)
     (Path(a.out) / "treatments.json").write_text(json.dumps(out, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
     for name, r_ in res.items():

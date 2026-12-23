@@ -331,9 +331,18 @@ def build(grid_dir, check_dir):
           "edge_points_past_free": int(sum(a > float(np.interp(f, fe, free)) for f, a in edge)), "edge_points": len(edge),
           "edge_points_past_hard": int(sum(a > float(np.interp(f, fe, hard)) for f, a in edge))}
 
-    # the same three questions with the keep-out moved 25 and 50 mm down the arm (5 degree grids)
+    # what leaving the hand out of the reference arm costs: the free line with the hand counted, less the reference free line
+    both = ~np.isnan(hand) & ~np.isnan(free)
+    dh = np.where(both, hand - free, 0.0)
+    ih = int(np.argmin(dh))
+    hand_cost = {"largest_drop_of_the_free_line_with_the_hand_deg": r(-dh[ih]), "at_fe_deg": r(fe[ih]),
+                 "flexion_angles_where_the_hand_lowers_it_by_over_half_a_degree": [r(f) for f, d in zip(fe, dh) if d < -0.5],
+                 "with_the_hand_at_fe_0_deg": r(np.interp(0.0, fe, np.where(np.isnan(hand), 0.0, hand)))}
+
+    # the same three questions with the keep-out moved 25, 50 and 100 mm down the arm (5 degree grids). 195 mm leaves 98 of the upper arm's
+    # 293 mm in the contact test: it is carried as the far end of the sensitivity, not as a candidate.
     by_keepout = {}
-    for name in ("keepout120", "keepout145"):
+    for name in ("keepout120", "keepout145", "keepout195"):
         gd = Path(grid_dir).parent / name
         if not (gd / "contact_map_grid.npz").exists():
             continue
@@ -348,6 +357,7 @@ def build(grid_dir, check_dir):
         mask_k = aa_k[None, :] <= np.where(np.isnan(free_k), aa_k[-1], free_k)[:, None]
         by_keepout[name] = {"keepout_mm": s0k, "free_at_fe_90_deg": r(np.interp(90.0, fe_k, free_k)), "tasks": tk,
                             "b1_edge_points_past_free": int(sum(a > float(np.interp(f, fe_k, free_k)) for f, a in edge)), "b1_largest_depth_mm": round(max(dk), 1),
+                            "b1_largest_shortfall_of_free_deg": round(max(a - float(np.interp(f, fe_k, free_k)) for f, a in edge), 1),
                             "singular_end_angle_to_free_zone_deg": round(angle_to_region(fe_k, aa_k, mask_k, low_k)[0], 1)}
 
     # the gimbal's lower singular end
@@ -398,7 +408,7 @@ def build(grid_dir, check_dir):
            "definitions": {"fe": "shoulder_fe, degrees, positive flexion", "aa": "shoulder_aa, degrees, positive adduction (toward the midline)",
                            "pose": "rotation 0, elbow straight, wrist 0, everything else at the model's zero pose; right arm, the left is its mirror",
                            "reference_arm": "upper arm below the keep-out and forearm; the hand is reported separately"},
-           "joint": joint, "map": rows, "table": table, "tasks": need, "required_set_b1_cross_body_edge": b1, "singular_end": sing, "keepout_sensitivity": by_keepout, "treatments": treat}
+           "joint": joint, "map": rows, "table": table, "tasks": need, "required_set_b1_cross_body_edge": b1, "singular_end": sing, "keepout_sensitivity": by_keepout, "hand_left_out": hand_cost, "treatments": treat}
     return doc, (fe, aa, arm, free, hand, forearm, hard, gives, prim)
 
 
@@ -439,12 +449,12 @@ def figure(doc, arrays, path):
     ax.annotate(f"proposed sheet value: {J:.1f}° (women's cross-body reach at 90°, Moromizato 2016)", xy=(fe[0] + 3, J), xytext=(fe[0] + 3, J + 1.2), color=ink, fontsize=10, va="bottom")
     ax.text(100, 56, "blocked: past the joint's end,\nor the forearm is in the body", color=ink, fontsize=10.5, ha="left", va="center")
     ax.text(97, 33, "upper arm presses on the chest\n(darker = deeper: 10, 20, 30 mm)\nneeds soft or cut-back shells", color=ink, fontsize=10.5, ha="center", va="center")
-    ax.text(120, -24, "free: nothing touches", color=ink, fontsize=11, ha="center")
+    ax.text(120, -24, "free: nothing touches (hand not counted)", color=ink, fontsize=11, ha="center")
     ax.annotate("first contact, hard skin", xy=(122, float(np.interp(122, fe, free))), xytext=(128, 12), color=ink, fontsize=10,
                 arrowprops=dict(arrowstyle="-", color=ink2, lw=0.8))
     ax.annotate("head in the way", xy=(160, float(np.interp(160, fe, hard))), xytext=(150, 40.5), color=ink, fontsize=10, ha="center",
                 arrowprops=dict(arrowstyle="-", color=ink2, lw=0.8))
-    ax.text(9, 23, "hip, belly and thigh\nin the way", color=ink, fontsize=10, ha="center", va="center")
+    ax.text(9, 23, "forearm meets the\ntrunk or thigh", color=ink, fontsize=10, ha="center", va="center")
     # markers
     ax.plot([0], [0], marker="o", ms=9, color=blue, mec="white", mew=2, zorder=8, ls="none")
     ax.annotate("standing arm", xy=(0, 0), xytext=(4, -9), color=ink, fontsize=10, arrowprops=dict(arrowstyle="-", color=ink2, lw=0.8))

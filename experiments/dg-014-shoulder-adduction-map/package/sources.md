@@ -2,7 +2,7 @@
 
 Values, quotes and routes are in `data/sources.yaml`. Pages were read through a fetch tool that extracts text with a small model, so spot-check a number on the original page before it enters the sheet. "Past sagittal" means degrees of horizontal adduction beyond the sagittal plane.
 
-**Moromizato 2016** (full text, PMC and Springer PDF). Table 1, 36 females aged 20-29, passive: horizontal flexion 137.1 (SD 9.2), horizontal extension 58.3 (SD 8.5). Males (n = 42): horizontal flexion 130.7 (SD 8.6). The check rows match the repo (external rotation 94.5 / 8.2, internal rotation 67.4 / 9.2). The table has no adduction row. The paper states neither the start position nor the zero for horizontal flexion; its Introduction cites the AAOS method.
+**Moromizato 2016** (full text, PMC and Springer PDF). Table 1, 36 females aged 20-29 (passive in one read of the paper; a second read of its Methods found no statement of passive or active, so this is unresolved): horizontal flexion 137.1 (SD 9.2), horizontal extension 58.3 (SD 8.5). Males (n = 42): horizontal flexion 130.7 (SD 8.6). The check rows match the repo (external rotation 94.5 / 8.2, internal rotation 67.4 / 9.2). The table has no adduction row. The paper states neither the start position nor the zero for horizontal flexion; its Introduction cites the AAOS method.
 
 **Boone and Azen 1979** (not found). No table row was read, directly or second-hand. The age group of the sheet's 182.7, 57.3, 99.6 and 67.1 is still unverified. A secondary page confirms only the cohort: 109 males, 53 under 19 and 56 over 19.
 

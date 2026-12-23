@@ -51,18 +51,26 @@ hard line, as a table of 25 rows read linearly (inside its one step interval, th
 The map is for the straight arm at zero rotation with the rest of the body at the model's zero pose, right side, mirrored for the left.
 
 **D4. In v1, tools treat the free line as the limit for commanded poses.** A pose in the pressing zone is reported, not served. The
-pressing zone is carried as an open requirement on the shoulder and chest shells: the daily tasks need 10 to 25 mm of give there.
+pressing zone is carried as an open requirement on the shoulder and chest shells: with the top 95 mm of the upper arm left out of the
+contact test (the rule in the map's inputs), the four daily tasks need 10 to 25 mm of give there. That number depends on how much of the
+arm's top is left out: with 145 mm left out two of the four tasks are free and touching the other shoulder needs 20 mm; with 195 mm (two
+thirds of the upper arm, the far end of what was tried) it still needs 11 mm.
 
 **D5. Who reads the map.**
 
 - (a) An advisory check compares the arm poses of the latest committed posture runs (`stand_static`, `hold_pose`) with the two lines. A
-  pose counts as past the free line when it is more than 2.0 degrees past it: one envelope voxel (2 mm) at the 95 mm edge of the tested
-  skin is 1.2 degrees, and the table's own error is 0.8.
+  pose counts as past the free line when it is more than 2.0 degrees past it. 2.0 is the accuracy the goal's ticket required of the
+  table (its gate G3), written before any map existed; it is not fitted to the map. Stated plainly: it is also larger than the free
+  line's 1.5 degree dip below 0 between 2.5 and 32.5 degrees of flexion, so a straight arm at 0 adduction there is not flagged; with a
+  tolerance of 0 it would be. The check reports the margin in degrees either way.
 - (b) `rom_sweep` is left as it is. It moves one joint at a time over 99 percent of its range with the others at neutral, so after the
   sheet edit its adduction leg goes to 46.6 degrees with the arm hanging, 96.9 mm inside the body. That leg is a single-axis sweep on the
-  gantry by inverse dynamics, not a pose the body can take; its gravity torque stays under the abduction side's. The check in (a) reports
-  it under that name and does not fail on it. The alternative, ending the sweep at the free line (0.0 with the arm hanging), would make
-  `check.sim.rom_reachable` fail unless that check were changed, and is not taken.
+  gantry by inverse dynamics with contacts off, not a pose the body can take; its static torque there is 4.7 N m, under the 6.45 N m the
+  abduction side already gives `sim/runs/ENVELOPE.md`, so the worst-case torque does not move and only the range column does. The check
+  in (a) reports that leg under its name and does not fail on it. The alternative, ending the sweep at the free line (0.0 with the arm
+  hanging), would make `check.sim.rom_reachable` fail unless that check were changed. The research goal's ticket named "the arm passes
+  through the body in a run the repo already makes" as disproof, and read as written that rules (b) out; the referee said so. This
+  record takes (b) all the same, because the sweep is a range test with contacts off, and puts the choice to Joe in the memo.
 - (c) Anything that commands the arm in combined poses (the controller's arm targets, later inverse kinematics) reads the same function.
 
 **D6. Nothing enforces the map inside the simulation yet.** The joint stop stays a box. A stop taken from the table at every step follows
@@ -70,8 +78,8 @@ the free line within 0.7 degrees and needs no template change; it is added with 
 Fixed tendons cannot hold the map (its allowed region is not convex), and the model's own contact does not stop the upper arm on the
 thorax (MuJoCo does not collide a body with its parent).
 
-**D7. Deferred, not dropped** (from the node): the limit's dependence on rotation and elbow bend (a bent, internally rotated arm meets the
-body far earlier than this map says), a measured shape for the joint's own end away from 90 degrees of flexion, clavicle and scapula
+**D7. Deferred, not dropped** (from the node): the limit's dependence on rotation and elbow bend (a bent, rotated arm meets the body far
+earlier than this map says: the numbers are in the memo), a measured shape for the joint's own end away from 90 degrees of flexion, clavicle and scapula
 motion, and the other shoulder rows' use as a box.
 
 ## Consequences
@@ -84,7 +92,10 @@ motion, and the other shoulder rows' use as a box.
   137.1 at 90 degrees of elevation. It is a sensitivity entry; the gimbal's axes do not move.
 - **For adr-0025, reported, nothing changed.** 92 of the 109 points on the required set's cross-body edge (plane 105) lie past the free
   line, by up to 9.7 degrees and 17 mm. The gimbal's lower singular direction (flexion 32, adduction 35) is 72.8 mm inside the body for a
-  straight arm and 34.7 degrees from the nearest free pose, against 25.98 degrees over the required set.
+  straight arm and 34.7 degrees from the nearest free pose, against 25.98 degrees over the required set. Both depend on how much of the
+  arm's top is left out of the contact test: with 145 mm left out, 46 points, 7.9 mm and 27.9 degrees; with 195 mm, 8 points, 5.3 mm and
+  22.9 degrees, which is inside 25.98. So "the body keeps the arm away from the singular direction" holds for the ruled keep-out and
+  fails at the far end of what was tried.
 - **For the envelope, reported.** At the model's zero pose the mesh hand's thumb is 23.7 mm inside the thigh. The hand is left out of the
   map's arm for that reason.
 

@@ -14,7 +14,7 @@
       "title": "Two-part map: the body in the way (computed) and the joint's own end (sourced)",
       "idea": "Per flexion angle, first contact of the arm's skin with the rest of the body from the envelope cache, capped by the sourced horizontal adduction; the limit is the smaller.",
       "state": "promising",
-      "why": "Free line and hard line over the whole flexion range; the free line converges at 2 mm (0.05 / 0.50 / 0.38 degrees); 25-row table within 0.79 and 1.37 degrees outside one step. Round 1: the upper-arm results move with the keep-out (13.6 to 30.5 degrees at fe 90 for 95 to 145 mm).",
+      "why": "Free line and hard line over the whole flexion range; the free line converges at 2 mm (0.05 / 0.50 / 0.38 degrees); 25-row table within 0.79 and 1.37 degrees outside one step. Round 2: geometry and table upheld; what the upper-arm results mean for tasks, the required set and the gimbal moves with the keep-out (95 to 195 mm).",
       "athena": "weakened",
       "links": [
         "experiments/dg-014-shoulder-adduction-map/package/claims.md"
@@ -52,8 +52,8 @@
       ]
     },
     {
-      "text": "With hard skin the arm first touches the chest at 0 degrees hanging, 13.6 at 90 of flexion, 28.1 at 135; daily cross-body tasks need 10 to 25 mm of give.",
-      "verdict": "upheld",
+      "text": "With hard skin the arm first touches the chest at 0 degrees hanging, 13.6 at 90 of flexion, 28.1 at 135; touching the other shoulder needs 11 to 25 mm of give depending on the keep-out.",
+      "verdict": "weakened",
       "links": [
         "experiments/dg-014-shoulder-adduction-map/package/figures/adduction_map.png"
       ]
@@ -74,19 +74,19 @@
     }
   ],
   "questions": [],
-  "rounds": 1,
+  "rounds": 2,
   "clock": {
     "p1-explore": {
       "minutes": 35,
       "turns": 22
     },
     "p2-execute": {
-      "minutes": 75,
+      "minutes": 33,
       "turns": 40
     },
     "p3-review": {
-      "minutes": 150,
-      "turns": 45
+      "minutes": 171,
+      "turns": 80
     }
   },
   "updated_commit": "bf103b4fd882"
