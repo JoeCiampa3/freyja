@@ -39,6 +39,7 @@ ETA_LOW = 0.70           # the whole open path's efficiency in the sensitivity r
 TWIST_D = 8.0            # mm between the two roll strands inside the pitch hub
 TWIST_L = 45.0           # mm of free strand between the chest-side guide and the arm-side idlers along u1
 NUT_MM, SCREW_END_MM, HOUSING_END_MM, HOUSING_WALL_MM, STROKE_SPARE_MM = 20.0, 12.0, 10.0, 2.0, 6.0   # screw unit allowances
+STROKE_MEMBER_MM = 60.0  # adr-0025 D7(c), D8: 57 mm along the force is 60 mm along the member
 S_PIVOT_KEEP = 10.0      # mm of the member kept clear at the sternal pivot
 FALL_V = 3.7             # m/s: adr-0037's free-fall calibration S1 (hip), used for the rider's own inertia only
 FALL_STOP_MM = 5.0       # the shell thickness, taken as the distance in which the joint stops against the floor
@@ -206,10 +207,10 @@ def card_A1(ctx, s, G, F, spans):
     return {"title": "A1 baseline: chest motors by Bowden (adr-0025, memo 86, memo 143)",
             "S1_path": {"pass": False, "elements": ["actuator drum", "Bowden conduit chest to shoulder", "joint capstan"],
                         "efficiency": {k: d["summary"][k]["eta_range"] for k in ("pitch_bowden", "roll_bowden")},
-                        "why": "pitch is one pull cable although its torque reverses (memo 94 decision 3, open); the conduit's bend at the collarbone pivot is not placed (adr-0025 amendment 2026-11-29 (5)); roll's loop needs 283.4 N of preload against the 280 N set (drive map check preload_loop)"},
+                        "why": "pitch is one pull cable although its torque reverses (memo 94 decision 3, open); the drive file books the whole joint ball radius for each of the two joint capstans; roll's loop needs 283.4 N of preload against the 280 N set (drive map check preload_loop)"},
             "S2_poses": {"pass": True, "least_angle_deg": ctx.dem.least_angle, "q1_span_deg": spans[0], "q2_span_deg": spans[1]},
             "S3_loads": {"pass": all(v["pass"] for k, v in s3.items() if "AK60-39" not in k or "nominal" in k), "rows": s3},
-            "S4_fall": {"pass": None, "ball_travel_to_ribs_mm": trav, "reserved_mm": 57.0,
+            "S4_fall": {"pass": None, "ball_travel_to_ribs_mm": trav, "reserved_along_the_force_mm": 57.0, "reserved_along_the_member_mm": STROKE_MEMBER_MM,
                         "why": "the joint ball alone meets the ribcage wall of memo 109b before the reserved stroke: a finding against adr-0025 D7, the same for every layout"},
             "S5_room": {"pass": False, "litres_inside_ribs_per_side": {"pitch AK10-9": vol["pitch"], "roll AK60-39": vol["roll_memo143"], "roll AKE90-8": vol["roll_memo86"]},
                         "why": "memo 148 (branch claude/project-thread-3vdfsb, not merged): the shoulder pitch motors alone in the chest miss by 8.2 mm; memo 86's pitch fit margin was +0.917 mm before the ribcage and mounts",
@@ -272,7 +273,7 @@ def card_A3(ctx, s, G, F, spans):
     idlers = 3                                               # per strand: one onto u1, one onto the roll pulley, and the return strand's turn at the screw's end
     eta = ETA_SCREW * ETA_IDLER ** idlers * (1 - tw["guide_friction_loss_max"])
     s_lat = s.L_clav - s.R_B                                 # the member's station at the joint ball's inner face
-    room_len = s_lat - 57.0 - S_PIVOT_KEEP                   # the longest rider that still leaves the reserved stroke before the sternal pivot
+    room_len = s_lat - STROKE_MEMBER_MM - S_PIVOT_KEEP                   # the longest rider that still leaves the reserved stroke before the sternal pivot
     rows, best = {}, None
     for eid in SCREW_MOTORS:
         e = entry_of(ctx, eid)
@@ -329,7 +330,7 @@ def card_A3(ctx, s, G, F, spans):
             "S3_loads": {"pass": best is not None, "smallest_passing_motor_holds": best, "smallest_passing_hold_on_brake": best_brake,
                          "rows_passing": {k: {"worst_u": v["S3"]["worst_u"], "worst_row": v["S3"]["worst_row"], "tube_od_mm": v["tube_od_mm"], "length_mm": v["length_mm"],
                                               "over_length_mm": v["over_length_mm"]} for k, v in rows.items() if v["S3"]["pass"]},
-                         "n_rows": len(rows), "longest_rider_that_keeps_57_mm_stroke_mm": r3(room_len, 1)},
+                         "n_rows": len(rows), "longest_rider_that_keeps_the_60_mm_member_stroke_mm": r3(room_len, 1)},
             "S4_fall": {"pass": None if lead_fit is None else bool(lead_fit["S4_travel_mm"] >= 45.0), "by_unit": fit},
             "S5_room": {"pass": None if lead_fit is None else bool(lead_fit["S5_arm_sweep_margin_mm"] >= 0 and lead_fit["S5_spine_margin_mm"] >= 0), "by_unit": fit},
             "S6_shape": {"pass": True},
@@ -400,7 +401,7 @@ def card_A5(ctx, s, spans):
                           "elbow_drive_estimate_2026_12_15": [elbow_lo, elbow_hi], "in_series_total": [r3(need_lo, 1), r3(need_hi, 1)],
                           "upper_arm_length_sheet": 255.0, "sjc_to_elbow_envelope": y["values"]["length_mm"]},
             "by_arm_diameter": rows,
-            "what_blocked_it": "length, not diameter: the coaxial room is about 100 mm long (from 44 mm below the joint to the elbow's flexion keep-out), against %.0f to %.0f mm in series; a wider arm lengthens no box" % (need_lo, need_hi),
+            "what_blocked_it": "length first, and diameter too (the 58 mm roll tube has no coaxial room in today's arm): the coaxial room is about 100 mm long (from 44 mm below the joint to the elbow's flexion keep-out), against %.0f to %.0f mm in series (the elbow figure is an estimate); without the elbow the roll, bearing and yaw units are still %.0f mm" % (need_lo, need_hi, roll["length_mm"] + bearing + yaw_len),
             "what_changed": "nothing that helps: open cables shrink the roll motor to a 54 mm frameless unit, but its screw unit is %.0f mm long and %.0f mm across, wider than the 44 mm box" % (roll["length_mm"], roll["tube_od_mm"]),
             "S5_room": {"pass": False}, "S1_path": {"pass": True, "note": "nut to a pulley on the pitch stage: one cable pair, no axis crossed"}}
 

@@ -41,6 +41,10 @@ POLE_IDLER_R = sc.ROPE_MM * 5        # the idler that turns the roll pair onto t
 BALL_RING = {"pitch_ring_radius_mm": 22.0, "roll_pulley_radius_mm": 17.0}   # a to-scale check, not a design: pitch as a ring round the ball's
 #                                      equator (28.94 less 3.4 rim less 3.5 wall), the roll pulley inside it (22 less 3 wall less 2 clear)
 SCULPT_SHIFT = (-41.8, 0.0, -9.2)   # memo 127 finding 1: the body mesh shoulder against the model shoulder joint centre
+MIDLINE_GAP = 2.0                    # mm between a part and its left-side twin at the midline [design]
+FALL_TRAVEL_NOW = 45.0               # mm: the joint ball's travel along the member to the ribs today (p1_numbers.json#/lateral_stroke)
+FALL_ROT_DEG = 15.3                  # adr-0025 D7: the rotation the hand-and-arm fall reserves about the sternal pivot
+FORCE_PER_MEMBER = 0.95              # adr-0025 D7(c): 57 mm along the force is 60 mm along the member at a = 0.95
 T0 = time.time()
 
 
@@ -99,11 +103,22 @@ def nearest_fit(s, G, field, axes, od, L, target, reach, keep=None):
     return best
 
 
-def ball_travel(s, G, relief, cyls, limit=80.0, step=0.5):
+def fits_by_axis(s, G, field, axes, od, L, target, reach, keep=None):
+    """For each trial axis, the fitting centre nearest `target`: a list of (distance, centre, axis key, margin)."""
+    out = []
+    for k, w in axes.items():
+        b = nearest_fit(s, G, field, {k: w}, od, L, target, reach, keep)
+        if b is not None:
+            out.append(b)
+    return out
+
+
+def ball_travel(s, G, relief, cyls, limit=80.0, step=0.5, direction=None):
     pts = s.sjc + sc.ball_points(s.R_B)
     Fw = np.minimum(G.f["wall"] - s.rib_gap + relief, G.f["spine"])
+    d = -s.uc if direction is None else direction
     for a in np.arange(0.0, limit + 1e-9, step):
-        P = pts - a * s.uc
+        P = pts + a * d
         hit = "ribcage wall" if G.sample(Fw, P).min() < 0 else None
         for name, (c, w, R, L) in cyls.items():
             if cyl_sd(P, c, w, R, L).min() < 0:
@@ -216,7 +231,8 @@ def main():
     out["loads"] = loads
     small = sc.entry_of(ctx, "cubemars-ake60-8-kv80")
     lev = {"pitch_one_stage": sc.screen(ctx, 1, small, *sc.cable_stage_ratio_range(small, sc.R_PITCH_MAX), ctx.cap_eta),
-           "roll_stepped_idler": sc.screen(ctx, 2, small, sc.cable_stage_ratio_range(small, sc.R_ROLL_MAX)[0], sc.R_ROLL_MAX / bend * STEP_RATIO, eta_roll * STEP_ETA)}
+           "roll_stepped_idler": sc.screen(ctx, 2, small, sc.cable_stage_ratio_range(small, sc.R_ROLL_MAX)[0], sc.R_ROLL_MAX / bend * STEP_RATIO, eta_roll * STEP_ETA),
+           "roll_stepped_idler_as_large_as_the_motor": sc.screen(ctx, 2, small, sc.cable_stage_ratio_range(small, sc.R_ROLL_MAX)[0], sc.R_ROLL_MAX / bend * (small["od_mm"] / 2 / bend), eta_roll * STEP_ETA)}
     out["lever_arm_specs_reported_apart"] = {"unit": small["id"], "od_mm": small["od_mm"], "length_mm": small["length_mm"], "mass_g": small["mass_g"],
                                              "rows": {k: {"pass": v.get("pass"), "worst_u": v.get("worst_u"), "worst_row": v.get("worst_row"), "N": v.get("N"), "reason": v.get("reason")} for k, v in lev.items()},
                                              "note": "a torque row at u means the demand would have to fall to 1/u of today's for this unit to pass; a speed row does not scale that way"}
@@ -247,13 +263,19 @@ def main():
         t0, _ = ball_travel(s, G, relief, {})
         t1, h1 = ball_travel(s, G, relief, {"pitch motor": bare["pitch motor"]})
         t2, h2 = ball_travel(s, G, relief, bare)
+        e1c, e2c = s.frame(s.uc)
+        bent = []
+        for dev in (10.0, 20.0, 30.0):
+            for az in np.arange(0, 360, 30):
+                dd = -math.cos(math.radians(dev)) * s.uc + math.sin(math.radians(dev)) * (math.cos(math.radians(az)) * e1c + math.sin(math.radians(az)) * e2c)
+                bent.append(ball_travel(s, G, relief, bare, direction=dd)[0] or 80.0)
         Fw = np.minimum(G.f["wall"] - s.rib_gap + relief, G.f["spine"])
         ride = {}
         for name, parts in (("pitch motor riding with the joint", ("pitch motor",)), ("both motors riding with the joint", ("pitch motor", "roll motor"))):
             pod = np.vstack([s.sjc + sc.ball_points(s.R_B)] + [s.cylinder_points(bare[k][0], bare[k][1], od / 2, L, step=4.0) for k in parts])
             ride[name] = next((float(a) for a in np.arange(0.0, 80.01, 0.5) if G.sample(Fw, pod - a * s.uc).min() < 0), None)
         notch = float(((F.wall > -relief) & (F.wall < 0) & (F.skin_T > 0) & near).sum() * G.H ** 3 / 1e6) if relief else 0.0
-        cap = lambda x: None if not x else r3(1.25 * 540.0 / (0.6 * x / 1000.0) / 1000.0, 0)      # noqa: E731
+        cap = lambda x: None if not x else r3(1.25 * 540.0 / (0.6 * FORCE_PER_MEMBER * x / 1000.0) / 1000.0, 0)      # noqa: E731
         pocket[f"{relief:g}"] = {
             "pitch_parallel_to_u1_in_the_ring_plane_mm": r3(m_co, 1) if m_co > -100 else "no place",
             "pitch_parallel_to_u1_any_station_mm": r3(m_free["u1"][0], 1),
@@ -263,7 +285,7 @@ def main():
                                  "centre_from_sjc_mm": r3(np.linalg.norm(c_rr - s.sjc), 1),
                                  "limits_mm": breakdown(s, G, dict(fl, pitch_motor=cyl_sd(G.P, *cyl_p).reshape(G.shape).astype(np.float32)), c_rr, w_rr, od, L)},
             "litres_of_chest_between_the_two_walls_within_120mm": r3(notch, 3),
-            "fall": {"ball_alone_mm": t0, "chest_fixed_pitch_motor_mm": t1, "stops_on": h1, "chest_fixed_both_mm": t2, "both_stops_on": h2,
+            "fall": {"ball_alone_mm": t0, "chest_fixed_pitch_motor_mm": t1, "stops_on": h1, "chest_fixed_both_mm": t2, "both_stops_on": h2, "chest_fixed_both_best_of_36_directions_within_30deg_mm": r3(max(bent), 1),
                      "cap_kN_for_540J_chest_fixed_both": cap(t2), **{k.replace(" ", "_") + "_mm": v for k, v in ride.items()},
                      "cap_kN_for_540J_both_riding": cap(ride["both motors riding with the joint"])}}
         tick(f"pocket, relief {relief:g}")
@@ -296,73 +318,145 @@ def main():
         "note": "same ball radius, same required directions, same skin and ribs; only the joint centre moved. The arm's own skin is not moved with it."}
     tick("shifted joint centre")
     out["pocket"] = pocket
-    out["fall_rule"] = {"source": "decisions/0037 D2 and D3: s_res = 1.25 E / (eta F_cap), eta 0.6, E 540 J", "stroke_mm_at_20kN": 57, "stroke_mm_at_40kN": 29,
-                        "cap_kN_that_45mm_supports": r3(1.25 * 540.0 / (0.6 * 0.045) / 1000.0, 1)}
+    out["fall_rule"] = {"source": "decisions/0037 D2 and D3: s_res = 1.25 E / (eta F_cap), eta 0.6, E 540 J; adr-0025 D7(c): 57 mm along the force is 60 mm along the member",
+                        "stroke_along_the_force_mm_at_20kN": 57, "stroke_along_the_force_mm_at_40kN": 29, "stroke_along_the_member_mm_reserved": 60,
+                        "travel_along_the_member_today_mm": FALL_TRAVEL_NOW, "the_same_along_the_force_mm": r3(FORCE_PER_MEMBER * FALL_TRAVEL_NOW, 2),
+                        "cap_kN_that_it_supports": r3(1.25 * 540.0 / (0.6 * FORCE_PER_MEMBER * FALL_TRAVEL_NOW / 1000.0) / 1000.0, 1)}
 
-    # ---- part "inside": the lead layout ----------------------------------------------------------------------------------------------
+    # ---- part "inside": the lead layout, on a two-sided body --------------------------------------------------------------------------
     ko = sp.KeepOut(s.pivot, s.sjc, s.R_B, 26.72 / 2, math.radians(15.3), 60.0)           # adr-0025 D8(b)'s swept reservation, memo 143's member radius
     kf = ko.sdf(G.P).reshape(G.shape).astype(np.float32)
-    inside = np.minimum(F.inside_ribs(), kf)
-    fl_in = {"ribcage_wall": -F.wall - s.rib_gap, "spine": F.spine, "skin_shell": F.skin_T, "fall_reservation": kf}
+    own = (-G.P[:, 1] - MIDLINE_GAP / 2).reshape(G.shape).astype(np.float32)             # each side keeps to its own half: the left twin is the mirror in y
+    inside = np.minimum(np.minimum(F.inside_ribs(), kf), own)
+    fl_in = {"ribcage_wall": -F.wall - s.rib_gap, "spine": F.spine, "skin_shell": F.skin_T, "fall_reservation": kf, "midline": own}
     lead = {}
     pp = nearest_fit(s, G, inside, {"u1": s.u1}, od, L, s.sjc, 200.0, keep=in_plane)
-    pa = nearest_fit(s, G, inside, axes, od, L, s.sjc, 200.0)
-    tick("inside: pitch")
-    use = pp if pp is not None else pa
-    c_p, k_p = use[1], use[2]
-    w_p = axes[k_p]
-    cyl_p = (c_p, w_p, od / 2 + sc.MOUNT_R, L + sc.MOUNT_END)
-    lead["pitch"] = {"in_the_pulley_plane_parallel_to_u1": None if pp is None else {"centre_mm": np.round(pp[1], 1).tolist(), "from_sjc_mm": r3(pp[0], 1), "margin_mm": r3(pp[3], 1)},
-                     "any_axis_nearest": None if pa is None else {"centre_mm": np.round(pa[1], 1).tolist(), "from_sjc_mm": r3(pa[0], 1), "axis": pa[2], "margin_mm": r3(pa[3], 1)},
-                     "used": "in the pulley plane" if pp is not None else "any axis (two idlers per strand)", "limits_mm": breakdown(s, G, fl_in, c_p, w_p, od, L)}
-    inside_r = np.minimum(inside, cyl_sd(G.P, *cyl_p).reshape(G.shape).astype(np.float32))
-    pr = nearest_fit(s, G, inside_r, axes, od, L, idler_c, 200.0)
-    tick("inside: roll")
-    c_r, k_r = pr[1], pr[2]
-    w_r = axes[k_r]
-    cyl_r = (c_r, w_r, od / 2 + sc.MOUNT_R, L + sc.MOUNT_END)
-    fl_r = dict(fl_in, pitch_motor=cyl_sd(G.P, *cyl_p).reshape(G.shape).astype(np.float32))
-    lead["roll"] = {"centre_mm": np.round(c_r, 1).tolist(), "from_pole_idler_mm": r3(pr[0], 1), "from_sjc_mm": r3(np.linalg.norm(c_r - s.sjc), 1), "axis": k_r,
-                    "axis_vector": np.round(w_r, 4).tolist(), "margin_mm": r3(pr[3], 1), "limits_mm": breakdown(s, G, fl_r, c_r, w_r, od, L)}
-    # the pitch loop: two tangent spans from the drum to the ring round the ball's equator
-    hub = s.sjc.copy()                                               # the ring sits round the ball equator, at the joint centre
-    if pp is not None:
-        tans, Dc = tangent_spans(c_p, r_drum, hub, r_ring, s.u1)
-        sp_p = [span(s, G, F, A, B, {"roll motor": cyl_r}) for A, B in tans]
-        loop_len = 2 * math.sqrt(max(Dc * Dc - (r_ring - r_drum) ** 2, 0)) + math.pi * (r_ring + r_drum)
-        lead["pitch_path"] = {"elements": ["drum on the motor, radius %.1f mm" % r_drum, "two straight spans in one plane", "ring round the joint ball's equator about u1, radius %.0f mm" % r_ring],
-                              "idlers": 0, "centre_distance_mm": r3(Dc, 1), "loop_length_mm": r3(loop_len, 0), "length_change_over_the_range_mm": 0.0,
-                              "wrap_needed_on_the_ring_deg": r3(q1 + 40.0, 1), "spans": sp_p, "efficiency": ctx.cap_eta, "clear": all(x["clear"] for x in sp_p),
-                              "slack_in_a_side_fall_mm": 45.0}
+    cands = sorted(fits_by_axis(s, G, inside, axes, od, L, s.sjc, 200.0), key=lambda x: x[0])
+    tick("inside: pitch candidates")
+    pairs = []
+    for dist_p, c_try, k_try, m_try in cands:
+        cyl_try = (c_try, axes[k_try], od / 2 + sc.MOUNT_R, L + sc.MOUNT_END)
+        pr_try = nearest_fit(s, G, np.minimum(inside, cyl_sd(G.P, *cyl_try).reshape(G.shape).astype(np.float32)), axes, od, L, s.sjc, 200.0)
+        if pr_try is not None:
+            pairs.append((dist_p + pr_try[0], (dist_p, c_try, k_try, m_try), pr_try))
+    tick("inside: pairs")
+    lead["pitch_parallel_to_u1_in_the_ring_plane"] = None if pp is None else {"centre_mm": np.round(pp[1], 1).tolist(), "from_sjc_mm": r3(pp[0], 1), "margin_mm": r3(pp[3], 1)}
+    lead["single_motor_places_tried"] = [{"axis": k, "from_sjc_mm": r3(dd, 1), "margin_mm": r3(m, 1)} for dd, _, k, m in cands]
+    lead["pairs_found"] = len(pairs)
+    lead["against_the_baseline"] = None
+    if pairs:
+        _, (dist_p, c_p, k_p, m_p), pr = min(pairs, key=lambda x: x[0])
+        w_p, c_r, w_r = axes[k_p], pr[1], axes[pr[2]]
+        cyl_p = (c_p, w_p, od / 2 + sc.MOUNT_R, L + sc.MOUNT_END)
+        cyl_r = (c_r, w_r, od / 2 + sc.MOUNT_R, L + sc.MOUNT_END)
+        sd_p = cyl_sd(G.P, *cyl_p).reshape(G.shape).astype(np.float32)
+        mirror = lambda c, w: (c * np.array([1.0, -1.0, 1.0]), w * np.array([1.0, -1.0, 1.0]))     # noqa: E731
+        twin = {}
+        for name, (c, w) in (("pitch", (c_p, w_p)), ("roll", (c_r, w_r))):
+            cm, wm = mirror(c, w)
+            pts = s.cylinder_points(c, w, od / 2 + sc.MOUNT_R, L + sc.MOUNT_END, step=3.0)
+            twin[name] = r3(float(cyl_sd(pts, cm, wm, od / 2 + sc.MOUNT_R, L + sc.MOUNT_END).min()), 1)
+        lead["pitch"] = {"centre_mm": np.round(c_p, 1).tolist(), "from_sjc_mm": r3(dist_p, 1), "axis": k_p, "axis_vector": np.round(w_p, 4).tolist(), "margin_mm": r3(m_p, 1),
+                         "limits_mm": breakdown(s, G, fl_in, c_p, w_p, od, L), "loop": "two idlers per strand (the motor is not parallel to the pitch axis)"}
+        lead["roll"] = {"centre_mm": np.round(c_r, 1).tolist(), "from_sjc_mm": r3(pr[0], 1), "axis": pr[2], "axis_vector": np.round(w_r, 4).tolist(), "margin_mm": r3(pr[3], 1),
+                        "limits_mm": breakdown(s, G, dict(fl_in, pitch_motor=sd_p), c_r, w_r, od, L)}
+        lead["clearance_to_the_left_side_twin_with_mounts_mm"] = twin
+        # corridors, not cable paths: one straight line from each motor's centre to where its cable must arrive. No drum, idler or tangent is placed.
+        ends = {"pitch": (c_p, s.sjc, {"roll motor": cyl_r}), "roll": (c_r, pole, {"pitch motor": cyl_p})}
+        cor = {}
+        nrm = np.cross(s.uc, [0.0, 0.0, 1.0])
+        nrm /= np.linalg.norm(nrm)
+        up2 = np.cross(nrm, s.uc)
+        for name, (A, B, others) in ends.items():
+            c0 = span(s, G, F, A, B, others)
+            L0 = float(np.linalg.norm(B - A))
+            dl_ax = float(np.linalg.norm(B - FALL_TRAVEL_NOW * s.uc - A)) - L0
+            dl_rot = []
+            for az in np.arange(0, 360, 15):
+                kax = math.cos(math.radians(az)) * nrm + math.sin(math.radians(az)) * up2          # a rotation axis through the sternal pivot, square to the member
+                v = B - s.pivot
+                th = math.radians(FALL_ROT_DEG)
+                vr = v * math.cos(th) + np.cross(kax, v) * math.sin(th) + kax * float(kax @ v) * (1 - math.cos(th))
+                dl_rot.append(float(np.linalg.norm(s.pivot + vr - A)) - L0)
+            cor[name] = {"from": "motor centre", "to": "joint centre" if name == "pitch" else "the ball's pole that faces the chest", **c0,
+                         "end_to_end_change_in_the_axial_fall_mm": r3(dl_ax, 1), "end_to_end_change_in_the_rotation_falls_mm": [r3(min(dl_rot), 1), r3(max(dl_rot), 1)]}
+        lead["corridors"] = cor
+        lead["paths_worked_out"] = False
+        lead["paths_note"] = ("a corridor is a line of sight, not a path: the drums, the idlers (two per strand for pitch, the stepped idler for roll), the passage through the ribs and "
+                              "the turn inside the ball are not placed; in the rotation falls a closed cable would have to lengthen, so it needs a release or a route through the pivot")
+        t2, h2 = ball_travel(s, G, 0.0, {"pitch motor": (c_p, w_p, od / 2, L), "roll motor": (c_r, w_r, od / 2, L)})
+        lead["fall"] = {"ball_travel_mm": t2, "stops_on": h2, "baseline_mm": FALL_TRAVEL_NOW}
+        lead["layout"] = {"pitch_centre_mm": np.round(c_p, 1).tolist(), "pitch_axis": np.round(w_p, 4).tolist(), "roll_centre_mm": np.round(c_r, 1).tolist(),
+                          "roll_axis": np.round(w_r, 4).tolist(), "pole_mm": np.round(pole, 1).tolist()}
     else:
-        lead["pitch_path"] = {"elements": ["drum", "two idlers per strand", "ring about u1"], "idlers": 2, "efficiency": r3(ctx.cap_eta * sc.ETA_IDLER ** 2, 3), "clear": None,
-                              "spans": [span(s, G, F, c_p, hub, {"roll motor": cyl_r})]}
-    # the roll pair: stepped idler by the motor, one span to the pole idler, onto the pitch axis, twist inside the ball, roll pulley
-    sp_r = span(s, G, F, c_r + (od / 2) * _perp(w_r, idler_c - c_r), idler_c, {"pitch motor": cyl_p})
-    v1 = idler_c - c_r
-    turn = math.degrees(math.acos(np.clip(float(v1 @ (-side * s.u1)) / np.linalg.norm(v1), -1, 1)))
-    lead["roll_path"] = {"elements": ["drum on the motor, radius %.1f mm" % bend, "stepped idler %.0f over %.1f mm beside the motor" % (bend * STEP_RATIO, bend), "one span to the pole",
-                                      "idler pair at the pole turning %.0f deg onto the pitch axis" % turn, "hollow pitch stub: the pair twists over %.0f mm inside the ball" % free_len,
-                                      "eye on the pitch stage", "roll pulley, radius %.0f mm" % sc.R_ROLL_MAX],
-                         "idlers_per_strand": 2, "turn_at_the_pole_deg": r3(turn, 1), "span_motor_to_pole": sp_r, "twist": tw, "efficiency": r3(eta_roll * STEP_ETA, 3),
-                         "length_change_with_pitch_mm": tw["common_length_change_mm_max"], "roll_error_from_pitch_deg": 0.0, "clear": bool(sp_r["clear"]), "slack_in_a_side_fall_mm": 45.0}
-    t2, h2 = ball_travel(s, G, 0.0, {"pitch motor": (c_p, w_p, od / 2, L), "roll motor": (c_r, w_r, od / 2, L)})
-    lead["fall"] = {"ball_travel_mm": t2, "stops_on": h2, "baseline_mm": 45.0}
+        dist_p, c_p, k_p, m_p = cands[0]
+        cyl_p = (c_p, axes[k_p], od / 2 + sc.MOUNT_R, L + sc.MOUNT_END)
+        ir = np.minimum(inside, cyl_sd(G.P, *cyl_p).reshape(G.shape).astype(np.float32))
+        mr = {k: sc.best_cylinder(s, G, ir, w, od, L, reach=200.0) for k, w in axes.items()}
+        kr = max(mr, key=lambda k: mr[k][0])
+        lead["pitch"] = {"centre_mm": np.round(c_p, 1).tolist(), "from_sjc_mm": r3(dist_p, 1), "axis": k_p, "margin_mm": r3(m_p, 1)}
+        lead["roll_best_margin_mm_with_the_nearest_pitch_place"] = r3(mr[kr][0], 1)
     base = sc.entry_of(ctx, "cubemars-ak10-9-v3-kv60"), sc.entry_of(ctx, "cubemars-ak60-39-v3-kv80"), sc.entry_of(ctx, "cubemars-ake90-8-kv35")
     vol = lambda x: math.pi * (x["od_mm"] / 2) ** 2 * x["length_mm"] / 1e6     # noqa: E731
     lead["against_the_baseline"] = {"litres_per_side": r3(2 * vol(e), 3), "baseline_litres_per_side": [r3(vol(base[0]) + vol(base[1]), 3), r3(vol(base[0]) + vol(base[2]), 3)],
                                     "mass_g_per_side": 2 * e["mass_g"], "baseline_mass_g_per_side": [base[0]["mass_g"] + base[1]["mass_g"], base[0]["mass_g"] + base[2]["mass_g"]],
-                                    "motor_types": 1, "baseline_motor_types": 2}
-    lead["layout"] = {"pitch_centre_mm": np.round(c_p, 1).tolist(), "pitch_axis": np.round(w_p, 4).tolist(), "roll_centre_mm": np.round(c_r, 1).tolist(),
-                      "roll_axis": np.round(w_r, 4).tolist(), "pitch_hub_mm": np.round(hub, 1).tolist(), "pole_idler_mm": np.round(idler_c, 1).tolist()}
+                                    "motor_types": 1, "baseline_motor_types": 2, "note": "motors only, pitch and roll only; pulleys, idlers and mounts are not in either figure"}
+    # the fall's rotation mode (adr-0025 D7, D8(b)): the joint ball turned about the sternal pivot, 24 directions
+    ball0 = s.sjc + sc.ball_points(s.R_B)
+    Fw0 = np.minimum(G.f["wall"] - s.rib_gap, G.f["spine"])
+    nrm = np.cross(s.uc, [0.0, 0.0, 1.0])
+    nrm /= np.linalg.norm(nrm)
+    up2 = np.cross(nrm, s.uc)
+    reach_deg = []
+    for az in np.arange(0, 360, 15):
+        kax = math.cos(math.radians(az)) * nrm + math.sin(math.radians(az)) * up2
+        hit = None
+        for th in np.radians(np.arange(0.0, 20.01, 0.1)):
+            v = ball0 - s.pivot
+            vr = v * math.cos(th) + np.cross(kax, v) * math.sin(th) + np.outer(v @ kax, kax) * (1 - math.cos(th))
+            if G.sample(Fw0, s.pivot + vr).min() < 0:
+                hit = float(np.degrees(th))
+                break
+        reach_deg.append(hit)
+    got = [x for x in reach_deg if x is not None and x < FALL_ROT_DEG]
+    out["fall_rotation"] = {"reserved_deg": FALL_ROT_DEG, "directions": len(reach_deg), "directions_that_meet_the_ribs_before_it": len(got), "smallest_angle_deg": r3(min(got), 1) if got else None,
+                            "note": "the joint ball alone, today's ribs; the baseline has the same limit"}
+    tick("fall rotation")
+    # the +10 and +20 mm upper arm, if the arm's hard column grows with the skin: the rows that depend on the arm's sweep
+    wider = {}
+    r_now = sc.R_ARM_COLUMN
+    for grow in (0.0, 10.0, 20.0):
+        sc.R_ARM_COLUMN = r_now + grow / 2
+        Fg = F if grow == 0 else Fields(s, G)
+        roomg = Fg.chest_fixed_outside_ribs()
+        mg = {k: sc.best_cylinder(s, G, roomg, w, od, L) for k, w in axes.items()}
+        idg = []
+        for az in np.arange(0, 360, 15):
+            n = math.cos(math.radians(az)) * a_ + math.sin(math.radians(az)) * b_
+            c = pole + side * (sc.ROPE_MM + 2.0) * s.u1 + POLE_IDLER_R * n
+            o = np.cross(s.u1, n)
+            P = np.vstack([c + (POLE_IDLER_R + 2.0) * (np.cos(ring)[:, None] * s.u1 + np.sin(ring)[:, None] * n) + h * o for h in (-4.0, 4.0)])
+            idg.append(min(float(G.sample(Fg.sweep, P).min()), float(G.sample(Fg.skin_T, P).min())))
+        tube = s.cylinder_points(s.pivot + (s.L_clav - s.R_B - 124.2 / 2) * s.uc, s.uc, 29.0, 124.2, step=3.0)
+        rowg = {"arm_column_radius_mm": sc.R_ARM_COLUMN, "pocket_fit_any_axis_mm": r3(max(v[0] for v in mg.values()), 1), "pole_idler_best_mm": r3(max(idg), 1),
+                "collarbone_screw_tube_to_the_sweep_mm": r3(float(G.sample(Fg.sweep, tube).min()), 1)}
+        if pairs:
+            for name, (A, B, _) in ends.items():
+                tt = np.linspace(0, 1, 80)[:, None]
+                rowg[f"{name}_corridor_to_the_sweep_mm"] = r3(float(G.sample(Fg.sweep, A + tt * (B - A)).min()), 1)
+        wider[f"+{grow:g} mm"] = rowg
+        tick(f"arm column +{grow:g}")
+    sc.R_ARM_COLUMN = r_now
+    out["wider_upper_arm"] = {"rows": wider, "assumption": "[design] the arm's hard column grows by half the added diameter; if only the skin grows, the +0 row holds"}
     out["inside"] = lead
     OUT.write_text(json.dumps(out, indent=1, sort_keys=True, default=float) + "\n")
     tick("done")
     for k, row in pocket.items():
         print("pocket, ribs in", k, "| pitch in plane", row["pitch_parallel_to_u1_in_the_ring_plane_mm"], "u1", row["pitch_parallel_to_u1_any_station_mm"], "any axis", row["pitch_any_axis"]["margin_mm"], "| roll", row["roll_after_pitch"]["margin_mm"], "| fall", row["fall"])
-    print("inside pitch", lead["pitch"])
-    print("inside roll", lead["roll"])
-    print("pitch path clear", lead["pitch_path"].get("clear"), "roll path clear", lead["roll_path"]["clear"], "fall", lead["fall"])
+    print("inside: pairs", lead["pairs_found"], "pitch", lead.get("pitch"), "roll", lead.get("roll"), "twin", lead.get("clearance_to_the_left_side_twin_with_mounts_mm"))
+    print("corridors", json.dumps(lead.get("corridors"), default=float))
+    print("fall rotation", out["fall_rotation"], "wider arm", json.dumps(out["wider_upper_arm"]["rows"]))
+    print("lever", json.dumps(out["lever_arm_specs_reported_apart"]["rows"], default=float))
     print("joint", json.dumps(out["joint"], default=float)[:900])
     print({k: (v.get("pass"), v.get("worst_u"), v.get("N")) for k, v in loads.items()})
 

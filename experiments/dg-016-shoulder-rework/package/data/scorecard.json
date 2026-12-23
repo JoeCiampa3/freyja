@@ -29,7 +29,7 @@
     "joint capstan"
    ],
    "pass": false,
-   "why": "pitch is one pull cable although its torque reverses (memo 94 decision 3, open); the conduit's bend at the collarbone pivot is not placed (adr-0025 amendment 2026-11-29 (5)); roll's loop needs 283.4 N of preload against the 280 N set (drive map check preload_loop)"
+   "why": "pitch is one pull cable although its torque reverses (memo 94 decision 3, open); the drive file books the whole joint ball radius for each of the two joint capstans; roll's loop needs 283.4 N of preload against the 280 N set (drive map check preload_loop)"
   },
   "S2_poses": {
    "least_angle_deg": 25.98207072,
@@ -150,7 +150,8 @@
   "S4_fall": {
    "ball_travel_to_ribs_mm": 45.0,
    "pass": null,
-   "reserved_mm": 57.0,
+   "reserved_along_the_force_mm": 57.0,
+   "reserved_along_the_member_mm": 60.0,
    "why": "the joint ball alone meets the ribcage wall of memo 109b before the reserved stroke: a finding against adr-0025 D7, the same for every layout"
   },
   "S5_room": {
@@ -545,223 +546,223 @@
    "twist_each_way_deg": 116.3
   },
   "S3_loads": {
-   "longest_rider_that_keeps_57_mm_stroke_mm": 80.5,
+   "longest_rider_that_keeps_the_60_mm_member_stroke_mm": 77.5,
    "n_rows": 50,
    "pass": true,
    "rows_passing": {
     "cubemars-ri50-kv100 lead 2 mm": {
      "length_mm": 124.2,
-     "over_length_mm": 43.7,
+     "over_length_mm": 46.7,
      "tube_od_mm": 58.0,
      "worst_row": "speed",
      "worst_u": 0.857
     },
     "cubemars-ri50-kv100 lead 2 mm hold on a brake": {
      "length_mm": 124.2,
-     "over_length_mm": 43.7,
+     "over_length_mm": 46.7,
      "tube_od_mm": 58.0,
      "worst_row": "speed",
      "worst_u": 0.857
     },
     "cubemars-ri50-kv100 lead 2.5 mm": {
      "length_mm": 124.2,
-     "over_length_mm": 43.7,
+     "over_length_mm": 46.7,
      "tube_od_mm": 58.0,
      "worst_row": "speed",
      "worst_u": 0.686
     },
     "cubemars-ri50-kv100 lead 2.5 mm hold on a brake": {
      "length_mm": 124.2,
-     "over_length_mm": 43.7,
+     "over_length_mm": 46.7,
      "tube_od_mm": 58.0,
      "worst_row": "speed",
      "worst_u": 0.686
     },
     "cubemars-ri50-kv100 lead 4 mm": {
      "length_mm": 124.2,
-     "over_length_mm": 43.7,
+     "over_length_mm": 46.7,
      "tube_od_mm": 58.0,
      "worst_row": "thermal",
      "worst_u": 0.93
     },
     "cubemars-ri50-kv100 lead 4 mm hold on a brake": {
      "length_mm": 124.2,
-     "over_length_mm": 43.7,
+     "over_length_mm": 46.7,
      "tube_od_mm": 58.0,
      "worst_row": "envelope",
      "worst_u": 0.482
     },
     "cubemars-ri50-kv100 lead 5 mm hold on a brake": {
      "length_mm": 124.2,
-     "over_length_mm": 43.7,
+     "over_length_mm": 46.7,
      "tube_od_mm": 58.0,
      "worst_row": "envelope",
      "worst_u": 0.582
     },
     "cubemars-ri60-kv120 lead 2 mm": {
      "length_mm": 120.2,
-     "over_length_mm": 39.7,
+     "over_length_mm": 42.7,
      "tube_od_mm": 64.0,
      "worst_row": "speed",
      "worst_u": 0.678
     },
     "cubemars-ri60-kv120 lead 2 mm hold on a brake": {
      "length_mm": 120.2,
-     "over_length_mm": 39.7,
+     "over_length_mm": 42.7,
      "tube_od_mm": 64.0,
      "worst_row": "speed",
      "worst_u": 0.678
     },
     "cubemars-ri60-kv120 lead 2.5 mm": {
      "length_mm": 120.2,
-     "over_length_mm": 39.7,
+     "over_length_mm": 42.7,
      "tube_od_mm": 64.0,
      "worst_row": "thermal",
      "worst_u": 0.591
     },
     "cubemars-ri60-kv120 lead 2.5 mm hold on a brake": {
      "length_mm": 120.2,
-     "over_length_mm": 39.7,
+     "over_length_mm": 42.7,
      "tube_od_mm": 64.0,
      "worst_row": "speed",
      "worst_u": 0.543
     },
     "cubemars-ri60-kv120 lead 4 mm": {
      "length_mm": 120.2,
-     "over_length_mm": 39.7,
+     "over_length_mm": 42.7,
      "tube_od_mm": 64.0,
      "worst_row": "thermal",
      "worst_u": 0.946
     },
     "cubemars-ri60-kv120 lead 4 mm hold on a brake": {
      "length_mm": 120.2,
-     "over_length_mm": 39.7,
+     "over_length_mm": 42.7,
      "tube_od_mm": 64.0,
      "worst_row": "envelope",
      "worst_u": 0.499
     },
     "cubemars-ri60-kv120 lead 5 mm hold on a brake": {
      "length_mm": 120.2,
-     "over_length_mm": 39.7,
+     "over_length_mm": 42.7,
      "tube_od_mm": 64.0,
      "worst_row": "envelope",
      "worst_u": 0.609
     },
     "cubemars-ri70-kv95 lead 2 mm": {
      "length_mm": 121.2,
-     "over_length_mm": 40.7,
+     "over_length_mm": 43.7,
      "tube_od_mm": 80.0,
      "worst_row": "speed",
      "worst_u": 0.878
     },
     "cubemars-ri70-kv95 lead 2 mm hold on a brake": {
      "length_mm": 121.2,
-     "over_length_mm": 40.7,
+     "over_length_mm": 43.7,
      "tube_od_mm": 80.0,
      "worst_row": "speed",
      "worst_u": 0.878
     },
     "cubemars-ri70-kv95 lead 2.5 mm": {
      "length_mm": 121.2,
-     "over_length_mm": 40.7,
+     "over_length_mm": 43.7,
      "tube_od_mm": 80.0,
      "worst_row": "speed",
      "worst_u": 0.703
     },
     "cubemars-ri70-kv95 lead 2.5 mm hold on a brake": {
      "length_mm": 121.2,
-     "over_length_mm": 40.7,
+     "over_length_mm": 43.7,
      "tube_od_mm": 80.0,
      "worst_row": "speed",
      "worst_u": 0.703
     },
     "cubemars-ri70-kv95 lead 4 mm": {
      "length_mm": 121.2,
-     "over_length_mm": 40.7,
+     "over_length_mm": 43.7,
      "tube_od_mm": 80.0,
      "worst_row": "thermal",
      "worst_u": 0.574
     },
     "cubemars-ri70-kv95 lead 4 mm hold on a brake": {
      "length_mm": 121.2,
-     "over_length_mm": 40.7,
+     "over_length_mm": 43.7,
      "tube_od_mm": 80.0,
      "worst_row": "speed",
      "worst_u": 0.439
     },
     "cubemars-ri70-kv95 lead 5 mm": {
      "length_mm": 121.2,
-     "over_length_mm": 40.7,
+     "over_length_mm": 43.7,
      "tube_od_mm": 80.0,
      "worst_row": "thermal",
      "worst_u": 0.717
     },
     "cubemars-ri70-kv95 lead 5 mm hold on a brake": {
      "length_mm": 121.2,
-     "over_length_mm": 40.7,
+     "over_length_mm": 43.7,
      "tube_od_mm": 80.0,
      "worst_row": "speed",
      "worst_u": 0.351
     },
     "cubemars-ro50-kv108-lite lead 4 mm hold on a brake": {
      "length_mm": 111.7,
-     "over_length_mm": 31.2,
+     "over_length_mm": 34.2,
      "tube_od_mm": 65.7,
      "worst_row": "thermal_swing",
      "worst_u": 0.837
     },
     "cubemars-ro60-kv115-lite lead 2 mm": {
      "length_mm": 112.2,
-     "over_length_mm": 31.7,
+     "over_length_mm": 34.7,
      "tube_od_mm": 74.5,
      "worst_row": "speed",
      "worst_u": 0.622
     },
     "cubemars-ro60-kv115-lite lead 2 mm hold on a brake": {
      "length_mm": 112.2,
-     "over_length_mm": 31.7,
+     "over_length_mm": 34.7,
      "tube_od_mm": 74.5,
      "worst_row": "speed",
      "worst_u": 0.622
     },
     "cubemars-ro60-kv115-lite lead 2.5 mm": {
      "length_mm": 112.2,
-     "over_length_mm": 31.7,
+     "over_length_mm": 34.7,
      "tube_od_mm": 74.5,
      "worst_row": "speed",
      "worst_u": 0.498
     },
     "cubemars-ro60-kv115-lite lead 2.5 mm hold on a brake": {
      "length_mm": 112.2,
-     "over_length_mm": 31.7,
+     "over_length_mm": 34.7,
      "tube_od_mm": 74.5,
      "worst_row": "speed",
      "worst_u": 0.498
     },
     "cubemars-ro60-kv115-lite lead 4 mm": {
      "length_mm": 112.2,
-     "over_length_mm": 31.7,
+     "over_length_mm": 34.7,
      "tube_od_mm": 74.5,
      "worst_row": "thermal",
      "worst_u": 0.674
     },
     "cubemars-ro60-kv115-lite lead 4 mm hold on a brake": {
      "length_mm": 112.2,
-     "over_length_mm": 31.7,
+     "over_length_mm": 34.7,
      "tube_od_mm": 74.5,
      "worst_row": "thermal_swing",
      "worst_u": 0.314
     },
     "cubemars-ro60-kv115-lite lead 5 mm": {
      "length_mm": 112.2,
-     "over_length_mm": 31.7,
+     "over_length_mm": 34.7,
      "tube_od_mm": 74.5,
      "worst_row": "thermal",
      "worst_u": 0.843
     },
     "cubemars-ro60-kv115-lite lead 5 mm hold on a brake": {
      "length_mm": 112.2,
-     "over_length_mm": 31.7,
+     "over_length_mm": 34.7,
      "tube_od_mm": 74.5,
      "worst_row": "thermal_swing",
      "worst_u": 0.392
@@ -868,7 +869,7 @@
     "length_mm": 124.2,
     "nut_force_hold_N": 549.0,
     "nut_force_peak_N_factored": 885.0,
-    "over_length_mm": 43.7,
+    "over_length_mm": 46.7,
     "ratio": 138.23,
     "stroke_mm": 49.2,
     "tube_od_mm": 58.0
@@ -895,7 +896,7 @@
     "length_mm": 124.2,
     "nut_force_hold_N": 549.0,
     "nut_force_peak_N_factored": 885.0,
-    "over_length_mm": 43.7,
+    "over_length_mm": 46.7,
     "ratio": 138.23,
     "stroke_mm": 49.2,
     "tube_od_mm": 58.0
@@ -925,7 +926,7 @@
     "length_mm": 124.2,
     "nut_force_hold_N": 549.0,
     "nut_force_peak_N_factored": 885.0,
-    "over_length_mm": 43.7,
+    "over_length_mm": 46.7,
     "ratio": 69.12,
     "stroke_mm": 49.2,
     "tube_od_mm": 58.0
@@ -955,7 +956,7 @@
     "length_mm": 124.2,
     "nut_force_hold_N": 549.0,
     "nut_force_peak_N_factored": 885.0,
-    "over_length_mm": 43.7,
+    "over_length_mm": 46.7,
     "ratio": 69.12,
     "stroke_mm": 49.2,
     "tube_od_mm": 58.0
@@ -985,7 +986,7 @@
     "length_mm": 124.2,
     "nut_force_hold_N": 549.0,
     "nut_force_peak_N_factored": 885.0,
-    "over_length_mm": 43.7,
+    "over_length_mm": 46.7,
     "ratio": 55.29,
     "stroke_mm": 49.2,
     "tube_od_mm": 58.0
@@ -1015,7 +1016,7 @@
     "length_mm": 124.2,
     "nut_force_hold_N": 549.0,
     "nut_force_peak_N_factored": 885.0,
-    "over_length_mm": 43.7,
+    "over_length_mm": 46.7,
     "ratio": 55.29,
     "stroke_mm": 49.2,
     "tube_od_mm": 58.0
@@ -1045,7 +1046,7 @@
     "length_mm": 124.2,
     "nut_force_hold_N": 549.0,
     "nut_force_peak_N_factored": 885.0,
-    "over_length_mm": 43.7,
+    "over_length_mm": 46.7,
     "ratio": 34.56,
     "stroke_mm": 49.2,
     "tube_od_mm": 58.0
@@ -1075,7 +1076,7 @@
     "length_mm": 124.2,
     "nut_force_hold_N": 549.0,
     "nut_force_peak_N_factored": 885.0,
-    "over_length_mm": 43.7,
+    "over_length_mm": 46.7,
     "ratio": 34.56,
     "stroke_mm": 49.2,
     "tube_od_mm": 58.0
@@ -1102,7 +1103,7 @@
     "length_mm": 124.2,
     "nut_force_hold_N": 549.0,
     "nut_force_peak_N_factored": 885.0,
-    "over_length_mm": 43.7,
+    "over_length_mm": 46.7,
     "ratio": 27.65,
     "stroke_mm": 49.2,
     "tube_od_mm": 58.0
@@ -1132,7 +1133,7 @@
     "length_mm": 124.2,
     "nut_force_hold_N": 549.0,
     "nut_force_peak_N_factored": 885.0,
-    "over_length_mm": 43.7,
+    "over_length_mm": 46.7,
     "ratio": 27.65,
     "stroke_mm": 49.2,
     "tube_od_mm": 58.0
@@ -1159,7 +1160,7 @@
     "length_mm": 120.2,
     "nut_force_hold_N": 549.0,
     "nut_force_peak_N_factored": 885.0,
-    "over_length_mm": 39.7,
+    "over_length_mm": 42.7,
     "ratio": 138.23,
     "stroke_mm": 49.2,
     "tube_od_mm": 64.0
@@ -1186,7 +1187,7 @@
     "length_mm": 120.2,
     "nut_force_hold_N": 549.0,
     "nut_force_peak_N_factored": 885.0,
-    "over_length_mm": 39.7,
+    "over_length_mm": 42.7,
     "ratio": 138.23,
     "stroke_mm": 49.2,
     "tube_od_mm": 64.0
@@ -1216,7 +1217,7 @@
     "length_mm": 120.2,
     "nut_force_hold_N": 549.0,
     "nut_force_peak_N_factored": 885.0,
-    "over_length_mm": 39.7,
+    "over_length_mm": 42.7,
     "ratio": 69.12,
     "stroke_mm": 49.2,
     "tube_od_mm": 64.0
@@ -1246,7 +1247,7 @@
     "length_mm": 120.2,
     "nut_force_hold_N": 549.0,
     "nut_force_peak_N_factored": 885.0,
-    "over_length_mm": 39.7,
+    "over_length_mm": 42.7,
     "ratio": 69.12,
     "stroke_mm": 49.2,
     "tube_od_mm": 64.0
@@ -1276,7 +1277,7 @@
     "length_mm": 120.2,
     "nut_force_hold_N": 549.0,
     "nut_force_peak_N_factored": 885.0,
-    "over_length_mm": 39.7,
+    "over_length_mm": 42.7,
     "ratio": 55.29,
     "stroke_mm": 49.2,
     "tube_od_mm": 64.0
@@ -1306,7 +1307,7 @@
     "length_mm": 120.2,
     "nut_force_hold_N": 549.0,
     "nut_force_peak_N_factored": 885.0,
-    "over_length_mm": 39.7,
+    "over_length_mm": 42.7,
     "ratio": 55.29,
     "stroke_mm": 49.2,
     "tube_od_mm": 64.0
@@ -1336,7 +1337,7 @@
     "length_mm": 120.2,
     "nut_force_hold_N": 549.0,
     "nut_force_peak_N_factored": 885.0,
-    "over_length_mm": 39.7,
+    "over_length_mm": 42.7,
     "ratio": 34.56,
     "stroke_mm": 49.2,
     "tube_od_mm": 64.0
@@ -1366,7 +1367,7 @@
     "length_mm": 120.2,
     "nut_force_hold_N": 549.0,
     "nut_force_peak_N_factored": 885.0,
-    "over_length_mm": 39.7,
+    "over_length_mm": 42.7,
     "ratio": 34.56,
     "stroke_mm": 49.2,
     "tube_od_mm": 64.0
@@ -1393,7 +1394,7 @@
     "length_mm": 120.2,
     "nut_force_hold_N": 549.0,
     "nut_force_peak_N_factored": 885.0,
-    "over_length_mm": 39.7,
+    "over_length_mm": 42.7,
     "ratio": 27.65,
     "stroke_mm": 49.2,
     "tube_od_mm": 64.0
@@ -1423,7 +1424,7 @@
     "length_mm": 120.2,
     "nut_force_hold_N": 549.0,
     "nut_force_peak_N_factored": 885.0,
-    "over_length_mm": 39.7,
+    "over_length_mm": 42.7,
     "ratio": 27.65,
     "stroke_mm": 49.2,
     "tube_od_mm": 64.0
@@ -1450,7 +1451,7 @@
     "length_mm": 121.2,
     "nut_force_hold_N": 549.0,
     "nut_force_peak_N_factored": 885.0,
-    "over_length_mm": 40.7,
+    "over_length_mm": 43.7,
     "ratio": 138.23,
     "stroke_mm": 49.2,
     "tube_od_mm": 80.0
@@ -1477,7 +1478,7 @@
     "length_mm": 121.2,
     "nut_force_hold_N": 549.0,
     "nut_force_peak_N_factored": 885.0,
-    "over_length_mm": 40.7,
+    "over_length_mm": 43.7,
     "ratio": 138.23,
     "stroke_mm": 49.2,
     "tube_od_mm": 80.0
@@ -1507,7 +1508,7 @@
     "length_mm": 121.2,
     "nut_force_hold_N": 549.0,
     "nut_force_peak_N_factored": 885.0,
-    "over_length_mm": 40.7,
+    "over_length_mm": 43.7,
     "ratio": 69.12,
     "stroke_mm": 49.2,
     "tube_od_mm": 80.0
@@ -1537,7 +1538,7 @@
     "length_mm": 121.2,
     "nut_force_hold_N": 549.0,
     "nut_force_peak_N_factored": 885.0,
-    "over_length_mm": 40.7,
+    "over_length_mm": 43.7,
     "ratio": 69.12,
     "stroke_mm": 49.2,
     "tube_od_mm": 80.0
@@ -1567,7 +1568,7 @@
     "length_mm": 121.2,
     "nut_force_hold_N": 549.0,
     "nut_force_peak_N_factored": 885.0,
-    "over_length_mm": 40.7,
+    "over_length_mm": 43.7,
     "ratio": 55.29,
     "stroke_mm": 49.2,
     "tube_od_mm": 80.0
@@ -1597,7 +1598,7 @@
     "length_mm": 121.2,
     "nut_force_hold_N": 549.0,
     "nut_force_peak_N_factored": 885.0,
-    "over_length_mm": 40.7,
+    "over_length_mm": 43.7,
     "ratio": 55.29,
     "stroke_mm": 49.2,
     "tube_od_mm": 80.0
@@ -1627,7 +1628,7 @@
     "length_mm": 121.2,
     "nut_force_hold_N": 549.0,
     "nut_force_peak_N_factored": 885.0,
-    "over_length_mm": 40.7,
+    "over_length_mm": 43.7,
     "ratio": 34.56,
     "stroke_mm": 49.2,
     "tube_od_mm": 80.0
@@ -1657,7 +1658,7 @@
     "length_mm": 121.2,
     "nut_force_hold_N": 549.0,
     "nut_force_peak_N_factored": 885.0,
-    "over_length_mm": 40.7,
+    "over_length_mm": 43.7,
     "ratio": 34.56,
     "stroke_mm": 49.2,
     "tube_od_mm": 80.0
@@ -1687,7 +1688,7 @@
     "length_mm": 121.2,
     "nut_force_hold_N": 549.0,
     "nut_force_peak_N_factored": 885.0,
-    "over_length_mm": 40.7,
+    "over_length_mm": 43.7,
     "ratio": 27.65,
     "stroke_mm": 49.2,
     "tube_od_mm": 80.0
@@ -1717,7 +1718,7 @@
     "length_mm": 121.2,
     "nut_force_hold_N": 549.0,
     "nut_force_peak_N_factored": 885.0,
-    "over_length_mm": 40.7,
+    "over_length_mm": 43.7,
     "ratio": 27.65,
     "stroke_mm": 49.2,
     "tube_od_mm": 80.0
@@ -1744,7 +1745,7 @@
     "length_mm": 111.7,
     "nut_force_hold_N": 549.0,
     "nut_force_peak_N_factored": 885.0,
-    "over_length_mm": 31.2,
+    "over_length_mm": 34.2,
     "ratio": 138.23,
     "stroke_mm": 49.2,
     "tube_od_mm": 65.7
@@ -1771,7 +1772,7 @@
     "length_mm": 111.7,
     "nut_force_hold_N": 549.0,
     "nut_force_peak_N_factored": 885.0,
-    "over_length_mm": 31.2,
+    "over_length_mm": 34.2,
     "ratio": 138.23,
     "stroke_mm": 49.2,
     "tube_od_mm": 65.7
@@ -1798,7 +1799,7 @@
     "length_mm": 111.7,
     "nut_force_hold_N": 549.0,
     "nut_force_peak_N_factored": 885.0,
-    "over_length_mm": 31.2,
+    "over_length_mm": 34.2,
     "ratio": 69.12,
     "stroke_mm": 49.2,
     "tube_od_mm": 65.7
@@ -1825,7 +1826,7 @@
     "length_mm": 111.7,
     "nut_force_hold_N": 549.0,
     "nut_force_peak_N_factored": 885.0,
-    "over_length_mm": 31.2,
+    "over_length_mm": 34.2,
     "ratio": 69.12,
     "stroke_mm": 49.2,
     "tube_od_mm": 65.7
@@ -1852,7 +1853,7 @@
     "length_mm": 111.7,
     "nut_force_hold_N": 549.0,
     "nut_force_peak_N_factored": 885.0,
-    "over_length_mm": 31.2,
+    "over_length_mm": 34.2,
     "ratio": 55.29,
     "stroke_mm": 49.2,
     "tube_od_mm": 65.7
@@ -1879,7 +1880,7 @@
     "length_mm": 111.7,
     "nut_force_hold_N": 549.0,
     "nut_force_peak_N_factored": 885.0,
-    "over_length_mm": 31.2,
+    "over_length_mm": 34.2,
     "ratio": 55.29,
     "stroke_mm": 49.2,
     "tube_od_mm": 65.7
@@ -1906,7 +1907,7 @@
     "length_mm": 111.7,
     "nut_force_hold_N": 549.0,
     "nut_force_peak_N_factored": 885.0,
-    "over_length_mm": 31.2,
+    "over_length_mm": 34.2,
     "ratio": 34.56,
     "stroke_mm": 49.2,
     "tube_od_mm": 65.7
@@ -1936,7 +1937,7 @@
     "length_mm": 111.7,
     "nut_force_hold_N": 549.0,
     "nut_force_peak_N_factored": 885.0,
-    "over_length_mm": 31.2,
+    "over_length_mm": 34.2,
     "ratio": 34.56,
     "stroke_mm": 49.2,
     "tube_od_mm": 65.7
@@ -1963,7 +1964,7 @@
     "length_mm": 111.7,
     "nut_force_hold_N": 549.0,
     "nut_force_peak_N_factored": 885.0,
-    "over_length_mm": 31.2,
+    "over_length_mm": 34.2,
     "ratio": 27.65,
     "stroke_mm": 49.2,
     "tube_od_mm": 65.7
@@ -1990,7 +1991,7 @@
     "length_mm": 111.7,
     "nut_force_hold_N": 549.0,
     "nut_force_peak_N_factored": 885.0,
-    "over_length_mm": 31.2,
+    "over_length_mm": 34.2,
     "ratio": 27.65,
     "stroke_mm": 49.2,
     "tube_od_mm": 65.7
@@ -2017,7 +2018,7 @@
     "length_mm": 112.2,
     "nut_force_hold_N": 549.0,
     "nut_force_peak_N_factored": 885.0,
-    "over_length_mm": 31.7,
+    "over_length_mm": 34.7,
     "ratio": 138.23,
     "stroke_mm": 49.2,
     "tube_od_mm": 74.5
@@ -2044,7 +2045,7 @@
     "length_mm": 112.2,
     "nut_force_hold_N": 549.0,
     "nut_force_peak_N_factored": 885.0,
-    "over_length_mm": 31.7,
+    "over_length_mm": 34.7,
     "ratio": 138.23,
     "stroke_mm": 49.2,
     "tube_od_mm": 74.5
@@ -2074,7 +2075,7 @@
     "length_mm": 112.2,
     "nut_force_hold_N": 549.0,
     "nut_force_peak_N_factored": 885.0,
-    "over_length_mm": 31.7,
+    "over_length_mm": 34.7,
     "ratio": 69.12,
     "stroke_mm": 49.2,
     "tube_od_mm": 74.5
@@ -2104,7 +2105,7 @@
     "length_mm": 112.2,
     "nut_force_hold_N": 549.0,
     "nut_force_peak_N_factored": 885.0,
-    "over_length_mm": 31.7,
+    "over_length_mm": 34.7,
     "ratio": 69.12,
     "stroke_mm": 49.2,
     "tube_od_mm": 74.5
@@ -2134,7 +2135,7 @@
     "length_mm": 112.2,
     "nut_force_hold_N": 549.0,
     "nut_force_peak_N_factored": 885.0,
-    "over_length_mm": 31.7,
+    "over_length_mm": 34.7,
     "ratio": 55.29,
     "stroke_mm": 49.2,
     "tube_od_mm": 74.5
@@ -2164,7 +2165,7 @@
     "length_mm": 112.2,
     "nut_force_hold_N": 549.0,
     "nut_force_peak_N_factored": 885.0,
-    "over_length_mm": 31.7,
+    "over_length_mm": 34.7,
     "ratio": 55.29,
     "stroke_mm": 49.2,
     "tube_od_mm": 74.5
@@ -2194,7 +2195,7 @@
     "length_mm": 112.2,
     "nut_force_hold_N": 549.0,
     "nut_force_peak_N_factored": 885.0,
-    "over_length_mm": 31.7,
+    "over_length_mm": 34.7,
     "ratio": 34.56,
     "stroke_mm": 49.2,
     "tube_od_mm": 74.5
@@ -2224,7 +2225,7 @@
     "length_mm": 112.2,
     "nut_force_hold_N": 549.0,
     "nut_force_peak_N_factored": 885.0,
-    "over_length_mm": 31.7,
+    "over_length_mm": 34.7,
     "ratio": 34.56,
     "stroke_mm": 49.2,
     "tube_od_mm": 74.5
@@ -2254,7 +2255,7 @@
     "length_mm": 112.2,
     "nut_force_hold_N": 549.0,
     "nut_force_peak_N_factored": 885.0,
-    "over_length_mm": 31.7,
+    "over_length_mm": 34.7,
     "ratio": 27.65,
     "stroke_mm": 49.2,
     "tube_od_mm": 74.5
@@ -2284,7 +2285,7 @@
     "length_mm": 112.2,
     "nut_force_hold_N": 549.0,
     "nut_force_peak_N_factored": 885.0,
-    "over_length_mm": 31.7,
+    "over_length_mm": 34.7,
     "ratio": 27.65,
     "stroke_mm": 49.2,
     "tube_od_mm": 74.5
@@ -2447,7 +2448,7 @@
    "yaw_unit_with_brake_memo86": 94.0
   },
   "title": "A5 roll as a linear actuator in the upper arm (Joe 3): ledger only",
-  "what_blocked_it": "length, not diameter: the coaxial room is about 100 mm long (from 44 mm below the joint to the elbow's flexion keep-out), against 328 to 358 mm in series; a wider arm lengthens no box",
+  "what_blocked_it": "length first, and diameter too (the 58 mm roll tube has no coaxial room in today's arm): the coaxial room is about 100 mm long (from 44 mm below the joint to the elbow's flexion keep-out), against 328 to 358 mm in series (the elbow figure is an estimate); without the elbow the roll, bearing and yaw units are still 228 mm",
   "what_changed": "nothing that helps: open cables shrink the roll motor to a 54 mm frameless unit, but its screw unit is 124 mm long and 58 mm across, wider than the 44 mm box"
  },
  "constants": {
@@ -2495,6 +2496,7 @@
    "cubemars-ro60-kv115-lite",
    "cubemars-ri70-kv95"
   ],
+  "STROKE_MEMBER_MM": 60.0,
   "STROKE_SPARE_MM": 6.0,
   "S_PIVOT_KEEP": 10.0,
   "TWIST_D": 8.0,
