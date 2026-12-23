@@ -35,27 +35,27 @@
  "generated_by": "fy proto shovemap",
  "inputs": {
   "controllers": {
-   "sim/controllers/wbc.py": "3f05e103e7557624",
+   "sim/controllers/wbc.py": "b1b119b64110c61a",
    "sim/controllers/wbc_balance.py": "02a7a481abc82b95",
    "sim/controllers/wbc_model.py": "174536bfd9f7fef6",
-   "sim/controllers/wbc_qp.py": "1b3c2b477dacaaba",
-   "sim/controllers/wbc_step.py": "5e23f92871cdd070",
-   "sim/controllers/wbc_walk.py": "e2f97f8efe45dd75"
+   "sim/controllers/wbc_qp.py": "9ea40a72022e2cde",
+   "sim/controllers/wbc_step.py": "d3462f2f1d4783f6",
+   "sim/controllers/wbc_walk.py": "8ff0eddaf6b358cb"
   },
   "gates": {
    "sim/scenarios/proto/gates.yaml": "489cd157612a6049"
   },
   "harness": {
    "sim/scripts/leanpose.py": "e7c02ba733449509",
-   "sim/scripts/proto.py": "4fedbadacfe18ffc",
+   "sim/scripts/proto.py": "0447223e95f3fde9",
    "sim/scripts/protogate.py": "655309d341723ce8",
    "sim/scripts/protoresult.py": "c09af40a0e53d784",
    "sim/scripts/protoshovemap.py": "72f09e3c2443dc90",
    "sim/scripts/simrun.py": "c0e4129d8d379c06"
   },
   "metrics": {
-   "sim/scripts/protometrics.py": "c786fded35c08517",
-   "sim/scripts/protoplants.py": "a815206549be21a2"
+   "sim/scripts/protometrics.py": "e8c68feeaef05c41",
+   "sim/scripts/protoplants.py": "32070c007a14c6d8"
   },
   "model": {
    "params/snapshot.csv": "08f442c49af1f9c0",
@@ -63,8 +63,8 @@
   },
   "scenarios": {
    "sim/scenarios/proto/options.yaml": "802c94615273931f",
-   "sim/scenarios/proto/stand.yaml": "b73e1eb4f4555809",
-   "sim/scenarios/proto/step.yaml": "ebd9e7e9c4e42ef8"
+   "sim/scenarios/proto/stand.yaml": "92bd97aa81674f23",
+   "sim/scenarios/proto/step.yaml": "d7aebda2a2062cfb"
   }
  },
  "on_the_spot": {
