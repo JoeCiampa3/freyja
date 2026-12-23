@@ -23,10 +23,13 @@ def profile(lv, lsj, tj, payload):
     return [sl.moment_at(l["height"], lsj, tj, payload) for l in lv]
 
 
-def run():
-    k = dl.C()
-    col, lv, lead = dl.column()
-    pre = dl.val(k["preload_n"])
+def compute(col=None, pre=None, k=None):
+    """The whole load table for one column. Defaults: round 3's levers, preloads and lever ratio (this package's own result). Another
+    layout passes its own rows (same keys as drivelib.column's), preloads and a constants dict with its rho."""
+    k = dl.C() if k is None else k
+    col0, lv, lead = dl.column()
+    col = col0 if col is None else col
+    pre = dl.val(k["preload_n"]) if pre is None else pre
     mus = dl.val(k["mu_pivot"])
     f = dl.val(k["load_factor"])
     art = dl.load(dl.INP / "sim" / "spine_articulation.json")
@@ -98,6 +101,12 @@ def run():
            "n_twisted_left_out": sum(1 for r in rows if r["twisted"]), "n_cases": {"hold": 216, "move": len(art["moves"]["rows"]), "walk": 12}, "rows": rows,
            "note": "F_n is the drive differential (N): fe T_back_pair - 0.57 T_front_pair (flexing load) or its mirror; side T_loaded - T_other. "
                    "x1 unfactored, x1_5 with the load profile x 1.5 and friction re-solved at the factored squeeze."}
+    return out
+
+
+def run():
+    out = compute()
+    summary, tr = out["summary"], out["travel_mm"]
     dl.dump(OUT, out)
     for axis, s in summary.items():
         z = s["sizing"]
