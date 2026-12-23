@@ -1,5 +1,5 @@
 ---
-id: adr-0059
+id: adr-0064
 status: proposed
 date: 2026-12-23
 links: [adr-0056]
@@ -44,7 +44,7 @@ Each figure is good to about 1 mm: the search used a 1.0 mm cap on the change in
 
 ## Consequences
 
-- adr-0056 D4's back preload follows the levers. The standing balance on the new levers gives 846.7 N for the back pair (423.4 N a tendon; adr-0056 has 940.9 and 470.5) with the front pair and each side unchanged at 1400 N and 300 N [derived: dg-013 `colsolve.solve`]. The squeeze becomes 2847 N (adr-0056: 2941 N), 3.2 % lower. Phase A runs on the centre tie and is not affected by tendon positions; it can stay at 2941 N, which is inside D6 B1's +/-5 % of either figure. Phase B's B1 set point needs Joe's word: 2941 N as written, or 2847 N.
+- adr-0056 D4's back preload follows the levers. The standing balance on the new levers gives 846.7 N for the back pair (423.4 N a tendon; adr-0056 has 940.9 and 470.5) with the front pair and each side unchanged at 1400 N and 300 N [derived: dg-013 `colsolve.solve`]. The squeeze becomes 2847 N (adr-0056: 2941 N), 3.2 % lower. Phase A runs on the centre tie and is not affected by tendon positions; it can stay at 2941 N, which is inside D6 B1's +/-5 % of either figure. Phase B's B1 set point is 2847 N +/-5 %, with 423.4 N on each back tendon. That is the project coordinator's pick of 2026-12-23, not yet Joe's own word; it is his to confirm when he sets this record.
 - adr-0056's D5 (b) predictions (its Amendments table: stiffness, first slack, holding moment at neutral) were computed on the old levers and are stale for phase B. The spine pivot CAD brief computes them again from this record's L4/5 row before any phase B test counts. Stiffness scales with lever squared: forward-back about 0.67 and side about 0.88 of the old figure at L4/5 [derived: dg-013 `frontier.json`, kept].
 - The `Freyja L45 Bench` layout and the build pack on `claude/spine-pivot-cad` draw the old positions. No phase B cable part, bush seat or tendon tube is cut from them.
 - Column cable factor at worst 4.37 against the bar of 4.0 (round 3: 4.63). Bosses beyond the 10 mm line take 0.001 l. Nearest boss to the back skin 12.9 mm (bar 5 mm).
