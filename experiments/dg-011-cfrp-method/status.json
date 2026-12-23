@@ -1,17 +1,104 @@
 {
-  "schema": "agent-status/1",
-  "goal": "dg-011-cfrp-method",
-  "title": "How we prove a carbon-fibre part is strong enough",
-  "phase": "p1-explore",
-  "placement": "cloud",
-  "models": {
-    "daedalus": "fable",
-    "athena": "sonnet"
+ "schema": "agent-status/1",
+ "goal": "dg-011-cfrp-method",
+ "title": "How we prove a carbon-fibre part is strong enough",
+ "phase": "p3-review",
+ "placement": "cloud",
+ "models": {
+  "daedalus": "fable",
+  "athena": "sonnet"
+ },
+ "approaches": [
+  {
+   "id": "A1",
+   "title": "L1: First ply failure (textbook)",
+   "idea": "Laminate theory with Tsai-Wu on every ply from ply coupons.",
+   "state": "disproven",
+   "why": "Safe only on design values and then 2.21 times too conservative at the median, 3.76 at worst (C3).",
+   "athena": null,
+   "links": [
+    "experiments/dg-011-cfrp-method/package/claims.md"
+   ]
   },
-  "approaches": [],
-  "findings": [],
-  "questions": [],
-  "rounds": 0,
-  "clock": {},
-  "updated_commit": "2b85c6c8c11e"
+  {
+   "id": "A2",
+   "title": "L2: Fibre strain only",
+   "idea": "Fibre-direction strain against the one-direction strip's failure strain.",
+   "state": "disproven",
+   "why": "Unsafe in 7 of 12 cases on average values, by up to 23 % (C4).",
+   "athena": null,
+   "links": [
+    "experiments/dg-011-cfrp-method/package/claims.md"
+   ]
+  },
+  {
+   "id": "A3",
+   "title": "L3: Tested laminate strain",
+   "idea": "The laminate's own coupons give the failure strains; the check is strain along each fibre direction.",
+   "state": "promising",
+   "why": "Own coupons: 1.09 to 1.32 on design values over 24 cases (not an unseen-case test). The hardest laminate standing in for softer ones: safe in 16 of 16, within 2.0 in 15 (C5, C7).",
+   "athena": null,
+   "links": [
+    "experiments/dg-011-cfrp-method/package/claims.md"
+   ]
+  },
+  {
+   "id": "A4",
+   "title": "L4: Hole rules",
+   "idea": "Full peak stress, a fitted distance from the edge, or the open-hole coupon value.",
+   "state": "promising",
+   "why": "Open-hole coupon value of the laminate itself is kept; full peak is 1.71 to 2.57 too conservative; the fitted distance does not carry across laminates (C7).",
+   "athena": null,
+   "links": [
+    "experiments/dg-011-cfrp-method/package/claims.md"
+   ]
+  },
+  {
+   "id": "A5",
+   "title": "F1: Forged carbon: own coupons, principal stress, net section",
+   "idea": "Plain and notched coupons at the part's thickness; stress on the net section.",
+   "state": "promising",
+   "why": "With the notched coupon: 1.13 to 1.62 on design values over 21 cases; the plain coupon alone is unsafe in compression (C8).",
+   "athena": null,
+   "links": [
+    "experiments/dg-011-cfrp-method/package/claims.md"
+   ]
+  },
+  {
+   "id": "A6",
+   "title": "G1: Fatigue: published slope, own static anchor",
+   "idea": "Two straight lines on a log axis, by whether the cycle goes into compression.",
+   "state": "promising",
+   "why": "Keeps all 8 failure points read safe (1.05 to 1.27) but is fitted to them and no point lies past 1e6 cycles (C11).",
+   "athena": null,
+   "links": [
+    "experiments/dg-011-cfrp-method/package/claims.md"
+   ]
+  },
+  {
+   "id": "A7",
+   "title": "G2: Fatigue: one strain limit",
+   "idea": "A single cap with no S-N arithmetic.",
+   "state": "abandoned",
+   "why": "It is G1 read at one life; kept as the table of allowed shares at adr-0019's three lives.",
+   "athena": null,
+   "links": [
+    "experiments/dg-011-cfrp-method/package/claims.md"
+   ]
+  }
+ ],
+ "findings": [],
+ "questions": [],
+ "rounds": 0,
+ "clock": {
+  "p1-explore": {
+   "minutes": 30,
+   "turns": 18
+  },
+  "p2-execute": {
+   "minutes": 35,
+   "turns": 20
+  }
+ },
+ "updated_commit": "2b85c6c8c11e"
 }

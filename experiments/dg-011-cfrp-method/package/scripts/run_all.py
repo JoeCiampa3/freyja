@@ -5,7 +5,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-for name in ("score_laminates", "score_forged", "score_fatigue", "basis_table", "figure"):
+for name in ("score_laminates", "score_forged", "score_fatigue", "basis_table", "claims_numbers", "figure"):
     if not (HERE / f"{name}.py").exists():
         continue
     print(f"== {name}")

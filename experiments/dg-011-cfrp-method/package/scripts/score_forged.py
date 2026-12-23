@@ -50,10 +50,12 @@ def geometry(test, letter):
 
 
 def main():
-    rows = []
+    rows, fitted = [], {}
     for sense, un, oh, coupon, ref in (("T", "UNT", "OHT", F["coupon_tension"], F["notch_reference_tension"]),
                                        ("C", "UNC", "OHC", F["coupon_compression"], F["notch_reference_compression"])):
         _, wr, dr = geometry(oh, ref)
+        d0_fit = c.fit_d0(dr, wr, 3.0, c.val(f"{SRC}.{oh}.{ref}.mean") / c.val(f"{SRC}.{un}.{coupon}.mean"))
+        fitted[sense] = d0_fit
         for letter in F["open_hole_tension" if sense == "T" else "open_hole_compression"]:
             t, w, d = geometry(oh, letter)
             meas = c.val(f"{SRC}.{oh}.{letter}.mean")
@@ -64,11 +66,14 @@ def main():
                 r[f"F0 full Kt|{basis}"] = meas / (s0 / (3.0 * c.finite_width_factor(d, w)))
                 r[f"F1 net section|{basis}"] = meas / (s0 * (1.0 - d / w))
                 r[f"F1n net section, notched coupon|{basis}"] = meas / (min(s0, net_ref) * (1.0 - d / w))
+                if d0_fit:
+                    r[f"F2n point stress, d0 from the notched coupon|{basis}"] = meas / (s0 * c.point_stress_ratio(d, w, d0_fit, 3.0))
                 if sense == "T":
                     d0 = c.val(f"{SRC}.point-stress-d0")
                     r[f"F2 point stress, paper d0|{basis}"] = meas / (s0 * c.point_stress_ratio(d, w, d0, 3.0))
             rows.append({"test": oh, "family": letter, "thickness_mm": t, "width_mm": w, "hole_mm": d, "measured_MPa": meas, "r": r,
-                         "calibration": {"F1n net section, notched coupon": letter == ref}})
+                         "calibration": {"F1n net section, notched coupon": letter == ref,
+                                         "F2n point stress, d0 from the notched coupon": letter == ref}})
         # unnotched strips of other thickness and width, predicted from the one coupon family
         for letter in F["unnotched_tension" if sense == "T" else "unnotched_compression"]:
             if letter == coupon:
@@ -103,7 +108,7 @@ def main():
     # scatter and the flexure trap
     cvs = [c.val(k) for k in c.load_entries() if k.startswith(SRC + ".") and k.endswith(".cv") and ".modulus" not in k]
     flex_over_tension = c.val("hexcel-hexmci-m77.flexure") / c.val("hexcel-hexmci-m77.tension")
-    out = {"cases": rows, "summary": summary,
+    out = {"cases": rows, "summary": summary, "d0_fitted_mm": fitted, "d0_paper_tension_mm": c.val(f"{SRC}.point-stress-d0"),
            "strength_cv": {"n_families": len(cvs), "min": min(cvs), "max": max(cvs), "median": sorted(cvs)[len(cvs) // 2]},
            "flexure_over_tension_hexmc_datasheet": flex_over_tension,
            "thin_over_reference_tension": c.val(f"{SRC}.UNT.D.mean") / c.val(f"{SRC}.UNT.A.mean"),

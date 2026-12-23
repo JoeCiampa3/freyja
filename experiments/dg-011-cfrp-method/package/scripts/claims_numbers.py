@@ -1,0 +1,110 @@
+"""Every count and extreme the claims quote, gathered from the result files into data/results/claims_numbers.json.
+
+Entry point: python claims_numbers.py (after the four scoring scripts).
+"""
+from __future__ import annotations
+
+import json
+
+import cfrplib as c
+
+
+def load(name):
+    return json.loads((c.RESULTS / name).read_text(encoding="utf-8"))
+
+
+def stats(rs):
+    rs = sorted(rs)
+    n = len(rs)
+    med = rs[n // 2] if n % 2 else 0.5 * (rs[n // 2 - 1] + rs[n // 2])
+    return {"n": n, "min": rs[0], "median": med, "max": rs[-1], "below_1": sum(1 for r in rs if r < 1.0), "above_2": sum(1 for r in rs if r > 2.0)}
+
+
+def main():
+    lam = load("laminates.json")
+    out = {"laminates": {}, "forged": {}}
+    un = [r for r in lam["cases"] if r["test"].startswith("UN")]
+    oh = [r for r in lam["cases"] if r["test"].startswith("OH")]
+
+    def col(rows, key, skip_calibration=True):
+        name = key.split("|")[0]
+        return [r["r"][key] for r in rows if not (skip_calibration and r["calibration"].get(name))]
+
+    for basis in ("mean", "design"):
+        L = out["laminates"]
+        L[f"first ply tsai-wu, unnotched|{basis}"] = stats(col(un, f"L1 tsai-wu first ply|{basis}"))
+        L[f"first ply max-stress, unnotched|{basis}"] = stats(col(un, f"L1 max-stress first ply|{basis}"))
+        L[f"fibre strain 0 deg coupon, unnotched|{basis}"] = stats(col(un, f"L2 fibre strain, 0 deg coupon|{basis}"))
+        L[f"fibre strain cross-ply coupon, unnotched|{basis}"] = stats(col(un, f"L2 fibre strain, cross-ply coupon|{basis}"))
+        own = col(un, f"L3 tested strain, ref own|{basis}", False) + col(oh, f"N-c open-hole strain, ref own|{basis}", False)
+        L[f"own coupons, all 24|{basis}"] = stats(own)
+        hard = col(un, f"L3 tested strain, ref hard|{basis}") + col(oh, f"N-c open-hole strain, ref hard|{basis}")
+        L[f"hardest laminate stands in, 16|{basis}"] = stats(hard)
+        soft = [r["r"][f"L3 tested strain, ref qi|{basis}"] for r in un if r["layup"] == "hard"] + \
+               [r["r"][f"N-c open-hole strain, ref qi|{basis}"] for r in oh if r["layup"] == "hard"]
+        L[f"quasi-isotropic values used for the hard laminate, 8|{basis}"] = stats(soft)
+        qi_soft = [r["r"][f"L3 tested strain, ref qi|{basis}"] for r in un if r["layup"] == "soft"] + \
+                  [r["r"][f"N-c open-hole strain, ref qi|{basis}"] for r in oh if r["layup"] == "soft"]
+        L[f"quasi-isotropic values used for the soft laminate, 8|{basis}"] = stats(qi_soft)
+        L[f"hole, full peak stress, own unnotched value|{basis}"] = stats(col(oh, f"N-a full Kt, ref own|{basis}"))
+        L[f"hole, point stress, distance carried from the quasi-isotropic laminate|{basis}"] = stats(
+            col(oh, f"N-b point stress, ref own, d0 from qi|{basis}"))
+        L[f"hole, point stress, distance carried from the other material|{basis}"] = stats(
+            col(oh, f"N-b point stress, ref own, d0 from other material qi|{basis}"))
+    d0 = [v for v in lam["d0_mm"].values() if v]
+    out["laminates"]["d0_mm"] = {"n": len(d0), "min": min(d0), "max": max(d0)}
+    m = [x["theory_over_measured"] for x in lam["moduli"]]
+    out["laminates"]["theory_over_measured_modulus"] = {"n": len(m), "min": min(m), "max": max(m)}
+    fp = lam["first_ply_over_working"]
+    out["laminates"]["first_ply_over_working"] = {"n": len(fp["cases"]), "min": fp["min"], "max": fp["max"], "below_1": fp["below_1"]}
+
+    forged = load("forged.json")
+
+    def fcol(prefix, basis, hole=None, sense=None):
+        rs = []
+        for r in forged["cases"]:
+            key = f"{prefix}|{basis}"
+            if key not in r["r"] or r["calibration"].get(prefix):
+                continue
+            if hole is not None and bool(r["hole_mm"]) != hole:
+                continue
+            if sense and r["test"][-1] != sense:
+                continue
+            rs.append(r["r"][key])
+        return rs
+
+    for basis in ("mean", "design"):
+        F = out["forged"]
+        F[f"full peak stress, holes|{basis}"] = stats(fcol("F0 full Kt", basis, True))
+        F[f"plain coupon net section, holes, tension|{basis}"] = stats(fcol("F1 net section", basis, True, "T"))
+        F[f"plain coupon net section, holes, compression|{basis}"] = stats(fcol("F1 net section", basis, True, "C"))
+        F[f"plain coupon, other strips without a hole|{basis}"] = stats(fcol("F1 net section", basis, False))
+        F[f"plain and notched coupon, all predictive cases|{basis}"] = stats(fcol("F1n net section, notched coupon", basis))
+        F[f"point stress, distance from the notched coupon, holes|{basis}"] = stats(fcol("F2n point stress, d0 from the notched coupon", basis, True))
+    out["forged"]["cases_total"] = len(forged["cases"])
+    out["forged"]["reference_tension_MPa"] = c.val("feraboli-2009-notched.UNT.A.mean")
+    out["forged"]["reference_compression_MPa"] = c.val("feraboli-2009-notched.UNC.O.mean")
+    out["forged"]["narrow_over_reference_compression"] = c.val("feraboli-2009-notched.UNC.S.mean") / c.val("feraboli-2009-notched.UNC.O.mean")
+    for k in ("strength_cv", "flexure_over_tension_hexmc_datasheet", "thin_cv", "home_made_tension_MPa", "home_made_over_feraboli",
+              "d0_fitted_mm", "d0_paper_tension_mm"):
+        out["forged"][k] = forged[k]
+    out["resin"] = {"tg_onset_F": [c.val("west-105.tg-onset.205"), c.val("west-105.tg-onset.206")], "margin_F": c.val("compositesworld-env.mol-margin")}
+    out["resin"]["tg_onset_C"] = [(f - 32) / 1.8 for f in out["resin"]["tg_onset_F"]]
+    out["resin"]["limit_C"] = [t - out["resin"]["margin_F"] / 1.8 for t in out["resin"]["tg_onset_C"]]
+    out["wet_layup_over_autoclave"] = {k.split("wet-over-autoclave.")[1]: c.val(k) for k in c.load_entries() if "wet-over-autoclave" in k}
+    out["void_knockdown_per_percent"] = c.val("summerscales-mats347.ilss-per-void")
+    ent = c.load_entries()
+    tot = len(ent)
+    out["sources"] = {"entries": tot, "confirmed_twice": sum(1 for e in ent.values() if e["confirmed_twice"])}
+    c.write_result("claims_numbers.json", out)
+    for sect in ("laminates", "forged"):
+        for k, v in out[sect].items():
+            if isinstance(v, dict) and "above_2" in v:
+                print(f"{k:85s} n={v['n']:2d} {v['min']:.2f} {v['median']:.2f} {v['max']:.2f} below1={v['below_1']} above2={v['above_2']}")
+            else:
+                print(k, v)
+    print(out["resin"], out["wet_layup_over_autoclave"], out["sources"])
+
+
+if __name__ == "__main__":
+    main()

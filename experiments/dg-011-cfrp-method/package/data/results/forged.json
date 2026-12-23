@@ -2,7 +2,8 @@
  "cases": [
   {
    "calibration": {
-    "F1n net section, notched coupon": false
+    "F1n net section, notched coupon": false,
+    "F2n point stress, d0 from the notched coupon": false
    },
    "family": "G",
    "hole_mm": 3.18,
@@ -15,7 +16,9 @@
     "F1n net section, notched coupon|design": 1.4790901504481109,
     "F1n net section, notched coupon|mean": 1.1122922433043176,
     "F2 point stress, paper d0|design": 1.4140196222947496,
-    "F2 point stress, paper d0|mean": 1.0633584824306
+    "F2 point stress, paper d0|mean": 1.0633584824306,
+    "F2n point stress, d0 from the notched coupon|design": 1.391574379633721,
+    "F2n point stress, d0 from the notched coupon|mean": 1.0464794103176651
    },
    "test": "OHT",
    "thickness_mm": 4.32,
@@ -23,7 +26,8 @@
   },
   {
    "calibration": {
-    "F1n net section, notched coupon": false
+    "F1n net section, notched coupon": false,
+    "F2n point stress, d0 from the notched coupon": false
    },
    "family": "H",
    "hole_mm": 6.35,
@@ -36,7 +40,9 @@
     "F1n net section, notched coupon|design": 1.4839585147348535,
     "F1n net section, notched coupon|mean": 1.115953307392996,
     "F2 point stress, paper d0|design": 1.4198921871271364,
-    "F2 point stress, paper d0|mean": 1.0677747164981355
+    "F2 point stress, paper d0|mean": 1.0677747164981355,
+    "F2n point stress, d0 from the notched coupon|design": 1.3561537998343525,
+    "F2n point stress, d0 from the notched coupon|mean": 1.0198427403673966
    },
    "test": "OHT",
    "thickness_mm": 4.27,
@@ -44,7 +50,8 @@
   },
   {
    "calibration": {
-    "F1n net section, notched coupon": false
+    "F1n net section, notched coupon": false,
+    "F2n point stress, d0 from the notched coupon": false
    },
    "family": "I",
    "hole_mm": 9.53,
@@ -57,7 +64,9 @@
     "F1n net section, notched coupon|design": 1.4007266329773331,
     "F1n net section, notched coupon|mean": 1.0533620066217317,
     "F2 point stress, paper d0|design": 1.3683099612195617,
-    "F2 point stress, paper d0|mean": 1.0289843089276547
+    "F2 point stress, paper d0|mean": 1.0289843089276547,
+    "F2n point stress, d0 from the notched coupon|design": 1.2696342959333022,
+    "F2n point stress, d0 from the notched coupon|mean": 0.954779111179872
    },
    "test": "OHT",
    "thickness_mm": 4.32,
@@ -65,7 +74,8 @@
   },
   {
    "calibration": {
-    "F1n net section, notched coupon": true
+    "F1n net section, notched coupon": true,
+    "F2n point stress, d0 from the notched coupon": true
    },
    "family": "J",
    "hole_mm": 12.7,
@@ -78,7 +88,9 @@
     "F1n net section, notched coupon|design": 1.4591223889652323,
     "F1n net section, notched coupon|mean": 1.0972762645914396,
     "F2 point stress, paper d0|design": 1.4648225391582914,
-    "F2 point stress, paper d0|mean": 1.101562840932637
+    "F2 point stress, paper d0|mean": 1.101562840932637,
+    "F2n point stress, d0 from the notched coupon|design": 1.3297675672484568,
+    "F2n point stress, d0 from the notched coupon|mean": 1.0
    },
    "test": "OHT",
    "thickness_mm": 4.32,
@@ -86,7 +98,8 @@
   },
   {
    "calibration": {
-    "F1n net section, notched coupon": false
+    "F1n net section, notched coupon": false,
+    "F2n point stress, d0 from the notched coupon": false
    },
    "family": "K",
    "hole_mm": 6.35,
@@ -99,7 +112,9 @@
     "F1n net section, notched coupon|design": 1.6212470988502585,
     "F1n net section, notched coupon|mean": 1.2191958495460442,
     "F2 point stress, paper d0|design": 1.456911265787259,
-    "F2 point stress, paper d0|mean": 1.0956134753699
+    "F2 point stress, paper d0|mean": 1.0956134753699,
+    "F2n point stress, d0 from the notched coupon|design": 1.391511106992207,
+    "F2n point stress, d0 from the notched coupon|mean": 1.0464318285875398
    },
    "test": "OHT",
    "thickness_mm": 4.32,
@@ -107,7 +122,8 @@
   },
   {
    "calibration": {
-    "F1n net section, notched coupon": false
+    "F1n net section, notched coupon": false,
+    "F2n point stress, d0 from the notched coupon": false
    },
    "family": "L",
    "hole_mm": 3.18,
@@ -120,7 +136,9 @@
     "F1n net section, notched coupon|design": 1.614711439691211,
     "F1n net section, notched coupon|mean": 1.214280961170047,
     "F2 point stress, paper d0|design": 1.4876915628735818,
-    "F2 point stress, paper d0|mean": 1.1187606011115914
+    "F2 point stress, paper d0|mean": 1.1187606011115914,
+    "F2n point stress, d0 from the notched coupon|design": 1.4640768989700692,
+    "F2n point stress, d0 from the notched coupon|mean": 1.1010021112182216
    },
    "test": "OHT",
    "thickness_mm": 3.86,
@@ -128,7 +146,8 @@
   },
   {
    "calibration": {
-    "F1n net section, notched coupon": false
+    "F1n net section, notched coupon": false,
+    "F2n point stress, d0 from the notched coupon": false
    },
    "family": "M",
    "hole_mm": 12.7,
@@ -141,7 +160,9 @@
     "F1n net section, notched coupon|design": 1.338391222029575,
     "F1n net section, notched coupon|mean": 1.006485084306096,
     "F2 point stress, paper d0|design": 1.417098932496884,
-    "F2 point stress, paper d0|mean": 1.065674157950124
+    "F2 point stress, paper d0|mean": 1.065674157950124,
+    "F2n point stress, d0 from the notched coupon|design": 1.2864440228367715,
+    "F2n point stress, d0 from the notched coupon|mean": 0.9674202127659575
    },
    "test": "OHT",
    "thickness_mm": 3.96,
@@ -149,7 +170,8 @@
   },
   {
    "calibration": {
-    "F1n net section, notched coupon": false
+    "F1n net section, notched coupon": false,
+    "F2n point stress, d0 from the notched coupon": false
    },
    "family": "N",
    "hole_mm": 6.35,
@@ -162,7 +184,9 @@
     "F1n net section, notched coupon|design": 1.3659869173291541,
     "F1n net section, notched coupon|mean": 1.027237354085603,
     "F2 point stress, paper d0|design": 1.3532475794975096,
-    "F2 point stress, paper d0|mean": 1.0176572303516451
+    "F2 point stress, paper d0|mean": 1.0176572303516451,
+    "F2n point stress, d0 from the notched coupon|design": 1.292500841747264,
+    "F2n point stress, d0 from the notched coupon|mean": 0.9719750079494685
    },
    "test": "OHT",
    "thickness_mm": 3.81,
@@ -245,7 +269,8 @@
   },
   {
    "calibration": {
-    "F1n net section, notched coupon": false
+    "F1n net section, notched coupon": false,
+    "F2n point stress, d0 from the notched coupon": false
    },
    "family": "T",
    "hole_mm": 3.18,
@@ -256,7 +281,9 @@
     "F1 net section|design": 1.1536102401080257,
     "F1 net section|mean": 0.9628885672367786,
     "F1n net section, notched coupon|design": 1.4829096640799302,
-    "F1n net section, notched coupon|mean": 1.2377462613835573
+    "F1n net section, notched coupon|mean": 1.2377462613835573,
+    "F2n point stress, d0 from the notched coupon|design": 1.1899957739962728,
+    "F2n point stress, d0 from the notched coupon|mean": 0.9932586293042914
    },
    "test": "OHC",
    "thickness_mm": 2.11,
@@ -264,7 +291,8 @@
   },
   {
    "calibration": {
-    "F1n net section, notched coupon": false
+    "F1n net section, notched coupon": false,
+    "F2n point stress, d0 from the notched coupon": false
    },
    "family": "U",
    "hole_mm": 6.35,
@@ -275,7 +303,9 @@
     "F1 net section|design": 1.01750334261063,
     "F1 net section|mean": 0.8492836676217764,
     "F1n net section, notched coupon|design": 1.307950889764677,
-    "F1n net section, notched coupon|mean": 1.0917127071823205
+    "F1n net section, notched coupon|mean": 1.0917127071823205,
+    "F2n point stress, d0 from the notched coupon|design": 1.1544505129055165,
+    "F2n point stress, d0 from the notched coupon|mean": 0.9635899211619899
    },
    "test": "OHC",
    "thickness_mm": 4.19,
@@ -283,7 +313,8 @@
   },
   {
    "calibration": {
-    "F1n net section, notched coupon": false
+    "F1n net section, notched coupon": false,
+    "F2n point stress, d0 from the notched coupon": false
    },
    "family": "V",
    "hole_mm": 9.53,
@@ -294,7 +325,9 @@
     "F1 net section|design": 1.0163080253757053,
     "F1 net section|mean": 0.8482859673069613,
     "F1n net section, notched coupon|design": 1.3064143677941848,
-    "F1n net section, notched coupon|mean": 1.090430212118341
+    "F1n net section, notched coupon|mean": 1.090430212118341,
+    "F2n point stress, d0 from the notched coupon|design": 1.242503119746256,
+    "F2n point stress, d0 from the notched coupon|mean": 1.037085149874942
    },
    "test": "OHC",
    "thickness_mm": 4.19,
@@ -302,7 +335,8 @@
   },
   {
    "calibration": {
-    "F1n net section, notched coupon": true
+    "F1n net section, notched coupon": true,
+    "F2n point stress, d0 from the notched coupon": true
    },
    "family": "W",
    "hole_mm": 12.7,
@@ -313,7 +347,9 @@
     "F1 net section|design": 0.9320248229378744,
     "F1 net section|mean": 0.7779369627507162,
     "F1n net section, notched coupon|design": 1.1980724243289804,
-    "F1n net section, notched coupon|mean": 1.0000000000000002
+    "F1n net section, notched coupon|mean": 1.0000000000000002,
+    "F2n point stress, d0 from the notched coupon|design": 1.1980724243289809,
+    "F2n point stress, d0 from the notched coupon|mean": 1.0000000000000002
    },
    "test": "OHC",
    "thickness_mm": 4.19,
@@ -321,7 +357,8 @@
   },
   {
    "calibration": {
-    "F1n net section, notched coupon": false
+    "F1n net section, notched coupon": false,
+    "F2n point stress, d0 from the notched coupon": false
    },
    "family": "X",
    "hole_mm": 6.35,
@@ -332,7 +369,9 @@
     "F1 net section|design": 0.9566270742493101,
     "F1 net section|mean": 0.7984718242597899,
     "F1n net section, notched coupon|design": 1.229697417727474,
-    "F1n net section, notched coupon|mean": 1.0263965623081648
+    "F1n net section, notched coupon|mean": 1.0263965623081648,
+    "F2n point stress, d0 from the notched coupon|design": 1.0193713529746784,
+    "F2n point stress, d0 from the notched coupon|mean": 0.8508428474560797
    },
    "test": "OHC",
    "thickness_mm": 4.19,
@@ -340,7 +379,8 @@
   },
   {
    "calibration": {
-    "F1n net section, notched coupon": false
+    "F1n net section, notched coupon": false,
+    "F2n point stress, d0 from the notched coupon": false
    },
    "family": "Y",
    "hole_mm": 3.18,
@@ -351,7 +391,9 @@
     "F1 net section|design": 1.1419321395558901,
     "F1 net section|mean": 0.953141159388145,
     "F1n net section, notched coupon|design": 1.4678980357458773,
-    "F1n net section, notched coupon|mean": 1.2252164442963636
+    "F1n net section, notched coupon|mean": 1.2252164442963636,
+    "F2n point stress, d0 from the notched coupon|design": 1.1352298438265234,
+    "F2n point stress, d0 from the notched coupon|mean": 0.9475469268582372
    },
    "test": "OHC",
    "thickness_mm": 4.19,
@@ -418,6 +460,11 @@
    "width_mm": 12.7
   }
  ],
+ "d0_fitted_mm": {
+  "C": 2.4000355077134357,
+  "T": 6.9819025475956416
+ },
+ "d0_paper_tension_mm": 4.9,
  "flexure_over_tension_hexmc_datasheet": 1.6666666666666667,
  "home_made_over_feraboli": 0.7470817120622568,
  "home_made_tension_MPa": 192.0,
@@ -680,6 +727,51 @@
    "max": 1.1187606011115914,
    "min": 1.0176572303516451,
    "n": 8
+  },
+  "F2n point stress, d0 from the notched coupon|design|C|hole": {
+   "S1": true,
+   "S2": true,
+   "above_2": [],
+   "below_1": [],
+   "max": 1.242503119746256,
+   "min": 1.0193713529746784,
+   "n": 5
+  },
+  "F2n point stress, d0 from the notched coupon|design|T|hole": {
+   "S1": true,
+   "S2": true,
+   "above_2": [],
+   "below_1": [],
+   "max": 1.4640768989700692,
+   "min": 1.2696342959333022,
+   "n": 7
+  },
+  "F2n point stress, d0 from the notched coupon|mean|C|hole": {
+   "S1": false,
+   "S2": true,
+   "above_2": [],
+   "below_1": [
+    "OHC T t2.11 w38.1 d3.18 0.99",
+    "OHC U t4.19 w38.1 d6.35 0.96",
+    "OHC X t4.19 w25.4 d6.35 0.85",
+    "OHC Y t4.19 w25.4 d3.18 0.95"
+   ],
+   "max": 1.037085149874942,
+   "min": 0.8508428474560797,
+   "n": 5
+  },
+  "F2n point stress, d0 from the notched coupon|mean|T|hole": {
+   "S1": false,
+   "S2": true,
+   "above_2": [],
+   "below_1": [
+    "OHT I t4.32 w38.1 d9.53 0.95",
+    "OHT M t3.96 w50.8 d12.7 0.97",
+    "OHT N t3.81 w50.8 d6.35 0.97"
+   ],
+   "max": 1.1010021112182216,
+   "min": 0.954779111179872,
+   "n": 7
   }
  },
  "thin_cv": 0.19,

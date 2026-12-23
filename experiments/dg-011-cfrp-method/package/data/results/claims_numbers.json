@@ -1,0 +1,345 @@
+{
+ "forged": {
+  "cases_total": 23,
+  "d0_fitted_mm": {
+   "C": 2.4000355077134357,
+   "T": 6.9819025475956416
+  },
+  "d0_paper_tension_mm": 4.9,
+  "flexure_over_tension_hexmc_datasheet": 1.6666666666666667,
+  "full peak stress, holes|design": {
+   "above_2": 14,
+   "below_1": 0,
+   "max": 4.310423482040551,
+   "median": 3.295996789238372,
+   "min": 2.1402051489684526,
+   "n": 14
+  },
+  "full peak stress, holes|mean": {
+   "above_2": 12,
+   "below_1": 0,
+   "max": 3.241486398227956,
+   "median": 2.547629725468896,
+   "min": 1.7863737663164598,
+   "n": 14
+  },
+  "home_made_over_feraboli": 0.7470817120622568,
+  "home_made_tension_MPa": 192.0,
+  "narrow_over_reference_compression": 0.7363896848137536,
+  "plain and notched coupon, all predictive cases|design": {
+   "above_2": 0,
+   "below_1": 0,
+   "max": 1.6212470988502585,
+   "median": 1.3659869173291541,
+   "min": 1.1340869725692375,
+   "n": 21
+  },
+  "plain and notched coupon, all predictive cases|mean": {
+   "above_2": 0,
+   "below_1": 3,
+   "max": 1.3038674033149174,
+   "median": 1.0894941634241244,
+   "min": 0.8988326848249028,
+   "n": 21
+  },
+  "plain coupon net section, holes, compression|design": {
+   "above_2": 0,
+   "below_1": 2,
+   "max": 1.1536102401080257,
+   "median": 1.0169056839931676,
+   "min": 0.9320248229378744,
+   "n": 6
+  },
+  "plain coupon net section, holes, compression|mean": {
+   "above_2": 0,
+   "below_1": 6,
+   "max": 0.9628885672367786,
+   "median": 0.8487848174643688,
+   "min": 0.7779369627507162,
+   "n": 6
+  },
+  "plain coupon net section, holes, tension|design": {
+   "above_2": 0,
+   "below_1": 0,
+   "max": 1.6212470988502585,
+   "median": 1.4691062697066717,
+   "min": 1.338391222029575,
+   "n": 8
+  },
+  "plain coupon net section, holes, tension|mean": {
+   "above_2": 0,
+   "below_1": 0,
+   "max": 1.2191958495460442,
+   "median": 1.1047842539478787,
+   "min": 1.006485084306096,
+   "n": 8
+  },
+  "plain coupon, other strips without a hole|design": {
+   "above_2": 0,
+   "below_1": 2,
+   "max": 1.4694707747025746,
+   "median": 1.2107611312690227,
+   "min": 0.8822481749356675,
+   "n": 9
+  },
+  "plain coupon, other strips without a hole|mean": {
+   "above_2": 0,
+   "below_1": 5,
+   "max": 1.105058365758755,
+   "median": 0.9105058365758755,
+   "min": 0.7363896848137536,
+   "n": 9
+  },
+  "point stress, distance from the notched coupon, holes|design": {
+   "above_2": 0,
+   "below_1": 0,
+   "max": 1.4640768989700692,
+   "median": 1.2780391593850369,
+   "min": 1.0193713529746784,
+   "n": 12
+  },
+  "point stress, distance from the notched coupon, holes|mean": {
+   "above_2": 0,
+   "below_1": 7,
+   "max": 1.1010021112182216,
+   "median": 0.98261681862688,
+   "min": 0.8508428474560797,
+   "n": 12
+  },
+  "reference_compression_MPa": 349.0,
+  "reference_tension_MPa": 257.0,
+  "strength_cv": {
+   "max": 0.19,
+   "median": 0.08,
+   "min": 0.03,
+   "n_families": 25
+  },
+  "thin_cv": 0.19
+ },
+ "laminates": {
+  "d0_mm": {
+   "max": 1.1230592828730352,
+   "min": 0.7139255825682198,
+   "n": 8
+  },
+  "fibre strain 0 deg coupon, unnotched|design": {
+   "above_2": 0,
+   "below_1": 4,
+   "max": 1.8326024592232604,
+   "median": 1.135493384258913,
+   "min": 0.8700313059709867,
+   "n": 12
+  },
+  "fibre strain 0 deg coupon, unnotched|mean": {
+   "above_2": 0,
+   "below_1": 7,
+   "max": 1.3741092249522082,
+   "median": 0.9329827835786915,
+   "min": 0.7669954974563474,
+   "n": 12
+  },
+  "fibre strain cross-ply coupon, unnotched|design": {
+   "above_2": 0,
+   "below_1": 3,
+   "max": 1.8326024592232604,
+   "median": 1.135493384258913,
+   "min": 0.9676473500962268,
+   "n": 12
+  },
+  "fibre strain cross-ply coupon, unnotched|mean": {
+   "above_2": 0,
+   "below_1": 7,
+   "max": 1.3741092249522082,
+   "median": 0.9422358200957168,
+   "min": 0.8251851576045234,
+   "n": 12
+  },
+  "first ply max-stress, unnotched|design": {
+   "above_2": 3,
+   "below_1": 1,
+   "max": 3.0154191611398127,
+   "median": 1.7843814447007167,
+   "min": 0.9656939722186881,
+   "n": 12
+  },
+  "first ply max-stress, unnotched|mean": {
+   "above_2": 1,
+   "below_1": 3,
+   "max": 2.040434824426858,
+   "median": 1.3971048599418472,
+   "min": 0.8235193664135719,
+   "n": 12
+  },
+  "first ply tsai-wu, unnotched|design": {
+   "above_2": 7,
+   "below_1": 0,
+   "max": 3.7643222644355196,
+   "median": 2.2089763250565264,
+   "min": 1.0149566704931303,
+   "n": 12
+  },
+  "first ply tsai-wu, unnotched|mean": {
+   "above_2": 3,
+   "below_1": 3,
+   "max": 2.5955609847444654,
+   "median": 1.7317555027335862,
+   "min": 0.86777965476167,
+   "n": 12
+  },
+  "first_ply_over_working": {
+   "below_1": [
+    "im7-mtm451 UNT qi 0.87",
+    "im7-mtm451 UNT soft 0.92",
+    "im7-mtm451 UNT hard 0.90"
+   ],
+   "max": 2.900835898402846,
+   "min": 0.8727014193531222,
+   "n": 12
+  },
+  "hardest laminate stands in, 16|design": {
+   "above_2": 1,
+   "below_1": 0,
+   "max": 2.509237521485651,
+   "median": 1.3123007528209962,
+   "min": 1.0216054296216486,
+   "n": 16
+  },
+  "hardest laminate stands in, 16|mean": {
+   "above_2": 0,
+   "below_1": 5,
+   "max": 1.981005376472281,
+   "median": 1.1556591928282776,
+   "min": 0.882717732652932,
+   "n": 16
+  },
+  "hole, full peak stress, own unnotched value|design": {
+   "above_2": 5,
+   "below_1": 0,
+   "max": 2.5692371871724413,
+   "median": 1.9859625044359055,
+   "min": 1.7063346972504492,
+   "n": 12
+  },
+  "hole, full peak stress, own unnotched value|mean": {
+   "above_2": 2,
+   "below_1": 0,
+   "max": 2.1058100131165514,
+   "median": 1.671148341856672,
+   "min": 1.4510179703742678,
+   "n": 12
+  },
+  "hole, point stress, distance carried from the other material|design": {
+   "above_2": 0,
+   "below_1": 1,
+   "max": 1.468971348720773,
+   "median": 1.2002266753498931,
+   "min": 0.9897506448919254,
+   "n": 12
+  },
+  "hole, point stress, distance carried from the other material|mean": {
+   "above_2": 0,
+   "below_1": 6,
+   "max": 1.2555814425379284,
+   "median": 1.0167510950921486,
+   "min": 0.872536750145331,
+   "n": 12
+  },
+  "hole, point stress, distance carried from the quasi-isotropic laminate|design": {
+   "above_2": 0,
+   "below_1": 1,
+   "max": 1.5563503100576639,
+   "median": 1.2441385847111799,
+   "min": 0.9315715415803162,
+   "n": 8
+  },
+  "hole, point stress, distance carried from the quasi-isotropic laminate|mean": {
+   "above_2": 0,
+   "below_1": 2,
+   "max": 1.2990452650885016,
+   "median": 1.0389336986127473,
+   "min": 0.8261320986577046,
+   "n": 8
+  },
+  "own coupons, all 24|design": {
+   "above_2": 0,
+   "below_1": 0,
+   "max": 1.3173987557700622,
+   "median": 1.1524608926809428,
+   "min": 1.0892576208096834,
+   "n": 24
+  },
+  "own coupons, all 24|mean": {
+   "above_2": 0,
+   "below_1": 16,
+   "max": 1.0400665524056132,
+   "median": 0.9874723448624771,
+   "min": 0.9540754527344909,
+   "n": 24
+  },
+  "quasi-isotropic values used for the hard laminate, 8|design": {
+   "above_2": 0,
+   "below_1": 3,
+   "max": 1.2229652493659162,
+   "median": 1.0629966732697085,
+   "min": 0.8513672996886982,
+   "n": 8
+  },
+  "quasi-isotropic values used for the hard laminate, 8|mean": {
+   "above_2": 0,
+   "below_1": 6,
+   "max": 1.0501682672928991,
+   "median": 0.9221352379116765,
+   "min": 0.7439497903742829,
+   "n": 8
+  },
+  "quasi-isotropic values used for the soft laminate, 8|design": {
+   "above_2": 0,
+   "below_1": 0,
+   "max": 1.6215916127050491,
+   "median": 1.3539178415085336,
+   "min": 1.0134464979779954,
+   "n": 8
+  },
+  "quasi-isotropic values used for the soft laminate, 8|mean": {
+   "above_2": 0,
+   "below_1": 2,
+   "max": 1.4295502439072296,
+   "median": 1.150872052736431,
+   "min": 0.8934263577958502,
+   "n": 8
+  },
+  "theory_over_measured_modulus": {
+   "max": 1.0481351313817833,
+   "min": 0.9614769340356715,
+   "n": 12
+  }
+ },
+ "resin": {
+  "limit_C": [
+   26.111111111111107,
+   24.444444444444443
+  ],
+  "margin_F": 50.0,
+  "tg_onset_C": [
+   53.888888888888886,
+   52.22222222222222
+  ],
+  "tg_onset_F": [
+   129.0,
+   126.0
+  ]
+ },
+ "sources": {
+  "confirmed_twice": 331,
+  "entries": 719
+ },
+ "void_knockdown_per_percent": 0.07,
+ "wet_layup_over_autoclave": {
+  "compression.0-8": 0.58,
+  "compression.qi": 0.59,
+  "flexure.0-8": 0.68,
+  "flexure.qi": 0.74,
+  "tension.0-8": 0.76,
+  "tension.qi": 0.72
+ }
+}

@@ -190,13 +190,27 @@ def main():
         s["median"] = rs[len(rs) // 2] if len(rs) % 2 else 0.5 * (rs[len(rs) // 2 - 1] + rs[len(rs) // 2])
         s["S1"] = not s["below_1"]
         s["S2"] = not s["above_2"]
-    out = {"hole_mm": HOLE_D, "width_mm": HOLE_W, "design": D, "d0_mm": d0s, "moduli": moduli, "cases": rows, "summary": summary}
+    # the factor-2 working stress of the recommended rule against the textbook first ply failure on mean inputs (unnotched cases)
+    onset = []
+    for row in rows:
+        if not row["test"].startswith("UN"):
+            continue
+        first_ply = row["measured_MPa"] / row["r"]["L1 tsai-wu first ply|mean"]
+        working = row["measured_MPa"] / row["r"]["L3 tested strain, ref own|design"] / 2.0
+        onset.append({"material": row["material"], "layup": row["layup"], "test": row["test"], "first_ply_over_working": first_ply / working})
+    out = {"hole_mm": HOLE_D, "width_mm": HOLE_W, "design": D, "d0_mm": d0s, "moduli": moduli, "cases": rows, "summary": summary,
+           "first_ply_over_working": {"cases": onset, "min": min(o["first_ply_over_working"] for o in onset),
+                                      "max": max(o["first_ply_over_working"] for o in onset),
+                                      "below_1": [f"{o['material']} {o['test']} {o['layup']} {o['first_ply_over_working']:.2f}" for o in onset
+                                                  if o["first_ply_over_working"] < 1.0]}}
     c.write_result("laminates.json", out)
     print(f"{len(rows)} cases")
     for key in sorted(summary):
         s = summary[key]
         print(f"{key:75s} n={s['n']:2d} min={s['min']:.2f} med={s['median']:.2f} max={s['max']:.2f} S1={'pass' if s['S1'] else 'FAIL'} "
               f"S2={'pass' if s['S2'] else 'FAIL'}")
+    print("first ply over working stress:", round(out["first_ply_over_working"]["min"], 2), round(out["first_ply_over_working"]["max"], 2),
+          out["first_ply_over_working"]["below_1"])
     print("d0 (mm):", {k: (round(v, 2) if v else None) for k, v in d0s.items()})
     print("theory/measured modulus:", [round(m["theory_over_measured"], 3) for m in moduli])
 
