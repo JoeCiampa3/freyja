@@ -119,3 +119,14 @@ def test_volume_between_stations_and_the_hip_zone_exclusion():
     assert abs(seg.volume(0.0, 40.0, H) - np.pi * R * R * (H - 40.0)) / (2 * np.pi * R * H) < TOL
     assert abs(seg.volume(0.0, 0.0, 40.0) + seg.volume(0.0, 40.0, H) - full) < 1e-6 * full
     assert abs(seg.volume(0.0, 100.0, 150.0) - np.pi * R * R * 50.0) / (2 * np.pi * R * 50.0) < TOL
+
+
+def test_the_deep_cells_distances_do_not_depend_on_the_slice_size(monkeypatch):
+    """Memo 135c: the query runs in slices to save memory; each cell's answer is its own, so the field is bit-identical."""
+    v, f = box(60.0, 55.0, 110.0)
+    got = []
+    for n in (10 ** 9, 1000, 777):             # one slice, and two sizes that cut the cells differently
+        monkeypatch.setattr(field, "QUERY_SLICE", n)
+        got.append(field.build_segment(v, f, length=120.0, voxel=4.0, z_top=60.0, margin=80.0).sd)
+    assert (got[0] > field.BAND_MM).sum() > 1000 and (got[0] < -field.BAND_MM).sum() > 1000
+    assert np.array_equal(got[0], got[1]) and np.array_equal(got[0], got[2])
