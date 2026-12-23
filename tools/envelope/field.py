@@ -14,6 +14,7 @@ from scipy import ndimage
 from scipy.spatial import cKDTree
 
 SAMPLE_MM = 1.0            # skin sampling spacing: sets the distance error (< ~0.4 mm RMS)
+QUERY_SLICE = 1_000_000    # deep cells per k-d tree query: a leg has 15 million, and all at once took 1.4 GB for the answers alone
 BAND_MM = 10.0             # within this distance of the skin sd is a nearest-sample query; deeper, it is carried inward from the band's inner edge
 JITTER = (0.00731, 0.00419)   # fraction of a voxel by which the parity columns are moved off the grid, so no ray runs along an edge or vertex
 SECTION_MM = 0.5           # raster of the 2-D sections
@@ -146,10 +147,12 @@ def signed_distance_grid(inside, ff, v, centres, h):
             continue
         et = cKDTree(centres[edge])
         k = min(6, int(edge.sum()))
-        dd, ii = et.query(centres[deep], k=k, workers=-1)
-        dd = dd.reshape(len(dd), -1)
-        ii = ii.reshape(len(ii), -1)
-        sd[deep] = sign * (dd + np.abs(sd[edge][ii])).min(axis=1)
+        sd_edge = np.abs(sd[edge])
+        cells = np.flatnonzero(deep)
+        for i in range(0, len(cells), QUERY_SLICE):          # each cell's answer is its own, so the slices change no number
+            c = cells[i:i + QUERY_SLICE]
+            dd, ii = et.query(centres[c], k=k, workers=-1)
+            sd[c] = sign * (dd.reshape(len(c), -1) + sd_edge[ii.reshape(len(c), -1)]).min(axis=1)
     return sd
 
 

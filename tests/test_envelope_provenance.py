@@ -10,15 +10,33 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
+sys.path.insert(0, str(ROOT / "analysis"))
 
-from envelope import column, offsets, provenance  # noqa: E402
+import makehuman_attribution as A  # noqa: E402
+import makehuman_v2 as V2  # noqa: E402
+from envelope import column, gates, offsets, provenance  # noqa: E402
 
 ENV = ROOT / "data" / "envelope"
 BUILT = "data/envelope/cache/{}.npz"
+TARGETS = "data/makehuman/cache/targets/"      # gitignored; every target is pinned by sha256 in the manifest
+PINS = json.loads((ROOT / "data/makehuman/mhm_sources.json").read_text(encoding="utf-8"))["files"]
+
+
+def _v2_targets() -> set:
+    """The target files the v1 and v2 sliders give a weight, from the manifest's names alone (no target file is needed)."""
+    used = set()
+    for mhm in (A.read_mhm(V2.V1_MHM), A.read_mhm_text(V2.v2_mhm_text(V2.V1_MHM.read_text()))):
+        state = {**A.MACRO_DEFAULTS, **mhm}
+        used |= set(A.target_weights(sorted(PINS), state, A.macro_values(state)))
+    return {TARGETS + t for t in used}
+
+
 REPORTS = {
     "column_result.json": {*provenance.REGISTRATION, provenance.MESH, column.SPINE},
     "trunk_offsets.json": {*offsets.READS, *(BUILT.format(n) for n in offsets.BODY_ORDER)},
-    "hip_registration.json": {*provenance.REGISTRATION, provenance.MESH, *(BUILT.format(n) for n in ("thigh_R", "pelvis"))}}
+    "hip_registration.json": {*provenance.REGISTRATION, provenance.MESH, *(BUILT.format(n) for n in ("thigh_R", "pelvis"))},
+    "leg_R_trial.json": {*gates.READS, provenance.MESH, gates.BASE_OBJ},
+    "v2_prediction.json": {*V2.READS, *_v2_targets()}}
 
 
 def test_the_keys_name_each_file_and_each_built_body_and_never_an_absolute_path(tmp_path):
@@ -40,6 +58,8 @@ def test_a_committed_report_names_its_inputs_and_they_are_the_trees(name):
         if f.startswith("data/envelope/cache/"):
             led = yaml.safe_load((ENV / f"{Path(f).stem}.yaml").read_text(encoding="utf-8"))
             assert h == f"built from inputs {led['inputs_sha256_12']}", f
+        elif f.startswith(TARGETS):
+            assert h == PINS[f[len(TARGETS):]]["sha256"][:12], f
         else:
             assert h == provenance._sha12(ROOT / f), f
 

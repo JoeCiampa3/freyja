@@ -235,14 +235,17 @@ class Outline:
         return self.tree.query(Q)[0] if len(Q) else np.zeros(0)
 
 
+GAP_DECIMALS = 4                 # the pose table's rounding of mm (spine_diff._r): a gap that is 0 at it is no gap
+
+
 def silhouette_gap(a: Outline, b: Outline) -> dict:
     """The largest gap between two outlines over their measured portions: a (the machine) to b's whole outline and b (the human) to a's;
-    the gap is the larger, placed where it occurs."""
+    the gap is the larger, placed where it occurs. A gap of 0 has no place (at_mm and on are None): float noise would pick the point."""
     qa, qb = a.query[a.measured], b.query[b.measured]
     da, db = b.distance(qa), a.distance(qb)
     ma = float(da.max()) if len(da) else 0.0
     mb = float(db.max()) if len(db) else 0.0
-    if not len(da) and not len(db):
+    if round(max(ma, mb), GAP_DECIMALS) == 0.0:
         at, on = None, None
     elif ma >= mb:
         at, on = qa[int(np.argmax(da))], "machine"

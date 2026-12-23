@@ -4,6 +4,7 @@ motion recovered to 1e-9) and the silhouette gap (a sphere moved by 5 mm, within
 result, memo 130c Tolerances)."""
 from __future__ import annotations
 
+import json
 import math
 import sys
 from pathlib import Path
@@ -180,3 +181,31 @@ def test_outline_points_labelled_off_the_portion_or_on_the_cut_are_not_measured(
     b = ss.Outline(V, T, "side", keep, cut)
     g = ss.silhouette_gap(a, b)
     assert g["gap_mm"] == 0.0 and g["points"] == [0, 0]
+
+
+def test_a_gap_that_is_zero_in_the_file_has_no_place_and_a_real_one_keeps_its_own():
+    """Memo 135c: at a 0.0 mm gap float noise chose the marked point, so the file differed between PCs."""
+    V, Q = _sphere()
+    for dx in (0.0, 1e-9):
+        for view in ("side", "behind"):
+            g = _outlines(V + [-dx, 0.0, 0.0], V, Q, view)
+            assert round(g["gap_mm"], ss.GAP_DECIMALS) == 0.0 and g["at_mm"] is None and g["on"] is None
+    for dx in (0.5, 5.0, -5.0):                # moved back, and forward: outside the other outline on one side, inside it on the other
+        g = _outlines(V + [-dx, 0.0, 0.0], V, Q, "side")
+        assert g["gap_mm"] > 0.1 and len(g["at_mm"]) == 2 and g["on"] in ("machine", "human")
+
+
+def test_the_committed_pose_table_places_every_gap_but_the_zero_ones():
+    seen = []
+
+    def walk(o):
+        if isinstance(o, dict):
+            if "gap_mm" in o and "at_mm" in o:
+                seen.append(o)
+            o = list(o.values())
+        if isinstance(o, list):
+            for v in o:
+                walk(v)
+    walk(json.loads((ROOT / "data/skeleton/spine_diff.json").read_text(encoding="utf-8")))
+    assert len(seen) > 300 and any(g["gap_mm"] == 0.0 for g in seen)
+    assert [g for g in seen if (g["at_mm"] is None) != (g["gap_mm"] == 0.0) or (g["on"] is None) != (g["at_mm"] is None)] == []
