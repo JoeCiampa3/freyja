@@ -643,6 +643,14 @@
     "median": 1.123360400736011,
     "min": 1.0892576208096834,
     "n": 24
+   },
+   "quasi-isotropic values used for the hard laminate, 8": {
+    "above_2": 0,
+    "below_1": 3,
+    "max": 1.2229652493659162,
+    "median": 1.05623537934245,
+    "min": 0.8119925207642209,
+    "n": 8
    }
   },
   "0.95": {
@@ -661,6 +669,14 @@
     "median": 1.1660941069416657,
     "min": 1.125977088573271,
     "n": 24
+   },
+   "quasi-isotropic values used for the hard laminate, 8": {
+    "above_2": 0,
+    "below_1": 3,
+    "max": 1.273539876370379,
+    "median": 1.0986181640333657,
+    "min": 0.8393652309668935,
+    "n": 8
    }
   },
   "0.99": {
@@ -679,6 +695,112 @@
     "median": 1.2578746994551953,
     "min": 1.2036642260228771,
     "n": 24
+   },
+   "quasi-isotropic values used for the hard laminate, 8": {
+    "above_2": 0,
+    "below_1": 1,
+    "max": 1.3831542842851046,
+    "median": 1.1739208894873232,
+    "min": 0.8972774946623924,
+    "n": 8
+   }
+  }
+ },
+ "tension_modulus_for_every_check_average_values": {
+  "hardest laminate stands in, 16": {
+   "above_2": 0,
+   "below_1": 5,
+   "max": 1.877645404105955,
+   "median": 1.1372254850113332,
+   "min": 0.882717732652932,
+   "n": 16
+  },
+  "quasi-isotropic values used for the hard laminate, 8": {
+   "above_2": 0,
+   "below_1": 6,
+   "max": 1.0501682672928991,
+   "median": 0.8938453769636568,
+   "min": 0.7095429502976093,
+   "n": 8
+  }
+ },
+ "tension_modulus_for_every_check_plan_count": {
+  "0.90": {
+   "hardest laminate stands in, 16": {
+    "above_2": 1,
+    "below_1": 0,
+    "max": 2.2895169194784164,
+    "median": 1.324323850112068,
+    "min": 1.0279440284065355,
+    "n": 16
+   },
+   "own coupons, 24": {
+    "above_2": 0,
+    "below_1": 0,
+    "max": 1.242358187789185,
+    "median": 1.1221591397599813,
+    "min": 1.111041647866486,
+    "n": 24
+   },
+   "quasi-isotropic values used for the hard laminate, 8": {
+    "above_2": 0,
+    "below_1": 3,
+    "max": 1.255652674780413,
+    "median": 1.091576766288679,
+    "min": 0.8262782219909899,
+    "n": 8
+   }
+  },
+  "0.95": {
+   "hardest laminate stands in, 16": {
+    "above_2": 1,
+    "below_1": 0,
+    "max": 2.4146600056760845,
+    "median": 1.3778836119176736,
+    "min": 1.0695172714665997,
+    "n": 16
+   },
+   "own coupons, 24": {
+    "above_2": 0,
+    "below_1": 0,
+    "max": 1.3307561535706285,
+    "median": 1.167542733983133,
+    "min": 1.1559756162540529,
+    "n": 24
+   },
+   "quasi-isotropic values used for the hard laminate, 8": {
+    "above_2": 0,
+    "below_1": 3,
+    "max": 1.3165149920242218,
+    "median": 1.1363670257950278,
+    "min": 0.8596954746903593,
+    "n": 8
+   }
+  },
+  "0.99": {
+   "hardest laminate stands in, 16": {
+    "above_2": 2,
+    "below_1": 0,
+    "max": 2.698376634634609,
+    "median": 1.4941220399985815,
+    "min": 1.1597418777870403,
+    "n": 16
+   },
+   "own coupons, 24": {
+    "above_2": 0,
+    "below_1": 0,
+    "max": 1.5417831171215852,
+    "median": 1.2660367801722776,
+    "min": 1.253493858993163,
+    "n": 24
+   },
+   "quasi-isotropic values used for the hard laminate, 8": {
+    "above_2": 0,
+    "below_1": 2,
+    "max": 1.4518877297287491,
+    "median": 1.23223108547243,
+    "min": 0.9322194888683056,
+    "n": 8
    }
   }
  }

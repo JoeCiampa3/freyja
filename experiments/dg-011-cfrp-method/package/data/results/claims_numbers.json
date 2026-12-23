@@ -69,6 +69,12 @@
   "home_made_over_feraboli": 0.7470817120622568,
   "home_made_tension_MPa": 192.0,
   "narrow_over_reference_compression": 0.7363896848137536,
+  "notched_coupon_binds": {
+   "compression": 9,
+   "predictive_compression": 9,
+   "predictive_tension": 12,
+   "tension": 0
+  },
   "plain and notched coupon, all predictive cases|design": {
    "above_2": 0,
    "below_1": 0,
@@ -84,6 +90,40 @@
    "median": 1.0894941634241244,
    "min": 0.8988326848249028,
    "n": 21,
+   "predicts_too_much_by_up_to": 0.11255411255411252
+  },
+  "plain and notched coupon, compression cases|design": {
+   "above_2": 0,
+   "below_1": 0,
+   "max": 1.5621275808930353,
+   "median": 1.3064143677941848,
+   "min": 1.1340869725692375,
+   "n": 9
+  },
+  "plain and notched coupon, compression cases|mean": {
+   "above_2": 0,
+   "below_1": 1,
+   "max": 1.3038674033149174,
+   "median": 1.090430212118341,
+   "min": 0.9465930018416209,
+   "n": 9,
+   "predicts_too_much_by_up_to": 0.05642023346303482
+  },
+  "plain and notched coupon, tension cases|design": {
+   "above_2": 0,
+   "below_1": 0,
+   "max": 1.6212470988502585,
+   "median": 1.4247503181026118,
+   "min": 1.1952385526630096,
+   "n": 12
+  },
+  "plain and notched coupon, tension cases|mean": {
+   "above_2": 0,
+   "below_1": 2,
+   "max": 1.2191958495460442,
+   "median": 1.071428085022928,
+   "min": 0.8988326848249028,
+   "n": 12,
    "predicts_too_much_by_up_to": 0.11255411255411252
   },
   "plain coupon net section, holes, compression|design": {
@@ -440,6 +480,56 @@
    "max": 1.0481351313817833,
    "min": 0.9614769340356715,
    "n": 12
+  }
+ },
+ "one_modulus": {
+  "average_values": {
+   "hardest laminate stands in, 16": {
+    "above_2": 0,
+    "below_1": 5,
+    "max": 1.877645404105955,
+    "median": 1.1372254850113332,
+    "min": 0.882717732652932,
+    "n": 16
+   },
+   "quasi-isotropic values used for the hard laminate, 8": {
+    "above_2": 0,
+    "below_1": 6,
+    "max": 1.0501682672928991,
+    "median": 0.8938453769636568,
+    "min": 0.7095429502976093,
+    "n": 8
+   }
+  },
+  "design_90": {
+   "hardest laminate stands in, 16": {
+    "above_2": 1,
+    "below_1": 0,
+    "max": 2.3783167658120057,
+    "median": 1.2913684842113762,
+    "min": 1.0216054296216486,
+    "n": 16
+   },
+   "own coupons, 24": {
+    "above_2": 0,
+    "below_1": 0,
+    "max": 1.2141901567551787,
+    "median": 1.123360400736011,
+    "min": 1.0892576208096834,
+    "n": 24
+   },
+   "quasi-isotropic values used for the hard laminate, 8": {
+    "above_2": 0,
+    "below_1": 3,
+    "max": 1.2229652493659162,
+    "median": 1.05623537934245,
+    "min": 0.8119925207642209,
+    "n": 8
+   }
+  },
+  "predicts_too_much": {
+   "quasi-isotropic for hard, average": 0.40935795300420086,
+   "quasi-isotropic for hard, design 90": 0.23153843715066813
   }
  },
  "resin": {

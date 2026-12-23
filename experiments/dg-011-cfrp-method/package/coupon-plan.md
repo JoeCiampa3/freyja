@@ -1,7 +1,8 @@
 # Coupon plan that follows from the method
 
 Draft, for the two recipe records (`rm.v1-composites-recipe`, `rm.v1-forged-recipe`) to adopt or change. Counts and loads are
-from `scripts/basis_table.py` (`data/results/coupon_plan.json`, `basis.json`); the choices are `[design]`.
+from `scripts/basis_table.py` (`data/results/coupon_plan.json`, `basis.json`; claims C12 for the counts table and C13 for the
+loads and frames); the choices are `[design]`.
 
 ## What the coupons must measure
 
@@ -13,7 +14,7 @@ from `scripts/basis_table.py` (`data/results/coupon_plan.json`, `basis.json`); t
 | L4 | strip with a centred hole, compression | the same | the same in compression |
 | L5 | short beam, three-point bending, span about 4 x thickness | failure load, width, thickness | interlaminar shear; the cheapest check that a panel cured properly |
 | every panel | weight and thickness of a measured rectangle | density; fibre volume from ply count and the fabric's areal weight | the roadmap asks for fibre fraction and voids; a panel off the recipe's band is not a coupon panel |
-| F1 to F4 | forged carbon: plain tension, plain compression, tension with a hole one third of the width, compression with the same hole; strips 38 mm wide at the thinnest structural wall | failure load, width, thickness, hole | D7: the allowable is the smaller of the plain and the notched net-section value |
+| F1 to F4 | forged carbon: plain tension, plain compression, tension with a hole one third of the width, compression with the same hole; strips 38 mm wide at the thinnest structural wall | failure load, width, thickness, hole; on F1 (plain tension) also strain against load up to about a third of failure, for the modulus the FEA model uses (D7e, D9) | D7: the allowable is the smaller of the plain and the notched net-section value |
 
 The hole in L3 and L4 sets the largest hole the simple read covers (D6c read 1): drill it at the size of the commonest hole in
 the parts, 6 mm here `[design]`. The forged strip is 38 mm wide because that is the width the published strips had; a loaded
@@ -37,10 +38,10 @@ Why 10: the design value is the average less a margin that shrinks with the coun
 | 10 | 0.86 | 0.76 | 0.65 |
 | 18 | 0.88 | 0.80 | 0.70 |
 
-(90 % coverage. For adr-0019's 95 % class at 10 coupons: 0.83, 0.71, 0.56. For its 99 % class: 0.76, 0.60, 0.40.) Going from
-6 to 10 buys 6 to 10 points; from 10 to 18 another 4 to 5. A leg or pelvis part (99 % class) from a 15 % scatter process keeps
-only 40 % at 10 coupons, 49 % at 18 and 54 % at 30: below or at the 50 % "starved" line whatever the count, so there the scatter
-has to come down. More coupons do not fix a noisy process.
+(90 % coverage, C12. For adr-0019's 95 % class at 10 coupons: 0.83, 0.71, 0.56. For its 99 % class: 0.76, 0.60, 0.40.) Going
+from 6 to 10 buys 4, 6 and 10 points in the three columns; from 10 to 18 another 2, 4 and 5. A leg or pelvis part (99 % class) from a 15 % scatter process keeps
+only 40 % at 10 coupons, 49 % at 18 and 54 % at 30: under the 50 % "starved" line until about 30 coupons per type, so there the
+scatter has to come down. More coupons are a poor fix for a noisy process.
 
 The scatter to expect is not known. Published autoclave and oven prepreg laminates show 2 to 9 % (median 4.6 %), published forged
 strips 3 to 19 % (median 8 %). No figure for hand layup was found. **The first panel's 4 coupons per type are the cheapest way to

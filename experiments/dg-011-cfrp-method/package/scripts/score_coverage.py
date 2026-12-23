@@ -68,15 +68,33 @@ def one(coverage, n_override, one_modulus=False):
     return out
 
 
+def one_modulus_means():
+    """The two transfers on average values with the tension modulus for every check (coverage does not enter)."""
+    score_laminates.D["one_modulus"] = True
+    try:
+        lam = score_laminates.compute()
+    finally:
+        score_laminates.D.pop("one_modulus", None)
+    un = [r for r in lam["cases"] if r["test"].startswith("UN")]
+    oh = [r for r in lam["cases"] if r["test"].startswith("OH")]
+    hard = [r["r"]["L3 tested strain, ref hard|mean"] for r in un if r["layup"] != "hard"] + \
+           [r["r"]["N-c open-hole strain, ref hard|mean"] for r in oh if r["layup"] != "hard"]
+    qi = [r["r"]["L3 tested strain, ref qi|mean"] for r in un if r["layup"] == "hard"] + \
+         [r["r"]["N-c open-hole strain, ref qi|mean"] for r in oh if r["layup"] == "hard"]
+    return {"hardest laminate stands in, 16": stats(hard), "quasi-isotropic values used for the hard laminate, 8": stats(qi)}
+
+
 def main():
     plan_n = CASES["coupon_plan"]["n_per_type"]
     out = {"plan_n": plan_n, "scores": {}}
     for cov in CASES["design"]["coverages"]:
         out["scores"][f"{cov:.2f}"] = {"published counts": one(cov, None), f"plan count ({plan_n})": one(cov, plan_n)}
         # the draft's rule as a coupon plan can feed it: the tension modulus for every check, compression included
-        full = one(cov, None, one_modulus=True)
-        out.setdefault("tension_modulus_for_every_check", {})[f"{cov:.2f}"] = {
-            k: full[k] for k in ("own coupons, 24", "hardest laminate stands in, 16")}
+        keys = ("own coupons, 24", "hardest laminate stands in, 16", "quasi-isotropic values used for the hard laminate, 8")
+        full, full_n = one(cov, None, one_modulus=True), one(cov, plan_n, one_modulus=True)
+        out.setdefault("tension_modulus_for_every_check", {})[f"{cov:.2f}"] = {k: full[k] for k in keys}
+        out.setdefault("tension_modulus_for_every_check_plan_count", {})[f"{cov:.2f}"] = {k: full_n[k] for k in keys}
+    out["tension_modulus_for_every_check_average_values"] = one_modulus_means()
     c.write_result("coverage.json", out)
     for cov, rows in out["tension_modulus_for_every_check"].items():
         print(f"== tension modulus everywhere, coverage {cov}:", {k: (round(v["min"], 2), round(v["max"], 2), v["below_1"], v["above_2"]) for k, v in rows.items()})

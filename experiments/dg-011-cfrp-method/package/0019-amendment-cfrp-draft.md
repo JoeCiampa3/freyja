@@ -55,6 +55,7 @@ metal member in the same place answer to the same reliability figure]. At least 
 up on different days [design]. With 10 coupons and 10 % scatter the design value is 71 % of the mean in the 95 % class and 60 %
 in the 99 % class; at 15 % scatter, 56 % and 40 % (C12). Below 50 % the method calls the sample starved [design]. More coupons
 help little there (99 % class at 15 % scatter: 49 % with 18 coupons, 54 % with 30), so the cure is a process with less scatter.
+(C12.)
 
 **(c) The check: strain along the fibres.** At every checked point the laminate's in-plane strain (membrane plus bending, at both
 faces) is resolved along each fibre direction the laminate has. The strain along a fibre direction must not exceed
@@ -112,8 +113,9 @@ cure only if A has at least B's share of fibres in the checked direction and at 
 published data the hardest laminate's values were safe for the two softer ones in 16 of 16 cases on design values at every
 coverage, but at a price: up to 2.38 times too careful at 90 % (15 of 16 within 2.0), up to 2.54 at 95 % (15 of 16), up to 2.91
 at 99 % (14 of 16), scored with the tension modulus as (c) has it; with a separate compression modulus 2.51, 2.68 and 3.07 (15,
-14 and 12 of 16). On average values the same transfer is unsafe in 5 of 16 (C7a), so the design margin is what carries it. The reverse, a softer laminate's values used for a harder one, predicted up to 34 % too much strength
-on average values (6 of 8 cases) and 18 % on design values at 90 % coverage (3 of 8) (C7, C18). The same evidence is why coupons
+14 and 12 of 16). On average values the same transfer is unsafe in 5 of 16 (C7a), so the design margin is what carries it. The reverse, a softer laminate's values used for a harder one, predicted up to 41 % too much strength
+on average values (6 of 8 cases) and 23 % on design values at 90 % coverage (3 of 8), scored with the tension modulus as (c)
+has it (34 % and 18 % with a separate compression modulus) (C7, C18). The same evidence is why coupons
 are cut along the fibre-rich direction. Standing in is a stopgap that costs weight; a laminate that matters gets its own coupons.
 
 **(f) Through the thickness.** Interlaminar shear by hand calculation (1.5 x shear force / section area for a rectangular section)
@@ -150,8 +152,10 @@ coverage: 1.13 to 1.62 too careful at 90 %, 1.19 to 1.76 at 95 %, 1.31 to 2.09 a
 2.0) and 1.24 to 1.90 at the plan's 10 coupons (none above). On average values 3 of the 21 are unsafe, the lowest at 0.90. The
 metal habit of reading the full peak is 2.14 to 4.31 times too careful at the 14 holes at 90 % coverage (2.48 to 5.57 at 99 %);
 the plain-coupon net-section rule alone predicts up to 29 % too much strength at holes in compression on average values and 7 %
-on design values at 90 % coverage (C8, C18). The notched coupon was added after that failure was seen on these same cases, so
-the five compression hole results it predicts are not a blind test of it. von Mises is not used: tension and compression
+on design values at 90 % coverage (C8, C18). The notched coupon was added after that failure was seen on these same cases. It
+governs in all 9 predictive compression cases and in none of the 12 tension cases, so everything it adds to the approved
+plain-coupon rule sits in cases that shaped it: the compression half of this rule has no blind test. The 12 tension cases are
+the plain-coupon rule unchanged, and blind: 1.20 to 1.62 on design values at 90 % coverage. von Mises is not used: tension and compression
 strengths differ (257 against 349 MPa in the reference family).
 
 **(d) Bending coupons do not give tension values.** A maker's sheet for a commercial forged material prints flexural strength
@@ -229,10 +233,10 @@ design value. Coupons cut from the bought lot and treated by D6(b) replace both.
 - rm.v1-composites-recipe and rm.v1-forged-recipe can now name their coupon tests: the list is `package/coupon-plan.md`.
 - The coupon tests set the load frame (C13). A 50 kN frame breaks quasi-isotropic 25 x 2 mm strips (up to 46 kN) and forged
   strips up to 3.7 mm thick. A laminate with half its plies along the load needs up to 71 kN at that size, so it goes on
-  15 x 1.5 mm strips (32 kN) or a 100 kN frame; a 38 x 4 mm forged strip needs 54 kN. With small strips everywhere, about 32 kN.
+  15 x 1.5 mm strips (32 kN) or a 100 kN frame; a 38 x 4 mm forged strip needs 54 kN, and forged strips stay 38 mm wide.
   The recipe record chooses the frame or outsourcing (adr-0021 Consequences).
 - Each extra structural laminate costs 50 coupons, each forged wall thickness 40.
-- Open: the fatigue basis beyond 1e6 cycles; holes in compression at a size other than the coupon's; any shear or two-axis
+- Open: a blind test of the forged rule in compression; the fatigue basis beyond 1e6 cycles; holes in compression at a size other than the coupon's; any shear or two-axis
   test of the fibre-strain check; a corner coupon and a bearing coupon; the hand-layup scatter no source gave; the buckling
   factor of adr-0006 D2(c).
 
@@ -254,5 +258,6 @@ Design-value figures in this list are at the scorer's 90 % coverage; C18 has the
 - *One strain cap for every life instead of the fatigue lines.* Set where the lines end, it is 2.5 to 4.5 times too careful at
   all eight published points that failed or may have failed (5 labelled failures, 3 of unclear outcome) (C20).
 - *Vendor or textbook values for an in-house laminate.* adr-0021 D6(b).
-- *Goodman line with an endurance value.* Carbon laminates are weaker in cycles that include compression than a line through the
-  tensile strength shows; the two-share rule states that directly.
+- *Goodman line with an endurance value.* Not scored: no script draws a Goodman line. The reason given is the pattern in the
+  one data set read, where the slope needed is 0.051 per decade for tension-only cycles and 0.070 to 0.094 once the cycle
+  includes compression (C11); a single line through the tensile strength cannot show that. Beyond that set it is `unsourced`.

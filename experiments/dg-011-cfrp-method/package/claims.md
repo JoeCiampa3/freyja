@@ -1,4 +1,4 @@
-# dg-011-cfrp-method: claims (round 3)
+# dg-011-cfrp-method: claims (after round 3)
 
 Each claim names its script and the number it rests on. Scripts are in `package/scripts/`, one entry point each
 (`python <script>.py`; `python run_all.py` runs all eight in order). Results are in `package/data/results/`; the counts and extremes
@@ -25,6 +25,10 @@ with the published coupon counts and with the plan's 10. "Predicts x % too much"
 **Textbook forms used without a source read** (`unsourced`): the Tsai-Wu interaction term F12* = -0.5, the isotropic
 finite-width factor for a centred hole (Heywood form), the stress field beside a hole in an orthotropic plate (Konish and Whitney)
 and in an isotropic one (Kirsch), the orthotropic stress concentration (Lekhnitskii). The tests check their limits, not a source.
+
+**Corrected after review 3, the last round, and not refereed:** C7 note on the modulus, C8(e), C15, C16, C18 (one-modulus rows
+at 10 coupons), the coupon plan's forged strain reading and two of its sentences, D6(e)'s reverse-transfer percentages. See
+`responses/response-3.md`.
 
 **Changed since round 2:** C5, C8, C13, C14, C15, C16, C17, C18, C19 reworded or extended (hole read scored as worded; one
 modulus; all four hardener entries; the rows missing from the coverage sweep). Reviews 1 and 2 are answered point by point in
@@ -73,6 +77,9 @@ forged data set with both coupons and scatter was found (C14).
   (d) Holes by a fitted distance in from the edge (point stress): the distance fitted per material, laminate and sense ranges
   0.71 to 1.12 mm over eight fits (`d0_mm`); carried from the quasi-isotropic laminate to the other two it gives 0.83 to 1.30 on
   average values and 0.93 to 1.56 on design values, one below 1.00.
+  (a) to (d) use the measured compression modulus for compression cases. With the tension modulus for every check, as the draft
+  has it (`one_modulus`): (a) 0.88 to 1.88 on average values, five below 1.00, and 1.02 to 2.38 on design values; (b) 0.71 to
+  1.05 on average values, six below 1.00 (41 % too much), and 0.81 to 1.22 on design values, three below 1.00 (23 %).
 - **C8. Forged carbon.** Rules predict the gross failure stress of strips with a hole (14 cases) and of plain strips of another
   thickness or width (9 cases) from the 4.19 mm x 38.1 mm coupon families.
   (a) Metal habit (plain strength over 3 with the finite-width factor): 1.79 to 3.24 on average values, 2.14 to 4.31 on design
@@ -85,9 +92,10 @@ forged data set with both coupons and scatter was found (C14).
   (`plain and notched coupon, all predictive cases`).
   (d) A narrow strip is weaker in compression: 12.7 mm wide gives 0.74 of the 38.1 mm value (chips are 50.8 mm long).
   (e) Form (c) is not the approved proposal's F1, which had the plain coupon only. The notched coupon was added after (b) was
-  seen to fail in compression on these cases, so the five compression hole results it predicts (the sixth, family W, is its own
-  notched coupon) do not test (c) blind. What tests it are the
-  hole sizes and strip widths other than the notched coupon's own (12 holes) and the 9 plain strips.
+  seen to fail in compression on these cases. It governs in all 9 predictive compression cases (5 holes, 4 plain strips) and in
+  none of the 12 tension cases (`notched_coupon_binds`). So the 12 tension cases are the approved F1 unchanged and blind: 0.90 to
+  1.22 on average values (2 below 1.00), 1.20 to 1.62 on design values. The 9 compression cases, 0.95 to 1.30 on average values
+  and 1.13 to 1.56 on design values, are the ones that shaped the rule: the part of (c) that is new has no blind test.
 - **C9. Forged scatter.** Strength CV over the 25 families: 3 % to 19 %, median 8 %; the 1.93 mm strips 19 % in tension
   (`forged.json`, `strength_cv`, `thin_cv`). Modulus CV of the 11 families that print one: 5 to 19 %
   (entries `feraboli-2009-notched.*.modulus-cv`, `feraboli-2010-defects.modulus-cv`).
@@ -140,7 +148,8 @@ forged data set with both coupons and scatter was found (C14).
 ## The method and the coupon plan
 
 - **C15.** `0019-amendment-cfrp-draft.md` is the method as a draft amendment (D6 to D10) and `coupon-plan.md` the coupon plan.
-  Each scored number in them carries its claim id; numbers tagged `[design]` are choices and have no claim. Revised after
+  Each scored number in the draft carries its claim id and the plan cites C12 and C13 for its tables; numbers tagged `[design]`
+  are choices and have no claim. Revised after
   review 2: the hole read is scored as the strain read D6(c) words (C17); the check names one modulus, the tension coupon's, and
   is scored with it (C18); D6(g) applies the margin to the wet glass transition and uses all four hardener entries (C14); D7(c)
   says what is read away from a notch and that only axial strips were scored; D8 says the fatigue line has no reliability term
@@ -159,8 +168,8 @@ forged data set with both coupons and scatter was found (C14).
   None is below 1.00 at any coverage. On average values the transfer is unsafe in 5 of 16 and the forged rule in 3 of 21, so in
   both the design margin is doing part of the work. The draft's core laminate rule (own coupons, C5) is inside the band on 24 of
   24 at every coverage, but those are its own coupons. The independent laminate evidence is the stand-in transfer, which the
-  draft treats as a stopgap, and one hole-size series: one laminate, tension. Five of the 21 forged cases are compression holes
-  that informed the rule's form. No shear, two-axis, bending, curved or compression hole-size case was read. So the bar is met on
+  draft treats as a stopgap, and one hole-size series: one laminate, tension. Nine of the 21 forged cases, all the compression
+  ones, informed the rule's form; the 12 blind ones are tension and equal the approved plain-coupon rule (C8e). No shear, two-axis, bending, curved or compression hole-size case was read. So the bar is met on
   design values at the scorer's 90 % for plain strength by transfer, for forged strips and for holes in tension, and nothing
   tests the rule on a load that is not along the strip.
 
@@ -195,7 +204,9 @@ forged data set with both coupons and scatter was found (C14).
   1.76 / 1.31 to 2.09 with 0 / 0 / 2 above 2.0 (none at 10 coupons, max 1.90).
   The same two laminate rules with the tension modulus for every check, which is what the draft's coupon plan measures
   (`tension_modulus_for_every_check`): own coupons 1.09 to 1.21 / 1.13 to 1.29 / 1.20 to 1.49; hard stands in 1.02 to 2.38 /
-  1.05 to 2.54 / 1.12 to 2.91 with 1 / 1 / 2 above 2.0. None below 1.00.
+  1.05 to 2.54 / 1.12 to 2.91 with 1 / 1 / 2 above 2.0. None below 1.00. At 10 coupons
+  (`tension_modulus_for_every_check_plan_count`): own coupons tops 1.24 / 1.33 / 1.54; hard stands in max 2.29 / 2.41 / 2.70 with
+  1 / 1 / 2 above 2.0; none below 1.00.
   Rejected rules. First ply Tsai-Wu, 12: max 3.76 / 4.23 / 5.53, 7 above 2.0 each time. First ply max-stress: 0.97 to 3.02 (1
   below 1.00) / 1.01 to 3.41 / 1.10 to 4.57. Fibre strain, one-direction-strip column (12 rows, see C4): 4 / 3 / 2 below 1.00;
   cross-ply-backed: 3 / 0 / 0 below 1.00, 0 / 0 / 2 above 2.0. Quasi-isotropic values for the hard laminate, 8: 3 / 2 / 1 below

@@ -1,14 +1,12 @@
-# dg-011-cfrp-method: resume note
+# Resume note: dg-011-cfrp-method
 
-Branch `claude/project-thread-5m7u3m`. Memo 140. Rules: `/mnt/project-files/holiday-window/00-overnight-rules.md`.
+State: finished, `phase: j2-awaiting-joe`. Three Athena rounds (the cap). Nothing is running.
 
-Done: P1 (proposal, J1 self-answered), source extracts (three helpers), scripts and results for laminates, forged carbon,
-fatigue, design-value table and coupon loads, tests (7 pass: `.venv/bin/python -m pytest experiments/dg-011-cfrp-method/tests -q`).
-
-Next, in order: figures (`package/scripts/figure.py`), `package/claims.md`, the draft amendment
-(`package/0019-amendment-cfrp-draft.md`) and coupon plan (`package/coupon-plan.md`), Athena round 1
-(`fy agents package dg-011-cfrp-method`), report.md, `docs/memos/memo140-cfrp-method.md`, shelf page
-`/mnt/project-files/holiday-window/review-shelf/memo140.md`, levers in docs/levers.md, memory note, final reply.
-
-Environment: `.venv` with `pip install -r requirements.txt` (not tracked). Makers' and report hosts are blocked for
-direct download; every source number is `fetch-summary`.
+- Read first: `docs/memos/memo140-cfrp-method.md`, then `report.md`, then `package/0019-amendment-cfrp-draft.md`.
+- Rerun everything: `python experiments/dg-011-cfrp-method/package/scripts/run_all.py` (about 1 minute), then
+  `python -m pytest experiments/dg-011-cfrp-method/tests/test_cfrp_method.py` (about 3 minutes; it reruns the scripts).
+  Needs the repo's `requirements.txt` in a venv.
+- If Joe reopens it: the open items are in the draft's Consequences (blind forged compression test, fatigue past 1e6 cycles,
+  holes in compression at another size, a shear or two-axis case, corner and bearing coupons, hand-layup scatter).
+- Direct downloads of the sources are blocked in the cloud; every number is `fetch-summary`. A PC job to pull the raw files is
+  question 4 of the report.

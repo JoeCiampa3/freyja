@@ -64,6 +64,14 @@ def main():
         out["laminates"][f"fibre strain, cross-ply-backed value, all materials|{basis}"] = stats(
             [r["r"][f"L2 fibre strain, cross-ply coupon|{basis}"] for r in un])
     out["laminates"]["materials_with_one_direction_strip"] = strip
+    one_mod = load("coverage.json")
+    out["one_modulus"] = {"average_values": one_mod["tension_modulus_for_every_check_average_values"],
+                          "design_90": one_mod["tension_modulus_for_every_check"]["0.90"],
+                          "predicts_too_much": {
+                              "quasi-isotropic for hard, average": 1.0 / one_mod["tension_modulus_for_every_check_average_values"][
+                                  "quasi-isotropic values used for the hard laminate, 8"]["min"] - 1.0,
+                              "quasi-isotropic for hard, design 90": 1.0 / one_mod["tension_modulus_for_every_check"]["0.90"][
+                                  "quasi-isotropic values used for the hard laminate, 8"]["min"] - 1.0}}
     out["usability"] = cases["usability"]
     fat = load("fatigue.json")
     out["fatigue"] = {"g2": fat["g2"], "g1_failures": fat["failures"], "g1_failures_above_2": fat["g1_failures_above_2"],
@@ -112,6 +120,17 @@ def main():
         F[f"plain coupon, other strips without a hole|{basis}"] = stats(fcol("F1 net section", basis, False))
         F[f"plain and notched coupon, all predictive cases|{basis}"] = stats(fcol("F1n net section, notched coupon", basis))
         F[f"point stress, distance from the notched coupon, holes|{basis}"] = stats(fcol("F2n point stress, d0 from the notched coupon", basis, True))
+    # where the notched coupon changes the answer (round 3 review): cases whose F1n score differs from the plain-coupon F1 score
+    pred = [r for r in forged["cases"] if not r["calibration"].get("F1n net section, notched coupon")]
+    binds = [r for r in pred if abs(r["r"]["F1n net section, notched coupon|mean"] - r["r"]["F1 net section|mean"]) > 1e-9]
+    out["forged"]["notched_coupon_binds"] = {"tension": sum(1 for r in binds if r["test"][-1] == "T"),
+                                             "compression": sum(1 for r in binds if r["test"][-1] == "C"),
+                                             "predictive_tension": sum(1 for r in pred if r["test"][-1] == "T"),
+                                             "predictive_compression": sum(1 for r in pred if r["test"][-1] == "C")}
+    for basis in ("mean", "design"):
+        for sense, name in (("T", "tension"), ("C", "compression")):
+            out["forged"][f"plain and notched coupon, {name} cases|{basis}"] = stats(
+                [r["r"][f"F1n net section, notched coupon|{basis}"] for r in pred if r["test"][-1] == sense])
     out["forged"]["cases_total"] = len(forged["cases"])
     out["forged"]["reference_tension_MPa"] = c.val("feraboli-2009-notched.UNT.A.mean")
     out["forged"]["reference_compression_MPa"] = c.val("feraboli-2009-notched.UNC.O.mean")

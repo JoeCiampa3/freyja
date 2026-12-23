@@ -37,6 +37,9 @@ Daedalus's attempt log. Athena never reads it.
     used 2 of 4 hardener entries; the plan did not measure the compression modulus my scores used; I miscounted 6 for 5.
 11. Round 3 work: strain read implemented and scored (d0 0.56 mm; 1.00 to 1.03 on the larger holes), one-modulus rescoring
     (own coupons 1.09 to 1.49 over the coverages; transfer max 2.91), temperature rule restated as an upper bound.
+12. Round 3 (Athena, the cap): 16 upheld, 2 weakened (C8, C16), 1 refuted (C15), 1 untested (C14). Still wrong: no strain reading
+    on the forged coupons; D6(e) percentages from the two-modulus scoring (34/18, should be 41/23); three wrong sentences in the
+    plan; non-blind forged cases are 9, not 5. All corrected by script numbers after the round; not refereed. report.md written.
 
 ## Cost
 Helpers 331k tokens. Own fetches 6.
