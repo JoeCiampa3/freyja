@@ -711,6 +711,7 @@ def test_the_environment_inventory_names_every_variable_the_code_reads():
            "FY_UI_PROFILE", "FY_UI_KILL", "FREYJA_X", "SYSTEMROOT", "FOO",
            "FY_UNKEYED_TEST_VAR",  # the trace-hole fixture below reads it on purpose: unkeyed is the point
            "HOME", "XDG_CONFIG_HOME",  # deps.git_read_key's: they choose the user's git config files, whose content is the key (AB5)
+           "FREYJA_FUSION_MCP_URL",  # set by the Freyja Claude add-in for the claude it starts (test_cad_claude's stand-in reads it, memo 150)
            "FY_TEST_ALL", "FY_ATTEST_CHILD"}  # the runner's and attest.cli's own (T12)
     found = set()
     for d in ("tools", "analysis", "sim/scripts", "tests", "checks"):
