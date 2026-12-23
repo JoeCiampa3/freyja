@@ -5,7 +5,7 @@
   "phase": "p3-review",
   "placement": "cloud",
   "models": {
-    "daedalus": "fable",
+    "daedalus": "fable, then opus from late in P3",
     "athena": "sonnet"
   },
   "approaches": [
@@ -14,7 +14,7 @@
       "title": "Slots first, then paths",
       "idea": "Scan where a motor of each size has room in the pelvis and belly and which way its axis can point, before building any drive.",
       "state": "promising",
-      "why": "With 53.3 mm kept free at each hip joint an AKE90-8 with its plate has no place (best -0.8 mm), with its drum -8.5; an RI85 has 24 places, an RO60 lite 1264. The joint rooms are what shut the large motors out: 901 places without them.",
+      "why": "With 53.3 mm kept free at each hip joint an AKE90-8 with its plate has room only across the body on the midline, never two at once, and none with its drum (best -8.4 mm). RI85 and RO60 lite kits have many places.",
       "athena": "weakened",
       "links": [
         "experiments/dg-015-hips-spine-base/package/claims.md"
@@ -25,7 +25,7 @@
       "title": "Hip flexion driven from the thigh",
       "idea": "Flexion as the last hip axis with its AKE90-8 in the thigh on a rope wheel; turn and side swing from small drives in the pelvis.",
       "state": "promising",
-      "why": "Loads close at a ratio of 3.2 (0.834 at 48 V, direct basis; fails on the filtered basis as the present order does). The motor with a 25 mm drum sits in the thigh at -0.3 to +0.9 mm. The two pelvis drives pass on kit motors as single cranks; their linkage and the joint are not drawn, so by the scorer this is a lead and not a fit.",
+      "why": "Loads close at a ratio of 3.2 (0.834 at 48 V, direct basis; fails on the filtered basis as the present order does). The motor with a 25 mm drum fits in the thigh by 0.85 mm. The joint, its wheel and the linkage for the other two axes are not drawn, so this is a lead and not a fit.",
       "athena": "weakened",
       "links": [
         "experiments/dg-015-hips-spine-base/package/claims.md"
@@ -36,7 +36,7 @@
       "title": "Spine bend drives as cable stages",
       "idea": "One motor and a pulley arc on each shaft, every part in one plane, with the levers of the goal moved one at a time.",
       "state": "disproven",
-      "why": "Forward-back misses alone by 22.5 mm (4:1) to 25.6 mm (5.65:1), side by 19.5 mm, with or without joint rooms, at 108 shaft places.",
+      "why": "Forward-back misses alone by 19 to 26 mm and side by about 19.5 mm, with or without joint rooms, at any of 108 shaft places.",
       "athena": "upheld",
       "links": [
         "experiments/dg-015-hips-spine-base/package/claims.md"
@@ -46,8 +46,8 @@
       "id": "A4",
       "title": "Spine bend drives as tangent screws",
       "idea": "A screw along a tangent of a small arc on the shaft, a band each way, kit motors.",
-      "state": "running",
-      "why": "Round 1 of the referee: with the shaft moved to (-50, 0, -76) the forward-back screw reaches about +2 mm by my own counting, and the side screw about -3 mm, but my layouts overlap their own shaft wheel and only a 4 mm lead was tried. Being redrawn.",
+      "state": "disproven",
+      "why": "Redrawn clear of its own wheel. At its best shaft place forward-back misses alone by 1.7 mm on an unsourced 2 mm lead or 5.6 mm on the sourced screw; side by 3.2 or 9.8 mm; the two together by 14.7 mm.",
       "athena": "weakened",
       "links": [
         "experiments/dg-015-hips-spine-base/package/claims.md"
@@ -89,9 +89,9 @@
       "turns": 1
     },
     "p3-review": {
-      "minutes": 92,
-      "turns": 1
+      "minutes": 135,
+      "turns": 2
     }
   },
-  "updated_commit": "23ae7ee8c205"
+  "updated_commit": "c9bb2b4ef0dc"
 }

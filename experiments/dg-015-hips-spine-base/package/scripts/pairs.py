@@ -11,7 +11,9 @@ from __future__ import annotations
 
 import itertools
 import json
+import pickle
 import sys
+import tempfile
 import time
 from multiprocessing import Pool
 from pathlib import Path
@@ -70,6 +72,18 @@ def gap(a, b, bound):
     return best
 
 
+SET = ("shaft", "wheel", "tendon-disc", "bearing-a", "bearing-b")
+_G = {}
+
+
+def set_gap(job):
+    """The gap between the two shaft sets alone (they depend only on the shaft places and the forward-back set's place along its shaft)."""
+    fe, side = job
+    a = [p for p in make("fe", fe[0], fe[1], (40.0, "shared", "radial", "out", 0, fe[2], 1)) if p.name.split(".")[1] in SET]
+    b = [p for p in make("side", side[0], side[1], (45.0, "radial", "out", 0, 1, 1)) if p.name.split(".")[1] in SET]
+    return gap(a, b, CUT)[0]
+
+
 def join(job):
     """The best pair among the forward-back layouts of one slice and every side layout."""
     lo, n, bound = job
@@ -82,6 +96,11 @@ def join(job):
             cap = min(_A[i][0], _B[j][0])
             if cap <= best[0]:
                 break
+            key = (_A[i][1], _A[i][2], _A[i][3][5]), (_B[j][1], _B[j][2])
+            if key not in _G:
+                _G[key] = set_gap(key)
+            if _G[key] <= best[0]:
+                continue
             b = PB.setdefault(j, make("side", *_B[j][1:])) if j not in PB else PB[j]
             g = gap(a, b, best[0])
             tried += 1
@@ -102,18 +121,28 @@ def main() -> int:
         picture(json.loads((f.PKG / "data/pairs.json").read_text(encoding="utf-8")))
         return 0
     doc = {"schema": "dg-015-pairs/1", "generated_by": "experiments/dg-015-hips-spine-base/package/scripts/pairs.py", "keep": KEEP, "x_mm": XS, "z_mm": ZS, "best": {}}
-    for r in (53.3, 35.0):
+    for r in (53.3,):
         t0 = time.time()
-        with Pool(4) as pool:
-            res = pool.map(place, [(k, x, z, r) for k in ("fe", "side") for x in XS for z in ZS], chunksize=2)
+        tmp = Path(tempfile.gettempdir()) / f"dg15-pairs-layouts-{r:g}.pkl"         # a stopped run can pick up here; delete it after a code change
+        if tmp.exists():
+            res = pickle.loads(tmp.read_bytes())
+        else:
+            with Pool(4) as pool:
+                res = pool.map(place, [(k, x, z, r) for k in ("fe", "side") for x in XS for z in ZS], chunksize=2)
+            tmp.write_bytes(pickle.dumps(res))
         print(r, "layouts", round(time.time() - t0), "s", flush=True)
         A = sorted((t for k, top in res if k == "fe" for t in top), key=lambda t: -t[0])
         B = sorted((t for k, top in res if k == "side" for t in top), key=lambda t: -t[0])
         _A[:], _B[:] = A, B                                             # the workers inherit them (fork)
-        with Pool(4) as pool:
-            seed = max(b[0] for b, _ in pool.map(join, [(k, 97, -60.0) for k in range(4)], chunksize=1))
-            got = pool.map(join, [(k, 32, seed - 0.01) for k in range(32)], chunksize=1)
-        best, n = max((b for b, _ in got), key=lambda t: t[0]), sum(k for _, k in got)
+        n, best = 0, (-np.inf, -1, -1, "")
+        for level in (-8.0, -11.0, -14.0, -17.0, -20.0, -25.0, -30.0):   # only pairs that could beat the level; the first level with a hit is exact
+            with Pool(4) as pool:
+                got = pool.map(join, [(k, 48, level) for k in range(48)], chunksize=1)
+            n += sum(k for _, k in got)
+            best = max((b for b, _ in got), key=lambda t: t[0])
+            print(r, "level", level, "pairs measured", n, "hit" if best[1] >= 0 else "none", round(time.time() - t0), "s", flush=True)
+            if best[1] >= 0:
+                break
         s, i, j, why = best
         doc["best"][f"joint room {r}"] = {"slack_mm": round(float(s), 1), "binds": why, "pairs_measured": n, "layouts": [len(A), len(B)],
                                           "fe": {"alone_mm": A[i][0], "shaft": [A[i][1], 0, A[i][2]], "layout": list(A[i][3])},
