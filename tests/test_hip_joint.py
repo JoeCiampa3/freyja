@@ -107,6 +107,42 @@ def test_ball_radius_is_the_far_corner_of_the_housing():
     assert hj.pair_ball_radius(span_mm=40.0, width_mm=10.0, od_mm=42.0, wall_mm=4.0, end_mm=3.0) == pytest.approx(math.hypot(20 + 5 + 3, 21 + 4))
 
 
+def test_the_outer_pair_starts_where_the_inner_housing_ends():
+    # inner housing radius 42/2 + 6 = 27; the outer bearings' inner faces stand 1.5 clear of it; their centres are half a width further out
+    assert hj.nest_span_floor(od_mm=42.0, width_mm=17.0, inner_wall_mm=6.0, clear_mm=1.5) == pytest.approx(2.0 * (27.0 + 1.5 + 8.5))
+
+
+def test_the_arm_of_the_cross_fills_the_room_between_the_other_pairs_bearings():
+    # the other pair's inner faces are 60 - 17 = 43 apart, less 3 each side: 37 mm thick; 10 kN at 40 mm is 400 N m
+    thick, stress = hj.cross_arm(10000.0, span_mm=80.0, other_span_mm=60.0, d_mm=25.0, width_mm=17.0, hub_clear_mm=3.0, kt=1.7)
+    assert thick == pytest.approx(37.0)
+    assert stress == pytest.approx(1.7 * 400e3 / (math.pi * 37.0 ** 3 / 32.0), rel=1e-6)
+    assert hj.cross_arm(10000.0, 80.0, 45.0, 25.0, 17.0, 3.0, 1.7)[1] == math.inf   # 22 mm of room for a 25 mm pin
+
+
+def test_the_two_crossing_pairs_never_share_space_and_the_ball_holds_both(built):
+    import yaml
+    brgs = {b["id"]: b for b in yaml.safe_load((ROOT / hj.IN_BEARINGS).read_text(encoding="utf-8"))["bearings"]}
+    inp = yaml.safe_load((ROOT / hj.IN_JOINT).read_text(encoding="utf-8"))
+    clear, end = inp["housing"]["crossing_clear_mm"]["value"], inp["housing"]["end_cover_mm"]["value"]
+    tol = 1e-3  # mm: the product keeps 6 significant digits
+    seen = 0
+    for order in json.loads(built)["sizing"].values():
+        for rows in order.values():
+            for r in rows:
+                for alloy, c in r.get("crossing", {}).items():
+                    b = brgs[r["bearing"]]
+                    # the outer bearings' inner faces are outside the inner housing, so the eyes cannot meet
+                    assert c["outer_span_mm"] / 2 - b["B_mm"] / 2 >= b["D_mm"] / 2 + c["inner_wall_mm"] + clear - tol
+                    for span, wall in ((c["inner_span_mm"], c["inner_wall_mm"]), (c["outer_span_mm"], c["outer_wall_mm"])):
+                        assert c["ball_radius_mm"] >= hj.pair_ball_radius(span, b["B_mm"], b["D_mm"], wall, end) - tol
+                    assert c["inner_span_mm"] >= r["axes"][c["inner_axis"]]["span_mm"]
+                    assert r["ball_radius_mm"][alloy] == c["ball_radius_mm"]
+                    assert r["ball_radius_mm"][alloy] >= r["ball_radius_if_housings_could_overlap_mm"][alloy] - tol   # the first draft's number is a floor
+                    seen += 1
+    assert seen > 20
+
+
 def test_wheel_shapes():
     w = hj.wheel_shape(od_mm=100.5, width_mm=35.0, travel_deg=90.0)
     assert w["rim_corner_mm"] == pytest.approx(math.hypot(50.25, 17.5))
@@ -150,6 +186,17 @@ def test_the_sensitivity_table_moves_one_input_at_a_time_and_its_baseline_is_the
 
 def test_the_script_refuses_any_argument():
     assert hj.main(["--out", "x"]) == 2
+
+
+def test_each_figure_renders_twice_to_the_same_bytes(tmp_path):
+    import hip_joint_figures as figs
+    assert figs.main(["--out", "x"]) == 2
+    for name, make in figs.FIGURES.items():
+        make(ROOT, tmp_path / "a" / name)
+        make(ROOT, tmp_path / "b" / name)
+        a, b = (tmp_path / "a" / name).read_bytes(), (tmp_path / "b" / name).read_bytes()
+        assert a == b and a[:8] == b"\x89PNG\r\n\x1a\n", name
+        assert (ROOT / figs.OUT_DIR / name).is_file(), name
 
 
 def test_the_walking_numbers_match_the_december_run_and_the_two_runs_that_read_it():

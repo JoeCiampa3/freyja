@@ -290,7 +290,16 @@ def _load_summary(row) -> dict:
 
 
 def _pair_checks(row, b, span, inp) -> dict:
-    """Every check of one bearing of a pair at one span: name -> (load N, capacity N, load over capacity)."""
+    """Every check of one bearing of a pair at one span: name -> (load N, capacity N, load over capacity). Kept per row, bearing and span: a row
+    belongs to one set of inputs, and the nesting search asks for the same spans many times."""
+    kept = row.setdefault("_checks_kept", {})
+    key = (b["id"], float(span))
+    if key not in kept:
+        kept[key] = _pair_checks_fresh(row, b, span, inp)
+    return kept[key]
+
+
+def _pair_checks_fresh(row, b, span, inp) -> dict:
     rules, kind = inp["rules"], b["kind"]
     off = float(_v(inp["drive"]["wheel_offset_mm"]))
     how = _v(inp["drive"]["combine"])
@@ -354,52 +363,122 @@ def _walls(checks, names, b, inp) -> dict:
     return out
 
 
-def size(rows, first, b, names, inp) -> dict:
-    """One catalogue bearing on every axis under one rule set: the shortest passing span per axis, walls, and the ball that holds the two pairs
-    crossing at the joint centre (the axis that runs along the leg has its bearings outside the ball: above it or down the thigh)."""
+def nest_span_floor(od_mm, width_mm, inner_wall_mm, clear_mm) -> float:
+    """Where two axes cross, the outer axis's bearings must stand outside the inner axis's housings: their inner faces at least one
+    housing radius plus a clearance from the centre."""
+    return od_mm + width_mm + 2.0 * (inner_wall_mm + clear_mm)
+
+
+def cross_arm(load_n, span_mm, other_span_mm, d_mm, width_mm, hub_clear_mm, kt) -> tuple:
+    """One arm of the cross between the joint centre and its bearing: (the thickest it can be, mm, its bending stress at the centre, MPa).
+    The other axis's bearings stand either side of it, so it can fill the room between their inner faces less a clearance each side."""
+    thick = other_span_mm - width_mm - 2.0 * hub_clear_mm
+    if thick < d_mm:
+        return thick, math.inf  # no shoulder for its own bearing to sit against
+    return thick, pin_stress(load_n, thick, span_mm / 2.0, kt)
+
+
+def _axis_entry(row, b, names, inp, span_floor=0.0) -> dict:
+    """One axis's bearings (a pair, or one ring) under a rule set: the shortest passing span not under span_floor, the checks, walls and corner."""
     hs = inp["housing"]
     end = float(_v(hs["end_cover_mm"]))
-    axes = {}
-    for row in rows:
-        if b["kind"] == "crossed_roller":
-            chk = _ring_checks(row, b, inp)
-            ok = all(chk[n][0] <= chk[n][1] for n in names)
-            span = None
-        else:
-            s_min = b["d_mm"] + b["B_mm"] + 2.0 * float(_v(hs["hub_clear_mm"]))
-            if _v(inp["drive"]["wheel_between_bearings"]):  # the wheel sits between the two bearings, so they stand at least its width apart
-                s_min = max(s_min, float(_v(inp["drive"]["wheel_width_mm"])) + b["B_mm"] + 2.0 * float(_v(hs["hub_clear_mm"])))
-            spans = SPANS_MM[SPANS_MM >= s_min]
-            def passes(s):
-                c = _pair_checks(row, b, s, inp)
-                pin = _pin(c, names, b, inp)
-                return all(c[n][0] <= c[n][1] for n in names) and pin["stress_mpa"] <= pin["allowed_mpa"]
+    if b["kind"] == "crossed_roller":
+        chk = _ring_checks(row, b, inp)
+        ok = all(chk[n][0] <= chk[n][1] for n in names)
+        span = None
+    else:
+        s_min = max(span_floor, b["d_mm"] + b["B_mm"] + 2.0 * float(_v(hs["hub_clear_mm"])))
+        if _v(inp["drive"]["wheel_between_bearings"]):  # the wheel sits between the two bearings, so they stand at least its width apart
+            s_min = max(s_min, float(_v(inp["drive"]["wheel_width_mm"])) + b["B_mm"] + 2.0 * float(_v(hs["hub_clear_mm"])))
+        spans = SPANS_MM[SPANS_MM >= s_min]
 
-            span = first_passing(spans, passes)
-            ok = span is not None
-            chk = _pair_checks(row, b, span if ok else float(spans[-1]), inp)
-        use = {n: chk[n][0] / chk[n][1] for n in names}
-        if b["kind"] != "crossed_roller":
-            pin = _pin(chk, names, b, inp)
-            use["pin_bending"] = pin["stress_mpa"] / pin["allowed_mpa"]
-        gov = max(use, key=use.get)
-        entry = {"passes": bool(ok), "span_mm": span, "governing_check": gov, "load_over_capacity": use[gov], "checks": {n: {"load_n": chk[n][0], "capacity_n": chk[n][1]} for n in names}, "static_radial_load_n": _static_load(chk, names),
-                 "thrust_needs_its_own_bearing_n": (float(np.max(row["walk"]["axial"])) if b["kind"] == "needle" else 0.0)}
-        if ok:
-            walls = _walls(chk, names, b, inp)
-            entry["housing"] = {}
-            for alloy, w in walls.items():
-                if b["kind"] == "crossed_roller":  # layout guess: the ring sits beside the other axis's ring, its near face one housing radius off the centre
-                    radius = math.hypot(b["D_mm"] / 2.0 + w["wall_mm"] + b["B_mm"] + end, b["D_mm"] / 2.0 + w["wall_mm"])
-                else:
-                    radius = pair_ball_radius(span, b["B_mm"], b["D_mm"], w["wall_mm"], end)
-                entry["housing"][alloy] = dict(w, corner_radius_mm=radius)
-        axes[row["name"]] = entry
+        def passes(s):
+            c = _pair_checks(row, b, s, inp)
+            pin = _pin(c, names, b, inp)
+            return all(c[n][0] <= c[n][1] for n in names) and pin["stress_mpa"] <= pin["allowed_mpa"]
+
+        span = first_passing(spans, passes) if len(spans) else None  # no span left to try when the floor is past the longest
+        ok = span is not None
+        chk = _pair_checks(row, b, span if ok else float(SPANS_MM[-1]), inp)
+    use = {n: chk[n][0] / chk[n][1] for n in names}
+    if b["kind"] != "crossed_roller":
+        pin = _pin(chk, names, b, inp)
+        use["pin_bending"] = pin["stress_mpa"] / pin["allowed_mpa"]
+    gov = max(use, key=use.get)
+    entry = {"passes": bool(ok), "span_mm": span, "governing_check": gov, "load_over_capacity": use[gov], "checks": {n: {"load_n": chk[n][0], "capacity_n": chk[n][1]} for n in names},
+             "static_radial_load_n": _static_load(chk, names), "walk_p95_radial_load_n": chk["_fatigue_load_n"], "walk_max_radial_load_n": chk["_walk_max_radial_n"],
+             "thrust_needs_its_own_bearing_n": (float(np.max(row["walk"]["axial"])) if b["kind"] == "needle" else 0.0)}
+    if ok:
+        entry["housing"] = {}
+        for alloy, w in _walls(chk, names, b, inp).items():
+            if b["kind"] == "crossed_roller":  # layout guess: the ring sits beside the other axis's ring, its near face one housing radius off the centre
+                radius = math.hypot(b["D_mm"] / 2.0 + w["wall_mm"] + b["B_mm"] + end, b["D_mm"] / 2.0 + w["wall_mm"])
+            else:
+                radius = pair_ball_radius(span, b["B_mm"], b["D_mm"], w["wall_mm"], end)
+            entry["housing"][alloy] = dict(w, corner_radius_mm=radius)
+    return entry
+
+
+INNER_SPAN_STEP_MM = 2.0  # the inner pair is tried at its own shortest span and wider, in these steps
+INNER_SPAN_EXTRA_MM = 40.0
+
+
+def _crossing(rows, crossing, axes, b, names, inp) -> dict:
+    """Per alloy, the smallest ball over the ways to nest the two crossing pairs: one axis's pair inside, the other's pushed out until it clears
+    the inner housings. A wider inner pair carries less, so its walls thin and the outer pair can come in; both orders and inner spans up to
+    INNER_SPAN_EXTRA_MM past the shortest are tried. The ball is the farther corner of the two pairs."""
+    hs = inp["housing"]
+    clear = float(_v(hs["crossing_clear_mm"]))
+    by_name = {r["name"]: r for r in rows}
+    out = {}
+    for alloy in hs["alloys"]:
+        best = None
+        for inner, outer in (crossing, crossing[::-1]):
+            if not axes[inner]["passes"]:
+                continue
+            for extra in np.arange(0.0, INNER_SPAN_EXTRA_MM + 1e-9, INNER_SPAN_STEP_MM):
+                e_in = axes[inner] if extra == 0.0 else _axis_entry(by_name[inner], b, names, inp, span_floor=axes[inner]["span_mm"] + extra)
+                if not e_in["passes"]:
+                    break
+                w_in = e_in["housing"][alloy]
+                if best is not None and w_in["corner_radius_mm"] >= best["ball_radius_mm"]:
+                    continue  # this inner pair alone is already past the best ball
+                e_out = _axis_entry(by_name[outer], b, names, inp, span_floor=nest_span_floor(b["D_mm"], b["B_mm"], w_in["wall_mm"], clear))
+                if not e_out["passes"]:
+                    continue
+                w_out = e_out["housing"][alloy]
+                arms = [cross_arm(e["static_radial_load_n"], e["span_mm"], o["span_mm"], float(b["d_mm"]), float(b["B_mm"]), float(_v(hs["hub_clear_mm"])), float(hs["pin_steel"]["kt_shoulder"]))
+                        for e, o in ((e_in, e_out), (e_out, e_in))]
+                if max(a[1] for a in arms) > hs["pin_steel"]["yield_mpa"] / float(_v(inp["rules"]["static_factor_structure"])):
+                    continue  # the cross between the bearings is too thin
+                cand = {"inner_axis": inner, "outer_axis": outer, "inner_span_mm": e_in["span_mm"], "outer_span_mm": e_out["span_mm"], "inner_wall_mm": w_in["wall_mm"],
+                        "outer_wall_mm": w_out["wall_mm"], "inner_static_radial_load_n": e_in["static_radial_load_n"], "outer_static_radial_load_n": e_out["static_radial_load_n"],
+                        "thinnest_cross_arm_mm": min(a[0] for a in arms), "cross_arm_stress_mpa": max(a[1] for a in arms),
+                        "ball_radius_mm": max(w_in["corner_radius_mm"], w_out["corner_radius_mm"])}
+                if best is None or cand["ball_radius_mm"] < best["ball_radius_mm"]:
+                    best = cand
+        if best:
+            out[alloy] = best
+    return out
+
+
+def size(rows, first, b, names, inp) -> dict:
+    """One catalogue bearing on every axis under one rule set. `axes` sizes each axis alone, at its own shortest span. `crossing` then nests the two
+    pairs that cross at the joint centre so their housings clear each other, and gives the ball that holds both (the axis that runs along the leg
+    has its bearings outside the ball: above it or down the thigh). A cross-roller ring keeps the layout guess of `_axis_entry`."""
+    hs = inp["housing"]
+    axes = {row["name"]: _axis_entry(row, b, names, inp) for row in rows}
     crossing = [r["name"] for r in rows if not r["along_leg"]]
     out = {"bearing": b["id"], "kind": b["kind"], "axes": axes, "passes_on_the_two_crossing_axes": all(axes[n]["passes"] for n in crossing)}
-    if out["passes_on_the_two_crossing_axes"]:
+    if not out["passes_on_the_two_crossing_axes"]:
+        return out
+    if b["kind"] == "crossed_roller":
         out["ball_radius_mm"] = {alloy: max(axes[n]["housing"][alloy]["corner_radius_mm"] for n in crossing) for alloy in hs["alloys"]}
-        out["bypass_must_carry_above_kn"] = (1.0 if b["kind"] == "crossed_roller" else 2.0) * b["C0_n"] / 1000.0  # the pair with no moment on it
+    else:
+        out["crossing"] = _crossing(rows, crossing, axes, b, names, inp)
+        out["ball_radius_mm"] = {alloy: c["ball_radius_mm"] for alloy, c in out["crossing"].items()}
+        out["ball_radius_if_housings_could_overlap_mm"] = {alloy: max(axes[n]["housing"][alloy]["corner_radius_mm"] for n in crossing) for alloy in hs["alloys"]}
+    out["bypass_must_carry_above_kn"] = (1.0 if b["kind"] == "crossed_roller" else 2.0) * b["C0_n"] / 1000.0  # the pair with no moment on it
     return out
 
 
@@ -411,11 +490,13 @@ VARIANTS = (  # one input moved at a time: (name, path into the inputs, new valu
     ("stumble force 3 body weights, not 5", ("forces", "stumble_force_bw"), [3.0, 3.0]),
     ("loads at right angles, not all one way", ("drive", "combine"), "rss"),
     ("wheel hung 20 mm off the middle of its pair", ("drive", "wheel_offset_mm"), 20.0),
+    ("wheel hung outside its pair, 65 mm off the middle", ("drive", "wheel_offset_mm"), 65.0),
     ("slack rope held at 0.3 of the walking peak, not 0.1", ("drive", "slack_side_fraction"), 0.3),
     ("eye stress concentration 2.5, not 3", ("housing", "kt_eye"), 2.5),
     ("eye stress concentration 3.5, not 3", ("housing", "kt_eye"), 3.5),
     ("static factor 1 on the walking peak, not 2", ("rules", "s0_walk"), 1.0),
     ("end cover 5 mm, not 3", ("housing", "end_cover_mm"), 5.0),
+    ("gap where the housings cross 3 mm, not 1.5", ("housing", "crossing_clear_mm"), 3.0),
     ("bearings far enough apart to take the 35 mm wheel between them", ("drive", "wheel_between_bearings"), True),
 )
 SENSITIVITY_ORDER, SENSITIVITY_KIND = "turned", "needle"   # the order of record 0010 and the bearing kind that gives the smallest ball in every baseline case

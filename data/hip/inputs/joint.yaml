@@ -61,6 +61,7 @@ housing:
   end_cover_mm: {value: 3.0, unit: mm, source: "ESTIMATE, mine: retaining ring or clamp plate outboard of the bearing (decisions/0024 D3: axial position by shoulders and clamp rings)"}
   min_wall_mm: {value: 1.5, unit: mm, source: "decisions/0024 D7(c)"}
   hub_clear_mm: {value: 3.0, unit: mm, source: "ESTIMATE, mine: shoulder between a bearing's inner face and the crossing pin of the other axis"}
+  crossing_clear_mm: {value: 1.5, unit: mm, source: "ESTIMATE, mine: running gap between one axis's housing and the other axis's bearing ear, which turn against each other"}
   alloys:
     al6061_t6: {yield_mpa: 240.0, fatigue_mpa: 97.0, uts_mpa: 290.0, read: memory, source: "ESTIMATE, source needed: 6061-T6 minimum yield and tensile (35 and 42 ksi) and the commonly quoted 5e8-cycle rotating-beam strength; decisions/0019 says the stock entries are not yet in catalog/. 6061-T6 is the default alloy (decisions/0021 D(c), which names 240 MPa as assumed, source needed)"}
     al7075_t6: {yield_mpa: 462.0, fatigue_mpa: 159.0, uts_mpa: 524.0, read: memory, source: "ESTIMATE, source needed: 7075-T6 minimum yield and tensile (67 and 76 ksi) and the commonly quoted 5e8-cycle strength"}

@@ -91,45 +91,53 @@ def ball_figure(root: Path, out: Path):
         ax.barh(ys, vals, height=h, color=color, label=ALLOY_LABEL[alloy])
         for y, v in zip(ys, vals):
             ax.text(v + 0.6, y, f"{v:.0f} mm", va="center", fontsize=9, color=INK)
-    for x, text in ((d["ball_today_mm"]["harmonia"], "kept free today\n(53 mm, the wheel)"), (d["ball_today_mm"]["december_fit"], "December fit\n(45 mm, assumed)")):
+    for x, text, ha, dx in ((d["ball_today_mm"]["harmonia"], "kept free today\n(53 mm, the wheel)", "left", 0.8), (d["ball_today_mm"]["december_fit"], "December fit\n(45 mm, assumed)", "right", -0.8)):
         ax.axvline(x, color=INK2, linewidth=1, linestyle=(0, (4, 3)))
-        ax.text(x, -0.72, text, ha="center", va="bottom", fontsize=8.5, color=INK2)
+        ax.text(x + dx, -0.62, text, ha=ha, va="bottom", fontsize=8.5, color=INK2)
     ax.set_yticks(range(len(sets)))
     ax.set_yticklabels([RULE_LABEL[rs] for rs in sets], fontsize=9.5, color=INK)
     ax.set_ylim(len(sets) - 0.45, -1.15)
-    ax.set_xlim(0, 62)
+    ax.set_xlim(0, 76)
     ax.set_xlabel("Radius of the ball that holds the joint's own bearings and housings, mm", fontsize=9, color=INK2)
     _style(ax)
     ax.grid(axis="y", visible=False)
     ax.grid(axis="x", color=GRID, linewidth=0.8)
-    ax.legend(frameon=False, fontsize=9, loc="lower right")
+    ax.legend(frameon=False, fontsize=9, loc="upper left", ncol=2)
     fig.tight_layout()
     _save(fig, out)
 
 
-def _section(ax, b, axis_entry, alloy, end_mm, radius, title, refs):
-    """A to-scale section through the joint centre along one pin: the pin, its two bearings and housing eyes, the crossing pin end-on, and the ball."""
-    span, width, od, bore = axis_entry["span_mm"], b["B_mm"], b["D_mm"], b["d_mm"]
-    wall = axis_entry["housing"][alloy]["wall_mm"]
-    ax.add_patch(Rectangle((-(span / 2 + width / 2 + end_mm), -bore / 2), span + width + 2 * end_mm, bore, facecolor="#dedede", edgecolor=AXIS, linewidth=0.8))
-    ax.add_patch(Circle((0, 0), bore / 2 + 3, facecolor="#dedede", edgecolor=AXIS, linewidth=0.8))
-    ax.add_patch(Circle((0, 0), bore / 2, facecolor="white", edgecolor=AXIS, linewidth=0.8))
+def _pair(ax, span, b, wall, end_mm, along_x: bool):
+    """One pin with its two bearings and housing eyes, cut along the pin, lying along x or along y."""
+    width, od, bore = b["B_mm"], b["D_mm"], b["d_mm"]
+
+    def rect(x, y, w, h, **kw):
+        ax.add_patch(Rectangle((x, y), w, h, **kw) if along_x else Rectangle((y, x), h, w, **kw))
+
+    half = span / 2 + width / 2 + end_mm
+    rect(-half, -bore / 2, 2 * half, bore, facecolor="#dedede", edgecolor=AXIS, linewidth=0.8)
     for sign in (-1, 1):
         x0 = sign * span / 2 - width / 2
         for ysign in (-1, 1):
-            y_in, y_out = ysign * bore / 2, ysign * od / 2
-            ax.add_patch(Rectangle((x0, min(y_in, y_out)), width, abs(y_out - y_in), facecolor=BLUE, edgecolor="white", linewidth=1))
-            y_w = ysign * (od / 2 + wall)
-            ax.add_patch(Rectangle((x0, min(y_out, y_w)), width, abs(y_w - y_out), facecolor=ORANGE, edgecolor="white", linewidth=1))
+            y_in, y_out, y_w = ysign * bore / 2, ysign * od / 2, ysign * (od / 2 + wall)
+            rect(x0, min(y_in, y_out), width, abs(y_out - y_in), facecolor=BLUE, edgecolor="white", linewidth=1)
+            rect(x0, min(y_out, y_w), width, abs(y_w - y_out), facecolor=ORANGE, edgecolor="white", linewidth=1)
+
+
+def _section(ax, b, cross, end_mm, title, refs):
+    """A to-scale view through the joint centre, in the plane of the two crossing pins: the inner pair lies left to right, the outer pair, which
+    has to stand clear of the inner housings, runs top to bottom, and the ball holds both."""
+    _pair(ax, cross["outer_span_mm"], b, cross["outer_wall_mm"], end_mm, along_x=False)
+    _pair(ax, cross["inner_span_mm"], b, cross["inner_wall_mm"], end_mm, along_x=True)
+    radius = cross["ball_radius_mm"]
     ax.add_patch(Circle((0, 0), radius, fill=False, edgecolor=INK, linewidth=1.6))
     for r, style in refs:
         ax.add_patch(Circle((0, 0), r, fill=False, edgecolor=INK2, linewidth=1, linestyle=style))
-    ax.set_xlim(-60, 60)
-    ax.set_ylim(-60, 60)
+    ax.set_xlim(-66, 66)
+    ax.set_ylim(-66, 66)
     ax.set_aspect("equal")
     ax.axis("off")
-    ax.set_title(title, fontsize=10, color=INK)
-    ax.text(0, -radius - 2.5, f"{radius:.0f} mm", ha="center", va="top", fontsize=9, color=INK)
+    ax.set_title(f"{title[0]}: {radius:.0f} mm\n{title[1]}", fontsize=10, color=INK)
 
 
 def section_figure(root: Path, out: Path):
@@ -138,29 +146,27 @@ def section_figure(root: Path, out: Path):
     brgs = {b["id"]: b for b in yaml.safe_load((root / hj.IN_BEARINGS).read_text(encoding="utf-8"))["bearings"]}
     end = float(inp["housing"]["end_cover_mm"]["value"])
     refs = ((d["ball_today_mm"]["harmonia"], (0, (4, 3))),)
-    cases = (("walking_only", "al6061_t6", "Walking loads only\n17 mm pin, 6061"), ("rules_as_written", "al7075_t6", "Today's rules\n25 mm pin, 7075"),
-             ("rules_as_written", "al6061_t6", "Today's rules\n25 mm pin, 6061"))
-    fig, axes = plt.subplots(1, 4, figsize=(13, 3.9))
-    for ax, (rs, alloy, title) in zip(axes, cases):
+    cases = (("walking_only", "al6061_t6", "Walking loads only"), ("rules_as_written", "al7075_t6", "Today's rules"), ("rules_as_written", "al6061_t6", "Today's rules"))
+    fig, axes = plt.subplots(1, 4, figsize=(13, 4.3))
+    for ax, (rs, alloy, head) in zip(axes, cases):
         best = d["smallest_ball"]["turned"][rs][alloy]
         row = next(r for r in d["sizing"]["turned"][rs] if r["bearing"] == best["bearing"])
-        worst = max((n for n in row["axes"] if n != "rotation"), key=lambda n: row["axes"][n]["housing"][alloy]["corner_radius_mm"])
-        _section(ax, brgs[best["bearing"]], row["axes"][worst], alloy, end, best["radius_mm"], title, refs)
+        b = brgs[best["bearing"]]
+        _section(ax, b, row["crossing"][alloy], end, (head, f"{b['d_mm']:.0f} mm pins, {ALLOY_LABEL[alloy]}"), refs)
     ax = axes[3]
     w = d["wheels"]["flexion"]
     od, width = 2 * math.sqrt(w["rim_corner_mm"] ** 2 - (float(inp["drive"]["wheel_width_mm"]["value"]) / 2) ** 2), float(inp["drive"]["wheel_width_mm"]["value"])
     ax.add_patch(Rectangle((-width / 2, -od / 2), width, od, facecolor=AQUA, edgecolor="white", linewidth=1))
     ax.add_patch(Circle((0, 0), d["ball_today_mm"]["harmonia"], fill=False, edgecolor=INK2, linewidth=1, linestyle=(0, (4, 3))))
-    ax.set_xlim(-60, 60)
-    ax.set_ylim(-60, 60)
+    ax.set_xlim(-66, 66)
+    ax.set_ylim(-66, 66)
     ax.set_aspect("equal")
     ax.axis("off")
-    ax.set_title("The forward-back wheel, edge on\n100 mm across, 35 mm thick", fontsize=10, color=INK)
-    ax.text(0, -od / 2 - 6.5, f"wheel {w['disc_cm3']:.0f} cm3, ball {w['ball_cm3']:.0f} cm3", ha="center", va="top", fontsize=9, color=INK)
+    ax.set_title(f"The forward-back wheel, edge on\na {w['disc_cm3']:.0f} cm3 disc in a {w['ball_cm3']:.0f} cm3 ball", fontsize=10, color=INK)
     handles = [Rectangle((0, 0), 1, 1, facecolor=BLUE), Rectangle((0, 0), 1, 1, facecolor=ORANGE), Rectangle((0, 0), 1, 1, facecolor="#dedede"), Rectangle((0, 0), 1, 1, facecolor=AQUA),
                plt.Line2D([], [], color=INK, linewidth=1.6), plt.Line2D([], [], color=INK2, linewidth=1, linestyle=(0, (4, 3)))]
-    fig.legend(handles, ["bearing", "housing wall", "pin and cross", "cable wheel", "ball the joint needs", "ball kept free today (53 mm)"], loc="lower center", ncol=6, frameon=False, fontsize=9)
-    fig.tight_layout(rect=(0, 0.07, 1, 1))
+    fig.legend(handles, ["bearing", "housing wall", "pins", "cable wheel", "ball the joint needs", "ball kept free today (53 mm)"], loc="lower center", ncol=6, frameon=False, fontsize=9)
+    fig.tight_layout(rect=(0, 0.07, 1, 0.98))
     _save(fig, out)
 
 
