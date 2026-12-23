@@ -367,6 +367,7 @@ class Stepper:
         self.swing = None              # the side stepping, in unload and swing
         self.traj = None
         self.T_swing = float(p.get("step_swing_s", 0.0))   # the current swing's planned duration (swing_duration)
+        self.late = 0.0                # M4: how late the walk's landings have come, s (_learn_late)
         self.t_phase = 0.0             # when the current phase began (a swing: its clock, held while the toe's tip holds)
         self.t_lift = 0.0              # the current swing's lift-off
         self.t_unload = -math.inf      # the current (or last) unload's start
@@ -647,7 +648,7 @@ class Stepper:
         p = self.p
         end = np.array([target_xy[0], target_xy[1], float(floor_z) - float(p["step_touchdown_depth_m"])])
         self.T_swing = self._swing_time(np.linalg.norm(end[:2] - np.asarray(start, dtype=float)[:2]))
-        self.traj = SwingTrajectory(np.asarray(start, dtype=float), end, duration_s=self.T_swing,
+        self.traj = SwingTrajectory(np.asarray(start, dtype=float), end, duration_s=self._traj_time(),
                                     clearance_m=float(p["step_clearance_m"]), horizontal_share=self._horizontal_share(),
                                     horizontal_start_share=self._horizontal_start_share(),
                                     lift_acc_mps2=float(p["step_lift_acc_mps2"]), touchdown_speed_mps=float(p["step_touchdown_speed_mps"]))
@@ -669,7 +670,7 @@ class Stepper:
             # swing (never below a catch step's), not added to the step (measured with the whole swing after the hold: touchdowns
             # 0.48 to 0.61 s after lift-off against the plan's 0.503, cadence 71 /min against 79, seed 0)
             self.T_swing = max(self.T_swing - (float(t) - self.t_lift), float(p["step_swing_s"]))
-        self.traj = SwingTrajectory(np.asarray(start, dtype=float), end, duration_s=self.T_swing,
+        self.traj = SwingTrajectory(np.asarray(start, dtype=float), end, duration_s=self._traj_time(),
                                     clearance_m=float(p["step_clearance_m"]), horizontal_share=self._horizontal_share(),
                                     horizontal_start_share=self._horizontal_start_share(),
                                     lift_acc_mps2=float(p["step_lift_acc_mps2"]), touchdown_speed_mps=float(p["step_touchdown_speed_mps"]))
@@ -691,7 +692,21 @@ class Stepper:
         T = swing_duration(distance_m, self.p)
         return max(T, float(self.planner.swing_s())) if self.walking() else T
 
+    def _traj_time(self) -> float:
+        """The foot path's duration: the swing's, less how late the walk's last landings came (_learn_late)."""
+        return self.T_swing - (self.late if self.walking() else 0.0)
+
+    def _learn_late(self, t):
+        """M4: at a walking step's touchdown, walk_late_gain of its lateness against the planned swing is taken off the next foot
+        paths (held to -0.06 .. 0.08 s). The foot trails its path down and met the floor 20 to 50 ms late at 0.9 m/s and faster,
+        and the capture point runs from the stance foot by a seventh in 40 ms."""
+        g = float(self.p.get("walk_late_gain", 0.0))
+        if g > 0.0:
+            self.late = min(max(self.late + g * (float(t) - self.t_phase - self.T_swing), -0.06), 0.08)
+
     def touchdown(self, t):
+        if self.walking():
+            self._learn_late(t)
         self.events.append((float(t), "touchdown", self.swing))
         self.landed, self.t_touchdown = self.swing, float(t)
         if self.walking():
@@ -851,8 +866,13 @@ class Stepper:
             return
         tau = t - self.t_phase
         T = self.T_swing
-        # the touchdown rule counts from the lift-off (pass 7: the swing's clock t_phase is held while the toe's tip still holds)
-        if t - self.t_lift >= float(p["step_touchdown_after"]) * T and fz[self.swing] > float(p["step_touchdown_n"]):
+        # the touchdown rule counts from the lift-off (pass 7: the swing's clock t_phase is held while the toe's tip still holds);
+        # M4: with walk_touchdown_from_swing a walking step's from the swing proper: at 1.4 m/s its share of the short swing was
+        # over 20 ms after the tip had left, and a toe brushing the floor there ended the step 233 ms early (seed 0)
+        since = self.t_phase if self.walking() and p.get("walk_touchdown_from_swing", False) else self.t_lift
+        if t - since >= float(p["step_touchdown_after"]) * T and fz[self.swing] > float(p["step_touchdown_n"]):
+            if self.walking():
+                self.planner.learn(t, xi, self.swing)
             self.touchdown(t)
             return
         if tau < float(p["step_retarget_until"]) * T:

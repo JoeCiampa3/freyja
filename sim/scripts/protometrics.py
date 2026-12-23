@@ -29,6 +29,7 @@ The trace (the harness fills it, one row per simulation step, n rows; SI units, 
         cop_sole     (n, 2)  centre of pressure in the sole frame (x forward, y to the robot's left); nan when fz is 0
         sole_rect    (4,)    the foot box's sole in that frame: x_min, x_max, y_min, y_max
         corner_z     (n, 4)  height of the sole rectangle's four corners above the floor
+        low_z        (n,)    height of the lowest point of the foot and toe boxes above the floor
         centre_xy    (n, 2)  the sole rectangle's centre, horizontal, world
         slip_vel_xy  (n, 2)  horizontal velocity of the foot's material point under the centre of pressure; 0 when fz is 0
         yaw          (n,)    heading of the foot's long axis, unwrapped
@@ -42,6 +43,9 @@ Definitions chosen here where the gates file leaves room (each is in memo 129):
     memo 129b; it was 1 N until then). A contact episode is a maximal run of such steps, where two runs separated by less
     than CONTACT_MERGE_S during which the force never fell below CONTACT_RELEASE_N are one episode (memo 129d);
     one cut by the start or the end of the run has no measurable length and is not judged as a scuff.
+  - A foot has left the floor only once it has been off it for CONTACT_BLINK_S (2 ms, one controller step) or has risen more than
+    CONTACT_BLINK_LIFT_M: a shorter and lower gap does not end a contact, and is not flight (Joe's decision of 2026-12-23, memo
+    129j). The findings' detail says what was ignored and what the count is without this rule. A trace without low_z has no such gap.
   - Slip and yaw slip are accumulated over the steps of a contact episode on which the foot carries more than
     walking_rules.loaded_min_bw ("while planted", brief section 3): the slip is the largest distance the integrated
     slip velocity gets from where it started, the yaw slip the largest change of heading from the first loaded step.
@@ -60,6 +64,9 @@ CONTACT_RELEASE_N = 1.0  # N. A foot has let go of the floor once its force fall
 CONTACT_MERGE_S = 0.02   # s. Two contacts of a foot closer together than this, with the force never below CONTACT_RELEASE_N between
                          # them, are one contact: the floor contact's time constant (MuJoCo's default solref, which the model
                          # uses). Memo 129d: the floor force ripples across the contact line for 0.25 to 2.5 ms at lift and landing.
+CONTACT_BLINK_S = 0.002  # s. A foot off the floor for less than this has not left it: one step of the 500 Hz controller (memo 129j, Joe's
+                         # decision of 2026-12-23). The simulator loses a pressed toe's contact for one of its own steps (0.25 ms).
+CONTACT_BLINK_LIFT_M = 0.0001   # m. ... unless its lowest point rose more than this: what a foot leaving at 0.05 m/s reaches in 2 ms.
 STANDING_SETTLE_S = 0.5  # s. gates.yaml standing_rules.cop_margin_mm: "after the first 0.5 s".
 PRE_PUSH_S = 1.0         # s. "The position before the push" is the mean over this long before the push begins.
 SIDES = ("right", "left")
@@ -98,9 +105,21 @@ def contact_n(trace) -> float:
     return CONTACT_BW * float(trace["weight_n"])
 
 
-def contact_episodes(fz, threshold_n, release_n=None, merge_steps=0) -> list:
+def _blink_steps(trace) -> int:
+    """The number of steps from which a gap counts: a gap of fewer is shorter than CONTACT_BLINK_S."""
+    return int(math.ceil(CONTACT_BLINK_S / _dt(trace) - 1e-9))
+
+
+def _risen(trace, side):
+    """(n,) bool: the foot's lowest point is higher than CONTACT_BLINK_LIFT_M; None when the trace does not know it."""
+    low = trace["feet"][side].get("low_z")
+    return None if low is None else np.asarray(low) > CONTACT_BLINK_LIFT_M
+
+
+def contact_episodes(fz, threshold_n, release_n=None, merge_steps=0, risen=None, blink_steps=0) -> list:
     """[(first step, one past the last step, cut by the start, cut by the end)] of the runs with fz above the threshold.
-    With release_n, two runs separated by fewer than merge_steps steps on which fz never fell below release_n are one run."""
+    With release_n, two runs separated by fewer than merge_steps steps on which fz never fell below release_n are one run; with
+    risen (n,), so are two runs separated by fewer than blink_steps steps on none of which the foot had risen."""
     fz = np.asarray(fz)
     on = fz > threshold_n
     n = len(on)
@@ -113,18 +132,22 @@ def contact_episodes(fz, threshold_n, release_n=None, merge_steps=0) -> list:
         ends.append(n)
     runs = []
     for a, b in zip(starts, ends):
-        if release_n is not None and runs and a - runs[-1][1] < merge_steps and float(fz[runs[-1][1]:a].min()) >= release_n:
+        gap = slice(runs[-1][1], a) if runs else None
+        if gap is not None and ((release_n is not None and a - gap.start < merge_steps and float(fz[gap].min()) >= release_n)
+                                or (risen is not None and a - gap.start < blink_steps and not risen[gap].any())):
             runs[-1][1] = b
         else:
             runs.append([a, b])
     return [(a, b, a == 0, b == n) for a, b in runs]
 
 
-def foot_contacts(trace, side) -> list:
+def foot_contacts(trace, side, blinks=True) -> list:
     """The contact episodes of one foot as every rule reads them: above the contact line, brief dips that never let go of the
-    floor merged (CONTACT_RELEASE_N, CONTACT_MERGE_S)."""
+    floor merged (CONTACT_RELEASE_N, CONTACT_MERGE_S), and gaps too short and too low to have left it (CONTACT_BLINK_S,
+    CONTACT_BLINK_LIFT_M; blinks False counts those as the strict rule did before memo 129j)."""
     steps = int(math.ceil(CONTACT_MERGE_S / _dt(trace) - 1e-9))
-    return contact_episodes(trace["feet"][side]["fz"], contact_n(trace), CONTACT_RELEASE_N, steps)
+    return contact_episodes(trace["feet"][side]["fz"], contact_n(trace), CONTACT_RELEASE_N, steps,
+                            _risen(trace, side) if blinks else None, _blink_steps(trace))
 
 
 # ------------------------------------------------------------------------------ rules of every gate
@@ -309,25 +332,42 @@ def loaded_foot_roll(trace, roll_deg, loaded_min_bw) -> dict:
     return finding("loaded_foot_roll", worst <= roll_deg, worst, roll_deg, "deg", at, where)
 
 
+def _count(n, thing) -> str:
+    return f"{n} {thing}" + ("" if n == 1 else "s")
+
+
 def scuff(trace, min_episode_s) -> dict:
     """No foot contact shorter than the limit. value: the shortest contact episode that both begins and ends inside the run."""
     dt = _dt(trace)
-    worst, at, where = math.inf, None, ""
+    worst, at, where, ignored, strict = math.inf, None, "", 0, 0
     for side in SIDES:
-        for a, b, cut_start, cut_end in foot_contacts(trace, side):
+        contacts, raw = foot_contacts(trace, side), foot_contacts(trace, side, blinks=False)
+        ignored += len(raw) - len(contacts)
+        strict += sum((b - a) * dt < min_episode_s - 1e-12 for a, b, cut_start, cut_end in raw if not (cut_start or cut_end))
+        for a, b, cut_start, cut_end in contacts:
             if not (cut_start or cut_end) and (b - a) * dt < worst:
                 worst, at, where = (b - a) * dt, trace["t"][a], side
+    if ignored:
+        where += (f"; {_count(ignored, 'gap')} under {CONTACT_BLINK_S * 1000:g} ms ignored, "
+                  f"without that {_count(strict, 'contact')} under {min_episode_s:g} s")
     if at is None:
-        return finding("scuff", True, None, min_episode_s, "s", detail="no complete contact episode")
+        return finding("scuff", True, None, min_episode_s, "s", detail="no complete contact episode" + where)
     return finding("scuff", worst >= min_episode_s - 1e-12, worst, min_episode_s, "s", at, where)
 
 
 def flight(trace, loaded_min_bw) -> dict:
-    """At least one foot loaded at every step. value: the number of steps with neither foot loaded."""
+    """At least one foot loaded at every step. value: the number of steps with neither foot loaded, without the gaps shorter than
+    CONTACT_BLINK_S during which one of the feet never rose more than CONTACT_BLINK_LIFT_M."""
     w = loaded_min_bw * trace["weight_n"]
     none = (trace["feet"]["right"]["fz"] <= w) & (trace["feet"]["left"]["fz"] <= w)
+    risen, gaps, steps = [_risen(trace, s) for s in SIDES], 0, 0
+    for a, b, _, _ in contact_episodes(none, 0.5):
+        if b - a < _blink_steps(trace) and any(up is not None and not up[a:b].any() for up in risen):
+            none[a:b] = False
+            gaps, steps = gaps + 1, steps + b - a
     n = int(none.sum())
-    return finding("flight", n == 0, n, 0, "steps", trace["t"][int(np.argmax(none))] if n else None)
+    detail = f"{_count(steps, 'step')} in {_count(gaps, 'gap')} under {CONTACT_BLINK_S * 1000:g} ms ignored" if gaps else ""
+    return finding("flight", n == 0, n, 0, "steps", trace["t"][int(np.argmax(none))] if n else None, detail)
 
 
 # ------------------------------------------------------------------------------ standing gates (M1, M2)

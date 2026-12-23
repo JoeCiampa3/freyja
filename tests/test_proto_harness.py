@@ -386,10 +386,12 @@ def test_every_trace_key_of_the_metrics_docstring_is_filled_with_its_shape():
     assert set(tr["joint_range"]) <= set(tr["joints"]) and "toe_right" in tr["joints"] and "tj_fe" not in tr["joints"]
     for s in proto.SIDES:
         f = tr["feet"][s]
-        for k, sh in {"fz": (n,), "cop_sole": (n, 2), "corner_z": (n, 4), "centre_xy": (n, 2), "slip_vel_xy": (n, 2), "yaw": (n,), "roll": (n,)}.items():
+        for k, sh in {"fz": (n,), "cop_sole": (n, 2), "corner_z": (n, 4), "low_z": (n,), "centre_xy": (n, 2), "slip_vel_xy": (n, 2), "yaw": (n,), "roll": (n,)}.items():
             assert np.shape(f[k]) == sh, (s, k)
         assert np.shape(f["sole_rect"]) == (4,)
         loaded = f["fz"] > 0
+        assert np.all(f["low_z"] <= f["corner_z"].min(axis=1) + 1e-12) and np.abs(f["low_z"]).max() < 0.003     # foot and toe boxes
+        assert np.all(f["low_z"][loaded] <= 0.0)                      # a foot that carries load is in the floor
         assert np.all(loaded[steps(0.02):]) and np.all(np.isfinite(f["cop_sole"][loaded])) and np.all(np.isnan(f["cop_sole"][~loaded]))
     assert tr["feet"]["right"]["centre_xy"][0, 1] < 0 < tr["feet"]["left"]["centre_xy"][0, 1]       # right foot on the right (-y)
     assert all(f["ok"] for f in pm.apply_rules(tr, GATES, ["fall", "leg_self_contact"]))

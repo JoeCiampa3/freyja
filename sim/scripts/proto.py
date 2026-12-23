@@ -452,11 +452,12 @@ class Recorder:
         self.tr = {"t": z(), "pelvis_z": z(), "trunk_cos_tilt": z(), "other_floor": np.zeros(n, bool), "com_xy": z(2), "com_vel_xy": z(2),
                    "pelvis_xy": z(2), "pelvis_yaw": z(), "trunk_pitch": z(), "leg_leg": np.zeros(n, bool), "arm_body": np.zeros(n, bool),
                    "q": z(nj), "qd": z(nj), "tau": z(nj), "command": z(3), "shove_n": z(3)}
-        self.feet = {s: {"fz": z(), "cop_sole": np.full((n, 2), np.nan), "corner_z": z(4), "centre_xy": z(2), "slip_vel_xy": z(2),
+        self.feet = {s: {"fz": z(), "cop_sole": np.full((n, 2), np.nan), "corner_z": z(4), "low_z": z(), "centre_xy": z(2), "slip_vel_xy": z(2),
                          "yaw": z(), "roll": z(), "force": z(3)} for s in SIDES}
         self.pelvis_z0 = float(data.xpos[self.pelvis][2])
         hx = {s: model.geom_size[self.sole[s]] for s in SIDES}
         self.corners = {s: np.array([[-h[0], -h[1], -h[2]], [h[0], -h[1], -h[2]], [h[0], h[1], -h[2]], [-h[0], h[1], -h[2]]]) for s, h in hx.items()}
+        self.boxes = {s: [int(b) for b in np.flatnonzero(self.foot_code == i + 1)] for i, s in enumerate(SIDES)}   # foot and toe
         self.f6 = np.zeros(6)
         self.last_force = {s: np.zeros(3) for s in SIDES}
         self.fall_cfg = None
@@ -484,6 +485,7 @@ class Recorder:
             R = data.geom_xmat[g].reshape(3, 3)
             f = self.feet[s]
             f["corner_z"][k] = data.geom_xpos[g][2] + self.corners[s] @ R[2]
+            f["low_z"][k] = min(data.geom_xpos[b][2] - np.abs(data.geom_xmat[b][6:9]) @ self.model.geom_size[b] for b in self.boxes[s])
             f["centre_xy"][k] = (data.geom_xpos[g] + R[:, 2] * self.corners[s][0, 2])[:2]
             f["yaw"][k] = math.atan2(R[1, 0], R[0, 0])
             f["roll"][k] = math.asin(max(-1.0, min(1.0, R[2, 1])))
