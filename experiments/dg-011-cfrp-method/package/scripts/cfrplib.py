@@ -202,6 +202,45 @@ def point_stress_ratio(d, w, d0, kt_inf):
     return infinite / finite_width_factor(d, w)
 
 
+def hole_fibre_strain(d, w, x, nu, directions=(0.0, 45.0, -45.0, 90.0), steps=181):
+    """Largest tensile strain along any of the fibre `directions`, x in from the edge of a hole, over the far-field strain.
+
+    Isotropic in-plane field round a hole in a wide plate under tension along 0 deg (Kirsch), so it holds for a quasi-isotropic
+    laminate only. Searched round the whole hole. Finite width by the same isotropic factor the stress rules use.
+    Returns (ratio, angle round the hole in deg from the load direction, fibre direction in deg).
+    """
+    a = ((d / 2.0) / (d / 2.0 + x)) ** 2
+    best = (0.0, 0.0, 0.0)
+    for i in range(steps):
+        th = math.pi * i / (steps - 1)
+        c2, s2 = math.cos(2 * th), math.sin(2 * th)
+        s_rr = 0.5 * (1 - a) + 0.5 * (1 - 4 * a + 3 * a * a) * c2
+        s_tt = 0.5 * (1 + a) - 0.5 * (1 + 3 * a * a) * c2
+        t_rt = -0.5 * (1 + 2 * a - 3 * a * a) * s2
+        e_rr, e_tt, g_rt = s_rr - nu * s_tt, s_tt - nu * s_rr, 2 * (1 + nu) * t_rt      # times the far-field strain
+        for phi in directions:
+            b = math.radians(phi) - th
+            e = e_rr * math.cos(b) ** 2 + e_tt * math.sin(b) ** 2 + g_rt * math.sin(b) * math.cos(b)
+            if e > best[0]:
+                best = (e, math.degrees(th), phi)
+    return best[0] * finite_width_factor(d, w), best[1], best[2]
+
+
+def fit_d0_strain(d, w, nu, ratio):
+    """d0 at which the strain read (hole_fibre_strain) reproduces a measured notched/unnotched strength ratio."""
+    lo, hi = 1e-4, 200.0
+    f = lambda x: 1.0 / hole_fibre_strain(d, w, x, nu)[0]
+    if not (f(lo) < ratio < f(hi)):
+        return None
+    for _ in range(80):
+        mid = 0.5 * (lo + hi)
+        if f(mid) < ratio:
+            lo = mid
+        else:
+            hi = mid
+    return 0.5 * (lo + hi)
+
+
 def fit_d0(d, w, kt_inf, ratio):
     """d0 that reproduces a measured notched/unnotched strength ratio (bisection; ratio rises with d0)."""
     lo, hi = 1e-4, 200.0

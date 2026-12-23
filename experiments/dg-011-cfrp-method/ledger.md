@@ -32,6 +32,11 @@ Daedalus's attempt log. Athena never reads it.
    coupon value is unsafe for bigger holes (0.75). The stand-off read with d0 from the laminate's own two coupons follows the
    bigger holes within -0.1 / +3 %. Coverage sweep added; nothing turns unsafe, the transfer rule gets wasteful at 99 %.
    G2 scored (2.5 to 4.5, fails the "twice" bar). All percentages now computed by claims_numbers.py.
+10. Round 2 (Athena): 13 upheld, 6 weakened, 1 refuted (the draft text). My mistakes: I rewrote the hole check as a strain read
+    and scored the textbook stress form (5 % unsafe on its own coupon as worded); I applied a wet-Tg margin to dry onsets and
+    used 2 of 4 hardener entries; the plan did not measure the compression modulus my scores used; I miscounted 6 for 5.
+11. Round 3 work: strain read implemented and scored (d0 0.56 mm; 1.00 to 1.03 on the larger holes), one-modulus rescoring
+    (own coupons 1.09 to 1.49 over the coverages; transfer max 2.91), temperature rule restated as an upper bound.
 
 ## Cost
 Helpers 331k tokens. Own fetches 6.

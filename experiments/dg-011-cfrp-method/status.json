@@ -15,7 +15,7 @@
    "idea": "Laminate theory with Tsai-Wu on every ply from ply coupons.",
    "state": "disproven",
    "why": "Safe only on design values and then 2.21 times too conservative at the median, 3.76 at worst (C3).",
-   "athena": "weakened",
+   "athena": "upheld",
    "links": [
     "experiments/dg-011-cfrp-method/package/claims.md"
    ]
@@ -26,7 +26,7 @@
    "idea": "Fibre-direction strain against the one-direction strip's failure strain.",
    "state": "disproven",
    "why": "Unsafe in 5 of 6 cases that have a one-direction strip value, predicting up to 30 % too much on average values (C4).",
-   "athena": "weakened",
+   "athena": "upheld",
    "links": [
     "experiments/dg-011-cfrp-method/package/claims.md"
    ]
@@ -36,8 +36,8 @@
    "title": "L3: Tested laminate strain",
    "idea": "The laminate's own coupons give the failure strains; the check is strain along each fibre direction.",
    "state": "promising",
-   "why": "Own coupons: 1.09 to 1.32 on design values at 90 % coverage, up to 1.62 at 99 % (not an unseen-case test). The hardest laminate standing in for softer ones: safe in 16 of 16, within 2.0 in 15 at 90 % and 12 to 14 at 99 % (C5, C7, C18).",
-   "athena": "upheld",
+   "why": "Own coupons, tension modulus for every check: 1.09 to 1.21 on design values at 90 % coverage, up to 1.49 at 99 % (not an unseen-case test). The hardest laminate standing in for softer ones: safe in 16 of 16, within 2.0 in 15 at 90 % and 14 at 99 % (C5, C7, C18).",
+   "athena": "weakened",
    "links": [
     "experiments/dg-011-cfrp-method/package/claims.md"
    ]
@@ -47,8 +47,8 @@
    "title": "L4: Hole rules",
    "idea": "Full peak stress, a fitted distance from the edge, or the open-hole coupon value.",
    "state": "promising",
-   "why": "Round 1 broke the first hole check. Now two reads: section strain against the open-hole value up to the coupon's hole, a fixed distance in from the edge against the plain value above it. On a published hole-size series: 1.00 to 1.10 on average values, 1.16 to 1.59 on design values (C17).",
-   "athena": "refuted",
+   "why": "Rounds 1 and 2 broke the hole check's wording twice. Now two reads, scored as worded: section strain against the open-hole value up to the coupon's hole, fibre strain a fixed distance in from the edge against the plain value above it. On a published hole-size series: 1.00 to 1.10 on average values, 1.17 to 1.59 on design values (C17).",
+   "athena": "weakened",
    "links": [
     "experiments/dg-011-cfrp-method/package/claims.md"
    ]
@@ -70,7 +70,7 @@
    "idea": "Two straight lines on a log axis, by whether the cycle goes into compression.",
    "state": "promising",
    "why": "Keeps the 8 failure or unclear points safe (1.05 to 1.27) but is fitted to them; nothing independent failed and no point lies past 1e6 cycles (C11).",
-   "athena": "weakened",
+   "athena": "upheld",
    "links": [
     "experiments/dg-011-cfrp-method/package/claims.md"
    ]
@@ -81,7 +81,7 @@
    "idea": "A single cap with no S-N arithmetic.",
    "state": "disproven",
    "why": "Safe, but 2.5 to 4.5 times too conservative at all 8 failure points (C20).",
-   "athena": null,
+   "athena": "upheld",
    "links": [
     "experiments/dg-011-cfrp-method/package/claims.md"
    ]
@@ -89,7 +89,7 @@
  ],
  "findings": [],
  "questions": [],
- "rounds": 1,
+ "rounds": 2,
  "clock": {
   "p1-explore": {
    "minutes": 30,
@@ -100,8 +100,8 @@
    "turns": 20
   },
   "p3-review": {
-   "minutes": 75,
-   "turns": 40
+   "minutes": 110,
+   "turns": 60
   }
  },
  "updated_commit": "8d0089b98fcf"

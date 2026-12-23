@@ -21,18 +21,21 @@ def stats(rs):
     return {"n": n, "min": rs[0], "median": med, "max": rs[-1], "below_1": sum(1 for r in rs if r < 1.0), "above_2": sum(1 for r in rs if r > 2.0)}
 
 
-def one(coverage, n_override):
+def one(coverage, n_override, one_modulus=False):
     saved = [(mod.D.get("coverage"), mod.D.get("n_override")) for mod in (score_laminates, score_forged)]
     try:
         for mod in (score_laminates, score_forged):
             mod.D["coverage"] = coverage
             if n_override:
                 mod.D["n_override"] = n_override
+            if one_modulus:
+                mod.D["one_modulus"] = True
         lam, forged = score_laminates.compute(), score_forged.compute()
     finally:
         for mod, (cov, n) in zip((score_laminates, score_forged), saved):
             mod.D["coverage"] = cov
             mod.D.pop("n_override", None)
+            mod.D.pop("one_modulus", None)
             if n:
                 mod.D["n_override"] = n
     un = [r for r in lam["cases"] if r["test"].startswith("UN")]
@@ -45,7 +48,15 @@ def one(coverage, n_override):
     out = {
         "own coupons, 24": stats(own),
         "hardest laminate stands in, 16": stats(col(un, "L3 tested strain, ref hard") + col(oh, "N-c open-hole strain, ref hard")),
+        "quasi-isotropic values used for the hard laminate, 8": stats(
+            [r["r"]["L3 tested strain, ref qi|design"] for r in un if r["layup"] == "hard"] +
+            [r["r"]["N-c open-hole strain, ref qi|design"] for r in oh if r["layup"] == "hard"]),
         "first ply tsai-wu, unnotched, 12": stats(col(un, "L1 tsai-wu first ply")),
+        "first ply max-stress, unnotched, 12": stats(col(un, "L1 max-stress first ply")),
+        "fibre strain cross-ply-backed value, unnotched, 12": stats(col(un, "L2 fibre strain, cross-ply coupon")),
+        "hole, point stress, distance carried from the quasi-isotropic laminate, 8": stats(col(oh, "N-b point stress, ref own, d0 from qi")),
+        "forged, plain coupon net section, compression holes, 6": stats(
+            [r["r"]["F1 net section|design"] for r in forged["cases"] if r["hole_mm"] and r["test"][-1] == "C"]),
         "fibre strain 0 deg coupon, unnotched, 12": stats(col(un, "L2 fibre strain, 0 deg coupon")),
         "hole, full peak stress, own unnotched value, 12": stats(col(oh, "N-a full Kt, ref own")),
         "forged, plain and notched coupon, 21": stats([r["r"]["F1n net section, notched coupon|design"] for r in forged["cases"]
@@ -62,7 +73,13 @@ def main():
     out = {"plan_n": plan_n, "scores": {}}
     for cov in CASES["design"]["coverages"]:
         out["scores"][f"{cov:.2f}"] = {"published counts": one(cov, None), f"plan count ({plan_n})": one(cov, plan_n)}
+        # the draft's rule as a coupon plan can feed it: the tension modulus for every check, compression included
+        full = one(cov, None, one_modulus=True)
+        out.setdefault("tension_modulus_for_every_check", {})[f"{cov:.2f}"] = {
+            k: full[k] for k in ("own coupons, 24", "hardest laminate stands in, 16")}
     c.write_result("coverage.json", out)
+    for cov, rows in out["tension_modulus_for_every_check"].items():
+        print(f"== tension modulus everywhere, coverage {cov}:", {k: (round(v["min"], 2), round(v["max"], 2), v["below_1"], v["above_2"]) for k, v in rows.items()})
     for cov, modes in out["scores"].items():
         for mode, rows in modes.items():
             print(f"== coverage {cov}, {mode}")

@@ -101,6 +101,8 @@ hole_size:
   unnotched: wisnom-2010-scaling.UNT.un
   coupon: wisnom-2010-scaling.OHT.d6
   others: [wisnom-2010-scaling.OHT.d3, wisnom-2010-scaling.OHT.d13, wisnom-2010-scaling.OHT.d25, xu-2014-large-notch.OHT.d51]
+  material: im7-8552              # its ply constants give the laminate's Poisson ratio for the strain read
+  layup: qi
   kt_inf: 3.0                     # quasi-isotropic laminate: the in-plane theory gives exactly 3 (tests/test_cfrp_method.py)
   read_offsets_mm: [0.0, 0.5, 1.0, 2.0, 3.0]   # [design] where a modelled hole's strain could be read, for the wrong-read table
 

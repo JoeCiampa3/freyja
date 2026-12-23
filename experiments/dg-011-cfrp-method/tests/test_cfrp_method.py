@@ -91,7 +91,7 @@ def test_the_hole_rules_on_a_hole_the_coupon_did_not_have():
     bigger = [r for r in mean["cases"] if r["hole_mm"] > mean["coupon_hole_mm"]]
     assert len(bigger) == 3
     assert all(r["r"]["nominal"] < 1.0 for r in bigger)                 # the coupon's value is unsafe for a bigger hole
-    assert all(0.99 <= r["r"]["stand-off"] <= 1.05 for r in bigger)     # the stand-off read follows the tests (lowest 0.9986)
+    assert all(1.0 <= r["r"]["stand-off"] <= 1.05 for r in bigger)      # the stand-off read (strain, as D6c words it) follows the tests
     for modes in hs["design"].values():
         for s in modes.values():
             assert s["below_1"]["combined"] == 0 and s["above_2"]["combined"] == 0
@@ -105,3 +105,18 @@ def test_no_recommended_rule_turns_unsafe_at_the_coverage_the_draft_prescribes()
             for key in ("own coupons, 24", "hardest laminate stands in, 16", "forged, plain and notched coupon, 21"):
                 assert rows[key]["below_1"] == 0, key
             assert rows["own coupons, 24"]["above_2"] == 0
+
+
+def test_the_strain_read_beside_a_hole_has_the_right_limits_and_reproduces_its_coupon():
+    edge, at, fibre = c.hole_fibre_strain(6.0, 6000.0, 0.0, 0.3)
+    assert abs(edge - 3.0) < 2e-3 and abs(at - 90.0) < 1.5 and fibre == 0.0          # peak factor 3 at the side of the hole
+    assert abs(c.hole_fibre_strain(6.0, 6000.0, 600.0, 0.3)[0] - 1.0) < 2e-3   # far away: the far-field strain
+    d0 = c.fit_d0_strain(6.35, 31.75, 0.315, 0.466)
+    assert abs(1.0 / c.hole_fibre_strain(6.35, 31.75, d0, 0.315)[0] - 0.466) < 1e-6
+
+
+def test_the_draft_rule_scored_with_the_one_modulus_it_measures_is_safe():
+    cov = json.loads((PKG / "data" / "results" / "coverage.json").read_text(encoding="utf-8"))["tension_modulus_for_every_check"]
+    for rows in cov.values():
+        assert rows["own coupons, 24"]["below_1"] == 0 and rows["own coupons, 24"]["above_2"] == 0
+        assert rows["hardest laminate stands in, 16"]["below_1"] == 0

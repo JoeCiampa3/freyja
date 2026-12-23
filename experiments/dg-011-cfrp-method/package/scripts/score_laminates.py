@@ -37,12 +37,13 @@ def test_spec(mat, test, layup):
 def measured_modulus(mat, test, layup):
     """Measured laminate modulus of the unnotched test in the same sense (tension or compression)."""
     p, k = CASES["materials"][mat]["p"], CASES["layup_index"][layup]
-    return c.val(f"{p}.UN{test[-1]}{k}-E.rtd.mean")
+    sense = "T" if D.get("one_modulus") else test[-1]     # round 3: the draft's rule measures the tension modulus only
+    return c.val(f"{p}.UN{sense}{k}-E.rtd.mean")
 
 
 def laminate(mat, layup, sense):
     lam = CASES["materials"][mat]["lamina"]
-    s = "t" if sense == "T" else "c"
+    s = "t" if (sense == "T" or D.get("one_modulus")) else "c"
     return c.Laminate(c.expand(CASES["layups"][layup]), c.val(lam[f"E1{s}"]), c.val(lam[f"E2{s}"]), c.val(lam["G12"]),
                       c.val(lam[f"nu12{s}"]))
 

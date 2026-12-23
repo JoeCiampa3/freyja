@@ -6,16 +6,20 @@
      "combined": 0,
      "nominal": 0,
      "peak": 0,
-     "stand-off": 0
+     "stand-off": 0,
+     "stand-off (stress)": 0
     },
     "below_1": {
      "combined": 0,
      "nominal": 2,
      "peak": 0,
-     "stand-off": 0
+     "stand-off": 0,
+     "stand-off (stress)": 0
     },
     "cases": [
      {
+      "governing_fibre_deg": 0.0,
+      "governing_point_deg_from_load": 90.0,
       "hole_mm": 3.175,
       "id": "wisnom-2010-scaling.OHT.d3",
       "measured_MPa": 478.0,
@@ -23,52 +27,65 @@
        "combined": 1.2855459873910586,
        "nominal": 1.2855459873910586,
        "peak": 1.8814359907175786,
-       "stand-off": 1.0192316774843226
+       "stand-off": 1.0059774446065064,
+       "stand-off (stress)": 1.0192316774843226
       },
       "width_mm": 15.875
      },
      {
+      "governing_fibre_deg": 0.0,
+      "governing_point_deg_from_load": 90.0,
       "hole_mm": 12.7,
       "id": "wisnom-2010-scaling.OHT.d13",
       "measured_MPa": 374.0,
       "r": {
-       "combined": 1.188515169976095,
+       "combined": 1.1923409910692275,
        "nominal": 1.005845605197188,
        "peak": 1.4720859006869758,
-       "stand-off": 1.188515169976095
+       "stand-off": 1.1923409910692275,
+       "stand-off (stress)": 1.188515169976095
       },
       "width_mm": 63.5
      },
      {
+      "governing_fibre_deg": 0.0,
+      "governing_point_deg_from_load": 90.0,
       "hole_mm": 25.4,
       "id": "wisnom-2010-scaling.OHT.d25",
       "measured_MPa": 331.0,
       "r": {
-       "combined": 1.1629169475942605,
+       "combined": 1.1660474215844008,
        "nominal": 0.89020025486703,
        "peak": 1.3028353826935535,
-       "stand-off": 1.1629169475942605
+       "stand-off": 1.1660474215844008,
+       "stand-off (stress)": 1.1629169475942605
       },
       "width_mm": 127.0
      },
      {
+      "governing_fibre_deg": 0.0,
+      "governing_point_deg_from_load": 90.0,
       "hole_mm": 50.8,
       "id": "xu-2014-large-notch.OHT.d51",
       "measured_MPa": 323.0,
       "r": {
-       "combined": 1.1990332043113257,
+       "combined": 1.2010192624066143,
        "nominal": 0.868684840852117,
        "peak": 1.271346914229661,
-       "stand-off": 1.1990332043113257
+       "stand-off": 1.2010192624066143,
+       "stand-off (stress)": 1.1990332043113257
       },
       "width_mm": 254.0
      }
     ],
     "coupon_hole_mm": 6.35,
-    "d0_mm": 0.6573483646957856,
+    "d0_mm": 0.5600662757120534,
+    "d0_stress_form_mm": 0.6573483646957856,
+    "d0_stress_form_used_in_the_strain_read_r_on_the_coupon": 0.9504099417804845,
+    "poisson": 0.314808136695412,
     "range": {
      "combined": [
-      1.1629169475942605,
+      1.1660474215844008,
       1.2855459873910586
      ],
      "nominal": [
@@ -80,6 +97,10 @@
       1.8814359907175786
      ],
      "stand-off": [
+      1.0059774446065064,
+      1.2010192624066143
+     ],
+     "stand-off (stress)": [
       1.0192316774843226,
       1.1990332043113257
      ]
@@ -90,16 +111,20 @@
      "combined": 0,
      "nominal": 0,
      "peak": 0,
-     "stand-off": 0
+     "stand-off": 0,
+     "stand-off (stress)": 0
     },
     "below_1": {
      "combined": 0,
      "nominal": 2,
      "peak": 0,
-     "stand-off": 0
+     "stand-off": 0,
+     "stand-off (stress)": 0
     },
     "cases": [
      {
+      "governing_fibre_deg": 0.0,
+      "governing_point_deg_from_load": 90.0,
       "hole_mm": 3.175,
       "id": "wisnom-2010-scaling.OHT.d3",
       "measured_MPa": 478.0,
@@ -107,52 +132,65 @@
        "combined": 1.3468679333037339,
        "nominal": 1.3468679333037339,
        "peak": 1.9711825398045448,
-       "stand-off": 1.067850140310395
+       "stand-off": 1.0539636660661718,
+       "stand-off (stress)": 1.067850140310395
       },
       "width_mm": 15.875
      },
      {
+      "governing_fibre_deg": 0.0,
+      "governing_point_deg_from_load": 90.0,
       "hole_mm": 12.7,
       "id": "wisnom-2010-scaling.OHT.d13",
       "measured_MPa": 374.0,
       "r": {
-       "combined": 1.2452086400537996,
+       "combined": 1.249216956986401,
        "nominal": 1.0538255377732144,
        "peak": 1.542306003947489,
-       "stand-off": 1.2452086400537996
+       "stand-off": 1.249216956986401,
+       "stand-off (stress)": 1.2452086400537996
       },
       "width_mm": 63.5
      },
      {
+      "governing_fibre_deg": 0.0,
+      "governing_point_deg_from_load": 90.0,
       "hole_mm": 25.4,
       "id": "wisnom-2010-scaling.OHT.d25",
       "measured_MPa": 331.0,
       "r": {
-       "combined": 1.218389354541003,
+       "combined": 1.221669155555293,
        "nominal": 0.9326637780827111,
        "peak": 1.3649820516219755,
-       "stand-off": 1.218389354541003
+       "stand-off": 1.221669155555293,
+       "stand-off (stress)": 1.218389354541003
       },
       "width_mm": 127.0
      },
      {
+      "governing_fibre_deg": 0.0,
+      "governing_point_deg_from_load": 90.0,
       "hole_mm": 50.8,
       "id": "xu-2014-large-notch.OHT.d51",
       "measured_MPa": 323.0,
       "r": {
-       "combined": 1.2562283961002243,
+       "combined": 1.2583091913331128,
        "nominal": 0.9101220553495942,
        "peak": 1.3319915488637404,
-       "stand-off": 1.2562283961002243
+       "stand-off": 1.2583091913331128,
+       "stand-off (stress)": 1.2562283961002243
       },
       "width_mm": 254.0
      }
     ],
     "coupon_hole_mm": 6.35,
-    "d0_mm": 0.6573483646957856,
+    "d0_mm": 0.5600662757120534,
+    "d0_stress_form_mm": 0.6573483646957856,
+    "d0_stress_form_used_in_the_strain_read_r_on_the_coupon": 0.9504099417804845,
+    "poisson": 0.314808136695412,
     "range": {
      "combined": [
-      1.218389354541003,
+      1.221669155555293,
       1.3468679333037339
      ],
      "nominal": [
@@ -164,6 +202,10 @@
       1.9711825398045448
      ],
      "stand-off": [
+      1.0539636660661718,
+      1.2583091913331128
+     ],
+     "stand-off (stress)": [
       1.067850140310395,
       1.2562283961002243
      ]
@@ -176,16 +218,20 @@
      "combined": 0,
      "nominal": 0,
      "peak": 0,
-     "stand-off": 0
+     "stand-off": 0,
+     "stand-off (stress)": 0
     },
     "below_1": {
      "combined": 0,
      "nominal": 2,
      "peak": 0,
-     "stand-off": 0
+     "stand-off": 0,
+     "stand-off (stress)": 0
     },
     "cases": [
      {
+      "governing_fibre_deg": 0.0,
+      "governing_point_deg_from_load": 90.0,
       "hole_mm": 3.175,
       "id": "wisnom-2010-scaling.OHT.d3",
       "measured_MPa": 478.0,
@@ -193,52 +239,65 @@
        "combined": 1.3375374522196883,
        "nominal": 1.3375374522196883,
        "peak": 1.9575270944961598,
-       "stand-off": 1.0604525660654418
+       "stand-off": 1.0466622909228942,
+       "stand-off (stress)": 1.0604525660654418
       },
       "width_mm": 15.875
      },
      {
+      "governing_fibre_deg": 0.0,
+      "governing_point_deg_from_load": 90.0,
       "hole_mm": 12.7,
       "id": "wisnom-2010-scaling.OHT.d13",
       "measured_MPa": 374.0,
       "r": {
-       "combined": 1.236582407760027,
+       "combined": 1.240562956917931,
        "nominal": 1.0465251195191705,
        "peak": 1.5316216178693802,
-       "stand-off": 1.236582407760027
+       "stand-off": 1.240562956917931,
+       "stand-off (stress)": 1.236582407760027
       },
       "width_mm": 63.5
      },
      {
+      "governing_fibre_deg": 0.0,
+      "governing_point_deg_from_load": 90.0,
       "hole_mm": 25.4,
       "id": "wisnom-2010-scaling.OHT.d25",
       "measured_MPa": 331.0,
       "r": {
-       "combined": 1.2099489139124535,
+       "combined": 1.2132059939749957,
        "nominal": 0.9262027127295333,
        "peak": 1.355526084264077,
-       "stand-off": 1.2099489139124535
+       "stand-off": 1.2132059939749957,
+       "stand-off (stress)": 1.2099489139124535
       },
       "width_mm": 127.0
      },
      {
+      "governing_fibre_deg": 0.0,
+      "governing_point_deg_from_load": 90.0,
       "hole_mm": 50.8,
       "id": "xu-2014-large-notch.OHT.d51",
       "measured_MPa": 323.0,
       "r": {
-       "combined": 1.247525824008911,
+       "combined": 1.249592204450208,
        "nominal": 0.9038171486756472,
        "peak": 1.3227641245235555,
-       "stand-off": 1.247525824008911
+       "stand-off": 1.249592204450208,
+       "stand-off (stress)": 1.247525824008911
       },
       "width_mm": 254.0
      }
     ],
     "coupon_hole_mm": 6.35,
-    "d0_mm": 0.6573483646957856,
+    "d0_mm": 0.5600662757120534,
+    "d0_stress_form_mm": 0.6573483646957856,
+    "d0_stress_form_used_in_the_strain_read_r_on_the_coupon": 0.9504099417804845,
+    "poisson": 0.314808136695412,
     "range": {
      "combined": [
-      1.2099489139124535,
+      1.2132059939749957,
       1.3375374522196883
      ],
      "nominal": [
@@ -250,6 +309,10 @@
       1.9575270944961598
      ],
      "stand-off": [
+      1.0466622909228942,
+      1.249592204450208
+     ],
+     "stand-off (stress)": [
       1.0604525660654418,
       1.247525824008911
      ]
@@ -260,16 +323,20 @@
      "combined": 0,
      "nominal": 0,
      "peak": 1,
-     "stand-off": 0
+     "stand-off": 0,
+     "stand-off (stress)": 0
     },
     "below_1": {
      "combined": 0,
      "nominal": 2,
      "peak": 0,
-     "stand-off": 0
+     "stand-off": 0,
+     "stand-off (stress)": 0
     },
     "cases": [
      {
+      "governing_fibre_deg": 0.0,
+      "governing_point_deg_from_load": 90.0,
       "hole_mm": 3.175,
       "id": "wisnom-2010-scaling.OHT.d3",
       "measured_MPa": 478.0,
@@ -277,52 +344,65 @@
        "combined": 1.4197694605512545,
        "nominal": 1.4197694605512545,
        "peak": 2.077876161415174,
-       "stand-off": 1.1256493529690217
+       "stand-off": 1.1110112495891902,
+       "stand-off (stress)": 1.1256493529690217
       },
       "width_mm": 15.875
      },
      {
+      "governing_fibre_deg": 0.0,
+      "governing_point_deg_from_load": 90.0,
       "hole_mm": 12.7,
       "id": "wisnom-2010-scaling.OHT.d13",
       "measured_MPa": 374.0,
       "r": {
-       "combined": 1.3126076844271124,
+       "combined": 1.3168329583596192,
        "nominal": 1.1108656448664629,
        "peak": 1.6257859505633367,
-       "stand-off": 1.3126076844271124
+       "stand-off": 1.3168329583596192,
+       "stand-off (stress)": 1.3126076844271124
       },
       "width_mm": 63.5
      },
      {
+      "governing_fibre_deg": 0.0,
+      "governing_point_deg_from_load": 90.0,
       "hole_mm": 25.4,
       "id": "wisnom-2010-scaling.OHT.d25",
       "measured_MPa": 331.0,
       "r": {
-       "combined": 1.284336759280447,
+       "combined": 1.2877940851263094,
        "nominal": 0.9831457979967893,
        "peak": 1.438864036461135,
-       "stand-off": 1.284336759280447
+       "stand-off": 1.2877940851263094,
+       "stand-off (stress)": 1.284336759280447
       },
       "width_mm": 127.0
      },
      {
+      "governing_fibre_deg": 0.0,
+      "governing_point_deg_from_load": 90.0,
       "hole_mm": 50.8,
       "id": "xu-2014-large-notch.OHT.d51",
       "measured_MPa": 323.0,
       "r": {
-       "combined": 1.3242239035905325,
+       "combined": 1.326417325419256,
        "nominal": 0.959383966021036,
        "peak": 1.4040878663956091,
-       "stand-off": 1.3242239035905325
+       "stand-off": 1.326417325419256,
+       "stand-off (stress)": 1.3242239035905325
       },
       "width_mm": 254.0
      }
     ],
     "coupon_hole_mm": 6.35,
-    "d0_mm": 0.6573483646957856,
+    "d0_mm": 0.5600662757120534,
+    "d0_stress_form_mm": 0.6573483646957856,
+    "d0_stress_form_used_in_the_strain_read_r_on_the_coupon": 0.9504099417804845,
+    "poisson": 0.314808136695412,
     "range": {
      "combined": [
-      1.284336759280447,
+      1.2877940851263094,
       1.4197694605512545
      ],
      "nominal": [
@@ -334,6 +414,10 @@
       2.077876161415174
      ],
      "stand-off": [
+      1.1110112495891902,
+      1.326417325419256
+     ],
+     "stand-off (stress)": [
       1.1256493529690217,
       1.3242239035905325
      ]
@@ -346,16 +430,20 @@
      "combined": 0,
      "nominal": 0,
      "peak": 1,
-     "stand-off": 0
+     "stand-off": 0,
+     "stand-off (stress)": 0
     },
     "below_1": {
      "combined": 0,
      "nominal": 1,
      "peak": 0,
-     "stand-off": 0
+     "stand-off": 0,
+     "stand-off (stress)": 0
     },
     "cases": [
      {
+      "governing_fibre_deg": 0.0,
+      "governing_point_deg_from_load": 90.0,
       "hole_mm": 3.175,
       "id": "wisnom-2010-scaling.OHT.d3",
       "measured_MPa": 478.0,
@@ -363,52 +451,65 @@
        "combined": 1.4503722733908166,
        "nominal": 1.4503722733908166,
        "peak": 2.122664316843511,
-       "stand-off": 1.1499124727423613
+       "stand-off": 1.1349588483216104,
+       "stand-off (stress)": 1.1499124727423613
       },
       "width_mm": 15.875
      },
      {
+      "governing_fibre_deg": 0.0,
+      "governing_point_deg_from_load": 90.0,
       "hole_mm": 12.7,
       "id": "wisnom-2010-scaling.OHT.d13",
       "measured_MPa": 374.0,
       "r": {
-       "combined": 1.3409006491755564,
+       "combined": 1.3452169979416506,
        "nominal": 1.134810105121685,
        "peak": 1.6608294027185628,
-       "stand-off": 1.3409006491755564
+       "stand-off": 1.3452169979416506,
+       "stand-off (stress)": 1.3409006491755564
       },
       "width_mm": 63.5
      },
      {
+      "governing_fibre_deg": 0.0,
+      "governing_point_deg_from_load": 90.0,
       "hole_mm": 25.4,
       "id": "wisnom-2010-scaling.OHT.d25",
       "measured_MPa": 331.0,
       "r": {
-       "combined": 1.3120203505671397,
+       "combined": 1.3155521982975236,
        "nominal": 1.0043372855488708,
        "peak": 1.4698784286092095,
-       "stand-off": 1.3120203505671397
+       "stand-off": 1.3155521982975236,
+       "stand-off (stress)": 1.3120203505671397
       },
       "width_mm": 127.0
      },
      {
+      "governing_fibre_deg": 0.0,
+      "governing_point_deg_from_load": 90.0,
       "hole_mm": 50.8,
       "id": "xu-2014-large-notch.OHT.d51",
       "measured_MPa": 323.0,
       "r": {
-       "combined": 1.352767253342203,
+       "combined": 1.3550079538873432,
        "nominal": 0.9800632726050915,
        "peak": 1.4343526659842134,
-       "stand-off": 1.352767253342203
+       "stand-off": 1.3550079538873432,
+       "stand-off (stress)": 1.352767253342203
       },
       "width_mm": 254.0
      }
     ],
     "coupon_hole_mm": 6.35,
-    "d0_mm": 0.6573483646957856,
+    "d0_mm": 0.5600662757120534,
+    "d0_stress_form_mm": 0.6573483646957856,
+    "d0_stress_form_used_in_the_strain_read_r_on_the_coupon": 0.9504099417804845,
+    "poisson": 0.314808136695412,
     "range": {
      "combined": [
-      1.3120203505671397,
+      1.3155521982975236,
       1.4503722733908166
      ],
      "nominal": [
@@ -420,6 +521,10 @@
       2.122664316843511
      ],
      "stand-off": [
+      1.1349588483216104,
+      1.3550079538873432
+     ],
+     "stand-off (stress)": [
       1.1499124727423613,
       1.352767253342203
      ]
@@ -430,16 +535,20 @@
      "combined": 0,
      "nominal": 0,
      "peak": 1,
-     "stand-off": 0
+     "stand-off": 0,
+     "stand-off (stress)": 0
     },
     "below_1": {
      "combined": 0,
      "nominal": 0,
      "peak": 0,
-     "stand-off": 0
+     "stand-off": 0,
+     "stand-off (stress)": 0
     },
     "cases": [
      {
+      "governing_fibre_deg": 0.0,
+      "governing_point_deg_from_load": 90.0,
       "hole_mm": 3.175,
       "id": "wisnom-2010-scaling.OHT.d3",
       "measured_MPa": 478.0,
@@ -447,52 +556,65 @@
        "combined": 1.585461319837956,
        "nominal": 1.585461319837956,
        "peak": 2.320371280600733,
-       "stand-off": 1.2570164089457665
+       "stand-off": 1.2406699897915603,
+       "stand-off (stress)": 1.2570164089457665
       },
       "width_mm": 15.875
      },
      {
+      "governing_fibre_deg": 0.0,
+      "governing_point_deg_from_load": 90.0,
       "hole_mm": 12.7,
       "id": "wisnom-2010-scaling.OHT.d13",
       "measured_MPa": 374.0,
       "r": {
-       "combined": 1.4657934049188714,
+       "combined": 1.4705117824948395,
        "nominal": 1.2405073925091956,
        "peak": 1.815520625407268,
-       "stand-off": 1.4657934049188714
+       "stand-off": 1.4705117824948395,
+       "stand-off (stress)": 1.4657934049188714
       },
       "width_mm": 63.5
      },
      {
+      "governing_fibre_deg": 0.0,
+      "governing_point_deg_from_load": 90.0,
       "hole_mm": 25.4,
       "id": "wisnom-2010-scaling.OHT.d25",
       "measured_MPa": 331.0,
       "r": {
-       "combined": 1.4342231679603523,
+       "combined": 1.4380839753315449,
        "nominal": 1.0978822110174966,
        "peak": 1.6067842968176624,
-       "stand-off": 1.4342231679603523
+       "stand-off": 1.4380839753315449,
+       "stand-off (stress)": 1.4342231679603523
       },
       "width_mm": 127.0
      },
      {
+      "governing_fibre_deg": 0.0,
+      "governing_point_deg_from_load": 90.0,
       "hole_mm": 50.8,
       "id": "xu-2014-large-notch.OHT.d51",
       "measured_MPa": 323.0,
       "r": {
-       "combined": 1.4787652758303726,
+       "combined": 1.4812146773453052,
        "nominal": 1.071347293530669,
        "peak": 1.5679496310335497,
-       "stand-off": 1.4787652758303726
+       "stand-off": 1.4812146773453052,
+       "stand-off (stress)": 1.4787652758303726
       },
       "width_mm": 254.0
      }
     ],
     "coupon_hole_mm": 6.35,
-    "d0_mm": 0.6573483646957856,
+    "d0_mm": 0.5600662757120534,
+    "d0_stress_form_mm": 0.6573483646957856,
+    "d0_stress_form_used_in_the_strain_read_r_on_the_coupon": 0.9504099417804845,
+    "poisson": 0.314808136695412,
     "range": {
      "combined": [
-      1.4342231679603523,
+      1.4380839753315449,
       1.585461319837956
      ],
      "nominal": [
@@ -504,6 +626,10 @@
       2.320371280600733
      ],
      "stand-off": [
+      1.2406699897915603,
+      1.4812146773453052
+     ],
+     "stand-off (stress)": [
       1.2570164089457665,
       1.4787652758303726
      ]
@@ -516,16 +642,20 @@
    "combined": 0,
    "nominal": 0,
    "peak": 0,
-   "stand-off": 0
+   "stand-off": 0,
+   "stand-off (stress)": 0
   },
   "below_1": {
-   "combined": 1,
+   "combined": 0,
    "nominal": 3,
    "peak": 0,
-   "stand-off": 2
+   "stand-off": 1,
+   "stand-off (stress)": 2
   },
   "cases": [
    {
+    "governing_fibre_deg": 0.0,
+    "governing_point_deg_from_load": 90.0,
     "hole_mm": 3.175,
     "id": "wisnom-2010-scaling.OHT.d3",
     "measured_MPa": 478.0,
@@ -533,52 +663,65 @@
      "combined": 1.1039260969976905,
      "nominal": 1.1039260969976905,
      "peak": 1.6156297093649081,
-     "stand-off": 0.8752362487981603
+     "stand-off": 0.863854552839387,
+     "stand-off (stress)": 0.8752362487981603
     },
     "width_mm": 15.875
    },
    {
+    "governing_fibre_deg": 0.0,
+    "governing_point_deg_from_load": 90.0,
     "hole_mm": 12.7,
     "id": "wisnom-2010-scaling.OHT.d13",
     "measured_MPa": 374.0,
     "r": {
-     "combined": 1.0206036389852942,
+     "combined": 1.0238889541654415,
      "nominal": 0.8637413394919169,
      "peak": 1.2641119483315388,
-     "stand-off": 1.0206036389852942
+     "stand-off": 1.0238889541654415,
+     "stand-off (stress)": 1.0206036389852942
     },
     "width_mm": 63.5
    },
    {
+    "governing_fibre_deg": 0.0,
+    "governing_point_deg_from_load": 90.0,
     "hole_mm": 25.4,
     "id": "wisnom-2010-scaling.OHT.d25",
     "measured_MPa": 331.0,
     "r": {
-     "combined": 0.9986218927068846,
+     "combined": 1.0013100983156953,
      "nominal": 0.7644341801385681,
      "peak": 1.1187728740581266,
-     "stand-off": 0.9986218927068846
+     "stand-off": 1.0013100983156953,
+     "stand-off (stress)": 0.9986218927068846
     },
     "width_mm": 127.0
    },
    {
+    "governing_fibre_deg": 0.0,
+    "governing_point_deg_from_load": 90.0,
     "hole_mm": 50.8,
     "id": "xu-2014-large-notch.OHT.d51",
     "measured_MPa": 323.0,
     "r": {
-     "combined": 1.0296357021753033,
+     "combined": 1.031341173144873,
      "nominal": 0.745958429561201,
      "peak": 1.091733046286329,
-     "stand-off": 1.0296357021753033
+     "stand-off": 1.031341173144873,
+     "stand-off (stress)": 1.0296357021753033
     },
     "width_mm": 254.0
    }
   ],
   "coupon_hole_mm": 6.35,
-  "d0_mm": 0.6573483646957856,
+  "d0_mm": 0.5600662757120534,
+  "d0_stress_form_mm": 0.6573483646957856,
+  "d0_stress_form_used_in_the_strain_read_r_on_the_coupon": 0.9504099417804845,
+  "poisson": 0.314808136695412,
   "range": {
    "combined": [
-    0.9986218927068846,
+    1.0013100983156953,
     1.1039260969976905
    ],
    "nominal": [
@@ -590,6 +733,10 @@
     1.6156297093649081
    ],
    "stand-off": [
+    0.863854552839387,
+    1.031341173144873
+   ],
+   "stand-off (stress)": [
     0.8752362487981603,
     1.0296357021753033
    ]

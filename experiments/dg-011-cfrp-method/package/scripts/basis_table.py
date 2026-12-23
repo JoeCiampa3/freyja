@@ -61,6 +61,7 @@ def main():
               "forged strip": max(kn(f_t, farea), kn(f_c, farea))}
     plan["frames"] = {f"{int(f)} kN": {g: {"load_kN": v, "fits": v <= f} for g, v in groups.items()} for f in P["frame_kN"]}
     plan["forged_thickness_limit_mm"] = {f"{int(f)} kN": f * 1000.0 / (max(f_t, f_c) * P["forged_width_mm"]) for f in P["frame_kN"]}
+    plan["laminate"]["load_kN_hole_series_unnotched"] = kn(c.val(CASES["hole_size"]["unnotched"] + ".mean"), area)
     c.write_result("coupon_plan.json", plan)
     for cov, t in table.items():
         print(cov, {n: (round(v["k"], 3), round(v["cv10"], 2), round(v["cv15"], 2)) for n, v in t.items()})

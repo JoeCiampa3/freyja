@@ -77,7 +77,9 @@ def main():
     hs = load("hole_size.json")["mean"]
     out["hole_size"] = {"d0_mm": hs["d0_mm"],
                         "nominal_predicts_too_much_bigger_holes": sorted(1.0 / r["r"]["nominal"] - 1.0 for r in hs["cases"] if r["hole_mm"] > hs["coupon_hole_mm"]),
+                        "d0_stress_form_mm": hs["d0_stress_form_mm"],
                         "stand_off_bigger_holes_r": sorted(r["r"]["stand-off"] for r in hs["cases"] if r["hole_mm"] > hs["coupon_hole_mm"]),
+                        "stand_off_smaller_hole_r": [r["r"]["stand-off"] for r in hs["cases"] if r["hole_mm"] < hs["coupon_hole_mm"]],
                         "stand_off_predicts_too_much_smaller_hole": [1.0 / r["r"]["stand-off"] - 1.0 for r in hs["cases"] if r["hole_mm"] < hs["coupon_hole_mm"]],
                         "combined_mean_range": hs["range"]["combined"]}
     d0 = [v for v in lam["d0_mm"].values() if v]
@@ -117,7 +119,8 @@ def main():
     for k in ("strength_cv", "flexure_over_tension_hexmc_datasheet", "thin_cv", "home_made_tension_MPa", "home_made_over_feraboli",
               "d0_fitted_mm", "d0_paper_tension_mm"):
         out["forged"][k] = forged[k]
-    out["resin"] = {"tg_onset_F": [c.val("west-105.tg-onset.205"), c.val("west-105.tg-onset.206")], "margin_F": c.val("compositesworld-env.mol-margin")}
+    tg = sorted(k for k in c.load_entries() if k.startswith("west-105.tg-onset."))      # every hardener entry read
+    out["resin"] = {"entries": tg, "tg_onset_F": [c.val(k) for k in tg], "margin_F": c.val("compositesworld-env.mol-margin")}
     out["resin"]["tg_onset_C"] = [(f - 32) / 1.8 for f in out["resin"]["tg_onset_F"]]
     out["resin"]["limit_C"] = [t - out["resin"]["margin_F"] / 1.8 for t in out["resin"]["tg_onset_C"]]
     out["wet_layup_over_autoclave"] = {k.split("wet-over-autoclave.")[1]: c.val(k) for k in c.load_entries() if "wet-over-autoclave" in k}

@@ -8,7 +8,7 @@ from `scripts/basis_table.py` (`data/results/coupon_plan.json`, `basis.json`); t
 | # | coupon | what is recorded | why the method needs it |
 |---|---|---|---|
 | L1 | plain strip, tension, cut along the fibre-rich direction | failure load, width, thickness, strain against load up to about a third of failure | tension design value; the modulus the FEA stiffness is scaled to; failure strain |
-| L2 | plain strip, compression, supported against buckling | failure load, width, thickness | compression design value and strain |
+| L2 | plain strip, compression, supported against buckling | failure load, width, thickness (no strain reading) | compression design value; its failure strain is this strength over L1's modulus (D6c) |
 | L3 | strip with a centred hole, tension | failure load, gross width, thickness, hole diameter | open-hole tension value for small holes, hidden damage and ply ends; with L1 it fixes the read distance d0 for larger holes (D6c) |
 | L4 | strip with a centred hole, compression | the same | the same in compression |
 | L5 | short beam, three-point bending, span about 4 x thickness | failure load, width, thickness | interlaminar shear; the cheapest check that a panel cured properly |
@@ -61,6 +61,8 @@ find out**, before the other two panels are laid up.
 |---|---|---|
 | 50 kN | quasi-isotropic standard strips; fibre-rich laminates on 15 x 1.5 mm strips; forged strips up to 3.7 mm thick | fibre-rich standard strips (71 kN); 38 x 4 mm forged strips (54 kN) |
 | 100 kN | everything in the table (forged up to 7.4 mm thick) | |
+
+(The strongest quasi-isotropic strip in any source read is 929 MPa, 46.5 kN at 25 x 2 mm: still inside 50 kN.)
 
 These are upper bounds from aerospace prepreg; a vacuum-bagged fabric laminate will be lower (one paper puts wet layup at 58 to
 76 % of autoclave prepreg). Coupons are cut along the fibre-rich direction (D6a), so a laminate with half its plies one way is
