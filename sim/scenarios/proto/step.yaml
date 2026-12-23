@@ -9,6 +9,7 @@ controller: {name: wbc, version: "2"}
 pose: {com_x_rel_ankle_m: 0.033}
 params:
   rate_hz: 500.0                     # control rate; 8 simulation steps of 0.25 ms per update, torque held between
+  torque_delay_s: 0.0                # the delay between the observation and its torque that the controller plans for (M3 session 2; 0: none)
   # where over her feet she stands: the CoM over the midpoint of the two sole centres, plus these
   stand_com_forward_m: 0.0
   stand_com_left_m: 0.0
@@ -160,8 +161,9 @@ params:
   step_reach_forward_m: 0.45         # landing spot limits in the stance foot's frame (sole centre to sole centre)
   step_reach_back_m: 0.35
   step_width_min_m: 0.15             # sideways, to the swing foot's own side: soles 0.10 m wide never overlap or cross
-  step_width_max_m: 0.40
+  step_width_max_m: 0.55             # straight out: at 0.40 the foot lands level with the capture point and a side step buys nothing (memo 129f)
   step_reach_m: 0.45                 # and at most this from the stance sole's centre (the legs' reach), shortened along the foot first
+  step_reach_side_m: 0.20            # ... but always this much along the foot: what step_reach_m leaves at 0.40 m of width
   step_stance_min_bw: 0.5            # while the swing foot unloads and swings the stance foot plans at least this share of her weight
   step_load_s: 0.03                  # a landed foot's force ceiling rises from step_load_floor to full over this
   step_load_floor: 0.2
@@ -204,7 +206,33 @@ params:
                                      # centre: the trailing foot rolls on its toe and carried its load 86 to 101 mm ahead of its centre
                                      # (cf844e9, seed 0), so 1.0 is the geometry. BY TRIAL at seed 0, frozen timestep, published build:
                                      # 0.0 (the centre, as until pass 2) fell at 9.4 s and 0.5 fell at 33 s (mean speed 0.339 m/s)
-  walk_preswing: false              # the heel-roll pre-swing for walking steps: on, she fell within 3 steps (seed 0); off, she walks
+  walk_pushoff: true                 # M3 session 2: a walking step's double support ends in a push-off (wbc_walk item 5d): the trailing
+                                     # foot rolls on its ball and then its toe's tip while its knee follows the human curve. Replaces
+                                     # walk_preswing (the catch step's pre-swing in a walk: she fell within 3 steps, seed 0)
+  walk_pushoff_from: 3               # the first step with a push-off, counted from 0. BY TRIAL: from the second step on (1) seeds 0 and 1
+                                     # walked and seed 2 fell at 9.65 s; from the fourth all three walked
+  walk_tip_s: 0.10                   # the end of the double support in which only the toe's tip of the leaving foot presses: about what the
+                                     # toe spring took to unbend by itself (106 ms, measured on the walk without a push-off, seed 0)
+  walk_tip_share: 0.12               # the share of the weight shift still to come when the ball lifts. The toe's spring holds about 100 N of
+                                     # her 640 N on the tip then (0.16) and less as it unbends; BY TRIAL at 3 seeds, one value tried
+  walk_handover_s: 0.10              # how long the swing foot's target takes to leave the foot's own motion at the tip's lift for its
+                                     # trajectory. BY TRIAL, one value tried (without it: a torque spike at every tip lift)
+  walk_handover_weight_s: 0.02       # ... and how long that target's task takes to come in at full weight. At once, the lower back's
+                                     # sideways torque went to its limit (128 N m) for up to 10 ms at the tip's lift on a floor of friction
+                                     # 0.6 (27 with it). On the published floor its peaks at seeds 0 to 2 were 18, 40 and 14, and are 18, 13
+                                     # and 18. BY TRIAL, one value tried
+  walk_pushoff_mu_share: 0.6         # of friction_mu, under the foot that pushes off. The QP's friction is a pyramid: along its diagonal it
+                                     # allows 0.85 of the load, and on a floor of friction 0.6 (e3-friction-0p6) the push-off used it and two
+                                     # of three walks fell. 0.6 x 0.6 x 1.41 = 0.51 keeps the diagonal inside that floor. BY TRIAL: under both
+                                     # feet instead, 0.7 and less walked with torque spikes in the back on the published floor, and 0.85
+                                     # did not hold on friction 0.6
+  walk_swing_horizontal_start_share: 0.0  # step_horizontal_start_share for a walking step: the foot already moves forward at its lift
+  walk_swing_knee_base_deg: 11.6     # the knee angle the human curve is added to in a push-off: people's straightest stance knee as the
+                                     # dataset reads it (memo 131). From her own standing 3.4 she walks as well (seed 0: 0.501 m/s, hip_fe
+                                     # 92 N m against 89) but leaves the floor at 30 deg, 27 over her standing knee; with 11.6 at 39, 36
+                                     # over, and people 37 over theirs (46 less memo 134's 9.3)
+  walk_swing_knee_release_from: 0.35 # swing_knee_release_from and _share for a push-off, as shares of the plan's single support: the
+  walk_swing_knee_release_share: 0.45 # knee's curve hands the leg to the foot's trajectory just after its peak. BY TRIAL (seed 0)
   walk_vault_start_drop_m: 0.02      # M3 pass 4: a walking step vaults: from its unload to its touchdown the hips' height goal is the
   walk_vault_ramp_s: 8.0             # stance leg's arc (the height that leg gives at stand_knee_deg, the hips where they are) and the
                                      # stance knee's target is that height's knee. A walk starts start_drop_m under the arc and the drop
