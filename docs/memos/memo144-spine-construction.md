@@ -49,6 +49,25 @@ Seven, listed in `report.md`. The two that mattered: my first metal ear had no w
 
 Athena (Sonnet), three rounds, cap reached: last round 19 upheld, 4 weakened, 4 refuted of 27. Every data file reproduced exactly in all three rounds. Reviews and responses: `experiments/dg-013-spine-construction/reviews/`, `responses/`.
 
+## Joe's answers, 2026-12-23
+
+1. Bosses to 12 mm: yes ("letting them reach 12mm is fine with me").
+2. Replace record 0056 D2's L4/5 cable positions: yes.
+3. One more spine round: yes. It waits until the hips and spine base study (dg-015) finishes, because that study may change the bottom of the spine.
+
+What was done with them, on this branch:
+- `decisions/0059-spine-cable-positions.md` (adr-0059, `proposed`; Joe sets it). It carries the 12 mm boss allowance, the nine levels' cable positions of the `sturdy_12` option (L4/5: 41.25 / 20.21 / 29.30 mm, back pair 13 mm either side, front at 0.49 of back at every level), the amended tendon row of adr-0056 D2, and the drive pulleys kept at 45.4 / 22.2 mm (memo 147; Joe, 2026-12-23).
+- `docs/levers.md`: four open levers and two pulled rows from this run.
+
+Three corrections to what this memo said above:
+- **adr-0056 is not on `main`.** It is accepted, but lives only on `claude/spine-pivot-cad` (15 commits ahead of `main`, no pull request). So its Amendments line pointing to adr-0059 cannot be added here; it goes on that branch. Until that branch merges, adr-0059's link to adr-0056 points at a file `main` does not hold.
+- **The back preload moves with the levers**, which this memo did not say. Standing balance on the new levers: 846.7 N for the back pair (940.9 in adr-0056 D4), front and side unchanged, squeeze 2847 N against 2941 N (-3.2 %). Phase A is still unchanged. Phase B's set point is a question for Joe (below).
+- **Finding 6 no longer describes the drive.** Its +43 to 58 % on the front cable assumed the pelvis sectors shrink with the L5/S1 levers. With the pulleys kept large, memo 147 has the front cable's pull at +18 % (+32 % only at worst friction).
+
+Also stale now: adr-0056's predictions table (stiffness, first slack, holding moment) and the `Freyja L45 Bench` layout and build pack on `claude/spine-pivot-cad`, all on the old positions. The spine pivot CAD brief recomputes and redraws them before any phase B part is cut.
+
+New question for Joe: phase B's squeeze set point, 2941 N as adr-0056 has it, or 2847 N from the new levers? Recommended: 2847 N, since B1 is a setup condition and the back preload is what balances standing on the new levers.
+
 ## Questions that need Joe
 
 The three decisions above. Also: is the spinal canal needed as a clear duct at the plate planes? If not, the back ears get much easier.
