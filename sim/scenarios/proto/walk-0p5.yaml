@@ -10,6 +10,7 @@ controller: {name: wbc, version: "2"}
 pose: {com_x_rel_ankle_m: 0.033}
 params:
   rate_hz: 500.0                     # control rate; 8 simulation steps of 0.25 ms per update, torque held between
+  torque_delay_s: 0.0                # the delay between the observation and its torque that the controller plans for (M3 session 2; 0: none)
   # where over her feet she stands: the CoM over the midpoint of the two sole centres, plus these
   stand_com_forward_m: 0.0
   stand_com_left_m: 0.0
@@ -161,8 +162,9 @@ params:
   step_reach_forward_m: 0.45         # landing spot limits in the stance foot's frame (sole centre to sole centre)
   step_reach_back_m: 0.35
   step_width_min_m: 0.15             # sideways, to the swing foot's own side: soles 0.10 m wide never overlap or cross
-  step_width_max_m: 0.40
+  step_width_max_m: 0.55             # straight out: at 0.40 the foot lands level with the capture point and a side step buys nothing (memo 129f)
   step_reach_m: 0.45                 # and at most this from the stance sole's centre (the legs' reach), shortened along the foot first
+  step_reach_side_m: 0.20            # ... but always this much along the foot: what step_reach_m leaves at 0.40 m of width
   step_stance_min_bw: 0.5            # while the swing foot unloads and swings the stance foot plans at least this share of her weight
   step_load_s: 0.03                  # a landed foot's force ceiling rises from step_load_floor to full over this
   step_load_floor: 0.2
@@ -180,7 +182,17 @@ params:
   walk_landing: along
   walk_unload_s: 0.03
   walk_trail_cop_share: 1.0
-  walk_preswing: false
+  walk_pushoff: true
+  walk_pushoff_from: 3
+  walk_tip_s: 0.10
+  walk_tip_share: 0.12
+  walk_handover_s: 0.10
+  walk_handover_weight_s: 0.02
+  walk_pushoff_mu_share: 0.6
+  walk_swing_horizontal_start_share: 0.0
+  walk_swing_knee_base_deg: 11.6
+  walk_swing_knee_release_from: 0.35
+  walk_swing_knee_release_share: 0.45
   walk_vault_start_drop_m: 0.02
   walk_vault_ramp_s: 8.0
   walk_swing_horizontal_share: 0.95

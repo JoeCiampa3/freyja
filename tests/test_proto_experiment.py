@@ -34,7 +34,7 @@ GATES = proto.load_gates()
 OPTIONS = proto.load_options()
 DT = float(OPTIONS["timestep_s"])
 G = 9.81
-NAMES = ["e2-ankle-roll-off", "e3-friction-0p6", "e3-delay-4ms", "e3-thorax-plus-10pct"]
+NAMES = ["e2-ankle-roll-off", "e3-friction-0p6", "e3-delay-4ms", "e3-delay-4ms-told", "e3-thorax-plus-10pct"]
 ANKLE_ROLL = ["ankle_ie_left", "ankle_ie_right"]
 SHORT = {"id": "short", "milestone": "stand", "kind": "stand", "held_out": False, "duration_s": 24 * DT}
 
@@ -91,9 +91,10 @@ def _body(model, name):
 
 # ------------------------------------------------------------------------------ the variants
 
-def test_the_four_variants_are_the_briefs():
+def test_the_variants_are_the_briefs_four_and_the_delay_the_controller_is_told():
     assert list(ex.VARIANTS) == NAMES
-    assert [ex.VARIANTS[n].experiment for n in NAMES] == ["E2", "E3", "E3", "E3"]
+    assert [ex.VARIANTS[n].experiment for n in NAMES] == ["E2", "E3", "E3", "E3", "E3"]
+    assert [n for n in NAMES if ex.VARIANTS[n].told] == ["e3-delay-4ms-told"]
     assert all(ex.VARIANTS[n].name == n and ex.VARIANTS[n].change and ex.VARIANTS[n].how for n in NAMES)
 
 
@@ -191,6 +192,16 @@ def test_the_delay_is_16_steps_of_torque_and_the_scenario_is_the_only_thing_chan
     assert list(tr["tau"][:, col]) == [0.0] * 16 + [0.5] * 8
     assert list(base["trace"]["tau"][:, col]) == [0.5] * 8 + [1.0] * 8 + [1.5] * 8
     assert _model_diff(r["setup"].derived.model, base["setup"].derived.model) == {}
+
+
+def test_the_told_delay_is_the_same_delay_and_one_parameter_of_the_controller():
+    scn = proto.load_scenario("stand")
+    pristine = copy.deepcopy(scn)
+    told, untold = (ex.VARIANTS[n].scenario(scn) for n in ("e3-delay-4ms-told", "e3-delay-4ms"))
+    assert told["delay_s"] == untold["delay_s"] == 0.004 and scn == pristine
+    assert untold["params"]["torque_delay_s"] == 0.0 and told["params"]["torque_delay_s"] == 0.004
+    told["params"]["torque_delay_s"] = 0.0
+    assert told == untold
 
 
 def test_thorax_plus_10pct_adds_exactly_a_tenth_of_the_thorax_bodys_mass_and_the_controllers_model_stays_nominal():
@@ -309,7 +320,7 @@ def test_one_baseline_serves_every_variant_of_a_call():
     cases = ex.experiment_cases(GATES, ["push-000-0p50", "walk-0p5"])
     out = ex.run_experiments(NAMES, cases, [0, 1], jobs=1, job=job, gates=GATES, options=OPTIONS, dev=True)
     assert list(out) == NAMES
-    assert len(calls) == len(set(calls)) == 2 * 2 * 5 and sum(1 for c in calls if c[2] is None) == 4
+    assert len(calls) == len(set(calls)) == 2 * 2 * (len(NAMES) + 1) and sum(1 for c in calls if c[2] is None) == 4
 
 
 def test_the_result_carries_the_variant_every_finding_and_a_summary_beside_the_baseline():

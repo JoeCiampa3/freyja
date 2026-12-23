@@ -1,7 +1,7 @@
 """
 The extra experiments E2 and E3 (controller prototype brief 1, section 8): `fy proto experiment`. Report only, never a gate.
 
-Each experiment makes ONE change the controller is not told about and runs, with the gate's rules, numerics and noise seeds,
+Each experiment makes ONE change the controller is not told about (but for e3-delay-4ms-told) and runs, with the gate's rules, numerics and noise seeds,
 M1's published shove cases (the `stand` gate's published pushes, on stand.yaml) and M3's published walk (`walk-0p5`):
 
   e2-ankle-roll-off      E2  zero torque on ankle_ie_left and ankle_ie_right: the controller runs unchanged and its command for
@@ -12,6 +12,8 @@ M1's published shove cases (the `stand` gate's published pushes, on stand.yaml) 
   e3-delay-4ms           E3  4 ms between sensing and torque: the harness's own delay_s (proto.ContractDriver), 16 steps of
                              0.25 ms. The controller still acts on the present state; each output reaches the plant 16 steps
                              after the observation it was computed from (zero torque for the first 16 steps of the run)
+  e3-delay-4ms-told      E3  the same delay, and the controller knows it (its parameter torque_delay_s): the one variant that is not
+                             kept from the controller. A real drive chain's delay is known; its error is what e3-delay-4ms shows
   e3-thorax-plus-10pct   E3  the thorax body's mass and inertia x 1.1 in the derived model in memory, then mj_setConst (the
                              constants MuJoCo derives from the masses), so the plant is the model a file with the heavier thorax
                              compiles to. A shove's impulse stays total mass x delta_v of the plant, so its velocity change is
@@ -217,10 +219,14 @@ class Variant:
     how: str                   # how it is made
     edit: object               # (setup, driver) -> (what changed, the driver to use)
     delay_s: float = 0.0
+    told: bool = False         # the controller is told the delay (its parameter torque_delay_s)
 
     def scenario(self, scenario: dict) -> dict:
-        """The scenario a run of this variant gets: a deep copy, never the dict handed in; the delay variant's carries delay_s."""
+        """The scenario a run of this variant gets: a deep copy, never the dict handed in; a delay variant's carries delay_s, and
+        the same number as the controller's torque_delay_s when it is told."""
         s = copy.deepcopy(scenario)
+        if self.told:
+            s["params"] = {**(s.get("params") or {}), "torque_delay_s": self.delay_s}
         if self.delay_s:
             if float(s.get("delay_s", 0.0)):
                 raise proto.ProtoError(f"scenario {s.get('name')} already has delay_s {s['delay_s']}: the variant's 'before' would not be 0")
@@ -262,6 +268,9 @@ VARIANTS = {v.name: v for v in (
     Variant("e3-delay-4ms", "E3", "4 ms between sensing and torque",
             "the harness's own delay_s on a copy of the scenario: the controller acts on the present state and each output reaches "
             "the plant 16 steps of 0.25 ms later (zero torque for the first 16 steps)", _edit_delay, delay_s=DELAY_S),
+    Variant("e3-delay-4ms-told", "E3", "4 ms between sensing and torque, and the controller is told so",
+            "as e3-delay-4ms, with the controller's parameter torque_delay_s set to the same 4 ms: it plans on the state it expects "
+            "when the torque arrives", _edit_delay, delay_s=DELAY_S, told=True),
     Variant("e3-thorax-plus-10pct", "E3", "10 % more thorax mass",
             "the thorax body's mass and inertia x 1.1 in the derived model in memory, then mj_setConst, after the controller got "
             "its copy: the controller's own model stays the nominal robot. A shove's impulse is total mass x delta_v of the "

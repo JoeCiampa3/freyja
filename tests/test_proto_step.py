@@ -123,17 +123,26 @@ def test_a_step_is_no_longer_than_the_legs_reach():
     """M2 pass 3: a 451 mm diagonal step back and out (3f9a2c71 held-3, 204 deg) left both legs straight (hip to ankle 806 mm, the
     leg's full length), the pelvis locked on the circle the two straight legs allow, and the QP without authority over the centre
     of mass: she pitched forward over the front foot 0.9 s later. The landing spot is now at most step_reach_m from the stance
-    sole's centre, shortened along the stance foot first so that the width is kept."""
+    sole's centre, shortened along the stance foot first so that the width is kept.
+    M3 session 2: a step wider than that circle keeps step_reach_side_m along the foot. With the width held to 0.40 m a sideways
+    step bought nothing (memo 129f's shove map: 0.31 to 0.33 m/s with or without one): the foot landed level with the capture
+    point, not beyond it. Every landing up to 0.40 m wide is where it was."""
     m = ws()
     c, R, _ = _stance("right")
-    reach = float(P["step_reach_m"])
-    assert reach < math.hypot(float(P["step_reach_back_m"]), float(P["step_width_max_m"]))
-    for xi in ((-2.0, -0.6), (2.0, -0.6), (-0.30, -0.45), (0.0, -2.0)):
+    reach, side = float(P["step_reach_m"]), float(P["step_reach_side_m"])
+    assert reach < math.hypot(float(P["step_reach_back_m"]), 0.40)
+    assert side <= math.sqrt(reach ** 2 - 0.40 ** 2)                    # so no landing up to 0.40 m wide is changed by it
+    for xi in ((-2.0, -0.30), (2.0, -0.30), (-0.30, -0.35), (0.40, -0.20)):
         t = m.place_step(c, R, "right", np.array(xi), P)
         assert np.linalg.norm(t - c) <= reach + 1e-12, (xi, t)
     t = m.place_step(c, R, "right", np.array([-0.40, -0.30]), P)       # the width (0.30 + lateral offset) is kept, the length shortened
     assert math.isclose(t[1], -0.30 - float(P["step_capture_lateral_m"]), abs_tol=1e-9), t
     assert math.isclose(np.linalg.norm(t - c), reach, abs_tol=1e-9) and t[0] < 0.0
+    # straight out: the widest stance, and freedom along the foot either way
+    for x, y in ((0.0, 0.0), (2.0, side), (-2.0, -side)):
+        t = m.place_step(c, R, "right", np.array([x, -2.0]), P)
+        assert math.isclose(t[1], -float(P["step_width_max_m"]), abs_tol=1e-12) and abs(t[0]) <= side + 1e-12, t
+        assert x == 0.0 or math.isclose(t[0], y, abs_tol=1e-12), t
 
 
 def test_the_feet_are_never_placed_on_top_of_or_across_each_other():
