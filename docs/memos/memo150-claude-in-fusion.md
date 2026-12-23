@@ -1,6 +1,6 @@
 # Memo 150: Claude inside Fusion
 
-STATE_LINE
+STATE: base d313c4731d58 | brief architecture sha256:1b95d98f2eda, ariadne sha256:97e5b717332b | snapshot sha256:08f442c49af1 | tests 4835/4923 | dirty no
 
 ## Decision summary
 
