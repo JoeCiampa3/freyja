@@ -92,7 +92,7 @@ Geometry only, neutral pose, surface sampled about every 2 mm.
 - Sideways there is no skin problem, but the ears stand up to 34 mm outside the bone (side straps at z +/-46), room the spine allowance does not have.
 - L4's forward strap ends stand up into the space of L3's spinous process, so this strap layout does not stack from level to level.
 
-Reuse for the cable phases of record 0056 (unchanged):
+Reuse for the cable phases of record 0056 (unchanged). Corrected in memo 145c: on memo 144's cable positions the dome plate and cup plate carry the cable ears, so they are reusable only if cut to the new outline.
 
 | Needed for | Parts |
 |---|---|
