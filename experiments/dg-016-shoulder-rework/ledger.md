@@ -41,3 +41,11 @@ Daedalus's attempt log. Athena never reads it.
 
 ## P3 round 3 (from 22:30Z)
 - claims.md corrected as round 3 (C32 new); picture 3 of layout.png now shows the place behind the shoulder.
+- Athena round 3 (Sonnet, 73 min): 20 upheld, 11 weakened, 1 refuted (C11). The cap of 3 is reached. Corrections in responses/response-3.md, not refereed.
+- My mistakes it caught: 14 trial axes stated as "good to about 2 mm" when the error was up to 4 mm; the card still failing the baseline after the claim was fixed.
+- Memo 154 (another thread) shows this study already sits on the body mesh's shoulder joint, so my 42 mm test shifted it twice. I took the mismatch from the ticket and never checked which joint `room.json` holds.
+- `refined_fits.py` (about 7 min on 4 CPUs): axis and centre free, 40 starts, five polished.
+- One needless call listed the names of Joe's home folders through the device link while looking for something else. Nothing was opened or used.
+
+## P4 (from 23:50Z)
+- report.md, docs/memos/memo152-shoulder-rework.md, the review-shelf page. No pull request (overnight rules).

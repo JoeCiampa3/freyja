@@ -38,7 +38,7 @@
    "q2_span_deg": 128.035858558
   },
   "S3_loads": {
-   "pass": false,
+   "pass": true,
    "rows": {
     "pitch AK10-9, conduit bound": {
      "N": 1.761,
@@ -54,6 +54,24 @@
      "voltage_v": 48,
      "worst_row": "envelope",
      "worst_u": 1.111
+    },
+    "pitch AK10-9, conduit bound, ratio free": {
+     "N": 2.231,
+     "N_pass": [
+      1.961,
+      2.311
+     ],
+     "pass": true,
+     "u": {
+      "envelope": 0.876,
+      "recurring_peak": 0.818,
+      "speed": 0.873,
+      "tail": 0.294,
+      "thermal": 0.74
+     },
+     "voltage_v": 48,
+     "worst_row": "envelope",
+     "worst_u": 0.876
     },
     "pitch AK10-9, conduit nominal": {
      "N": 1.761,

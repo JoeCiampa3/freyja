@@ -204,12 +204,14 @@ def card_A1(ctx, s, G, F, spans):
         for tag in ("nominal", "bound"):
             eta = d["summary"][key]["eta_range"][tag][0]
             s3[f"{name}, conduit {tag}"] = screen(ctx, axis, entry_of(ctx, eid), N, N, eta)
+    e_p = units["pitch"]                                      # the ratio free, as every open-cable row is screened (review 2, C5)
+    s3["pitch AK10-9, conduit bound, ratio free"] = screen(ctx, 1, e_p, s.R_B / (e_p["od_mm"] / 2), s.R_B / sp_bend_radius(), d["summary"]["pitch_bowden"]["eta_range"]["bound"][0])
     return {"title": "A1 baseline: chest motors by Bowden (adr-0025, memo 86, memo 143)",
             "S1_path": {"pass": False, "elements": ["actuator drum", "Bowden conduit chest to shoulder", "joint capstan"],
                         "efficiency": {k: d["summary"][k]["eta_range"] for k in ("pitch_bowden", "roll_bowden")},
                         "why": "pitch is one pull cable although its torque reverses (memo 94 decision 3, open); the drive file books the whole joint ball radius for each of the two joint capstans; roll's loop needs 283.4 N of preload against the 280 N set (drive map check preload_loop)"},
             "S2_poses": {"pass": True, "least_angle_deg": ctx.dem.least_angle, "q1_span_deg": spans[0], "q2_span_deg": spans[1]},
-            "S3_loads": {"pass": all(v["pass"] for k, v in s3.items() if "AK60-39" not in k or "nominal" in k), "rows": s3},
+            "S3_loads": {"pass": all(v["pass"] for k, v in s3.items() if k != "pitch AK10-9, conduit bound"), "rows": s3},
             "S4_fall": {"pass": None, "ball_travel_to_ribs_mm": trav, "reserved_along_the_force_mm": 57.0, "reserved_along_the_member_mm": STROKE_MEMBER_MM,
                         "why": "the joint ball alone meets the ribcage wall of memo 109b before the reserved stroke: a finding against adr-0025 D7, the same for every layout"},
             "S5_room": {"pass": False, "litres_inside_ribs_per_side": {"pitch AK10-9": vol["pitch"], "roll AK60-39": vol["roll_memo143"], "roll AKE90-8": vol["roll_memo86"]},

@@ -29,7 +29,7 @@ from matplotlib.patches import Polygon  # noqa: E402
 
 OUT = HERE.parent / "figures" / "layout.png"
 DATA = HERE.parent / "data" / "layout.json"
-CLOSURES = HERE.parent / "data" / "closures.json"
+REFINED = HERE.parent / "data" / "refined_fits.json"
 SMALL = {"id": "cubemars-ake60-8-kv80", "od": 69.0, "L": 25.0}
 C_PITCH, C_ROLL, C_FALL, C_RIB, C_BALL, C_BAD = "#d1800b", "#2a7f62", "#7a3fa0", "#b0402c", "#1f6fb2", "#c0392b"
 
@@ -78,16 +78,15 @@ def main():
     used = lead["pitch"]
     cases.append(dict(title="1. Inside the ribs: both fit today, on her own side\n(pitch motor %.0f mm and roll motor %.0f mm from the joint;\nlines are lines of sight, the cable routes are not designed)" % (used["from_sjc_mm"], lead["roll"]["from_sjc_mm"]),
                       relief=0.0, pitch=(c_p, w_p, used["margin_mm"]), roll=(c_r, w_r, lead["roll"]["margin_mm"]), paths=True, fall=lead["fall"]["ball_travel_mm"] or 0.0))
-    for key, head in (("0", "2. In the pocket, today's ribs: does not fit"), ("30", "3. In the pocket, ribs cut back 30 mm:\npitch fits, roll does not")):
-        row = d["pocket"][key]
-        pa, ra = row["pitch_any_axis"], row["roll_after_pitch"]
-        cases.append(dict(title=head + "\n(side-fall travel left for the joint: %.0f mm of today's 45)" % (row["fall"]["chest_fixed_pitch_motor_mm"] or 0.0), relief=float(key),
-                          pitch=(np.array(pa["centre_mm"], float), np.array(pa["axis_vector"], float), pa["margin_mm"]),
-                          roll=(np.array(ra["centre_mm"], float), np.array(ra["axis_vector"], float), ra["margin_mm"]), paths=False, fall=row["fall"]["chest_fixed_pitch_motor_mm"] or 0.0))
-    clos = json.loads(CLOSURES.read_text())["outside_the_ribs"][SMALL["id"]]["15"]["clear_of_the_fall_reservation"]
-    cases[2] = dict(title="3. Behind the shoulder, beside the fall path: a smaller motor (69 mm)\nfits only with the ribs moved in 15 mm (today %.1f mm short);\nthe joint keeps its full side-fall travel" % -json.loads(CLOSURES.read_text())["outside_the_ribs"][SMALL["id"]]["0"]["clear_of_the_fall_reservation"]["margin_mm"],
-                    relief=15.0, pitch=(np.array(clos["centre_mm"], float), np.array(clos["axis_vector"], float), clos["margin_mm"]), roll=None, paths=False, fall=clos["fall_travel_mm"] or 80.0,
-                    size=(SMALL["od"], SMALL["L"]), label="one motor", sight=True)
+    rows = json.loads(REFINED.read_text())["rows"]
+
+    def fit(place, unit, ribs_in):
+        return next(r for r in rows if (r["place"], r["unit"], r["ribs_moved_in_mm"], r["with_mounts"], r["joint_at_the_mesh_shoulder"]) == (place, unit, ribs_in, True, False))
+    pk, bh, bh0 = fit("in_the_pocket", d["unit"], 0.0), fit("beside_the_fall", SMALL["id"], 10.0), fit("beside_the_fall", SMALL["id"], 0.0)
+    cases.append(dict(title="2. At the shoulder, in the fall's way: %.0f mm short today,\nand the joint could move only %.1f mm in a side fall\n(45 mm today, 60 mm reserved)" % (-pk["margin_mm"], pk["fall_travel_mm"]), relief=0.0,
+                      pitch=(np.array(pk["centre_mm"]), np.array(pk["axis_vector"]), pk["margin_mm"]), roll=None, paths=False, fall=pk["fall_travel_mm"]))
+    cases.append(dict(title="3. Behind the shoulder, beside the fall path: a smaller motor (69 mm)\nfits with the ribs moved in 10 mm (today %.0f mm short);\nthe joint keeps its side-fall travel" % -bh0["margin_mm"], relief=10.0,
+                      pitch=(np.array(bh["centre_mm"]), np.array(bh["axis_vector"]), bh["margin_mm"]), roll=None, paths=False, fall=bh["fall_travel_mm"], size=(SMALL["od"], SMALL["L"]), label="one motor", sight=True))
     fig, axs = plt.subplots(2, 3, figsize=(21, 13.5))
     for j, case in enumerate(cases):
         for i, (name, o, e1, e2, xl, yl, r2) in enumerate(views):

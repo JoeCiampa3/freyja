@@ -2,7 +2,7 @@
  "schema": "agent-status/1",
  "goal": "dg-016-shoulder-rework",
  "title": "Rework how the shoulder is driven, so the motors leave the chest and every motor has a buildable path to its joint",
- "phase": "p3-review",
+ "phase": "j2-awaiting-joe",
  "placement": "cloud",
  "models": {
   "daedalus": "fable",
@@ -25,7 +25,7 @@
    "title": "Pitch motor in the shoulder pocket, riding the collarbone end",
    "idea": "A motor parallel to the pitch axis in the pocket outside the ribs, short closed cable loop to the pitch pulley.",
    "state": "disproven",
-   "why": "In line with the fall: AKE80-8 misses the pocket by 6.2 mm and takes the fall travel at every rib position run. Drop. Beside the fall path, behind the shoulder: the 69 mm AKE60-8 is 4.0 mm short today and fits with the ribs in 15 mm; it carries roll only at a path efficiency of 0.90. Park.",
+   "why": "In line with the fall: AKE80-8 is 2.0 mm short and leaves 1.5 to 5 mm of fall travel of 45. Drop. Beside the fall path, behind the shoulder: the 69 mm AKE60-8 is 3.0 mm short today and fits with the ribs in 10 mm; roll needs a path efficiency of 0.90. Park. (Fits corrected after round 3, not refereed.)",
    "athena": "weakened",
    "links": [
     "experiments/dg-016-shoulder-rework/package/claims.md"
@@ -37,7 +37,7 @@
    "idea": "A ball screw along the collarbone whose nut pulls a cable pair through a hollow pitch hub to a roll pulley.",
    "state": "disproven",
    "why": "The shortest passing screw unit is 90.4 mm against 77.5 mm allowed at the 60 mm stroke, and every tube is 11.4 to 15.5 mm into the arm sweep. Drop.",
-   "athena": "refuted",
+   "athena": "upheld",
    "links": [
     "experiments/dg-016-shoulder-rework/package/claims.md"
    ]
@@ -59,7 +59,7 @@
    "idea": "A length and diameter ledger with real parts at +0, +10 and +20 mm, in series and centred.",
    "state": "disproven",
    "why": "At least 105.8 mm longer than the 101 mm coaxial room, before the elbow drive. Drop.",
-   "athena": "weakened",
+   "athena": "upheld",
    "links": [
     "experiments/dg-016-shoulder-rework/package/claims.md"
    ]
@@ -107,21 +107,25 @@
   },
   {
    "text": "A smaller pitch motor is possible only by giving up speed or payload: the AKE60-8 (69 x 25 mm, 260 g) carries 1 kg at 180 deg/s unloaded (today 331.8) or 0.5 kg at 221.8 deg/s; nothing smaller carries a payload. Reported apart; arm specifications are not changed.",
-   "verdict": "weakened",
+   "verdict": "upheld",
    "links": [
     "experiments/dg-016-shoulder-rework/package/data/smaller_pitch.json"
    ]
   },
   {
-   "text": "Beside the fall path, behind the shoulder, there is a place outside the ribs that keeps the joint's whole fall stroke: a 69 mm motor misses it by 4.0 mm today and fits with the ribcage wall in by 15 mm. If the joint centre moves to the body mesh's shoulder it takes 30 mm.",
-   "verdict": "untested",
+   "text": "Beside the fall path, behind the shoulder, there is a place outside the ribs that keeps the joint's whole fall stroke: a 69 mm motor is 3.0 mm short today and fits with the ribcage wall in by 10 mm.",
+   "verdict": "weakened",
    "links": [
-    "experiments/dg-016-shoulder-rework/package/data/closures.json"
+    "experiments/dg-016-shoulder-rework/package/data/refined_fits.json"
    ]
   }
  ],
- "questions": [],
- "rounds": 2,
+ "questions": [
+  "Drop the motor in the fall's way, both roll screws and the cable ball and socket? Recommend yes.",
+  "Take one motor type on open cables as the shoulder's direction, starting with a cable bench measurement? Recommend yes.",
+  "Test a 10 mm dent in the ribs behind each shoulder when the ribs are next changed? Recommend yes, as a test only."
+ ],
+ "rounds": 3,
  "clock": {
   "p1-explore": {
    "minutes": 35,
@@ -132,8 +136,12 @@
    "turns": 90
   },
   "p3-review": {
-   "minutes": 150,
-   "turns": 150
+   "minutes": 230,
+   "turns": 180
+  },
+  "p4-report": {
+   "minutes": 25,
+   "turns": 15
   }
  },
  "updated_commit": "53eb075e92f0"

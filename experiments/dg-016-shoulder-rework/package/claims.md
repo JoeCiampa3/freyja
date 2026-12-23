@@ -95,3 +95,10 @@ C31: Smallest change found that would close each miss. Behind the shoulder: the 
 ## Added in round 3
 
 C32: Joe's idea of curving the fall zone round the motor, tested as: is there a place outside the ribs that is also outside the whole fall reservation of adr-0025 D8(b) (60 mm along the member and 15.3 degrees about the sternal pivot), so the joint keeps its stroke. There is one, behind the shoulder, about 108 mm from the joint centre, and it is too small today: the AKE60-8 misses by 4.0 mm and the AKE80-8 by 14.6 mm. With the ribcage wall in by 15 mm the AKE60-8 fits (+0.1 mm) and the AKE80-8 does not (-9.0); in by 30 mm, +4.6 and -2.0; in by 45 mm both fit (+10.2 and +4.1), at a place in front of the chest. At 0 and 15 mm the straight line from the AKE60-8 to the joint centre stays outside the ribs over its whole length and clears the arm's sweep by 17.2 and 16.2 mm; the line to the ball's pole clears it by 2.9 mm. These are lines of sight; no cable path is worked out, and the turn inside the ball (C16) is the same open item. The wall was moved in as a whole; a local dent was not tried, and what it costs the chest's other parts was not computed beyond C12's 0.281 l at 15 mm. On loads, this motor carries roll only at a path efficiency of 0.90 or more (C24) and pitch only at a lower arm speed or payload (C26) (`closures.json#/outside_the_ribs`).
+
+## Corrections after round 3 (not refereed)
+
+The claims above are the text review 3 judged and are left as they were. Read them with `responses/response-3.md` and
+`package/data/refined_fits.json`: C11 is withdrawn; the fits outside the ribs in C10, C12, C13, C22, C23, C29, C31 and C32 are better than stated
+(87 mm motor in the fall's way 2.0 mm short, 69 mm motor behind the shoulder 3.0 mm short and fitting with the ribs in 10 mm); C25 tested a
+shift that does not apply, because this study already uses the body mesh's shoulder joint.
