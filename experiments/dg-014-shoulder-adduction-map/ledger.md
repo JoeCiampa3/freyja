@@ -22,6 +22,8 @@ Daedalus's attempt log. Athena never reads it.
 | 16 | answer to round 2: keep-out 195 grid, sensitivity over the model's ranges (35 combinations), hand cost, sweep torque | shoulder task 10.8 mm at 195; singular end 22.9 deg at 195; bent and rotated arm never clear; sweep end 4.72 N m against 6.45 | 25 min |
 | 17 | sweep torque first computed with contacts on | 173 N m, a contact artefact; the runner's gantry runs have contacts off; redone: 4.72 | 3 min |
 | 18 | clock corrected from commit times | P2 33 min (11:12 to 11:45), not the 75 written at the P2 commit | 0 |
+| 19 | Athena round 3 (Sonnet) | 16 upheld, 4 weakened, 1 refuted (C10, my wording) | 70 min wall, 161k tokens |
+| 20 | stop on the round cap; report written | P2+P3 276 min against 240 | 20 min |
 
 In-run questions answered here (no card to Joe):
 - Is the hand part of the reference arm? No: thumb 23.7 mm in the thigh at the zero pose is a mesh hand-pose artefact; reported as C5 and costed.

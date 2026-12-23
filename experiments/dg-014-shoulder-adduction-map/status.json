@@ -2,7 +2,7 @@
   "schema": "agent-status/1",
   "goal": "dg-014-shoulder-adduction-map",
   "title": "A map for how shoulder adduction is treated, from the joint to the sheet, the model and the tools",
-  "phase": "p3-review",
+  "phase": "j2-awaiting-joe",
   "placement": "cloud",
   "models": {
     "daedalus": "fable",
@@ -14,8 +14,8 @@
       "title": "Two-part map: the body in the way (computed) and the joint's own end (sourced)",
       "idea": "Per flexion angle, first contact of the arm's skin with the rest of the body from the envelope cache, capped by the sourced horizontal adduction; the limit is the smaller.",
       "state": "promising",
-      "why": "Free line and hard line over the whole flexion range; the free line converges at 2 mm (0.05 / 0.50 / 0.38 degrees); 25-row table within 0.79 and 1.37 degrees outside one step. Round 2: geometry and table upheld; what the upper-arm results mean for tasks, the required set and the gimbal moves with the keep-out (95 to 195 mm).",
-      "athena": "weakened",
+      "why": "Free line, hard line and table upheld in rounds 2 and 3 with byte-identical reruns. G1 and G3 are not met as written (paper not read on its page; one step interval), so by the ticket this is not 'promising' in the strict sense; reported as such. What the upper-arm results mean moves with the keep-out.",
+      "athena": "upheld",
       "links": [
         "experiments/dg-014-shoulder-adduction-map/package/claims.md"
       ]
@@ -53,7 +53,7 @@
     },
     {
       "text": "With hard skin the arm first touches the chest at 0 degrees hanging, 13.6 at 90 of flexion, 28.1 at 135; touching the other shoulder needs 11 to 25 mm of give depending on the keep-out.",
-      "verdict": "weakened",
+      "verdict": "upheld",
       "links": [
         "experiments/dg-014-shoulder-adduction-map/package/figures/adduction_map.png"
       ]
@@ -73,8 +73,13 @@
       ]
     }
   ],
-  "questions": [],
-  "rounds": 2,
+  "questions": [
+    "Does the paper's page read 137.1 (9.2) for women's horizontal flexion, and does it give the starting position?",
+    "Is 95 mm the right amount of the upper arm's top to leave to the joint?",
+    "Leave rom_sweep as it is, or cap it at the map and change check.sim.rom_reachable?",
+    "Is the free line the v1 limit for commanded poses?"
+  ],
+  "rounds": 3,
   "clock": {
     "p1-explore": {
       "minutes": 35,
@@ -85,8 +90,8 @@
       "turns": 40
     },
     "p3-review": {
-      "minutes": 171,
-      "turns": 80
+      "minutes": 243,
+      "turns": 110
     }
   },
   "updated_commit": "bf103b4fd882"
