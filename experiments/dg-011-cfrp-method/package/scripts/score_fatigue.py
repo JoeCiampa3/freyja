@@ -64,7 +64,17 @@ def main():
                  "tension_only_after_factor": share(v, False) / FT["factor"],
                  "with_compression_after_factor": share(v, True) / FT["factor"],
                  "forged_after_factor": share(v, False, True) / FT["factor"]} for k, v in FT["lives"].items()}
+    # G2: one share for every life. r = share the specimen failed at / the cap; above 2 is "more than twice too conservative".
+    cap = FT["g2_cap"]
+    g2_r = [r["share"] / cap for r in fails]
+    g2 = {"cap": cap, "failures": {"n": len(g2_r), "min_r": min(g2_r), "max_r": max(g2_r), "above_2": sum(1 for x in g2_r if x > 2.0),
+                                   "below_1": sum(1 for x in g2_r if x < 1.0)},
+          "g1_over_g2_at_lives": {k: {"tension_only": share(v, False) / cap, "with_compression": share(v, True) / cap}
+                                  for k, v in FT["lives"].items()}}
+    g1_r = [r["r"] for r in fails]
     out = {"lines": {k: FT[k] for k in ("slope_tension_only", "slope_with_compression", "forged_cap", "factor")},
+           "g2": g2, "g1_failures_above_2": sum(1 for x in g1_r if x > 2.0),
+           "failure_classes": {cls: sum(1 for r in rows if r["outcome"] == cls) for cls in ("failure", "unclear", "survivor")},
            "points": rows, "slope_needed": needed,
            "failures": {"n": len(fails), "min_r": min(r["r"] for r in fails), "max_r": max(r["r"] for r in fails)},
            "survivors": {"n": len(surv), "confirming": sum(1 for r in surv if r["r"] >= 1.0)},
@@ -78,6 +88,7 @@ def main():
     c.write_result("fatigue.json", out)
     print("slope needed:", {k: round(v, 3) for k, v in needed.items()})
     print("failures", out["failures"], "survivors", out["survivors"])
+    print("G2", g2)
     print("other material survivors r:", [round(o["r"], 2) for o in other])
     print("forged", out["forged"])
     for k, v in lives.items():

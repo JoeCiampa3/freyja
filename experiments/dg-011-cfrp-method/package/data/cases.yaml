@@ -8,6 +8,10 @@ design:
   coverage: 0.90          # B-basis: 90 % of the population above the value, 95 % confidence (faa-ar-03-19.b-probability)
   n_assumed: 6            # [design] where a specimen count was not read, the smallest count read in these two sources (6) is
                           # used; it lowers the design value.
+  # Round 2: the draft amendment prescribes 95 % (arms, torso, head, neck) and 99 % (legs, pelvis) coverage, adr-0019's two
+  # reliability classes, not the 90 % the proposal fixed for the scorer. score_coverage.py reruns every design-value score at each
+  # of these, once with the published specimen counts and once with the plan's own count.
+  coverages: [0.90, 0.95, 0.99]
 
 layups:                   # 0 deg is the load direction
   qi:   {half: [45, 0, -45, 90], repeat: 2}                            # 25/50/25, ncamp-im7-8552-mpdr.UNT1.rtd.mean
@@ -37,6 +41,7 @@ materials:
       Yc:  {mean: ncamp-im7-8552-sar.F2cu.rtd.mean, cv: ncamp-im7-8552-mpdr.F2cu.rtd.cv, n: ncamp-im7-8552-mpdr.F2cu.rtd.n}
       S:   {mean: ncamp-im7-8552-sar.IPS5.rtd.mean, cv: ncamp-im7-8552-sar.IPS5.rtd.cv, n: null}   # count not read
     counts_not_read: []
+    one_direction_strip: true
   im7-mtm451:
     name: "IM7 / MTM45-1 unidirectional prepreg, vacuum bag and oven only (NCAMP)"
     p: ncamp-im7-mtm451-mpdr
@@ -48,13 +53,16 @@ materials:
       G12: ncamp-im7-mtm451-mpdr.G12.rtd.mean
       nu12t: ncamp-im7-mtm451-mpdr.nu12c.rtd.mean      # no tension value is reported; the compression one is used for both
       nu12c: ncamp-im7-mtm451-mpdr.nu12c.rtd.mean
-      Xt:  {mean: ncamp-im7-mtm451-sar.F1tu.rtd.mean, cv: ncamp-im7-mtm451-sar.F1tu.rtd.cv, n: ncamp-im7-mtm451-sar.F1tu.rtd.n}   # backed out of cross-ply
+      # No one-direction strip value was read for this material: Xt is the value backed out of a cross-ply laminate, the same
+      # entry as Xtx. Its "0 deg coupon" rows are therefore copies of its "cross-ply coupon" rows (one_direction_strip: false).
+      Xt:  {mean: ncamp-im7-mtm451-sar.F1tu.rtd.mean, cv: ncamp-im7-mtm451-sar.F1tu.rtd.cv, n: ncamp-im7-mtm451-sar.F1tu.rtd.n}
       Xtx: {mean: ncamp-im7-mtm451-sar.F1tu.rtd.mean, cv: ncamp-im7-mtm451-sar.F1tu.rtd.cv, n: ncamp-im7-mtm451-sar.F1tu.rtd.n}
       Xc:  {mean: ncamp-im7-mtm451-sar.F1cu.rtd.mean, cv: ncamp-im7-mtm451-sar.F1cu.rtd.cv, n: ncamp-im7-mtm451-sar.F1cu.rtd.n}
       Yt:  {mean: ncamp-im7-mtm451-sar.F2tu.rtd.mean, cv: ncamp-im7-mtm451-sar.F2tu.rtd.cv, n: ncamp-im7-mtm451-sar.F2tu.rtd.n}
       Yc:  {mean: ncamp-im7-mtm451-sar.F2cu.rtd.mean, cv: ncamp-im7-mtm451-sar.F2cu.rtd.cv, n: ncamp-im7-mtm451-sar.F2cu.rtd.n}
       S:   {mean: ncamp-im7-mtm451-mpdr.IPS5.rtd.mean, cv: null, n: null}                         # scatter and count not read
     counts_not_read: [UNC1]
+    one_direction_strip: false
 
 # Laminate tests per material: <p>.<TEST><k>.rtd.mean/.cv/.n and <p>.<TEST><k>-E.rtd.mean, k = 1 (qi), 2 (soft), 3 (hard).
 tests: [UNT, UNC, OHT, OHC]
@@ -87,6 +95,48 @@ forged:
   notch_reference_tension: J        # the largest hole over width tested (12.7 in 38.1): the notched coupon of the method
   notch_reference_compression: W
 
+# Hole size series (round 2): one laminate, five hole diameters, width 5 x diameter. The method's notched coupon is the 6.35 mm
+# hole (nearest the plan's 6 mm); the other four sizes are predicted from it and from the unnotched value.
+hole_size:
+  unnotched: wisnom-2010-scaling.UNT.un
+  coupon: wisnom-2010-scaling.OHT.d6
+  others: [wisnom-2010-scaling.OHT.d3, wisnom-2010-scaling.OHT.d13, wisnom-2010-scaling.OHT.d25, xu-2014-large-notch.OHT.d51]
+  kt_inf: 3.0                     # quasi-isotropic laminate: the in-plane theory gives exactly 3 (tests/test_cfrp_method.py)
+  read_offsets_mm: [0.0, 0.5, 1.0, 2.0, 3.0]   # [design] where a modelled hole's strain could be read, for the wrong-read table
+
+# Usability counts (scorer S3 a to c). Authored counts, [design]: each is a count of things named in `why`.
+usability:
+  L1 first ply (Tsai-Wu):
+    measured: 9
+    special: 7
+    steps: 3
+    why: "E1, E2, G12, nu12, Xt, Xc, Yt, Yc, S. Strain reading for the four elastic constants and S; a compression fixture for Xc and Yc. Per element: rotate stress into each ply, evaluate the criterion, take the worst ply."
+  L2 fibre strain:
+    measured: 6
+    special: 5
+    steps: 2
+    why: "E1, E2, G12, nu12, Xt, Xc. Strain reading for the four constants; a compression fixture for Xc. Per element: resolve strain along the fibres, compare."
+  L3 own-laminate coupons (the draft):
+    measured: 6
+    special: 3
+    steps: 2
+    why: "Per laminate: tension strength, tension modulus, compression strength, open-hole tension, open-hole compression, short beam. Strain reading for the modulus; an anti-buckling fixture for the two compression types. Per element: resolve strain along the fibres, compare."
+  F1 forged, plain and notched coupons:
+    measured: 5
+    special: 3
+    steps: 2
+    why: "Tension strength, modulus, compression strength, notched tension, notched compression. Strain reading for the modulus; an anti-buckling fixture for the two compression types. Per section: average the principal stress over the net section, compare."
+  G1 fatigue lines:
+    measured: 0
+    special: 0
+    steps: 1
+    why: "No test. Multiply the static design value by the share for the member's life."
+  G2 fatigue strain cap:
+    measured: 0
+    special: 0
+    steps: 1
+    why: "No test. One share for every life."
+
 # Fatigue lines (approach G1). share(N) = allowed peak stress in the cycle over the static value of the same sign and the same
 # notch state. All three constants are [design]: each is the smallest round slope that keeps every failure point read from
 # faa-ar-01-24 on or above the line (needed: 0.094 reversed counting the one unclear point as a failure, 0.070 compression-compression, 0.051
@@ -96,6 +146,8 @@ fatigue:
   slope_with_compression: 0.10    # any cycle that goes into compression (R < 0 or R > 1)
   forged_cap: 0.40                # forged carbon: never above this share, whatever N ([design]; highest level read as surviving 1e6 cycles is 0.42)
   factor: 1.5                     # adr-0019 D2, unchanged
+  g2_cap: 0.20                    # approach G2 [design]: one share for every life, set where the G1 push line stands at the longest
+                                  # life of adr-0019 (1 - 0.10 x 8 = 0.20), so it is as safe as G1 there and simpler everywhere else
   lives: {arms_lifts: 1000000, legs_and_arm_swing: 50000000, pelvis_torso_head: 100000000}   # adr-0019 D2
   points:
     laminate_open_hole: faa-ar-01-24.sn.
@@ -115,6 +167,7 @@ coupon_plan:
   small_strip_thickness_mm: 1.5
   hole_mm: 6.0
   forged_thickness_mm: 4.0
-  forged_width_mm: 38.0           # as feraboli-2009-notched family A; about three chip widths
+  forged_width_mm: 38.0           # as feraboli-2009-notched family A: 4.5 chip widths, 0.75 chip length (chips 50.8 x 8.4 mm there)
+  frame_kN: [50.0, 100.0]         # [design] the two load-frame sizes the plan is costed against
   forged_hole_mm: 12.7
   short_beam_span_over_thickness: 4.0

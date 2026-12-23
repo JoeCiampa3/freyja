@@ -66,7 +66,7 @@ def test_the_committed_results_are_what_the_scripts_write():
     results = PKG / "data" / "results"
     before = {p.name: p.read_text(encoding="utf-8") for p in sorted(results.glob("*.json"))}
     assert before, "no results committed"
-    for script in ("score_laminates", "score_forged", "score_fatigue", "basis_table"):
+    for script in ("score_laminates", "score_forged", "score_fatigue", "score_coverage", "score_hole_size", "basis_table", "claims_numbers"):
         subprocess.run([sys.executable, str(PKG / "scripts" / f"{script}.py")], check=True, capture_output=True, cwd=PKG / "scripts")
     after = {p.name: p.read_text(encoding="utf-8") for p in sorted(results.glob("*.json"))}
     assert before == after
@@ -83,3 +83,25 @@ def test_the_headline_numbers_the_claims_quote():
             assert s["S1"] and s["S2"], key
         if key.startswith("F0 full Kt"):
             assert not s["S2"], key
+
+
+def test_the_hole_rules_on_a_hole_the_coupon_did_not_have():
+    hs = json.loads((PKG / "data" / "results" / "hole_size.json").read_text(encoding="utf-8"))
+    mean = hs["mean"]
+    bigger = [r for r in mean["cases"] if r["hole_mm"] > mean["coupon_hole_mm"]]
+    assert len(bigger) == 3
+    assert all(r["r"]["nominal"] < 1.0 for r in bigger)                 # the coupon's value is unsafe for a bigger hole
+    assert all(0.99 <= r["r"]["stand-off"] <= 1.05 for r in bigger)     # the stand-off read follows the tests (lowest 0.9986)
+    for modes in hs["design"].values():
+        for s in modes.values():
+            assert s["below_1"]["combined"] == 0 and s["above_2"]["combined"] == 0
+
+
+def test_no_recommended_rule_turns_unsafe_at_the_coverage_the_draft_prescribes():
+    cov = json.loads((PKG / "data" / "results" / "coverage.json").read_text(encoding="utf-8"))["scores"]
+    assert sorted(cov) == ["0.90", "0.95", "0.99"]
+    for modes in cov.values():
+        for rows in modes.values():
+            for key in ("own coupons, 24", "hardest laminate stands in, 16", "forged, plain and notched coupon, 21"):
+                assert rows[key]["below_1"] == 0, key
+            assert rows["own coupons, 24"]["above_2"] == 0

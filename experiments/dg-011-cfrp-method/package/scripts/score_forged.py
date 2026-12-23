@@ -33,7 +33,8 @@ def strength(test, letter, basis):
     mean = c.val(base + ".mean")
     if basis == "mean":
         return mean
-    return c.design_value(mean, c.val(base + ".cv"), int(c.val(base + ".n")), D["cv_floor"], D["coverage"])
+    n = D.get("n_override") or int(c.val(base + ".n"))     # score_coverage.py sets the override to the plan's coupon count
+    return c.design_value(mean, c.val(base + ".cv"), n, D["cv_floor"], D["coverage"])
 
 
 def geometry(test, letter):
@@ -49,7 +50,7 @@ def geometry(test, letter):
     return t, w, d
 
 
-def main():
+def compute():
     rows, fitted = [], {}
     for sense, un, oh, coupon, ref in (("T", "UNT", "OHT", F["coupon_tension"], F["notch_reference_tension"]),
                                        ("C", "UNC", "OHC", F["coupon_compression"], F["notch_reference_compression"])):
@@ -115,6 +116,12 @@ def main():
            "thin_cv": c.val(f"{SRC}.UNT.D.cv"),
            "home_made_tension_MPa": c.val("easycomposites-forged.tension"),
            "home_made_over_feraboli": c.val("easycomposites-forged.tension") / c.val(f"{SRC}.UNT.A.mean")}
+    return out
+
+
+def main():
+    out = compute()
+    summary = out["summary"]
     c.write_result("forged.json", out)
     for key in sorted(summary):
         s = summary[key]

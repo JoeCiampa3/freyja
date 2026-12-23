@@ -46,12 +46,21 @@ def main():
                        "strip_mm": [P["forged_width_mm"], P["forged_thickness_mm"]],
                        "load_kN_upper": {"tension": kn(f_t, farea), "compression": kn(f_c, farea)}},
             "small_strip": {"strip_mm": [P["small_strip_width_mm"], P["small_strip_thickness_mm"]],
-                            "load_kN_quasi_isotropic_upper": {t: kn(v, P["small_strip_width_mm"] * P["small_strip_thickness_mm"]) for t, v in worst.items()}},
+                            "load_kN_quasi_isotropic_upper": {t: kn(v, P["small_strip_width_mm"] * P["small_strip_thickness_mm"]) for t, v in worst.items()},
+                            "load_kN_hard_upper": {t: kn(v, P["small_strip_width_mm"] * P["small_strip_thickness_mm"]) for t, v in hard.items()}},
             "optional": ["in-plane shear (+-45 tension) where a laminate lacks +-45 plies", "pin bearing where a bolt bears on the laminate",
                          "curved-beam (corner opening) where a shell has a loaded corner"],
             "share_of_mean_at_plan": {f"cv{int(cv * 100)}": 1.0 - c.k_factor(P["n_per_type"], D["coverage"]) * max(cv, D["cv_floor"]) for cv in cvs},
             "share_of_mean_at_plan_cov95": {f"cv{int(cv * 100)}": 1.0 - c.k_factor(P["n_per_type"], 0.95) * max(cv, D["cv_floor"]) for cv in cvs},
             "share_of_mean_at_plan_cov99": {f"cv{int(cv * 100)}": 1.0 - c.k_factor(P["n_per_type"], 0.99) * max(cv, D["cv_floor"]) for cv in cvs}}
+    # which coupons each load-frame size can break: the largest load of each group against the frame
+    small = P["small_strip_width_mm"] * P["small_strip_thickness_mm"]
+    groups = {"quasi-isotropic, standard strip": max(kn(v, area) for v in worst.values()),
+              "hard laminate, standard strip": max(kn(v, area) for v in hard.values()),
+              "hard laminate, small strip": max(kn(v, small) for v in hard.values()),
+              "forged strip": max(kn(f_t, farea), kn(f_c, farea))}
+    plan["frames"] = {f"{int(f)} kN": {g: {"load_kN": v, "fits": v <= f} for g, v in groups.items()} for f in P["frame_kN"]}
+    plan["forged_thickness_limit_mm"] = {f"{int(f)} kN": f * 1000.0 / (max(f_t, f_c) * P["forged_width_mm"]) for f in P["frame_kN"]}
     c.write_result("coupon_plan.json", plan)
     for cov, t in table.items():
         print(cov, {n: (round(v["k"], 3), round(v["cv10"], 2), round(v["cv15"], 2)) for n, v in t.items()})

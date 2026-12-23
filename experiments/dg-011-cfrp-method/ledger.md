@@ -24,6 +24,14 @@ Daedalus's attempt log. Athena never reads it.
    failure (first read it as a failure and nearly wrote a steeper forged rule).
 7. Reliability mapping: the scorer ran at 90 % coverage (B-basis) as the proposal fixed; the draft amendment uses adr-0019's own
    95 and 99 % classes. Both are in basis.json. A question for Joe.
+8. Round 1 (Athena, Sonnet): 9 upheld, 5 weakened, 1 refuted, 1 untested. She broke the hole check: my draft never said where the
+   strain is read, and with the hole in the model it counted the hole twice (r up to 4.99). My mistake: I scored a nominal rule
+   and wrote a point-wise check. She also caught 90 % scores quoted for a 95/99 % method, four wrong percentages (I had written
+   1 - r for "overpredicts by"), a frame size below my own 71.3 kN, and the silent drop of the shear check and of S3 and G2.
+9. Round 2 work: found a hole-size series (Bristol, IM7/8552, 3.2 to 50.8 mm). It broke the draft a second time: the open-hole
+   coupon value is unsafe for bigger holes (0.75). The stand-off read with d0 from the laminate's own two coupons follows the
+   bigger holes within -0.1 / +3 %. Coverage sweep added; nothing turns unsafe, the transfer rule gets wasteful at 99 %.
+   G2 scored (2.5 to 4.5, fails the "twice" bar). All percentages now computed by claims_numbers.py.
 
 ## Cost
 Helpers 331k tokens. Own fetches 6.

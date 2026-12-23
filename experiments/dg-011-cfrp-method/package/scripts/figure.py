@@ -159,6 +159,41 @@ def panel_fatigue(ax):
     ax.tick_params(length=0)
 
 
+def panel_holes(ax):
+    """Hole size: measured strength of one laminate with five hole sizes against the two hole rules (average inputs)."""
+    import numpy as np
+
+    import cfrplib as c
+    H = c.load_cases()["hole_size"]
+    hs = load("hole_size.json")["mean"]
+    un, oh = c.val(H["unnotched"] + ".mean"), c.val(H["coupon"] + ".mean")
+    d0, dc, kt = hs["d0_mm"], hs["coupon_hole_mm"], H["kt_inf"]
+    ds = np.geomspace(2.0, 70.0, 120)
+    ax.plot(ds, [un * c.point_stress_ratio(d, 5.0 * d, d0, kt) for d in ds], color=BLUE, lw=2, zorder=3)
+    ax.plot([2.0, 70.0], [oh, oh], color=ORANGE, lw=2, zorder=3)
+    ax.plot(ds, [un / (kt * c.finite_width_factor(d, 5.0 * d)) for d in ds], color=AQUA, lw=2, zorder=3)
+    pts = [(r["hole_mm"], r["measured_MPa"]) for r in hs["cases"]]
+    ax.plot([p[0] for p in pts], [p[1] for p in pts], "o", ms=8, color=INK, mec="white", mew=2, zorder=5)
+    ax.plot([dc], [oh], "o", ms=11, mfc="white", mec=INK, mew=2, zorder=5)
+    ax.annotate("the coupon's hole\n(both rules start here)", (dc, oh), xytext=(dc * 1.75, oh + 95), fontsize=8.5, color=INK2, ha="center",
+                arrowprops={"arrowstyle": "-", "color": INK2, "lw": 0.8})
+    ax.text(72, oh + 12, "coupon value used for\nany hole: unsafe when\nthe hole is bigger", color=INK, fontsize=8.5, va="center")
+    ax.text(72, un * c.point_stress_ratio(70, 350, d0, kt) + 6, "read a fixed distance\nin from the hole edge:\nfollows the tests", color=INK, fontsize=8.5, va="bottom")
+    ax.text(72, un / (kt * c.finite_width_factor(70, 350)) - 6, "read the peak at the\nedge: wasteful for\nsmall holes", color=INK, fontsize=8.5, va="top")
+    ax.text(3.45, 478, "tests", color=INK, fontsize=8.5, va="center")
+    ax.set_xscale("log")
+    ax.set_xticks([3.2, 6.4, 12.7, 25.4, 50.8])
+    ax.set_xticklabels(["3.2", "6.4", "12.7", "25.4", "50.8"])
+    ax.minorticks_off()
+    ax.set_xlim(2.0, 70.0)
+    ax.set_ylim(250, 620)
+    ax.set_xlabel("hole diameter, mm (strip five times as wide)")
+    ax.set_ylabel("stress at failure, MPa")
+    ax.set_title("A bigger hole is weaker than the coupon's hole says", loc="left", fontsize=11, color=INK)
+    ax.grid(axis="y", color=GRID, lw=0.8, zorder=0)
+    ax.set_axisbelow(True)
+
+
 def legend_strip(fig):
     fig.text(0.012, 0.965, "How close each rule comes to published tests", fontsize=14, color=INK, weight="bold")
     fig.patches.extend([plt.Rectangle((0.014, 0.928), 0.022, 0.009, transform=fig.transFigure, color=BLUE),
@@ -179,7 +214,8 @@ def main():
     fig.savefig(FIG / "summary.png", dpi=130, metadata={"Software": None})
     plt.close(fig)
     for name, fn, size in (("laminates", panel_laminates, (8.5, 5.4)), ("forged", panel_forged, (8.5, 3.6)),
-                           ("coupon-count", panel_basis, (7.5, 4.2)), ("fatigue", panel_fatigue, (7.5, 4.2))):
+                           ("coupon-count", panel_basis, (7.5, 4.2)), ("fatigue", panel_fatigue, (7.5, 4.2)),
+                           ("holes", panel_holes, (9.2, 4.6))):
         fig, ax = plt.subplots(figsize=size)
         fn(ax)
         fig.tight_layout()

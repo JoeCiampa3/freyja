@@ -17,7 +17,10 @@ def stats(rs):
     rs = sorted(rs)
     n = len(rs)
     med = rs[n // 2] if n % 2 else 0.5 * (rs[n // 2 - 1] + rs[n // 2])
-    return {"n": n, "min": rs[0], "median": med, "max": rs[-1], "below_1": sum(1 for r in rs if r < 1.0), "above_2": sum(1 for r in rs if r > 2.0)}
+    out = {"n": n, "min": rs[0], "median": med, "max": rs[-1], "below_1": sum(1 for r in rs if r < 1.0), "above_2": sum(1 for r in rs if r > 2.0)}
+    if rs[0] < 1.0:
+        out["predicts_too_much_by_up_to"] = 1.0 / rs[0] - 1.0      # r = 0.77 means the rule predicts 30 % more than was measured
+    return out
 
 
 def main():
@@ -51,6 +54,32 @@ def main():
             col(oh, f"N-b point stress, ref own, d0 from qi|{basis}"))
         L[f"hole, point stress, distance carried from the other material|{basis}"] = stats(
             col(oh, f"N-b point stress, ref own, d0 from other material qi|{basis}"))
+    # fibre strain rule, only the material that has a one-direction strip value (round 2: the other material's "0 deg" rows
+    # are copies of its cross-ply rows, see cases.yaml one_direction_strip)
+    cases = c.load_cases()
+    strip = [m for m, v in cases["materials"].items() if v["one_direction_strip"]]
+    for basis in ("mean", "design"):
+        out["laminates"][f"fibre strain, one-direction strip, materials that have one|{basis}"] = stats(
+            [r["r"][f"L2 fibre strain, 0 deg coupon|{basis}"] for r in un if r["material"] in strip])
+        out["laminates"][f"fibre strain, cross-ply-backed value, all materials|{basis}"] = stats(
+            [r["r"][f"L2 fibre strain, cross-ply coupon|{basis}"] for r in un])
+    out["laminates"]["materials_with_one_direction_strip"] = strip
+    out["usability"] = cases["usability"]
+    fat = load("fatigue.json")
+    out["fatigue"] = {"g2": fat["g2"], "g1_failures": fat["failures"], "g1_failures_above_2": fat["g1_failures_above_2"],
+                      "point_classes": fat["failure_classes"], "slope_needed": fat["slope_needed"],
+                      "largest_cycles_in_any_point": fat["largest_cycles_in_any_point"]}
+    cov = load("coverage.json")["scores"]
+    out["working_strain_above_first_ply_by_up_to"] = {f"{k} {mode}": 1.0 / rows["first ply over working stress, 12"]["min"] - 1.0
+                                                      for k, modes in cov.items() for mode, rows in modes.items()}
+    fp_cases = sorted(x["first_ply_over_working"] for x in lam["first_ply_over_working"]["cases"] if x["first_ply_over_working"] < 1.0)
+    out["working_strain_above_first_ply_cases_at_scorer_coverage"] = [1.0 / x - 1.0 for x in fp_cases]
+    hs = load("hole_size.json")["mean"]
+    out["hole_size"] = {"d0_mm": hs["d0_mm"],
+                        "nominal_predicts_too_much_bigger_holes": sorted(1.0 / r["r"]["nominal"] - 1.0 for r in hs["cases"] if r["hole_mm"] > hs["coupon_hole_mm"]),
+                        "stand_off_bigger_holes_r": sorted(r["r"]["stand-off"] for r in hs["cases"] if r["hole_mm"] > hs["coupon_hole_mm"]),
+                        "stand_off_predicts_too_much_smaller_hole": [1.0 / r["r"]["stand-off"] - 1.0 for r in hs["cases"] if r["hole_mm"] < hs["coupon_hole_mm"]],
+                        "combined_mean_range": hs["range"]["combined"]}
     d0 = [v for v in lam["d0_mm"].values() if v]
     out["laminates"]["d0_mm"] = {"n": len(d0), "min": min(d0), "max": max(d0)}
     m = [x["theory_over_measured"] for x in lam["moduli"]]

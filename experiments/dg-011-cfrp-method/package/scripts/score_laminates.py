@@ -22,6 +22,7 @@ def stat(spec, basis):
         return mean
     cv = c.val(spec["cv"]) if spec.get("cv") else D["cv_floor"]
     n = int(c.val(spec["n"])) if spec.get("n") else D["n_assumed"]
+    n = D.get("n_override") or n          # score_coverage.py sets this to the plan's coupon count
     return c.design_value(mean, cv, n, D["cv_floor"], D["coverage"])
 
 
@@ -117,7 +118,7 @@ def notch_open_hole_value(mat, layup, sense, basis, ref):
     return ref_strain(mat, ref, test, basis) * laminate(mat, layup, sense).ex
 
 
-def main():
+def compute():
     rows, moduli, d0s = [], [], {}
     for mat in CASES["materials"]:
         for sense in ("T", "C"):
@@ -198,11 +199,17 @@ def main():
         first_ply = row["measured_MPa"] / row["r"]["L1 tsai-wu first ply|mean"]
         working = row["measured_MPa"] / row["r"]["L3 tested strain, ref own|design"] / 2.0
         onset.append({"material": row["material"], "layup": row["layup"], "test": row["test"], "first_ply_over_working": first_ply / working})
-    out = {"hole_mm": HOLE_D, "width_mm": HOLE_W, "design": D, "d0_mm": d0s, "moduli": moduli, "cases": rows, "summary": summary,
+    out = {"hole_mm": HOLE_D, "width_mm": HOLE_W, "design": dict(D), "d0_mm": d0s, "moduli": moduli, "cases": rows, "summary": summary,
            "first_ply_over_working": {"cases": onset, "min": min(o["first_ply_over_working"] for o in onset),
                                       "max": max(o["first_ply_over_working"] for o in onset),
                                       "below_1": [f"{o['material']} {o['test']} {o['layup']} {o['first_ply_over_working']:.2f}" for o in onset
                                                   if o["first_ply_over_working"] < 1.0]}}
+    return out
+
+
+def main():
+    out = compute()
+    rows, summary, d0s, moduli = out["cases"], out["summary"], out["d0_mm"], out["moduli"]
     c.write_result("laminates.json", out)
     print(f"{len(rows)} cases")
     for key in sorted(summary):

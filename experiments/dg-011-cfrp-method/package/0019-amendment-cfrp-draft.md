@@ -6,7 +6,12 @@ method exists), for roadmap node `rm.v1-cfrp-method`.
 
 Tags as in adr-0019: **[design]** a choice with no source; **[source]** a cited value. Every source value here was read through a
 summarising fetch, not from the raw file, and carries `fetch-summary`; the entry ids are in `package/data/sources/*.yaml`. A claim
-number (C*n*) points into `package/claims.md`, where the script and the number are named.
+number (C*n*) points into `package/claims.md`, where the script and the number are named. Numbers tagged [design] are choices
+and have no claim.
+
+**Which coverage the scores are quoted at.** The scorer was fixed at 90 % coverage before any method was run. This draft
+prescribes 95 % and 99 % (D6b). Every score below is therefore given at all three, from `data/results/coverage.json` (C18).
+Raising the coverage lowers the design value, so it can only move a score away from "unsafe" and towards "too careful".
 
 What stays as adr-0019 has it: the load cases (D1), the static factor 2 and the fatigue factor 1.5, the working lives N, Miner's
 rule, the two reliability classes, the stiffness limits (D3), verification and proof (D4), and the generated spec (D5).
@@ -21,14 +26,21 @@ the largest share of fibres. Five coupon types give the values a check needs:
 |---|---|---|
 | plain strip in tension, with the strain measured | tension strength, laminate modulus, tension failure strain | tension checks; the stiffness the FEA model must reproduce |
 | plain strip in compression | compression strength and failure strain | compression checks |
-| strip with a centred hole, tension | open-hole tension strength (gross section) | tension checks at holes, cut-outs, fasteners and ply ends |
+| strip with a centred hole, tension | open-hole tension strength (gross section) | tension checks at holes and cut-outs; the read distance d0 of (c) |
 | strip with a centred hole, compression | open-hole compression strength | the same in compression |
 | short beam in three-point bending | apparent interlaminar shear strength | through-thickness shear; a quality check on every panel |
 
 No ply strength is measured and no ply failure rule is used. Reason: on 24 published cases neither textbook route is both safe and
-economical. First ply failure (Tsai-Wu) is up to 3.76 times too conservative on design values and still unsafe on three compression
-cases with average values; the fibre-strain shortcut overpredicts by up to 23 % (C3, C4). A laminate's own coupons are right by construction,
-and their design values sit 1.09 to 1.32 below the measured averages (C5).
+economical. First ply failure (Tsai-Wu) is up to 3.76 times too conservative on design values (7 of 12 cases above 2 at every
+coverage) and still unsafe on three compression cases with average values; the fibre-strain shortcut predicts up to 30 % more
+strength than was measured (C3, C4). A laminate's own coupons are right by construction. What the method then costs is the gap
+between a coupon's average and its design value (C5, C18):
+
+| coverage | measured average over design value, the 24 published coupon sets |
+|---|---|
+| 90 % (the scorer) | 1.09 to 1.32 |
+| 95 % (arms, torso, head, neck) | 1.13 to 1.40 |
+| 99 % (legs, pelvis) | 1.20 to 1.61 (1.25 to 1.62 at the plan's 10 coupons) |
 
 **(b) Design value.** For each coupon type: design value = mean x (1 - k x CV), with CV the measured coefficient of variation but
 never less than 6 % [design: the floor the handbook's modified-CV rule uses, `fetch-summary`, read from printed pairs only], and k
@@ -36,8 +48,8 @@ the exact one-sided tolerance factor for the number of coupons at 95 % confidenc
 in D2: 99 % for legs and pelvis, 95 % for arms, torso, head and neck [design: this reuses D2's classes, so a carbon member and a
 metal member in the same place answer to the same reliability figure]. At least 10 coupons per type, from at least 3 panels laid
 up on different days [design]. With 10 coupons and 10 % scatter the design value is 71 % of the mean in the 95 % class and 60 %
-in the 99 % class; at 15 % scatter, 56 % and 40 % (C12). Below 50 % the method calls the sample starved: make more coupons or
-lower the scatter before designing on it [design].
+in the 99 % class; at 15 % scatter, 56 % and 40 % (C12). Below 50 % the method calls the sample starved [design]. More coupons
+help little there (99 % class at 15 % scatter: 49 % with 18 coupons, 54 % with 30), so the cure is a process with less scatter.
 
 **(c) The check: strain along the fibres.** At every checked point the laminate's in-plane strain (membrane plus bending, at both
 faces) is resolved along each fibre direction the laminate has. The strain along a fibre direction must not exceed
@@ -45,25 +57,52 @@ faces) is resolved along each fibre direction the laminate has. The strain along
 - tension: (tension design value / coupon modulus) / 2,
 - compression: (compression design value / coupon modulus) / 2,
 
-under the governing static case of D1, where 2 is D2's static factor, unchanged. Within three hole diameters of a hole, cut-out,
-fastener or the end of a ply, and on any member a knock could have damaged without it showing, the open-hole design values replace the plain ones
-[design: the three diameters; the published hole data are one hole size in one strip width, so the rule covers holes up to the
-tested diameter-to-width ratio and no larger]. A hole larger than tested, or closer than three diameters to another, is modelled
-and judged by test, not by this rule.
+under the governing static case of D1, where 2 is D2's static factor, unchanged.
+
+*At a hole or cut-out* the strain is never read at the edge, and the open-hole value is never compared with a strain that already
+contains the hole (that counts the hole twice, which D2 forbids). One of two reads applies:
+
+1. **A hole no larger than the coupon's hole** (6 mm in the plan), with at least the coupon's width of material per hole diameter:
+   the strain the section would have without the hole (the hole left out of the model), against the open-hole design value over
+   the coupon modulus, over 2. A smaller hole is treated as the coupon's hole.
+2. **A larger hole or cut-out, or any hole that is in the model:** the strain along the fibre direction at a distance d0 in from
+   the edge, at the point of the edge where it is highest, against the *plain* value above. d0 is the distance that makes this
+   rule reproduce the laminate's own open-hole coupon from its plain coupon (`cfrplib.fit_d0`; tension and compression each have
+   their own). The mesh has at least three elements across d0 [design]. Published fits: 0.66 to 1.12 mm (C7, C17).
+
+Why two: on one published laminate tested with holes of 3.2 to 50.8 mm, read 1 with the 6.4 mm coupon predicts 16 to 34 % more
+strength than holes two to eight times larger showed; read 2 lands within -0.1 and +3 % of those three on average values, and
+predicts 14 % too much for the hole half the coupon's size, where read 1 is 10 % on the safe side. The two together: 1.00 to 1.10
+on average values, 1.16 to 1.59 on design values over all three coverages, none unsafe, none above 2 (C17). That series is
+tension only and one laminate; no compression series was read, so read 2 in compression rests on the rule's form alone [open].
+
+*Hidden damage and ply ends* [design, no test read]: on any member a knock could have damaged without it showing, and at the end
+of a ply, the open-hole design values replace the plain ones, compared with the section strain as in read 1 (at a ply end: the
+strain of the thinner side, one laminate thickness away from the step). Holes closer than three diameters to each other, and
+holes loaded by a fastener, are judged by test, not by this rule.
+
+*In-plane shear and off-axis load.* With rule (d) every laminate has fibres at +45 and -45, so shear shows up as strain along
+those fibres and the check above covers it; the coupon, cut along the fibre-rich direction, then stands in for a direction with
+fewer fibres, which is the safe direction of (e). This is an argument, not a score: no shear, two-axis or off-axis test was read.
+The approved proposal had a separate shear-strain check with its own coupon; it is dropped here for that reason, and the +-45
+strip stays in the plan as an optional coupon for a laminate at the 10 % minimum.
 
 The factor 2 is on ultimate failure, because a laminate has no yield. In 9 of 12 published unnotched cases the resulting working
 strain is also below the textbook first-ply-cracking strain; in the 3 tension cases of the material with the weakest transverse
-ply it is 8 to 13 % above it (C6). So factor 2 does not promise a crack-free matrix at the static peak. It is a rare case (D1a);
-the cyclic loads are held far lower by D8.
+ply it is above it, by 9 to 15 % at 90 % coverage, by up to 12 % at 95 % and up to 4 % at 99 % (C6, C18). So factor 2 does not
+promise a crack-free matrix at the static peak. It is a rare case (D1a); the cyclic loads are held far lower by D8.
 
 **(d) Laminate rules** [design, common practice, no source read]: fibres in the 0, +45, -45 and 90 directions, each at least 10 %
 of the plies; balanced and symmetric about the mid-plane; no block of equal plies thicker than the coupon had.
 
 **(e) One laminate standing in for another.** Coupon values of laminate A may be used for laminate B of the same material and
 cure only if A has at least B's share of fibres in the checked direction and at least B's thickest block of equal plies. In the
-published data the hardest laminate's values were safe for the two softer ones in 16 of 16 cases on design values, at a cost of
-up to 2.51 times (15 of 16 within 2.0); the reverse, a softer laminate's values used for a harder one, was unsafe by up to 26 %
-on average values (6 of 8 cases) and 15 % on design values (3 of 8) (C7). The same evidence is why coupons are cut along the fibre-rich direction.
+published data the hardest laminate's values were safe for the two softer ones in 16 of 16 cases on design values at every
+coverage, but at a price: up to 2.51 times too careful at 90 % (15 of 16 within 2.0), up to 2.68 at 95 % (14 of 16), up to 3.07
+at 99 % (12 of 16; 14 of 16 at the plan's 10 coupons). On average values the same transfer is unsafe in 5 of 16, so the design
+margin is what carries it. The reverse, a softer laminate's values used for a harder one, predicted up to 34 % too much strength
+on average values (6 of 8 cases) and 18 % on design values at 90 % coverage (3 of 8) (C7, C18). The same evidence is why coupons
+are cut along the fibre-rich direction. Standing in is a stopgap that costs weight; a laminate that matters gets its own coupons.
 
 **(f) Through the thickness.** Interlaminar shear by hand calculation (1.5 x shear force / section area for a rectangular section)
 against the short-beam design value over 2. A loaded corner (a shell bent open or closed) is not covered until a corner coupon is
@@ -79,7 +118,9 @@ the limit above the part's hottest neighbour.
 ## D7 Forged carbon (compression-moulded chopped fibre)
 
 **(a) Its own coupons, at the part's thickness.** Strips moulded by the recipe at the thinnest structural wall the parts will
-have, as wide as the narrowest loaded feature or wider than three chip lengths, whichever the part needs [design]. Four types:
+have, 38 mm wide: the width of the published strips this rule was scored on, which was 0.75 of that material's chip length and
+4.5 chip widths. Chips no longer than 50 mm [design]. A loaded feature narrower than 38 mm needs a strip of its own width: the
+one narrower published compression strip carried 74 % of the reference (C8). Four types:
 plain tension, plain compression, tension with a hole one third of the width, compression with the same hole. Design values by
 D6(b). Published strips of one material scattered 3 to 19 % (median 8 %), the thinnest (1.93 mm) 19 % (C9).
 
@@ -88,9 +129,12 @@ design value divided by (1 - hole/width), that is, the stress on what is left be
 
 **(c) The check: principal stress on the net section, not the peak.** The largest principal stress (tension) and the smallest
 (compression), averaged over the load-carrying section at a notch, against (b) over 2. The FEA peak at a notch is not compared
-with the allowable. On the 21 published cases that are not themselves the coupons, this rule is safe on design values in all of them, 1.13 to 1.62
-conservative; the metal habit of reading the full peak is 2.14 to 4.31 times too conservative at the 14 holes; and the
-plain-coupon net-section rule alone is unsafe at holes in compression by up to 22 % on average values and 7 % on design values (C8). von Mises is not used: tension and compression strengths differ (257 against 349 MPa in the
+with the allowable. On the 21 published cases that are not themselves the coupons, this rule is safe on design values in all of them at every
+coverage: 1.13 to 1.62 too careful at 90 %, 1.19 to 1.76 at 95 %, 1.31 to 2.09 at 99 % with the published counts (2 of 21 above
+2.0) and 1.24 to 1.90 at the plan's 10 coupons (none above). On average values 3 of the 21 are unsafe, the lowest at 0.90. The
+metal habit of reading the full peak is 2.14 to 4.31 times too careful at the 14 holes; the plain-coupon net-section rule alone
+predicts up to 29 % too much strength at holes in compression on average values and 7 % on design values (C8, C18). The notched
+coupon was added after that failure was seen on these same cases, so the six compression hole results are not a blind test of it. von Mises is not used: tension and compression strengths differ (257 against 349 MPa in the
 reference family).
 
 **(d) Bending coupons do not give tension values.** A maker's sheet for a commercial forged material prints flexural strength
@@ -98,7 +142,7 @@ reference family).
 
 **(e) Nothing is borrowed.** The one home-process figure read (192 MPa, no test standard) is 75 % of the published
 prepreg-chip value (C10); adr-0021 D6(b) already forbids borrowed values. Stiffness checks use the coupon's mean modulus, with the
-note that local modulus scattered 17 to 19 % in the published work.
+note that the modulus of published strips scattered 5 to 19 % between specimens (C9).
 
 ## D8 Fatigue (laminates and forged carbon)
 
@@ -140,37 +184,51 @@ compression, replace it [design]. Miner's rule across blocks stays.
    cases (C2), which is a 5 % strain error if left unscaled. Forged carbon enters as isotropic with the coupon's mean modulus.
 2. **What is read.** Laminates: the in-plane strain tensor at both faces at each check location, not von Mises stress. Forged
    carbon: principal stresses, and section forces across the net section at notches.
-3. **The result step** (where adr-0006 D5c already puts fatigue) resolves strain along each fibre direction, picks plain or
-   open-hole values by D6(c), and writes per case: the governing direction, location, strain, allowable and utilisation.
-4. **Not read:** strain at a free edge, at a ply end or within one thickness of a coupling face; these are singular in a
-   homogenised model. Interlaminar checks are hand calculations (D6f).
-5. **Buckling** stays with adr-0006 D2(c), still open; thin carbon walls make it more pressing, and nothing here closes it.
+3. **The result step** (where adr-0006 D5c already puts fatigue) resolves strain along each fibre direction and writes per case:
+   the governing direction, location, strain, allowable and utilisation.
+4. **Holes.** Either the hole is left out of the model and the section strain at its place is compared with the open-hole value
+   (D6c read 1, small holes only), or the hole is in the model and the strain is read d0 in from its edge and compared with the
+   plain value (read 2). Never the open-hole value against a strain read near a modelled hole: on the published 6.4 mm coupon
+   that mistake is 3.8 times too careful at the edge and still 1.6 times at 3 mm in, at 90 % coverage (C17).
+5. **Not read:** strain at a free edge or closer to a hole edge than d0, at a ply step itself, or within one thickness of a
+   coupling face; these are singular or unresolved in a homogenised model. Interlaminar checks are hand calculations (D6f).
+6. **Buckling** stays with adr-0006 D2(c), still open; thin carbon walls make it more pressing, and nothing here closes it.
 
 ## D10 Bought tubes and plates (adr-0021 D6f)
 
-A maker's "typical" value is an average of unknown scatter. It enters as a mean with 10 % scatter and 6 coupons assumed, which
-gives a design value of 63 % of the printed number in the 95 % class and 49 % in the 99 % class [design], and the member is
-proof-loaded to 1.25 times its governing static load as D4 describes. A maker's stated minimum with its basis may be used as the
+A maker's "typical" value is an average of unknown scatter. It enters as a mean with 10 % scatter and 6 coupons assumed
+[design], which by the table of C12 gives a design value of 63 % of the printed number in the 95 % class, and the member is
+proof-loaded to 1.25 times its governing static load as D4 describes. In the 99 % class the same assumption gives 49 %, below the
+starved line of D6(b): a leg or pelvis member is not designed on a typical value. A maker's stated minimum with its basis may be used as the
 design value. Coupons cut from the bought lot and treated by D6(b) replace both.
 
 ## Consequences
 
 - rm.v1-composites-recipe and rm.v1-forged-recipe can now name their coupon tests: the list is `package/coupon-plan.md`.
-- The coupon tests need a tension and compression frame of about 46 kN for a 25 x 2 mm strip of a strong laminate, or about 21 kN
-  with 15 x 1.5 mm strips (C13). The recipe record chooses the frame or outsourcing (adr-0021 Consequences).
+- The coupon tests set the load frame (C13). A 50 kN frame breaks quasi-isotropic 25 x 2 mm strips (up to 46 kN) and forged
+  strips up to 3.7 mm thick. A laminate with half its plies along the load needs up to 71 kN at that size, so it goes on
+  15 x 1.5 mm strips (32 kN) or a 100 kN frame; a 38 x 4 mm forged strip needs 54 kN. With small strips everywhere, about 32 kN.
+  The recipe record chooses the frame or outsourcing (adr-0021 Consequences).
 - Each extra structural laminate costs 50 coupons, each forged wall thickness 40.
-- Open: the fatigue basis beyond 1e6 cycles; a corner coupon and a bearing coupon; the hand-layup scatter no source gave; the
-  buckling factor of adr-0006 D2(c).
+- Open: the fatigue basis beyond 1e6 cycles; holes in compression at a size other than the coupon's; any shear or two-axis
+  test of the fibre-strain check; a corner coupon and a bearing coupon; the hand-layup scatter no source gave; the buckling
+  factor of adr-0006 D2(c).
 
 ## Rejected options, and why each one died
 
 - *First ply failure from ply strengths.* 2.21 times too conservative at the median on design values, 3.76 at worst, because the
   weak transverse ply value and its large scatter govern (C3).
-- *Fibre strain from a one-direction strip.* Unsafe in 7 of 12 unnotched cases on average values, by up to 23 %, and in 4 of 12
-  on design values (C4).
+- *Fibre strain from a one-direction strip.* For the one material with a one-direction strip value: unsafe in 5 of 6 unnotched
+  cases on average values, predicting up to 30 % too much, and in 4 of 6 on design values at 90 % coverage. With the fibre
+  strength backed out of a cross-ply laminate instead (both materials): 7 of 12 on average values, 3 of 12 on design values (C4).
 - *Full peak stress at holes.* 1.71 to 2.57 times too conservative for laminates, 2.14 to 4.31 for forged carbon (C7, C8).
 - *A fitted distance in from the hole edge (point stress), carried from one laminate to another.* The fitted distance ranged from
-  0.71 to 1.12 mm over eight fits and carrying it across was unsafe by up to 17 % (C7).
+  0.71 to 1.12 mm over eight fits and carrying it across predicted up to 21 % too much (C7). Kept only inside one laminate,
+  fitted from that laminate's own two coupons (D6c read 2).
+- *The open-hole coupon value for a hole of any size.* Predicts 16 to 34 % too much for holes two to eight times the coupon's
+  (C17).
+- *One strain cap for every life instead of the fatigue lines.* Set where the lines end, it is 2.5 to 4.5 times too careful at
+  all eight published failure points (C20).
 - *Vendor or textbook values for an in-house laminate.* adr-0021 D6(b).
 - *Goodman line with an endurance value.* Carbon laminates are weaker in cycles that include compression than a line through the
   tensile strength shows; the two-share rule states that directly.

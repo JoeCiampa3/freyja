@@ -16,6 +16,48 @@
    "open-hole compression"
   ]
  },
+ "forged_thickness_limit_mm": {
+  "100 kN": 7.433838834374071,
+  "50 kN": 3.7169194171870354
+ },
+ "frames": {
+  "100 kN": {
+   "forged strip": {
+    "fits": true,
+    "load_kN": 53.808
+   },
+   "hard laminate, small strip": {
+    "fits": true,
+    "load_kN": 32.082855641325004
+   },
+   "hard laminate, standard strip": {
+    "fits": true,
+    "load_kN": 71.2952347585
+   },
+   "quasi-isotropic, standard strip": {
+    "fits": true,
+    "load_kN": 45.78463385850001
+   }
+  },
+  "50 kN": {
+   "forged strip": {
+    "fits": false,
+    "load_kN": 53.808
+   },
+   "hard laminate, small strip": {
+    "fits": true,
+    "load_kN": 32.082855641325004
+   },
+   "hard laminate, standard strip": {
+    "fits": false,
+    "load_kN": 71.2952347585
+   },
+   "quasi-isotropic, standard strip": {
+    "fits": true,
+    "load_kN": 45.78463385850001
+   }
+  }
+ },
  "laminate": {
   "coupons": 50,
   "load_kN_hard_upper": {
@@ -63,6 +105,10 @@
   "cv5": 0.7611329292836165
  },
  "small_strip": {
+  "load_kN_hard_upper": {
+   "UNC": 18.7461548073,
+   "UNT": 32.082855641325004
+  },
   "load_kN_quasi_isotropic_upper": {
    "OHC": 7.6138801550999995,
    "OHT": 10.550529530325,

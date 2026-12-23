@@ -1,4 +1,9 @@
 {
+ "failure_classes": {
+  "failure": 5,
+  "survivor": 9,
+  "unclear": 3
+ },
  "failures": {
   "max_r": 1.2707314604709146,
   "min_r": 1.0503421725798876,
@@ -11,6 +16,31 @@
   "survivor_cycles": 1000000.0,
   "survivor_share": 0.42,
   "vinyl_ester_share_at_1e6": 0.65
+ },
+ "g1_failures_above_2": 0,
+ "g2": {
+  "cap": 0.2,
+  "failures": {
+   "above_2": 8,
+   "below_1": 0,
+   "max_r": 4.5,
+   "min_r": 2.5,
+   "n": 8
+  },
+  "g1_over_g2_at_lives": {
+   "arms_lifts": {
+    "tension_only": 3.1999999999999997,
+    "with_compression": 1.9999999999999996
+   },
+   "legs_and_arm_swing": {
+    "tension_only": 2.6903089986991944,
+    "with_compression": 1.1505149978319906
+   },
+   "pelvis_torso_head": {
+    "tension_only": 2.6,
+    "with_compression": 0.9999999999999998
+   }
+  }
  },
  "largest_cycles_in_any_point": 1000000.0,
  "lines": {

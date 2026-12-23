@@ -1,0 +1,357 @@
+schema: cfrp-source-extract/1
+reader: hole_size
+sources:
+  - key: wisnom-2010-scaling
+    title: "Scaling effects in notched composites"
+    report: "M. R. Wisnom, S. R. Hallett, C. Soutis, Journal of Composite Materials 44(2), 195-210, Table 1 (tests of Green, Wisnom and Hallett 2007)"
+    year: 2010
+    url: https://core.ac.uk/download/29025863.pdf
+    access: fetch-summary
+    notes: "IM7/8552 prepreg, [45/90/-45/0]4s, 4 mm thick, ply 0.125 mm, width 5 x hole diameter, six specimens per size"
+  - key: xu-2014-large-notch
+    title: "Predicting large notched strength"
+    report: "X. Xu, M. R. Wisnom, S. R. Hallett, ECCM16, 2014, Table 2"
+    year: 2014
+    url: https://research-information.bris.ac.uk/ws/files/66549723/Xu_ECCM16_2014_Predicting_large_notched_strength.pdf
+    access: fetch-summary
+    notes: "same material and layup; repeats the four hole sizes of Green 2007 and adds a 50.8 mm hole in a 254 mm strip"
+entries:
+  - id: wisnom-2010-scaling.UNT.un.mean
+    source: wisnom-2010-scaling
+    quantity: unnotched tension strength
+    layup: "[45/90/-45/0]4s, 25/50/25"
+    condition: "RTD, 4 mm thick, unnotched"
+    statistic: mean
+    value: 929
+    unit: "MPa"
+    value_si: 929
+    where: "Table 1, 4 mm row, sublaminate-level block"
+    confirmed_twice: true
+    note: "the same mean was returned by a fetch of xu-2014-large-notch (929 MPa, no scatter printed there)"
+  - id: wisnom-2010-scaling.UNT.un.cv
+    source: wisnom-2010-scaling
+    quantity: unnotched tension strength, scatter
+    layup: "[45/90/-45/0]4s, 25/50/25"
+    condition: "RTD, 4 mm thick, unnotched"
+    statistic: CV
+    value: 3.9
+    unit: "%"
+    value_si: 0.039
+    where: "Table 1, 4 mm row, sublaminate-level block"
+    confirmed_twice: true
+    note: "the same mean was returned by a fetch of xu-2014-large-notch (929 MPa, no scatter printed there)"
+  - id: wisnom-2010-scaling.UNT.un.n
+    source: wisnom-2010-scaling
+    quantity: unnotched tension strength, specimens
+    layup: "[45/90/-45/0]4s, 25/50/25"
+    condition: "RTD, 4 mm thick, unnotched"
+    statistic: n
+    value: 6
+    unit: "count"
+    value_si: 6
+    where: "Table 1, 4 mm row, sublaminate-level block"
+    confirmed_twice: true
+    note: "six specimens per size stated in the text"
+  - id: wisnom-2010-scaling.OHT.d3.mean
+    source: wisnom-2010-scaling
+    quantity: open-hole tension strength, gross section
+    layup: "[45/90/-45/0]4s, 25/50/25"
+    condition: "RTD, 4 mm thick, hole 3.175 mm, width 15.875 mm"
+    statistic: mean
+    value: 478
+    unit: "MPa"
+    value_si: 478
+    where: "Table 1, 4 mm row, sublaminate-level block"
+    confirmed_twice: true
+    note: "the same mean and scatter were returned by a fetch of xu-2014-large-notch Table 2"
+  - id: wisnom-2010-scaling.OHT.d3.cv
+    source: wisnom-2010-scaling
+    quantity: open-hole tension strength, gross section, scatter
+    layup: "[45/90/-45/0]4s, 25/50/25"
+    condition: "RTD, 4 mm thick, hole 3.175 mm, width 15.875 mm"
+    statistic: CV
+    value: 3.1
+    unit: "%"
+    value_si: 0.031
+    where: "Table 1, 4 mm row, sublaminate-level block"
+    confirmed_twice: true
+    note: "the same mean and scatter were returned by a fetch of xu-2014-large-notch Table 2"
+  - id: wisnom-2010-scaling.OHT.d3.n
+    source: wisnom-2010-scaling
+    quantity: open-hole tension strength, gross section, specimens
+    layup: "[45/90/-45/0]4s, 25/50/25"
+    condition: "RTD, 4 mm thick, hole 3.175 mm, width 15.875 mm"
+    statistic: n
+    value: 6
+    unit: "count"
+    value_si: 6
+    where: "Table 1, 4 mm row, sublaminate-level block"
+    confirmed_twice: true
+    note: "six specimens per size stated in the text"
+  - id: wisnom-2010-scaling.OHT.d3.d
+    source: wisnom-2010-scaling
+    quantity: hole diameter
+    layup: "[45/90/-45/0]4s, 25/50/25"
+    condition: "RTD, 4 mm thick, hole 3.175 mm, width 15.875 mm"
+    statistic: single
+    value: 3.175
+    unit: "mm"
+    value_si: 3.175
+    where: "Table 1, 4 mm row, sublaminate-level block"
+    confirmed_twice: true
+    note: "the same mean and scatter were returned by a fetch of xu-2014-large-notch Table 2"
+  - id: wisnom-2010-scaling.OHT.d3.w
+    source: wisnom-2010-scaling
+    quantity: specimen width
+    layup: "[45/90/-45/0]4s, 25/50/25"
+    condition: "RTD, 4 mm thick, hole 3.175 mm, width 15.875 mm"
+    statistic: single
+    value: 15.875
+    unit: "mm"
+    value_si: 15.875
+    where: "Table 1, 4 mm row, sublaminate-level block"
+    confirmed_twice: true
+    note: "width is 5 x hole diameter in the text; xu-2014 prints 15.9, 31.8, 63.5, 127.0, 254.0 mm"
+  - id: wisnom-2010-scaling.OHT.d6.mean
+    source: wisnom-2010-scaling
+    quantity: open-hole tension strength, gross section
+    layup: "[45/90/-45/0]4s, 25/50/25"
+    condition: "RTD, 4 mm thick, hole 6.35 mm, width 31.75 mm"
+    statistic: mean
+    value: 433
+    unit: "MPa"
+    value_si: 433
+    where: "Table 1, 4 mm row, sublaminate-level block"
+    confirmed_twice: true
+    note: "the same mean and scatter were returned by a fetch of xu-2014-large-notch Table 2"
+  - id: wisnom-2010-scaling.OHT.d6.cv
+    source: wisnom-2010-scaling
+    quantity: open-hole tension strength, gross section, scatter
+    layup: "[45/90/-45/0]4s, 25/50/25"
+    condition: "RTD, 4 mm thick, hole 6.35 mm, width 31.75 mm"
+    statistic: CV
+    value: 2.0
+    unit: "%"
+    value_si: 0.02
+    where: "Table 1, 4 mm row, sublaminate-level block"
+    confirmed_twice: true
+    note: "the same mean and scatter were returned by a fetch of xu-2014-large-notch Table 2"
+  - id: wisnom-2010-scaling.OHT.d6.n
+    source: wisnom-2010-scaling
+    quantity: open-hole tension strength, gross section, specimens
+    layup: "[45/90/-45/0]4s, 25/50/25"
+    condition: "RTD, 4 mm thick, hole 6.35 mm, width 31.75 mm"
+    statistic: n
+    value: 6
+    unit: "count"
+    value_si: 6
+    where: "Table 1, 4 mm row, sublaminate-level block"
+    confirmed_twice: true
+    note: "six specimens per size stated in the text"
+  - id: wisnom-2010-scaling.OHT.d6.d
+    source: wisnom-2010-scaling
+    quantity: hole diameter
+    layup: "[45/90/-45/0]4s, 25/50/25"
+    condition: "RTD, 4 mm thick, hole 6.35 mm, width 31.75 mm"
+    statistic: single
+    value: 6.35
+    unit: "mm"
+    value_si: 6.35
+    where: "Table 1, 4 mm row, sublaminate-level block"
+    confirmed_twice: true
+    note: "the same mean and scatter were returned by a fetch of xu-2014-large-notch Table 2"
+  - id: wisnom-2010-scaling.OHT.d6.w
+    source: wisnom-2010-scaling
+    quantity: specimen width
+    layup: "[45/90/-45/0]4s, 25/50/25"
+    condition: "RTD, 4 mm thick, hole 6.35 mm, width 31.75 mm"
+    statistic: single
+    value: 31.75
+    unit: "mm"
+    value_si: 31.75
+    where: "Table 1, 4 mm row, sublaminate-level block"
+    confirmed_twice: true
+    note: "width is 5 x hole diameter in the text; xu-2014 prints 15.9, 31.8, 63.5, 127.0, 254.0 mm"
+  - id: wisnom-2010-scaling.OHT.d13.mean
+    source: wisnom-2010-scaling
+    quantity: open-hole tension strength, gross section
+    layup: "[45/90/-45/0]4s, 25/50/25"
+    condition: "RTD, 4 mm thick, hole 12.7 mm, width 63.5 mm"
+    statistic: mean
+    value: 374
+    unit: "MPa"
+    value_si: 374
+    where: "Table 1, 4 mm row, sublaminate-level block"
+    confirmed_twice: true
+    note: "the same mean and scatter were returned by a fetch of xu-2014-large-notch Table 2"
+  - id: wisnom-2010-scaling.OHT.d13.cv
+    source: wisnom-2010-scaling
+    quantity: open-hole tension strength, gross section, scatter
+    layup: "[45/90/-45/0]4s, 25/50/25"
+    condition: "RTD, 4 mm thick, hole 12.7 mm, width 63.5 mm"
+    statistic: CV
+    value: 1.0
+    unit: "%"
+    value_si: 0.01
+    where: "Table 1, 4 mm row, sublaminate-level block"
+    confirmed_twice: true
+    note: "the same mean and scatter were returned by a fetch of xu-2014-large-notch Table 2"
+  - id: wisnom-2010-scaling.OHT.d13.n
+    source: wisnom-2010-scaling
+    quantity: open-hole tension strength, gross section, specimens
+    layup: "[45/90/-45/0]4s, 25/50/25"
+    condition: "RTD, 4 mm thick, hole 12.7 mm, width 63.5 mm"
+    statistic: n
+    value: 6
+    unit: "count"
+    value_si: 6
+    where: "Table 1, 4 mm row, sublaminate-level block"
+    confirmed_twice: true
+    note: "six specimens per size stated in the text"
+  - id: wisnom-2010-scaling.OHT.d13.d
+    source: wisnom-2010-scaling
+    quantity: hole diameter
+    layup: "[45/90/-45/0]4s, 25/50/25"
+    condition: "RTD, 4 mm thick, hole 12.7 mm, width 63.5 mm"
+    statistic: single
+    value: 12.7
+    unit: "mm"
+    value_si: 12.7
+    where: "Table 1, 4 mm row, sublaminate-level block"
+    confirmed_twice: true
+    note: "the same mean and scatter were returned by a fetch of xu-2014-large-notch Table 2"
+  - id: wisnom-2010-scaling.OHT.d13.w
+    source: wisnom-2010-scaling
+    quantity: specimen width
+    layup: "[45/90/-45/0]4s, 25/50/25"
+    condition: "RTD, 4 mm thick, hole 12.7 mm, width 63.5 mm"
+    statistic: single
+    value: 63.5
+    unit: "mm"
+    value_si: 63.5
+    where: "Table 1, 4 mm row, sublaminate-level block"
+    confirmed_twice: true
+    note: "width is 5 x hole diameter in the text; xu-2014 prints 15.9, 31.8, 63.5, 127.0, 254.0 mm"
+  - id: wisnom-2010-scaling.OHT.d25.mean
+    source: wisnom-2010-scaling
+    quantity: open-hole tension strength, gross section
+    layup: "[45/90/-45/0]4s, 25/50/25"
+    condition: "RTD, 4 mm thick, hole 25.4 mm, width 127 mm"
+    statistic: mean
+    value: 331
+    unit: "MPa"
+    value_si: 331
+    where: "Table 1, 4 mm row, sublaminate-level block"
+    confirmed_twice: true
+    note: "the same mean and scatter were returned by a fetch of xu-2014-large-notch Table 2"
+  - id: wisnom-2010-scaling.OHT.d25.cv
+    source: wisnom-2010-scaling
+    quantity: open-hole tension strength, gross section, scatter
+    layup: "[45/90/-45/0]4s, 25/50/25"
+    condition: "RTD, 4 mm thick, hole 25.4 mm, width 127 mm"
+    statistic: CV
+    value: 3.0
+    unit: "%"
+    value_si: 0.03
+    where: "Table 1, 4 mm row, sublaminate-level block"
+    confirmed_twice: true
+    note: "the same mean and scatter were returned by a fetch of xu-2014-large-notch Table 2"
+  - id: wisnom-2010-scaling.OHT.d25.n
+    source: wisnom-2010-scaling
+    quantity: open-hole tension strength, gross section, specimens
+    layup: "[45/90/-45/0]4s, 25/50/25"
+    condition: "RTD, 4 mm thick, hole 25.4 mm, width 127 mm"
+    statistic: n
+    value: 6
+    unit: "count"
+    value_si: 6
+    where: "Table 1, 4 mm row, sublaminate-level block"
+    confirmed_twice: true
+    note: "six specimens per size stated in the text"
+  - id: wisnom-2010-scaling.OHT.d25.d
+    source: wisnom-2010-scaling
+    quantity: hole diameter
+    layup: "[45/90/-45/0]4s, 25/50/25"
+    condition: "RTD, 4 mm thick, hole 25.4 mm, width 127 mm"
+    statistic: single
+    value: 25.4
+    unit: "mm"
+    value_si: 25.4
+    where: "Table 1, 4 mm row, sublaminate-level block"
+    confirmed_twice: true
+    note: "the same mean and scatter were returned by a fetch of xu-2014-large-notch Table 2"
+  - id: wisnom-2010-scaling.OHT.d25.w
+    source: wisnom-2010-scaling
+    quantity: specimen width
+    layup: "[45/90/-45/0]4s, 25/50/25"
+    condition: "RTD, 4 mm thick, hole 25.4 mm, width 127 mm"
+    statistic: single
+    value: 127
+    unit: "mm"
+    value_si: 127
+    where: "Table 1, 4 mm row, sublaminate-level block"
+    confirmed_twice: true
+    note: "width is 5 x hole diameter in the text; xu-2014 prints 15.9, 31.8, 63.5, 127.0, 254.0 mm"
+  - id: xu-2014-large-notch.OHT.d51.mean
+    source: xu-2014-large-notch
+    quantity: open-hole tension strength, gross section
+    layup: "[45/90/-45/0]4s, 25/50/25"
+    condition: "RTD, 4 mm thick, hole 50.8 mm, width 254 mm"
+    statistic: mean
+    value: 323
+    unit: "MPa"
+    value_si: 323
+    where: "Table 2, Scale 16 row"
+    confirmed_twice: false
+    note: "read in one fetch only"
+  - id: xu-2014-large-notch.OHT.d51.cv
+    source: xu-2014-large-notch
+    quantity: open-hole tension strength, gross section, scatter
+    layup: "[45/90/-45/0]4s, 25/50/25"
+    condition: "RTD, 4 mm thick, hole 50.8 mm, width 254 mm"
+    statistic: CV
+    value: 3.7
+    unit: "%"
+    value_si: 0.037000000000000005
+    where: "Table 2, Scale 16 row"
+    confirmed_twice: false
+    note: "read in one fetch only"
+  - id: xu-2014-large-notch.OHT.d51.n
+    source: xu-2014-large-notch
+    quantity: open-hole tension strength, gross section, specimens
+    layup: "[45/90/-45/0]4s, 25/50/25"
+    condition: "RTD, 4 mm thick, hole 50.8 mm, width 254 mm"
+    statistic: n
+    value: 3
+    unit: "count"
+    value_si: 3
+    where: "Table 2, Scale 16 row"
+    confirmed_twice: false
+    note: "read in one fetch only"
+  - id: xu-2014-large-notch.OHT.d51.d
+    source: xu-2014-large-notch
+    quantity: hole diameter
+    layup: "[45/90/-45/0]4s, 25/50/25"
+    condition: "RTD, 4 mm thick, hole 50.8 mm, width 254 mm"
+    statistic: single
+    value: 50.8
+    unit: "mm"
+    value_si: 50.8
+    where: "Table 2, Scale 16 row"
+    confirmed_twice: false
+    note: "read in one fetch only"
+  - id: xu-2014-large-notch.OHT.d51.w
+    source: xu-2014-large-notch
+    quantity: specimen width
+    layup: "[45/90/-45/0]4s, 25/50/25"
+    condition: "RTD, 4 mm thick, hole 50.8 mm, width 254 mm"
+    statistic: single
+    value: 254
+    unit: "mm"
+    value_si: 254
+    where: "Table 2, Scale 16 row"
+    confirmed_twice: false
+    note: "width is 5 x hole diameter in the text; xu-2014 prints 15.9, 31.8, 63.5, 127.0, 254.0 mm"
+gaps:
+  - "No hole-size series in compression was read. No hole-size series for a laminate other than quasi-isotropic was read."
+  - "The ply-level-scaled series of the same paper (thick blocks of equal plies, failure by delamination) was not entered: the table columns of the 2 mm and 8 mm rows could not be told apart in the fetch."

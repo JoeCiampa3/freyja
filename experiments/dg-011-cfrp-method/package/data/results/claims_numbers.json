@@ -1,4 +1,47 @@
 {
+ "fatigue": {
+  "g1_failures": {
+   "max_r": 1.2707314604709146,
+   "min_r": 1.0503421725798876,
+   "n": 8
+  },
+  "g1_failures_above_2": 0,
+  "g2": {
+   "cap": 0.2,
+   "failures": {
+    "above_2": 8,
+    "below_1": 0,
+    "max_r": 4.5,
+    "min_r": 2.5,
+    "n": 8
+   },
+   "g1_over_g2_at_lives": {
+    "arms_lifts": {
+     "tension_only": 3.1999999999999997,
+     "with_compression": 1.9999999999999996
+    },
+    "legs_and_arm_swing": {
+     "tension_only": 2.6903089986991944,
+     "with_compression": 1.1505149978319906
+    },
+    "pelvis_torso_head": {
+     "tension_only": 2.6,
+     "with_compression": 0.9999999999999998
+    }
+   }
+  },
+  "largest_cycles_in_any_point": 1000000.0,
+  "point_classes": {
+   "failure": 5,
+   "survivor": 9,
+   "unclear": 3
+  },
+  "slope_needed": {
+   "compression only": 0.0698634424763128,
+   "reversed": 0.09432129235431207,
+   "tension only": 0.05082084140019556
+  }
+ },
  "forged": {
   "cases_total": 23,
   "d0_fitted_mm": {
@@ -40,7 +83,8 @@
    "max": 1.3038674033149174,
    "median": 1.0894941634241244,
    "min": 0.8988326848249028,
-   "n": 21
+   "n": 21,
+   "predicts_too_much_by_up_to": 0.11255411255411252
   },
   "plain coupon net section, holes, compression|design": {
    "above_2": 0,
@@ -48,7 +92,8 @@
    "max": 1.1536102401080257,
    "median": 1.0169056839931676,
    "min": 0.9320248229378744,
-   "n": 6
+   "n": 6,
+   "predicts_too_much_by_up_to": 0.07293279684103071
   },
   "plain coupon net section, holes, compression|mean": {
    "above_2": 0,
@@ -56,7 +101,8 @@
    "max": 0.9628885672367786,
    "median": 0.8487848174643688,
    "min": 0.7779369627507162,
-   "n": 6
+   "n": 6,
+   "predicts_too_much_by_up_to": 0.28545119705340727
   },
   "plain coupon net section, holes, tension|design": {
    "above_2": 0,
@@ -80,7 +126,8 @@
    "max": 1.4694707747025746,
    "median": 1.2107611312690227,
    "min": 0.8822481749356675,
-   "n": 9
+   "n": 9,
+   "predicts_too_much_by_up_to": 0.13346791572894867
   },
   "plain coupon, other strips without a hole|mean": {
    "above_2": 0,
@@ -88,7 +135,8 @@
    "max": 1.105058365758755,
    "median": 0.9105058365758755,
    "min": 0.7363896848137536,
-   "n": 9
+   "n": 9,
+   "predicts_too_much_by_up_to": 0.3579766536964981
   },
   "point stress, distance from the notched coupon, holes|design": {
    "above_2": 0,
@@ -104,7 +152,8 @@
    "max": 1.1010021112182216,
    "median": 0.98261681862688,
    "min": 0.8508428474560797,
-   "n": 12
+   "n": 12,
+   "predicts_too_much_by_up_to": 0.17530517297040538
   },
   "reference_compression_MPa": 349.0,
   "reference_tension_MPa": 257.0,
@@ -115,6 +164,26 @@
    "n_families": 25
   },
   "thin_cv": 0.19
+ },
+ "hole_size": {
+  "combined_mean_range": [
+   0.9986218927068846,
+   1.1039260969976905
+  ],
+  "d0_mm": 0.6573483646957856,
+  "nominal_predicts_too_much_bigger_holes": [
+   0.15775401069518713,
+   0.3081570996978853,
+   0.3405572755417956
+  ],
+  "stand_off_bigger_holes_r": [
+   0.9986218927068846,
+   1.0206036389852942,
+   1.0296357021753033
+  ],
+  "stand_off_predicts_too_much_smaller_hole": [
+   0.14254865628927083
+  ]
  },
  "laminates": {
   "d0_mm": {
@@ -128,7 +197,8 @@
    "max": 1.8326024592232604,
    "median": 1.135493384258913,
    "min": 0.8700313059709867,
-   "n": 12
+   "n": 12,
+   "predicts_too_much_by_up_to": 0.1493839280690752
   },
   "fibre strain 0 deg coupon, unnotched|mean": {
    "above_2": 0,
@@ -136,7 +206,8 @@
    "max": 1.3741092249522082,
    "median": 0.9329827835786915,
    "min": 0.7669954974563474,
-   "n": 12
+   "n": 12,
+   "predicts_too_much_by_up_to": 0.303788618468277
   },
   "fibre strain cross-ply coupon, unnotched|design": {
    "above_2": 0,
@@ -144,7 +215,8 @@
    "max": 1.8326024592232604,
    "median": 1.135493384258913,
    "min": 0.9676473500962268,
-   "n": 12
+   "n": 12,
+   "predicts_too_much_by_up_to": 0.03343433938051499
   },
   "fibre strain cross-ply coupon, unnotched|mean": {
    "above_2": 0,
@@ -152,7 +224,44 @@
    "max": 1.3741092249522082,
    "median": 0.9422358200957168,
    "min": 0.8251851576045234,
-   "n": 12
+   "n": 12,
+   "predicts_too_much_by_up_to": 0.21184923260490596
+  },
+  "fibre strain, cross-ply-backed value, all materials|design": {
+   "above_2": 0,
+   "below_1": 3,
+   "max": 1.8326024592232604,
+   "median": 1.135493384258913,
+   "min": 0.9676473500962268,
+   "n": 12,
+   "predicts_too_much_by_up_to": 0.03343433938051499
+  },
+  "fibre strain, cross-ply-backed value, all materials|mean": {
+   "above_2": 0,
+   "below_1": 7,
+   "max": 1.3741092249522082,
+   "median": 0.9422358200957168,
+   "min": 0.8251851576045234,
+   "n": 12,
+   "predicts_too_much_by_up_to": 0.21184923260490596
+  },
+  "fibre strain, one-direction strip, materials that have one|design": {
+   "above_2": 0,
+   "below_1": 4,
+   "max": 1.2720526837579922,
+   "median": 0.9549285406794453,
+   "min": 0.8700313059709867,
+   "n": 6,
+   "predicts_too_much_by_up_to": 0.1493839280690752
+  },
+  "fibre strain, one-direction strip, materials that have one|mean": {
+   "above_2": 0,
+   "below_1": 5,
+   "max": 1.0847743180650589,
+   "median": 0.8279055776440054,
+   "min": 0.7669954974563474,
+   "n": 6,
+   "predicts_too_much_by_up_to": 0.303788618468277
   },
   "first ply max-stress, unnotched|design": {
    "above_2": 3,
@@ -160,7 +269,8 @@
    "max": 3.0154191611398127,
    "median": 1.7843814447007167,
    "min": 0.9656939722186881,
-   "n": 12
+   "n": 12,
+   "predicts_too_much_by_up_to": 0.035524740516390985
   },
   "first ply max-stress, unnotched|mean": {
    "above_2": 1,
@@ -168,7 +278,8 @@
    "max": 2.040434824426858,
    "median": 1.3971048599418472,
    "min": 0.8235193664135719,
-   "n": 12
+   "n": 12,
+   "predicts_too_much_by_up_to": 0.21430052623413287
   },
   "first ply tsai-wu, unnotched|design": {
    "above_2": 7,
@@ -184,7 +295,8 @@
    "max": 2.5955609847444654,
    "median": 1.7317555027335862,
    "min": 0.86777965476167,
-   "n": 12
+   "n": 12,
+   "predicts_too_much_by_up_to": 0.15236626546014542
   },
   "first_ply_over_working": {
    "below_1": [
@@ -210,7 +322,8 @@
    "max": 1.981005376472281,
    "median": 1.1556591928282776,
    "min": 0.882717732652932,
-   "n": 16
+   "n": 16,
+   "predicts_too_much_by_up_to": 0.13286497258255636
   },
   "hole, full peak stress, own unnotched value|design": {
    "above_2": 5,
@@ -234,7 +347,8 @@
    "max": 1.468971348720773,
    "median": 1.2002266753498931,
    "min": 0.9897506448919254,
-   "n": 12
+   "n": 12,
+   "predicts_too_much_by_up_to": 0.010355492225209595
   },
   "hole, point stress, distance carried from the other material|mean": {
    "above_2": 0,
@@ -242,7 +356,8 @@
    "max": 1.2555814425379284,
    "median": 1.0167510950921486,
    "min": 0.872536750145331,
-   "n": 12
+   "n": 12,
+   "predicts_too_much_by_up_to": 0.14608353153427456
   },
   "hole, point stress, distance carried from the quasi-isotropic laminate|design": {
    "above_2": 0,
@@ -250,7 +365,8 @@
    "max": 1.5563503100576639,
    "median": 1.2441385847111799,
    "min": 0.9315715415803162,
-   "n": 8
+   "n": 8,
+   "predicts_too_much_by_up_to": 0.07345486134495038
   },
   "hole, point stress, distance carried from the quasi-isotropic laminate|mean": {
    "above_2": 0,
@@ -258,8 +374,12 @@
    "max": 1.2990452650885016,
    "median": 1.0389336986127473,
    "min": 0.8261320986577046,
-   "n": 8
+   "n": 8,
+   "predicts_too_much_by_up_to": 0.21046016929350042
   },
+  "materials_with_one_direction_strip": [
+   "im7-8552"
+  ],
   "own coupons, all 24|design": {
    "above_2": 0,
    "below_1": 0,
@@ -274,7 +394,8 @@
    "max": 1.0400665524056132,
    "median": 0.9874723448624771,
    "min": 0.9540754527344909,
-   "n": 24
+   "n": 24,
+   "predicts_too_much_by_up_to": 0.04813513138178327
   },
   "quasi-isotropic values used for the hard laminate, 8|design": {
    "above_2": 0,
@@ -282,7 +403,8 @@
    "max": 1.2229652493659162,
    "median": 1.0629966732697085,
    "min": 0.8513672996886982,
-   "n": 8
+   "n": 8,
+   "predicts_too_much_by_up_to": 0.17458117121205996
   },
   "quasi-isotropic values used for the hard laminate, 8|mean": {
    "above_2": 0,
@@ -290,7 +412,8 @@
    "max": 1.0501682672928991,
    "median": 0.9221352379116765,
    "min": 0.7439497903742829,
-   "n": 8
+   "n": 8,
+   "predicts_too_much_by_up_to": 0.3441767346918636
   },
   "quasi-isotropic values used for the soft laminate, 8|design": {
    "above_2": 0,
@@ -306,7 +429,8 @@
    "max": 1.4295502439072296,
    "median": 1.150872052736431,
    "min": 0.8934263577958502,
-   "n": 8
+   "n": 8,
+   "predicts_too_much_by_up_to": 0.11928643169547293
   },
   "theory_over_measured_modulus": {
    "max": 1.0481351313817833,
@@ -330,8 +454,46 @@
   ]
  },
  "sources": {
-  "confirmed_twice": 331,
-  "entries": 719
+  "confirmed_twice": 354,
+  "entries": 747
+ },
+ "usability": {
+  "F1 forged, plain and notched coupons": {
+   "measured": 5,
+   "special": 3,
+   "steps": 2,
+   "why": "Tension strength, modulus, compression strength, notched tension, notched compression. Strain reading for the modulus; an anti-buckling fixture for the two compression types. Per section: average the principal stress over the net section, compare."
+  },
+  "G1 fatigue lines": {
+   "measured": 0,
+   "special": 0,
+   "steps": 1,
+   "why": "No test. Multiply the static design value by the share for the member's life."
+  },
+  "G2 fatigue strain cap": {
+   "measured": 0,
+   "special": 0,
+   "steps": 1,
+   "why": "No test. One share for every life."
+  },
+  "L1 first ply (Tsai-Wu)": {
+   "measured": 9,
+   "special": 7,
+   "steps": 3,
+   "why": "E1, E2, G12, nu12, Xt, Xc, Yt, Yc, S. Strain reading for the four elastic constants and S; a compression fixture for Xc and Yc. Per element: rotate stress into each ply, evaluate the criterion, take the worst ply."
+  },
+  "L2 fibre strain": {
+   "measured": 6,
+   "special": 5,
+   "steps": 2,
+   "why": "E1, E2, G12, nu12, Xt, Xc. Strain reading for the four constants; a compression fixture for Xc. Per element: resolve strain along the fibres, compare."
+  },
+  "L3 own-laminate coupons (the draft)": {
+   "measured": 6,
+   "special": 3,
+   "steps": 2,
+   "why": "Per laminate: tension strength, tension modulus, compression strength, open-hole tension, open-hole compression, short beam. Strain reading for the modulus; an anti-buckling fixture for the two compression types. Per element: resolve strain along the fibres, compare."
+  }
  },
  "void_knockdown_per_percent": 0.07,
  "wet_layup_over_autoclave": {
@@ -341,5 +503,18 @@
   "flexure.qi": 0.74,
   "tension.0-8": 0.76,
   "tension.qi": 0.72
- }
+ },
+ "working_strain_above_first_ply_by_up_to": {
+  "0.90 plan count (10)": 0.16258050455647632,
+  "0.90 published counts": 0.14586727811355704,
+  "0.95 plan count (10)": 0.11738979732596877,
+  "0.95 published counts": 0.1084991673348954,
+  "0.99 plan count (10)": 0.030460061924342474,
+  "0.99 published counts": 0.03695419215517859
+ },
+ "working_strain_above_first_ply_cases_at_scorer_coverage": [
+  0.14586727811355704,
+  0.10964903514011604,
+  0.09219214503004047
+ ]
 }
