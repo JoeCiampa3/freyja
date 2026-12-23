@@ -50,16 +50,49 @@ def test_a_fall_with_contacts_steps_bit_for_bit_the_same(plain, dressed):
     assert np.array_equal(ends[0][0], ends[1][0]) and np.array_equal(ends[0][1], ends[1][1])
 
 
-def test_each_solid_rides_one_body_and_every_body_has_one(parts):
-    bodies = [n for n, _ in __import__("envelope.skin", fromlist=["skin"]).body_origins()]
+BODIES = [n for n, _ in __import__("envelope.skin", fromlist=["skin"]).body_origins()]
+
+
+def test_each_solid_rides_one_body_but_the_waist_and_every_body_has_one(parts):
+    trunk = [BODIES.index(b) for b in ("pelvis", "abdomen", "thorax")]
     drawn = set()
     for p in parts:
         assert np.isfinite(p.V).all() and p.T.min() >= 0 and p.T.max() < len(p.V), p.name
-        assert np.allclose(p.W.sum(1), 1), p.name
-        if not p.name.startswith(("upper_", "sole_")):                                             # a shoe bends at the toes, nothing else bends
-            assert ((p.W == 0) | (p.W == 1)).all(), p.name
-        drawn |= {bodies[j] for j in np.flatnonzero(p.W.any(0))}
-    assert drawn == set(bodies)
+        assert np.allclose(p.W.sum(1), 1) and p.W.min() >= 0, p.name
+        soft = ((p.W != 0) & (p.W != 1)).any(1)
+        if p.name == "shell":
+            assert soft.any() and np.allclose(p.W[soft][:, trunk].sum(1), 1)
+        elif not p.name.startswith(("upper_", "sole_")):                                           # a shoe bends at the toes
+            assert not soft.any(), p.name
+        drawn |= {BODIES[j] for j in np.flatnonzero(p.W.any(0))}
+    assert drawn == set(BODIES)
+
+
+def test_the_waists_ends_stay_with_the_pelvis_and_the_chest(parts):
+    """A waist that turned as one rigid piece stood out as a wedge above the pelvis when she bent forward (memo 142c)."""
+    shell, = [p for p in parts if p.name == "shell"]
+    low, waist, high = (BODIES.index(b) for b in ("pelvis", "abdomen", "thorax"))
+    assert not (shell.W[:, waist] == 1).any() or shell.V[shell.W[:, waist] == 1][:, 2].min() > 1.04
+    z = shell.V[:, 2]
+    near = shell.W[:, waist] > 0
+    assert z[near].min() >= 0.969 and z[near].max() <= 1.13                                         # between the two joints, not past them
+    both = near & (shell.W[:, low] > 0)
+    order = np.argsort(z[both])
+    assert np.corrcoef(z[both][order], shell.W[both, low][order])[0, 1] < -0.9
+
+
+def test_a_dark_ring_stands_out_at_each_shoulder(parts):
+    joint, = [p for p in parts if p.name == "joint"]
+    shell, = [p for p in parts if p.name == "shell"]
+    st, chest = model.load_style(figure="shapes"), BODIES.index("thorax")
+    for sign in (-1, 1):
+        ring = joint.V[(joint.W[:, chest] == 1) & (np.sign(joint.V[:, 1]) == sign)]
+        assert len(ring) > 100
+        c = ring.mean(0)
+        at = shell.V[(shell.W[:, chest] == 1) & (np.abs(shell.V[:, 1] - sign * st["collar_y_m"]) < 0.004)]
+        top = at[np.abs(at[:, 0] - c[0]) < 0.02][:, 2].max()
+        assert ring[:, 2].max() > top + 0.002                                                      # clear of the chest above
+    assert st["collar_m"] > st["shoulder_m"]                                                       # and wider than the arm that leaves it
 
 
 def test_the_two_sides_mirror_each_other(parts):
