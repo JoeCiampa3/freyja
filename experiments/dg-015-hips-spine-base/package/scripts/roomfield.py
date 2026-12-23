@@ -116,6 +116,7 @@ AXES = {"across the body": (0, 1, 0), "fore and aft": (1, 0, 0), "upright": (0, 
 
 
 FLOOR = float(f.HJC[2])        # the hip plane: Harmonia's lower end of the pelvis (bodyplan/placement.yaml), below it the thighs move
+CLEAR_ = 5.0                   # mm between two parts (Harmonia's clearance rule, as fitlib.CLEAR)
 PERINEUM = 30.0                # mm either side of the midline: the strip under the pelvis the thighs do not sweep [design]
 
 
@@ -158,9 +159,23 @@ def slot_scan(F, r_ball=53.3, step=6.0, zgrid=GZ, thigh=False, floor_mode="plane
                    "best_at": [round(float(v), 0) for v in Cs[k]] if k >= 0 else None, "size_mm": [d, L], "source": src}
             if ok.any():
                 rec["box_mm"] = [[round(float(Cs[ok][:, j].min())), round(float(Cs[ok][:, j].max()))] for j in range(3)]
+            rec["two_at_once"] = _two(Cs[ok], np.array(ax, float), d, L)
             rec["_centres"] = Cs[ok]
             out[f"{name} | axis {aname}"] = rec
     return out
+
+
+def _two(Cs, ax, d, L):
+    """Whether two of this cylinder fit at once on the same axis direction: some pair of the centres that fit is clear of each other by
+    the clearance (apart along the axis by the length, or across it by the diameter). The count is of centres that have such a partner."""
+    if len(Cs) < 2:
+        return {"possible": False, "centres_with_a_partner": 0}
+    Cs = Cs[:: max(1, len(Cs) // 1500)]
+    D = Cs[:, None, :] - Cs[None, :, :]
+    al = np.abs(D @ ax)
+    ra = np.linalg.norm(D - (D @ ax)[..., None] * ax, axis=2)
+    ok = (al >= L + CLEAR_) | (ra >= d + CLEAR_)
+    return {"possible": bool(ok.any()), "centres_with_a_partner": int(ok.any(axis=1).sum()), "of_centres_tried": int(len(Cs))}
 
 
 def picture(slots, w, out, title, pick):
@@ -211,7 +226,7 @@ def main() -> int:
     doc = {"schema": "dg-015-slots/1", "generated_by": "experiments/dg-015-hips-spine-base/package/scripts/roomfield.py",
            "grid_mm": H, "scan_step_mm": 6.0, "rules_mm": {"shell": f.SHELL, "clearance": f.CLEAR}, "pelvis_and_belly": {}, "thigh": {}}
     keep = {}
-    for r, fm in ((53.3, "plane"), (45.0, "plane"), (35.0, "plane"), (0.0, "plane"), (53.3, "perineum"), (45.0, "perineum"), (53.3, "none")):
+    for r, fm in ((53.3, "perineum"), (45.0, "perineum"), (35.0, "perineum"), (25.0, "perineum"), (0.0, "perineum"), (53.3, "plane"), (45.0, "plane"), (35.0, "plane"), (0.0, "plane"), (53.3, "none")):
         s = slot_scan(F["M"], r_ball=r, floor_mode=fm)
         keep[(r, fm)] = s
         doc["pelvis_and_belly"][f"joint room radius {r}, floor {fm}"] = {k: {a: b for a, b in v.items() if not a.startswith("_")} for k, v in s.items()}
@@ -226,8 +241,8 @@ def main() -> int:
     for k, v in st.items():
         print(f"  {k:62s} places {v['centres_that_fit']:5d}  best {v['best_margin_mm']} at {v['best_at']}  box {v.get('box_mm')}")
     pick = ["AKE90-8 with its plate", "RI85 housed", "RO60 lite housed"]
-    picture(keep[(53.3, "plane")], w, PKG / "figures/slots-pelvis-53.png", "Places a motor fits in the pelvis and belly, by the way its axis points (53.3 mm kept free round each hip joint)", pick)
-    picture(keep[(0.0, "plane")], w, PKG / "figures/slots-pelvis-0.png", "The same with nothing kept free round the hip joints: what the joint rooms cost", pick)
+    picture(keep[(53.3, "perineum")], w, PKG / "figures/slots-pelvis-53.png", "Places a motor fits in the pelvis and belly, by the way its axis points (53.3 mm kept free round each hip joint)", pick)
+    picture(keep[(0.0, "perineum")], w, PKG / "figures/slots-pelvis-0.png", "The same with nothing kept free round the hip joints: what the joint rooms cost", pick)
     return 0
 
 

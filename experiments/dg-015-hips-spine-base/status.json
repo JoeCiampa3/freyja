@@ -15,7 +15,7 @@
       "idea": "Scan where a motor of each size has room in the pelvis and belly and which way its axis can point, before building any drive.",
       "state": "promising",
       "why": "With 53.3 mm kept free at each hip joint an AKE90-8 with its plate has no place (best -0.8 mm), with its drum -8.5; an RI85 has 24 places, an RO60 lite 1264. The joint rooms are what shut the large motors out: 901 places without them.",
-      "athena": null,
+      "athena": "weakened",
       "links": [
         "experiments/dg-015-hips-spine-base/package/claims.md"
       ]
@@ -26,7 +26,7 @@
       "idea": "Flexion as the last hip axis with its AKE90-8 in the thigh on a rope wheel; turn and side swing from small drives in the pelvis.",
       "state": "promising",
       "why": "Loads close at a ratio of 3.2 (0.834 at 48 V, direct basis; fails on the filtered basis as the present order does). The motor with a 25 mm drum sits in the thigh at -0.3 to +0.9 mm. The two pelvis drives pass on kit motors as single cranks; their linkage and the joint are not drawn, so by the scorer this is a lead and not a fit.",
-      "athena": null,
+      "athena": "weakened",
       "links": [
         "experiments/dg-015-hips-spine-base/package/claims.md"
       ]
@@ -37,7 +37,7 @@
       "idea": "One motor and a pulley arc on each shaft, every part in one plane, with the levers of the goal moved one at a time.",
       "state": "disproven",
       "why": "Forward-back misses alone by 22.5 mm (4:1) to 25.6 mm (5.65:1), side by 19.5 mm, with or without joint rooms, at 108 shaft places.",
-      "athena": null,
+      "athena": "upheld",
       "links": [
         "experiments/dg-015-hips-spine-base/package/claims.md"
       ]
@@ -46,9 +46,9 @@
       "id": "A4",
       "title": "Spine bend drives as tangent screws",
       "idea": "A screw along a tangent of a small arc on the shaft, a band each way, kit motors.",
-      "state": "disproven",
-      "why": "Loads pass (0.834 forward-back, 0.936 side). Fit: forward-back -12.8 mm in the form whose loads pass (fits with no joint rooms, +4.8), -1.4 with the motor in line where loads fail; side -13.6 mm, and still -10.2 with no joint rooms.",
-      "athena": null,
+      "state": "running",
+      "why": "Round 1 of the referee: with the shaft moved to (-50, 0, -76) the forward-back screw reaches about +2 mm by my own counting, and the side screw about -3 mm, but my layouts overlap their own shaft wheel and only a 4 mm lead was tried. Being redrawn.",
+      "athena": "weakened",
       "links": [
         "experiments/dg-015-hips-spine-base/package/claims.md"
       ]
@@ -57,14 +57,14 @@
   "findings": [
     {
       "text": "No concept tried fits the pelvis; the ticket's disproven branch applies.",
-      "verdict": null,
+      "verdict": "weakened",
       "links": [
         "experiments/dg-015-hips-spine-base/package/claims.md"
       ]
     },
     {
       "text": "The room kept free at each hip joint decides the hip motors and the forward-back screw drive; it does not decide the cable stages or the side drive, which miss alone.",
-      "verdict": null,
+      "verdict": "weakened",
       "links": [
         "experiments/dg-015-hips-spine-base/package/claims.md"
       ]
@@ -78,7 +78,7 @@
     }
   ],
   "questions": [],
-  "rounds": 0,
+  "rounds": 1,
   "clock": {
     "p1-explore": {
       "minutes": 45,
@@ -86,6 +86,10 @@
     },
     "p2-execute": {
       "minutes": 78,
+      "turns": 1
+    },
+    "p3-review": {
+      "minutes": 92,
       "turns": 1
     }
   },
