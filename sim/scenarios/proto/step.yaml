@@ -219,7 +219,8 @@ params:
                                      # trajectory. BY TRIAL, one value tried (without it: a torque spike at every tip lift)
   walk_handover_weight_s: 0.02       # ... and how long that target's task takes to come in at full weight. At once, the lower back's
                                      # sideways torque went to its limit (128 N m) for up to 10 ms at the tip's lift on a floor of friction
-                                     # 0.6, and peaked at 54 on the published one (18 with it). BY TRIAL, one value tried
+                                     # 0.6 (27 with it). On the published floor its peaks at seeds 0 to 2 were 18, 40 and 14, and are 18, 13
+                                     # and 18. BY TRIAL, one value tried
   walk_pushoff_mu_share: 0.6         # of friction_mu, under the foot that pushes off. The QP's friction is a pyramid: along its diagonal it
                                      # allows 0.85 of the load, and on a floor of friction 0.6 (e3-friction-0p6) the push-off used it and two
                                      # of three walks fell. 0.6 x 0.6 x 1.41 = 0.51 keeps the diagonal inside that floor. BY TRIAL: under both
