@@ -570,6 +570,7 @@
    "pass": true
   }
  ],
+ "generated_by": "fy envelope gates; do not edit, rerun",
  "girth_check": {
   "ankle": {
    "difference_percent": 0.07983873965788867,
@@ -626,6 +627,38 @@
    "z_score": -1.6478685357321121
   }
  },
+ "input_files": {
+  "data/ansur2/ratios.json": "0023d351b944",
+  "data/envelope/body_density.json": "9acf1543ec61",
+  "data/envelope/dumas2015_table1_female.json": "5956f4dff76b",
+  "data/envelope/examples/arm_union_feasible_poses.csv": "80c78fc1622e",
+  "data/envelope/examples/arm_union_infeasible_poses.csv": "8669fbf19173",
+  "data/envelope/examples/arm_union_shapes.yaml": "213a05555d2f",
+  "data/envelope/examples/forearm_box_feasible_poses.csv": "79c6b66c73f5",
+  "data/envelope/examples/forearm_box_infeasible_poses.csv": "09b315798096",
+  "data/envelope/examples/forearm_box_shapes.yaml": "909266906ff6",
+  "data/envelope/examples/pelvis_box_feasible_poses.csv": "d199947bb1a1",
+  "data/envelope/examples/pelvis_box_infeasible_poses.csv": "657dac7f77c5",
+  "data/envelope/examples/pelvis_box_shapes.yaml": "c6c578dbce1f",
+  "data/envelope/examples/rod_feasible_poses.csv": "4ef8a673025e",
+  "data/envelope/examples/rod_infeasible_poses.csv": "f0d0e053facd",
+  "data/envelope/examples/rod_shapes.yaml": "73da5f2d6a30",
+  "data/envelope/examples/thorax_box_feasible_poses.csv": "e7938fb59f7d",
+  "data/envelope/examples/thorax_box_infeasible_poses.csv": "0a2ff6f4c72b",
+  "data/envelope/examples/thorax_box_shapes.yaml": "9e79921f007d",
+  "data/envelope/examples/trunk_union_feasible_poses.csv": "260d460ad53e",
+  "data/envelope/examples/trunk_union_infeasible_poses.csv": "ed6ce1869ece",
+  "data/envelope/examples/trunk_union_shapes.yaml": "d49fbc6bb923",
+  "data/envelope/examples/upper_arm_cylinder_feasible_poses.csv": "bb4c82cc2f3c",
+  "data/envelope/examples/upper_arm_cylinder_infeasible_poses.csv": "d05ba00be17b",
+  "data/envelope/examples/upper_arm_cylinder_shapes.yaml": "c6774ba1d2cd",
+  "data/envelope/reference_densities.json": "382f6492030a",
+  "data/makehuman/base.obj": "8e761e6624b8",
+  "data/makehuman/freyja-body-v3.obj": "0418e7b3531c",
+  "data/makehuman/ruler_measures.json": "40a7a4dc08c9",
+  "params/snapshot.csv": "08f442c49af1"
+ },
+ "inputs": "sha256:ded49499a70a",
  "knee_anchor_mass_sensitivity": {
   "ansur": {
    "cases": {
