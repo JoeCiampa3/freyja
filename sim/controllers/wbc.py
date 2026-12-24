@@ -882,8 +882,11 @@ class Controller:
 
     def _lean_back(self, dt):
         """M6: how far she leans her thorax back about the lower back's joint, rad, to keep her centre of mass over her hips with the
-        arms (and what they carry) out in front."""
-        r, j = self.robot, self.robot.hinge_names.index("lsj_fe")
+        arms (and what they carry) out in front. With the lower back held rigid (experiment E4) she cannot, and lean stays 0."""
+        r = self.robot
+        if "lsj_fe" not in r.hinge_names:
+            return
+        j = r.hinge_names.index("lsj_fe")
         b, at = r.body["thorax"], r.d.xanchor[r.m.dof_jntid[r.hinge_dofs[j]]]
         want = float(self.p["arm_lean_share"]) * self._arms_out_moment() / (float(r.m.body_subtreemass[b]) * r.g * float(r.d.subtree_com[b][2] - at[2]))
         top, step = math.radians(float(self.p["arm_lean_max_deg"])), math.radians(float(self.p["arm_lean_rate_deg_per_s"])) * dt
@@ -1491,7 +1494,8 @@ class Controller:
         dq = ref["stance"]["dq"]
         a_q = (dds * dq + float(p["posture_kp"]) * (ref["q"] + s * dq - r.qpos[r.hinge_qadr])
                + float(p["posture_kd"]) * (ds * dq + self.arm_v - qd[r.hinge_dofs]))
-        a_q[r.hinge_names.index("lsj_fe")] -= float(p["posture_kp"]) * self.lean
+        if "lsj_fe" in r.hinge_names:
+            a_q[r.hinge_names.index("lsj_fe")] -= float(p["posture_kp"]) * self.lean
         if st.walking():
             # M3 pass 1: while walking the legs' sagittal joints (hip and ankle flexion, knee) are only damped by the posture task:
             # pulled to the standing angles (posture_kp) they asked 17 rad/s^2 in double support and 50 to 100 after lift-off, and
