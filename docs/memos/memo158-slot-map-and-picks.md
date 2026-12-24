@@ -1,6 +1,6 @@
 # Memo 158: which motor fits where, and a way to work with provisional choices
 
-@@STATE@@
+STATE: base fead9131c7f0 | brief architecture sha256:1b95d98f2eda, ariadne sha256:97e5b717332b | snapshot sha256:08f442c49af1 | tests 4961/5050 | dirty no
 
 **Review: light.** Reading time about five minutes. One small thing to decide.
 
