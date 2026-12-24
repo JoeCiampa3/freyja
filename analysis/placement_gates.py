@@ -24,16 +24,16 @@ PELVIS = {"best pack": ([-25.132, 30.2646, 68.2361], [-0.0375, 0.0586, 0.9976]),
 
 
 def found(content, rules, variant, st):
-    f = runs._have(ROOT, content, rules, runs.segment_inputs(ROOT, content.segment, rules), st, variant)
+    f = runs._have(ROOT, content, rules, runs.segment_inputs(ROOT, content.segment, rules, content.mounted), st, variant)
     if not f.is_file():                                # the content's own run, where the search chose that shape itself
-        f = runs._have(ROOT, content, rules, runs.segment_inputs(ROOT, content.segment, rules), solve.Settings(), None)
+        f = runs._have(ROOT, content, rules, runs.segment_inputs(ROOT, content.segment, rules, content.mounted), solve.Settings(), None)
         d = json.loads(f.read_text(encoding="utf-8"))
         return f"{d['slack_mm']} (its own run, shapes {[p['shape_names'] for p in d['parts']]})"
     return json.loads(f.read_text(encoding="utf-8"))["slack_mm"]
 
 
 def shank(rules, contents):
-    sp = runs.load_space(ROOT, "seg.shank", rules)
+    sp = runs.load_space(ROOT, "seg.shank", rules, None, False)
     for c in contents:
         for split, (t, u) in SHANK.items():
             if c.segment == "seg.shank" and split in c.splits:
@@ -47,7 +47,7 @@ def shank(rules, contents):
 
 
 def pelvis(rules, contents):
-    sp = runs.load_space(ROOT, "seg.pelvis", rules)
+    sp = runs.load_space(ROOT, "seg.pelvis", rules, None, False)
     c = next(c for c in contents if c.segment == "seg.pelvis" and not any("spine" in s for s in c.splits))
     v = {"without": "cable-stages"}                    # the record placed no cable stage
     p, _ = rl.build(c, rules, sp, v)
@@ -57,7 +57,7 @@ def pelvis(rules, contents):
 
 
 def cage(rules, contents):
-    sp = runs.load_space(ROOT, rules["cage"]["segment"], rules)
+    sp = runs.load_space(ROOT, rules["cage"]["segment"], rules, None, False)
     want = json.loads((ROOT / rules["cage"]["file"]).read_text(encoding="utf-8"))["check"]["cage_cover_enclosure_l"]
     got = sp.litres(sp.inside & (sp.seg.sd >= sp.shell))
     print(f"P7 inside the cage wall: {got:.3f} l against cage_cover's {want} l ({100 * (got / want - 1):+.2f} %)")

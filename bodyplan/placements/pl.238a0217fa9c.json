@@ -1,0 +1,472 @@
+{
+ "binding": [
+  {
+   "a": "elbow-board",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -0.38,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "yaw-board",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -0.05,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "elbow-board",
+   "asks_slack": true,
+   "b": "humerus",
+   "margin_mm": 1.04,
+   "rule": "bone"
+  },
+  {
+   "a": "elbow-motor + elbow-screw",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": 1.06,
+   "rule": "skin"
+  },
+  {
+   "a": "yaw-board",
+   "asks_slack": true,
+   "b": "humerus",
+   "margin_mm": 1.11,
+   "rule": "bone"
+  },
+  {
+   "a": "yaw-board",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": 1.14,
+   "rule": "skin"
+  },
+  {
+   "a": "elbow-board",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": 1.14,
+   "rule": "skin"
+  },
+  {
+   "a": "elbow-board",
+   "asks_slack": true,
+   "b": "yaw-board",
+   "margin_mm": 1.15,
+   "rule": "part to part"
+  },
+  {
+   "a": "elbow-motor + elbow-screw",
+   "asks_slack": true,
+   "b": "elbow-board",
+   "margin_mm": 1.16,
+   "rule": "part to part"
+  }
+ ],
+ "converged": false,
+ "estimates": [],
+ "fixed": [],
+ "generated_by": "fy bodyplan place (tools/placement/runs.py)",
+ "held": [
+  {
+   "gap_mm": 4.47,
+   "holder": "bone line",
+   "part": "elbow-motor + elbow-screw",
+   "reach_mm": 15,
+   "side": null
+  },
+  {
+   "gap_mm": 6.04,
+   "holder": "humerus",
+   "part": "elbow-board",
+   "reach_mm": 25,
+   "side": null
+  },
+  {
+   "gap_mm": 6.11,
+   "holder": "humerus",
+   "part": "yaw-board",
+   "reach_mm": 25,
+   "side": null
+  }
+ ],
+ "id": "pl.238a0217fa9c",
+ "inputs": {
+  "envelope": "8aff8ba087e4",
+  "ledger": "upper_arm_R",
+  "regions": {
+   "beside the bone": {
+    "avoid": [
+     {
+      "at": [
+       0.0,
+       0.0,
+       -127.7
+      ],
+      "diameter": 22,
+      "length": 255.4,
+      "name": "humerus",
+      "type": "cylinder"
+     }
+    ],
+    "base": "any",
+    "hold": [
+     {
+      "at": [
+       0.0,
+       0.0,
+       -127.7
+      ],
+      "diameter": 22,
+      "length": 255.4,
+      "name": "humerus",
+      "type": "cylinder"
+     }
+    ],
+    "reach_mm": 25
+   },
+   "in line with the bone": {
+    "base": "any",
+    "casing_mm": 4,
+    "hold": [
+     {
+      "at": [
+       0.0,
+       0.0,
+       -127.7
+      ],
+      "length": 255.4,
+      "name": "bone line",
+      "radius": 0.001,
+      "type": "capsule"
+     }
+    ],
+    "reach_mm": 15
+   }
+  },
+  "shell_mm": 5.0
+ },
+ "margins": [
+  {
+   "a": "elbow-board",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -0.38,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "yaw-board",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -0.05,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "elbow-board",
+   "asks_slack": true,
+   "b": "humerus",
+   "margin_mm": 1.04,
+   "rule": "bone"
+  },
+  {
+   "a": "elbow-motor + elbow-screw",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": 1.06,
+   "rule": "skin"
+  },
+  {
+   "a": "yaw-board",
+   "asks_slack": true,
+   "b": "humerus",
+   "margin_mm": 1.11,
+   "rule": "bone"
+  },
+  {
+   "a": "yaw-board",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": 1.14,
+   "rule": "skin"
+  },
+  {
+   "a": "elbow-board",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": 1.14,
+   "rule": "skin"
+  },
+  {
+   "a": "elbow-board",
+   "asks_slack": true,
+   "b": "yaw-board",
+   "margin_mm": 1.15,
+   "rule": "part to part"
+  },
+  {
+   "a": "elbow-motor + elbow-screw",
+   "asks_slack": true,
+   "b": "elbow-board",
+   "margin_mm": 1.16,
+   "rule": "part to part"
+  },
+  {
+   "a": "elbow-motor + elbow-screw",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": 9.44,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "elbow-motor + elbow-screw",
+   "asks_slack": false,
+   "b": "bone line",
+   "margin_mm": 10.53,
+   "rule": "held"
+  }
+ ],
+ "not_placed": [
+  {
+   "tenant": "elbow-motor",
+   "what": "its cable pair to the elbow"
+  },
+  {
+   "tenant": "elbow-board",
+   "what": "its cables"
+  },
+  {
+   "tenant": "yaw-board",
+   "what": "its cables"
+  }
+ ],
+ "outcome": "fits",
+ "parts": [
+  {
+   "axis": [
+    -0.0532,
+    -0.0727,
+    -0.9959
+   ],
+   "centre_mm": [
+    1.05,
+    4.34,
+    -148.51
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": false,
+   "part": "elbow-motor + elbow-screw",
+   "region": "in line with the bone",
+   "rpy_deg": [
+    -176.61,
+    3.903,
+    94.859
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "diameter": 52.0,
+     "length": 44.0,
+     "type": "cylinder"
+    },
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      56.4
+     ],
+     "diameter": 14,
+     "length": 76.8,
+     "type": "cylinder"
+    }
+   ],
+   "tenant": "elbow-motor"
+  },
+  {
+   "axis": [
+    0.8594,
+    -0.5101,
+    0.0338
+   ],
+   "centre_mm": [
+    -16.23,
+    18.66,
+    -93.06
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": false,
+   "part": "elbow-board",
+   "region": "beside the bone",
+   "rpy_deg": [
+    -63.59,
+    85.642,
+    -94.348
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "half": [
+      26.9,
+      19.4,
+      5.55
+     ],
+     "type": "box"
+    }
+   ],
+   "tenant": "elbow-board"
+  },
+  {
+   "axis": [
+    0.8873,
+    0.4611,
+    -0.0031
+   ],
+   "centre_mm": [
+    17.77,
+    15.13,
+    -69.82
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": false,
+   "part": "yaw-board",
+   "region": "beside the bone",
+   "rpy_deg": [
+    -106.443,
+    89.38,
+    -78.982
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "half": [
+      26.9,
+      19.4,
+      5.55
+     ],
+     "type": "box"
+    }
+   ],
+   "tenant": "yaw-board"
+  }
+ ],
+ "proofs": [],
+ "room_alone": [
+  {
+   "best_mm": 2.38,
+   "part": "elbow-motor + elbow-screw"
+  },
+  {
+   "best_mm": 3.44,
+   "part": "elbow-board"
+  },
+  {
+   "best_mm": 3.44,
+   "part": "yaw-board"
+  }
+ ],
+ "sampled_slack_mm": 1.15,
+ "schema": "placement-run/1",
+ "seeds": [
+  1.04,
+  -0.0
+ ],
+ "segment": "seg.upper_arm",
+ "settings": {
+  "coarse_mm": 12.0,
+  "elite": 4,
+  "fine_mm": 4.0,
+  "lps": 60,
+  "more": 60,
+  "push": 60,
+  "refine": 4,
+  "rethrow": 12,
+  "starts": 16,
+  "throws": 24,
+  "tries": 48
+ },
+ "slack_mm": 1.04,
+ "solver": "3",
+ "spread": {
+  "segment": {
+   "left_l": 0.485,
+   "need_l": 0.076,
+   "ok": true
+  }
+ },
+ "starts_used": 16,
+ "tenants": [
+  {
+   "count": 1,
+   "id": "shell-skin",
+   "role": "wall"
+  },
+  {
+   "count": 1,
+   "id": "harness",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "sensors",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "bone",
+   "role": "wall"
+  },
+  {
+   "count": 1,
+   "id": "elbow-motor",
+   "role": "near"
+  },
+  {
+   "count": 1,
+   "id": "elbow-screw",
+   "role": "attached"
+  },
+  {
+   "count": 1,
+   "id": "elbow-board",
+   "role": "float"
+  },
+  {
+   "count": 1,
+   "id": "elbow-pulley",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "yaw-motor",
+   "role": "near"
+  },
+  {
+   "count": 1,
+   "id": "yaw-board",
+   "role": "float"
+  },
+  {
+   "count": 1,
+   "id": "yaw-bearing",
+   "role": "spread"
+  }
+ ],
+ "variant": {
+  "without": "yaw-motor"
+ }
+}

@@ -1,0 +1,17 @@
+# Memo 148 (body plans brief 3): pelvis with what holds its parts. Sizes from memo 143, estimates unless marked known.
+schema: fitout/1
+id: fo.pelvis.bone-mounted-a
+segment: seg.pelvis
+status: proposed
+summary: "Torque box as litres; mounts within reach of where the fitted pelvis bones are."
+source: "memo 148; memo 143"
+answers: null
+supports:
+  jnt.hip: [sp.hip.ake90-mounted]
+  sys.spine: [sp.spine.belly-4to1, sp.spine.belly-5p65to1, sp.spine.pelvis-4to1, sp.spine.pelvis-5p65to1, sp.spine.split-4to1, sp.spine.split-5p65to1]
+restates: [harness, comms-imu]
+tenants:
+  - {id: harness, name: "Harness", volume_l: 0.174, mass_kg: 0.224, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe)"}
+  - {id: comms-imu, name: "Comms hubs and IMU", volume_l: 0.0364, mass_kg: 0.0306, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe): hub and IMU"}
+  - {id: sensors, name: "Sensors: 9 x Ring encoder on the joint (RLS AksIM-2, 29 mm ring); 1 x Motion sensor (Xsens MTi-3)", volume_l: 0.027373, mass_kg: 0.1086, confidence: estimate, source: "data/sensors/sensor-list.md (memo 139, set R)"}
+  - {id: s1-plate, name: "Plate and cup under the L5/S1 pivot", volume_l: 0.0339, mass_kg: 0.27, confidence: estimate, source: "memo 137: about 60 mm across, 12 mm deep; mass as aluminium without the cup"}
