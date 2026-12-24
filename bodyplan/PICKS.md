@@ -22,9 +22,10 @@ To undo a pick, set its `status` to `open` in `bodyplan/picks.yaml` and run `pyt
 
 ### The spine's side-bend drive stays out of the pelvis
 
-- **Why:** The pelvis has no room for both of the spine's bend drives beside the hips. Memo 151 found both screw drives together 13 to 15 mm short, the side-bend one alone 5.3 mm short, and today's cable drives about 19 mm short each.
-- **Agreed:** Joe, 2026-12-24, on memo 151 decision 1: "yeah, I think this is the right way"
+- **Why:** The pelvis has no room for both of the spine's bend drives beside the hips. Memo 151 found both screw drives together 13 to 15 mm short, the side-bend one alone 5.3 mm short, and today's cable drives about 19 mm short each. The pick is part of a wider plan: get the shoulder motors out of the ribcage, at least pitch and ideally roll too, and give side bend the room they leave. Nobody has a layout for that yet, so today the pick makes the chest worse on paper.
+- **Agreed:** Joe, 2026-12-24, on memo 151 decision 1: "yeah, I think this is the right way". Kept on the same day after memo 158 showed what it costs the chest.
 - **What would reopen it:**
+  - No way is found to get the shoulder motors out of the ribcage, so the chest never gets the room.
   - The top of the spine turns out to have no room for it either. Today it does not: the chest is short with it there, and whether that changes depends on where the shoulder motors go (memo 156).
   - The pivot test measures less friction than we assume, so a smaller side-bend motor would do.
   - The room kept free at each hip joint shrinks a lot. It is a 53.3 mm ball now, and memo 153 asks for 55 to 60 mm.
@@ -51,7 +52,7 @@ Numbers the next study may use in place of the recorded ones. They sort no body 
 
 ## Under study, not picks
 
-- **Shoulder pitch motor at the shoulder.** A direction, not a pick. Joe wants it kept alive; it is about 2 mm short and leaves little of the fall travel (memo 152). With the ribs allowed to move in, memo 156 has two small motors behind the shoulder that keep the 60 mm fall travel but need a 35 mm dent in the ribs, or one with a 6 mm dent and a slower arm. Joe has not decided.
+- **Shoulder pitch motor at the shoulder.** A direction, not a pick. Joe wants it kept alive, and ideally the roll motor out of the ribs as well; it is about 2 mm short and leaves little of the fall travel (memo 152). With the ribs allowed to move in, memo 156 has two small motors behind the shoulder that keep the 60 mm fall travel but need a 35 mm dent in the ribs, or one with a 6 mm dent and a slower arm. Joe has not decided.
 - **Hip forward-back motor in the thigh.** Not a pick. Joe doubts it leaves room for the other hip motors and the knee. Memo 151 placed only that motor, with about 10 mm to spare; memo 148 has two hip motors and the knee in the thigh 20.5 mm short.
 
 ## The best 10 plans that carry the picks

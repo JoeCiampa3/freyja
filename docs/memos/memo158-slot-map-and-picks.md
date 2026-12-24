@@ -17,9 +17,10 @@ STATE: base fead9131c7f0 | brief architecture sha256:1b95d98f2eda, ariadne sha25
 
 ![Where each motor has room](memo158-assets/slot-map.png)
 
-**Decision for you**
+**Decision for you** (answered on 2026-12-24)
 
 1. *Keep the side-bend pick switched on?* Recommended: yes. The shoulder study (memo 156) and a flatter side-bend drive are what will prove it right or wrong. If the chest still has no room after both, reopen it.
+   **Your answer: yes, keep it on.** You know it is worse on paper. It is part of a wider plan to get the shoulder motors out of the ribcage, at least pitch and ideally roll too, so that side bend can have the room. There is no layout for that yet, and picks exist so we can explore such a direction without giving anything up.
 
 **What would change this.** A fit here is only a place to start. The drum, the cables, the screwdriver room and the other parts are not in the map. A miss is firm for that motor shape.
 
