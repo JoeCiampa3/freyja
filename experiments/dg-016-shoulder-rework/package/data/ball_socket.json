@@ -1,0 +1,6719 @@
+{
+ "inputs": {
+  "sjc_mm": [
+   17.08,
+   -192.47,
+   -77.63
+  ],
+  "required_directions": {
+   "count": 19078,
+   "used": 2000,
+   "largest_gap_deg": 2.0,
+   "from": "analysis/shoulder_axis_search.py entries A1, A2, A3, B1",
+   "thinning": "farthest-point, started from neutral, the three arc ends and the two B1 corners"
+  },
+  "axial_box_deg": {
+   "external": -99.6,
+   "internal": 67.1,
+   "samples": 9,
+   "from": "snapshot#/shoulder_external_rotation, snapshot#/shoulder_internal_rotation (data/shoulder/inputs/demand.yaml, axial.box over_R, swing-twist zero)"
+  },
+  "demand_ellipsoid_Nm": {
+   "swing": 15.125,
+   "axial": 7.5,
+   "from": "task: 1.25 x 12.1 and 1.25 x 6.0"
+  },
+  "speeds": {
+   "swing_deg_s": 331.8,
+   "swing_loaded_deg_s": 180.0,
+   "axial_rad_s": 11.8,
+   "from": "task"
+  },
+  "tension_N": {
+   "min": 20.0,
+   "tested": [
+    1000.0,
+    2000.0
+   ],
+   "cable_allowed": 2733.0,
+   "allowed_from": "docs/memos/memo94-actuator-map.md"
+  },
+  "humeral_anchor": {
+   "radius_mm": 22.0,
+   "depth_mm": [
+    30.0,
+    110.0
+   ]
+  },
+  "thorax_anchor": {
+   "margin_mm": 3.0,
+   "reach_mm": [
+    34.0,
+    120.0
+   ],
+   "lattice_points": 93707,
+   "from": "scripts/geom.py margin(P, 'T')",
+   "most_lateral_point_mm": -2.0
+  },
+  "search": {
+   "stage1": {
+    "dirs": 60,
+    "psi": 3,
+    "pop": 96,
+    "gens": 150
+   },
+   "stage2": {
+    "dirs": 220,
+    "psi": 5,
+    "pop": 48,
+    "gens": 60
+   },
+   "seeds": [
+    1,
+    2
+   ],
+   "larger_n_started_from_smaller_best": true,
+   "layouts_per_job": 34848
+  }
+ },
+ "lp_check": {
+  "poses": 40,
+  "closure_disagreements": 0,
+  "poses_compared": 16,
+  "sampled_over_exact_min": 0.946,
+  "sampled_over_exact_max": 1.0
+ },
+ "best": {
+  "strict_n4": {
+   "variant": "strict",
+   "n": 4,
+   "r_ball_mm": 25.0,
+   "cables": [
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      45.0,
+      52.0,
+      -68.0
+     ],
+     "thorax_anchor_mm": [
+      62.1,
+      -140.5,
+      -145.6
+     ],
+     "humeral_azimuth_deg": 135.9,
+     "humeral_depth_mm": 34.7
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -61.0,
+      50.0,
+      -4.0
+     ],
+     "thorax_anchor_mm": [
+      -43.9,
+      -142.5,
+      -81.6
+     ],
+     "humeral_azimuth_deg": 145.4,
+     "humeral_depth_mm": 31.0
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      43.0,
+      16.0,
+      -12.0
+     ],
+     "thorax_anchor_mm": [
+      60.1,
+      -176.5,
+      -89.6
+     ],
+     "humeral_azimuth_deg": 340.1,
+     "humeral_depth_mm": 33.9
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -1.0,
+      8.0,
+      42.0
+     ],
+     "thorax_anchor_mm": [
+      16.1,
+      -184.5,
+      -35.6
+     ],
+     "humeral_azimuth_deg": 280.7,
+     "humeral_depth_mm": 85.9
+    }
+   ],
+   "coverage": {
+    "no_cable_through_column": 0.09,
+    "wrench_closure_ignoring_column": 0.233,
+    "clear_and_closed": 0.077,
+    "passes_at_1000N": 0.016,
+    "passes_at_2000N": 0.056,
+    "passes_at_2733N": 0.064,
+    "directions_held_over_whole_axial_range_at_2000N": 0.0,
+    "directions_with_no_axial_angle_held_at_2000N": 0.542
+   },
+   "by_axial_angle_at_2000N": {
+    "-99.6": 0.0,
+    "-78.8": 0.0,
+    "-57.9": 0.009,
+    "-37.1": 0.095,
+    "-16.2": 0.28,
+    "4.6": 0.105,
+    "25.4": 0.015,
+    "46.3": 0.0,
+    "67.1": 0.0
+   },
+   "where": {
+    "behind the frontal plane (phi < -20), elevation 0 to 45": {
+     "directions": 134,
+     "pose_coverage": 0.046,
+     "whole_axial_range": 0.0
+    },
+    "behind the frontal plane (phi < -20), elevation 45 to 90": {
+     "directions": 288,
+     "pose_coverage": 0.087,
+     "whole_axial_range": 0.0
+    },
+    "behind the frontal plane (phi < -20), elevation 90 to 180": {
+     "directions": 125,
+     "pose_coverage": 0.124,
+     "whole_axial_range": 0.0
+    },
+    "abduction (|phi| <= 20), elevation 0 to 45": {
+     "directions": 100,
+     "pose_coverage": 0.119,
+     "whole_axial_range": 0.0
+    },
+    "abduction (|phi| <= 20), elevation 45 to 90": {
+     "directions": 245,
+     "pose_coverage": 0.127,
+     "whole_axial_range": 0.0
+    },
+    "abduction (|phi| <= 20), elevation 90 to 180": {
+     "directions": 134,
+     "pose_coverage": 0.074,
+     "whole_axial_range": 0.0
+    },
+    "forward (20 < phi <= 100), elevation 0 to 45": {
+     "directions": 193,
+     "pose_coverage": 0.007,
+     "whole_axial_range": 0.0
+    },
+    "forward (20 < phi <= 100), elevation 45 to 90": {
+     "directions": 458,
+     "pose_coverage": 0.018,
+     "whole_axial_range": 0.0
+    },
+    "forward (20 < phi <= 100), elevation 90 to 180": {
+     "directions": 248,
+     "pose_coverage": 0.012,
+     "whole_axial_range": 0.0
+    },
+    "across the chest (phi > 100), elevation 0 to 45": {
+     "directions": 21,
+     "pose_coverage": 0.005,
+     "whole_axial_range": 0.0
+    },
+    "across the chest (phi > 100), elevation 45 to 90": {
+     "directions": 38,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "across the chest (phi > 100), elevation 90 to 180": {
+     "directions": 16,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    }
+   },
+   "tmax_needed_N": {
+    "full_coverage": null,
+    "quantiles_over_all_poses": {
+     "p50": null,
+     "p75": null,
+     "p90": null,
+     "p95": null
+    },
+    "worst_among_clear_and_closed": 2179175.923
+   },
+   "per_cable": {
+    "stroke_mm_all_poses": [
+     92.524,
+     85.595,
+     85.597,
+     96.57
+    ],
+    "stroke_mm_held_poses": [
+     54.697,
+     64.51,
+     51.533,
+     61.931
+    ],
+    "arm_mm_max": [
+     41.1,
+     37.973,
+     39.454,
+     42.733
+    ],
+    "peak_speed_m_s": [
+     0.26,
+     0.218,
+     0.242,
+     0.246
+    ],
+    "peak_speed_m_s_swing_and_axial_together": [
+     0.461,
+     0.373,
+     0.436,
+     0.319
+    ],
+    "peak_speed_m_s_loaded_180deg_s": [
+     0.114,
+     0.118,
+     0.11,
+     0.134
+    ]
+   },
+   "corner": {
+    "tension_N": 2000.0,
+    "each_W": [
+     519.196,
+     435.914,
+     483.816,
+     492.817
+    ],
+    "sum_W": 1931.743
+   },
+   "pose_diagnostics": {
+    "cable_within_10deg_of_flipping_sides": 0.008,
+    "max_wrap_deg": 49.409
+   },
+   "coverage_at_2000N_per_seed": [
+    0.044,
+    0.056
+   ],
+   "paths": {
+    "poses_sampled": 28,
+    "share_with_a_cable_outside_the_skin_by_more_than_0_5_10_mm": [
+     0.964,
+     0.964,
+     0.857
+    ],
+    "share_with_a_cable_through_the_ribcage_wall": 0.036
+   }
+  },
+  "strict_n5": {
+   "variant": "strict",
+   "n": 5,
+   "r_ball_mm": 25.0,
+   "cables": [
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      65.0,
+      58.0,
+      -76.0
+     ],
+     "thorax_anchor_mm": [
+      82.1,
+      -134.5,
+      -153.6
+     ],
+     "humeral_azimuth_deg": 140.0,
+     "humeral_depth_mm": 32.6
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -37.0,
+      22.0,
+      -10.0
+     ],
+     "thorax_anchor_mm": [
+      -19.9,
+      -170.5,
+      -87.6
+     ],
+     "humeral_azimuth_deg": 178.6,
+     "humeral_depth_mm": 57.2
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      37.0,
+      6.0,
+      -34.0
+     ],
+     "thorax_anchor_mm": [
+      54.1,
+      -186.5,
+      -111.6
+     ],
+     "humeral_azimuth_deg": 26.2,
+     "humeral_depth_mm": 35.7
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -23.0,
+      8.0,
+      24.0
+     ],
+     "thorax_anchor_mm": [
+      -5.9,
+      -184.5,
+      -53.6
+     ],
+     "humeral_azimuth_deg": 269.5,
+     "humeral_depth_mm": 95.5
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      13.0,
+      8.0,
+      38.0
+     ],
+     "thorax_anchor_mm": [
+      30.1,
+      -184.5,
+      -39.6
+     ],
+     "humeral_azimuth_deg": 312.7,
+     "humeral_depth_mm": 75.6
+    }
+   ],
+   "coverage": {
+    "no_cable_through_column": 0.111,
+    "wrench_closure_ignoring_column": 0.345,
+    "clear_and_closed": 0.11,
+    "passes_at_1000N": 0.071,
+    "passes_at_2000N": 0.097,
+    "passes_at_2733N": 0.101,
+    "directions_held_over_whole_axial_range_at_2000N": 0.0,
+    "directions_with_no_axial_angle_held_at_2000N": 0.394
+   },
+   "by_axial_angle_at_2000N": {
+    "-99.6": 0.0,
+    "-78.8": 0.0,
+    "-57.9": 0.266,
+    "-37.1": 0.259,
+    "-16.2": 0.184,
+    "4.6": 0.12,
+    "25.4": 0.038,
+    "46.3": 0.009,
+    "67.1": 0.001
+   },
+   "where": {
+    "behind the frontal plane (phi < -20), elevation 0 to 45": {
+     "directions": 134,
+     "pose_coverage": 0.112,
+     "whole_axial_range": 0.0
+    },
+    "behind the frontal plane (phi < -20), elevation 45 to 90": {
+     "directions": 288,
+     "pose_coverage": 0.142,
+     "whole_axial_range": 0.0
+    },
+    "behind the frontal plane (phi < -20), elevation 90 to 180": {
+     "directions": 125,
+     "pose_coverage": 0.076,
+     "whole_axial_range": 0.0
+    },
+    "abduction (|phi| <= 20), elevation 0 to 45": {
+     "directions": 100,
+     "pose_coverage": 0.091,
+     "whole_axial_range": 0.0
+    },
+    "abduction (|phi| <= 20), elevation 45 to 90": {
+     "directions": 245,
+     "pose_coverage": 0.2,
+     "whole_axial_range": 0.0
+    },
+    "abduction (|phi| <= 20), elevation 90 to 180": {
+     "directions": 134,
+     "pose_coverage": 0.148,
+     "whole_axial_range": 0.0
+    },
+    "forward (20 < phi <= 100), elevation 0 to 45": {
+     "directions": 193,
+     "pose_coverage": 0.022,
+     "whole_axial_range": 0.0
+    },
+    "forward (20 < phi <= 100), elevation 45 to 90": {
+     "directions": 458,
+     "pose_coverage": 0.07,
+     "whole_axial_range": 0.0
+    },
+    "forward (20 < phi <= 100), elevation 90 to 180": {
+     "directions": 248,
+     "pose_coverage": 0.062,
+     "whole_axial_range": 0.0
+    },
+    "across the chest (phi > 100), elevation 0 to 45": {
+     "directions": 21,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "across the chest (phi > 100), elevation 45 to 90": {
+     "directions": 38,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "across the chest (phi > 100), elevation 90 to 180": {
+     "directions": 16,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    }
+   },
+   "tmax_needed_N": {
+    "full_coverage": null,
+    "quantiles_over_all_poses": {
+     "p50": null,
+     "p75": null,
+     "p90": null,
+     "p95": null
+    },
+    "worst_among_clear_and_closed": 210308.588
+   },
+   "per_cable": {
+    "stroke_mm_all_poses": [
+     89.468,
+     96.017,
+     87.3,
+     73.768,
+     93.261
+    ],
+    "stroke_mm_held_poses": [
+     53.61,
+     81.453,
+     63.365,
+     54.604,
+     74.505
+    ],
+    "arm_mm_max": [
+     39.353,
+     44.193,
+     41.915,
+     34.191,
+     40.951
+    ],
+    "peak_speed_m_s": [
+     0.26,
+     0.256,
+     0.26,
+     0.198,
+     0.237
+    ],
+    "peak_speed_m_s_swing_and_axial_together": [
+     0.448,
+     0.353,
+     0.466,
+     0.253,
+     0.297
+    ],
+    "peak_speed_m_s_loaded_180deg_s": [
+     0.118,
+     0.139,
+     0.125,
+     0.107,
+     0.129
+    ]
+   },
+   "corner": {
+    "tension_N": 2000.0,
+    "each_W": [
+     519.05,
+     511.787,
+     519.092,
+     395.977,
+     474.279
+    ],
+    "sum_W": 2420.185
+   },
+   "pose_diagnostics": {
+    "cable_within_10deg_of_flipping_sides": 0.002,
+    "max_wrap_deg": 56.184
+   },
+   "coverage_at_2000N_per_seed": [
+    0.075,
+    0.097
+   ],
+   "paths": {
+    "poses_sampled": 48,
+    "share_with_a_cable_outside_the_skin_by_more_than_0_5_10_mm": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "share_with_a_cable_through_the_ribcage_wall": 0.0
+   }
+  },
+  "strict_n6": {
+   "variant": "strict",
+   "n": 6,
+   "r_ball_mm": 25.0,
+   "cables": [
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      27.0,
+      58.0,
+      -52.0
+     ],
+     "thorax_anchor_mm": [
+      44.1,
+      -134.5,
+      -129.6
+     ],
+     "humeral_azimuth_deg": 140.0,
+     "humeral_depth_mm": 32.6
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -45.0,
+      22.0,
+      -18.0
+     ],
+     "thorax_anchor_mm": [
+      -27.9,
+      -170.5,
+      -95.6
+     ],
+     "humeral_azimuth_deg": 178.6,
+     "humeral_depth_mm": 57.2
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      71.0,
+      60.0,
+      -34.0
+     ],
+     "thorax_anchor_mm": [
+      88.1,
+      -132.5,
+      -111.6
+     ],
+     "humeral_azimuth_deg": 26.2,
+     "humeral_depth_mm": 35.7
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -19.0,
+      2.0,
+      32.0
+     ],
+     "thorax_anchor_mm": [
+      -1.9,
+      -190.5,
+      -45.6
+     ],
+     "humeral_azimuth_deg": 269.5,
+     "humeral_depth_mm": 107.3
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      13.0,
+      8.0,
+      38.0
+     ],
+     "thorax_anchor_mm": [
+      30.1,
+      -184.5,
+      -39.6
+     ],
+     "humeral_azimuth_deg": 334.1,
+     "humeral_depth_mm": 75.6
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -23.0,
+      8.0,
+      24.0
+     ],
+     "thorax_anchor_mm": [
+      -5.9,
+      -184.5,
+      -53.6
+     ],
+     "humeral_azimuth_deg": 269.5,
+     "humeral_depth_mm": 90.4
+    }
+   ],
+   "coverage": {
+    "no_cable_through_column": 0.18,
+    "wrench_closure_ignoring_column": 0.267,
+    "clear_and_closed": 0.152,
+    "passes_at_1000N": 0.059,
+    "passes_at_2000N": 0.114,
+    "passes_at_2733N": 0.125,
+    "directions_held_over_whole_axial_range_at_2000N": 0.0,
+    "directions_with_no_axial_angle_held_at_2000N": 0.372
+   },
+   "by_axial_angle_at_2000N": {
+    "-99.6": 0.0,
+    "-78.8": 0.001,
+    "-57.9": 0.221,
+    "-37.1": 0.337,
+    "-16.2": 0.263,
+    "4.6": 0.17,
+    "25.4": 0.035,
+    "46.3": 0.002,
+    "67.1": 0.0
+   },
+   "where": {
+    "behind the frontal plane (phi < -20), elevation 0 to 45": {
+     "directions": 134,
+     "pose_coverage": 0.106,
+     "whole_axial_range": 0.0
+    },
+    "behind the frontal plane (phi < -20), elevation 45 to 90": {
+     "directions": 288,
+     "pose_coverage": 0.102,
+     "whole_axial_range": 0.0
+    },
+    "behind the frontal plane (phi < -20), elevation 90 to 180": {
+     "directions": 125,
+     "pose_coverage": 0.037,
+     "whole_axial_range": 0.0
+    },
+    "abduction (|phi| <= 20), elevation 0 to 45": {
+     "directions": 100,
+     "pose_coverage": 0.112,
+     "whole_axial_range": 0.0
+    },
+    "abduction (|phi| <= 20), elevation 45 to 90": {
+     "directions": 245,
+     "pose_coverage": 0.207,
+     "whole_axial_range": 0.0
+    },
+    "abduction (|phi| <= 20), elevation 90 to 180": {
+     "directions": 134,
+     "pose_coverage": 0.132,
+     "whole_axial_range": 0.0
+    },
+    "forward (20 < phi <= 100), elevation 0 to 45": {
+     "directions": 193,
+     "pose_coverage": 0.075,
+     "whole_axial_range": 0.0
+    },
+    "forward (20 < phi <= 100), elevation 45 to 90": {
+     "directions": 458,
+     "pose_coverage": 0.132,
+     "whole_axial_range": 0.0
+    },
+    "forward (20 < phi <= 100), elevation 90 to 180": {
+     "directions": 248,
+     "pose_coverage": 0.102,
+     "whole_axial_range": 0.0
+    },
+    "across the chest (phi > 100), elevation 0 to 45": {
+     "directions": 21,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "across the chest (phi > 100), elevation 45 to 90": {
+     "directions": 38,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "across the chest (phi > 100), elevation 90 to 180": {
+     "directions": 16,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    }
+   },
+   "tmax_needed_N": {
+    "full_coverage": null,
+    "quantiles_over_all_poses": {
+     "p50": null,
+     "p75": null,
+     "p90": null,
+     "p95": null
+    },
+    "worst_among_clear_and_closed": 6480018.113
+   },
+   "per_cable": {
+    "stroke_mm_all_poses": [
+     90.04,
+     113.032,
+     87.212,
+     82.942,
+     93.514,
+     74.036
+    ],
+    "stroke_mm_held_poses": [
+     67.951,
+     86.504,
+     79.541,
+     68.572,
+     73.038,
+     70.391
+    ],
+    "arm_mm_max": [
+     39.353,
+     53.19,
+     41.915,
+     37.269,
+     40.951,
+     34.191
+    ],
+    "peak_speed_m_s": [
+     0.251,
+     0.305,
+     0.256,
+     0.216,
+     0.237,
+     0.198
+    ],
+    "peak_speed_m_s_swing_and_axial_together": [
+     0.442,
+     0.445,
+     0.463,
+     0.262,
+     0.313,
+     0.256
+    ],
+    "peak_speed_m_s_loaded_180deg_s": [
+     0.122,
+     0.165,
+     0.129,
+     0.117,
+     0.129,
+     0.107
+    ]
+   },
+   "corner": {
+    "tension_N": 2000.0,
+    "each_W": [
+     501.47,
+     609.824,
+     512.75,
+     431.639,
+     474.275,
+     395.913
+    ],
+    "sum_W": 2925.872
+   },
+   "pose_diagnostics": {
+    "cable_within_10deg_of_flipping_sides": 0.004,
+    "max_wrap_deg": 57.14
+   },
+   "coverage_at_2000N_per_seed": [
+    0.114,
+    0.11
+   ],
+   "paths": {
+    "poses_sampled": 56,
+    "share_with_a_cable_outside_the_skin_by_more_than_0_5_10_mm": [
+     0.946,
+     0.893,
+     0.714
+    ],
+    "share_with_a_cable_through_the_ribcage_wall": 0.0
+   }
+  },
+  "strict_n8": {
+   "variant": "strict",
+   "n": 8,
+   "r_ball_mm": 25.0,
+   "cables": [
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      27.0,
+      58.0,
+      -52.0
+     ],
+     "thorax_anchor_mm": [
+      44.1,
+      -134.5,
+      -129.6
+     ],
+     "humeral_azimuth_deg": 145.2,
+     "humeral_depth_mm": 32.6
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -45.0,
+      22.0,
+      -18.0
+     ],
+     "thorax_anchor_mm": [
+      -27.9,
+      -170.5,
+      -95.6
+     ],
+     "humeral_azimuth_deg": 178.6,
+     "humeral_depth_mm": 57.2
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      71.0,
+      60.0,
+      -34.0
+     ],
+     "thorax_anchor_mm": [
+      88.1,
+      -132.5,
+      -111.6
+     ],
+     "humeral_azimuth_deg": 105.0,
+     "humeral_depth_mm": 35.7
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -19.0,
+      2.0,
+      32.0
+     ],
+     "thorax_anchor_mm": [
+      -1.9,
+      -190.5,
+      -45.6
+     ],
+     "humeral_azimuth_deg": 269.5,
+     "humeral_depth_mm": 107.3
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      13.0,
+      8.0,
+      38.0
+     ],
+     "thorax_anchor_mm": [
+      30.1,
+      -184.5,
+      -39.6
+     ],
+     "humeral_azimuth_deg": 334.1,
+     "humeral_depth_mm": 50.0
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -23.0,
+      8.0,
+      24.0
+     ],
+     "thorax_anchor_mm": [
+      -5.9,
+      -184.5,
+      -53.6
+     ],
+     "humeral_azimuth_deg": 269.5,
+     "humeral_depth_mm": 90.4
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -23.0,
+      8.0,
+      24.0
+     ],
+     "thorax_anchor_mm": [
+      -5.9,
+      -184.5,
+      -53.6
+     ],
+     "humeral_azimuth_deg": 269.5,
+     "humeral_depth_mm": 90.4
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      71.0,
+      60.0,
+      -54.0
+     ],
+     "thorax_anchor_mm": [
+      88.1,
+      -132.5,
+      -131.6
+     ],
+     "humeral_azimuth_deg": 26.2,
+     "humeral_depth_mm": 35.7
+    }
+   ],
+   "coverage": {
+    "no_cable_through_column": 0.151,
+    "wrench_closure_ignoring_column": 0.326,
+    "clear_and_closed": 0.149,
+    "passes_at_1000N": 0.094,
+    "passes_at_2000N": 0.137,
+    "passes_at_2733N": 0.143,
+    "directions_held_over_whole_axial_range_at_2000N": 0.0,
+    "directions_with_no_axial_angle_held_at_2000N": 0.318
+   },
+   "by_axial_angle_at_2000N": {
+    "-99.6": 0.0,
+    "-78.8": 0.021,
+    "-57.9": 0.319,
+    "-37.1": 0.379,
+    "-16.2": 0.282,
+    "4.6": 0.178,
+    "25.4": 0.058,
+    "46.3": 0.0,
+    "67.1": 0.0
+   },
+   "where": {
+    "behind the frontal plane (phi < -20), elevation 0 to 45": {
+     "directions": 134,
+     "pose_coverage": 0.119,
+     "whole_axial_range": 0.0
+    },
+    "behind the frontal plane (phi < -20), elevation 45 to 90": {
+     "directions": 288,
+     "pose_coverage": 0.115,
+     "whole_axial_range": 0.0
+    },
+    "behind the frontal plane (phi < -20), elevation 90 to 180": {
+     "directions": 125,
+     "pose_coverage": 0.109,
+     "whole_axial_range": 0.0
+    },
+    "abduction (|phi| <= 20), elevation 0 to 45": {
+     "directions": 100,
+     "pose_coverage": 0.127,
+     "whole_axial_range": 0.0
+    },
+    "abduction (|phi| <= 20), elevation 45 to 90": {
+     "directions": 245,
+     "pose_coverage": 0.257,
+     "whole_axial_range": 0.0
+    },
+    "abduction (|phi| <= 20), elevation 90 to 180": {
+     "directions": 134,
+     "pose_coverage": 0.189,
+     "whole_axial_range": 0.0
+    },
+    "forward (20 < phi <= 100), elevation 0 to 45": {
+     "directions": 193,
+     "pose_coverage": 0.079,
+     "whole_axial_range": 0.0
+    },
+    "forward (20 < phi <= 100), elevation 45 to 90": {
+     "directions": 458,
+     "pose_coverage": 0.159,
+     "whole_axial_range": 0.0
+    },
+    "forward (20 < phi <= 100), elevation 90 to 180": {
+     "directions": 248,
+     "pose_coverage": 0.092,
+     "whole_axial_range": 0.0
+    },
+    "across the chest (phi > 100), elevation 0 to 45": {
+     "directions": 21,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "across the chest (phi > 100), elevation 45 to 90": {
+     "directions": 38,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "across the chest (phi > 100), elevation 90 to 180": {
+     "directions": 16,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    }
+   },
+   "tmax_needed_N": {
+    "full_coverage": null,
+    "quantiles_over_all_poses": {
+     "p50": null,
+     "p75": null,
+     "p90": null,
+     "p95": null
+    },
+    "worst_among_clear_and_closed": 190914.249
+   },
+   "per_cable": {
+    "stroke_mm_all_poses": [
+     90.026,
+     113.032,
+     93.991,
+     82.942,
+     95.264,
+     74.036,
+     74.036,
+     85.911
+    ],
+    "stroke_mm_held_poses": [
+     65.675,
+     88.964,
+     72.841,
+     67.281,
+     71.565,
+     68.491,
+     68.491,
+     79.482
+    ],
+    "arm_mm_max": [
+     39.353,
+     53.226,
+     41.915,
+     37.269,
+     40.951,
+     34.191,
+     34.191,
+     41.915
+    ],
+    "peak_speed_m_s": [
+     0.26,
+     0.307,
+     0.252,
+     0.216,
+     0.237,
+     0.198,
+     0.198,
+     0.26
+    ],
+    "peak_speed_m_s_swing_and_axial_together": [
+     0.448,
+     0.445,
+     0.456,
+     0.264,
+     0.329,
+     0.261,
+     0.261,
+     0.466
+    ],
+    "peak_speed_m_s_loaded_180deg_s": [
+     0.121,
+     0.166,
+     0.132,
+     0.117,
+     0.129,
+     0.107,
+     0.107,
+     0.128
+    ]
+   },
+   "corner": {
+    "tension_N": 2000.0,
+    "each_W": [
+     519.079,
+     613.148,
+     504.631,
+     431.639,
+     474.222,
+     395.969,
+     395.969,
+     519.102
+    ],
+    "sum_W": 3853.759
+   },
+   "pose_diagnostics": {
+    "cable_within_10deg_of_flipping_sides": 0.003,
+    "max_wrap_deg": 57.14
+   },
+   "coverage_at_2000N_per_seed": [
+    0.137,
+    0.132
+   ],
+   "paths": {
+    "poses_sampled": 67,
+    "share_with_a_cable_outside_the_skin_by_more_than_0_5_10_mm": [
+     0.985,
+     0.97,
+     0.851
+    ],
+    "share_with_a_cable_through_the_ribcage_wall": 0.0
+   }
+  },
+  "drum_n4": {
+   "variant": "drum",
+   "n": 4,
+   "r_ball_mm": 25.0,
+   "cables": [
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      25.0,
+      10.0,
+      -36.0
+     ],
+     "thorax_anchor_mm": [
+      42.1,
+      -182.5,
+      -113.6
+     ],
+     "humeral_azimuth_deg": 297.1,
+     "humeral_depth_mm": 75.7,
+     "winding": 1
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -23.0,
+      2.0,
+      26.0
+     ],
+     "thorax_anchor_mm": [
+      -5.9,
+      -190.5,
+      -51.6
+     ],
+     "humeral_azimuth_deg": 109.8,
+     "humeral_depth_mm": 48.3,
+     "winding": 1
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      23.0,
+      10.0,
+      36.0
+     ],
+     "thorax_anchor_mm": [
+      40.1,
+      -182.5,
+      -41.6
+     ],
+     "humeral_azimuth_deg": 113.1,
+     "humeral_depth_mm": 69.7,
+     "winding": -1
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -27.0,
+      12.0,
+      -48.0
+     ],
+     "thorax_anchor_mm": [
+      -9.9,
+      -180.5,
+      -125.6
+     ],
+     "humeral_azimuth_deg": 301.0,
+     "humeral_depth_mm": 66.2,
+     "winding": -1
+    }
+   ],
+   "coverage": {
+    "no_cable_through_column": 0.896,
+    "wrench_closure_ignoring_column": 0.726,
+    "clear_and_closed": 0.725,
+    "passes_at_1000N": 0.356,
+    "passes_at_2000N": 0.62,
+    "passes_at_2733N": 0.655,
+    "directions_held_over_whole_axial_range_at_2000N": 0.506,
+    "directions_with_no_axial_angle_held_at_2000N": 0.336
+   },
+   "by_axial_angle_at_2000N": {
+    "-99.6": 0.59,
+    "-78.8": 0.624,
+    "-57.9": 0.629,
+    "-37.1": 0.633,
+    "-16.2": 0.634,
+    "4.6": 0.633,
+    "25.4": 0.635,
+    "46.3": 0.622,
+    "67.1": 0.581
+   },
+   "where": {
+    "behind the frontal plane (phi < -20), elevation 0 to 45": {
+     "directions": 134,
+     "pose_coverage": 0.036,
+     "whole_axial_range": 0.015
+    },
+    "behind the frontal plane (phi < -20), elevation 45 to 90": {
+     "directions": 288,
+     "pose_coverage": 0.894,
+     "whole_axial_range": 0.622
+    },
+    "behind the frontal plane (phi < -20), elevation 90 to 180": {
+     "directions": 125,
+     "pose_coverage": 0.876,
+     "whole_axial_range": 0.464
+    },
+    "abduction (|phi| <= 20), elevation 0 to 45": {
+     "directions": 100,
+     "pose_coverage": 0.248,
+     "whole_axial_range": 0.23
+    },
+    "abduction (|phi| <= 20), elevation 45 to 90": {
+     "directions": 245,
+     "pose_coverage": 1.0,
+     "whole_axial_range": 1.0
+    },
+    "abduction (|phi| <= 20), elevation 90 to 180": {
+     "directions": 134,
+     "pose_coverage": 0.918,
+     "whole_axial_range": 0.918
+    },
+    "forward (20 < phi <= 100), elevation 0 to 45": {
+     "directions": 193,
+     "pose_coverage": 0.056,
+     "whole_axial_range": 0.047
+    },
+    "forward (20 < phi <= 100), elevation 45 to 90": {
+     "directions": 458,
+     "pose_coverage": 0.68,
+     "whole_axial_range": 0.561
+    },
+    "forward (20 < phi <= 100), elevation 90 to 180": {
+     "directions": 248,
+     "pose_coverage": 0.615,
+     "whole_axial_range": 0.472
+    },
+    "across the chest (phi > 100), elevation 0 to 45": {
+     "directions": 21,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "across the chest (phi > 100), elevation 45 to 90": {
+     "directions": 38,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "across the chest (phi > 100), elevation 90 to 180": {
+     "directions": 16,
+     "pose_coverage": 0.076,
+     "whole_axial_range": 0.0
+    }
+   },
+   "tmax_needed_N": {
+    "full_coverage": null,
+    "quantiles_over_all_poses": {
+     "p50": 1269.116,
+     "p75": null,
+     "p90": null,
+     "p95": null
+    },
+    "worst_among_clear_and_closed": 270533.609
+   },
+   "per_cable": {
+    "stroke_mm_all_poses": [
+     175.117,
+     157.564,
+     180.94,
+     196.819
+    ],
+    "stroke_mm_held_poses": [
+     115.105,
+     153.413,
+     165.601,
+     121.858
+    ],
+    "arm_mm_max": [
+     44.956,
+     34.771,
+     43.875,
+     56.365
+    ],
+    "peak_speed_m_s": [
+     0.257,
+     0.199,
+     0.254,
+     0.311
+    ],
+    "peak_speed_m_s_swing_and_axial_together": [
+     0.387,
+     0.335,
+     0.388,
+     0.514
+    ],
+    "peak_speed_m_s_loaded_180deg_s": [
+     0.139,
+     0.108,
+     0.138,
+     0.169
+    ]
+   },
+   "corner": {
+    "tension_N": 2000.0,
+    "each_W": [
+     513.956,
+     398.728,
+     507.121,
+     621.512
+    ],
+    "sum_W": 2041.317
+   },
+   "pose_diagnostics": {
+    "cable_within_10deg_of_flipping_sides": 0.0,
+    "max_wrap_deg": 40.014
+   },
+   "coverage_at_2000N_per_seed": [
+    0.615,
+    0.62
+   ],
+   "paths": {
+    "poses_sampled": 302,
+    "share_with_a_cable_outside_the_skin_by_more_than_0_5_10_mm": [
+     0.974,
+     0.868,
+     0.752
+    ],
+    "share_with_a_cable_through_the_ribcage_wall": 0.0
+   }
+  },
+  "drum_n5": {
+   "variant": "drum",
+   "n": 5,
+   "r_ball_mm": 25.0,
+   "cables": [
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      29.0,
+      10.0,
+      -46.0
+     ],
+     "thorax_anchor_mm": [
+      46.1,
+      -182.5,
+      -123.6
+     ],
+     "humeral_azimuth_deg": 271.7,
+     "humeral_depth_mm": 46.8,
+     "winding": 1
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -21.0,
+      -0.0,
+      28.0
+     ],
+     "thorax_anchor_mm": [
+      -3.9,
+      -192.5,
+      -49.6
+     ],
+     "humeral_azimuth_deg": 174.0,
+     "humeral_depth_mm": 88.3,
+     "winding": 1
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      17.0,
+      2.0,
+      34.0
+     ],
+     "thorax_anchor_mm": [
+      34.1,
+      -190.5,
+      -43.6
+     ],
+     "humeral_azimuth_deg": 132.2,
+     "humeral_depth_mm": 74.1,
+     "winding": -1
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -21.0,
+      -0.0,
+      -58.0
+     ],
+     "thorax_anchor_mm": [
+      -3.9,
+      -192.5,
+      -135.6
+     ],
+     "humeral_azimuth_deg": 292.8,
+     "humeral_depth_mm": 62.6,
+     "winding": -1
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -5.0,
+      62.0,
+      50.0
+     ],
+     "thorax_anchor_mm": [
+      12.1,
+      -130.5,
+      -27.6
+     ],
+     "humeral_azimuth_deg": 169.8,
+     "humeral_depth_mm": 69.7,
+     "winding": -1
+    }
+   ],
+   "coverage": {
+    "no_cable_through_column": 0.885,
+    "wrench_closure_ignoring_column": 0.84,
+    "clear_and_closed": 0.814,
+    "passes_at_1000N": 0.517,
+    "passes_at_2000N": 0.774,
+    "passes_at_2733N": 0.788,
+    "directions_held_over_whole_axial_range_at_2000N": 0.508,
+    "directions_with_no_axial_angle_held_at_2000N": 0.148
+   },
+   "by_axial_angle_at_2000N": {
+    "-99.6": 0.646,
+    "-78.8": 0.717,
+    "-57.9": 0.769,
+    "-37.1": 0.81,
+    "-16.2": 0.845,
+    "4.6": 0.844,
+    "25.4": 0.839,
+    "46.3": 0.784,
+    "67.1": 0.71
+   },
+   "where": {
+    "behind the frontal plane (phi < -20), elevation 0 to 45": {
+     "directions": 134,
+     "pose_coverage": 0.444,
+     "whole_axial_range": 0.381
+    },
+    "behind the frontal plane (phi < -20), elevation 45 to 90": {
+     "directions": 288,
+     "pose_coverage": 0.923,
+     "whole_axial_range": 0.517
+    },
+    "behind the frontal plane (phi < -20), elevation 90 to 180": {
+     "directions": 125,
+     "pose_coverage": 0.836,
+     "whole_axial_range": 0.152
+    },
+    "abduction (|phi| <= 20), elevation 0 to 45": {
+     "directions": 100,
+     "pose_coverage": 0.743,
+     "whole_axial_range": 0.62
+    },
+    "abduction (|phi| <= 20), elevation 45 to 90": {
+     "directions": 245,
+     "pose_coverage": 1.0,
+     "whole_axial_range": 1.0
+    },
+    "abduction (|phi| <= 20), elevation 90 to 180": {
+     "directions": 134,
+     "pose_coverage": 0.929,
+     "whole_axial_range": 0.888
+    },
+    "forward (20 < phi <= 100), elevation 0 to 45": {
+     "directions": 193,
+     "pose_coverage": 0.379,
+     "whole_axial_range": 0.358
+    },
+    "forward (20 < phi <= 100), elevation 45 to 90": {
+     "directions": 458,
+     "pose_coverage": 0.862,
+     "whole_axial_range": 0.515
+    },
+    "forward (20 < phi <= 100), elevation 90 to 180": {
+     "directions": 248,
+     "pose_coverage": 0.736,
+     "whole_axial_range": 0.266
+    },
+    "across the chest (phi > 100), elevation 0 to 45": {
+     "directions": 21,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "across the chest (phi > 100), elevation 45 to 90": {
+     "directions": 38,
+     "pose_coverage": 0.395,
+     "whole_axial_range": 0.0
+    },
+    "across the chest (phi > 100), elevation 90 to 180": {
+     "directions": 16,
+     "pose_coverage": 0.521,
+     "whole_axial_range": 0.0
+    }
+   },
+   "tmax_needed_N": {
+    "full_coverage": null,
+    "quantiles_over_all_poses": {
+     "p50": 980.168,
+     "p75": 1661.325,
+     "p90": null,
+     "p95": null
+    },
+    "worst_among_clear_and_closed": 1688928.14
+   },
+   "per_cable": {
+    "stroke_mm_all_poses": [
+     180.403,
+     163.506,
+     171.46,
+     183.053,
+     195.659
+    ],
+    "stroke_mm_held_poses": [
+     123.611,
+     155.613,
+     148.385,
+     153.295,
+     149.845
+    ],
+    "arm_mm_max": [
+     51.735,
+     35.0,
+     38.066,
+     61.685,
+     63.579
+    ],
+    "peak_speed_m_s": [
+     0.271,
+     0.203,
+     0.214,
+     0.342,
+     0.352
+    ],
+    "peak_speed_m_s_swing_and_axial_together": [
+     0.531,
+     0.282,
+     0.323,
+     0.577,
+     0.574
+    ],
+    "peak_speed_m_s_loaded_180deg_s": [
+     0.147,
+     0.11,
+     0.116,
+     0.186,
+     0.191
+    ]
+   },
+   "corner": {
+    "tension_N": 2000.0,
+    "each_W": [
+     542.358,
+     405.365,
+     427.938,
+     683.881,
+     703.328
+    ],
+    "sum_W": 2762.87
+   },
+   "pose_diagnostics": {
+    "cable_within_10deg_of_flipping_sides": 0.013,
+    "max_wrap_deg": 58.542
+   },
+   "coverage_at_2000N_per_seed": [
+    0.736,
+    0.774
+   ],
+   "paths": {
+    "poses_sampled": 377,
+    "share_with_a_cable_outside_the_skin_by_more_than_0_5_10_mm": [
+     0.997,
+     0.944,
+     0.944
+    ],
+    "share_with_a_cable_through_the_ribcage_wall": 0.0
+   }
+  },
+  "drum_n6": {
+   "variant": "drum",
+   "n": 6,
+   "r_ball_mm": 25.0,
+   "cables": [
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      29.0,
+      12.0,
+      -46.0
+     ],
+     "thorax_anchor_mm": [
+      46.1,
+      -180.5,
+      -123.6
+     ],
+     "humeral_azimuth_deg": 353.0,
+     "humeral_depth_mm": 40.9,
+     "winding": 1
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -19.0,
+      -0.0,
+      30.0
+     ],
+     "thorax_anchor_mm": [
+      -1.9,
+      -192.5,
+      -47.6
+     ],
+     "humeral_azimuth_deg": 193.8,
+     "humeral_depth_mm": 61.7,
+     "winding": 1
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      15.0,
+      -0.0,
+      32.0
+     ],
+     "thorax_anchor_mm": [
+      32.1,
+      -192.5,
+      -45.6
+     ],
+     "humeral_azimuth_deg": 124.9,
+     "humeral_depth_mm": 63.9,
+     "winding": -1
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -21.0,
+      6.0,
+      -54.0
+     ],
+     "thorax_anchor_mm": [
+      -3.9,
+      -186.5,
+      -131.6
+     ],
+     "humeral_azimuth_deg": 295.3,
+     "humeral_depth_mm": 54.7,
+     "winding": -1
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      11.0,
+      4.0,
+      32.0
+     ],
+     "thorax_anchor_mm": [
+      28.1,
+      -188.5,
+      -45.6
+     ],
+     "humeral_azimuth_deg": 274.1,
+     "humeral_depth_mm": 80.2,
+     "winding": 1
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      3.0,
+      20.0,
+      -28.0
+     ],
+     "thorax_anchor_mm": [
+      20.1,
+      -172.5,
+      -105.6
+     ],
+     "humeral_azimuth_deg": 136.5,
+     "humeral_depth_mm": 32.2,
+     "winding": 1
+    }
+   ],
+   "coverage": {
+    "no_cable_through_column": 0.895,
+    "wrench_closure_ignoring_column": 0.937,
+    "clear_and_closed": 0.884,
+    "passes_at_1000N": 0.572,
+    "passes_at_2000N": 0.843,
+    "passes_at_2733N": 0.857,
+    "directions_held_over_whole_axial_range_at_2000N": 0.628,
+    "directions_with_no_axial_angle_held_at_2000N": 0.105
+   },
+   "by_axial_angle_at_2000N": {
+    "-99.6": 0.777,
+    "-78.8": 0.862,
+    "-57.9": 0.866,
+    "-37.1": 0.865,
+    "-16.2": 0.875,
+    "4.6": 0.887,
+    "25.4": 0.872,
+    "46.3": 0.839,
+    "67.1": 0.748
+   },
+   "where": {
+    "behind the frontal plane (phi < -20), elevation 0 to 45": {
+     "directions": 134,
+     "pose_coverage": 0.585,
+     "whole_axial_range": 0.455
+    },
+    "behind the frontal plane (phi < -20), elevation 45 to 90": {
+     "directions": 288,
+     "pose_coverage": 0.927,
+     "whole_axial_range": 0.562
+    },
+    "behind the frontal plane (phi < -20), elevation 90 to 180": {
+     "directions": 125,
+     "pose_coverage": 0.878,
+     "whole_axial_range": 0.32
+    },
+    "abduction (|phi| <= 20), elevation 0 to 45": {
+     "directions": 100,
+     "pose_coverage": 0.858,
+     "whole_axial_range": 0.78
+    },
+    "abduction (|phi| <= 20), elevation 45 to 90": {
+     "directions": 245,
+     "pose_coverage": 0.998,
+     "whole_axial_range": 0.984
+    },
+    "abduction (|phi| <= 20), elevation 90 to 180": {
+     "directions": 134,
+     "pose_coverage": 0.864,
+     "whole_axial_range": 0.5
+    },
+    "forward (20 < phi <= 100), elevation 0 to 45": {
+     "directions": 193,
+     "pose_coverage": 0.519,
+     "whole_axial_range": 0.399
+    },
+    "forward (20 < phi <= 100), elevation 45 to 90": {
+     "directions": 458,
+     "pose_coverage": 0.943,
+     "whole_axial_range": 0.797
+    },
+    "forward (20 < phi <= 100), elevation 90 to 180": {
+     "directions": 248,
+     "pose_coverage": 0.865,
+     "whole_axial_range": 0.665
+    },
+    "across the chest (phi > 100), elevation 0 to 45": {
+     "directions": 21,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "across the chest (phi > 100), elevation 45 to 90": {
+     "directions": 38,
+     "pose_coverage": 0.64,
+     "whole_axial_range": 0.0
+    },
+    "across the chest (phi > 100), elevation 90 to 180": {
+     "directions": 16,
+     "pose_coverage": 0.889,
+     "whole_axial_range": 0.0
+    }
+   },
+   "tmax_needed_N": {
+    "full_coverage": null,
+    "quantiles_over_all_poses": {
+     "p50": 928.034,
+     "p75": 1390.187,
+     "p90": null,
+     "p95": null
+    },
+    "worst_among_clear_and_closed": 749153.767
+   },
+   "per_cable": {
+    "stroke_mm_all_poses": [
+     175.954,
+     163.235,
+     164.824,
+     171.52,
+     165.299,
+     154.039
+    ],
+    "stroke_mm_held_poses": [
+     126.644,
+     158.319,
+     154.982,
+     138.192,
+     158.655,
+     147.487
+    ],
+    "arm_mm_max": [
+     46.432,
+     35.511,
+     35.341,
+     58.249,
+     34.073,
+     34.54
+    ],
+    "peak_speed_m_s": [
+     0.269,
+     0.206,
+     0.201,
+     0.313,
+     0.197,
+     0.216
+    ],
+    "peak_speed_m_s_swing_and_axial_together": [
+     0.496,
+     0.317,
+     0.313,
+     0.569,
+     0.28,
+     0.385
+    ],
+    "peak_speed_m_s_loaded_180deg_s": [
+     0.146,
+     0.112,
+     0.109,
+     0.17,
+     0.107,
+     0.109
+    ]
+   },
+   "corner": {
+    "tension_N": 2000.0,
+    "each_W": [
+     537.682,
+     411.278,
+     401.163,
+     626.09,
+     394.638,
+     431.57
+    ],
+    "sum_W": 2802.42
+   },
+   "pose_diagnostics": {
+    "cable_within_10deg_of_flipping_sides": 0.002,
+    "max_wrap_deg": 79.006
+   },
+   "coverage_at_2000N_per_seed": [
+    0.835,
+    0.843
+   ],
+   "paths": {
+    "poses_sampled": 411,
+    "share_with_a_cable_outside_the_skin_by_more_than_0_5_10_mm": [
+     0.995,
+     0.954,
+     0.922
+    ],
+    "share_with_a_cable_through_the_ribcage_wall": 0.0
+   }
+  },
+  "drum_n8": {
+   "variant": "drum",
+   "n": 8,
+   "r_ball_mm": 25.0,
+   "cables": [
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      31.0,
+      12.0,
+      -44.0
+     ],
+     "thorax_anchor_mm": [
+      48.1,
+      -180.5,
+      -121.6
+     ],
+     "humeral_azimuth_deg": 335.6,
+     "humeral_depth_mm": 42.7,
+     "winding": 1
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -15.0,
+      -0.0,
+      32.0
+     ],
+     "thorax_anchor_mm": [
+      2.1,
+      -192.5,
+      -45.6
+     ],
+     "humeral_azimuth_deg": 195.5,
+     "humeral_depth_mm": 70.7,
+     "winding": 1
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      17.0,
+      -0.0,
+      30.0
+     ],
+     "thorax_anchor_mm": [
+      34.1,
+      -192.5,
+      -47.6
+     ],
+     "humeral_azimuth_deg": 143.4,
+     "humeral_depth_mm": 64.5,
+     "winding": -1
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -23.0,
+      8.0,
+      -54.0
+     ],
+     "thorax_anchor_mm": [
+      -5.9,
+      -184.5,
+      -131.6
+     ],
+     "humeral_azimuth_deg": 295.3,
+     "humeral_depth_mm": 52.4,
+     "winding": -1
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      11.0,
+      34.0,
+      -6.0
+     ],
+     "thorax_anchor_mm": [
+      28.1,
+      -158.5,
+      -83.6
+     ],
+     "humeral_azimuth_deg": 241.1,
+     "humeral_depth_mm": 85.0,
+     "winding": 1
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -29.0,
+      16.0,
+      8.0
+     ],
+     "thorax_anchor_mm": [
+      -11.9,
+      -176.5,
+      -69.6
+     ],
+     "humeral_azimuth_deg": 330.4,
+     "humeral_depth_mm": 44.8,
+     "winding": 1
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -3.0,
+      -0.0,
+      34.0
+     ],
+     "thorax_anchor_mm": [
+      14.1,
+      -192.5,
+      -43.6
+     ],
+     "humeral_azimuth_deg": 334.0,
+     "humeral_depth_mm": 70.4,
+     "winding": 1
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -35.0,
+      4.0,
+      16.0
+     ],
+     "thorax_anchor_mm": [
+      -17.9,
+      -188.5,
+      -61.6
+     ],
+     "humeral_azimuth_deg": 219.4,
+     "humeral_depth_mm": 53.9,
+     "winding": 1
+    }
+   ],
+   "coverage": {
+    "no_cable_through_column": 0.903,
+    "wrench_closure_ignoring_column": 0.95,
+    "clear_and_closed": 0.888,
+    "passes_at_1000N": 0.753,
+    "passes_at_2000N": 0.865,
+    "passes_at_2733N": 0.874,
+    "directions_held_over_whole_axial_range_at_2000N": 0.719,
+    "directions_with_no_axial_angle_held_at_2000N": 0.098
+   },
+   "by_axial_angle_at_2000N": {
+    "-99.6": 0.847,
+    "-78.8": 0.893,
+    "-57.9": 0.898,
+    "-37.1": 0.895,
+    "-16.2": 0.892,
+    "4.6": 0.886,
+    "25.4": 0.879,
+    "46.3": 0.819,
+    "67.1": 0.773
+   },
+   "where": {
+    "behind the frontal plane (phi < -20), elevation 0 to 45": {
+     "directions": 134,
+     "pose_coverage": 0.667,
+     "whole_axial_range": 0.545
+    },
+    "behind the frontal plane (phi < -20), elevation 45 to 90": {
+     "directions": 288,
+     "pose_coverage": 0.931,
+     "whole_axial_range": 0.601
+    },
+    "behind the frontal plane (phi < -20), elevation 90 to 180": {
+     "directions": 125,
+     "pose_coverage": 0.828,
+     "whole_axial_range": 0.352
+    },
+    "abduction (|phi| <= 20), elevation 0 to 45": {
+     "directions": 100,
+     "pose_coverage": 0.956,
+     "whole_axial_range": 0.86
+    },
+    "abduction (|phi| <= 20), elevation 45 to 90": {
+     "directions": 245,
+     "pose_coverage": 1.0,
+     "whole_axial_range": 1.0
+    },
+    "abduction (|phi| <= 20), elevation 90 to 180": {
+     "directions": 134,
+     "pose_coverage": 0.904,
+     "whole_axial_range": 0.903
+    },
+    "forward (20 < phi <= 100), elevation 0 to 45": {
+     "directions": 193,
+     "pose_coverage": 0.653,
+     "whole_axial_range": 0.523
+    },
+    "forward (20 < phi <= 100), elevation 45 to 90": {
+     "directions": 458,
+     "pose_coverage": 0.939,
+     "whole_axial_range": 0.873
+    },
+    "forward (20 < phi <= 100), elevation 90 to 180": {
+     "directions": 248,
+     "pose_coverage": 0.849,
+     "whole_axial_range": 0.73
+    },
+    "across the chest (phi > 100), elevation 0 to 45": {
+     "directions": 21,
+     "pose_coverage": 0.069,
+     "whole_axial_range": 0.0
+    },
+    "across the chest (phi > 100), elevation 45 to 90": {
+     "directions": 38,
+     "pose_coverage": 0.649,
+     "whole_axial_range": 0.368
+    },
+    "across the chest (phi > 100), elevation 90 to 180": {
+     "directions": 16,
+     "pose_coverage": 0.875,
+     "whole_axial_range": 0.0
+    }
+   },
+   "tmax_needed_N": {
+    "full_coverage": null,
+    "quantiles_over_all_poses": {
+     "p50": 694.091,
+     "p75": 991.557,
+     "p90": null,
+     "p95": null
+    },
+    "worst_among_clear_and_closed": 1180730.63
+   },
+   "per_cable": {
+    "stroke_mm_all_poses": [
+     180.087,
+     165.465,
+     163.399,
+     166.077,
+     154.409,
+     135.084,
+     164.219,
+     167.626
+    ],
+    "stroke_mm_held_poses": [
+     131.085,
+     157.517,
+     147.554,
+     157.027,
+     153.682,
+     122.532,
+     159.964,
+     166.32
+    ],
+    "arm_mm_max": [
+     48.06,
+     35.341,
+     34.482,
+     56.822,
+     36.235,
+     34.073,
+     34.132,
+     38.691
+    ],
+    "peak_speed_m_s": [
+     0.278,
+     0.205,
+     0.195,
+     0.312,
+     0.206,
+     0.183,
+     0.198,
+     0.224
+    ],
+    "peak_speed_m_s_swing_and_axial_together": [
+     0.507,
+     0.302,
+     0.302,
+     0.563,
+     0.296,
+     0.334,
+     0.291,
+     0.367
+    ],
+    "peak_speed_m_s_loaded_180deg_s": [
+     0.151,
+     0.111,
+     0.106,
+     0.169,
+     0.112,
+     0.099,
+     0.107,
+     0.122
+    ]
+   },
+   "corner": {
+    "tension_N": 2000.0,
+    "each_W": [
+     556.59,
+     409.319,
+     389.096,
+     623.368,
+     412.525,
+     366.228,
+     395.317,
+     448.02
+    ],
+    "sum_W": 3600.463
+   },
+   "pose_diagnostics": {
+    "cable_within_10deg_of_flipping_sides": 0.041,
+    "max_wrap_deg": 76.208
+   },
+   "coverage_at_2000N_per_seed": [
+    0.849,
+    0.865
+   ],
+   "paths": {
+    "poses_sampled": 421,
+    "share_with_a_cable_outside_the_skin_by_more_than_0_5_10_mm": [
+     0.981,
+     0.893,
+     0.862
+    ],
+    "share_with_a_cable_through_the_ribcage_wall": 0.0
+   }
+  },
+  "ghost_n4": {
+   "variant": "ghost",
+   "n": 4,
+   "r_ball_mm": 25.0,
+   "cables": [
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      5.0,
+      2.0,
+      36.0
+     ],
+     "thorax_anchor_mm": [
+      22.1,
+      -190.5,
+      -41.6
+     ],
+     "humeral_azimuth_deg": 292.6,
+     "humeral_depth_mm": 42.4
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      31.0,
+      -0.0,
+      -48.0
+     ],
+     "thorax_anchor_mm": [
+      48.1,
+      -192.5,
+      -125.6
+     ],
+     "humeral_azimuth_deg": 227.7,
+     "humeral_depth_mm": 100.1
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -49.0,
+      32.0,
+      -14.0
+     ],
+     "thorax_anchor_mm": [
+      -31.9,
+      -160.5,
+      -91.6
+     ],
+     "humeral_azimuth_deg": 241.5,
+     "humeral_depth_mm": 65.0
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -21.0,
+      4.0,
+      32.0
+     ],
+     "thorax_anchor_mm": [
+      -3.9,
+      -188.5,
+      -45.6
+     ],
+     "humeral_azimuth_deg": 136.7,
+     "humeral_depth_mm": 40.4
+    }
+   ],
+   "coverage": {
+    "no_cable_through_column": 1.0,
+    "wrench_closure_ignoring_column": 0.711,
+    "clear_and_closed": 0.711,
+    "passes_at_1000N": 0.112,
+    "passes_at_2000N": 0.468,
+    "passes_at_2733N": 0.536,
+    "directions_held_over_whole_axial_range_at_2000N": 0.0,
+    "directions_with_no_axial_angle_held_at_2000N": 0.246
+   },
+   "by_axial_angle_at_2000N": {
+    "-99.6": 0.29,
+    "-78.8": 0.231,
+    "-57.9": 0.342,
+    "-37.1": 0.449,
+    "-16.2": 0.534,
+    "4.6": 0.619,
+    "25.4": 0.691,
+    "46.3": 0.64,
+    "67.1": 0.415
+   },
+   "where": {
+    "behind the frontal plane (phi < -20), elevation 0 to 45": {
+     "directions": 134,
+     "pose_coverage": 0.6,
+     "whole_axial_range": 0.0
+    },
+    "behind the frontal plane (phi < -20), elevation 45 to 90": {
+     "directions": 288,
+     "pose_coverage": 0.665,
+     "whole_axial_range": 0.0
+    },
+    "behind the frontal plane (phi < -20), elevation 90 to 180": {
+     "directions": 125,
+     "pose_coverage": 0.63,
+     "whole_axial_range": 0.0
+    },
+    "abduction (|phi| <= 20), elevation 0 to 45": {
+     "directions": 100,
+     "pose_coverage": 0.511,
+     "whole_axial_range": 0.0
+    },
+    "abduction (|phi| <= 20), elevation 45 to 90": {
+     "directions": 245,
+     "pose_coverage": 0.735,
+     "whole_axial_range": 0.0
+    },
+    "abduction (|phi| <= 20), elevation 90 to 180": {
+     "directions": 134,
+     "pose_coverage": 0.641,
+     "whole_axial_range": 0.0
+    },
+    "forward (20 < phi <= 100), elevation 0 to 45": {
+     "directions": 193,
+     "pose_coverage": 0.13,
+     "whole_axial_range": 0.0
+    },
+    "forward (20 < phi <= 100), elevation 45 to 90": {
+     "directions": 458,
+     "pose_coverage": 0.342,
+     "whole_axial_range": 0.0
+    },
+    "forward (20 < phi <= 100), elevation 90 to 180": {
+     "directions": 248,
+     "pose_coverage": 0.348,
+     "whole_axial_range": 0.0
+    },
+    "across the chest (phi > 100), elevation 0 to 45": {
+     "directions": 21,
+     "pose_coverage": 0.021,
+     "whole_axial_range": 0.0
+    },
+    "across the chest (phi > 100), elevation 45 to 90": {
+     "directions": 38,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "across the chest (phi > 100), elevation 90 to 180": {
+     "directions": 16,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    }
+   },
+   "tmax_needed_N": {
+    "full_coverage": null,
+    "quantiles_over_all_poses": {
+     "p50": 2292.224,
+     "p75": null,
+     "p90": null,
+     "p95": null
+    },
+    "worst_among_clear_and_closed": 22098593.458
+   },
+   "per_cable": {
+    "stroke_mm_all_poses": [
+     87.929,
+     113.883,
+     113.788,
+     91.318
+    ],
+    "stroke_mm_held_poses": [
+     69.704,
+     96.895,
+     88.012,
+     82.553
+    ],
+    "arm_mm_max": [
+     36.4,
+     57.14,
+     58.437,
+     38.484
+    ],
+    "peak_speed_m_s": [
+     0.211,
+     0.331,
+     0.329,
+     0.223
+    ],
+    "peak_speed_m_s_swing_and_axial_together": [
+     0.376,
+     0.468,
+     0.541,
+     0.411
+    ],
+    "peak_speed_m_s_loaded_180deg_s": [
+     0.114,
+     0.18,
+     0.179,
+     0.121
+    ]
+   },
+   "corner": {
+    "tension_N": 2000.0,
+    "each_W": [
+     421.446,
+     661.791,
+     658.273,
+     445.544
+    ],
+    "sum_W": 2187.053
+   },
+   "pose_diagnostics": {
+    "cable_within_10deg_of_flipping_sides": 0.013,
+    "max_wrap_deg": 72.152
+   },
+   "coverage_at_2000N_per_seed": [
+    0.427,
+    0.468
+   ],
+   "paths": {
+    "poses_sampled": 228,
+    "share_with_a_cable_outside_the_skin_by_more_than_0_5_10_mm": [
+     0.89,
+     0.789,
+     0.785
+    ],
+    "share_with_a_cable_through_the_ribcage_wall": 0.0
+   }
+  },
+  "ghost_n5": {
+   "variant": "ghost",
+   "n": 5,
+   "r_ball_mm": 25.0,
+   "cables": [
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -15.0,
+      6.0,
+      30.0
+     ],
+     "thorax_anchor_mm": [
+      2.1,
+      -186.5,
+      -47.6
+     ],
+     "humeral_azimuth_deg": 259.3,
+     "humeral_depth_mm": 60.8
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      31.0,
+      -0.0,
+      -48.0
+     ],
+     "thorax_anchor_mm": [
+      48.1,
+      -192.5,
+      -125.6
+     ],
+     "humeral_azimuth_deg": 143.5,
+     "humeral_depth_mm": 84.4
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -37.0,
+      4.0,
+      -18.0
+     ],
+     "thorax_anchor_mm": [
+      -19.9,
+      -188.5,
+      -95.6
+     ],
+     "humeral_azimuth_deg": 285.0,
+     "humeral_depth_mm": 41.3
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -45.0,
+      22.0,
+      16.0
+     ],
+     "thorax_anchor_mm": [
+      -27.9,
+      -170.5,
+      -61.6
+     ],
+     "humeral_azimuth_deg": 99.2,
+     "humeral_depth_mm": 60.8
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      33.0,
+      -0.0,
+      10.0
+     ],
+     "thorax_anchor_mm": [
+      50.1,
+      -192.5,
+      -67.6
+     ],
+     "humeral_azimuth_deg": 215.6,
+     "humeral_depth_mm": 78.3
+    }
+   ],
+   "coverage": {
+    "no_cable_through_column": 1.0,
+    "wrench_closure_ignoring_column": 0.914,
+    "clear_and_closed": 0.914,
+    "passes_at_1000N": 0.416,
+    "passes_at_2000N": 0.775,
+    "passes_at_2733N": 0.829,
+    "directions_held_over_whole_axial_range_at_2000N": 0.358,
+    "directions_with_no_axial_angle_held_at_2000N": 0.029
+   },
+   "by_axial_angle_at_2000N": {
+    "-99.6": 0.581,
+    "-78.8": 0.644,
+    "-57.9": 0.835,
+    "-37.1": 0.868,
+    "-16.2": 0.889,
+    "4.6": 0.896,
+    "25.4": 0.823,
+    "46.3": 0.739,
+    "67.1": 0.705
+   },
+   "where": {
+    "behind the frontal plane (phi < -20), elevation 0 to 45": {
+     "directions": 134,
+     "pose_coverage": 0.498,
+     "whole_axial_range": 0.0
+    },
+    "behind the frontal plane (phi < -20), elevation 45 to 90": {
+     "directions": 288,
+     "pose_coverage": 0.891,
+     "whole_axial_range": 0.431
+    },
+    "behind the frontal plane (phi < -20), elevation 90 to 180": {
+     "directions": 125,
+     "pose_coverage": 0.917,
+     "whole_axial_range": 0.72
+    },
+    "abduction (|phi| <= 20), elevation 0 to 45": {
+     "directions": 100,
+     "pose_coverage": 0.673,
+     "whole_axial_range": 0.01
+    },
+    "abduction (|phi| <= 20), elevation 45 to 90": {
+     "directions": 245,
+     "pose_coverage": 0.979,
+     "whole_axial_range": 0.829
+    },
+    "abduction (|phi| <= 20), elevation 90 to 180": {
+     "directions": 134,
+     "pose_coverage": 0.863,
+     "whole_axial_range": 0.47
+    },
+    "forward (20 < phi <= 100), elevation 0 to 45": {
+     "directions": 193,
+     "pose_coverage": 0.615,
+     "whole_axial_range": 0.073
+    },
+    "forward (20 < phi <= 100), elevation 45 to 90": {
+     "directions": 458,
+     "pose_coverage": 0.804,
+     "whole_axial_range": 0.456
+    },
+    "forward (20 < phi <= 100), elevation 90 to 180": {
+     "directions": 248,
+     "pose_coverage": 0.633,
+     "whole_axial_range": 0.048
+    },
+    "across the chest (phi > 100), elevation 0 to 45": {
+     "directions": 21,
+     "pose_coverage": 0.386,
+     "whole_axial_range": 0.0
+    },
+    "across the chest (phi > 100), elevation 45 to 90": {
+     "directions": 38,
+     "pose_coverage": 0.678,
+     "whole_axial_range": 0.0
+    },
+    "across the chest (phi > 100), elevation 90 to 180": {
+     "directions": 16,
+     "pose_coverage": 0.792,
+     "whole_axial_range": 0.0
+    }
+   },
+   "tmax_needed_N": {
+    "full_coverage": null,
+    "quantiles_over_all_poses": {
+     "p50": 1102.55,
+     "p75": 1799.778,
+     "p90": 13592.828,
+     "p95": null
+    },
+    "worst_among_clear_and_closed": 79960243.864
+   },
+   "per_cable": {
+    "stroke_mm_all_poses": [
+     82.007,
+     115.366,
+     94.089,
+     96.817,
+     82.191
+    ],
+    "stroke_mm_held_poses": [
+     73.967,
+     115.352,
+     75.916,
+     96.817,
+     79.314
+    ],
+    "arm_mm_max": [
+     34.073,
+     57.14,
+     41.137,
+     52.583,
+     34.482
+    ],
+    "peak_speed_m_s": [
+     0.197,
+     0.331,
+     0.237,
+     0.304,
+     0.2
+    ],
+    "peak_speed_m_s_swing_and_axial_together": [
+     0.322,
+     0.49,
+     0.43,
+     0.484,
+     0.302
+    ],
+    "peak_speed_m_s_loaded_180deg_s": [
+     0.107,
+     0.18,
+     0.129,
+     0.165,
+     0.108
+    ]
+   },
+   "corner": {
+    "tension_N": 2000.0,
+    "each_W": [
+     394.639,
+     661.778,
+     474.267,
+     608.709,
+     399.368
+    ],
+    "sum_W": 2538.761
+   },
+   "pose_diagnostics": {
+    "cable_within_10deg_of_flipping_sides": 0.038,
+    "max_wrap_deg": 68.901
+   },
+   "coverage_at_2000N_per_seed": [
+    0.775,
+    0.71
+   ],
+   "paths": {
+    "poses_sampled": 378,
+    "share_with_a_cable_outside_the_skin_by_more_than_0_5_10_mm": [
+     0.831,
+     0.669,
+     0.616
+    ],
+    "share_with_a_cable_through_the_ribcage_wall": 0.0
+   }
+  },
+  "ghost_n6": {
+   "variant": "ghost",
+   "n": 6,
+   "r_ball_mm": 25.0,
+   "cables": [
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -29.0,
+      8.0,
+      26.0
+     ],
+     "thorax_anchor_mm": [
+      -11.9,
+      -184.5,
+      -51.6
+     ],
+     "humeral_azimuth_deg": 304.1,
+     "humeral_depth_mm": 59.8
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      17.0,
+      -0.0,
+      -30.0
+     ],
+     "thorax_anchor_mm": [
+      34.1,
+      -192.5,
+      -107.6
+     ],
+     "humeral_azimuth_deg": 183.1,
+     "humeral_depth_mm": 75.8
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -35.0,
+      -0.0,
+      -20.0
+     ],
+     "thorax_anchor_mm": [
+      -17.9,
+      -192.5,
+      -97.6
+     ],
+     "humeral_azimuth_deg": 262.2,
+     "humeral_depth_mm": 60.4
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -29.0,
+      4.0,
+      20.0
+     ],
+     "thorax_anchor_mm": [
+      -11.9,
+      -188.5,
+      -57.6
+     ],
+     "humeral_azimuth_deg": 154.6,
+     "humeral_depth_mm": 45.0
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      31.0,
+      6.0,
+      18.0
+     ],
+     "thorax_anchor_mm": [
+      48.1,
+      -186.5,
+      -59.6
+     ],
+     "humeral_azimuth_deg": 312.5,
+     "humeral_depth_mm": 39.9
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      29.0,
+      6.0,
+      26.0
+     ],
+     "thorax_anchor_mm": [
+      46.1,
+      -186.5,
+      -51.6
+     ],
+     "humeral_azimuth_deg": 178.7,
+     "humeral_depth_mm": 57.4
+    }
+   ],
+   "coverage": {
+    "no_cable_through_column": 1.0,
+    "wrench_closure_ignoring_column": 0.975,
+    "clear_and_closed": 0.975,
+    "passes_at_1000N": 0.394,
+    "passes_at_2000N": 0.866,
+    "passes_at_2733N": 0.92,
+    "directions_held_over_whole_axial_range_at_2000N": 0.624,
+    "directions_with_no_axial_angle_held_at_2000N": 0.0
+   },
+   "by_axial_angle_at_2000N": {
+    "-99.6": 0.828,
+    "-78.8": 0.913,
+    "-57.9": 0.901,
+    "-37.1": 0.895,
+    "-16.2": 0.935,
+    "4.6": 0.865,
+    "25.4": 0.8,
+    "46.3": 0.789,
+    "67.1": 0.867
+   },
+   "where": {
+    "behind the frontal plane (phi < -20), elevation 0 to 45": {
+     "directions": 134,
+     "pose_coverage": 0.784,
+     "whole_axial_range": 0.425
+    },
+    "behind the frontal plane (phi < -20), elevation 45 to 90": {
+     "directions": 288,
+     "pose_coverage": 0.862,
+     "whole_axial_range": 0.587
+    },
+    "behind the frontal plane (phi < -20), elevation 90 to 180": {
+     "directions": 125,
+     "pose_coverage": 0.684,
+     "whole_axial_range": 0.152
+    },
+    "abduction (|phi| <= 20), elevation 0 to 45": {
+     "directions": 100,
+     "pose_coverage": 0.886,
+     "whole_axial_range": 0.66
+    },
+    "abduction (|phi| <= 20), elevation 45 to 90": {
+     "directions": 245,
+     "pose_coverage": 1.0,
+     "whole_axial_range": 1.0
+    },
+    "abduction (|phi| <= 20), elevation 90 to 180": {
+     "directions": 134,
+     "pose_coverage": 0.97,
+     "whole_axial_range": 0.925
+    },
+    "forward (20 < phi <= 100), elevation 0 to 45": {
+     "directions": 193,
+     "pose_coverage": 0.736,
+     "whole_axial_range": 0.259
+    },
+    "forward (20 < phi <= 100), elevation 45 to 90": {
+     "directions": 458,
+     "pose_coverage": 0.91,
+     "whole_axial_range": 0.734
+    },
+    "forward (20 < phi <= 100), elevation 90 to 180": {
+     "directions": 248,
+     "pose_coverage": 0.915,
+     "whole_axial_range": 0.734
+    },
+    "across the chest (phi > 100), elevation 0 to 45": {
+     "directions": 21,
+     "pose_coverage": 0.455,
+     "whole_axial_range": 0.0
+    },
+    "across the chest (phi > 100), elevation 45 to 90": {
+     "directions": 38,
+     "pose_coverage": 0.611,
+     "whole_axial_range": 0.0
+    },
+    "across the chest (phi > 100), elevation 90 to 180": {
+     "directions": 16,
+     "pose_coverage": 0.674,
+     "whole_axial_range": 0.0
+    }
+   },
+   "tmax_needed_N": {
+    "full_coverage": null,
+    "quantiles_over_all_poses": {
+     "p50": 1122.526,
+     "p75": 1485.537,
+     "p90": 2336.729,
+     "p95": 4377.322
+    },
+    "worst_among_clear_and_closed": 37562834.431
+   },
+   "per_cable": {
+    "stroke_mm_all_poses": [
+     81.715,
+     76.565,
+     92.931,
+     85.046,
+     86.2,
+     92.012
+    ],
+    "stroke_mm_held_poses": [
+     81.715,
+     74.966,
+     92.931,
+     85.046,
+     86.144,
+     90.766
+    ],
+    "arm_mm_max": [
+     39.762,
+     34.482,
+     40.311,
+     35.454,
+     36.346,
+     39.408
+    ],
+    "peak_speed_m_s": [
+     0.23,
+     0.2,
+     0.233,
+     0.205,
+     0.21,
+     0.228
+    ],
+    "peak_speed_m_s_swing_and_axial_together": [
+     0.377,
+     0.305,
+     0.382,
+     0.367,
+     0.391,
+     0.379
+    ],
+    "peak_speed_m_s_loaded_180deg_s": [
+     0.125,
+     0.108,
+     0.127,
+     0.111,
+     0.114,
+     0.124
+    ]
+   },
+   "corner": {
+    "tension_N": 2000.0,
+    "each_W": [
+     460.126,
+     399.365,
+     466.882,
+     410.626,
+     420.825,
+     456.413
+    ],
+    "sum_W": 2614.238
+   },
+   "pose_diagnostics": {
+    "cable_within_10deg_of_flipping_sides": 0.049,
+    "max_wrap_deg": 74.307
+   },
+   "coverage_at_2000N_per_seed": [
+    0.849,
+    0.866
+   ],
+   "paths": {
+    "poses_sampled": 422,
+    "share_with_a_cable_outside_the_skin_by_more_than_0_5_10_mm": [
+     0.86,
+     0.668,
+     0.1
+    ],
+    "share_with_a_cable_through_the_ribcage_wall": 0.0
+   }
+  },
+  "strict_psi0_n4": {
+   "variant": "strict_psi0",
+   "n": 4,
+   "r_ball_mm": 25.0,
+   "cables": [
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      21.0,
+      18.0,
+      44.0
+     ],
+     "thorax_anchor_mm": [
+      38.1,
+      -174.5,
+      -33.6
+     ],
+     "humeral_azimuth_deg": 263.5,
+     "humeral_depth_mm": 38.6
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -51.0,
+      32.0,
+      12.0
+     ],
+     "thorax_anchor_mm": [
+      -33.9,
+      -160.5,
+      -65.6
+     ],
+     "humeral_azimuth_deg": 214.1,
+     "humeral_depth_mm": 34.2
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -47.0,
+      80.0,
+      -46.0
+     ],
+     "thorax_anchor_mm": [
+      -29.9,
+      -112.5,
+      -123.6
+     ],
+     "humeral_azimuth_deg": 71.7,
+     "humeral_depth_mm": 75.2
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      43.0,
+      22.0,
+      6.0
+     ],
+     "thorax_anchor_mm": [
+      60.1,
+      -170.5,
+      -71.6
+     ],
+     "humeral_azimuth_deg": 11.8,
+     "humeral_depth_mm": 71.4
+    }
+   ],
+   "coverage": {
+    "no_cable_through_column": 0.341,
+    "wrench_closure_ignoring_column": 0.413,
+    "clear_and_closed": 0.267,
+    "passes_at_1000N": 0.028,
+    "passes_at_2000N": 0.186,
+    "passes_at_2733N": 0.21,
+    "directions_held_over_whole_axial_range_at_2000N": 0.186,
+    "directions_with_no_axial_angle_held_at_2000N": 0.814
+   },
+   "by_axial_angle_at_2000N": {
+    "0.0": 0.186
+   },
+   "where": {
+    "behind the frontal plane (phi < -20), elevation 0 to 45": {
+     "directions": 134,
+     "pose_coverage": 0.567,
+     "whole_axial_range": 0.567
+    },
+    "behind the frontal plane (phi < -20), elevation 45 to 90": {
+     "directions": 288,
+     "pose_coverage": 0.177,
+     "whole_axial_range": 0.177
+    },
+    "behind the frontal plane (phi < -20), elevation 90 to 180": {
+     "directions": 125,
+     "pose_coverage": 0.008,
+     "whole_axial_range": 0.008
+    },
+    "abduction (|phi| <= 20), elevation 0 to 45": {
+     "directions": 100,
+     "pose_coverage": 0.35,
+     "whole_axial_range": 0.35
+    },
+    "abduction (|phi| <= 20), elevation 45 to 90": {
+     "directions": 245,
+     "pose_coverage": 0.718,
+     "whole_axial_range": 0.718
+    },
+    "abduction (|phi| <= 20), elevation 90 to 180": {
+     "directions": 134,
+     "pose_coverage": 0.246,
+     "whole_axial_range": 0.246
+    },
+    "forward (20 < phi <= 100), elevation 0 to 45": {
+     "directions": 193,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "forward (20 < phi <= 100), elevation 45 to 90": {
+     "directions": 458,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "forward (20 < phi <= 100), elevation 90 to 180": {
+     "directions": 248,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "across the chest (phi > 100), elevation 0 to 45": {
+     "directions": 21,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "across the chest (phi > 100), elevation 45 to 90": {
+     "directions": 38,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "across the chest (phi > 100), elevation 90 to 180": {
+     "directions": 16,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    }
+   },
+   "tmax_needed_N": {
+    "full_coverage": null,
+    "quantiles_over_all_poses": {
+     "p50": null,
+     "p75": null,
+     "p90": null,
+     "p95": null
+    },
+    "worst_among_clear_and_closed": 1145493.94
+   },
+   "per_cable": {
+    "stroke_mm_all_poses": [
+     82.078,
+     71.17,
+     119.834,
+     103.94
+    ],
+    "stroke_mm_held_poses": [
+     47.454,
+     23.146,
+     99.259,
+     25.918
+    ],
+    "arm_mm_max": [
+     38.076,
+     38.559,
+     78.343,
+     42.337
+    ],
+    "peak_speed_m_s": [
+     0.219,
+     0.237,
+     0.445,
+     0.245
+    ],
+    "peak_speed_m_s_swing_and_axial_together": [
+     0.305,
+     0.427,
+     0.638,
+     0.26
+    ],
+    "peak_speed_m_s_loaded_180deg_s": [
+     0.119,
+     0.112,
+     0.241,
+     0.133
+    ]
+   },
+   "corner": {
+    "tension_N": 2000.0,
+    "each_W": [
+     437.8,
+     473.047,
+     889.208,
+     490.284
+    ],
+    "sum_W": 2290.338
+   },
+   "pose_diagnostics": {
+    "cable_within_10deg_of_flipping_sides": 0.008,
+    "max_wrap_deg": 53.755
+   },
+   "coverage_at_2000N_per_seed": [
+    0.186,
+    0.129
+   ],
+   "paths": {
+    "poses_sampled": 11,
+    "share_with_a_cable_outside_the_skin_by_more_than_0_5_10_mm": [
+     1.0,
+     0.909,
+     0.636
+    ],
+    "share_with_a_cable_through_the_ribcage_wall": 0.0
+   }
+  },
+  "strict_psi0_n5": {
+   "variant": "strict_psi0",
+   "n": 5,
+   "r_ball_mm": 25.0,
+   "cables": [
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -9.0,
+      48.0,
+      -54.0
+     ],
+     "thorax_anchor_mm": [
+      8.1,
+      -144.5,
+      -131.6
+     ],
+     "humeral_azimuth_deg": 144.2,
+     "humeral_depth_mm": 30.3
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -33.0,
+      50.0,
+      -50.0
+     ],
+     "thorax_anchor_mm": [
+      -15.9,
+      -142.5,
+      -127.6
+     ],
+     "humeral_azimuth_deg": 165.0,
+     "humeral_depth_mm": 54.1
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -25.0,
+      14.0,
+      -48.0
+     ],
+     "thorax_anchor_mm": [
+      -7.9,
+      -178.5,
+      -125.6
+     ],
+     "humeral_azimuth_deg": 85.1,
+     "humeral_depth_mm": 45.3
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -13.0,
+      14.0,
+      44.0
+     ],
+     "thorax_anchor_mm": [
+      4.1,
+      -178.5,
+      -33.6
+     ],
+     "humeral_azimuth_deg": 269.9,
+     "humeral_depth_mm": 53.0
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      43.0,
+      32.0,
+      14.0
+     ],
+     "thorax_anchor_mm": [
+      60.1,
+      -160.5,
+      -63.6
+     ],
+     "humeral_azimuth_deg": 330.2,
+     "humeral_depth_mm": 83.3
+    }
+   ],
+   "coverage": {
+    "no_cable_through_column": 0.454,
+    "wrench_closure_ignoring_column": 0.426,
+    "clear_and_closed": 0.356,
+    "passes_at_1000N": 0.042,
+    "passes_at_2000N": 0.238,
+    "passes_at_2733N": 0.281,
+    "directions_held_over_whole_axial_range_at_2000N": 0.238,
+    "directions_with_no_axial_angle_held_at_2000N": 0.761
+   },
+   "by_axial_angle_at_2000N": {
+    "0.0": 0.238
+   },
+   "where": {
+    "behind the frontal plane (phi < -20), elevation 0 to 45": {
+     "directions": 134,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "behind the frontal plane (phi < -20), elevation 45 to 90": {
+     "directions": 288,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "behind the frontal plane (phi < -20), elevation 90 to 180": {
+     "directions": 125,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "abduction (|phi| <= 20), elevation 0 to 45": {
+     "directions": 100,
+     "pose_coverage": 0.66,
+     "whole_axial_range": 0.66
+    },
+    "abduction (|phi| <= 20), elevation 45 to 90": {
+     "directions": 245,
+     "pose_coverage": 0.727,
+     "whole_axial_range": 0.727
+    },
+    "abduction (|phi| <= 20), elevation 90 to 180": {
+     "directions": 134,
+     "pose_coverage": 0.515,
+     "whole_axial_range": 0.515
+    },
+    "forward (20 < phi <= 100), elevation 0 to 45": {
+     "directions": 193,
+     "pose_coverage": 0.311,
+     "whole_axial_range": 0.311
+    },
+    "forward (20 < phi <= 100), elevation 45 to 90": {
+     "directions": 458,
+     "pose_coverage": 0.199,
+     "whole_axial_range": 0.199
+    },
+    "forward (20 < phi <= 100), elevation 90 to 180": {
+     "directions": 248,
+     "pose_coverage": 0.052,
+     "whole_axial_range": 0.052
+    },
+    "across the chest (phi > 100), elevation 0 to 45": {
+     "directions": 21,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "across the chest (phi > 100), elevation 45 to 90": {
+     "directions": 38,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "across the chest (phi > 100), elevation 90 to 180": {
+     "directions": 16,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    }
+   },
+   "tmax_needed_N": {
+    "full_coverage": null,
+    "quantiles_over_all_poses": {
+     "p50": null,
+     "p75": null,
+     "p90": null,
+     "p95": null
+    },
+    "worst_among_clear_and_closed": 2926810.038
+   },
+   "per_cable": {
+    "stroke_mm_all_poses": [
+     69.881,
+     83.8,
+     101.332,
+     99.844,
+     102.149
+    ],
+    "stroke_mm_held_poses": [
+     53.181,
+     63.387,
+     60.656,
+     59.472,
+     26.705
+    ],
+    "arm_mm_max": [
+     37.459,
+     57.73,
+     50.308,
+     45.733,
+     48.122
+    ],
+    "peak_speed_m_s": [
+     0.239,
+     0.319,
+     0.274,
+     0.263,
+     0.274
+    ],
+    "peak_speed_m_s_swing_and_axial_together": [
+     0.419,
+     0.533,
+     0.519,
+     0.331,
+     0.391
+    ],
+    "peak_speed_m_s_loaded_180deg_s": [
+     0.109,
+     0.173,
+     0.149,
+     0.143,
+     0.148
+    ]
+   },
+   "corner": {
+    "tension_N": 2000.0,
+    "each_W": [
+     477.351,
+     637.568,
+     548.578,
+     525.418,
+     547.389
+    ],
+    "sum_W": 2736.303
+   },
+   "pose_diagnostics": {
+    "cable_within_10deg_of_flipping_sides": 0.0,
+    "max_wrap_deg": 36.661
+   },
+   "coverage_at_2000N_per_seed": [
+    0.238,
+    0.229
+   ],
+   "paths": {
+    "poses_sampled": 13,
+    "share_with_a_cable_outside_the_skin_by_more_than_0_5_10_mm": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "share_with_a_cable_through_the_ribcage_wall": 0.0
+   }
+  },
+  "strict_psi0_n6": {
+   "variant": "strict_psi0",
+   "n": 6,
+   "r_ball_mm": 25.0,
+   "cables": [
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -9.0,
+      48.0,
+      -54.0
+     ],
+     "thorax_anchor_mm": [
+      8.1,
+      -144.5,
+      -131.6
+     ],
+     "humeral_azimuth_deg": 144.2,
+     "humeral_depth_mm": 30.3
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -33.0,
+      30.0,
+      -32.0
+     ],
+     "thorax_anchor_mm": [
+      -15.9,
+      -162.5,
+      -109.6
+     ],
+     "humeral_azimuth_deg": 165.0,
+     "humeral_depth_mm": 46.5
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -37.0,
+      72.0,
+      -48.0
+     ],
+     "thorax_anchor_mm": [
+      -19.9,
+      -120.5,
+      -125.6
+     ],
+     "humeral_azimuth_deg": 85.1,
+     "humeral_depth_mm": 45.3
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -13.0,
+      14.0,
+      44.0
+     ],
+     "thorax_anchor_mm": [
+      4.1,
+      -178.5,
+      -33.6
+     ],
+     "humeral_azimuth_deg": 269.9,
+     "humeral_depth_mm": 82.4
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      43.0,
+      32.0,
+      14.0
+     ],
+     "thorax_anchor_mm": [
+      60.1,
+      -160.5,
+      -63.6
+     ],
+     "humeral_azimuth_deg": 330.2,
+     "humeral_depth_mm": 82.9
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -33.0,
+      28.0,
+      -8.0
+     ],
+     "thorax_anchor_mm": [
+      -15.9,
+      -164.5,
+      -85.6
+     ],
+     "humeral_azimuth_deg": 180.7,
+     "humeral_depth_mm": 54.1
+    }
+   ],
+   "coverage": {
+    "no_cable_through_column": 0.447,
+    "wrench_closure_ignoring_column": 0.518,
+    "clear_and_closed": 0.43,
+    "passes_at_1000N": 0.015,
+    "passes_at_2000N": 0.287,
+    "passes_at_2733N": 0.344,
+    "directions_held_over_whole_axial_range_at_2000N": 0.287,
+    "directions_with_no_axial_angle_held_at_2000N": 0.713
+   },
+   "by_axial_angle_at_2000N": {
+    "0.0": 0.287
+   },
+   "where": {
+    "behind the frontal plane (phi < -20), elevation 0 to 45": {
+     "directions": 134,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "behind the frontal plane (phi < -20), elevation 45 to 90": {
+     "directions": 288,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "behind the frontal plane (phi < -20), elevation 90 to 180": {
+     "directions": 125,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "abduction (|phi| <= 20), elevation 0 to 45": {
+     "directions": 100,
+     "pose_coverage": 0.31,
+     "whole_axial_range": 0.31
+    },
+    "abduction (|phi| <= 20), elevation 45 to 90": {
+     "directions": 245,
+     "pose_coverage": 0.8,
+     "whole_axial_range": 0.8
+    },
+    "abduction (|phi| <= 20), elevation 90 to 180": {
+     "directions": 134,
+     "pose_coverage": 0.724,
+     "whole_axial_range": 0.724
+    },
+    "forward (20 < phi <= 100), elevation 0 to 45": {
+     "directions": 193,
+     "pose_coverage": 0.394,
+     "whole_axial_range": 0.394
+    },
+    "forward (20 < phi <= 100), elevation 45 to 90": {
+     "directions": 458,
+     "pose_coverage": 0.293,
+     "whole_axial_range": 0.293
+    },
+    "forward (20 < phi <= 100), elevation 90 to 180": {
+     "directions": 248,
+     "pose_coverage": 0.161,
+     "whole_axial_range": 0.161
+    },
+    "across the chest (phi > 100), elevation 0 to 45": {
+     "directions": 21,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "across the chest (phi > 100), elevation 45 to 90": {
+     "directions": 38,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "across the chest (phi > 100), elevation 90 to 180": {
+     "directions": 16,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    }
+   },
+   "tmax_needed_N": {
+    "full_coverage": null,
+    "quantiles_over_all_poses": {
+     "p50": null,
+     "p75": null,
+     "p90": null,
+     "p95": null
+    },
+    "worst_among_clear_and_closed": 162490.711
+   },
+   "per_cable": {
+    "stroke_mm_all_poses": [
+     69.881,
+     76.261,
+     92.63,
+     101.772,
+     102.023,
+     72.659
+    ],
+    "stroke_mm_held_poses": [
+     54.513,
+     53.801,
+     63.914,
+     56.932,
+     34.977,
+     35.18
+    ],
+    "arm_mm_max": [
+     37.459,
+     48.668,
+     50.375,
+     45.983,
+     50.504,
+     38.572
+    ],
+    "peak_speed_m_s": [
+     0.223,
+     0.275,
+     0.282,
+     0.265,
+     0.286,
+     0.216
+    ],
+    "peak_speed_m_s_swing_and_axial_together": [
+     0.409,
+     0.417,
+     0.463,
+     0.339,
+     0.414,
+     0.331
+    ],
+    "peak_speed_m_s_loaded_180deg_s": [
+     0.11,
+     0.149,
+     0.153,
+     0.144,
+     0.155,
+     0.117
+    ]
+   },
+   "corner": {
+    "tension_N": 2000.0,
+    "each_W": [
+     446.672,
+     549.59,
+     563.934,
+     530.23,
+     571.471,
+     432.358
+    ],
+    "sum_W": 3094.253
+   },
+   "pose_diagnostics": {
+    "cable_within_10deg_of_flipping_sides": 0.012,
+    "max_wrap_deg": 45.693
+   },
+   "coverage_at_2000N_per_seed": [
+    0.287,
+    0.285
+   ],
+   "paths": {
+    "poses_sampled": 16,
+    "share_with_a_cable_outside_the_skin_by_more_than_0_5_10_mm": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "share_with_a_cable_through_the_ribcage_wall": 0.0
+   }
+  },
+  "strict_n6_r20": {
+   "variant": "strict",
+   "n": 6,
+   "r_ball_mm": 20.0,
+   "cables": [
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      49.0,
+      58.0,
+      -74.0
+     ],
+     "thorax_anchor_mm": [
+      66.1,
+      -134.5,
+      -151.6
+     ],
+     "humeral_azimuth_deg": 140.0,
+     "humeral_depth_mm": 31.7
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -45.0,
+      22.0,
+      -18.0
+     ],
+     "thorax_anchor_mm": [
+      -27.9,
+      -170.5,
+      -95.6
+     ],
+     "humeral_azimuth_deg": 153.4,
+     "humeral_depth_mm": 36.2
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      67.0,
+      58.0,
+      -34.0
+     ],
+     "thorax_anchor_mm": [
+      84.1,
+      -134.5,
+      -111.6
+     ],
+     "humeral_azimuth_deg": 26.2,
+     "humeral_depth_mm": 47.0
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -19.0,
+      2.0,
+      30.0
+     ],
+     "thorax_anchor_mm": [
+      -1.9,
+      -190.5,
+      -47.6
+     ],
+     "humeral_azimuth_deg": 269.5,
+     "humeral_depth_mm": 103.7
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      17.0,
+      8.0,
+      38.0
+     ],
+     "thorax_anchor_mm": [
+      34.1,
+      -184.5,
+      -39.6
+     ],
+     "humeral_azimuth_deg": 334.1,
+     "humeral_depth_mm": 69.8
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -33.0,
+      8.0,
+      24.0
+     ],
+     "thorax_anchor_mm": [
+      -15.9,
+      -184.5,
+      -53.6
+     ],
+     "humeral_azimuth_deg": 269.5,
+     "humeral_depth_mm": 72.4
+    }
+   ],
+   "coverage": {
+    "no_cable_through_column": 0.104,
+    "wrench_closure_ignoring_column": 0.309,
+    "clear_and_closed": 0.102,
+    "passes_at_1000N": 0.065,
+    "passes_at_2000N": 0.088,
+    "passes_at_2733N": 0.092,
+    "directions_held_over_whole_axial_range_at_2000N": 0.0,
+    "directions_with_no_axial_angle_held_at_2000N": 0.587
+   },
+   "by_axial_angle_at_2000N": {
+    "-99.6": 0.0,
+    "-78.8": 0.0,
+    "-57.9": 0.205,
+    "-37.1": 0.293,
+    "-16.2": 0.207,
+    "4.6": 0.081,
+    "25.4": 0.004,
+    "46.3": 0.0,
+    "67.1": 0.0
+   },
+   "where": {
+    "behind the frontal plane (phi < -20), elevation 0 to 45": {
+     "directions": 134,
+     "pose_coverage": 0.002,
+     "whole_axial_range": 0.0
+    },
+    "behind the frontal plane (phi < -20), elevation 45 to 90": {
+     "directions": 288,
+     "pose_coverage": 0.087,
+     "whole_axial_range": 0.0
+    },
+    "behind the frontal plane (phi < -20), elevation 90 to 180": {
+     "directions": 125,
+     "pose_coverage": 0.06,
+     "whole_axial_range": 0.0
+    },
+    "abduction (|phi| <= 20), elevation 0 to 45": {
+     "directions": 100,
+     "pose_coverage": 0.06,
+     "whole_axial_range": 0.0
+    },
+    "abduction (|phi| <= 20), elevation 45 to 90": {
+     "directions": 245,
+     "pose_coverage": 0.263,
+     "whole_axial_range": 0.0
+    },
+    "abduction (|phi| <= 20), elevation 90 to 180": {
+     "directions": 134,
+     "pose_coverage": 0.181,
+     "whole_axial_range": 0.0
+    },
+    "forward (20 < phi <= 100), elevation 0 to 45": {
+     "directions": 193,
+     "pose_coverage": 0.006,
+     "whole_axial_range": 0.0
+    },
+    "forward (20 < phi <= 100), elevation 45 to 90": {
+     "directions": 458,
+     "pose_coverage": 0.083,
+     "whole_axial_range": 0.0
+    },
+    "forward (20 < phi <= 100), elevation 90 to 180": {
+     "directions": 248,
+     "pose_coverage": 0.034,
+     "whole_axial_range": 0.0
+    },
+    "across the chest (phi > 100), elevation 0 to 45": {
+     "directions": 21,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "across the chest (phi > 100), elevation 45 to 90": {
+     "directions": 38,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "across the chest (phi > 100), elevation 90 to 180": {
+     "directions": 16,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    }
+   },
+   "tmax_needed_N": {
+    "full_coverage": null,
+    "quantiles_over_all_poses": {
+     "p50": null,
+     "p75": null,
+     "p90": null,
+     "p95": null
+    },
+    "worst_among_clear_and_closed": 452816.737
+   },
+   "per_cable": {
+    "stroke_mm_all_poses": [
+     84.051,
+     91.279,
+     106.338,
+     75.382,
+     92.156,
+     83.877
+    ],
+    "stroke_mm_held_poses": [
+     53.768,
+     54.011,
+     70.151,
+     49.122,
+     47.861,
+     51.088
+    ],
+    "arm_mm_max": [
+     38.557,
+     42.365,
+     51.906,
+     35.567,
+     42.39,
+     41.581
+    ],
+    "peak_speed_m_s": [
+     0.25,
+     0.243,
+     0.295,
+     0.206,
+     0.245,
+     0.239
+    ],
+    "peak_speed_m_s_swing_and_axial_together": [
+     0.437,
+     0.424,
+     0.511,
+     0.246,
+     0.305,
+     0.342
+    ],
+    "peak_speed_m_s_loaded_180deg_s": [
+     0.119,
+     0.132,
+     0.16,
+     0.112,
+     0.133,
+     0.13
+    ]
+   },
+   "corner": {
+    "tension_N": 2000.0,
+    "each_W": [
+     500.094,
+     485.18,
+     589.665,
+     411.931,
+     490.918,
+     478.692
+    ],
+    "sum_W": 2956.48
+   },
+   "pose_diagnostics": {
+    "cable_within_10deg_of_flipping_sides": 0.0,
+    "max_wrap_deg": 5.079
+   },
+   "coverage_at_2000N_per_seed": [
+    0.081,
+    0.088
+   ],
+   "paths": {
+    "poses_sampled": 43,
+    "share_with_a_cable_outside_the_skin_by_more_than_0_5_10_mm": [
+     1.0,
+     1.0,
+     0.977
+    ],
+    "share_with_a_cable_through_the_ribcage_wall": 0.0
+   }
+  },
+  "strict_n6_r28": {
+   "variant": "strict",
+   "n": 6,
+   "r_ball_mm": 28.0,
+   "cables": [
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      47.0,
+      52.0,
+      -64.0
+     ],
+     "thorax_anchor_mm": [
+      64.1,
+      -140.5,
+      -141.6
+     ],
+     "humeral_azimuth_deg": 138.2,
+     "humeral_depth_mm": 32.3
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -39.0,
+      4.0,
+      0.0
+     ],
+     "thorax_anchor_mm": [
+      -21.9,
+      -188.5,
+      -77.6
+     ],
+     "humeral_azimuth_deg": 178.6,
+     "humeral_depth_mm": 57.2
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      49.0,
+      38.0,
+      -34.0
+     ],
+     "thorax_anchor_mm": [
+      66.1,
+      -154.5,
+      -111.6
+     ],
+     "humeral_azimuth_deg": 30.2,
+     "humeral_depth_mm": 35.7
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -21.0,
+      4.0,
+      32.0
+     ],
+     "thorax_anchor_mm": [
+      -3.9,
+      -188.5,
+      -45.6
+     ],
+     "humeral_azimuth_deg": 269.5,
+     "humeral_depth_mm": 94.9
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      13.0,
+      10.0,
+      32.0
+     ],
+     "thorax_anchor_mm": [
+      30.1,
+      -182.5,
+      -45.6
+     ],
+     "humeral_azimuth_deg": 333.6,
+     "humeral_depth_mm": 75.6
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -31.0,
+      16.0,
+      -26.0
+     ],
+     "thorax_anchor_mm": [
+      -13.9,
+      -176.5,
+      -103.6
+     ],
+     "humeral_azimuth_deg": 178.6,
+     "humeral_depth_mm": 73.4
+    }
+   ],
+   "coverage": {
+    "no_cable_through_column": 0.183,
+    "wrench_closure_ignoring_column": 0.335,
+    "clear_and_closed": 0.179,
+    "passes_at_1000N": 0.106,
+    "passes_at_2000N": 0.163,
+    "passes_at_2733N": 0.17,
+    "directions_held_over_whole_axial_range_at_2000N": 0.0,
+    "directions_with_no_axial_angle_held_at_2000N": 0.251
+   },
+   "by_axial_angle_at_2000N": {
+    "-99.6": 0.0,
+    "-78.8": 0.018,
+    "-57.9": 0.286,
+    "-37.1": 0.387,
+    "-16.2": 0.366,
+    "4.6": 0.265,
+    "25.4": 0.142,
+    "46.3": 0.001,
+    "67.1": 0.0
+   },
+   "where": {
+    "behind the frontal plane (phi < -20), elevation 0 to 45": {
+     "directions": 134,
+     "pose_coverage": 0.178,
+     "whole_axial_range": 0.0
+    },
+    "behind the frontal plane (phi < -20), elevation 45 to 90": {
+     "directions": 288,
+     "pose_coverage": 0.132,
+     "whole_axial_range": 0.0
+    },
+    "behind the frontal plane (phi < -20), elevation 90 to 180": {
+     "directions": 125,
+     "pose_coverage": 0.096,
+     "whole_axial_range": 0.0
+    },
+    "abduction (|phi| <= 20), elevation 0 to 45": {
+     "directions": 100,
+     "pose_coverage": 0.232,
+     "whole_axial_range": 0.0
+    },
+    "abduction (|phi| <= 20), elevation 45 to 90": {
+     "directions": 245,
+     "pose_coverage": 0.268,
+     "whole_axial_range": 0.0
+    },
+    "abduction (|phi| <= 20), elevation 90 to 180": {
+     "directions": 134,
+     "pose_coverage": 0.179,
+     "whole_axial_range": 0.0
+    },
+    "forward (20 < phi <= 100), elevation 0 to 45": {
+     "directions": 193,
+     "pose_coverage": 0.154,
+     "whole_axial_range": 0.0
+    },
+    "forward (20 < phi <= 100), elevation 45 to 90": {
+     "directions": 458,
+     "pose_coverage": 0.187,
+     "whole_axial_range": 0.0
+    },
+    "forward (20 < phi <= 100), elevation 90 to 180": {
+     "directions": 248,
+     "pose_coverage": 0.095,
+     "whole_axial_range": 0.0
+    },
+    "across the chest (phi > 100), elevation 0 to 45": {
+     "directions": 21,
+     "pose_coverage": 0.005,
+     "whole_axial_range": 0.0
+    },
+    "across the chest (phi > 100), elevation 45 to 90": {
+     "directions": 38,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "across the chest (phi > 100), elevation 90 to 180": {
+     "directions": 16,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    }
+   },
+   "tmax_needed_N": {
+    "full_coverage": null,
+    "quantiles_over_all_poses": {
+     "p50": null,
+     "p75": null,
+     "p90": null,
+     "p95": null
+    },
+    "worst_among_clear_and_closed": 29479.056
+   },
+   "per_cable": {
+    "stroke_mm_all_poses": [
+     92.224,
+     93.613,
+     88.521,
+     87.76,
+     88.106,
+     97.88
+    ],
+    "stroke_mm_held_poses": [
+     68.762,
+     81.088,
+     83.708,
+     79.801,
+     67.399,
+     80.911
+    ],
+    "arm_mm_max": [
+     39.045,
+     39.205,
+     41.915,
+     38.484,
+     35.958,
+     43.509
+    ],
+    "peak_speed_m_s": [
+     0.26,
+     0.227,
+     0.258,
+     0.223,
+     0.208,
+     0.252
+    ],
+    "peak_speed_m_s_swing_and_axial_together": [
+     0.446,
+     0.36,
+     0.465,
+     0.269,
+     0.27,
+     0.352
+    ],
+    "peak_speed_m_s_loaded_180deg_s": [
+     0.12,
+     0.123,
+     0.129,
+     0.121,
+     0.113,
+     0.137
+    ]
+   },
+   "corner": {
+    "tension_N": 2000.0,
+    "each_W": [
+     519.18,
+     453.709,
+     516.692,
+     445.703,
+     416.438,
+     503.913
+    ],
+    "sum_W": 2855.636
+   },
+   "pose_diagnostics": {
+    "cable_within_10deg_of_flipping_sides": 0.003,
+    "max_wrap_deg": 61.971
+   },
+   "coverage_at_2000N_per_seed": [
+    0.149,
+    0.163
+   ],
+   "paths": {
+    "poses_sampled": 80,
+    "share_with_a_cable_outside_the_skin_by_more_than_0_5_10_mm": [
+     0.912,
+     0.85,
+     0.8
+    ],
+    "share_with_a_cable_through_the_ribcage_wall": 0.0
+   }
+  },
+  "drum_n6_r20": {
+   "variant": "drum",
+   "n": 6,
+   "r_ball_mm": 20.0,
+   "cables": [
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      31.0,
+      -0.0,
+      -48.0
+     ],
+     "thorax_anchor_mm": [
+      48.1,
+      -192.5,
+      -125.6
+     ],
+     "humeral_azimuth_deg": 25.8,
+     "humeral_depth_mm": 35.3,
+     "winding": 1
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -15.0,
+      8.0,
+      38.0
+     ],
+     "thorax_anchor_mm": [
+      2.1,
+      -184.5,
+      -39.6
+     ],
+     "humeral_azimuth_deg": 112.1,
+     "humeral_depth_mm": 87.3,
+     "winding": 1
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      11.0,
+      -0.0,
+      34.0
+     ],
+     "thorax_anchor_mm": [
+      28.1,
+      -192.5,
+      -43.6
+     ],
+     "humeral_azimuth_deg": 98.3,
+     "humeral_depth_mm": 62.3,
+     "winding": -1
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -19.0,
+      -0.0,
+      -58.0
+     ],
+     "thorax_anchor_mm": [
+      -1.9,
+      -192.5,
+      -135.6
+     ],
+     "humeral_azimuth_deg": 336.0,
+     "humeral_depth_mm": 61.7,
+     "winding": -1
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -29.0,
+      50.0,
+      -52.0
+     ],
+     "thorax_anchor_mm": [
+      -11.9,
+      -142.5,
+      -129.6
+     ],
+     "humeral_azimuth_deg": 97.0,
+     "humeral_depth_mm": 57.3,
+     "winding": 1
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      13.0,
+      14.0,
+      -50.0
+     ],
+     "thorax_anchor_mm": [
+      30.1,
+      -178.5,
+      -127.6
+     ],
+     "humeral_azimuth_deg": 302.4,
+     "humeral_depth_mm": 38.2,
+     "winding": 1
+    }
+   ],
+   "coverage": {
+    "no_cable_through_column": 0.708,
+    "wrench_closure_ignoring_column": 0.887,
+    "clear_and_closed": 0.706,
+    "passes_at_1000N": 0.277,
+    "passes_at_2000N": 0.675,
+    "passes_at_2733N": 0.692,
+    "directions_held_over_whole_axial_range_at_2000N": 0.492,
+    "directions_with_no_axial_angle_held_at_2000N": 0.29
+   },
+   "by_axial_angle_at_2000N": {
+    "-99.6": 0.558,
+    "-78.8": 0.678,
+    "-57.9": 0.707,
+    "-37.1": 0.707,
+    "-16.2": 0.708,
+    "4.6": 0.7,
+    "25.4": 0.691,
+    "46.3": 0.679,
+    "67.1": 0.65
+   },
+   "where": {
+    "behind the frontal plane (phi < -20), elevation 0 to 45": {
+     "directions": 134,
+     "pose_coverage": 0.011,
+     "whole_axial_range": 0.007
+    },
+    "behind the frontal plane (phi < -20), elevation 45 to 90": {
+     "directions": 288,
+     "pose_coverage": 0.833,
+     "whole_axial_range": 0.538
+    },
+    "behind the frontal plane (phi < -20), elevation 90 to 180": {
+     "directions": 125,
+     "pose_coverage": 0.958,
+     "whole_axial_range": 0.84
+    },
+    "abduction (|phi| <= 20), elevation 0 to 45": {
+     "directions": 100,
+     "pose_coverage": 0.17,
+     "whole_axial_range": 0.17
+    },
+    "abduction (|phi| <= 20), elevation 45 to 90": {
+     "directions": 245,
+     "pose_coverage": 1.0,
+     "whole_axial_range": 0.996
+    },
+    "abduction (|phi| <= 20), elevation 90 to 180": {
+     "directions": 134,
+     "pose_coverage": 0.91,
+     "whole_axial_range": 0.91
+    },
+    "forward (20 < phi <= 100), elevation 0 to 45": {
+     "directions": 193,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "forward (20 < phi <= 100), elevation 45 to 90": {
+     "directions": 458,
+     "pose_coverage": 0.786,
+     "whole_axial_range": 0.563
+    },
+    "forward (20 < phi <= 100), elevation 90 to 180": {
+     "directions": 248,
+     "pose_coverage": 0.823,
+     "whole_axial_range": 0.306
+    },
+    "across the chest (phi > 100), elevation 0 to 45": {
+     "directions": 21,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "across the chest (phi > 100), elevation 45 to 90": {
+     "directions": 38,
+     "pose_coverage": 0.722,
+     "whole_axial_range": 0.184
+    },
+    "across the chest (phi > 100), elevation 90 to 180": {
+     "directions": 16,
+     "pose_coverage": 0.889,
+     "whole_axial_range": 0.0
+    }
+   },
+   "tmax_needed_N": {
+    "full_coverage": null,
+    "quantiles_over_all_poses": {
+     "p50": 1225.387,
+     "p75": null,
+     "p90": null,
+     "p95": null
+    },
+    "worst_among_clear_and_closed": 108514.593
+   },
+   "per_cable": {
+    "stroke_mm_all_poses": [
+     172.418,
+     199.533,
+     179.682,
+     205.928,
+     184.334,
+     180.69
+    ],
+    "stroke_mm_held_poses": [
+     157.738,
+     173.806,
+     157.562,
+     172.901,
+     151.656,
+     143.477
+    ],
+    "arm_mm_max": [
+     41.619,
+     41.629,
+     35.735,
+     60.951,
+     61.26,
+     44.046
+    ],
+    "peak_speed_m_s": [
+     0.26,
+     0.241,
+     0.207,
+     0.348,
+     0.354,
+     0.26
+    ],
+    "peak_speed_m_s_swing_and_axial_together": [
+     0.464,
+     0.343,
+     0.319,
+     0.567,
+     0.589,
+     0.481
+    ],
+    "peak_speed_m_s_loaded_180deg_s": [
+     0.131,
+     0.131,
+     0.112,
+     0.189,
+     0.192,
+     0.126
+    ]
+   },
+   "corner": {
+    "tension_N": 2000.0,
+    "each_W": [
+     519.2,
+     481.549,
+     413.005,
+     695.701,
+     708.233,
+     519.184
+    ],
+    "sum_W": 3336.872
+   },
+   "pose_diagnostics": {
+    "cable_within_10deg_of_flipping_sides": 0.0,
+    "max_wrap_deg": 0.0
+   },
+   "coverage_at_2000N_per_seed": [
+    0.675,
+    0.669
+   ],
+   "paths": {
+    "poses_sampled": 329,
+    "share_with_a_cable_outside_the_skin_by_more_than_0_5_10_mm": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "share_with_a_cable_through_the_ribcage_wall": 0.0
+   }
+  },
+  "drum_n6_r28": {
+   "variant": "drum",
+   "n": 6,
+   "r_ball_mm": 28.0,
+   "cables": [
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      29.0,
+      12.0,
+      -46.0
+     ],
+     "thorax_anchor_mm": [
+      46.1,
+      -180.5,
+      -123.6
+     ],
+     "humeral_azimuth_deg": 353.0,
+     "humeral_depth_mm": 39.4,
+     "winding": 1
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -19.0,
+      -0.0,
+      30.0
+     ],
+     "thorax_anchor_mm": [
+      -1.9,
+      -192.5,
+      -47.6
+     ],
+     "humeral_azimuth_deg": 193.8,
+     "humeral_depth_mm": 86.9,
+     "winding": 1
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      21.0,
+      -0.0,
+      30.0
+     ],
+     "thorax_anchor_mm": [
+      38.1,
+      -192.5,
+      -47.6
+     ],
+     "humeral_azimuth_deg": 201.9,
+     "humeral_depth_mm": 63.9,
+     "winding": -1
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -29.0,
+      12.0,
+      -44.0
+     ],
+     "thorax_anchor_mm": [
+      -11.9,
+      -180.5,
+      -121.6
+     ],
+     "humeral_azimuth_deg": 295.7,
+     "humeral_depth_mm": 40.5,
+     "winding": -1
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      19.0,
+      6.0,
+      28.0
+     ],
+     "thorax_anchor_mm": [
+      36.1,
+      -186.5,
+      -49.6
+     ],
+     "humeral_azimuth_deg": 274.0,
+     "humeral_depth_mm": 66.4,
+     "winding": 1
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      9.0,
+      18.0,
+      -34.0
+     ],
+     "thorax_anchor_mm": [
+      26.1,
+      -174.5,
+      -111.6
+     ],
+     "humeral_azimuth_deg": 285.2,
+     "humeral_depth_mm": 32.2,
+     "winding": 1
+    }
+   ],
+   "coverage": {
+    "no_cable_through_column": 0.906,
+    "wrench_closure_ignoring_column": 0.947,
+    "clear_and_closed": 0.896,
+    "passes_at_1000N": 0.64,
+    "passes_at_2000N": 0.869,
+    "passes_at_2733N": 0.883,
+    "directions_held_over_whole_axial_range_at_2000N": 0.796,
+    "directions_with_no_axial_angle_held_at_2000N": 0.099
+   },
+   "by_axial_angle_at_2000N": {
+    "-99.6": 0.829,
+    "-78.8": 0.857,
+    "-57.9": 0.864,
+    "-37.1": 0.867,
+    "-16.2": 0.88,
+    "4.6": 0.872,
+    "25.4": 0.896,
+    "46.3": 0.893,
+    "67.1": 0.866
+   },
+   "where": {
+    "behind the frontal plane (phi < -20), elevation 0 to 45": {
+     "directions": 134,
+     "pose_coverage": 0.716,
+     "whole_axial_range": 0.545
+    },
+    "behind the frontal plane (phi < -20), elevation 45 to 90": {
+     "directions": 288,
+     "pose_coverage": 0.976,
+     "whole_axial_range": 0.906
+    },
+    "behind the frontal plane (phi < -20), elevation 90 to 180": {
+     "directions": 125,
+     "pose_coverage": 0.948,
+     "whole_axial_range": 0.728
+    },
+    "abduction (|phi| <= 20), elevation 0 to 45": {
+     "directions": 100,
+     "pose_coverage": 0.882,
+     "whole_axial_range": 0.82
+    },
+    "abduction (|phi| <= 20), elevation 45 to 90": {
+     "directions": 245,
+     "pose_coverage": 1.0,
+     "whole_axial_range": 1.0
+    },
+    "abduction (|phi| <= 20), elevation 90 to 180": {
+     "directions": 134,
+     "pose_coverage": 0.886,
+     "whole_axial_range": 0.851
+    },
+    "forward (20 < phi <= 100), elevation 0 to 45": {
+     "directions": 193,
+     "pose_coverage": 0.546,
+     "whole_axial_range": 0.487
+    },
+    "forward (20 < phi <= 100), elevation 45 to 90": {
+     "directions": 458,
+     "pose_coverage": 0.959,
+     "whole_axial_range": 0.932
+    },
+    "forward (20 < phi <= 100), elevation 90 to 180": {
+     "directions": 248,
+     "pose_coverage": 0.829,
+     "whole_axial_range": 0.677
+    },
+    "across the chest (phi > 100), elevation 0 to 45": {
+     "directions": 21,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "across the chest (phi > 100), elevation 45 to 90": {
+     "directions": 38,
+     "pose_coverage": 0.737,
+     "whole_axial_range": 0.737
+    },
+    "across the chest (phi > 100), elevation 90 to 180": {
+     "directions": 16,
+     "pose_coverage": 0.778,
+     "whole_axial_range": 0.562
+    }
+   },
+   "tmax_needed_N": {
+    "full_coverage": null,
+    "quantiles_over_all_poses": {
+     "p50": 858.061,
+     "p75": 1223.029,
+     "p90": null,
+     "p95": null
+    },
+    "worst_among_clear_and_closed": 780205.418
+   },
+   "per_cable": {
+    "stroke_mm_all_poses": [
+     160.485,
+     158.097,
+     159.066,
+     147.519,
+     155.25,
+     134.852
+    ],
+    "stroke_mm_held_poses": [
+     127.247,
+     153.689,
+     134.772,
+     118.673,
+     147.719,
+     134.266
+    ],
+    "arm_mm_max": [
+     45.109,
+     35.511,
+     36.62,
+     46.104,
+     34.366,
+     39.033
+    ],
+    "peak_speed_m_s": [
+     0.261,
+     0.206,
+     0.208,
+     0.26,
+     0.199,
+     0.26
+    ],
+    "peak_speed_m_s_swing_and_axial_together": [
+     0.488,
+     0.288,
+     0.325,
+     0.494,
+     0.298,
+     0.446
+    ],
+    "peak_speed_m_s_loaded_180deg_s": [
+     0.142,
+     0.112,
+     0.113,
+     0.131,
+     0.108,
+     0.115
+    ]
+   },
+   "corner": {
+    "tension_N": 2000.0,
+    "each_W": [
+     522.336,
+     411.282,
+     416.656,
+     519.195,
+     397.999,
+     519.183
+    ],
+    "sum_W": 2786.652
+   },
+   "pose_diagnostics": {
+    "cable_within_10deg_of_flipping_sides": 0.003,
+    "max_wrap_deg": 88.561
+   },
+   "coverage_at_2000N_per_seed": [
+    0.869,
+    0.857
+   ],
+   "paths": {
+    "poses_sampled": 423,
+    "share_with_a_cable_outside_the_skin_by_more_than_0_5_10_mm": [
+     0.969,
+     0.844,
+     0.719
+    ],
+    "share_with_a_cable_through_the_ribcage_wall": 0.0
+   }
+  }
+ },
+ "hand_made": {
+  "strict_n4": {
+   "variant": "strict",
+   "n": 4,
+   "r_ball_mm": 25.0,
+   "cables": [
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -1.0,
+      20.0,
+      44.0
+     ],
+     "thorax_anchor_mm": [
+      16.1,
+      -172.5,
+      -33.6
+     ],
+     "humeral_azimuth_deg": 270.0,
+     "humeral_depth_mm": 60.0
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      49.0,
+      56.0,
+      -14.0
+     ],
+     "thorax_anchor_mm": [
+      66.1,
+      -136.5,
+      -91.6
+     ],
+     "humeral_azimuth_deg": 0.0,
+     "humeral_depth_mm": 45.0
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -45.0,
+      56.0,
+      -40.0
+     ],
+     "thorax_anchor_mm": [
+      -27.9,
+      -136.5,
+      -117.6
+     ],
+     "humeral_azimuth_deg": 45.0,
+     "humeral_depth_mm": 40.0
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -45.0,
+      50.0,
+      4.0
+     ],
+     "thorax_anchor_mm": [
+      -27.9,
+      -142.5,
+      -73.6
+     ],
+     "humeral_azimuth_deg": 240.0,
+     "humeral_depth_mm": 32.0
+    }
+   ],
+   "coverage": {
+    "no_cable_through_column": 0.047,
+    "wrench_closure_ignoring_column": 0.146,
+    "clear_and_closed": 0.008,
+    "passes_at_1000N": 0.0,
+    "passes_at_2000N": 0.0,
+    "passes_at_2733N": 0.002,
+    "directions_held_over_whole_axial_range_at_2000N": 0.0,
+    "directions_with_no_axial_angle_held_at_2000N": 1.0
+   },
+   "by_axial_angle_at_2000N": {
+    "-99.6": 0.0,
+    "-78.8": 0.0,
+    "-57.9": 0.0,
+    "-37.1": 0.0,
+    "-16.2": 0.0,
+    "4.6": 0.0,
+    "25.4": 0.0,
+    "46.3": 0.0,
+    "67.1": 0.0
+   },
+   "where": {
+    "behind the frontal plane (phi < -20), elevation 0 to 45": {
+     "directions": 134,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "behind the frontal plane (phi < -20), elevation 45 to 90": {
+     "directions": 288,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "behind the frontal plane (phi < -20), elevation 90 to 180": {
+     "directions": 125,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "abduction (|phi| <= 20), elevation 0 to 45": {
+     "directions": 100,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "abduction (|phi| <= 20), elevation 45 to 90": {
+     "directions": 245,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "abduction (|phi| <= 20), elevation 90 to 180": {
+     "directions": 134,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "forward (20 < phi <= 100), elevation 0 to 45": {
+     "directions": 193,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "forward (20 < phi <= 100), elevation 45 to 90": {
+     "directions": 458,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "forward (20 < phi <= 100), elevation 90 to 180": {
+     "directions": 248,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "across the chest (phi > 100), elevation 0 to 45": {
+     "directions": 21,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "across the chest (phi > 100), elevation 45 to 90": {
+     "directions": 38,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "across the chest (phi > 100), elevation 90 to 180": {
+     "directions": 16,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    }
+   },
+   "tmax_needed_N": {
+    "full_coverage": null,
+    "quantiles_over_all_poses": {
+     "p50": null,
+     "p75": null,
+     "p90": null,
+     "p95": null
+    },
+    "worst_among_clear_and_closed": 204687.692
+   },
+   "per_cable": {
+    "stroke_mm_all_poses": [
+     107.863,
+     107.137,
+     98.916,
+     81.385
+    ],
+    "stroke_mm_held_poses": [
+     107.863,
+     107.137,
+     98.916,
+     81.385
+    ],
+    "arm_mm_max": [
+     48.343,
+     50.09,
+     45.651,
+     38.833
+    ],
+    "peak_speed_m_s": [
+     0.28,
+     0.29,
+     0.264,
+     0.258
+    ],
+    "peak_speed_m_s_swing_and_axial_together": [
+     0.459,
+     0.52,
+     0.491,
+     0.443
+    ],
+    "peak_speed_m_s_loaded_180deg_s": [
+     0.152,
+     0.157,
+     0.143,
+     0.122
+    ]
+   },
+   "corner": {
+    "tension_N": 2000.0,
+    "each_W": [
+     559.185,
+     580.102,
+     528.718,
+     516.37
+    ],
+    "sum_W": 2184.376
+   },
+   "pose_diagnostics": {
+    "cable_within_10deg_of_flipping_sides": 0.059,
+    "max_wrap_deg": 61.457
+   },
+   "muscles": [
+    "middle deltoid",
+    "pectoral",
+    "latissimus",
+    "infraspinatus"
+   ]
+  },
+  "strict_n5": {
+   "variant": "strict",
+   "n": 5,
+   "r_ball_mm": 25.0,
+   "cables": [
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -1.0,
+      20.0,
+      44.0
+     ],
+     "thorax_anchor_mm": [
+      16.1,
+      -172.5,
+      -33.6
+     ],
+     "humeral_azimuth_deg": 270.0,
+     "humeral_depth_mm": 60.0
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      49.0,
+      56.0,
+      -14.0
+     ],
+     "thorax_anchor_mm": [
+      66.1,
+      -136.5,
+      -91.6
+     ],
+     "humeral_azimuth_deg": 0.0,
+     "humeral_depth_mm": 45.0
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -45.0,
+      56.0,
+      -40.0
+     ],
+     "thorax_anchor_mm": [
+      -27.9,
+      -136.5,
+      -117.6
+     ],
+     "humeral_azimuth_deg": 45.0,
+     "humeral_depth_mm": 40.0
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -45.0,
+      50.0,
+      4.0
+     ],
+     "thorax_anchor_mm": [
+      -27.9,
+      -142.5,
+      -73.6
+     ],
+     "humeral_azimuth_deg": 240.0,
+     "humeral_depth_mm": 32.0
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      29.0,
+      20.0,
+      34.0
+     ],
+     "thorax_anchor_mm": [
+      46.1,
+      -172.5,
+      -43.6
+     ],
+     "humeral_azimuth_deg": 315.0,
+     "humeral_depth_mm": 60.0
+    }
+   ],
+   "coverage": {
+    "no_cable_through_column": 0.047,
+    "wrench_closure_ignoring_column": 0.255,
+    "clear_and_closed": 0.009,
+    "passes_at_1000N": 0.0,
+    "passes_at_2000N": 0.0,
+    "passes_at_2733N": 0.002,
+    "directions_held_over_whole_axial_range_at_2000N": 0.0,
+    "directions_with_no_axial_angle_held_at_2000N": 1.0
+   },
+   "by_axial_angle_at_2000N": {
+    "-99.6": 0.0,
+    "-78.8": 0.0,
+    "-57.9": 0.0,
+    "-37.1": 0.0,
+    "-16.2": 0.0,
+    "4.6": 0.0,
+    "25.4": 0.0,
+    "46.3": 0.0,
+    "67.1": 0.0
+   },
+   "where": {
+    "behind the frontal plane (phi < -20), elevation 0 to 45": {
+     "directions": 134,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "behind the frontal plane (phi < -20), elevation 45 to 90": {
+     "directions": 288,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "behind the frontal plane (phi < -20), elevation 90 to 180": {
+     "directions": 125,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "abduction (|phi| <= 20), elevation 0 to 45": {
+     "directions": 100,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "abduction (|phi| <= 20), elevation 45 to 90": {
+     "directions": 245,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "abduction (|phi| <= 20), elevation 90 to 180": {
+     "directions": 134,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "forward (20 < phi <= 100), elevation 0 to 45": {
+     "directions": 193,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "forward (20 < phi <= 100), elevation 45 to 90": {
+     "directions": 458,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "forward (20 < phi <= 100), elevation 90 to 180": {
+     "directions": 248,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "across the chest (phi > 100), elevation 0 to 45": {
+     "directions": 21,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "across the chest (phi > 100), elevation 45 to 90": {
+     "directions": 38,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "across the chest (phi > 100), elevation 90 to 180": {
+     "directions": 16,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    }
+   },
+   "tmax_needed_N": {
+    "full_coverage": null,
+    "quantiles_over_all_poses": {
+     "p50": null,
+     "p75": null,
+     "p90": null,
+     "p95": null
+    },
+    "worst_among_clear_and_closed": 207224.857
+   },
+   "per_cable": {
+    "stroke_mm_all_poses": [
+     107.863,
+     107.137,
+     98.916,
+     81.385,
+     103.786
+    ],
+    "stroke_mm_held_poses": [
+     107.863,
+     107.137,
+     98.916,
+     81.385,
+     103.786
+    ],
+    "arm_mm_max": [
+     48.343,
+     50.09,
+     45.651,
+     38.833,
+     48.959
+    ],
+    "peak_speed_m_s": [
+     0.28,
+     0.29,
+     0.264,
+     0.258,
+     0.284
+    ],
+    "peak_speed_m_s_swing_and_axial_together": [
+     0.459,
+     0.52,
+     0.491,
+     0.443,
+     0.465
+    ],
+    "peak_speed_m_s_loaded_180deg_s": [
+     0.152,
+     0.157,
+     0.143,
+     0.122,
+     0.154
+    ]
+   },
+   "corner": {
+    "tension_N": 2000.0,
+    "each_W": [
+     559.185,
+     580.102,
+     528.718,
+     516.37,
+     567.043
+    ],
+    "sum_W": 2751.419
+   },
+   "pose_diagnostics": {
+    "cable_within_10deg_of_flipping_sides": 0.068,
+    "max_wrap_deg": 61.457
+   },
+   "muscles": [
+    "middle deltoid",
+    "pectoral",
+    "latissimus",
+    "infraspinatus",
+    "front deltoid"
+   ]
+  },
+  "strict_n6": {
+   "variant": "strict",
+   "n": 6,
+   "r_ball_mm": 25.0,
+   "cables": [
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -1.0,
+      20.0,
+      44.0
+     ],
+     "thorax_anchor_mm": [
+      16.1,
+      -172.5,
+      -33.6
+     ],
+     "humeral_azimuth_deg": 270.0,
+     "humeral_depth_mm": 60.0
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      49.0,
+      56.0,
+      -14.0
+     ],
+     "thorax_anchor_mm": [
+      66.1,
+      -136.5,
+      -91.6
+     ],
+     "humeral_azimuth_deg": 0.0,
+     "humeral_depth_mm": 45.0
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -45.0,
+      56.0,
+      -40.0
+     ],
+     "thorax_anchor_mm": [
+      -27.9,
+      -136.5,
+      -117.6
+     ],
+     "humeral_azimuth_deg": 45.0,
+     "humeral_depth_mm": 40.0
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -45.0,
+      50.0,
+      4.0
+     ],
+     "thorax_anchor_mm": [
+      -27.9,
+      -142.5,
+      -73.6
+     ],
+     "humeral_azimuth_deg": 240.0,
+     "humeral_depth_mm": 32.0
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      29.0,
+      20.0,
+      34.0
+     ],
+     "thorax_anchor_mm": [
+      46.1,
+      -172.5,
+      -43.6
+     ],
+     "humeral_azimuth_deg": 315.0,
+     "humeral_depth_mm": 60.0
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -33.0,
+      20.0,
+      34.0
+     ],
+     "thorax_anchor_mm": [
+      -15.9,
+      -172.5,
+      -43.6
+     ],
+     "humeral_azimuth_deg": 225.0,
+     "humeral_depth_mm": 60.0
+    }
+   ],
+   "coverage": {
+    "no_cable_through_column": 0.04,
+    "wrench_closure_ignoring_column": 0.298,
+    "clear_and_closed": 0.011,
+    "passes_at_1000N": 0.0,
+    "passes_at_2000N": 0.001,
+    "passes_at_2733N": 0.003,
+    "directions_held_over_whole_axial_range_at_2000N": 0.0,
+    "directions_with_no_axial_angle_held_at_2000N": 0.99
+   },
+   "by_axial_angle_at_2000N": {
+    "-99.6": 0.0,
+    "-78.8": 0.0,
+    "-57.9": 0.0,
+    "-37.1": 0.0,
+    "-16.2": 0.0,
+    "4.6": 0.0,
+    "25.4": 0.0,
+    "46.3": 0.01,
+    "67.1": 0.0
+   },
+   "where": {
+    "behind the frontal plane (phi < -20), elevation 0 to 45": {
+     "directions": 134,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "behind the frontal plane (phi < -20), elevation 45 to 90": {
+     "directions": 288,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "behind the frontal plane (phi < -20), elevation 90 to 180": {
+     "directions": 125,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "abduction (|phi| <= 20), elevation 0 to 45": {
+     "directions": 100,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "abduction (|phi| <= 20), elevation 45 to 90": {
+     "directions": 245,
+     "pose_coverage": 0.001,
+     "whole_axial_range": 0.0
+    },
+    "abduction (|phi| <= 20), elevation 90 to 180": {
+     "directions": 134,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "forward (20 < phi <= 100), elevation 0 to 45": {
+     "directions": 193,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "forward (20 < phi <= 100), elevation 45 to 90": {
+     "directions": 458,
+     "pose_coverage": 0.004,
+     "whole_axial_range": 0.0
+    },
+    "forward (20 < phi <= 100), elevation 90 to 180": {
+     "directions": 248,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "across the chest (phi > 100), elevation 0 to 45": {
+     "directions": 21,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "across the chest (phi > 100), elevation 45 to 90": {
+     "directions": 38,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "across the chest (phi > 100), elevation 90 to 180": {
+     "directions": 16,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    }
+   },
+   "tmax_needed_N": {
+    "full_coverage": null,
+    "quantiles_over_all_poses": {
+     "p50": null,
+     "p75": null,
+     "p90": null,
+     "p95": null
+    },
+    "worst_among_clear_and_closed": 762980.925
+   },
+   "per_cable": {
+    "stroke_mm_all_poses": [
+     107.863,
+     107.137,
+     98.916,
+     81.385,
+     103.786,
+     96.593
+    ],
+    "stroke_mm_held_poses": [
+     12.204,
+     30.231,
+     15.377,
+     15.249,
+     7.634,
+     19.871
+    ],
+    "arm_mm_max": [
+     37.186,
+     49.704,
+     37.906,
+     25.0,
+     42.556,
+     34.045
+    ],
+    "peak_speed_m_s": [
+     0.214,
+     0.285,
+     0.212,
+     0.138,
+     0.246,
+     0.196
+    ],
+    "peak_speed_m_s_swing_and_axial_together": [
+     0.259,
+     0.36,
+     0.326,
+     0.24,
+     0.31,
+     0.232
+    ],
+    "peak_speed_m_s_loaded_180deg_s": [
+     0.116,
+     0.155,
+     0.115,
+     0.075,
+     0.134,
+     0.107
+    ]
+   },
+   "corner": {
+    "tension_N": 2000.0,
+    "each_W": [
+     428.478,
+     570.964,
+     424.639,
+     276.281,
+     492.63,
+     392.937
+    ],
+    "sum_W": 2585.929
+   },
+   "pose_diagnostics": {
+    "cable_within_10deg_of_flipping_sides": 0.05,
+    "max_wrap_deg": 52.475
+   },
+   "muscles": [
+    "middle deltoid",
+    "pectoral",
+    "latissimus",
+    "infraspinatus",
+    "front deltoid",
+    "rear deltoid"
+   ]
+  },
+  "strict_n8": {
+   "variant": "strict",
+   "n": 8,
+   "r_ball_mm": 25.0,
+   "cables": [
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -1.0,
+      20.0,
+      44.0
+     ],
+     "thorax_anchor_mm": [
+      16.1,
+      -172.5,
+      -33.6
+     ],
+     "humeral_azimuth_deg": 270.0,
+     "humeral_depth_mm": 60.0
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      49.0,
+      56.0,
+      -14.0
+     ],
+     "thorax_anchor_mm": [
+      66.1,
+      -136.5,
+      -91.6
+     ],
+     "humeral_azimuth_deg": 0.0,
+     "humeral_depth_mm": 45.0
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -45.0,
+      56.0,
+      -40.0
+     ],
+     "thorax_anchor_mm": [
+      -27.9,
+      -136.5,
+      -117.6
+     ],
+     "humeral_azimuth_deg": 45.0,
+     "humeral_depth_mm": 40.0
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -45.0,
+      50.0,
+      4.0
+     ],
+     "thorax_anchor_mm": [
+      -27.9,
+      -142.5,
+      -73.6
+     ],
+     "humeral_azimuth_deg": 240.0,
+     "humeral_depth_mm": 32.0
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      29.0,
+      20.0,
+      34.0
+     ],
+     "thorax_anchor_mm": [
+      46.1,
+      -172.5,
+      -43.6
+     ],
+     "humeral_azimuth_deg": 315.0,
+     "humeral_depth_mm": 60.0
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -33.0,
+      20.0,
+      34.0
+     ],
+     "thorax_anchor_mm": [
+      -15.9,
+      -172.5,
+      -43.6
+     ],
+     "humeral_azimuth_deg": 225.0,
+     "humeral_depth_mm": 60.0
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -11.0,
+      46.0,
+      30.0
+     ],
+     "thorax_anchor_mm": [
+      6.1,
+      -146.5,
+      -47.6
+     ],
+     "humeral_azimuth_deg": 270.0,
+     "humeral_depth_mm": 32.0
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      15.0,
+      56.0,
+      6.0
+     ],
+     "thorax_anchor_mm": [
+      32.1,
+      -136.5,
+      -71.6
+     ],
+     "humeral_azimuth_deg": 20.0,
+     "humeral_depth_mm": 32.0
+    }
+   ],
+   "coverage": {
+    "no_cable_through_column": 0.032,
+    "wrench_closure_ignoring_column": 0.357,
+    "clear_and_closed": 0.013,
+    "passes_at_1000N": 0.0,
+    "passes_at_2000N": 0.004,
+    "passes_at_2733N": 0.006,
+    "directions_held_over_whole_axial_range_at_2000N": 0.0,
+    "directions_with_no_axial_angle_held_at_2000N": 0.973
+   },
+   "by_axial_angle_at_2000N": {
+    "-99.6": 0.0,
+    "-78.8": 0.0,
+    "-57.9": 0.0,
+    "-37.1": 0.0,
+    "-16.2": 0.0,
+    "4.6": 0.0,
+    "25.4": 0.013,
+    "46.3": 0.021,
+    "67.1": 0.0
+   },
+   "where": {
+    "behind the frontal plane (phi < -20), elevation 0 to 45": {
+     "directions": 134,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "behind the frontal plane (phi < -20), elevation 45 to 90": {
+     "directions": 288,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "behind the frontal plane (phi < -20), elevation 90 to 180": {
+     "directions": 125,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "abduction (|phi| <= 20), elevation 0 to 45": {
+     "directions": 100,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "abduction (|phi| <= 20), elevation 45 to 90": {
+     "directions": 245,
+     "pose_coverage": 0.006,
+     "whole_axial_range": 0.0
+    },
+    "abduction (|phi| <= 20), elevation 90 to 180": {
+     "directions": 134,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "forward (20 < phi <= 100), elevation 0 to 45": {
+     "directions": 193,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "forward (20 < phi <= 100), elevation 45 to 90": {
+     "directions": 458,
+     "pose_coverage": 0.012,
+     "whole_axial_range": 0.0
+    },
+    "forward (20 < phi <= 100), elevation 90 to 180": {
+     "directions": 248,
+     "pose_coverage": 0.001,
+     "whole_axial_range": 0.0
+    },
+    "across the chest (phi > 100), elevation 0 to 45": {
+     "directions": 21,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "across the chest (phi > 100), elevation 45 to 90": {
+     "directions": 38,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "across the chest (phi > 100), elevation 90 to 180": {
+     "directions": 16,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    }
+   },
+   "tmax_needed_N": {
+    "full_coverage": null,
+    "quantiles_over_all_poses": {
+     "p50": null,
+     "p75": null,
+     "p90": null,
+     "p95": null
+    },
+    "worst_among_clear_and_closed": 1255146.611
+   },
+   "per_cable": {
+    "stroke_mm_all_poses": [
+     107.863,
+     107.137,
+     98.916,
+     81.385,
+     103.786,
+     96.593,
+     84.792,
+     81.374
+    ],
+    "stroke_mm_held_poses": [
+     14.202,
+     28.185,
+     15.578,
+     15.4,
+     9.102,
+     17.834,
+     10.42,
+     18.533
+    ],
+    "arm_mm_max": [
+     38.197,
+     49.032,
+     37.226,
+     25.0,
+     42.658,
+     34.109,
+     26.152,
+     33.853
+    ],
+    "peak_speed_m_s": [
+     0.221,
+     0.283,
+     0.209,
+     0.141,
+     0.245,
+     0.197,
+     0.151,
+     0.195
+    ],
+    "peak_speed_m_s_swing_and_axial_together": [
+     0.259,
+     0.396,
+     0.318,
+     0.24,
+     0.311,
+     0.232,
+     0.238,
+     0.238
+    ],
+    "peak_speed_m_s_loaded_180deg_s": [
+     0.12,
+     0.153,
+     0.113,
+     0.076,
+     0.133,
+     0.107,
+     0.082,
+     0.106
+    ]
+   },
+   "corner": {
+    "tension_N": 2000.0,
+    "each_W": [
+     441.226,
+     565.248,
+     417.592,
+     281.512,
+     489.818,
+     394.63,
+     302.621,
+     389.933
+    ],
+    "sum_W": 3282.579
+   },
+   "pose_diagnostics": {
+    "cable_within_10deg_of_flipping_sides": 0.0,
+    "max_wrap_deg": 48.092
+   },
+   "muscles": [
+    "middle deltoid",
+    "pectoral",
+    "latissimus",
+    "infraspinatus",
+    "front deltoid",
+    "rear deltoid",
+    "supraspinatus",
+    "subscapularis"
+   ]
+  },
+  "drum_n4": {
+   "variant": "drum",
+   "n": 4,
+   "r_ball_mm": 25.0,
+   "cables": [
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -1.0,
+      20.0,
+      44.0
+     ],
+     "thorax_anchor_mm": [
+      16.1,
+      -172.5,
+      -33.6
+     ],
+     "humeral_azimuth_deg": 270.0,
+     "humeral_depth_mm": 60.0,
+     "winding": 1
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      49.0,
+      56.0,
+      -14.0
+     ],
+     "thorax_anchor_mm": [
+      66.1,
+      -136.5,
+      -91.6
+     ],
+     "humeral_azimuth_deg": 0.0,
+     "humeral_depth_mm": 45.0,
+     "winding": 1
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -45.0,
+      56.0,
+      -40.0
+     ],
+     "thorax_anchor_mm": [
+      -27.9,
+      -136.5,
+      -117.6
+     ],
+     "humeral_azimuth_deg": 45.0,
+     "humeral_depth_mm": 40.0,
+     "winding": -1
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -45.0,
+      50.0,
+      4.0
+     ],
+     "thorax_anchor_mm": [
+      -27.9,
+      -142.5,
+      -73.6
+     ],
+     "humeral_azimuth_deg": 240.0,
+     "humeral_depth_mm": 32.0,
+     "winding": -1
+    }
+   ],
+   "coverage": {
+    "no_cable_through_column": 0.998,
+    "wrench_closure_ignoring_column": 0.146,
+    "clear_and_closed": 0.146,
+    "passes_at_1000N": 0.0,
+    "passes_at_2000N": 0.025,
+    "passes_at_2733N": 0.042,
+    "directions_held_over_whole_axial_range_at_2000N": 0.0,
+    "directions_with_no_axial_angle_held_at_2000N": 0.805
+   },
+   "by_axial_angle_at_2000N": {
+    "-99.6": 0.0,
+    "-78.8": 0.0,
+    "-57.9": 0.0,
+    "-37.1": 0.0,
+    "-16.2": 0.0,
+    "4.6": 0.044,
+    "25.4": 0.133,
+    "46.3": 0.022,
+    "67.1": 0.023
+   },
+   "where": {
+    "behind the frontal plane (phi < -20), elevation 0 to 45": {
+     "directions": 134,
+     "pose_coverage": 0.016,
+     "whole_axial_range": 0.0
+    },
+    "behind the frontal plane (phi < -20), elevation 45 to 90": {
+     "directions": 288,
+     "pose_coverage": 0.013,
+     "whole_axial_range": 0.0
+    },
+    "behind the frontal plane (phi < -20), elevation 90 to 180": {
+     "directions": 125,
+     "pose_coverage": 0.016,
+     "whole_axial_range": 0.0
+    },
+    "abduction (|phi| <= 20), elevation 0 to 45": {
+     "directions": 100,
+     "pose_coverage": 0.072,
+     "whole_axial_range": 0.0
+    },
+    "abduction (|phi| <= 20), elevation 45 to 90": {
+     "directions": 245,
+     "pose_coverage": 0.114,
+     "whole_axial_range": 0.0
+    },
+    "abduction (|phi| <= 20), elevation 90 to 180": {
+     "directions": 134,
+     "pose_coverage": 0.035,
+     "whole_axial_range": 0.0
+    },
+    "forward (20 < phi <= 100), elevation 0 to 45": {
+     "directions": 193,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "forward (20 < phi <= 100), elevation 45 to 90": {
+     "directions": 458,
+     "pose_coverage": 0.004,
+     "whole_axial_range": 0.0
+    },
+    "forward (20 < phi <= 100), elevation 90 to 180": {
+     "directions": 248,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "across the chest (phi > 100), elevation 0 to 45": {
+     "directions": 21,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "across the chest (phi > 100), elevation 45 to 90": {
+     "directions": 38,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "across the chest (phi > 100), elevation 90 to 180": {
+     "directions": 16,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    }
+   },
+   "tmax_needed_N": {
+    "full_coverage": null,
+    "quantiles_over_all_poses": {
+     "p50": null,
+     "p75": null,
+     "p90": null,
+     "p95": null
+    },
+    "worst_among_clear_and_closed": 3443488.533
+   },
+   "per_cable": {
+    "stroke_mm_all_poses": [
+     187.491,
+     177.818,
+     167.224,
+     145.193
+    ],
+    "stroke_mm_held_poses": [
+     118.315,
+     52.852,
+     50.824,
+     38.007
+    ],
+    "arm_mm_max": [
+     40.85,
+     47.996,
+     45.651,
+     35.323
+    ],
+    "peak_speed_m_s": [
+     0.225,
+     0.273,
+     0.259,
+     0.224
+    ],
+    "peak_speed_m_s_swing_and_axial_together": [
+     0.374,
+     0.416,
+     0.49,
+     0.397
+    ],
+    "peak_speed_m_s_loaded_180deg_s": [
+     0.122,
+     0.148,
+     0.13,
+     0.094
+    ]
+   },
+   "corner": {
+    "tension_N": 2000.0,
+    "each_W": [
+     449.991,
+     545.686,
+     517.152,
+     448.946
+    ],
+    "sum_W": 1961.775
+   },
+   "pose_diagnostics": {
+    "cable_within_10deg_of_flipping_sides": 0.036,
+    "max_wrap_deg": 53.209
+   },
+   "muscles": [
+    "middle deltoid",
+    "pectoral",
+    "latissimus",
+    "infraspinatus"
+   ]
+  },
+  "drum_n5": {
+   "variant": "drum",
+   "n": 5,
+   "r_ball_mm": 25.0,
+   "cables": [
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -1.0,
+      20.0,
+      44.0
+     ],
+     "thorax_anchor_mm": [
+      16.1,
+      -172.5,
+      -33.6
+     ],
+     "humeral_azimuth_deg": 270.0,
+     "humeral_depth_mm": 60.0,
+     "winding": 1
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      49.0,
+      56.0,
+      -14.0
+     ],
+     "thorax_anchor_mm": [
+      66.1,
+      -136.5,
+      -91.6
+     ],
+     "humeral_azimuth_deg": 0.0,
+     "humeral_depth_mm": 45.0,
+     "winding": 1
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -45.0,
+      56.0,
+      -40.0
+     ],
+     "thorax_anchor_mm": [
+      -27.9,
+      -136.5,
+      -117.6
+     ],
+     "humeral_azimuth_deg": 45.0,
+     "humeral_depth_mm": 40.0,
+     "winding": -1
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -45.0,
+      50.0,
+      4.0
+     ],
+     "thorax_anchor_mm": [
+      -27.9,
+      -142.5,
+      -73.6
+     ],
+     "humeral_azimuth_deg": 240.0,
+     "humeral_depth_mm": 32.0,
+     "winding": -1
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      29.0,
+      20.0,
+      34.0
+     ],
+     "thorax_anchor_mm": [
+      46.1,
+      -172.5,
+      -43.6
+     ],
+     "humeral_azimuth_deg": 315.0,
+     "humeral_depth_mm": 60.0,
+     "winding": 1
+    }
+   ],
+   "coverage": {
+    "no_cable_through_column": 0.993,
+    "wrench_closure_ignoring_column": 0.331,
+    "clear_and_closed": 0.331,
+    "passes_at_1000N": 0.028,
+    "passes_at_2000N": 0.135,
+    "passes_at_2733N": 0.188,
+    "directions_held_over_whole_axial_range_at_2000N": 0.0,
+    "directions_with_no_axial_angle_held_at_2000N": 0.605
+   },
+   "by_axial_angle_at_2000N": {
+    "-99.6": 0.098,
+    "-78.8": 0.118,
+    "-57.9": 0.162,
+    "-37.1": 0.139,
+    "-16.2": 0.043,
+    "4.6": 0.185,
+    "25.4": 0.263,
+    "46.3": 0.101,
+    "67.1": 0.111
+   },
+   "where": {
+    "behind the frontal plane (phi < -20), elevation 0 to 45": {
+     "directions": 134,
+     "pose_coverage": 0.158,
+     "whole_axial_range": 0.0
+    },
+    "behind the frontal plane (phi < -20), elevation 45 to 90": {
+     "directions": 288,
+     "pose_coverage": 0.22,
+     "whole_axial_range": 0.0
+    },
+    "behind the frontal plane (phi < -20), elevation 90 to 180": {
+     "directions": 125,
+     "pose_coverage": 0.134,
+     "whole_axial_range": 0.0
+    },
+    "abduction (|phi| <= 20), elevation 0 to 45": {
+     "directions": 100,
+     "pose_coverage": 0.346,
+     "whole_axial_range": 0.0
+    },
+    "abduction (|phi| <= 20), elevation 45 to 90": {
+     "directions": 245,
+     "pose_coverage": 0.427,
+     "whole_axial_range": 0.0
+    },
+    "abduction (|phi| <= 20), elevation 90 to 180": {
+     "directions": 134,
+     "pose_coverage": 0.071,
+     "whole_axial_range": 0.0
+    },
+    "forward (20 < phi <= 100), elevation 0 to 45": {
+     "directions": 193,
+     "pose_coverage": 0.019,
+     "whole_axial_range": 0.0
+    },
+    "forward (20 < phi <= 100), elevation 45 to 90": {
+     "directions": 458,
+     "pose_coverage": 0.037,
+     "whole_axial_range": 0.0
+    },
+    "forward (20 < phi <= 100), elevation 90 to 180": {
+     "directions": 248,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "across the chest (phi > 100), elevation 0 to 45": {
+     "directions": 21,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "across the chest (phi > 100), elevation 45 to 90": {
+     "directions": 38,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "across the chest (phi > 100), elevation 90 to 180": {
+     "directions": 16,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    }
+   },
+   "tmax_needed_N": {
+    "full_coverage": null,
+    "quantiles_over_all_poses": {
+     "p50": null,
+     "p75": null,
+     "p90": null,
+     "p95": null
+    },
+    "worst_among_clear_and_closed": 3537289.625
+   },
+   "per_cable": {
+    "stroke_mm_all_poses": [
+     187.491,
+     177.818,
+     167.224,
+     145.193,
+     183.783
+    ],
+    "stroke_mm_held_poses": [
+     133.178,
+     69.581,
+     138.059,
+     66.368,
+     135.796
+    ],
+    "arm_mm_max": [
+     42.797,
+     47.996,
+     45.651,
+     38.513,
+     43.933
+    ],
+    "peak_speed_m_s": [
+     0.238,
+     0.273,
+     0.264,
+     0.25,
+     0.245
+    ],
+    "peak_speed_m_s_swing_and_axial_together": [
+     0.382,
+     0.485,
+     0.491,
+     0.432,
+     0.385
+    ],
+    "peak_speed_m_s_loaded_180deg_s": [
+     0.129,
+     0.148,
+     0.143,
+     0.12,
+     0.133
+    ]
+   },
+   "corner": {
+    "tension_N": 2000.0,
+    "each_W": [
+     475.311,
+     545.686,
+     527.671,
+     500.501,
+     489.983
+    ],
+    "sum_W": 2539.152
+   },
+   "pose_diagnostics": {
+    "cable_within_10deg_of_flipping_sides": 0.015,
+    "max_wrap_deg": 53.209
+   },
+   "muscles": [
+    "middle deltoid",
+    "pectoral",
+    "latissimus",
+    "infraspinatus",
+    "front deltoid"
+   ]
+  },
+  "drum_n6": {
+   "variant": "drum",
+   "n": 6,
+   "r_ball_mm": 25.0,
+   "cables": [
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -1.0,
+      20.0,
+      44.0
+     ],
+     "thorax_anchor_mm": [
+      16.1,
+      -172.5,
+      -33.6
+     ],
+     "humeral_azimuth_deg": 270.0,
+     "humeral_depth_mm": 60.0,
+     "winding": 1
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      49.0,
+      56.0,
+      -14.0
+     ],
+     "thorax_anchor_mm": [
+      66.1,
+      -136.5,
+      -91.6
+     ],
+     "humeral_azimuth_deg": 0.0,
+     "humeral_depth_mm": 45.0,
+     "winding": 1
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -45.0,
+      56.0,
+      -40.0
+     ],
+     "thorax_anchor_mm": [
+      -27.9,
+      -136.5,
+      -117.6
+     ],
+     "humeral_azimuth_deg": 45.0,
+     "humeral_depth_mm": 40.0,
+     "winding": -1
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -45.0,
+      50.0,
+      4.0
+     ],
+     "thorax_anchor_mm": [
+      -27.9,
+      -142.5,
+      -73.6
+     ],
+     "humeral_azimuth_deg": 240.0,
+     "humeral_depth_mm": 32.0,
+     "winding": -1
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      29.0,
+      20.0,
+      34.0
+     ],
+     "thorax_anchor_mm": [
+      46.1,
+      -172.5,
+      -43.6
+     ],
+     "humeral_azimuth_deg": 315.0,
+     "humeral_depth_mm": 60.0,
+     "winding": 1
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -33.0,
+      20.0,
+      34.0
+     ],
+     "thorax_anchor_mm": [
+      -15.9,
+      -172.5,
+      -43.6
+     ],
+     "humeral_azimuth_deg": 225.0,
+     "humeral_depth_mm": 60.0,
+     "winding": -1
+    }
+   ],
+   "coverage": {
+    "no_cable_through_column": 0.993,
+    "wrench_closure_ignoring_column": 0.438,
+    "clear_and_closed": 0.438,
+    "passes_at_1000N": 0.053,
+    "passes_at_2000N": 0.246,
+    "passes_at_2733N": 0.306,
+    "directions_held_over_whole_axial_range_at_2000N": 0.012,
+    "directions_with_no_axial_angle_held_at_2000N": 0.436
+   },
+   "by_axial_angle_at_2000N": {
+    "-99.6": 0.144,
+    "-78.8": 0.143,
+    "-57.9": 0.231,
+    "-37.1": 0.304,
+    "-16.2": 0.328,
+    "4.6": 0.355,
+    "25.4": 0.346,
+    "46.3": 0.248,
+    "67.1": 0.116
+   },
+   "where": {
+    "behind the frontal plane (phi < -20), elevation 0 to 45": {
+     "directions": 134,
+     "pose_coverage": 0.237,
+     "whole_axial_range": 0.0
+    },
+    "behind the frontal plane (phi < -20), elevation 45 to 90": {
+     "directions": 288,
+     "pose_coverage": 0.301,
+     "whole_axial_range": 0.0
+    },
+    "behind the frontal plane (phi < -20), elevation 90 to 180": {
+     "directions": 125,
+     "pose_coverage": 0.129,
+     "whole_axial_range": 0.0
+    },
+    "abduction (|phi| <= 20), elevation 0 to 45": {
+     "directions": 100,
+     "pose_coverage": 0.571,
+     "whole_axial_range": 0.0
+    },
+    "abduction (|phi| <= 20), elevation 45 to 90": {
+     "directions": 245,
+     "pose_coverage": 0.551,
+     "whole_axial_range": 0.098
+    },
+    "abduction (|phi| <= 20), elevation 90 to 180": {
+     "directions": 134,
+     "pose_coverage": 0.071,
+     "whole_axial_range": 0.0
+    },
+    "forward (20 < phi <= 100), elevation 0 to 45": {
+     "directions": 193,
+     "pose_coverage": 0.208,
+     "whole_axial_range": 0.0
+    },
+    "forward (20 < phi <= 100), elevation 45 to 90": {
+     "directions": 458,
+     "pose_coverage": 0.23,
+     "whole_axial_range": 0.0
+    },
+    "forward (20 < phi <= 100), elevation 90 to 180": {
+     "directions": 248,
+     "pose_coverage": 0.043,
+     "whole_axial_range": 0.0
+    },
+    "across the chest (phi > 100), elevation 0 to 45": {
+     "directions": 21,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "across the chest (phi > 100), elevation 45 to 90": {
+     "directions": 38,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "across the chest (phi > 100), elevation 90 to 180": {
+     "directions": 16,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    }
+   },
+   "tmax_needed_N": {
+    "full_coverage": null,
+    "quantiles_over_all_poses": {
+     "p50": null,
+     "p75": null,
+     "p90": null,
+     "p95": null
+    },
+    "worst_among_clear_and_closed": 2745443.334
+   },
+   "per_cable": {
+    "stroke_mm_all_poses": [
+     187.491,
+     177.818,
+     167.224,
+     145.193,
+     183.783,
+     176.341
+    ],
+    "stroke_mm_held_poses": [
+     133.178,
+     101.237,
+     148.797,
+     80.561,
+     159.209,
+     156.156
+    ],
+    "arm_mm_max": [
+     42.797,
+     50.09,
+     45.651,
+     38.471,
+     48.842,
+     50.364
+    ],
+    "peak_speed_m_s": [
+     0.238,
+     0.289,
+     0.264,
+     0.25,
+     0.272,
+     0.282
+    ],
+    "peak_speed_m_s_swing_and_axial_together": [
+     0.387,
+     0.505,
+     0.491,
+     0.432,
+     0.453,
+     0.45
+    ],
+    "peak_speed_m_s_loaded_180deg_s": [
+     0.129,
+     0.157,
+     0.143,
+     0.12,
+     0.148,
+     0.153
+    ]
+   },
+   "corner": {
+    "tension_N": 2000.0,
+    "each_W": [
+     475.311,
+     578.676,
+     527.671,
+     500.501,
+     543.907,
+     564.264
+    ],
+    "sum_W": 3190.331
+   },
+   "pose_diagnostics": {
+    "cable_within_10deg_of_flipping_sides": 0.029,
+    "max_wrap_deg": 57.967
+   },
+   "muscles": [
+    "middle deltoid",
+    "pectoral",
+    "latissimus",
+    "infraspinatus",
+    "front deltoid",
+    "rear deltoid"
+   ]
+  },
+  "drum_n8": {
+   "variant": "drum",
+   "n": 8,
+   "r_ball_mm": 25.0,
+   "cables": [
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -1.0,
+      20.0,
+      44.0
+     ],
+     "thorax_anchor_mm": [
+      16.1,
+      -172.5,
+      -33.6
+     ],
+     "humeral_azimuth_deg": 270.0,
+     "humeral_depth_mm": 60.0,
+     "winding": 1
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      49.0,
+      56.0,
+      -14.0
+     ],
+     "thorax_anchor_mm": [
+      66.1,
+      -136.5,
+      -91.6
+     ],
+     "humeral_azimuth_deg": 0.0,
+     "humeral_depth_mm": 45.0,
+     "winding": 1
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -45.0,
+      56.0,
+      -40.0
+     ],
+     "thorax_anchor_mm": [
+      -27.9,
+      -136.5,
+      -117.6
+     ],
+     "humeral_azimuth_deg": 45.0,
+     "humeral_depth_mm": 40.0,
+     "winding": -1
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -45.0,
+      50.0,
+      4.0
+     ],
+     "thorax_anchor_mm": [
+      -27.9,
+      -142.5,
+      -73.6
+     ],
+     "humeral_azimuth_deg": 240.0,
+     "humeral_depth_mm": 32.0,
+     "winding": -1
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      29.0,
+      20.0,
+      34.0
+     ],
+     "thorax_anchor_mm": [
+      46.1,
+      -172.5,
+      -43.6
+     ],
+     "humeral_azimuth_deg": 315.0,
+     "humeral_depth_mm": 60.0,
+     "winding": 1
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -33.0,
+      20.0,
+      34.0
+     ],
+     "thorax_anchor_mm": [
+      -15.9,
+      -172.5,
+      -43.6
+     ],
+     "humeral_azimuth_deg": 225.0,
+     "humeral_depth_mm": 60.0,
+     "winding": -1
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      -11.0,
+      46.0,
+      30.0
+     ],
+     "thorax_anchor_mm": [
+      6.1,
+      -146.5,
+      -47.6
+     ],
+     "humeral_azimuth_deg": 270.0,
+     "humeral_depth_mm": 32.0,
+     "winding": 1
+    },
+    {
+     "thorax_anchor_rel_sjc_mm": [
+      15.0,
+      56.0,
+      6.0
+     ],
+     "thorax_anchor_mm": [
+      32.1,
+      -136.5,
+      -71.6
+     ],
+     "humeral_azimuth_deg": 20.0,
+     "humeral_depth_mm": 32.0,
+     "winding": 1
+    }
+   ],
+   "coverage": {
+    "no_cable_through_column": 0.993,
+    "wrench_closure_ignoring_column": 0.471,
+    "clear_and_closed": 0.471,
+    "passes_at_1000N": 0.092,
+    "passes_at_2000N": 0.307,
+    "passes_at_2733N": 0.361,
+    "directions_held_over_whole_axial_range_at_2000N": 0.054,
+    "directions_with_no_axial_angle_held_at_2000N": 0.36
+   },
+   "by_axial_angle_at_2000N": {
+    "-99.6": 0.205,
+    "-78.8": 0.222,
+    "-57.9": 0.29,
+    "-37.1": 0.384,
+    "-16.2": 0.41,
+    "4.6": 0.373,
+    "25.4": 0.372,
+    "46.3": 0.306,
+    "67.1": 0.203
+   },
+   "where": {
+    "behind the frontal plane (phi < -20), elevation 0 to 45": {
+     "directions": 134,
+     "pose_coverage": 0.237,
+     "whole_axial_range": 0.0
+    },
+    "behind the frontal plane (phi < -20), elevation 45 to 90": {
+     "directions": 288,
+     "pose_coverage": 0.41,
+     "whole_axial_range": 0.08
+    },
+    "behind the frontal plane (phi < -20), elevation 90 to 180": {
+     "directions": 125,
+     "pose_coverage": 0.199,
+     "whole_axial_range": 0.0
+    },
+    "abduction (|phi| <= 20), elevation 0 to 45": {
+     "directions": 100,
+     "pose_coverage": 0.62,
+     "whole_axial_range": 0.13
+    },
+    "abduction (|phi| <= 20), elevation 45 to 90": {
+     "directions": 245,
+     "pose_coverage": 0.678,
+     "whole_axial_range": 0.2
+    },
+    "abduction (|phi| <= 20), elevation 90 to 180": {
+     "directions": 134,
+     "pose_coverage": 0.159,
+     "whole_axial_range": 0.0
+    },
+    "forward (20 < phi <= 100), elevation 0 to 45": {
+     "directions": 193,
+     "pose_coverage": 0.238,
+     "whole_axial_range": 0.057
+    },
+    "forward (20 < phi <= 100), elevation 45 to 90": {
+     "directions": 458,
+     "pose_coverage": 0.283,
+     "whole_axial_range": 0.026
+    },
+    "forward (20 < phi <= 100), elevation 90 to 180": {
+     "directions": 248,
+     "pose_coverage": 0.061,
+     "whole_axial_range": 0.0
+    },
+    "across the chest (phi > 100), elevation 0 to 45": {
+     "directions": 21,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "across the chest (phi > 100), elevation 45 to 90": {
+     "directions": 38,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    },
+    "across the chest (phi > 100), elevation 90 to 180": {
+     "directions": 16,
+     "pose_coverage": 0.0,
+     "whole_axial_range": 0.0
+    }
+   },
+   "tmax_needed_N": {
+    "full_coverage": null,
+    "quantiles_over_all_poses": {
+     "p50": null,
+     "p75": null,
+     "p90": null,
+     "p95": null
+    },
+    "worst_among_clear_and_closed": 2846433.16
+   },
+   "per_cable": {
+    "stroke_mm_all_poses": [
+     187.491,
+     177.818,
+     167.224,
+     145.193,
+     183.783,
+     176.341,
+     150.419,
+     146.448
+    ],
+    "stroke_mm_held_poses": [
+     142.644,
+     164.493,
+     150.76,
+     88.223,
+     159.209,
+     167.977,
+     120.854,
+     128.367
+    ],
+    "arm_mm_max": [
+     45.626,
+     50.09,
+     45.651,
+     38.829,
+     48.842,
+     51.43,
+     37.106,
+     38.637
+    ],
+    "peak_speed_m_s": [
+     0.264,
+     0.289,
+     0.264,
+     0.253,
+     0.272,
+     0.297,
+     0.215,
+     0.223
+    ],
+    "peak_speed_m_s_swing_and_axial_together": [
+     0.387,
+     0.505,
+     0.491,
+     0.438,
+     0.45,
+     0.45,
+     0.384,
+     0.381
+    ],
+    "peak_speed_m_s_loaded_180deg_s": [
+     0.143,
+     0.157,
+     0.143,
+     0.122,
+     0.148,
+     0.161,
+     0.108,
+     0.121
+    ]
+   },
+   "corner": {
+    "tension_N": 2000.0,
+    "each_W": [
+     528.239,
+     578.676,
+     528.454,
+     505.725,
+     543.907,
+     593.693,
+     430.235,
+     445.997
+    ],
+    "sum_W": 4154.927
+   },
+   "pose_diagnostics": {
+    "cable_within_10deg_of_flipping_sides": 0.092,
+    "max_wrap_deg": 66.16
+   },
+   "muscles": [
+    "middle deltoid",
+    "pectoral",
+    "latissimus",
+    "infraspinatus",
+    "front deltoid",
+    "rear deltoid",
+    "supraspinatus",
+    "subscapularis"
+   ]
+  }
+ },
+ "gimbal": {
+  "axes": 3,
+  "corners_W": {
+   "pitch": 134.93,
+   "roll": 81.12,
+   "yaw": 70.8
+  },
+  "sum_W": 286.85
+ }
+}

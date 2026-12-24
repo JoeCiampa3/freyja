@@ -1,0 +1,758 @@
+{
+ "constants": {
+  "BALL_RING": {
+   "pitch_ring_radius_mm": 22.0,
+   "roll_pulley_radius_mm": 17.0
+  },
+  "PATH_CLEAR": 3.0,
+  "PLANE_TOL": 3.0,
+  "POLE_IDLER_R": 12.5,
+  "RELIEFS": [
+   0.0,
+   15.0,
+   30.0
+  ],
+  "STEP_ETA": 0.95,
+  "STEP_RATIO": 2.0
+ },
+ "fall_rotation": {
+  "directions": 24,
+  "directions_that_meet_the_ribs_before_it": 4,
+  "note": "the joint ball alone, today's ribs; the baseline has the same limit",
+  "reserved_deg": 15.3,
+  "smallest_angle_deg": 13.6
+ },
+ "fall_rule": {
+  "cap_kN_that_it_supports": 26.3,
+  "source": "decisions/0037 D2 and D3: s_res = 1.25 E / (eta F_cap), eta 0.6, E 540 J; adr-0025 D7(c): 57 mm along the force is 60 mm along the member",
+  "stroke_along_the_force_mm_at_20kN": 57,
+  "stroke_along_the_force_mm_at_40kN": 29,
+  "stroke_along_the_member_mm_reserved": 60,
+  "the_same_along_the_force_mm": 42.75,
+  "travel_along_the_member_today_mm": 45.0
+ },
+ "inside": {
+  "against_the_baseline": {
+   "baseline_litres_per_side": [
+    0.794,
+    0.86
+   ],
+   "baseline_mass_g_per_side": [
+    1690,
+    2340
+   ],
+   "baseline_motor_types": 2,
+   "litres_per_side": 0.38,
+   "mass_g_per_side": 1140,
+   "motor_types": 1,
+   "note": "motors only, pitch and roll only; pulleys, idlers and mounts are not in either figure"
+  },
+  "clearance_to_the_left_side_twin_with_mounts_mm": {
+   "pitch": 16.6,
+   "roll": 74.0
+  },
+  "corridors": {
+   "pitch": {
+    "clear": true,
+    "crosses_ribcage_wall_at_mm": [
+     [
+      49.8,
+      -122.9,
+      -109.8
+     ]
+    ],
+    "end_to_end_change_in_the_axial_fall_mm": -32.4,
+    "end_to_end_change_in_the_rotation_falls_mm": [
+     -29.4,
+     28.1
+    ],
+    "from": "motor centre",
+    "least_clear_mm": {
+     "arm_sweep": 4.9,
+     "roll motor": 20.6,
+     "skin_shell": 30.1
+    },
+    "length_mm": 160.5,
+    "share_inside_ribs": 0.49,
+    "to": "joint centre"
+   },
+   "roll": {
+    "clear": false,
+    "crosses_ribcage_wall_at_mm": [
+     [
+      17.4,
+      -127.1,
+      -125.6
+     ]
+    ],
+    "end_to_end_change_in_the_axial_fall_mm": -22.9,
+    "end_to_end_change_in_the_rotation_falls_mm": [
+     -36.4,
+     35.0
+    ],
+    "from": "motor centre",
+    "least_clear_mm": {
+     "arm_sweep": -2.2,
+     "pitch motor": 34.8,
+     "skin_shell": 17.7
+    },
+    "length_mm": 119.6,
+    "share_inside_ribs": 0.53,
+    "to": "the ball's pole that faces the chest"
+   }
+  },
+  "fall": {
+   "ball_travel_mm": 45.0,
+   "baseline_mm": 45.0,
+   "stops_on": "ribcage wall"
+  },
+  "layout": {
+   "pitch_axis": [
+    0.8985,
+    -0.3281,
+    0.2917
+   ],
+   "pitch_centre_mm": [
+    80.1,
+    -58.5,
+    -139.6
+   ],
+   "pole_mm": [
+    29.8,
+    -175.9,
+    -97.7
+   ],
+   "roll_axis": [
+    0.4205,
+    0.8986,
+    0.125
+   ],
+   "roll_centre_mm": [
+    4.1,
+    -74.5,
+    -155.6
+   ]
+  },
+  "pairs_found": 1,
+  "paths_note": "a corridor is a line of sight, not a path: the drums, the idlers (two per strand for pitch, the stepped idler for roll), the passage through the ribs and the turn inside the ball are not placed; in the rotation falls a closed cable would have to lengthen, so it needs a release or a route through the pivot",
+  "paths_worked_out": false,
+  "pitch": {
+   "axis": "h8",
+   "axis_vector": [
+    0.8985,
+    -0.3281,
+    0.2917
+   ],
+   "centre_mm": [
+    80.1,
+    -58.5,
+    -139.6
+   ],
+   "from_sjc_mm": 160.5,
+   "limits_mm": {
+    "fall_reservation": 22.4,
+    "midline": 7.3,
+    "ribcage_wall": 0.1,
+    "skin_shell": 14.9,
+    "spine": 1.4
+   },
+   "loop": "two idlers per strand (the motor is not parallel to the pitch axis)",
+   "margin_mm": 0.1
+  },
+  "pitch_parallel_to_u1_in_the_ring_plane": null,
+  "roll": {
+   "axis": "h10",
+   "axis_vector": [
+    0.4205,
+    0.8986,
+    0.125
+   ],
+   "centre_mm": [
+    4.1,
+    -74.5,
+    -155.6
+   ],
+   "from_sjc_mm": 142.0,
+   "limits_mm": {
+    "fall_reservation": 19.2,
+    "midline": 36.0,
+    "pitch_motor": 0.3,
+    "ribcage_wall": 1.9,
+    "skin_shell": 17.7,
+    "spine": 2.2
+   },
+   "margin_mm": 0.3
+  },
+  "single_motor_places_tried": [
+   {
+    "axis": "collarbone",
+    "from_sjc_mm": 123.7,
+    "margin_mm": 1.2
+   },
+   {
+    "axis": "h11",
+    "from_sjc_mm": 124.6,
+    "margin_mm": 0.4
+   },
+   {
+    "axis": "h10",
+    "from_sjc_mm": 124.9,
+    "margin_mm": 0.6
+   },
+   {
+    "axis": "h7",
+    "from_sjc_mm": 136.2,
+    "margin_mm": 0.3
+   },
+   {
+    "axis": "h8",
+    "from_sjc_mm": 160.5,
+    "margin_mm": 0.1
+   }
+  ]
+ },
+ "joint": {
+  "ball_interior": {
+   "note": "to-scale check only: the baseline's drive file books the whole 28.94 mm for each of its two joint capstans; no layout, the baseline included, has the two pulleys drawn together inside the ball",
+   "pitch_ring_radius_mm": 22.0,
+   "roll_pulley_radius_mm": 17.0
+  },
+  "ball_surface": {
+   "angle_from_the_collarbone_line_to_the_nearest_required_direction_deg": 59.9,
+   "cone_half_angle_the_arm_column_covers_deg": 37.2,
+   "share_of_the_surface_never_covered": 0.208
+  },
+  "least_angle_of_the_pitch_axis_to_a_required_arm_direction_deg": {
+   "minus_u1": 25.98,
+   "plus_u1": 25.98
+  },
+  "pitch_axis_swept_by_the_arm_column_between_mm": {
+   "minus_u1": [
+    32.2,
+    50.2
+   ],
+   "plus_u1": [
+    32.2,
+    50.2
+   ]
+  },
+  "pole_idler": {
+   "arm_sweep_margin_mm": -10.1,
+   "azimuths_clear_of_3mm": 0,
+   "best_azimuth_deg": 315,
+   "of": 24,
+   "radius_mm": 12.5,
+   "skin_margin_mm": 17.7
+  },
+  "pole_mm": [
+   29.8,
+   -175.9,
+   -97.7
+  ],
+  "pole_that_faces_the_chest": "minus_u1",
+  "twist_at_45mm_for_comparison": {
+   "common_length_change_mm_max": 0.51,
+   "differential_length_change_mm": 0.0,
+   "fleet_angle_deg_max": 8.59,
+   "free_length_mm": 45.0,
+   "guide_friction_loss_max": 0.044,
+   "guide_mu_assumed": 0.15,
+   "note": "both strands lengthen by the same amount, so pitch does not move roll; the loop needs a take-up of the common change",
+   "roll_error_from_pitch_deg": 0.0,
+   "strand_clear_gap_mm_min": 1.72,
+   "strand_gap_mm": 8.0,
+   "twist_each_way_deg": 116.3
+  },
+  "twist_inside_the_ball": {
+   "common_length_change_mm_max": 0.985,
+   "differential_length_change_mm": 0.0,
+   "fleet_angle_deg_max": 16.5,
+   "free_length_mm": 22.94,
+   "guide_friction_loss_max": 0.0828,
+   "guide_mu_assumed": 0.15,
+   "note": "both strands lengthen by the same amount, so pitch does not move roll; the loop needs a take-up of the common change",
+   "roll_error_from_pitch_deg": 0.0,
+   "strand_clear_gap_mm_min": 1.72,
+   "strand_gap_mm": 8.0,
+   "twist_each_way_deg": 116.3
+  }
+ },
+ "joint_centre_at_the_body_mesh_shoulder": {
+  "ball_travel_to_ribs_mm": 52.0,
+  "note": "same ball radius, same required directions, same skin and ribs; only the joint centre moved. The arm's own skin is not moved with it.",
+  "pitch_any_axis": {
+   "axis": "h6",
+   "centre_mm": [
+    -3.9,
+    -126.5,
+    -57.6
+   ],
+   "limits_mm": {
+    "arm_sweep": -7.9,
+    "joint_ball": 2.3,
+    "ribcage_wall": -8.2,
+    "skin_shell": -3.8,
+    "spine": 42.9
+   },
+   "margin_mm": -8.2
+  },
+  "shift_mm": [
+   -41.8,
+   0.0,
+   -9.2
+  ],
+  "source": "memo 127 finding 1 (project memory body-mesh-findings.md): the sculpt's joint centre is 41.8 mm behind and 9.2 mm below the model's"
+ },
+ "lever_arm_specs_reported_apart": {
+  "fall_travel_left_mm": 8.0,
+  "length_mm": 25,
+  "mass_g": 260,
+  "note": "a torque row at u means the demand would have to fall to 1/u of today's for this unit to pass; a speed row does not scale that way",
+  "od_mm": 69,
+  "pocket_fit_today_mm": 0.7,
+  "rows": {
+   "pitch_one_stage": {
+    "N": 1.822,
+    "pass": false,
+    "reason": null,
+    "worst_row": "envelope",
+    "worst_u": 1.485
+   },
+   "roll_stepped_idler": {
+    "N": 3.512,
+    "pass": false,
+    "reason": null,
+    "worst_row": "envelope",
+    "worst_u": 1.395
+   },
+   "roll_stepped_idler_as_large_as_the_motor": {
+    "N": 4.372,
+    "pass": false,
+    "reason": null,
+    "worst_row": "envelope",
+    "worst_u": 1.121
+   }
+  },
+  "unit": "cubemars-ake60-8-kv80"
+ },
+ "litres_each": 0.19,
+ "loads": {
+  "pitch_at_eta_0p70": {
+   "N": 1.487,
+   "N_pass": null,
+   "pass": false,
+   "u": {
+    "envelope": 1.029,
+    "recurring_peak": 0.96,
+    "speed": 0.956,
+    "tail": 0.797,
+    "thermal": 0.869
+   },
+   "voltage_v": 48,
+   "worst_row": "envelope",
+   "worst_u": 1.029
+  },
+  "pitch_loop_no_idler": {
+   "N": 1.327,
+   "N_pass": [
+    1.137,
+    1.497
+   ],
+   "efficiency": 0.95,
+   "pass": true,
+   "ratio_range": [
+    0.29,
+    1.92
+   ],
+   "u": {
+    "envelope": 0.85,
+    "recurring_peak": 0.793,
+    "speed": 0.853,
+    "tail": 0.272,
+    "thermal": 0.718
+   },
+   "voltage_v": 48,
+   "worst_row": "speed",
+   "worst_u": 0.853
+  },
+  "pitch_loop_two_idlers": {
+   "N": 1.347,
+   "N_pass": [
+    1.177,
+    1.497
+   ],
+   "efficiency": 0.912,
+   "pass": true,
+   "u": {
+    "envelope": 0.871,
+    "recurring_peak": 0.813,
+    "speed": 0.866,
+    "tail": 0.279,
+    "thermal": 0.736
+   },
+   "voltage_v": 48,
+   "worst_row": "envelope",
+   "worst_u": 0.871
+  },
+  "pitch_ring_22mm": {
+   "N": 1.327,
+   "N_pass": [
+    1.137,
+    1.497
+   ],
+   "pass": true,
+   "u": {
+    "envelope": 0.85,
+    "recurring_peak": 0.793,
+    "speed": 0.853,
+    "tail": 0.272,
+    "thermal": 0.718
+   },
+   "voltage_v": 48,
+   "worst_row": "speed",
+   "worst_u": 0.853
+  },
+  "roll_one_stage": {
+   "N": 1.757,
+   "N_pass": null,
+   "efficiency": 0.837,
+   "pass": false,
+   "ratio_range": [
+    0.29,
+    1.76
+   ],
+   "u": {
+    "envelope": 1.104,
+    "recurring_peak": 1.08,
+    "speed": 0.448,
+    "tail": 0.353,
+    "thermal": 0.855
+   },
+   "voltage_v": 48,
+   "worst_row": "envelope",
+   "worst_u": 1.104
+  },
+  "roll_one_stage_at_eta_0p95": {
+   "N": 1.757,
+   "N_pass": [
+    1.717,
+    1.757
+   ],
+   "pass": true,
+   "u": {
+    "envelope": 0.972,
+    "recurring_peak": 0.951,
+    "speed": 0.448,
+    "tail": 0.311,
+    "thermal": 0.753
+   },
+   "voltage_v": 48,
+   "worst_row": "envelope",
+   "worst_u": 0.972
+  },
+  "roll_one_stage_cubemars-ak60-39-v3-kv80": {
+   "N": 1.386,
+   "N_pass": [
+    0.976,
+    1.756
+   ],
+   "pass": true,
+   "u": {
+    "envelope": 0.7,
+    "recurring_peak": 0.684,
+    "speed": 0.703,
+    "tail": 0.268,
+    "thermal": 0.542
+   },
+   "voltage_v": 48,
+   "worst_row": "speed",
+   "worst_u": 0.703
+  },
+  "roll_stepped_idler": {
+   "N": 2.827,
+   "N_pass": [
+    2.047,
+    3.517
+   ],
+   "efficiency": 0.795,
+   "pass": true,
+   "ratio_range": [
+    0.29,
+    3.52
+   ],
+   "u": {
+    "envelope": 0.722,
+    "recurring_peak": 0.706,
+    "speed": 0.721,
+    "tail": 0.233,
+    "thermal": 0.56
+   },
+   "voltage_v": 48,
+   "worst_row": "envelope",
+   "worst_u": 0.722
+  },
+  "roll_stepped_idler_at_eta_0p70": {
+   "N": 3.017,
+   "N_pass": [
+    2.327,
+    3.517
+   ],
+   "pass": true,
+   "u": {
+    "envelope": 0.769,
+    "recurring_peak": 0.752,
+    "speed": 0.769,
+    "tail": 0.283,
+    "thermal": 0.595
+   },
+   "voltage_v": 48,
+   "worst_row": "speed",
+   "worst_u": 0.769
+  },
+  "roll_stepped_idler_pulley_17mm": {
+   "N": 2.717,
+   "N_pass": [
+    2.047,
+    2.717
+   ],
+   "pass": true,
+   "ratio_range": [
+    0.29,
+    2.72
+   ],
+   "u": {
+    "envelope": 0.751,
+    "recurring_peak": 0.735,
+    "speed": 0.693,
+    "tail": 0.24,
+    "thermal": 0.582
+   },
+   "voltage_v": 48,
+   "worst_row": "envelope",
+   "worst_u": 0.751
+  }
+ },
+ "pitch_drum_radius_mm": 16.6,
+ "pitch_ratio": 1.327,
+ "pocket": {
+  "0": {
+   "fall": {
+    "ball_alone_mm": 45.0,
+    "both_motors_riding_with_the_joint_mm": 0.0,
+    "both_stops_on": "pitch motor",
+    "cap_kN_for_540J_both_riding": null,
+    "cap_kN_for_540J_chest_fixed_both": null,
+    "chest_fixed_both_best_of_36_directions_within_30deg_mm": 0.0,
+    "chest_fixed_both_mm": 0.0,
+    "chest_fixed_pitch_motor_mm": 0.0,
+    "pitch_motor_riding_with_the_joint_mm": 0.0,
+    "stops_on": "pitch motor"
+   },
+   "litres_of_chest_between_the_two_walls_within_120mm": 0.0,
+   "pitch_any_axis": {
+    "axis": "h6",
+    "axis_vector": [
+     -0.2307,
+     -0.8583,
+     0.4583
+    ],
+    "centre_from_sjc_mm": 67.3,
+    "centre_mm": [
+     -1.9,
+     -130.5,
+     -59.6
+    ],
+    "limits_mm": {
+     "arm_sweep": 2.2,
+     "joint_ball": -6.1,
+     "ribcage_wall": -6.2,
+     "skin_shell": -4.0,
+     "spine": 46.1
+    },
+    "margin_mm": -6.2
+   },
+   "pitch_parallel_to_u1_any_station_mm": -14.5,
+   "pitch_parallel_to_u1_in_the_ring_plane_mm": "no place",
+   "roll_after_pitch": {
+    "axis": "h9",
+    "axis_vector": [
+     -0.9041,
+     -0.3732,
+     0.2083
+    ],
+    "centre_from_sjc_mm": 106.6,
+    "centre_mm": [
+     -35.9,
+     -100.5,
+     -67.6
+    ],
+    "limits_mm": {
+     "arm_sweep": 29.9,
+     "joint_ball": 30.1,
+     "pitch_motor": -18.4,
+     "ribcage_wall": -15.3,
+     "skin_shell": -3.5,
+     "spine": 17.3
+    },
+    "margin_mm": -18.4
+   }
+  },
+  "15": {
+   "fall": {
+    "ball_alone_mm": 69.0,
+    "both_motors_riding_with_the_joint_mm": 0.0,
+    "both_stops_on": "pitch motor",
+    "cap_kN_for_540J_both_riding": null,
+    "cap_kN_for_540J_chest_fixed_both": 182.0,
+    "chest_fixed_both_best_of_36_directions_within_30deg_mm": 11.5,
+    "chest_fixed_both_mm": 6.5,
+    "chest_fixed_pitch_motor_mm": 6.5,
+    "pitch_motor_riding_with_the_joint_mm": 6.0,
+    "stops_on": "pitch motor"
+   },
+   "litres_of_chest_between_the_two_walls_within_120mm": 0.281,
+   "pitch_any_axis": {
+    "axis": "h6",
+    "axis_vector": [
+     -0.2307,
+     -0.8583,
+     0.4583
+    ],
+    "centre_from_sjc_mm": 71.0,
+    "centre_mm": [
+     2.1,
+     -124.5,
+     -63.6
+    ],
+    "limits_mm": {
+     "arm_sweep": 4.5,
+     "joint_ball": 1.1,
+     "ribcage_wall": 1.1,
+     "skin_shell": 2.2,
+     "spine": 38.6
+    },
+    "margin_mm": 1.1
+   },
+   "pitch_parallel_to_u1_any_station_mm": -4.0,
+   "pitch_parallel_to_u1_in_the_ring_plane_mm": "no place",
+   "roll_after_pitch": {
+    "axis": "h9",
+    "axis_vector": [
+     -0.9041,
+     -0.3732,
+     0.2083
+    ],
+    "centre_from_sjc_mm": 122.7,
+    "centre_mm": [
+     -33.9,
+     -84.5,
+     -105.6
+    ],
+    "limits_mm": {
+     "arm_sweep": 35.9,
+     "joint_ball": 47.3,
+     "pitch_motor": -16.1,
+     "ribcage_wall": -14.9,
+     "skin_shell": -1.9,
+     "spine": 2.6
+    },
+    "margin_mm": -16.1
+   }
+  },
+  "30": {
+   "fall": {
+    "ball_alone_mm": null,
+    "both_motors_riding_with_the_joint_mm": 0.0,
+    "both_stops_on": "pitch motor",
+    "cap_kN_for_540J_both_riding": null,
+    "cap_kN_for_540J_chest_fixed_both": 74.0,
+    "chest_fixed_both_best_of_36_directions_within_30deg_mm": 36.5,
+    "chest_fixed_both_mm": 16.0,
+    "chest_fixed_pitch_motor_mm": 16.0,
+    "pitch_motor_riding_with_the_joint_mm": 17.5,
+    "stops_on": "pitch motor"
+   },
+   "litres_of_chest_between_the_two_walls_within_120mm": 0.431,
+   "pitch_any_axis": {
+    "axis": "h6",
+    "axis_vector": [
+     -0.2307,
+     -0.8583,
+     0.4583
+    ],
+    "centre_from_sjc_mm": 75.6,
+    "centre_mm": [
+     4.1,
+     -118.5,
+     -69.6
+    ],
+    "limits_mm": {
+     "arm_sweep": 8.9,
+     "joint_ball": 9.1,
+     "ribcage_wall": 8.7,
+     "skin_shell": 7.9,
+     "spine": 31.2
+    },
+    "margin_mm": 7.9
+   },
+   "pitch_parallel_to_u1_any_station_mm": 2.2,
+   "pitch_parallel_to_u1_in_the_ring_plane_mm": "no place",
+   "roll_after_pitch": {
+    "axis": "h11",
+    "axis_vector": [
+     0.299,
+     -0.9533,
+     0.0417
+    ],
+    "centre_from_sjc_mm": 104.5,
+    "centre_mm": [
+     60.1,
+     -118.5,
+     -137.6
+    ],
+    "limits_mm": {
+     "arm_sweep": 16.6,
+     "joint_ball": 27.8,
+     "pitch_motor": -4.9,
+     "ribcage_wall": -5.0,
+     "skin_shell": -3.9,
+     "spine": 53.1
+    },
+    "margin_mm": -5.0
+   }
+  }
+ },
+ "unit": "cubemars-ake80-8-kv30",
+ "unit_length_mm": 32,
+ "unit_mass_g": 570,
+ "unit_od_mm": 87,
+ "wider_upper_arm": {
+  "assumption": "[design] the arm's hard column grows by half the added diameter; if only the skin grows, the +0 row holds",
+  "rows": {
+   "+0 mm": {
+    "arm_column_radius_mm": 22.0,
+    "collarbone_screw_tube_to_the_sweep_mm": -11.4,
+    "pitch_corridor_to_the_sweep_mm": 4.9,
+    "pocket_fit_any_axis_mm": -6.2,
+    "pole_idler_best_mm": -10.1,
+    "roll_corridor_to_the_sweep_mm": -2.2
+   },
+   "+10 mm": {
+    "arm_column_radius_mm": 27.0,
+    "collarbone_screw_tube_to_the_sweep_mm": -16.4,
+    "pitch_corridor_to_the_sweep_mm": 1.7,
+    "pocket_fit_any_axis_mm": -6.2,
+    "pole_idler_best_mm": -15.1,
+    "roll_corridor_to_the_sweep_mm": -6.6
+   },
+   "+20 mm": {
+    "arm_column_radius_mm": 32.0,
+    "collarbone_screw_tube_to_the_sweep_mm": -21.4,
+    "pitch_corridor_to_the_sweep_mm": -1.8,
+    "pocket_fit_any_axis_mm": -6.9,
+    "pole_idler_best_mm": -20.1,
+    "roll_corridor_to_the_sweep_mm": -11.0
+   }
+  }
+ }
+}

@@ -1,0 +1,707 @@
+{
+ "arm": {
+  "yaw_elbow_room_keys": [
+   "arguments",
+   "cache",
+   "end_below_sjc_mm",
+   "end_station_mm",
+   "frame",
+   "generated_by",
+   "harness_d_mm",
+   "inputs",
+   "inputs_file",
+   "rows",
+   "rules",
+   "schema",
+   "station_step_mm"
+  ],
+  "yaw_room_keys": [
+   "a1",
+   "a2",
+   "a3",
+   "arguments",
+   "cache",
+   "column",
+   "ends",
+   "frame",
+   "gates",
+   "generated_by",
+   "inputs",
+   "inputs_file",
+   "member",
+   "profile",
+   "rules",
+   "schema",
+   "values"
+  ]
+ },
+ "axis_least_angle_deg": {
+  "anterior_x": 0.0,
+  "collarbone_line": 0.45,
+  "lateral_y": 0.0,
+  "n_directions": 19078,
+  "u1_basin2": 25.98,
+  "vertical_z": 0.0
+ },
+ "bowden_mu": [
+  0.1,
+  0.2
+ ],
+ "capstan_efficiency": 0.95,
+ "demand_at_joint": {
+  "pitch": {
+   "loaded_peak_Nm": 10.285,
+   "loaded_peak_rad_s": 7.117,
+   "static_hold_Nm": 8.688,
+   "unloaded_peak_Nm": 8.692,
+   "unloaded_peak_rad_s": 13.119
+  },
+  "roll": {
+   "loaded_peak_Nm": 15.583,
+   "loaded_peak_rad_s": 2.824,
+   "static_hold_Nm": 12.073,
+   "unloaded_peak_Nm": 13.272,
+   "unloaded_peak_rad_s": 5.206
+  },
+  "yaw": {
+   "loaded_peak_Nm": 6.016,
+   "loaded_peak_rad_s": 6.397,
+   "static_hold_Nm": 4.743,
+   "unloaded_peak_Nm": 3.193,
+   "unloaded_peak_rad_s": 11.793
+  }
+ },
+ "factors": {
+  "envelope": 1.25,
+  "recurring_peak": 1.25,
+  "tail": 1.0,
+  "thermal": 1.25
+ },
+ "lateral_stroke": {
+  "channel_inside_cage_l": 0.004,
+  "channel_volume_l": 0.259,
+  "needed_mm_adr0025_D7": 57.0,
+  "ribcage_wall": 45.0,
+  "spine_column": null
+ },
+ "open_stage_pitch": {
+  "n_pass": 21,
+  "nearest_failing": [
+   {
+    "N": 4.26,
+    "N_pass": null,
+    "category": "geared_actuator",
+    "id": "cubemars-ak60-6-v1.1-kv140",
+    "length_mm": 39.5,
+    "mass_g": 368,
+    "od_mm": 79,
+    "pass": false,
+    "price_usd": null,
+    "worst_row": "envelope",
+    "worst_u": 1.059
+   },
+   {
+    "N": 6.0,
+    "N_pass": null,
+    "category": "frameless_inrunner",
+    "id": "cubemars-ri100-kv105",
+    "length_mm": 26,
+    "mass_g": 500,
+    "od_mm": 104,
+    "pass": false,
+    "price_usd": null,
+    "worst_row": "thermal",
+    "worst_u": 1.083
+   },
+   {
+    "N": 6.0,
+    "N_pass": null,
+    "category": "frameless_inrunner",
+    "id": "cubemars-ri80-v2-kv75",
+    "length_mm": 27,
+    "mass_g": 411,
+    "od_mm": 85,
+    "pass": false,
+    "price_usd": null,
+    "worst_row": "thermal",
+    "worst_u": 1.314
+   },
+   {
+    "N": 6.0,
+    "N_pass": null,
+    "category": "frameless_outrunner",
+    "id": "cubemars-ro80-kv105-lite",
+    "length_mm": 17.7,
+    "mass_g": 265,
+    "od_mm": 88.6,
+    "pass": false,
+    "price_usd": null,
+    "worst_row": "thermal",
+    "worst_u": 1.466
+   }
+  ],
+  "passing_smallest_first": [
+   {
+    "N": 6.0,
+    "N_pass": [
+     5.72,
+     6.0
+    ],
+    "category": "frameless_inrunner",
+    "id": "cubemars-ri85-ph-kv85-welded",
+    "length_mm": 31.5,
+    "mass_g": 411,
+    "od_mm": 85,
+    "pass": true,
+    "price_usd": null,
+    "worst_row": "thermal",
+    "worst_u": 0.953
+   },
+   {
+    "N": 6.0,
+    "N_pass": [
+     5.72,
+     6.0
+    ],
+    "category": "frameless_inrunner",
+    "id": "cubemars-ri85-ph-kv85-connector",
+    "length_mm": 32,
+    "mass_g": 411,
+    "od_mm": 85,
+    "pass": true,
+    "price_usd": null,
+    "worst_row": "thermal",
+    "worst_u": 0.953
+   },
+   {
+    "N": 1.32,
+    "N_pass": [
+     1.13,
+     1.5
+    ],
+    "category": "quasi_direct_drive",
+    "id": "cubemars-ake80-8-kv30",
+    "length_mm": 32,
+    "mass_g": 570,
+    "od_mm": 87,
+    "pass": true,
+    "price_usd": null,
+    "worst_row": "envelope",
+    "worst_u": 0.854
+   },
+   {
+    "N": 4.8,
+    "N_pass": [
+     4.52,
+     4.9
+    ],
+    "category": "geared_actuator",
+    "id": "cubemars-ak60-6-v3-kv80",
+    "length_mm": 43,
+    "mass_g": 380,
+    "od_mm": 79,
+    "pass": true,
+    "price_usd": null,
+    "worst_row": "envelope",
+    "worst_u": 0.94
+   },
+   {
+    "N": 4.74,
+    "N_pass": [
+     4.52,
+     4.76
+    ],
+    "category": "geared_actuator",
+    "id": "cubemars-aka60-6-kv80",
+    "length_mm": 51.2,
+    "mass_g": 460,
+    "od_mm": 80,
+    "pass": true,
+    "price_usd": null,
+    "worst_row": "envelope",
+    "worst_u": 0.952
+   },
+   {
+    "N": 6.0,
+    "N_pass": [
+     2.86,
+     6.0
+    ],
+    "category": "frameless_outrunner",
+    "id": "cubemars-ro100-kv55-lite",
+    "length_mm": 28,
+    "mass_g": 525,
+    "od_mm": 108.3,
+    "pass": true,
+    "price_usd": null,
+    "worst_row": "thermal",
+    "worst_u": 0.476
+   },
+   {
+    "N": 3.8,
+    "N_pass": [
+     2.26,
+     6.0
+    ],
+    "category": "geared_actuator",
+    "id": "cubemars-ak80-6-kv100",
+    "length_mm": 38.5,
+    "mass_g": 485,
+    "od_mm": 98,
+    "pass": true,
+    "price_usd": null,
+    "worst_row": "speed",
+    "worst_u": 0.595
+   },
+   {
+    "N": 2.62,
+    "N_pass": [
+     1.51,
+     4.46
+    ],
+    "category": "geared_actuator",
+    "id": "cubemars-ak80-9-v3-kv100",
+    "length_mm": 38.5,
+    "mass_g": 490,
+    "od_mm": 98,
+    "pass": true,
+    "price_usd": 479.9,
+    "worst_row": "speed",
+    "worst_u": 0.576
+   },
+   {
+    "N": 2.02,
+    "N_pass": [
+     1.6,
+     2.49
+    ],
+    "category": "geared_actuator",
+    "id": "cubemars-ak70-9-v3-kv60",
+    "length_mm": 49,
+    "mass_g": 540,
+    "od_mm": 89,
+    "pass": true,
+    "price_usd": null,
+    "worst_row": "speed",
+    "worst_u": 0.791
+   },
+   {
+    "N": 2.5,
+    "N_pass": [
+     1.64,
+     3.72
+    ],
+    "category": "geared_actuator",
+    "id": "cubemars-ak70-10-kv100",
+    "length_mm": 50.25,
+    "mass_g": 621,
+    "od_mm": 89,
+    "pass": true,
+    "price_usd": null,
+    "worst_row": "speed",
+    "worst_u": 0.652
+   },
+   {
+    "N": 0.66,
+    "N_pass": [
+     0.57,
+     0.75
+    ],
+    "category": "geared_actuator",
+    "id": "cubemars-ak60-39-v3-kv80",
+    "length_mm": 67,
+    "mass_g": 750,
+    "od_mm": 79,
+    "pass": true,
+    "price_usd": 448.9,
+    "worst_row": "envelope",
+    "worst_u": 0.854
+   },
+   {
+    "N": 1.97,
+    "N_pass": [
+     1.36,
+     2.79
+    ],
+    "category": "geared_actuator",
+    "id": "cubemars-ak80-8-kv60",
+    "length_mm": 43.9,
+    "mass_g": 575,
+    "od_mm": 98,
+    "pass": true,
+    "price_usd": null,
+    "worst_row": "envelope",
+    "worst_u": 0.687
+   }
+  ]
+ },
+ "open_stage_roll": {
+  "n_pass": 19,
+  "nearest_failing": [
+   {
+    "N": 6.0,
+    "N_pass": null,
+    "category": "geared_actuator",
+    "id": "cubemars-ak60-6-v1.1-kv140",
+    "length_mm": 39.5,
+    "mass_g": 368,
+    "od_mm": 79,
+    "pass": false,
+    "price_usd": null,
+    "worst_row": "envelope",
+    "worst_u": 1.139
+   },
+   {
+    "N": 6.0,
+    "N_pass": null,
+    "category": "geared_actuator",
+    "id": "cubemars-ak60-6-v3-kv80",
+    "length_mm": 43,
+    "mass_g": 380,
+    "od_mm": 79,
+    "pass": false,
+    "price_usd": null,
+    "worst_row": "envelope",
+    "worst_u": 1.139
+   },
+   {
+    "N": 6.0,
+    "N_pass": null,
+    "category": "geared_actuator",
+    "id": "cubemars-aka60-6-kv80",
+    "length_mm": 51.2,
+    "mass_g": 460,
+    "od_mm": 80,
+    "pass": false,
+    "price_usd": null,
+    "worst_row": "envelope",
+    "worst_u": 1.139
+   },
+   {
+    "N": 6.0,
+    "N_pass": null,
+    "category": "frameless_inrunner",
+    "id": "cubemars-ri85-ph-kv85-welded",
+    "length_mm": 31.5,
+    "mass_g": 411,
+    "od_mm": 85,
+    "pass": false,
+    "price_usd": null,
+    "worst_row": "thermal",
+    "worst_u": 1.324
+   }
+  ],
+  "passing_smallest_first": [
+   {
+    "N": 4.37,
+    "N_pass": [
+     4.11,
+     4.41
+    ],
+    "category": "quasi_direct_drive",
+    "id": "cubemars-ake60-8-kv80",
+    "length_mm": 25,
+    "mass_g": 260,
+    "od_mm": 69,
+    "pass": true,
+    "price_usd": null,
+    "worst_row": "envelope",
+    "worst_u": 0.938
+   },
+   {
+    "N": 2.59,
+    "N_pass": [
+     1.71,
+     3.79
+    ],
+    "category": "quasi_direct_drive",
+    "id": "cubemars-ake80-8-kv30",
+    "length_mm": 32,
+    "mass_g": 570,
+    "od_mm": 87,
+    "pass": true,
+    "price_usd": null,
+    "worst_row": "speed",
+    "worst_u": 0.66
+   },
+   {
+    "N": 6.0,
+    "N_pass": [
+     3.98,
+     6.0
+    ],
+    "category": "frameless_outrunner",
+    "id": "cubemars-ro100-kv55-lite",
+    "length_mm": 28,
+    "mass_g": 525,
+    "od_mm": 108.3,
+    "pass": true,
+    "price_usd": null,
+    "worst_row": "thermal",
+    "worst_u": 0.662
+   },
+   {
+    "N": 6.0,
+    "N_pass": [
+     3.42,
+     6.0
+    ],
+    "category": "geared_actuator",
+    "id": "cubemars-ak80-6-kv100",
+    "length_mm": 38.5,
+    "mass_g": 485,
+    "od_mm": 98,
+    "pass": true,
+    "price_usd": null,
+    "worst_row": "envelope",
+    "worst_u": 0.57
+   },
+   {
+    "N": 5.11,
+    "N_pass": [
+     2.28,
+     6.0
+    ],
+    "category": "geared_actuator",
+    "id": "cubemars-ak80-9-v3-kv100",
+    "length_mm": 38.5,
+    "mass_g": 490,
+    "od_mm": 98,
+    "pass": true,
+    "price_usd": 479.9,
+    "worst_row": "envelope",
+    "worst_u": 0.446
+   },
+   {
+    "N": 3.94,
+    "N_pass": [
+     2.42,
+     6.0
+    ],
+    "category": "geared_actuator",
+    "id": "cubemars-ak70-9-v3-kv60",
+    "length_mm": 49,
+    "mass_g": 540,
+    "od_mm": 89,
+    "pass": true,
+    "price_usd": null,
+    "worst_row": "envelope",
+    "worst_u": 0.612
+   },
+   {
+    "N": 4.88,
+    "N_pass": [
+     2.48,
+     6.0
+    ],
+    "category": "geared_actuator",
+    "id": "cubemars-ak70-10-kv100",
+    "length_mm": 50.25,
+    "mass_g": 621,
+    "od_mm": 89,
+    "pass": true,
+    "price_usd": null,
+    "worst_row": "envelope",
+    "worst_u": 0.506
+   },
+   {
+    "N": 1.3,
+    "N_pass": [
+     0.86,
+     1.88
+    ],
+    "category": "geared_actuator",
+    "id": "cubemars-ak60-39-v3-kv80",
+    "length_mm": 67,
+    "mass_g": 750,
+    "od_mm": 79,
+    "pass": true,
+    "price_usd": 448.9,
+    "worst_row": "speed",
+    "worst_u": 0.659
+   },
+   {
+    "N": 3.85,
+    "N_pass": [
+     2.06,
+     6.0
+    ],
+    "category": "geared_actuator",
+    "id": "cubemars-ak80-8-kv60",
+    "length_mm": 43.9,
+    "mass_g": 575,
+    "od_mm": 98,
+    "pass": true,
+    "price_usd": null,
+    "worst_row": "envelope",
+    "worst_u": 0.533
+   },
+   {
+    "N": 6.0,
+    "N_pass": [
+     3.98,
+     6.0
+    ],
+    "category": "frameless_outrunner",
+    "id": "cubemars-ro100-kv55-standard",
+    "length_mm": 36.2,
+    "mass_g": 710,
+    "od_mm": 113.5,
+    "pass": true,
+    "price_usd": null,
+    "worst_row": "thermal",
+    "worst_u": 0.662
+   },
+   {
+    "N": 1.29,
+    "N_pass": [
+     0.79,
+     2.07
+    ],
+    "category": "geared_actuator",
+    "id": "cubemars-akh70-16-v1-kv41",
+    "length_mm": 60.5,
+    "mass_g": 879,
+    "od_mm": 90,
+    "pass": true,
+    "price_usd": 598.9,
+    "worst_row": "envelope",
+    "worst_u": 0.611
+   },
+   {
+    "N": 1.25,
+    "N_pass": [
+     0.5,
+     4.17
+    ],
+    "category": "quasi_direct_drive",
+    "id": "cubemars-ake90-8-kv35",
+    "length_mm": 43.5,
+    "mass_g": 1400,
+    "od_mm": 107.5,
+    "pass": true,
+    "price_usd": 483.9,
+    "worst_row": "envelope",
+    "worst_u": 0.298
+   }
+  ]
+ },
+ "pocket": {
+  "cylinders_bound_S": {
+   "AK10-9": {
+    "axis": "u1",
+    "best_margin_mm": -24.4,
+    "centre_from_sjc_mm": 45.0,
+    "centre_mm": [
+     12.1,
+     -148.5,
+     -69.6
+    ],
+    "length_mm": 61.7,
+    "od_mm": 98
+   },
+   "AK60-39": {
+    "axis": "collarbone",
+    "best_margin_mm": -12.2,
+    "centre_from_sjc_mm": 25.2,
+    "centre_mm": [
+     22.1,
+     -168.5,
+     -71.6
+    ],
+    "length_mm": 67,
+    "od_mm": 79
+   },
+   "AK60-6 class": {
+    "axis": "u1",
+    "best_margin_mm": 0.1,
+    "centre_from_sjc_mm": 40.4,
+    "centre_mm": [
+     8.1,
+     -156.5,
+     -61.6
+    ],
+    "length_mm": 43,
+    "od_mm": 76
+   },
+   "AK70-10": {
+    "axis": "u1",
+    "best_margin_mm": -9.7,
+    "centre_from_sjc_mm": 44.0,
+    "centre_mm": [
+     8.1,
+     -152.5,
+     -61.6
+    ],
+    "length_mm": 50.2,
+    "od_mm": 89
+   },
+   "AK80-9": {
+    "axis": "collarbone",
+    "best_margin_mm": -5.0,
+    "centre_from_sjc_mm": 38.3,
+    "centre_mm": [
+     14.1,
+     -154.5,
+     -73.6
+    ],
+    "length_mm": 38.5,
+    "od_mm": 98
+   },
+   "generic 40x100": {
+    "axis": "collarbone",
+    "best_margin_mm": -3.7,
+    "centre_from_sjc_mm": 29.3,
+    "centre_mm": [
+     26.1,
+     -166.5,
+     -67.6
+    ],
+    "length_mm": 100,
+    "od_mm": 40
+   },
+   "generic 50x60": {
+    "axis": "collarbone",
+    "best_margin_mm": 2.4,
+    "centre_from_sjc_mm": 23.3,
+    "centre_mm": [
+     22.1,
+     -170.5,
+     -71.6
+    ],
+    "length_mm": 60,
+    "od_mm": 50
+   },
+   "generic 60x40": {
+    "axis": "u1",
+    "best_margin_mm": 7.0,
+    "centre_from_sjc_mm": 35.6,
+    "centre_mm": [
+     10.1,
+     -160.5,
+     -63.6
+    ],
+    "length_mm": 40,
+    "od_mm": 60
+   }
+  },
+  "sphere_S": {
+   "centre_mm": [
+    16.1,
+    -170.5,
+    -79.6
+   ],
+   "from_sjc_mm": 22.1,
+   "radius_mm": 44.8
+  },
+  "sphere_T": {
+   "centre_mm": [
+    16.1,
+    -170.5,
+    -79.6
+   ],
+   "from_sjc_mm": 22.1,
+   "radius_mm": 44.8
+  }
+ }
+}

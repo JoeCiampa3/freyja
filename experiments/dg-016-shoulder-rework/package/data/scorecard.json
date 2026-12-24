@@ -1,0 +1,2528 @@
+{
+ "A1": {
+  "S1_path": {
+   "efficiency": {
+    "pitch_bowden": {
+     "bound": [
+      0.365300275,
+      0.365300275
+     ],
+     "nominal": [
+      0.589096988,
+      0.589096988
+     ]
+    },
+    "roll_bowden": {
+     "bound": [
+      0.604469912,
+      0.604469912
+     ],
+     "nominal": [
+      0.757790483,
+      0.757790483
+     ]
+    }
+   },
+   "elements": [
+    "actuator drum",
+    "Bowden conduit chest to shoulder",
+    "joint capstan"
+   ],
+   "pass": false,
+   "why": "pitch is one pull cable although its torque reverses (memo 94 decision 3, open); the drive file books the whole joint ball radius for each of the two joint capstans; roll's loop needs 283.4 N of preload against the 280 N set (drive map check preload_loop)"
+  },
+  "S2_poses": {
+   "least_angle_deg": 25.98207072,
+   "pass": true,
+   "q1_span_deg": 232.592346059,
+   "q2_span_deg": 128.035858558
+  },
+  "S3_loads": {
+   "pass": true,
+   "rows": {
+    "pitch AK10-9, conduit bound": {
+     "N": 1.761,
+     "N_pass": null,
+     "pass": false,
+     "u": {
+      "envelope": 1.111,
+      "recurring_peak": 1.036,
+      "speed": 0.689,
+      "tail": 0.302,
+      "thermal": 0.938
+     },
+     "voltage_v": 48,
+     "worst_row": "envelope",
+     "worst_u": 1.111
+    },
+    "pitch AK10-9, conduit bound, ratio free": {
+     "N": 2.231,
+     "N_pass": [
+      1.961,
+      2.311
+     ],
+     "pass": true,
+     "u": {
+      "envelope": 0.876,
+      "recurring_peak": 0.818,
+      "speed": 0.873,
+      "tail": 0.294,
+      "thermal": 0.74
+     },
+     "voltage_v": 48,
+     "worst_row": "envelope",
+     "worst_u": 0.876
+    },
+    "pitch AK10-9, conduit nominal": {
+     "N": 1.761,
+     "N_pass": [
+      1.761,
+      1.761
+     ],
+     "pass": true,
+     "u": {
+      "envelope": 0.689,
+      "recurring_peak": 0.642,
+      "speed": 0.689,
+      "tail": 0.187,
+      "thermal": 0.582
+     },
+     "voltage_v": 48,
+     "worst_row": "speed",
+     "worst_u": 0.689
+    },
+    "roll AK60-39, conduit bound": {
+     "N": 1.408,
+     "N_pass": [
+      1.408,
+      1.408
+     ],
+     "pass": true,
+     "u": {
+      "envelope": 0.953,
+      "recurring_peak": 0.932,
+      "speed": 0.714,
+      "tail": 0.375,
+      "thermal": 0.739
+     },
+     "voltage_v": 48,
+     "worst_row": "envelope",
+     "worst_u": 0.953
+    },
+    "roll AK60-39, conduit nominal": {
+     "N": 1.408,
+     "N_pass": [
+      1.408,
+      1.408
+     ],
+     "pass": true,
+     "u": {
+      "envelope": 0.76,
+      "recurring_peak": 0.744,
+      "speed": 0.714,
+      "tail": 0.299,
+      "thermal": 0.589
+     },
+     "voltage_v": 48,
+     "worst_row": "envelope",
+     "worst_u": 0.76
+    },
+    "roll AKE90-8, conduit bound": {
+     "N": 1.408,
+     "N_pass": [
+      1.408,
+      1.408
+     ],
+     "pass": true,
+     "u": {
+      "envelope": 0.416,
+      "recurring_peak": 0.407,
+      "speed": 0.333,
+      "tail": 0.157,
+      "thermal": 0.322
+     },
+     "voltage_v": 48,
+     "worst_row": "envelope",
+     "worst_u": 0.416
+    },
+    "roll AKE90-8, conduit nominal": {
+     "N": 1.408,
+     "N_pass": [
+      1.408,
+      1.408
+     ],
+     "pass": true,
+     "u": {
+      "envelope": 0.332,
+      "recurring_peak": 0.325,
+      "speed": 0.333,
+      "tail": 0.125,
+      "thermal": 0.257
+     },
+     "voltage_v": 48,
+     "worst_row": "speed",
+     "worst_u": 0.333
+    }
+   }
+  },
+  "S4_fall": {
+   "ball_travel_to_ribs_mm": 45.0,
+   "pass": null,
+   "reserved_along_the_force_mm": 57.0,
+   "reserved_along_the_member_mm": 60.0,
+   "why": "the joint ball alone meets the ribcage wall of memo 109b before the reserved stroke: a finding against adr-0025 D7, the same for every layout"
+  },
+  "S5_room": {
+   "litres_inside_ribs_per_side": {
+    "pitch AK10-9": 0.465,
+    "roll AK60-39": 0.328,
+    "roll AKE90-8": 0.395
+   },
+   "memo86_fit_margin_mm": null,
+   "pass": false,
+   "why": "memo 148 (branch claude/project-thread-3vdfsb, not merged): the shoulder pitch motors alone in the chest miss by 8.2 mm; memo 86's pitch fit margin was +0.917 mm before the ribcage and mounts"
+  },
+  "S6_shape": {
+   "pass": true
+  },
+  "S7_make": {
+   "custom_gears": 0,
+   "motor_types": 2,
+   "note": "eight conduits per body (memo 143); a conduit change means opening the chest",
+   "outsourced": 0
+  },
+  "title": "A1 baseline: chest motors by Bowden (adr-0025, memo 86, memo 143)"
+ },
+ "A2": {
+  "S1_path": {
+   "efficiency": 0.95,
+   "elements": [
+    "motor drum (radius >= 12.5 mm)",
+    "closed cable loop, two strands, fixed centres on one bracket",
+    "pitch pulley on u1 (radius <= 24 mm)"
+   ],
+   "guides": 0,
+   "length_change_over_range_mm": 0.0,
+   "note": "both pulleys sit on the same bracket with parallel axes, so the loop's length does not depend on any joint angle; the wrap needed is the q1 span plus 20 deg of anchor at each end, under 360",
+   "pass": true,
+   "wrap_on_pitch_pulley_deg": 272.6
+  },
+  "S2_poses": {
+   "least_angle_deg": 25.98207072,
+   "loop_covers_deg": 320.0,
+   "pass": true,
+   "q1_span_deg": 232.592346059
+  },
+  "S3_loads": {
+   "pass": true,
+   "passing_units": [
+    "cubemars-ake80-8-kv30",
+    "cubemars-ak80-9-v3-kv100",
+    "cubemars-ak70-10-kv100",
+    "cubemars-ak60-39-v3-kv80",
+    "cubemars-ak10-9-v3-kv60"
+   ]
+  },
+  "S4_fall": {
+   "baseline_ball_travel_mm": 45.0,
+   "best_unit_travel_mm": 0.0,
+   "pass": false
+  },
+  "S5_room": {
+   "best_margin_mm": -14.5,
+   "pass": false
+  },
+  "S6_shape": {
+   "note": "the skin less 5 mm is one of the limits in S5; nothing is placed outside it",
+   "pass": true
+  },
+  "S7_make": {
+   "custom_gears": 0,
+   "motor_types": 1,
+   "note": "two pulleys and one bracket to mill; cable change from the armpit side",
+   "outsourced": 0
+  },
+  "best_passing_unit": "cubemars-ake80-8-kv30",
+  "title": "A2 pitch motor in the shoulder pocket (Joe 1)",
+  "units": {
+   "cubemars-ak10-9-v3-kv60": {
+    "S3_loads": {
+     "N": 1.385,
+     "N_pass": [
+      0.755,
+      1.915
+     ],
+     "pass": true,
+     "u": {
+      "envelope": 0.543,
+      "recurring_peak": 0.506,
+      "speed": 0.542,
+      "tail": 0.147,
+      "thermal": 0.459
+     },
+     "voltage_v": 48,
+     "worst_row": "envelope",
+     "worst_u": 0.543
+    },
+    "S3_loads_at_eta_0p70": {
+     "pass": true,
+     "worst_u": 0.632
+    },
+    "S4_mount_force_N_in_a_fall": 1287.0,
+    "S4_pod_travel_to_ribs_mm": 0.0,
+    "S5_margin_mm_if": {
+     "no_ribs_at_all": -3.5,
+     "ribs_in_10mm": -36.6,
+     "ribs_in_20mm": -26.6,
+     "ribs_in_30mm": -16.7
+    },
+    "S5_margin_mm_joint_ball_kept": null,
+    "S5_margin_mm_only_18mm_core_kept": null,
+    "centre_from_sjc_mm": 65.1,
+    "centre_mm": [
+     8.1,
+     -128.5,
+     -69.6
+    ],
+    "length_mm": 61.7,
+    "mass_g": 940,
+    "od_mm": 98,
+    "ratio_range_one_cable_stage": [
+     0.26,
+     1.92
+    ]
+   },
+   "cubemars-ak60-39-v3-kv80": {
+    "S3_loads": {
+     "N": 0.666,
+     "N_pass": [
+      0.566,
+      0.746
+     ],
+     "pass": true,
+     "u": {
+      "envelope": 0.846,
+      "recurring_peak": 0.789,
+      "speed": 0.852,
+      "tail": 0.266,
+      "thermal": 0.715
+     },
+     "voltage_v": 48,
+     "worst_row": "speed",
+     "worst_u": 0.852
+    },
+    "S3_loads_at_eta_0p70": {
+     "pass": false,
+     "worst_u": 1.039
+    },
+    "S4_mount_force_N_in_a_fall": 1027.0,
+    "S4_pod_travel_to_ribs_mm": 0.0,
+    "S5_margin_mm_if": {
+     "no_ribs_at_all": 3.0,
+     "ribs_in_10mm": -25.1,
+     "ribs_in_20mm": -15.5,
+     "ribs_in_30mm": -10.4
+    },
+    "S5_margin_mm_joint_ball_kept": -35.1,
+    "S5_margin_mm_only_18mm_core_kept": -35.1,
+    "centre_from_sjc_mm": 57.3,
+    "centre_mm": [
+     10.1,
+     -136.5,
+     -67.6
+    ],
+    "length_mm": 67,
+    "mass_g": 750,
+    "od_mm": 79,
+    "ratio_range_one_cable_stage": [
+     0.32,
+     1.92
+    ]
+   },
+   "cubemars-ak60-6-v3-kv80": {
+    "S3_loads": {
+     "N": 1.916,
+     "N_pass": null,
+     "pass": false,
+     "u": {
+      "envelope": 2.354,
+      "recurring_peak": 2.196,
+      "speed": 0.75,
+      "tail": 0.628,
+      "thermal": 1.988
+     },
+     "voltage_v": 24,
+     "worst_row": "envelope",
+     "worst_u": 2.354
+    },
+    "S3_loads_at_eta_0p70": {
+     "pass": false,
+     "worst_u": 3.194
+    },
+    "S4_mount_force_N_in_a_fall": 520.0,
+    "S4_pod_travel_to_ribs_mm": 0.0,
+    "S5_margin_mm_if": {
+     "no_ribs_at_all": 9.2,
+     "ribs_in_10mm": -10.7,
+     "ribs_in_20mm": -4.2,
+     "ribs_in_30mm": 0.0
+    },
+    "S5_margin_mm_joint_ball_kept": -17.0,
+    "S5_margin_mm_only_18mm_core_kept": -15.6,
+    "centre_from_sjc_mm": 57.0,
+    "centre_mm": [
+     2.1,
+     -140.5,
+     -59.6
+    ],
+    "length_mm": 43,
+    "mass_g": 380,
+    "od_mm": 79,
+    "ratio_range_one_cable_stage": [
+     0.32,
+     1.92
+    ]
+   },
+   "cubemars-ak70-10-kv100": {
+    "S3_loads": {
+     "N": 1.911,
+     "N_pass": [
+      1.631,
+      1.911
+     ],
+     "pass": true,
+     "u": {
+      "envelope": 0.853,
+      "recurring_peak": 0.796,
+      "speed": 0.499,
+      "tail": 0.253,
+      "thermal": 0.721
+     },
+     "voltage_v": 48,
+     "worst_row": "envelope",
+     "worst_u": 0.853
+    },
+    "S3_loads_at_eta_0p70": {
+     "pass": false,
+     "worst_u": 1.158
+    },
+    "S4_mount_force_N_in_a_fall": 850.0,
+    "S4_pod_travel_to_ribs_mm": 0.0,
+    "S5_margin_mm_if": {
+     "no_ribs_at_all": 3.5,
+     "ribs_in_10mm": -20.7,
+     "ribs_in_20mm": -13.0,
+     "ribs_in_30mm": -5.8
+    },
+    "S5_margin_mm_joint_ball_kept": -30.7,
+    "S5_margin_mm_only_18mm_core_kept": -30.7,
+    "centre_from_sjc_mm": 63.0,
+    "centre_mm": [
+     4.1,
+     -132.5,
+     -63.6
+    ],
+    "length_mm": 50.25,
+    "mass_g": 621,
+    "od_mm": 89,
+    "ratio_range_one_cable_stage": [
+     0.28,
+     1.92
+    ]
+   },
+   "cubemars-ak80-9-v3-kv100": {
+    "S3_loads": {
+     "N": 1.915,
+     "N_pass": [
+      1.505,
+      1.915
+     ],
+     "pass": true,
+     "u": {
+      "envelope": 0.785,
+      "recurring_peak": 0.732,
+      "speed": 0.421,
+      "tail": 0.257,
+      "thermal": 0.663
+     },
+     "voltage_v": 48,
+     "worst_row": "envelope",
+     "worst_u": 0.785
+    },
+    "S3_loads_at_eta_0p70": {
+     "pass": false,
+     "worst_u": 1.066
+    },
+    "S4_mount_force_N_in_a_fall": 671.0,
+    "S4_pod_travel_to_ribs_mm": 0.0,
+    "S5_margin_mm_if": {
+     "no_ribs_at_all": 3.2,
+     "ribs_in_10mm": -18.4,
+     "ribs_in_20mm": -9.7,
+     "ribs_in_30mm": -2.5
+    },
+    "S5_margin_mm_joint_ball_kept": -28.4,
+    "S5_margin_mm_only_18mm_core_kept": -28.4,
+    "centre_from_sjc_mm": 70.0,
+    "centre_mm": [
+     0.1,
+     -126.5,
+     -61.6
+    ],
+    "length_mm": 38.5,
+    "mass_g": 490,
+    "od_mm": 98,
+    "ratio_range_one_cable_stage": [
+     0.26,
+     1.92
+    ]
+   },
+   "cubemars-ake80-8-kv30": {
+    "S3_loads": {
+     "N": 1.327,
+     "N_pass": [
+      1.137,
+      1.497
+     ],
+     "pass": true,
+     "u": {
+      "envelope": 0.85,
+      "recurring_peak": 0.793,
+      "speed": 0.853,
+      "tail": 0.272,
+      "thermal": 0.718
+     },
+     "voltage_v": 48,
+     "worst_row": "speed",
+     "worst_u": 0.853
+    },
+    "S3_loads_at_eta_0p70": {
+     "pass": false,
+     "worst_u": 1.029
+    },
+    "S4_mount_force_N_in_a_fall": 780.0,
+    "S4_pod_travel_to_ribs_mm": 0.0,
+    "S5_margin_mm_if": {
+     "no_ribs_at_all": 9.5,
+     "ribs_in_10mm": -7.7,
+     "ribs_in_20mm": -1.8,
+     "ribs_in_30mm": 2.2
+    },
+    "S5_margin_mm_joint_ball_kept": -14.5,
+    "S5_margin_mm_only_18mm_core_kept": -13.1,
+    "centre_from_sjc_mm": 63.1,
+    "centre_mm": [
+     -1.9,
+     -136.5,
+     -55.6
+    ],
+    "length_mm": 32,
+    "mass_g": 570,
+    "od_mm": 87,
+    "ratio_range_one_cable_stage": [
+     0.29,
+     1.92
+    ]
+   }
+  }
+ },
+ "A3": {
+  "S1_path": {
+   "efficiency": 0.81,
+   "efficiency_note": "screw 0.90 x idlers 0.98^3 x guides at full twist; the screw and idler figures are assumed, so S3 is also run at 0.70",
+   "elements": [
+    "frameless motor on the screw",
+    "ball screw and nut (stroke 49.2 mm at a 22 mm roll pulley)",
+    "two strands along the member",
+    "idler turning 61.6 deg onto u1",
+    "pair through the hollow pitch hub (twist only)",
+    "idler pair on the pitch stage turning 90 deg",
+    "roll pulley at the joint",
+    "return strand: 180 deg idler at the screw's far end"
+   ],
+   "idlers_per_strand": 3,
+   "pass": true,
+   "twist": {
+    "common_length_change_mm_max": 0.51,
+    "differential_length_change_mm": 0.0,
+    "fleet_angle_deg_max": 8.59,
+    "free_length_mm": 45.0,
+    "guide_friction_loss_max": 0.044,
+    "guide_mu_assumed": 0.15,
+    "note": "both strands lengthen by the same amount, so pitch does not move roll; the loop needs a take-up of the common change",
+    "roll_error_from_pitch_deg": 0.0,
+    "strand_clear_gap_mm_min": 1.72,
+    "strand_gap_mm": 8.0,
+    "twist_each_way_deg": 116.3
+   }
+  },
+  "S2_poses": {
+   "least_angle_deg": 25.98207072,
+   "pass": true,
+   "q2_span_deg": 128.035858558,
+   "screw_stroke_mm": 49.2,
+   "twist_each_way_deg": 116.3
+  },
+  "S3_loads": {
+   "longest_rider_that_keeps_the_60_mm_member_stroke_mm": 77.5,
+   "n_rows": 50,
+   "pass": true,
+   "rows_passing": {
+    "cubemars-ri50-kv100 lead 2 mm": {
+     "length_mm": 124.2,
+     "over_length_mm": 46.7,
+     "tube_od_mm": 58.0,
+     "worst_row": "speed",
+     "worst_u": 0.857
+    },
+    "cubemars-ri50-kv100 lead 2 mm hold on a brake": {
+     "length_mm": 124.2,
+     "over_length_mm": 46.7,
+     "tube_od_mm": 58.0,
+     "worst_row": "speed",
+     "worst_u": 0.857
+    },
+    "cubemars-ri50-kv100 lead 2.5 mm": {
+     "length_mm": 124.2,
+     "over_length_mm": 46.7,
+     "tube_od_mm": 58.0,
+     "worst_row": "speed",
+     "worst_u": 0.686
+    },
+    "cubemars-ri50-kv100 lead 2.5 mm hold on a brake": {
+     "length_mm": 124.2,
+     "over_length_mm": 46.7,
+     "tube_od_mm": 58.0,
+     "worst_row": "speed",
+     "worst_u": 0.686
+    },
+    "cubemars-ri50-kv100 lead 4 mm": {
+     "length_mm": 124.2,
+     "over_length_mm": 46.7,
+     "tube_od_mm": 58.0,
+     "worst_row": "thermal",
+     "worst_u": 0.93
+    },
+    "cubemars-ri50-kv100 lead 4 mm hold on a brake": {
+     "length_mm": 124.2,
+     "over_length_mm": 46.7,
+     "tube_od_mm": 58.0,
+     "worst_row": "envelope",
+     "worst_u": 0.482
+    },
+    "cubemars-ri50-kv100 lead 5 mm hold on a brake": {
+     "length_mm": 124.2,
+     "over_length_mm": 46.7,
+     "tube_od_mm": 58.0,
+     "worst_row": "envelope",
+     "worst_u": 0.582
+    },
+    "cubemars-ri60-kv120 lead 2 mm": {
+     "length_mm": 120.2,
+     "over_length_mm": 42.7,
+     "tube_od_mm": 64.0,
+     "worst_row": "speed",
+     "worst_u": 0.678
+    },
+    "cubemars-ri60-kv120 lead 2 mm hold on a brake": {
+     "length_mm": 120.2,
+     "over_length_mm": 42.7,
+     "tube_od_mm": 64.0,
+     "worst_row": "speed",
+     "worst_u": 0.678
+    },
+    "cubemars-ri60-kv120 lead 2.5 mm": {
+     "length_mm": 120.2,
+     "over_length_mm": 42.7,
+     "tube_od_mm": 64.0,
+     "worst_row": "thermal",
+     "worst_u": 0.591
+    },
+    "cubemars-ri60-kv120 lead 2.5 mm hold on a brake": {
+     "length_mm": 120.2,
+     "over_length_mm": 42.7,
+     "tube_od_mm": 64.0,
+     "worst_row": "speed",
+     "worst_u": 0.543
+    },
+    "cubemars-ri60-kv120 lead 4 mm": {
+     "length_mm": 120.2,
+     "over_length_mm": 42.7,
+     "tube_od_mm": 64.0,
+     "worst_row": "thermal",
+     "worst_u": 0.946
+    },
+    "cubemars-ri60-kv120 lead 4 mm hold on a brake": {
+     "length_mm": 120.2,
+     "over_length_mm": 42.7,
+     "tube_od_mm": 64.0,
+     "worst_row": "envelope",
+     "worst_u": 0.499
+    },
+    "cubemars-ri60-kv120 lead 5 mm hold on a brake": {
+     "length_mm": 120.2,
+     "over_length_mm": 42.7,
+     "tube_od_mm": 64.0,
+     "worst_row": "envelope",
+     "worst_u": 0.609
+    },
+    "cubemars-ri70-kv95 lead 2 mm": {
+     "length_mm": 121.2,
+     "over_length_mm": 43.7,
+     "tube_od_mm": 80.0,
+     "worst_row": "speed",
+     "worst_u": 0.878
+    },
+    "cubemars-ri70-kv95 lead 2 mm hold on a brake": {
+     "length_mm": 121.2,
+     "over_length_mm": 43.7,
+     "tube_od_mm": 80.0,
+     "worst_row": "speed",
+     "worst_u": 0.878
+    },
+    "cubemars-ri70-kv95 lead 2.5 mm": {
+     "length_mm": 121.2,
+     "over_length_mm": 43.7,
+     "tube_od_mm": 80.0,
+     "worst_row": "speed",
+     "worst_u": 0.703
+    },
+    "cubemars-ri70-kv95 lead 2.5 mm hold on a brake": {
+     "length_mm": 121.2,
+     "over_length_mm": 43.7,
+     "tube_od_mm": 80.0,
+     "worst_row": "speed",
+     "worst_u": 0.703
+    },
+    "cubemars-ri70-kv95 lead 4 mm": {
+     "length_mm": 121.2,
+     "over_length_mm": 43.7,
+     "tube_od_mm": 80.0,
+     "worst_row": "thermal",
+     "worst_u": 0.574
+    },
+    "cubemars-ri70-kv95 lead 4 mm hold on a brake": {
+     "length_mm": 121.2,
+     "over_length_mm": 43.7,
+     "tube_od_mm": 80.0,
+     "worst_row": "speed",
+     "worst_u": 0.439
+    },
+    "cubemars-ri70-kv95 lead 5 mm": {
+     "length_mm": 121.2,
+     "over_length_mm": 43.7,
+     "tube_od_mm": 80.0,
+     "worst_row": "thermal",
+     "worst_u": 0.717
+    },
+    "cubemars-ri70-kv95 lead 5 mm hold on a brake": {
+     "length_mm": 121.2,
+     "over_length_mm": 43.7,
+     "tube_od_mm": 80.0,
+     "worst_row": "speed",
+     "worst_u": 0.351
+    },
+    "cubemars-ro50-kv108-lite lead 4 mm hold on a brake": {
+     "length_mm": 111.7,
+     "over_length_mm": 34.2,
+     "tube_od_mm": 65.7,
+     "worst_row": "thermal_swing",
+     "worst_u": 0.837
+    },
+    "cubemars-ro60-kv115-lite lead 2 mm": {
+     "length_mm": 112.2,
+     "over_length_mm": 34.7,
+     "tube_od_mm": 74.5,
+     "worst_row": "speed",
+     "worst_u": 0.622
+    },
+    "cubemars-ro60-kv115-lite lead 2 mm hold on a brake": {
+     "length_mm": 112.2,
+     "over_length_mm": 34.7,
+     "tube_od_mm": 74.5,
+     "worst_row": "speed",
+     "worst_u": 0.622
+    },
+    "cubemars-ro60-kv115-lite lead 2.5 mm": {
+     "length_mm": 112.2,
+     "over_length_mm": 34.7,
+     "tube_od_mm": 74.5,
+     "worst_row": "speed",
+     "worst_u": 0.498
+    },
+    "cubemars-ro60-kv115-lite lead 2.5 mm hold on a brake": {
+     "length_mm": 112.2,
+     "over_length_mm": 34.7,
+     "tube_od_mm": 74.5,
+     "worst_row": "speed",
+     "worst_u": 0.498
+    },
+    "cubemars-ro60-kv115-lite lead 4 mm": {
+     "length_mm": 112.2,
+     "over_length_mm": 34.7,
+     "tube_od_mm": 74.5,
+     "worst_row": "thermal",
+     "worst_u": 0.674
+    },
+    "cubemars-ro60-kv115-lite lead 4 mm hold on a brake": {
+     "length_mm": 112.2,
+     "over_length_mm": 34.7,
+     "tube_od_mm": 74.5,
+     "worst_row": "thermal_swing",
+     "worst_u": 0.314
+    },
+    "cubemars-ro60-kv115-lite lead 5 mm": {
+     "length_mm": 112.2,
+     "over_length_mm": 34.7,
+     "tube_od_mm": 74.5,
+     "worst_row": "thermal",
+     "worst_u": 0.843
+    },
+    "cubemars-ro60-kv115-lite lead 5 mm hold on a brake": {
+     "length_mm": 112.2,
+     "over_length_mm": 34.7,
+     "tube_od_mm": 74.5,
+     "worst_row": "thermal_swing",
+     "worst_u": 0.392
+    }
+   },
+   "smallest_passing_hold_on_brake": "cubemars-ri50-kv100 lead 2 mm hold on a brake",
+   "smallest_passing_motor_holds": "cubemars-ri50-kv100 lead 2 mm"
+  },
+  "S4_fall": {
+   "by_unit": {
+    "cubemars-ri50-kv100 lead 2 mm": {
+     "S4_ball_travel_to_ribs_mm": 45.0,
+     "S4_travel_mm": 13.3,
+     "S4_tube_travel_to_pivot_mm": 13.3,
+     "S5_arm_sweep_margin_mm": -11.4,
+     "S5_spine_margin_mm": -9.8,
+     "length_inside_ribs_mm": 61.5,
+     "length_mm": 124.2,
+     "litres_inside_ribs_at_rest": 0.162,
+     "litres_sleeve_inside_ribs_for_stroke": 0.035,
+     "medial_end_station_mm": 23.3,
+     "tube_od_mm": 58.0,
+     "window_in_ribs_mm": 62.0
+    },
+    "cubemars-ri50-kv100 lead 2 mm hold on a brake": {
+     "S4_ball_travel_to_ribs_mm": 45.0,
+     "S4_travel_mm": 13.3,
+     "S4_tube_travel_to_pivot_mm": 13.3,
+     "S5_arm_sweep_margin_mm": -11.4,
+     "S5_spine_margin_mm": -9.8,
+     "length_inside_ribs_mm": 61.5,
+     "length_mm": 124.2,
+     "litres_inside_ribs_at_rest": 0.162,
+     "litres_sleeve_inside_ribs_for_stroke": 0.035,
+     "medial_end_station_mm": 23.3,
+     "tube_od_mm": 58.0,
+     "window_in_ribs_mm": 62.0
+    }
+   },
+   "pass": false
+  },
+  "S5_room": {
+   "by_unit": {
+    "cubemars-ri50-kv100 lead 2 mm": {
+     "S4_ball_travel_to_ribs_mm": 45.0,
+     "S4_travel_mm": 13.3,
+     "S4_tube_travel_to_pivot_mm": 13.3,
+     "S5_arm_sweep_margin_mm": -11.4,
+     "S5_spine_margin_mm": -9.8,
+     "length_inside_ribs_mm": 61.5,
+     "length_mm": 124.2,
+     "litres_inside_ribs_at_rest": 0.162,
+     "litres_sleeve_inside_ribs_for_stroke": 0.035,
+     "medial_end_station_mm": 23.3,
+     "tube_od_mm": 58.0,
+     "window_in_ribs_mm": 62.0
+    },
+    "cubemars-ri50-kv100 lead 2 mm hold on a brake": {
+     "S4_ball_travel_to_ribs_mm": 45.0,
+     "S4_travel_mm": 13.3,
+     "S4_tube_travel_to_pivot_mm": 13.3,
+     "S5_arm_sweep_margin_mm": -11.4,
+     "S5_spine_margin_mm": -9.8,
+     "length_inside_ribs_mm": 61.5,
+     "length_mm": 124.2,
+     "litres_inside_ribs_at_rest": 0.162,
+     "litres_sleeve_inside_ribs_for_stroke": 0.035,
+     "medial_end_station_mm": 23.3,
+     "tube_od_mm": 58.0,
+     "window_in_ribs_mm": 62.0
+    }
+   },
+   "pass": false
+  },
+  "S6_shape": {
+   "pass": true
+  },
+  "S7_make": {
+   "custom_gears": 0,
+   "motor_types": 1,
+   "note": "frameless motor needs a housing Joe bores to the maker's fit; one bought screw and nut; six idlers per side; the tube slides in a sleeve, so the cable is reached by pulling the member",
+   "outsourced": 0
+  },
+  "all_rows": {
+   "cubemars-ri50-kv100 lead 1 mm": {
+    "S3": {
+     "N": 138.23,
+     "N_pass": null,
+     "pass": false,
+     "u": {
+      "envelope": null,
+      "recurring_peak": 0.102,
+      "speed": 3.429,
+      "tail": null,
+      "thermal": 0.232,
+      "thermal_swing": 0.108
+     },
+     "voltage_v": 24,
+     "worst_row": "envelope",
+     "worst_u": null
+    },
+    "brake": false,
+    "fits_length": false,
+    "length_mm": 124.2,
+    "nut_force_hold_N": 549.0,
+    "nut_force_peak_N_factored": 885.0,
+    "over_length_mm": 46.7,
+    "ratio": 138.23,
+    "stroke_mm": 49.2,
+    "tube_od_mm": 58.0
+   },
+   "cubemars-ri50-kv100 lead 1 mm hold on a brake": {
+    "S3": {
+     "N": 138.23,
+     "N_pass": null,
+     "pass": false,
+     "u": {
+      "envelope": null,
+      "recurring_peak": 0.102,
+      "speed": 3.429,
+      "tail": null,
+      "thermal": 0.0,
+      "thermal_swing": 0.108
+     },
+     "voltage_v": 24,
+     "worst_row": "envelope",
+     "worst_u": null
+    },
+    "brake": true,
+    "fits_length": false,
+    "length_mm": 124.2,
+    "nut_force_hold_N": 549.0,
+    "nut_force_peak_N_factored": 885.0,
+    "over_length_mm": 46.7,
+    "ratio": 138.23,
+    "stroke_mm": 49.2,
+    "tube_od_mm": 58.0
+   },
+   "cubemars-ri50-kv100 lead 2 mm": {
+    "S3": {
+     "N": 69.115,
+     "N_pass": [
+      69.115,
+      69.115
+     ],
+     "pass": true,
+     "u": {
+      "envelope": 0.6,
+      "recurring_peak": 0.204,
+      "speed": 0.857,
+      "tail": 0.48,
+      "thermal": 0.465,
+      "thermal_swing": 0.217
+     },
+     "voltage_v": 48,
+     "worst_row": "speed",
+     "worst_u": 0.857
+    },
+    "brake": false,
+    "fits_length": false,
+    "length_mm": 124.2,
+    "nut_force_hold_N": 549.0,
+    "nut_force_peak_N_factored": 885.0,
+    "over_length_mm": 46.7,
+    "ratio": 69.12,
+    "stroke_mm": 49.2,
+    "tube_od_mm": 58.0
+   },
+   "cubemars-ri50-kv100 lead 2 mm hold on a brake": {
+    "S3": {
+     "N": 69.115,
+     "N_pass": [
+      69.115,
+      69.115
+     ],
+     "pass": true,
+     "u": {
+      "envelope": 0.6,
+      "recurring_peak": 0.204,
+      "speed": 0.857,
+      "tail": 0.48,
+      "thermal": 0.0,
+      "thermal_swing": 0.217
+     },
+     "voltage_v": 48,
+     "worst_row": "speed",
+     "worst_u": 0.857
+    },
+    "brake": true,
+    "fits_length": false,
+    "length_mm": 124.2,
+    "nut_force_hold_N": 549.0,
+    "nut_force_peak_N_factored": 885.0,
+    "over_length_mm": 46.7,
+    "ratio": 69.12,
+    "stroke_mm": 49.2,
+    "tube_od_mm": 58.0
+   },
+   "cubemars-ri50-kv100 lead 2.5 mm": {
+    "S3": {
+     "N": 55.292,
+     "N_pass": [
+      55.292,
+      55.292
+     ],
+     "pass": true,
+     "u": {
+      "envelope": 0.425,
+      "recurring_peak": 0.255,
+      "speed": 0.686,
+      "tail": 0.34,
+      "thermal": 0.581,
+      "thermal_swing": 0.271
+     },
+     "voltage_v": 48,
+     "worst_row": "speed",
+     "worst_u": 0.686
+    },
+    "brake": false,
+    "fits_length": false,
+    "length_mm": 124.2,
+    "nut_force_hold_N": 549.0,
+    "nut_force_peak_N_factored": 885.0,
+    "over_length_mm": 46.7,
+    "ratio": 55.29,
+    "stroke_mm": 49.2,
+    "tube_od_mm": 58.0
+   },
+   "cubemars-ri50-kv100 lead 2.5 mm hold on a brake": {
+    "S3": {
+     "N": 55.292,
+     "N_pass": [
+      55.292,
+      55.292
+     ],
+     "pass": true,
+     "u": {
+      "envelope": 0.425,
+      "recurring_peak": 0.255,
+      "speed": 0.686,
+      "tail": 0.34,
+      "thermal": 0.0,
+      "thermal_swing": 0.271
+     },
+     "voltage_v": 48,
+     "worst_row": "speed",
+     "worst_u": 0.686
+    },
+    "brake": true,
+    "fits_length": false,
+    "length_mm": 124.2,
+    "nut_force_hold_N": 549.0,
+    "nut_force_peak_N_factored": 885.0,
+    "over_length_mm": 46.7,
+    "ratio": 55.29,
+    "stroke_mm": 49.2,
+    "tube_od_mm": 58.0
+   },
+   "cubemars-ri50-kv100 lead 4 mm": {
+    "S3": {
+     "N": 34.558,
+     "N_pass": [
+      34.558,
+      34.558
+     ],
+     "pass": true,
+     "u": {
+      "envelope": 0.606,
+      "recurring_peak": 0.408,
+      "speed": 0.571,
+      "tail": 0.484,
+      "thermal": 0.93,
+      "thermal_swing": 0.433
+     },
+     "voltage_v": 36,
+     "worst_row": "thermal",
+     "worst_u": 0.93
+    },
+    "brake": false,
+    "fits_length": false,
+    "length_mm": 124.2,
+    "nut_force_hold_N": 549.0,
+    "nut_force_peak_N_factored": 885.0,
+    "over_length_mm": 46.7,
+    "ratio": 34.56,
+    "stroke_mm": 49.2,
+    "tube_od_mm": 58.0
+   },
+   "cubemars-ri50-kv100 lead 4 mm hold on a brake": {
+    "S3": {
+     "N": 34.558,
+     "N_pass": [
+      34.558,
+      34.558
+     ],
+     "pass": true,
+     "u": {
+      "envelope": 0.482,
+      "recurring_peak": 0.408,
+      "speed": 0.429,
+      "tail": 0.385,
+      "thermal": 0.0,
+      "thermal_swing": 0.433
+     },
+     "voltage_v": 48,
+     "worst_row": "envelope",
+     "worst_u": 0.482
+    },
+    "brake": true,
+    "fits_length": false,
+    "length_mm": 124.2,
+    "nut_force_hold_N": 549.0,
+    "nut_force_peak_N_factored": 885.0,
+    "over_length_mm": 46.7,
+    "ratio": 34.56,
+    "stroke_mm": 49.2,
+    "tube_od_mm": 58.0
+   },
+   "cubemars-ri50-kv100 lead 5 mm": {
+    "S3": {
+     "N": 27.646,
+     "N_pass": null,
+     "pass": false,
+     "u": {
+      "envelope": 1.103,
+      "recurring_peak": 0.51,
+      "speed": 0.686,
+      "tail": 0.883,
+      "thermal": 1.162,
+      "thermal_swing": 0.541
+     },
+     "voltage_v": 24,
+     "worst_row": "thermal",
+     "worst_u": 1.162
+    },
+    "brake": false,
+    "fits_length": false,
+    "length_mm": 124.2,
+    "nut_force_hold_N": 549.0,
+    "nut_force_peak_N_factored": 885.0,
+    "over_length_mm": 46.7,
+    "ratio": 27.65,
+    "stroke_mm": 49.2,
+    "tube_od_mm": 58.0
+   },
+   "cubemars-ri50-kv100 lead 5 mm hold on a brake": {
+    "S3": {
+     "N": 27.646,
+     "N_pass": [
+      27.646,
+      27.646
+     ],
+     "pass": true,
+     "u": {
+      "envelope": 0.582,
+      "recurring_peak": 0.51,
+      "speed": 0.343,
+      "tail": 0.466,
+      "thermal": 0.0,
+      "thermal_swing": 0.541
+     },
+     "voltage_v": 48,
+     "worst_row": "envelope",
+     "worst_u": 0.582
+    },
+    "brake": true,
+    "fits_length": false,
+    "length_mm": 124.2,
+    "nut_force_hold_N": 549.0,
+    "nut_force_peak_N_factored": 885.0,
+    "over_length_mm": 46.7,
+    "ratio": 27.65,
+    "stroke_mm": 49.2,
+    "tube_od_mm": 58.0
+   },
+   "cubemars-ri60-kv120 lead 1 mm": {
+    "S3": {
+     "N": 138.23,
+     "N_pass": null,
+     "pass": false,
+     "u": {
+      "envelope": null,
+      "recurring_peak": 0.104,
+      "speed": 2.714,
+      "tail": null,
+      "thermal": 0.237,
+      "thermal_swing": 0.11
+     },
+     "voltage_v": 24,
+     "worst_row": "envelope",
+     "worst_u": null
+    },
+    "brake": false,
+    "fits_length": false,
+    "length_mm": 120.2,
+    "nut_force_hold_N": 549.0,
+    "nut_force_peak_N_factored": 885.0,
+    "over_length_mm": 42.7,
+    "ratio": 138.23,
+    "stroke_mm": 49.2,
+    "tube_od_mm": 64.0
+   },
+   "cubemars-ri60-kv120 lead 1 mm hold on a brake": {
+    "S3": {
+     "N": 138.23,
+     "N_pass": null,
+     "pass": false,
+     "u": {
+      "envelope": null,
+      "recurring_peak": 0.104,
+      "speed": 2.714,
+      "tail": null,
+      "thermal": 0.0,
+      "thermal_swing": 0.11
+     },
+     "voltage_v": 24,
+     "worst_row": "envelope",
+     "worst_u": null
+    },
+    "brake": true,
+    "fits_length": false,
+    "length_mm": 120.2,
+    "nut_force_hold_N": 549.0,
+    "nut_force_peak_N_factored": 885.0,
+    "over_length_mm": 42.7,
+    "ratio": 138.23,
+    "stroke_mm": 49.2,
+    "tube_od_mm": 64.0
+   },
+   "cubemars-ri60-kv120 lead 2 mm": {
+    "S3": {
+     "N": 69.115,
+     "N_pass": [
+      69.115,
+      69.115
+     ],
+     "pass": true,
+     "u": {
+      "envelope": 0.359,
+      "recurring_peak": 0.209,
+      "speed": 0.678,
+      "tail": 0.287,
+      "thermal": 0.473,
+      "thermal_swing": 0.22
+     },
+     "voltage_v": 48,
+     "worst_row": "speed",
+     "worst_u": 0.678
+    },
+    "brake": false,
+    "fits_length": false,
+    "length_mm": 120.2,
+    "nut_force_hold_N": 549.0,
+    "nut_force_peak_N_factored": 885.0,
+    "over_length_mm": 42.7,
+    "ratio": 69.12,
+    "stroke_mm": 49.2,
+    "tube_od_mm": 64.0
+   },
+   "cubemars-ri60-kv120 lead 2 mm hold on a brake": {
+    "S3": {
+     "N": 69.115,
+     "N_pass": [
+      69.115,
+      69.115
+     ],
+     "pass": true,
+     "u": {
+      "envelope": 0.359,
+      "recurring_peak": 0.209,
+      "speed": 0.678,
+      "tail": 0.287,
+      "thermal": 0.0,
+      "thermal_swing": 0.22
+     },
+     "voltage_v": 48,
+     "worst_row": "speed",
+     "worst_u": 0.678
+    },
+    "brake": true,
+    "fits_length": false,
+    "length_mm": 120.2,
+    "nut_force_hold_N": 549.0,
+    "nut_force_peak_N_factored": 885.0,
+    "over_length_mm": 42.7,
+    "ratio": 69.12,
+    "stroke_mm": 49.2,
+    "tube_od_mm": 64.0
+   },
+   "cubemars-ri60-kv120 lead 2.5 mm": {
+    "S3": {
+     "N": 55.292,
+     "N_pass": [
+      55.292,
+      55.292
+     ],
+     "pass": true,
+     "u": {
+      "envelope": 0.36,
+      "recurring_peak": 0.261,
+      "speed": 0.543,
+      "tail": 0.288,
+      "thermal": 0.591,
+      "thermal_swing": 0.275
+     },
+     "voltage_v": 48,
+     "worst_row": "thermal",
+     "worst_u": 0.591
+    },
+    "brake": false,
+    "fits_length": false,
+    "length_mm": 120.2,
+    "nut_force_hold_N": 549.0,
+    "nut_force_peak_N_factored": 885.0,
+    "over_length_mm": 42.7,
+    "ratio": 55.29,
+    "stroke_mm": 49.2,
+    "tube_od_mm": 64.0
+   },
+   "cubemars-ri60-kv120 lead 2.5 mm hold on a brake": {
+    "S3": {
+     "N": 55.292,
+     "N_pass": [
+      55.292,
+      55.292
+     ],
+     "pass": true,
+     "u": {
+      "envelope": 0.36,
+      "recurring_peak": 0.261,
+      "speed": 0.543,
+      "tail": 0.288,
+      "thermal": 0.0,
+      "thermal_swing": 0.275
+     },
+     "voltage_v": 48,
+     "worst_row": "speed",
+     "worst_u": 0.543
+    },
+    "brake": true,
+    "fits_length": false,
+    "length_mm": 120.2,
+    "nut_force_hold_N": 549.0,
+    "nut_force_peak_N_factored": 885.0,
+    "over_length_mm": 42.7,
+    "ratio": 55.29,
+    "stroke_mm": 49.2,
+    "tube_od_mm": 64.0
+   },
+   "cubemars-ri60-kv120 lead 4 mm": {
+    "S3": {
+     "N": 34.558,
+     "N_pass": [
+      34.558,
+      34.558
+     ],
+     "pass": true,
+     "u": {
+      "envelope": 0.837,
+      "recurring_peak": 0.418,
+      "speed": 0.678,
+      "tail": 0.669,
+      "thermal": 0.946,
+      "thermal_swing": 0.441
+     },
+     "voltage_v": 24,
+     "worst_row": "thermal",
+     "worst_u": 0.946
+    },
+    "brake": false,
+    "fits_length": false,
+    "length_mm": 120.2,
+    "nut_force_hold_N": 549.0,
+    "nut_force_peak_N_factored": 885.0,
+    "over_length_mm": 42.7,
+    "ratio": 34.56,
+    "stroke_mm": 49.2,
+    "tube_od_mm": 64.0
+   },
+   "cubemars-ri60-kv120 lead 4 mm hold on a brake": {
+    "S3": {
+     "N": 34.558,
+     "N_pass": [
+      34.558,
+      34.558
+     ],
+     "pass": true,
+     "u": {
+      "envelope": 0.499,
+      "recurring_peak": 0.418,
+      "speed": 0.339,
+      "tail": 0.399,
+      "thermal": 0.0,
+      "thermal_swing": 0.441
+     },
+     "voltage_v": 48,
+     "worst_row": "envelope",
+     "worst_u": 0.499
+    },
+    "brake": true,
+    "fits_length": false,
+    "length_mm": 120.2,
+    "nut_force_hold_N": 549.0,
+    "nut_force_peak_N_factored": 885.0,
+    "over_length_mm": 42.7,
+    "ratio": 34.56,
+    "stroke_mm": 49.2,
+    "tube_od_mm": 64.0
+   },
+   "cubemars-ri60-kv120 lead 5 mm": {
+    "S3": {
+     "N": 27.646,
+     "N_pass": null,
+     "pass": false,
+     "u": {
+      "envelope": 0.838,
+      "recurring_peak": 0.522,
+      "speed": 0.543,
+      "tail": 0.671,
+      "thermal": 1.183,
+      "thermal_swing": 0.551
+     },
+     "voltage_v": 24,
+     "worst_row": "thermal",
+     "worst_u": 1.183
+    },
+    "brake": false,
+    "fits_length": false,
+    "length_mm": 120.2,
+    "nut_force_hold_N": 549.0,
+    "nut_force_peak_N_factored": 885.0,
+    "over_length_mm": 42.7,
+    "ratio": 27.65,
+    "stroke_mm": 49.2,
+    "tube_od_mm": 64.0
+   },
+   "cubemars-ri60-kv120 lead 5 mm hold on a brake": {
+    "S3": {
+     "N": 27.646,
+     "N_pass": [
+      27.646,
+      27.646
+     ],
+     "pass": true,
+     "u": {
+      "envelope": 0.609,
+      "recurring_peak": 0.522,
+      "speed": 0.271,
+      "tail": 0.487,
+      "thermal": 0.0,
+      "thermal_swing": 0.551
+     },
+     "voltage_v": 48,
+     "worst_row": "envelope",
+     "worst_u": 0.609
+    },
+    "brake": true,
+    "fits_length": false,
+    "length_mm": 120.2,
+    "nut_force_hold_N": 549.0,
+    "nut_force_peak_N_factored": 885.0,
+    "over_length_mm": 42.7,
+    "ratio": 27.65,
+    "stroke_mm": 49.2,
+    "tube_od_mm": 64.0
+   },
+   "cubemars-ri70-kv95 lead 1 mm": {
+    "S3": {
+     "N": 138.23,
+     "N_pass": null,
+     "pass": false,
+     "u": {
+      "envelope": null,
+      "recurring_peak": 0.064,
+      "speed": 3.513,
+      "tail": null,
+      "thermal": 0.143,
+      "thermal_swing": 0.067
+     },
+     "voltage_v": 24,
+     "worst_row": "envelope",
+     "worst_u": null
+    },
+    "brake": false,
+    "fits_length": false,
+    "length_mm": 121.2,
+    "nut_force_hold_N": 549.0,
+    "nut_force_peak_N_factored": 885.0,
+    "over_length_mm": 43.7,
+    "ratio": 138.23,
+    "stroke_mm": 49.2,
+    "tube_od_mm": 80.0
+   },
+   "cubemars-ri70-kv95 lead 1 mm hold on a brake": {
+    "S3": {
+     "N": 138.23,
+     "N_pass": null,
+     "pass": false,
+     "u": {
+      "envelope": null,
+      "recurring_peak": 0.064,
+      "speed": 3.513,
+      "tail": null,
+      "thermal": 0.0,
+      "thermal_swing": 0.067
+     },
+     "voltage_v": 24,
+     "worst_row": "envelope",
+     "worst_u": null
+    },
+    "brake": true,
+    "fits_length": false,
+    "length_mm": 121.2,
+    "nut_force_hold_N": 549.0,
+    "nut_force_peak_N_factored": 885.0,
+    "over_length_mm": 43.7,
+    "ratio": 138.23,
+    "stroke_mm": 49.2,
+    "tube_od_mm": 80.0
+   },
+   "cubemars-ri70-kv95 lead 2 mm": {
+    "S3": {
+     "N": 69.115,
+     "N_pass": [
+      69.115,
+      69.115
+     ],
+     "pass": true,
+     "u": {
+      "envelope": 0.367,
+      "recurring_peak": 0.127,
+      "speed": 0.878,
+      "tail": 0.294,
+      "thermal": 0.287,
+      "thermal_swing": 0.134
+     },
+     "voltage_v": 48,
+     "worst_row": "speed",
+     "worst_u": 0.878
+    },
+    "brake": false,
+    "fits_length": false,
+    "length_mm": 121.2,
+    "nut_force_hold_N": 549.0,
+    "nut_force_peak_N_factored": 885.0,
+    "over_length_mm": 43.7,
+    "ratio": 69.12,
+    "stroke_mm": 49.2,
+    "tube_od_mm": 80.0
+   },
+   "cubemars-ri70-kv95 lead 2 mm hold on a brake": {
+    "S3": {
+     "N": 69.115,
+     "N_pass": [
+      69.115,
+      69.115
+     ],
+     "pass": true,
+     "u": {
+      "envelope": 0.367,
+      "recurring_peak": 0.127,
+      "speed": 0.878,
+      "tail": 0.294,
+      "thermal": 0.0,
+      "thermal_swing": 0.134
+     },
+     "voltage_v": 48,
+     "worst_row": "speed",
+     "worst_u": 0.878
+    },
+    "brake": true,
+    "fits_length": false,
+    "length_mm": 121.2,
+    "nut_force_hold_N": 549.0,
+    "nut_force_peak_N_factored": 885.0,
+    "over_length_mm": 43.7,
+    "ratio": 69.12,
+    "stroke_mm": 49.2,
+    "tube_od_mm": 80.0
+   },
+   "cubemars-ri70-kv95 lead 2.5 mm": {
+    "S3": {
+     "N": 55.292,
+     "N_pass": [
+      55.292,
+      55.292
+     ],
+     "pass": true,
+     "u": {
+      "envelope": 0.238,
+      "recurring_peak": 0.159,
+      "speed": 0.703,
+      "tail": 0.19,
+      "thermal": 0.359,
+      "thermal_swing": 0.167
+     },
+     "voltage_v": 48,
+     "worst_row": "speed",
+     "worst_u": 0.703
+    },
+    "brake": false,
+    "fits_length": false,
+    "length_mm": 121.2,
+    "nut_force_hold_N": 549.0,
+    "nut_force_peak_N_factored": 885.0,
+    "over_length_mm": 43.7,
+    "ratio": 55.29,
+    "stroke_mm": 49.2,
+    "tube_od_mm": 80.0
+   },
+   "cubemars-ri70-kv95 lead 2.5 mm hold on a brake": {
+    "S3": {
+     "N": 55.292,
+     "N_pass": [
+      55.292,
+      55.292
+     ],
+     "pass": true,
+     "u": {
+      "envelope": 0.238,
+      "recurring_peak": 0.159,
+      "speed": 0.703,
+      "tail": 0.19,
+      "thermal": 0.0,
+      "thermal_swing": 0.167
+     },
+     "voltage_v": 48,
+     "worst_row": "speed",
+     "worst_u": 0.703
+    },
+    "brake": true,
+    "fits_length": false,
+    "length_mm": 121.2,
+    "nut_force_hold_N": 549.0,
+    "nut_force_peak_N_factored": 885.0,
+    "over_length_mm": 43.7,
+    "ratio": 55.29,
+    "stroke_mm": 49.2,
+    "tube_od_mm": 80.0
+   },
+   "cubemars-ri70-kv95 lead 4 mm": {
+    "S3": {
+     "N": 34.558,
+     "N_pass": [
+      34.558,
+      34.558
+     ],
+     "pass": true,
+     "u": {
+      "envelope": 0.261,
+      "recurring_peak": 0.254,
+      "speed": 0.439,
+      "tail": 0.209,
+      "thermal": 0.574,
+      "thermal_swing": 0.267
+     },
+     "voltage_v": 48,
+     "worst_row": "thermal",
+     "worst_u": 0.574
+    },
+    "brake": false,
+    "fits_length": false,
+    "length_mm": 121.2,
+    "nut_force_hold_N": 549.0,
+    "nut_force_peak_N_factored": 885.0,
+    "over_length_mm": 43.7,
+    "ratio": 34.56,
+    "stroke_mm": 49.2,
+    "tube_od_mm": 80.0
+   },
+   "cubemars-ri70-kv95 lead 4 mm hold on a brake": {
+    "S3": {
+     "N": 34.558,
+     "N_pass": [
+      34.558,
+      34.558
+     ],
+     "pass": true,
+     "u": {
+      "envelope": 0.261,
+      "recurring_peak": 0.254,
+      "speed": 0.439,
+      "tail": 0.209,
+      "thermal": 0.0,
+      "thermal_swing": 0.267
+     },
+     "voltage_v": 48,
+     "worst_row": "speed",
+     "worst_u": 0.439
+    },
+    "brake": true,
+    "fits_length": false,
+    "length_mm": 121.2,
+    "nut_force_hold_N": 549.0,
+    "nut_force_peak_N_factored": 885.0,
+    "over_length_mm": 43.7,
+    "ratio": 34.56,
+    "stroke_mm": 49.2,
+    "tube_od_mm": 80.0
+   },
+   "cubemars-ri70-kv95 lead 5 mm": {
+    "S3": {
+     "N": 27.646,
+     "N_pass": [
+      27.646,
+      27.646
+     ],
+     "pass": true,
+     "u": {
+      "envelope": 0.543,
+      "recurring_peak": 0.318,
+      "speed": 0.703,
+      "tail": 0.435,
+      "thermal": 0.717,
+      "thermal_swing": 0.334
+     },
+     "voltage_v": 24,
+     "worst_row": "thermal",
+     "worst_u": 0.717
+    },
+    "brake": false,
+    "fits_length": false,
+    "length_mm": 121.2,
+    "nut_force_hold_N": 549.0,
+    "nut_force_peak_N_factored": 885.0,
+    "over_length_mm": 43.7,
+    "ratio": 27.65,
+    "stroke_mm": 49.2,
+    "tube_od_mm": 80.0
+   },
+   "cubemars-ri70-kv95 lead 5 mm hold on a brake": {
+    "S3": {
+     "N": 27.646,
+     "N_pass": [
+      27.646,
+      27.646
+     ],
+     "pass": true,
+     "u": {
+      "envelope": 0.325,
+      "recurring_peak": 0.318,
+      "speed": 0.351,
+      "tail": 0.26,
+      "thermal": 0.0,
+      "thermal_swing": 0.334
+     },
+     "voltage_v": 48,
+     "worst_row": "speed",
+     "worst_u": 0.351
+    },
+    "brake": true,
+    "fits_length": false,
+    "length_mm": 121.2,
+    "nut_force_hold_N": 549.0,
+    "nut_force_peak_N_factored": 885.0,
+    "over_length_mm": 43.7,
+    "ratio": 27.65,
+    "stroke_mm": 49.2,
+    "tube_od_mm": 80.0
+   },
+   "cubemars-ro50-kv108-lite lead 1 mm": {
+    "S3": {
+     "N": 138.23,
+     "N_pass": null,
+     "pass": false,
+     "u": {
+      "envelope": null,
+      "recurring_peak": 0.189,
+      "speed": 2.643,
+      "tail": null,
+      "thermal": 0.449,
+      "thermal_swing": 0.209
+     },
+     "voltage_v": 24,
+     "worst_row": "envelope",
+     "worst_u": null
+    },
+    "brake": false,
+    "fits_length": false,
+    "length_mm": 111.7,
+    "nut_force_hold_N": 549.0,
+    "nut_force_peak_N_factored": 885.0,
+    "over_length_mm": 34.2,
+    "ratio": 138.23,
+    "stroke_mm": 49.2,
+    "tube_od_mm": 65.7
+   },
+   "cubemars-ro50-kv108-lite lead 1 mm hold on a brake": {
+    "S3": {
+     "N": 138.23,
+     "N_pass": null,
+     "pass": false,
+     "u": {
+      "envelope": null,
+      "recurring_peak": 0.189,
+      "speed": 2.643,
+      "tail": null,
+      "thermal": 0.0,
+      "thermal_swing": 0.209
+     },
+     "voltage_v": 24,
+     "worst_row": "envelope",
+     "worst_u": null
+    },
+    "brake": true,
+    "fits_length": false,
+    "length_mm": 111.7,
+    "nut_force_hold_N": 549.0,
+    "nut_force_peak_N_factored": 885.0,
+    "over_length_mm": 34.2,
+    "ratio": 138.23,
+    "stroke_mm": 49.2,
+    "tube_od_mm": 65.7
+   },
+   "cubemars-ro50-kv108-lite lead 2 mm": {
+    "S3": {
+     "N": 69.115,
+     "N_pass": null,
+     "pass": false,
+     "u": {
+      "envelope": null,
+      "recurring_peak": 0.378,
+      "speed": 1.321,
+      "tail": null,
+      "thermal": 0.899,
+      "thermal_swing": 0.419
+     },
+     "voltage_v": 24,
+     "worst_row": "envelope",
+     "worst_u": null
+    },
+    "brake": false,
+    "fits_length": false,
+    "length_mm": 111.7,
+    "nut_force_hold_N": 549.0,
+    "nut_force_peak_N_factored": 885.0,
+    "over_length_mm": 34.2,
+    "ratio": 69.12,
+    "stroke_mm": 49.2,
+    "tube_od_mm": 65.7
+   },
+   "cubemars-ro50-kv108-lite lead 2 mm hold on a brake": {
+    "S3": {
+     "N": 69.115,
+     "N_pass": null,
+     "pass": false,
+     "u": {
+      "envelope": null,
+      "recurring_peak": 0.378,
+      "speed": 1.321,
+      "tail": null,
+      "thermal": 0.0,
+      "thermal_swing": 0.419
+     },
+     "voltage_v": 24,
+     "worst_row": "envelope",
+     "worst_u": null
+    },
+    "brake": true,
+    "fits_length": false,
+    "length_mm": 111.7,
+    "nut_force_hold_N": 549.0,
+    "nut_force_peak_N_factored": 885.0,
+    "over_length_mm": 34.2,
+    "ratio": 69.12,
+    "stroke_mm": 49.2,
+    "tube_od_mm": 65.7
+   },
+   "cubemars-ro50-kv108-lite lead 2.5 mm": {
+    "S3": {
+     "N": 55.292,
+     "N_pass": null,
+     "pass": false,
+     "u": {
+      "envelope": null,
+      "recurring_peak": 0.473,
+      "speed": 1.057,
+      "tail": null,
+      "thermal": 1.123,
+      "thermal_swing": 0.523
+     },
+     "voltage_v": 24,
+     "worst_row": "envelope",
+     "worst_u": null
+    },
+    "brake": false,
+    "fits_length": false,
+    "length_mm": 111.7,
+    "nut_force_hold_N": 549.0,
+    "nut_force_peak_N_factored": 885.0,
+    "over_length_mm": 34.2,
+    "ratio": 55.29,
+    "stroke_mm": 49.2,
+    "tube_od_mm": 65.7
+   },
+   "cubemars-ro50-kv108-lite lead 2.5 mm hold on a brake": {
+    "S3": {
+     "N": 55.292,
+     "N_pass": null,
+     "pass": false,
+     "u": {
+      "envelope": null,
+      "recurring_peak": 0.473,
+      "speed": 1.057,
+      "tail": null,
+      "thermal": 0.0,
+      "thermal_swing": 0.523
+     },
+     "voltage_v": 24,
+     "worst_row": "envelope",
+     "worst_u": null
+    },
+    "brake": true,
+    "fits_length": false,
+    "length_mm": 111.7,
+    "nut_force_hold_N": 549.0,
+    "nut_force_peak_N_factored": 885.0,
+    "over_length_mm": 34.2,
+    "ratio": 55.29,
+    "stroke_mm": 49.2,
+    "tube_od_mm": 65.7
+   },
+   "cubemars-ro50-kv108-lite lead 4 mm": {
+    "S3": {
+     "N": 34.558,
+     "N_pass": null,
+     "pass": false,
+     "u": {
+      "envelope": 0.773,
+      "recurring_peak": 0.756,
+      "speed": 0.661,
+      "tail": 0.619,
+      "thermal": 1.798,
+      "thermal_swing": 0.837
+     },
+     "voltage_v": 24,
+     "worst_row": "thermal",
+     "worst_u": 1.798
+    },
+    "brake": false,
+    "fits_length": false,
+    "length_mm": 111.7,
+    "nut_force_hold_N": 549.0,
+    "nut_force_peak_N_factored": 885.0,
+    "over_length_mm": 34.2,
+    "ratio": 34.56,
+    "stroke_mm": 49.2,
+    "tube_od_mm": 65.7
+   },
+   "cubemars-ro50-kv108-lite lead 4 mm hold on a brake": {
+    "S3": {
+     "N": 34.558,
+     "N_pass": [
+      34.558,
+      34.558
+     ],
+     "pass": true,
+     "u": {
+      "envelope": 0.773,
+      "recurring_peak": 0.756,
+      "speed": 0.661,
+      "tail": 0.619,
+      "thermal": 0.0,
+      "thermal_swing": 0.837
+     },
+     "voltage_v": 24,
+     "worst_row": "thermal_swing",
+     "worst_u": 0.837
+    },
+    "brake": true,
+    "fits_length": false,
+    "length_mm": 111.7,
+    "nut_force_hold_N": 549.0,
+    "nut_force_peak_N_factored": 885.0,
+    "over_length_mm": 34.2,
+    "ratio": 34.56,
+    "stroke_mm": 49.2,
+    "tube_od_mm": 65.7
+   },
+   "cubemars-ro50-kv108-lite lead 5 mm": {
+    "S3": {
+     "N": 27.646,
+     "N_pass": null,
+     "pass": false,
+     "u": {
+      "envelope": 0.967,
+      "recurring_peak": 0.946,
+      "speed": 0.529,
+      "tail": 0.773,
+      "thermal": 2.247,
+      "thermal_swing": 1.046
+     },
+     "voltage_v": 24,
+     "worst_row": "thermal",
+     "worst_u": 2.247
+    },
+    "brake": false,
+    "fits_length": false,
+    "length_mm": 111.7,
+    "nut_force_hold_N": 549.0,
+    "nut_force_peak_N_factored": 885.0,
+    "over_length_mm": 34.2,
+    "ratio": 27.65,
+    "stroke_mm": 49.2,
+    "tube_od_mm": 65.7
+   },
+   "cubemars-ro50-kv108-lite lead 5 mm hold on a brake": {
+    "S3": {
+     "N": 27.646,
+     "N_pass": null,
+     "pass": false,
+     "u": {
+      "envelope": 0.967,
+      "recurring_peak": 0.946,
+      "speed": 0.529,
+      "tail": 0.773,
+      "thermal": 0.0,
+      "thermal_swing": 1.046
+     },
+     "voltage_v": 24,
+     "worst_row": "thermal_swing",
+     "worst_u": 1.046
+    },
+    "brake": true,
+    "fits_length": false,
+    "length_mm": 111.7,
+    "nut_force_hold_N": 549.0,
+    "nut_force_peak_N_factored": 885.0,
+    "over_length_mm": 34.2,
+    "ratio": 27.65,
+    "stroke_mm": 49.2,
+    "tube_od_mm": 65.7
+   },
+   "cubemars-ro60-kv115-lite lead 1 mm": {
+    "S3": {
+     "N": 138.23,
+     "N_pass": null,
+     "pass": false,
+     "u": {
+      "envelope": null,
+      "recurring_peak": 0.071,
+      "speed": 1.245,
+      "tail": null,
+      "thermal": 0.169,
+      "thermal_swing": 0.078
+     },
+     "voltage_v": 48,
+     "worst_row": "envelope",
+     "worst_u": null
+    },
+    "brake": false,
+    "fits_length": false,
+    "length_mm": 112.2,
+    "nut_force_hold_N": 549.0,
+    "nut_force_peak_N_factored": 885.0,
+    "over_length_mm": 34.7,
+    "ratio": 138.23,
+    "stroke_mm": 49.2,
+    "tube_od_mm": 74.5
+   },
+   "cubemars-ro60-kv115-lite lead 1 mm hold on a brake": {
+    "S3": {
+     "N": 138.23,
+     "N_pass": null,
+     "pass": false,
+     "u": {
+      "envelope": null,
+      "recurring_peak": 0.071,
+      "speed": 1.245,
+      "tail": null,
+      "thermal": 0.0,
+      "thermal_swing": 0.078
+     },
+     "voltage_v": 48,
+     "worst_row": "envelope",
+     "worst_u": null
+    },
+    "brake": true,
+    "fits_length": false,
+    "length_mm": 112.2,
+    "nut_force_hold_N": 549.0,
+    "nut_force_peak_N_factored": 885.0,
+    "over_length_mm": 34.7,
+    "ratio": 138.23,
+    "stroke_mm": 49.2,
+    "tube_od_mm": 74.5
+   },
+   "cubemars-ro60-kv115-lite lead 2 mm": {
+    "S3": {
+     "N": 69.115,
+     "N_pass": [
+      69.115,
+      69.115
+     ],
+     "pass": true,
+     "u": {
+      "envelope": 0.149,
+      "recurring_peak": 0.142,
+      "speed": 0.622,
+      "tail": 0.119,
+      "thermal": 0.337,
+      "thermal_swing": 0.157
+     },
+     "voltage_v": 48,
+     "worst_row": "speed",
+     "worst_u": 0.622
+    },
+    "brake": false,
+    "fits_length": false,
+    "length_mm": 112.2,
+    "nut_force_hold_N": 549.0,
+    "nut_force_peak_N_factored": 885.0,
+    "over_length_mm": 34.7,
+    "ratio": 69.12,
+    "stroke_mm": 49.2,
+    "tube_od_mm": 74.5
+   },
+   "cubemars-ro60-kv115-lite lead 2 mm hold on a brake": {
+    "S3": {
+     "N": 69.115,
+     "N_pass": [
+      69.115,
+      69.115
+     ],
+     "pass": true,
+     "u": {
+      "envelope": 0.149,
+      "recurring_peak": 0.142,
+      "speed": 0.622,
+      "tail": 0.119,
+      "thermal": 0.0,
+      "thermal_swing": 0.157
+     },
+     "voltage_v": 48,
+     "worst_row": "speed",
+     "worst_u": 0.622
+    },
+    "brake": true,
+    "fits_length": false,
+    "length_mm": 112.2,
+    "nut_force_hold_N": 549.0,
+    "nut_force_peak_N_factored": 885.0,
+    "over_length_mm": 34.7,
+    "ratio": 69.12,
+    "stroke_mm": 49.2,
+    "tube_od_mm": 74.5
+   },
+   "cubemars-ro60-kv115-lite lead 2.5 mm": {
+    "S3": {
+     "N": 55.292,
+     "N_pass": [
+      55.292,
+      55.292
+     ],
+     "pass": true,
+     "u": {
+      "envelope": 0.181,
+      "recurring_peak": 0.177,
+      "speed": 0.498,
+      "tail": 0.145,
+      "thermal": 0.421,
+      "thermal_swing": 0.196
+     },
+     "voltage_v": 48,
+     "worst_row": "speed",
+     "worst_u": 0.498
+    },
+    "brake": false,
+    "fits_length": false,
+    "length_mm": 112.2,
+    "nut_force_hold_N": 549.0,
+    "nut_force_peak_N_factored": 885.0,
+    "over_length_mm": 34.7,
+    "ratio": 55.29,
+    "stroke_mm": 49.2,
+    "tube_od_mm": 74.5
+   },
+   "cubemars-ro60-kv115-lite lead 2.5 mm hold on a brake": {
+    "S3": {
+     "N": 55.292,
+     "N_pass": [
+      55.292,
+      55.292
+     ],
+     "pass": true,
+     "u": {
+      "envelope": 0.181,
+      "recurring_peak": 0.177,
+      "speed": 0.498,
+      "tail": 0.145,
+      "thermal": 0.0,
+      "thermal_swing": 0.196
+     },
+     "voltage_v": 48,
+     "worst_row": "speed",
+     "worst_u": 0.498
+    },
+    "brake": true,
+    "fits_length": false,
+    "length_mm": 112.2,
+    "nut_force_hold_N": 549.0,
+    "nut_force_peak_N_factored": 885.0,
+    "over_length_mm": 34.7,
+    "ratio": 55.29,
+    "stroke_mm": 49.2,
+    "tube_od_mm": 74.5
+   },
+   "cubemars-ro60-kv115-lite lead 4 mm": {
+    "S3": {
+     "N": 34.558,
+     "N_pass": [
+      34.558,
+      34.558
+     ],
+     "pass": true,
+     "u": {
+      "envelope": 0.29,
+      "recurring_peak": 0.284,
+      "speed": 0.311,
+      "tail": 0.232,
+      "thermal": 0.674,
+      "thermal_swing": 0.314
+     },
+     "voltage_v": 48,
+     "worst_row": "thermal",
+     "worst_u": 0.674
+    },
+    "brake": false,
+    "fits_length": false,
+    "length_mm": 112.2,
+    "nut_force_hold_N": 549.0,
+    "nut_force_peak_N_factored": 885.0,
+    "over_length_mm": 34.7,
+    "ratio": 34.56,
+    "stroke_mm": 49.2,
+    "tube_od_mm": 74.5
+   },
+   "cubemars-ro60-kv115-lite lead 4 mm hold on a brake": {
+    "S3": {
+     "N": 34.558,
+     "N_pass": [
+      34.558,
+      34.558
+     ],
+     "pass": true,
+     "u": {
+      "envelope": 0.29,
+      "recurring_peak": 0.284,
+      "speed": 0.311,
+      "tail": 0.232,
+      "thermal": 0.0,
+      "thermal_swing": 0.314
+     },
+     "voltage_v": 48,
+     "worst_row": "thermal_swing",
+     "worst_u": 0.314
+    },
+    "brake": true,
+    "fits_length": false,
+    "length_mm": 112.2,
+    "nut_force_hold_N": 549.0,
+    "nut_force_peak_N_factored": 885.0,
+    "over_length_mm": 34.7,
+    "ratio": 34.56,
+    "stroke_mm": 49.2,
+    "tube_od_mm": 74.5
+   },
+   "cubemars-ro60-kv115-lite lead 5 mm": {
+    "S3": {
+     "N": 27.646,
+     "N_pass": [
+      27.646,
+      27.646
+     ],
+     "pass": true,
+     "u": {
+      "envelope": 0.363,
+      "recurring_peak": 0.355,
+      "speed": 0.249,
+      "tail": 0.29,
+      "thermal": 0.843,
+      "thermal_swing": 0.392
+     },
+     "voltage_v": 48,
+     "worst_row": "thermal",
+     "worst_u": 0.843
+    },
+    "brake": false,
+    "fits_length": false,
+    "length_mm": 112.2,
+    "nut_force_hold_N": 549.0,
+    "nut_force_peak_N_factored": 885.0,
+    "over_length_mm": 34.7,
+    "ratio": 27.65,
+    "stroke_mm": 49.2,
+    "tube_od_mm": 74.5
+   },
+   "cubemars-ro60-kv115-lite lead 5 mm hold on a brake": {
+    "S3": {
+     "N": 27.646,
+     "N_pass": [
+      27.646,
+      27.646
+     ],
+     "pass": true,
+     "u": {
+      "envelope": 0.363,
+      "recurring_peak": 0.355,
+      "speed": 0.249,
+      "tail": 0.29,
+      "thermal": 0.0,
+      "thermal_swing": 0.392
+     },
+     "voltage_v": 48,
+     "worst_row": "thermal_swing",
+     "worst_u": 0.392
+    },
+    "brake": true,
+    "fits_length": false,
+    "length_mm": 112.2,
+    "nut_force_hold_N": 549.0,
+    "nut_force_peak_N_factored": 885.0,
+    "over_length_mm": 34.7,
+    "ratio": 27.65,
+    "stroke_mm": 49.2,
+    "tube_od_mm": 74.5
+   }
+  },
+  "title": "A3 roll screw in the collarbone's moving half, cable pair through the pitch hub (Joe 2)"
+ },
+ "A4": {
+  "S1_path": {
+   "pass": false,
+   "twist": {
+    "common_length_change_mm_max": 0.51,
+    "differential_length_change_mm": 0.0,
+    "fleet_angle_deg_max": 8.59,
+    "free_length_mm": 45.0,
+    "guide_friction_loss_max": 0.044,
+    "guide_mu_assumed": 0.15,
+    "note": "both strands lengthen by the same amount, so pitch does not move roll; the loop needs a take-up of the common change",
+    "roll_error_from_pitch_deg": 0.0,
+    "strand_clear_gap_mm_min": 1.72,
+    "strand_gap_mm": 8.0,
+    "twist_each_way_deg": 116.3
+   },
+   "why": "the two units' places are found by a local fit only; the idler positions between each drum and the joint follow from a place that the rest of the chest has not agreed, so the path is drawn, not worked out"
+  },
+  "S2_poses": {
+   "least_angle_deg": 25.98207072,
+   "pass": true
+  },
+  "S3_loads": {
+   "pass": false
+  },
+  "S4_fall": {
+   "note": "nothing rides with the joint; the cables go slack as the member strokes; travel is the baseline's",
+   "pass": true
+  },
+  "S5_room": {
+   "litres_inside_ribs_per_side": 0.38,
+   "note": "margins are against the ribs, the spine column and the fall reservation only; no other chest tenant is placed (whole-body placement is on hold)",
+   "pass": false
+  },
+  "S6_shape": {
+   "pass": true
+  },
+  "S7_make": {
+   "custom_gears": 0,
+   "motor_types": 1,
+   "outsourced": 0
+  },
+  "title": "A4 both motors chest-fixed inside the ribs by the collarbone, open cables along the member (Daedalus)",
+  "units": {
+   "pitch": {
+    "S3_loads": {
+     "N": 1.347,
+     "N_pass": [
+      1.177,
+      1.497
+     ],
+     "pass": true,
+     "u": {
+      "envelope": 0.871,
+      "recurring_peak": 0.813,
+      "speed": 0.866,
+      "tail": 0.279,
+      "thermal": 0.736
+     },
+     "voltage_v": 48,
+     "worst_row": "envelope",
+     "worst_u": 0.871
+    },
+    "S5_margin_mm": 11.0,
+    "axis": "y",
+    "centre_from_sjc_mm": 151.5,
+    "centre_mm": [
+     24.1,
+     -82.5,
+     -181.6
+    ],
+    "efficiency": 0.912,
+    "litres_inside_ribs": 0.19,
+    "ratio_range": [
+     0.29,
+     1.92
+    ],
+    "unit": "cubemars-ake80-8-kv30"
+   },
+   "roll": {
+    "S3_loads": {
+     "N": 1.757,
+     "N_pass": null,
+     "pass": false,
+     "u": {
+      "envelope": 1.033,
+      "recurring_peak": 1.01,
+      "speed": 0.448,
+      "tail": 0.331,
+      "thermal": 0.8
+     },
+     "voltage_v": 48,
+     "worst_row": "envelope",
+     "worst_u": 1.033
+    },
+    "S5_margin_mm": -7.5,
+    "axis": "x",
+    "centre_from_sjc_mm": 172.6,
+    "centre_mm": [
+     86.1,
+     -40.5,
+     -121.6
+    ],
+    "efficiency": 0.894,
+    "litres_inside_ribs": 0.19,
+    "ratio_range": [
+     0.29,
+     1.76
+    ],
+    "unit": "cubemars-ake80-8-kv30"
+   }
+  }
+ },
+ "A5": {
+  "S1_path": {
+   "note": "nut to a pulley on the pitch stage: one cable pair, no axis crossed",
+   "pass": true
+  },
+  "S5_room": {
+   "pass": false
+  },
+  "by_arm_diameter": {
+   "+0 mm": {
+    "coaxial_length_mm_for_44mm_parts": 101.06,
+    "coaxial_length_mm_for_58mm_roll_tube": 0.0,
+    "largest_box_diameter_listed_mm": 70.0
+   },
+   "+10 mm": {
+    "coaxial_length_mm_for_44mm_parts": 110.06,
+    "coaxial_length_mm_for_58mm_roll_tube": 12.06,
+    "largest_box_diameter_listed_mm": 80.0
+   },
+   "+20 mm": {
+    "coaxial_length_mm_for_44mm_parts": null,
+    "coaxial_length_mm_for_58mm_roll_tube": 106.06,
+    "largest_box_diameter_listed_mm": 90.0
+   }
+  },
+  "ledger_mm": {
+   "elbow_drive_estimate_2026_12_15": [
+    100.0,
+    130.0
+   ],
+   "in_series_total": [
+    328.2,
+    358.2
+   ],
+   "roll_screw_unit": 124.2,
+   "roll_tube_od": 58.0,
+   "sjc_to_elbow_envelope": 293.42,
+   "upper_arm_length_sheet": 255.0,
+   "yaw_bearing_memo143": 10.0,
+   "yaw_unit_with_brake_memo86": 94.0
+  },
+  "title": "A5 roll as a linear actuator in the upper arm (Joe 3): ledger only",
+  "what_blocked_it": "length first, and diameter too (the 58 mm roll tube has no coaxial room in today's arm): the coaxial room is about 100 mm long (from 44 mm below the joint to the elbow's flexion keep-out), against 328 to 358 mm in series (the elbow figure is an estimate); without the elbow the roll, bearing and yaw units are still 228 mm",
+  "what_changed": "nothing that helps: open cables shrink the roll motor to a 54 mm frameless unit, but its screw unit is 124 mm long and 58 mm across, wider than the 44 mm box"
+ },
+ "constants": {
+  "ETA_IDLER": 0.98,
+  "ETA_LOW": 0.7,
+  "ETA_SCREW": 0.9,
+  "FALL_STOP_MM": 5.0,
+  "FALL_V": 3.7,
+  "HOUSING_END_MM": 10.0,
+  "HOUSING_WALL_MM": 2.0,
+  "LEADS_MM": [
+   1.0,
+   2.0,
+   2.5,
+   4.0,
+   5.0
+  ],
+  "MOUNT_END": 6.0,
+  "MOUNT_R": 3.0,
+  "NUT_MM": 20.0,
+  "PITCH_UNITS": [
+   "cubemars-ake80-8-kv30",
+   "cubemars-ak80-9-v3-kv100",
+   "cubemars-ak70-10-kv100",
+   "cubemars-ak60-39-v3-kv80",
+   "cubemars-ak60-6-v3-kv80",
+   "cubemars-ak10-9-v3-kv60"
+  ],
+  "ROLL_UNITS": [
+   "cubemars-ake80-8-kv30",
+   "cubemars-ak60-39-v3-kv80",
+   "cubemars-ak80-9-v3-kv100",
+   "cubemars-ake60-8-kv80",
+   "cubemars-ake90-8-kv35"
+  ],
+  "ROPE_MM": 2.5,
+  "R_ARM_COLUMN": 22.0,
+  "R_PITCH_MAX": 24.0,
+  "R_ROLL_MAX": 22.0,
+  "SCREW_END_MM": 12.0,
+  "SCREW_MOTORS": [
+   "cubemars-ri50-kv100",
+   "cubemars-ri60-kv120",
+   "cubemars-ro50-kv108-lite",
+   "cubemars-ro60-kv115-lite",
+   "cubemars-ri70-kv95"
+  ],
+  "STROKE_MEMBER_MM": 60.0,
+  "STROKE_SPARE_MM": 6.0,
+  "S_PIVOT_KEEP": 10.0,
+  "TWIST_D": 8.0,
+  "TWIST_L": 45.0
+ },
+ "rope_bend_radius_mm": 12.5,
+ "spans_deg": {
+  "q1": 232.592346059,
+  "q2": 128.035858558
+ }
+}

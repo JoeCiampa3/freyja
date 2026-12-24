@@ -1,0 +1,3110 @@
+{
+ "loaded_speed_deg_s": 180.0,
+ "note": "frameless units (RI, RO, Parker K) are screened bare: a housing, bearings and an encoder would add to their size, and they have no gear, so a pass here needs the cable ratio alone",
+ "paths": {
+  "one stage": {
+   "efficiency": 0.95,
+   "ratio_multiple": 1.0
+  },
+  "two stages": {
+   "efficiency": 0.9025,
+   "ratio_multiple": 2.0
+  }
+ },
+ "reference": "cubemars-ake80-8-kv30",
+ "static_hold_Nm_by_payload": {
+  "design": 8.688389358,
+  "nominal": 6.669148676,
+  "none": 4.650127302
+ },
+ "units": {
+  "cubemars-ak40-10-kv170": {
+   "cells": {
+    "one stage | payload 0 kg | unloaded 180 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 2.718
+    },
+    "one stage | payload 0 kg | unloaded 221.8 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 3.125
+    },
+    "one stage | payload 0 kg | unloaded 331.8 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 4.602
+    },
+    "one stage | payload 0.5 kg | unloaded 180 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 4.081
+    },
+    "one stage | payload 0.5 kg | unloaded 221.8 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 4.081
+    },
+    "one stage | payload 0.5 kg | unloaded 331.8 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 4.602
+    },
+    "one stage | payload 1 kg | unloaded 180 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 5.445
+    },
+    "one stage | payload 1 kg | unloaded 221.8 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 5.445
+    },
+    "one stage | payload 1 kg | unloaded 331.8 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 5.445
+    },
+    "two stages | payload 0 kg | unloaded 180 deg/s": {
+     "N": 3.83,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 1.427
+    },
+    "two stages | payload 0 kg | unloaded 221.8 deg/s": {
+     "N": 3.83,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 1.641
+    },
+    "two stages | payload 0 kg | unloaded 331.8 deg/s": {
+     "N": 3.35,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 2.763
+    },
+    "two stages | payload 0.5 kg | unloaded 180 deg/s": {
+     "N": 3.83,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 2.143
+    },
+    "two stages | payload 0.5 kg | unloaded 221.8 deg/s": {
+     "N": 3.83,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 2.143
+    },
+    "two stages | payload 0.5 kg | unloaded 331.8 deg/s": {
+     "N": 3.35,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 2.763
+    },
+    "two stages | payload 1 kg | unloaded 180 deg/s": {
+     "N": 3.83,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 2.86
+    },
+    "two stages | payload 1 kg | unloaded 221.8 deg/s": {
+     "N": 3.83,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 2.86
+    },
+    "two stages | payload 1 kg | unloaded 331.8 deg/s": {
+     "N": 3.37,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 3.25
+    }
+   },
+   "length_mm": 37,
+   "litres": 0.082,
+   "mass_g": 185,
+   "most_it_carries": null,
+   "od_mm": 53,
+   "passes_today": false
+  },
+  "cubemars-ak40-10-v3-kv170": {
+   "cells": {
+    "one stage | payload 0 kg | unloaded 180 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 2.718
+    },
+    "one stage | payload 0 kg | unloaded 221.8 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 3.125
+    },
+    "one stage | payload 0 kg | unloaded 331.8 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 4.602
+    },
+    "one stage | payload 0.5 kg | unloaded 180 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 4.081
+    },
+    "one stage | payload 0.5 kg | unloaded 221.8 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 4.081
+    },
+    "one stage | payload 0.5 kg | unloaded 331.8 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 4.602
+    },
+    "one stage | payload 1 kg | unloaded 180 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 5.445
+    },
+    "one stage | payload 1 kg | unloaded 221.8 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 5.445
+    },
+    "one stage | payload 1 kg | unloaded 331.8 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 5.445
+    },
+    "two stages | payload 0 kg | unloaded 180 deg/s": {
+     "N": 3.83,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 1.427
+    },
+    "two stages | payload 0 kg | unloaded 221.8 deg/s": {
+     "N": 3.83,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 1.641
+    },
+    "two stages | payload 0 kg | unloaded 331.8 deg/s": {
+     "N": 3.35,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 2.763
+    },
+    "two stages | payload 0.5 kg | unloaded 180 deg/s": {
+     "N": 3.83,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 2.143
+    },
+    "two stages | payload 0.5 kg | unloaded 221.8 deg/s": {
+     "N": 3.83,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 2.143
+    },
+    "two stages | payload 0.5 kg | unloaded 331.8 deg/s": {
+     "N": 3.35,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 2.763
+    },
+    "two stages | payload 1 kg | unloaded 180 deg/s": {
+     "N": 3.83,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 2.86
+    },
+    "two stages | payload 1 kg | unloaded 221.8 deg/s": {
+     "N": 3.83,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 2.86
+    },
+    "two stages | payload 1 kg | unloaded 331.8 deg/s": {
+     "N": 3.37,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 3.25
+    }
+   },
+   "length_mm": 40.2,
+   "litres": 0.089,
+   "mass_g": 190,
+   "most_it_carries": null,
+   "od_mm": 53,
+   "passes_today": false
+  },
+  "cubemars-ak45-10-kv75": {
+   "cells": {
+    "one stage | payload 0 kg | unloaded 180 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 1.413
+    },
+    "one stage | payload 0 kg | unloaded 221.8 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 1.625
+    },
+    "one stage | payload 0 kg | unloaded 331.8 deg/s": {
+     "N": 1.38,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 3.311
+    },
+    "one stage | payload 0.5 kg | unloaded 180 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 2.122
+    },
+    "one stage | payload 0.5 kg | unloaded 221.8 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 2.122
+    },
+    "one stage | payload 0.5 kg | unloaded 331.8 deg/s": {
+     "N": 1.38,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 3.311
+    },
+    "one stage | payload 1 kg | unloaded 180 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 2.831
+    },
+    "one stage | payload 1 kg | unloaded 221.8 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 2.831
+    },
+    "one stage | payload 1 kg | unloaded 331.8 deg/s": {
+     "N": 1.39,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 3.889
+    },
+    "two stages | payload 0 kg | unloaded 180 deg/s": {
+     "N": 2.46,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 1.155
+    },
+    "two stages | payload 0 kg | unloaded 221.8 deg/s": {
+     "N": 2.02,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 1.617
+    },
+    "two stages | payload 0 kg | unloaded 331.8 deg/s": {
+     "N": 1.38,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 3.485
+    },
+    "two stages | payload 0.5 kg | unloaded 180 deg/s": {
+     "N": 2.45,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 1.742
+    },
+    "two stages | payload 0.5 kg | unloaded 221.8 deg/s": {
+     "N": 2.05,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 2.082
+    },
+    "two stages | payload 0.5 kg | unloaded 331.8 deg/s": {
+     "N": 1.38,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 3.485
+    },
+    "two stages | payload 1 kg | unloaded 180 deg/s": {
+     "N": 2.45,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 2.324
+    },
+    "two stages | payload 1 kg | unloaded 221.8 deg/s": {
+     "N": 2.07,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 2.75
+    },
+    "two stages | payload 1 kg | unloaded 331.8 deg/s": {
+     "N": 1.39,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 4.094
+    }
+   },
+   "length_mm": 43,
+   "litres": 0.095,
+   "mass_g": 260,
+   "most_it_carries": null,
+   "od_mm": 53,
+   "passes_today": false
+  },
+  "cubemars-ak45-10-v3-kv75": {
+   "cells": {
+    "one stage | payload 0 kg | unloaded 180 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 1.413
+    },
+    "one stage | payload 0 kg | unloaded 221.8 deg/s": {
+     "N": 1.66,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 1.869
+    },
+    "one stage | payload 0 kg | unloaded 331.8 deg/s": {
+     "N": 1.14,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 4.007
+    },
+    "one stage | payload 0.5 kg | unloaded 180 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 2.122
+    },
+    "one stage | payload 0.5 kg | unloaded 221.8 deg/s": {
+     "N": 1.69,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 2.398
+    },
+    "one stage | payload 0.5 kg | unloaded 331.8 deg/s": {
+     "N": 1.14,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 4.007
+    },
+    "one stage | payload 1 kg | unloaded 180 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 2.831
+    },
+    "one stage | payload 1 kg | unloaded 221.8 deg/s": {
+     "N": 1.71,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 3.162
+    },
+    "one stage | payload 1 kg | unloaded 331.8 deg/s": {
+     "N": 1.15,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 4.7
+    },
+    "two stages | payload 0 kg | unloaded 180 deg/s": {
+     "N": 2.02,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 1.407
+    },
+    "two stages | payload 0 kg | unloaded 221.8 deg/s": {
+     "N": 1.66,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 1.968
+    },
+    "two stages | payload 0 kg | unloaded 331.8 deg/s": {
+     "N": 1.14,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 4.218
+    },
+    "two stages | payload 0.5 kg | unloaded 180 deg/s": {
+     "N": 2.01,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 2.123
+    },
+    "two stages | payload 0.5 kg | unloaded 221.8 deg/s": {
+     "N": 1.69,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 2.525
+    },
+    "two stages | payload 0.5 kg | unloaded 331.8 deg/s": {
+     "N": 1.14,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 4.218
+    },
+    "two stages | payload 1 kg | unloaded 180 deg/s": {
+     "N": 2.01,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 2.832
+    },
+    "two stages | payload 1 kg | unloaded 221.8 deg/s": {
+     "N": 1.71,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 3.329
+    },
+    "two stages | payload 1 kg | unloaded 331.8 deg/s": {
+     "N": 1.15,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 4.947
+    }
+   },
+   "length_mm": 45.2,
+   "litres": 0.1,
+   "mass_g": 262,
+   "most_it_carries": null,
+   "od_mm": 53,
+   "passes_today": false
+  },
+  "cubemars-ak45-36-kv80": {
+   "cells": {
+    "one stage | payload 0 kg | unloaded 180 deg/s": {
+     "N": 0.68,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 1.233
+    },
+    "one stage | payload 0 kg | unloaded 221.8 deg/s": {
+     "N": 0.56,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 1.719
+    },
+    "one stage | payload 0 kg | unloaded 331.8 deg/s": {
+     "N": 0.45,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": null
+    },
+    "one stage | payload 0.5 kg | unloaded 180 deg/s": {
+     "N": 0.68,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 1.852
+    },
+    "one stage | payload 0.5 kg | unloaded 221.8 deg/s": {
+     "N": 0.57,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 2.207
+    },
+    "one stage | payload 0.5 kg | unloaded 331.8 deg/s": {
+     "N": 0.45,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": null
+    },
+    "one stage | payload 1 kg | unloaded 180 deg/s": {
+     "N": 0.68,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 2.471
+    },
+    "one stage | payload 1 kg | unloaded 221.8 deg/s": {
+     "N": 0.58,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 2.894
+    },
+    "one stage | payload 1 kg | unloaded 331.8 deg/s": {
+     "N": 0.45,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": null
+    },
+    "two stages | payload 0 kg | unloaded 180 deg/s": {
+     "N": 0.68,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 1.298
+    },
+    "two stages | payload 0 kg | unloaded 221.8 deg/s": {
+     "N": 0.56,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 1.81
+    },
+    "two stages | payload 0 kg | unloaded 331.8 deg/s": {
+     "N": 0.45,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": null
+    },
+    "two stages | payload 0.5 kg | unloaded 180 deg/s": {
+     "N": 0.68,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 1.95
+    },
+    "two stages | payload 0.5 kg | unloaded 221.8 deg/s": {
+     "N": 0.57,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 2.323
+    },
+    "two stages | payload 0.5 kg | unloaded 331.8 deg/s": {
+     "N": 0.45,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": null
+    },
+    "two stages | payload 1 kg | unloaded 180 deg/s": {
+     "N": 0.68,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 2.601
+    },
+    "two stages | payload 1 kg | unloaded 221.8 deg/s": {
+     "N": 0.58,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 3.046
+    },
+    "two stages | payload 1 kg | unloaded 331.8 deg/s": {
+     "N": 0.45,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": null
+    }
+   },
+   "length_mm": 54,
+   "litres": 0.128,
+   "mass_g": 340,
+   "most_it_carries": null,
+   "od_mm": 55,
+   "passes_today": false
+  },
+  "cubemars-ak45-36-v3-kv80": {
+   "cells": {
+    "one stage | payload 0 kg | unloaded 180 deg/s": {
+     "N": 0.68,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 1.233
+    },
+    "one stage | payload 0 kg | unloaded 221.8 deg/s": {
+     "N": 0.56,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 1.719
+    },
+    "one stage | payload 0 kg | unloaded 331.8 deg/s": {
+     "N": 0.45,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": null
+    },
+    "one stage | payload 0.5 kg | unloaded 180 deg/s": {
+     "N": 0.68,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 1.852
+    },
+    "one stage | payload 0.5 kg | unloaded 221.8 deg/s": {
+     "N": 0.57,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 2.207
+    },
+    "one stage | payload 0.5 kg | unloaded 331.8 deg/s": {
+     "N": 0.45,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": null
+    },
+    "one stage | payload 1 kg | unloaded 180 deg/s": {
+     "N": 0.68,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 2.471
+    },
+    "one stage | payload 1 kg | unloaded 221.8 deg/s": {
+     "N": 0.58,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 2.894
+    },
+    "one stage | payload 1 kg | unloaded 331.8 deg/s": {
+     "N": 0.45,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": null
+    },
+    "two stages | payload 0 kg | unloaded 180 deg/s": {
+     "N": 0.68,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 1.298
+    },
+    "two stages | payload 0 kg | unloaded 221.8 deg/s": {
+     "N": 0.56,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 1.81
+    },
+    "two stages | payload 0 kg | unloaded 331.8 deg/s": {
+     "N": 0.45,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": null
+    },
+    "two stages | payload 0.5 kg | unloaded 180 deg/s": {
+     "N": 0.68,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 1.95
+    },
+    "two stages | payload 0.5 kg | unloaded 221.8 deg/s": {
+     "N": 0.57,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 2.323
+    },
+    "two stages | payload 0.5 kg | unloaded 331.8 deg/s": {
+     "N": 0.45,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": null
+    },
+    "two stages | payload 1 kg | unloaded 180 deg/s": {
+     "N": 0.68,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 2.601
+    },
+    "two stages | payload 1 kg | unloaded 221.8 deg/s": {
+     "N": 0.58,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 3.046
+    },
+    "two stages | payload 1 kg | unloaded 331.8 deg/s": {
+     "N": 0.45,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": null
+    }
+   },
+   "length_mm": 56.5,
+   "litres": 0.134,
+   "mass_g": 349,
+   "most_it_carries": null,
+   "od_mm": 55,
+   "passes_today": false
+  },
+  "cubemars-ake40-6-kv90": {
+   "cells": {
+    "one stage | payload 0 kg | unloaded 180 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 1.964
+    },
+    "one stage | payload 0 kg | unloaded 221.8 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 2.258
+    },
+    "one stage | payload 0 kg | unloaded 331.8 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 3.326
+    },
+    "one stage | payload 0.5 kg | unloaded 180 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 2.95
+    },
+    "one stage | payload 0.5 kg | unloaded 221.8 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 2.95
+    },
+    "one stage | payload 0.5 kg | unloaded 331.8 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 3.326
+    },
+    "one stage | payload 1 kg | unloaded 180 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 3.936
+    },
+    "one stage | payload 1 kg | unloaded 221.8 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 3.936
+    },
+    "one stage | payload 1 kg | unloaded 331.8 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 3.936
+    },
+    "two stages | payload 0 kg | unloaded 180 deg/s": {
+     "N": 3.83,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 1.031
+    },
+    "two stages | payload 0 kg | unloaded 221.8 deg/s": {
+     "N": 3.64,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 1.247
+    },
+    "two stages | payload 0 kg | unloaded 331.8 deg/s": {
+     "N": 2.51,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 2.664
+    },
+    "two stages | payload 0.5 kg | unloaded 180 deg/s": {
+     "N": 3.83,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 1.549
+    },
+    "two stages | payload 0.5 kg | unloaded 221.8 deg/s": {
+     "N": 3.71,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 1.599
+    },
+    "two stages | payload 0.5 kg | unloaded 331.8 deg/s": {
+     "N": 2.51,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 2.664
+    },
+    "two stages | payload 1 kg | unloaded 180 deg/s": {
+     "N": 3.83,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 2.066
+    },
+    "two stages | payload 1 kg | unloaded 221.8 deg/s": {
+     "N": 3.77,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 2.099
+    },
+    "two stages | payload 1 kg | unloaded 331.8 deg/s": {
+     "N": 2.53,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 3.128
+    }
+   },
+   "length_mm": 24.5,
+   "litres": 0.05,
+   "mass_g": 140,
+   "most_it_carries": null,
+   "od_mm": 51,
+   "passes_today": false
+  },
+  "cubemars-ake50-8-kv110": {
+   "cells": {
+    "one stage | payload 0 kg | unloaded 180 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 1.408
+    },
+    "one stage | payload 0 kg | unloaded 221.8 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 1.619
+    },
+    "one stage | payload 0 kg | unloaded 331.8 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 2.384
+    },
+    "one stage | payload 0.5 kg | unloaded 180 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 2.115
+    },
+    "one stage | payload 0.5 kg | unloaded 221.8 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 2.115
+    },
+    "one stage | payload 0.5 kg | unloaded 331.8 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 2.384
+    },
+    "one stage | payload 1 kg | unloaded 180 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 2.821
+    },
+    "one stage | payload 1 kg | unloaded 221.8 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 2.821
+    },
+    "one stage | payload 1 kg | unloaded 331.8 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 2.821
+    },
+    "two stages | payload 0 kg | unloaded 180 deg/s": {
+     "N": 3.66,
+     "pass": true,
+     "worst_row": "envelope",
+     "worst_u": 0.777
+    },
+    "two stages | payload 0 kg | unloaded 221.8 deg/s": {
+     "N": 3.48,
+     "pass": true,
+     "worst_row": "envelope",
+     "worst_u": 0.94
+    },
+    "two stages | payload 0 kg | unloaded 331.8 deg/s": {
+     "N": 2.41,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 1.999
+    },
+    "two stages | payload 0.5 kg | unloaded 180 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 1.113
+    },
+    "two stages | payload 0.5 kg | unloaded 221.8 deg/s": {
+     "N": 3.56,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 1.2
+    },
+    "two stages | payload 0.5 kg | unloaded 331.8 deg/s": {
+     "N": 2.41,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 1.999
+    },
+    "two stages | payload 1 kg | unloaded 180 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 1.484
+    },
+    "two stages | payload 1 kg | unloaded 221.8 deg/s": {
+     "N": 3.63,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 1.57
+    },
+    "two stages | payload 1 kg | unloaded 331.8 deg/s": {
+     "N": 2.43,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 2.346
+    }
+   },
+   "length_mm": 22.5,
+   "litres": 0.066,
+   "mass_g": 190,
+   "most_it_carries": {
+    "path": "two stages",
+    "payload_kg": 0.0,
+    "unloaded_deg_s": 221.8
+   },
+   "od_mm": 61.2,
+   "passes_today": false
+  },
+  "cubemars-ake60-8-kv80": {
+   "cells": {
+    "one stage | payload 0 kg | unloaded 180 deg/s": {
+     "N": 1.91,
+     "pass": true,
+     "worst_row": "envelope",
+     "worst_u": 0.706
+    },
+    "one stage | payload 0 kg | unloaded 221.8 deg/s": {
+     "N": 1.91,
+     "pass": true,
+     "worst_row": "envelope",
+     "worst_u": 0.812
+    },
+    "one stage | payload 0 kg | unloaded 331.8 deg/s": {
+     "N": 1.8,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 1.269
+    },
+    "one stage | payload 0.5 kg | unloaded 180 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 1.061
+    },
+    "one stage | payload 0.5 kg | unloaded 221.8 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 1.061
+    },
+    "one stage | payload 0.5 kg | unloaded 331.8 deg/s": {
+     "N": 1.8,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 1.269
+    },
+    "one stage | payload 1 kg | unloaded 180 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 1.415
+    },
+    "one stage | payload 1 kg | unloaded 221.8 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 1.415
+    },
+    "one stage | payload 1 kg | unloaded 331.8 deg/s": {
+     "N": 1.82,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 1.485
+    },
+    "two stages | payload 0 kg | unloaded 180 deg/s": {
+     "N": 2.24,
+     "pass": true,
+     "worst_row": "speed",
+     "worst_u": 0.635
+    },
+    "two stages | payload 0 kg | unloaded 221.8 deg/s": {
+     "N": 2.16,
+     "pass": true,
+     "worst_row": "envelope",
+     "worst_u": 0.756
+    },
+    "two stages | payload 0 kg | unloaded 331.8 deg/s": {
+     "N": 1.8,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 1.336
+    },
+    "two stages | payload 0.5 kg | unloaded 180 deg/s": {
+     "N": 2.74,
+     "pass": true,
+     "worst_row": "envelope",
+     "worst_u": 0.779
+    },
+    "two stages | payload 0.5 kg | unloaded 221.8 deg/s": {
+     "N": 2.47,
+     "pass": true,
+     "worst_row": "envelope",
+     "worst_u": 0.864
+    },
+    "two stages | payload 0.5 kg | unloaded 331.8 deg/s": {
+     "N": 1.8,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 1.336
+    },
+    "two stages | payload 1 kg | unloaded 180 deg/s": {
+     "N": 3.14,
+     "pass": true,
+     "worst_row": "envelope",
+     "worst_u": 0.907
+    },
+    "two stages | payload 1 kg | unloaded 221.8 deg/s": {
+     "N": 2.72,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 1.05
+    },
+    "two stages | payload 1 kg | unloaded 331.8 deg/s": {
+     "N": 1.82,
+     "pass": false,
+     "worst_row": "envelope",
+     "worst_u": 1.563
+    }
+   },
+   "length_mm": 25,
+   "litres": 0.093,
+   "mass_g": 260,
+   "most_it_carries": {
+    "path": "two stages",
+    "payload_kg": 1.0,
+    "unloaded_deg_s": 180.0
+   },
+   "od_mm": 69,
+   "passes_today": false
+  },
+  "cubemars-ake80-8-kv30": {
+   "cells": {
+    "one stage | payload 0 kg | unloaded 180 deg/s": {
+     "N": 1.27,
+     "pass": true,
+     "worst_row": "envelope",
+     "worst_u": 0.444
+    },
+    "one stage | payload 0 kg | unloaded 221.8 deg/s": {
+     "N": 1.23,
+     "pass": true,
+     "worst_row": "envelope",
+     "worst_u": 0.527
+    },
+    "one stage | payload 0 kg | unloaded 331.8 deg/s": {
+     "N": 1.22,
+     "pass": true,
+     "worst_row": "envelope",
+     "worst_u": 0.783
+    },
+    "one stage | payload 0.5 kg | unloaded 180 deg/s": {
+     "N": 1.56,
+     "pass": true,
+     "worst_row": "speed",
+     "worst_u": 0.543
+    },
+    "one stage | payload 0.5 kg | unloaded 221.8 deg/s": {
+     "N": 1.41,
+     "pass": true,
+     "worst_row": "speed",
+     "worst_u": 0.604
+    },
+    "one stage | payload 0.5 kg | unloaded 331.8 deg/s": {
+     "N": 1.22,
+     "pass": true,
+     "worst_row": "envelope",
+     "worst_u": 0.783
+    },
+    "one stage | payload 1 kg | unloaded 180 deg/s": {
+     "N": 1.8,
+     "pass": true,
+     "worst_row": "envelope",
+     "worst_u": 0.627
+    },
+    "one stage | payload 1 kg | unloaded 221.8 deg/s": {
+     "N": 1.62,
+     "pass": true,
+     "worst_row": "envelope",
+     "worst_u": 0.697
+    },
+    "one stage | payload 1 kg | unloaded 331.8 deg/s": {
+     "N": 1.33,
+     "pass": true,
+     "worst_row": "speed",
+     "worst_u": 0.853
+    },
+    "two stages | payload 0 kg | unloaded 180 deg/s": {
+     "N": 1.31,
+     "pass": true,
+     "worst_row": "speed",
+     "worst_u": 0.456
+    },
+    "two stages | payload 0 kg | unloaded 221.8 deg/s": {
+     "N": 1.26,
+     "pass": true,
+     "worst_row": "envelope",
+     "worst_u": 0.542
+    },
+    "two stages | payload 0 kg | unloaded 331.8 deg/s": {
+     "N": 1.25,
+     "pass": true,
+     "worst_row": "envelope",
+     "worst_u": 0.804
+    },
+    "two stages | payload 0.5 kg | unloaded 180 deg/s": {
+     "N": 1.6,
+     "pass": true,
+     "worst_row": "envelope",
+     "worst_u": 0.557
+    },
+    "two stages | payload 0.5 kg | unloaded 221.8 deg/s": {
+     "N": 1.44,
+     "pass": true,
+     "worst_row": "envelope",
+     "worst_u": 0.619
+    },
+    "two stages | payload 0.5 kg | unloaded 331.8 deg/s": {
+     "N": 1.25,
+     "pass": true,
+     "worst_row": "envelope",
+     "worst_u": 0.804
+    },
+    "two stages | payload 1 kg | unloaded 180 deg/s": {
+     "N": 1.85,
+     "pass": true,
+     "worst_row": "speed",
+     "worst_u": 0.644
+    },
+    "two stages | payload 1 kg | unloaded 221.8 deg/s": {
+     "N": 1.67,
+     "pass": true,
+     "worst_row": "speed",
+     "worst_u": 0.716
+    },
+    "two stages | payload 1 kg | unloaded 331.8 deg/s": {
+     "N": 1.36,
+     "pass": true,
+     "worst_row": "envelope",
+     "worst_u": 0.875
+    }
+   },
+   "length_mm": 32,
+   "litres": 0.19,
+   "mass_g": 570,
+   "most_it_carries": {
+    "path": "one stage",
+    "payload_kg": 1.0,
+    "unloaded_deg_s": 331.8
+   },
+   "od_mm": 87,
+   "passes_today": true
+  },
+  "cubemars-ri20-kv600": {
+   "cells": {
+    "one stage | payload 0 kg | unloaded 180 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 132.782
+    },
+    "one stage | payload 0 kg | unloaded 221.8 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 132.782
+    },
+    "one stage | payload 0 kg | unloaded 331.8 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 132.782
+    },
+    "one stage | payload 0.5 kg | unloaded 180 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 190.434
+    },
+    "one stage | payload 0.5 kg | unloaded 221.8 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 190.434
+    },
+    "one stage | payload 0.5 kg | unloaded 331.8 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 190.434
+    },
+    "one stage | payload 1 kg | unloaded 180 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 248.092
+    },
+    "one stage | payload 1 kg | unloaded 221.8 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 248.092
+    },
+    "one stage | payload 1 kg | unloaded 331.8 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 248.092
+    },
+    "two stages | payload 0 kg | unloaded 180 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 69.885
+    },
+    "two stages | payload 0 kg | unloaded 221.8 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 69.885
+    },
+    "two stages | payload 0 kg | unloaded 331.8 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 69.885
+    },
+    "two stages | payload 0.5 kg | unloaded 180 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 100.228
+    },
+    "two stages | payload 0.5 kg | unloaded 221.8 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 100.228
+    },
+    "two stages | payload 0.5 kg | unloaded 331.8 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 100.228
+    },
+    "two stages | payload 1 kg | unloaded 180 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 130.575
+    },
+    "two stages | payload 1 kg | unloaded 221.8 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 130.575
+    },
+    "two stages | payload 1 kg | unloaded 331.8 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 130.575
+    }
+   },
+   "length_mm": 14.5,
+   "litres": 0.007,
+   "mass_g": 20,
+   "most_it_carries": null,
+   "od_mm": 25,
+   "passes_today": false
+  },
+  "cubemars-ri30-kv260": {
+   "cells": {
+    "one stage | payload 0 kg | unloaded 180 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 41.977
+    },
+    "one stage | payload 0 kg | unloaded 221.8 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 41.977
+    },
+    "one stage | payload 0 kg | unloaded 331.8 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 41.977
+    },
+    "one stage | payload 0.5 kg | unloaded 180 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 60.203
+    },
+    "one stage | payload 0.5 kg | unloaded 221.8 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 60.203
+    },
+    "one stage | payload 0.5 kg | unloaded 331.8 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 60.203
+    },
+    "one stage | payload 1 kg | unloaded 180 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 78.431
+    },
+    "one stage | payload 1 kg | unloaded 221.8 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 78.431
+    },
+    "one stage | payload 1 kg | unloaded 331.8 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 78.431
+    },
+    "two stages | payload 0 kg | unloaded 180 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 22.081
+    },
+    "two stages | payload 0 kg | unloaded 221.8 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 22.081
+    },
+    "two stages | payload 0 kg | unloaded 331.8 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 22.081
+    },
+    "two stages | payload 0.5 kg | unloaded 180 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 31.668
+    },
+    "two stages | payload 0.5 kg | unloaded 221.8 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 31.668
+    },
+    "two stages | payload 0.5 kg | unloaded 331.8 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 31.668
+    },
+    "two stages | payload 1 kg | unloaded 180 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 41.257
+    },
+    "two stages | payload 1 kg | unloaded 221.8 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 41.257
+    },
+    "two stages | payload 1 kg | unloaded 331.8 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 41.257
+    }
+   },
+   "length_mm": 14,
+   "litres": 0.016,
+   "mass_g": 40,
+   "most_it_carries": null,
+   "od_mm": 38,
+   "passes_today": false
+  },
+  "cubemars-ri50-kv100": {
+   "cells": {
+    "one stage | payload 0 kg | unloaded 180 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 5.515
+    },
+    "one stage | payload 0 kg | unloaded 221.8 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 5.515
+    },
+    "one stage | payload 0 kg | unloaded 331.8 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 5.515
+    },
+    "one stage | payload 0.5 kg | unloaded 180 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 7.909
+    },
+    "one stage | payload 0.5 kg | unloaded 221.8 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 7.909
+    },
+    "one stage | payload 0.5 kg | unloaded 331.8 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 7.909
+    },
+    "one stage | payload 1 kg | unloaded 180 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 10.304
+    },
+    "one stage | payload 1 kg | unloaded 221.8 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 10.304
+    },
+    "one stage | payload 1 kg | unloaded 331.8 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 10.304
+    },
+    "two stages | payload 0 kg | unloaded 180 deg/s": {
+     "N": 3.83,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 2.897
+    },
+    "two stages | payload 0 kg | unloaded 221.8 deg/s": {
+     "N": 3.83,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 2.897
+    },
+    "two stages | payload 0 kg | unloaded 331.8 deg/s": {
+     "N": 3.83,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 2.897
+    },
+    "two stages | payload 0.5 kg | unloaded 180 deg/s": {
+     "N": 3.83,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 4.155
+    },
+    "two stages | payload 0.5 kg | unloaded 221.8 deg/s": {
+     "N": 3.83,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 4.155
+    },
+    "two stages | payload 0.5 kg | unloaded 331.8 deg/s": {
+     "N": 3.83,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 4.155
+    },
+    "two stages | payload 1 kg | unloaded 180 deg/s": {
+     "N": 3.83,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 5.413
+    },
+    "two stages | payload 1 kg | unloaded 221.8 deg/s": {
+     "N": 3.83,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 5.413
+    },
+    "two stages | payload 1 kg | unloaded 331.8 deg/s": {
+     "N": 3.83,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 5.413
+    }
+   },
+   "length_mm": 27,
+   "litres": 0.062,
+   "mass_g": 180.8,
+   "most_it_carries": null,
+   "od_mm": 54,
+   "passes_today": false
+  },
+  "cubemars-ri60-kv120": {
+   "cells": {
+    "one stage | payload 0 kg | unloaded 180 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 5.601
+    },
+    "one stage | payload 0 kg | unloaded 221.8 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 5.601
+    },
+    "one stage | payload 0 kg | unloaded 331.8 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 5.601
+    },
+    "one stage | payload 0.5 kg | unloaded 180 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 8.032
+    },
+    "one stage | payload 0.5 kg | unloaded 221.8 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 8.032
+    },
+    "one stage | payload 0.5 kg | unloaded 331.8 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 8.032
+    },
+    "one stage | payload 1 kg | unloaded 180 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 10.464
+    },
+    "one stage | payload 1 kg | unloaded 221.8 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 10.464
+    },
+    "one stage | payload 1 kg | unloaded 331.8 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 10.464
+    },
+    "two stages | payload 0 kg | unloaded 180 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 2.945
+    },
+    "two stages | payload 0 kg | unloaded 221.8 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 2.945
+    },
+    "two stages | payload 0 kg | unloaded 331.8 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 2.945
+    },
+    "two stages | payload 0.5 kg | unloaded 180 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 4.224
+    },
+    "two stages | payload 0.5 kg | unloaded 221.8 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 4.224
+    },
+    "two stages | payload 0.5 kg | unloaded 331.8 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 4.224
+    },
+    "two stages | payload 1 kg | unloaded 180 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 5.503
+    },
+    "two stages | payload 1 kg | unloaded 221.8 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 5.503
+    },
+    "two stages | payload 1 kg | unloaded 331.8 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 5.503
+    }
+   },
+   "length_mm": 23,
+   "litres": 0.065,
+   "mass_g": 155.9,
+   "most_it_carries": null,
+   "od_mm": 60,
+   "passes_today": false
+  },
+  "cubemars-ri70-kv95": {
+   "cells": {
+    "one stage | payload 0 kg | unloaded 180 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 3.392
+    },
+    "one stage | payload 0 kg | unloaded 221.8 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 3.392
+    },
+    "one stage | payload 0 kg | unloaded 331.8 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 3.392
+    },
+    "one stage | payload 0.5 kg | unloaded 180 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 4.865
+    },
+    "one stage | payload 0.5 kg | unloaded 221.8 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 4.865
+    },
+    "one stage | payload 0.5 kg | unloaded 331.8 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 4.865
+    },
+    "one stage | payload 1 kg | unloaded 180 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 6.338
+    },
+    "one stage | payload 1 kg | unloaded 221.8 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 6.338
+    },
+    "one stage | payload 1 kg | unloaded 331.8 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 6.338
+    },
+    "two stages | payload 0 kg | unloaded 180 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 1.785
+    },
+    "two stages | payload 0 kg | unloaded 221.8 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 1.785
+    },
+    "two stages | payload 0 kg | unloaded 331.8 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 1.785
+    },
+    "two stages | payload 0.5 kg | unloaded 180 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 2.56
+    },
+    "two stages | payload 0.5 kg | unloaded 221.8 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 2.56
+    },
+    "two stages | payload 0.5 kg | unloaded 331.8 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 2.56
+    },
+    "two stages | payload 1 kg | unloaded 180 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 3.335
+    },
+    "two stages | payload 1 kg | unloaded 221.8 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 3.335
+    },
+    "two stages | payload 1 kg | unloaded 331.8 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 3.335
+    }
+   },
+   "length_mm": 24,
+   "litres": 0.109,
+   "mass_g": 270.4,
+   "most_it_carries": null,
+   "od_mm": 76,
+   "passes_today": false
+  },
+  "cubemars-ri75-ph-kv70-connector": {
+   "cells": {
+    "one stage | payload 0 kg | unloaded 180 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 2.66
+    },
+    "one stage | payload 0 kg | unloaded 221.8 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 2.66
+    },
+    "one stage | payload 0 kg | unloaded 331.8 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 2.66
+    },
+    "one stage | payload 0.5 kg | unloaded 180 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 3.814
+    },
+    "one stage | payload 0.5 kg | unloaded 221.8 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 3.814
+    },
+    "one stage | payload 0.5 kg | unloaded 331.8 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 3.814
+    },
+    "one stage | payload 1 kg | unloaded 180 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 4.969
+    },
+    "one stage | payload 1 kg | unloaded 221.8 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 4.969
+    },
+    "one stage | payload 1 kg | unloaded 331.8 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 4.969
+    },
+    "two stages | payload 0 kg | unloaded 180 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 1.399
+    },
+    "two stages | payload 0 kg | unloaded 221.8 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 1.399
+    },
+    "two stages | payload 0 kg | unloaded 331.8 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 1.399
+    },
+    "two stages | payload 0.5 kg | unloaded 180 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 2.006
+    },
+    "two stages | payload 0.5 kg | unloaded 221.8 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 2.006
+    },
+    "two stages | payload 0.5 kg | unloaded 331.8 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 2.006
+    },
+    "two stages | payload 1 kg | unloaded 180 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 2.613
+    },
+    "two stages | payload 1 kg | unloaded 221.8 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 2.613
+    },
+    "two stages | payload 1 kg | unloaded 331.8 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 2.613
+    }
+   },
+   "length_mm": 36.2,
+   "litres": 0.139,
+   "mass_g": 348,
+   "most_it_carries": null,
+   "od_mm": 70,
+   "passes_today": false
+  },
+  "cubemars-ri75-ph-kv70-welded": {
+   "cells": {
+    "one stage | payload 0 kg | unloaded 180 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 2.66
+    },
+    "one stage | payload 0 kg | unloaded 221.8 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 2.66
+    },
+    "one stage | payload 0 kg | unloaded 331.8 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 2.66
+    },
+    "one stage | payload 0.5 kg | unloaded 180 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 3.814
+    },
+    "one stage | payload 0.5 kg | unloaded 221.8 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 3.814
+    },
+    "one stage | payload 0.5 kg | unloaded 331.8 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 3.814
+    },
+    "one stage | payload 1 kg | unloaded 180 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 4.969
+    },
+    "one stage | payload 1 kg | unloaded 221.8 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 4.969
+    },
+    "one stage | payload 1 kg | unloaded 331.8 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 4.969
+    },
+    "two stages | payload 0 kg | unloaded 180 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 1.399
+    },
+    "two stages | payload 0 kg | unloaded 221.8 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 1.399
+    },
+    "two stages | payload 0 kg | unloaded 331.8 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 1.399
+    },
+    "two stages | payload 0.5 kg | unloaded 180 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 2.006
+    },
+    "two stages | payload 0.5 kg | unloaded 221.8 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 2.006
+    },
+    "two stages | payload 0.5 kg | unloaded 331.8 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 2.006
+    },
+    "two stages | payload 1 kg | unloaded 180 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 2.613
+    },
+    "two stages | payload 1 kg | unloaded 221.8 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 2.613
+    },
+    "two stages | payload 1 kg | unloaded 331.8 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 2.613
+    }
+   },
+   "length_mm": 34,
+   "litres": 0.131,
+   "mass_g": 348,
+   "most_it_carries": null,
+   "od_mm": 70,
+   "passes_today": false
+  },
+  "cubemars-ri80-v2-kv75": {
+   "cells": {
+    "one stage | payload 0 kg | unloaded 180 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 2.205
+    },
+    "one stage | payload 0 kg | unloaded 221.8 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 2.205
+    },
+    "one stage | payload 0 kg | unloaded 331.8 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 2.205
+    },
+    "one stage | payload 0.5 kg | unloaded 180 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 3.162
+    },
+    "one stage | payload 0.5 kg | unloaded 221.8 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 3.162
+    },
+    "one stage | payload 0.5 kg | unloaded 331.8 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 3.162
+    },
+    "one stage | payload 1 kg | unloaded 180 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 4.119
+    },
+    "one stage | payload 1 kg | unloaded 221.8 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 4.119
+    },
+    "one stage | payload 1 kg | unloaded 331.8 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 4.119
+    },
+    "two stages | payload 0 kg | unloaded 180 deg/s": {
+     "N": 3.83,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 1.158
+    },
+    "two stages | payload 0 kg | unloaded 221.8 deg/s": {
+     "N": 3.83,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 1.158
+    },
+    "two stages | payload 0 kg | unloaded 331.8 deg/s": {
+     "N": 3.83,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 1.158
+    },
+    "two stages | payload 0.5 kg | unloaded 180 deg/s": {
+     "N": 3.83,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 1.661
+    },
+    "two stages | payload 0.5 kg | unloaded 221.8 deg/s": {
+     "N": 3.83,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 1.661
+    },
+    "two stages | payload 0.5 kg | unloaded 331.8 deg/s": {
+     "N": 3.83,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 1.661
+    },
+    "two stages | payload 1 kg | unloaded 180 deg/s": {
+     "N": 3.83,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 2.165
+    },
+    "two stages | payload 1 kg | unloaded 221.8 deg/s": {
+     "N": 3.83,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 2.165
+    },
+    "two stages | payload 1 kg | unloaded 331.8 deg/s": {
+     "N": 3.83,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 2.165
+    }
+   },
+   "length_mm": 27,
+   "litres": 0.153,
+   "mass_g": 411,
+   "most_it_carries": null,
+   "od_mm": 85,
+   "passes_today": false
+  },
+  "cubemars-ri85-ph-kv85-connector": {
+   "cells": {
+    "one stage | payload 0 kg | unloaded 180 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 1.598
+    },
+    "one stage | payload 0 kg | unloaded 221.8 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 1.598
+    },
+    "one stage | payload 0 kg | unloaded 331.8 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 1.598
+    },
+    "one stage | payload 0.5 kg | unloaded 180 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 2.292
+    },
+    "one stage | payload 0.5 kg | unloaded 221.8 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 2.292
+    },
+    "one stage | payload 0.5 kg | unloaded 331.8 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 2.292
+    },
+    "one stage | payload 1 kg | unloaded 180 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 2.986
+    },
+    "one stage | payload 1 kg | unloaded 221.8 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 2.986
+    },
+    "one stage | payload 1 kg | unloaded 331.8 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 2.986
+    },
+    "two stages | payload 0 kg | unloaded 180 deg/s": {
+     "N": 3.83,
+     "pass": true,
+     "worst_row": "thermal",
+     "worst_u": 0.84
+    },
+    "two stages | payload 0 kg | unloaded 221.8 deg/s": {
+     "N": 3.83,
+     "pass": true,
+     "worst_row": "thermal",
+     "worst_u": 0.84
+    },
+    "two stages | payload 0 kg | unloaded 331.8 deg/s": {
+     "N": 3.83,
+     "pass": true,
+     "worst_row": "thermal",
+     "worst_u": 0.84
+    },
+    "two stages | payload 0.5 kg | unloaded 180 deg/s": {
+     "N": 3.83,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 1.205
+    },
+    "two stages | payload 0.5 kg | unloaded 221.8 deg/s": {
+     "N": 3.83,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 1.205
+    },
+    "two stages | payload 0.5 kg | unloaded 331.8 deg/s": {
+     "N": 3.83,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 1.205
+    },
+    "two stages | payload 1 kg | unloaded 180 deg/s": {
+     "N": 3.83,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 1.569
+    },
+    "two stages | payload 1 kg | unloaded 221.8 deg/s": {
+     "N": 3.83,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 1.569
+    },
+    "two stages | payload 1 kg | unloaded 331.8 deg/s": {
+     "N": 3.83,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 1.569
+    }
+   },
+   "length_mm": 32,
+   "litres": 0.182,
+   "mass_g": 411,
+   "most_it_carries": {
+    "path": "two stages",
+    "payload_kg": 0.0,
+    "unloaded_deg_s": 331.8
+   },
+   "od_mm": 85,
+   "passes_today": false
+  },
+  "cubemars-ri85-ph-kv85-welded": {
+   "cells": {
+    "one stage | payload 0 kg | unloaded 180 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 1.598
+    },
+    "one stage | payload 0 kg | unloaded 221.8 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 1.598
+    },
+    "one stage | payload 0 kg | unloaded 331.8 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 1.598
+    },
+    "one stage | payload 0.5 kg | unloaded 180 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 2.292
+    },
+    "one stage | payload 0.5 kg | unloaded 221.8 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 2.292
+    },
+    "one stage | payload 0.5 kg | unloaded 331.8 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 2.292
+    },
+    "one stage | payload 1 kg | unloaded 180 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 2.986
+    },
+    "one stage | payload 1 kg | unloaded 221.8 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 2.986
+    },
+    "one stage | payload 1 kg | unloaded 331.8 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 2.986
+    },
+    "two stages | payload 0 kg | unloaded 180 deg/s": {
+     "N": 3.83,
+     "pass": true,
+     "worst_row": "thermal",
+     "worst_u": 0.84
+    },
+    "two stages | payload 0 kg | unloaded 221.8 deg/s": {
+     "N": 3.83,
+     "pass": true,
+     "worst_row": "thermal",
+     "worst_u": 0.84
+    },
+    "two stages | payload 0 kg | unloaded 331.8 deg/s": {
+     "N": 3.83,
+     "pass": true,
+     "worst_row": "thermal",
+     "worst_u": 0.84
+    },
+    "two stages | payload 0.5 kg | unloaded 180 deg/s": {
+     "N": 3.83,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 1.205
+    },
+    "two stages | payload 0.5 kg | unloaded 221.8 deg/s": {
+     "N": 3.83,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 1.205
+    },
+    "two stages | payload 0.5 kg | unloaded 331.8 deg/s": {
+     "N": 3.83,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 1.205
+    },
+    "two stages | payload 1 kg | unloaded 180 deg/s": {
+     "N": 3.83,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 1.569
+    },
+    "two stages | payload 1 kg | unloaded 221.8 deg/s": {
+     "N": 3.83,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 1.569
+    },
+    "two stages | payload 1 kg | unloaded 331.8 deg/s": {
+     "N": 3.83,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 1.569
+    }
+   },
+   "length_mm": 31.5,
+   "litres": 0.179,
+   "mass_g": 411,
+   "most_it_carries": {
+    "path": "two stages",
+    "payload_kg": 0.0,
+    "unloaded_deg_s": 331.8
+   },
+   "od_mm": 85,
+   "passes_today": false
+  },
+  "cubemars-ro40-kv140-lite": {
+   "cells": {
+    "one stage | payload 0 kg | unloaded 180 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 15.934
+    },
+    "one stage | payload 0 kg | unloaded 221.8 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 15.934
+    },
+    "one stage | payload 0 kg | unloaded 331.8 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 15.934
+    },
+    "one stage | payload 0.5 kg | unloaded 180 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 22.853
+    },
+    "one stage | payload 0.5 kg | unloaded 221.8 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 22.853
+    },
+    "one stage | payload 0.5 kg | unloaded 331.8 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 22.853
+    },
+    "one stage | payload 1 kg | unloaded 180 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 29.772
+    },
+    "one stage | payload 1 kg | unloaded 221.8 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 29.772
+    },
+    "one stage | payload 1 kg | unloaded 331.8 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 29.772
+    },
+    "two stages | payload 0 kg | unloaded 180 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 8.386
+    },
+    "two stages | payload 0 kg | unloaded 221.8 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 8.386
+    },
+    "two stages | payload 0 kg | unloaded 331.8 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 8.386
+    },
+    "two stages | payload 0.5 kg | unloaded 180 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 12.028
+    },
+    "two stages | payload 0.5 kg | unloaded 221.8 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 12.028
+    },
+    "two stages | payload 0.5 kg | unloaded 331.8 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 12.028
+    },
+    "two stages | payload 1 kg | unloaded 180 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 15.669
+    },
+    "two stages | payload 1 kg | unloaded 221.8 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 15.669
+    },
+    "two stages | payload 1 kg | unloaded 331.8 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 15.669
+    }
+   },
+   "length_mm": 13,
+   "litres": 0.022,
+   "mass_g": 60,
+   "most_it_carries": null,
+   "od_mm": 46.3,
+   "passes_today": false
+  },
+  "cubemars-ro50-kv108-lite": {
+   "cells": {
+    "one stage | payload 0 kg | unloaded 180 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 10.649
+    },
+    "one stage | payload 0 kg | unloaded 221.8 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 10.649
+    },
+    "one stage | payload 0 kg | unloaded 331.8 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 10.649
+    },
+    "one stage | payload 0.5 kg | unloaded 180 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 15.273
+    },
+    "one stage | payload 0.5 kg | unloaded 221.8 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 15.273
+    },
+    "one stage | payload 0.5 kg | unloaded 331.8 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 15.273
+    },
+    "one stage | payload 1 kg | unloaded 180 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 19.897
+    },
+    "one stage | payload 1 kg | unloaded 221.8 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 19.897
+    },
+    "one stage | payload 1 kg | unloaded 331.8 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 19.897
+    },
+    "two stages | payload 0 kg | unloaded 180 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 5.598
+    },
+    "two stages | payload 0 kg | unloaded 221.8 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 5.598
+    },
+    "two stages | payload 0 kg | unloaded 331.8 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 5.598
+    },
+    "two stages | payload 0.5 kg | unloaded 180 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 8.028
+    },
+    "two stages | payload 0.5 kg | unloaded 221.8 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 8.028
+    },
+    "two stages | payload 0.5 kg | unloaded 331.8 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 8.028
+    },
+    "two stages | payload 1 kg | unloaded 180 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 10.459
+    },
+    "two stages | payload 1 kg | unloaded 221.8 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 10.459
+    },
+    "two stages | payload 1 kg | unloaded 331.8 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 10.459
+    }
+   },
+   "length_mm": 14.5,
+   "litres": 0.043,
+   "mass_g": 105,
+   "most_it_carries": null,
+   "od_mm": 61.7,
+   "passes_today": false
+  },
+  "cubemars-ro60-kv115-lite": {
+   "cells": {
+    "one stage | payload 0 kg | unloaded 180 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 3.995
+    },
+    "one stage | payload 0 kg | unloaded 221.8 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 3.995
+    },
+    "one stage | payload 0 kg | unloaded 331.8 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 3.995
+    },
+    "one stage | payload 0.5 kg | unloaded 180 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 5.729
+    },
+    "one stage | payload 0.5 kg | unloaded 221.8 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 5.729
+    },
+    "one stage | payload 0.5 kg | unloaded 331.8 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 5.729
+    },
+    "one stage | payload 1 kg | unloaded 180 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 7.464
+    },
+    "one stage | payload 1 kg | unloaded 221.8 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 7.464
+    },
+    "one stage | payload 1 kg | unloaded 331.8 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 7.464
+    },
+    "two stages | payload 0 kg | unloaded 180 deg/s": {
+     "N": 3.83,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 2.1
+    },
+    "two stages | payload 0 kg | unloaded 221.8 deg/s": {
+     "N": 3.83,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 2.1
+    },
+    "two stages | payload 0 kg | unloaded 331.8 deg/s": {
+     "N": 3.83,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 2.1
+    },
+    "two stages | payload 0.5 kg | unloaded 180 deg/s": {
+     "N": 3.83,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 3.011
+    },
+    "two stages | payload 0.5 kg | unloaded 221.8 deg/s": {
+     "N": 3.83,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 3.011
+    },
+    "two stages | payload 0.5 kg | unloaded 331.8 deg/s": {
+     "N": 3.83,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 3.011
+    },
+    "two stages | payload 1 kg | unloaded 180 deg/s": {
+     "N": 3.83,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 3.923
+    },
+    "two stages | payload 1 kg | unloaded 221.8 deg/s": {
+     "N": 3.83,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 3.923
+    },
+    "two stages | payload 1 kg | unloaded 331.8 deg/s": {
+     "N": 3.83,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 3.923
+    }
+   },
+   "length_mm": 15,
+   "litres": 0.059,
+   "mass_g": 195,
+   "most_it_carries": null,
+   "od_mm": 70.5,
+   "passes_today": false
+  },
+  "cubemars-ro60-kv115-standard": {
+   "cells": {
+    "one stage | payload 0 kg | unloaded 180 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 3.986
+    },
+    "one stage | payload 0 kg | unloaded 221.8 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 3.986
+    },
+    "one stage | payload 0 kg | unloaded 331.8 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 3.986
+    },
+    "one stage | payload 0.5 kg | unloaded 180 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 5.717
+    },
+    "one stage | payload 0.5 kg | unloaded 221.8 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 5.717
+    },
+    "one stage | payload 0.5 kg | unloaded 331.8 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 5.717
+    },
+    "one stage | payload 1 kg | unloaded 180 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 7.448
+    },
+    "one stage | payload 1 kg | unloaded 221.8 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 7.448
+    },
+    "one stage | payload 1 kg | unloaded 331.8 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 7.448
+    },
+    "two stages | payload 0 kg | unloaded 180 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 2.097
+    },
+    "two stages | payload 0 kg | unloaded 221.8 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 2.097
+    },
+    "two stages | payload 0 kg | unloaded 331.8 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 2.097
+    },
+    "two stages | payload 0.5 kg | unloaded 180 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 3.008
+    },
+    "two stages | payload 0.5 kg | unloaded 221.8 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 3.008
+    },
+    "two stages | payload 0.5 kg | unloaded 331.8 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 3.008
+    },
+    "two stages | payload 1 kg | unloaded 180 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 3.919
+    },
+    "two stages | payload 1 kg | unloaded 221.8 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 3.919
+    },
+    "two stages | payload 1 kg | unloaded 331.8 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 3.919
+    }
+   },
+   "length_mm": 23,
+   "litres": 0.098,
+   "mass_g": 248,
+   "most_it_carries": null,
+   "od_mm": 73.8,
+   "passes_today": false
+  },
+  "cubemars-ro80-kv105-lite": {
+   "cells": {
+    "one stage | payload 0 kg | unloaded 180 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 2.461
+    },
+    "one stage | payload 0 kg | unloaded 221.8 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 2.461
+    },
+    "one stage | payload 0 kg | unloaded 331.8 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 2.461
+    },
+    "one stage | payload 0.5 kg | unloaded 180 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 3.53
+    },
+    "one stage | payload 0.5 kg | unloaded 221.8 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 3.53
+    },
+    "one stage | payload 0.5 kg | unloaded 331.8 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 3.53
+    },
+    "one stage | payload 1 kg | unloaded 180 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 4.599
+    },
+    "one stage | payload 1 kg | unloaded 221.8 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 4.599
+    },
+    "one stage | payload 1 kg | unloaded 331.8 deg/s": {
+     "N": 1.91,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 4.599
+    },
+    "two stages | payload 0 kg | unloaded 180 deg/s": {
+     "N": 3.83,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 1.293
+    },
+    "two stages | payload 0 kg | unloaded 221.8 deg/s": {
+     "N": 3.83,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 1.293
+    },
+    "two stages | payload 0 kg | unloaded 331.8 deg/s": {
+     "N": 3.83,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 1.293
+    },
+    "two stages | payload 0.5 kg | unloaded 180 deg/s": {
+     "N": 3.83,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 1.854
+    },
+    "two stages | payload 0.5 kg | unloaded 221.8 deg/s": {
+     "N": 3.83,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 1.854
+    },
+    "two stages | payload 0.5 kg | unloaded 331.8 deg/s": {
+     "N": 3.83,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 1.854
+    },
+    "two stages | payload 1 kg | unloaded 180 deg/s": {
+     "N": 3.83,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 2.416
+    },
+    "two stages | payload 1 kg | unloaded 221.8 deg/s": {
+     "N": 3.83,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 2.416
+    },
+    "two stages | payload 1 kg | unloaded 331.8 deg/s": {
+     "N": 3.83,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 2.416
+    }
+   },
+   "length_mm": 17.7,
+   "litres": 0.109,
+   "mass_g": 265,
+   "most_it_carries": null,
+   "od_mm": 88.6,
+   "passes_today": false
+  },
+  "cubemars-ro80-kv105-standard": {
+   "cells": {
+    "one stage | payload 0 kg | unloaded 180 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 2.451
+    },
+    "one stage | payload 0 kg | unloaded 221.8 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 2.451
+    },
+    "one stage | payload 0 kg | unloaded 331.8 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 2.451
+    },
+    "one stage | payload 0.5 kg | unloaded 180 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 3.516
+    },
+    "one stage | payload 0.5 kg | unloaded 221.8 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 3.516
+    },
+    "one stage | payload 0.5 kg | unloaded 331.8 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 3.516
+    },
+    "one stage | payload 1 kg | unloaded 180 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 4.58
+    },
+    "one stage | payload 1 kg | unloaded 221.8 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 4.58
+    },
+    "one stage | payload 1 kg | unloaded 331.8 deg/s": {
+     "N": 1.92,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 4.58
+    },
+    "two stages | payload 0 kg | unloaded 180 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 1.29
+    },
+    "two stages | payload 0 kg | unloaded 221.8 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 1.29
+    },
+    "two stages | payload 0 kg | unloaded 331.8 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 1.29
+    },
+    "two stages | payload 0.5 kg | unloaded 180 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 1.85
+    },
+    "two stages | payload 0.5 kg | unloaded 221.8 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 1.85
+    },
+    "two stages | payload 0.5 kg | unloaded 331.8 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 1.85
+    },
+    "two stages | payload 1 kg | unloaded 180 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 2.411
+    },
+    "two stages | payload 1 kg | unloaded 221.8 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 2.411
+    },
+    "two stages | payload 1 kg | unloaded 331.8 deg/s": {
+     "N": 3.84,
+     "pass": false,
+     "worst_row": "thermal",
+     "worst_u": 2.411
+    }
+   },
+   "length_mm": 26.4,
+   "litres": 0.178,
+   "mass_g": 352,
+   "most_it_carries": null,
+   "od_mm": 92.6,
+   "passes_today": false
+  }
+ }
+}
