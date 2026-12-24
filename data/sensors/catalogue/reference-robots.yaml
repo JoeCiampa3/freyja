@@ -1,0 +1,333 @@
+schema: sensor-candidates/1
+read_date: '2026-12-22'
+entries:
+- id: robot.agility-cassie
+  kind: reference-robot
+  maker: Agility Robotics
+  part: Cassie
+  measures: ''
+  interface: []
+  max_rate_hz: null
+  mass_g: null
+  dims_mm: null
+  shape: null
+  supply: null
+  figures:
+    imu_part: {value: 'VectorNav-100, 800 Hz', unit: '', conditions: quote is the summary wording, source: 'https://arxiv.org/pdf/1904.09251', quote: 'A VectorNav-100 in the torso, providing angular velocity and linear acceleration at 800 Hz', read: fetch-summary}
+    joint_position_sensing: {value: '14 joint encoders, 2000 Hz', unit: '', conditions: quote is the summary wording, source: 'https://arxiv.org/pdf/1904.09251', quote: '14 joint encoders, with joint angle measurements at 2000 Hz', read: fetch-summary}
+    foot_contact_sensing: {value: 'leg spring deflection measured by encoders, binary', unit: '', conditions: '', source: 'https://arxiv.org/pdf/1904.09251', quote: The spring deflections are measured by encoders and serve as a binary contact sensor., read: fetch-summary}
+    control_rate_hz: {value: null, unit: '', conditions: not found, source: null, quote: null, read: fetch-summary}
+    bus: {value: null, unit: '', conditions: not found, source: null, quote: null, read: fetch-summary}
+  price: {value: null, currency: null, qty: 1, seller: null, source: null, read_date: '2026-12-22', stock: null, read: fetch-summary}
+  buyable_singly: unknown
+  notes: 'Control rate and bus not stated in the pages read (Hartley: filters can run above 2000 Hz, a capability, not the controller rate).'
+- id: robot.agility-digit
+  kind: reference-robot
+  maker: Agility Robotics
+  part: Digit
+  measures: ''
+  interface: []
+  max_rate_hz: null
+  mass_g: null
+  dims_mm: null
+  shape: null
+  supply: null
+  figures:
+    imu_part: {value: '1 IMU, model not stated', unit: '', conditions: '', source: 'https://arxiv.org/pdf/2103.15309', quote: 1 IMU, read: fetch-summary}
+    joint_position_sensing: {value: joint encoders, unit: '', conditions: '', source: 'https://arxiv.org/pdf/2201.10636', quote: 'an IMU, joint encoders, a RealSense RGB-D camera, and the robot''s proprietary contact detector', read: fetch-summary}
+    foot_contact_sensing: {value: 'proprietary contact detector, method not described', unit: '', conditions: '', source: 'https://arxiv.org/pdf/2201.10636', quote: The contact indicator detects foot landing events., read: fetch-summary}
+    control_rate_hz: {value: 2000, unit: Hz, conditions: 'low-level API; main control 1 kHz, policy 250 Hz', source: 'https://arxiv.org/pdf/2103.15309', quote: the low-level API needs to run at a very high frequency (2 kHz), read: fetch-summary}
+    bus: {value: API over UDP and WebSocket (internal bus not stated), unit: '', conditions: quote is the summary wording, source: 'https://arxiv.org/pdf/2103.15309', quote: The low-level API streams data over UDP, read: fetch-summary}
+    velocity_rmse_x_mps: {value: 0.2051, unit: m/s, conditions: 'InEKF-DRS, Case A, walking on a moving surface, offline in MATLAB; InEKF-SRS 0.3320; y 0.1955, z 0.1025', source: 'https://arxiv.org/pdf/2201.10636', quote: v_x | 0.3320 | 0.2051, read: fetch-summary}
+  price: {value: null, currency: null, qty: 1, seller: null, source: null, read_date: '2026-12-22', stock: null, read: fetch-summary}
+  buyable_singly: unknown
+  notes: Velocity errors are on a dynamic (moving) surface; not representative of flat ground.
+- id: robot.boston-dynamics-atlas-hydraulic
+  kind: reference-robot
+  maker: Boston Dynamics
+  part: Atlas (hydraulic)
+  measures: ''
+  interface: []
+  max_rate_hz: null
+  mass_g: null
+  dims_mm: null
+  shape: null
+  supply: null
+  figures:
+    imu_part: {value: 'KVH 1750 (fibre-optic gyro), 333 Hz', unit: '', conditions: '', source: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7805780', quote: Located at the pelvis is a tactical KVH 1750 IMU equipped with a Fiber Optic Gyro (FOG), read: fetch-summary}
+    joint_position_sensing: {value: estimated from hydraulic actuator travel, unit: '', conditions: '', source: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7805780', quote: the position of which are estimated from the measured travel of their hydraulic actuators, read: fetch-summary}
+    foot_contact_sensing: {value: 'foot force/torque sensors, Schmitt trigger on normal force', unit: '', conditions: quote is the summary wording, source: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7805780', quote: a Schmitt trigger thresholds the normal force from foot force/torque sensors, read: fetch-summary}
+    control_rate_hz: {value: null, unit: '', conditions: not found, source: null, quote: null, read: fetch-summary}
+    bus: {value: null, unit: '', conditions: not found, source: null, quote: null, read: fetch-summary}
+    state_rate_hz: {value: 333, unit: Hz, conditions: 'sensor stream rate, not the control rate; summary wording', source: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7805780', quote: Table 1 lists the encoder and torque sensors at 333 Hz, read: fetch-summary}
+  price: {value: null, currency: null, qty: 1, seller: null, source: null, read_date: '2026-12-22', stock: null, read: fetch-summary}
+  buyable_singly: unknown
+  notes: Control rate and bus not found. Electric Atlas was not searched.
+- id: robot.nasa-valkyrie
+  kind: reference-robot
+  maker: NASA JSC
+  part: Valkyrie (R5)
+  measures: ''
+  interface: []
+  max_rate_hz: null
+  mass_g: null
+  dims_mm: null
+  shape: null
+  supply: null
+  figures:
+    imu_part: {value: 'MicroStrain 3DM-GX4-25, 500 Hz', unit: '', conditions: summary wording, source: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7805780', quote: Table 1 lists the 3DM-GX4-25 at 500 Hz, read: fetch-summary}
+    joint_position_sensing: {value: magnetic encoders (hip and knee motors); spring deflection for torque, unit: '', conditions: '', source: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7805780', quote: The hip and knee motors are rotary actuators whose rotation is measured by magnetic encoders, read: fetch-summary}
+    foot_contact_sensing: {value: 'foot/ankle F/T sensors, Schmitt trigger on normal force', unit: '', conditions: summary wording, source: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7805780', quote: a Schmitt trigger thresholds the normal force from foot force/torque sensors, read: fetch-summary}
+    control_rate_hz: {value: null, unit: '', conditions: not found, source: null, quote: null, read: fetch-summary}
+    bus: {value: null, unit: '', conditions: not found, source: null, quote: null, read: fetch-summary}
+    state_rate_hz: {value: 500, unit: Hz, conditions: 'sensor stream rate, summary wording', source: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7805780', quote: Table 1 lists the encoder at 500 Hz and the F/T sensor at 500 Hz, read: fetch-summary}
+  price: {value: null, currency: null, qty: 1, seller: null, source: null, read_date: '2026-12-22', stock: null, read: fetch-summary}
+  buyable_singly: unknown
+  notes: Control rate and bus not found.
+- id: robot.pal-talos
+  kind: reference-robot
+  maker: PAL Robotics
+  part: TALOS
+  measures: ''
+  interface: []
+  max_rate_hz: null
+  mass_g: null
+  dims_mm: null
+  shape: null
+  supply: null
+  figures:
+    imu_part: {value: 'AHRS IMU, part not named, 1 kHz', unit: '', conditions: '', source: 'https://pal-robotics.com/wp-content/uploads/2024/05/Datasheet-TALOS.pdf', quote: 'AHRS - IMU 1 kHz filtered orientation, gryo, acceleration', read: fetch-summary}
+    joint_position_sensing: {value: null, unit: '', conditions: not found, source: null, quote: null, read: fetch-summary}
+    foot_contact_sensing: {value: 6-axis F/T sensor in each ankle, unit: '', conditions: '', source: 'https://pal-robotics.com/wp-content/uploads/2024/05/Datasheet-TALOS.pdf', quote: Force/Torque sensors (x4) 6 axis F/T sensor (in both ankles and wrists), read: fetch-summary}
+    control_rate_hz: {value: 1000, unit: Hz, conditions: stated as "+1 kHz", source: 'https://pal-robotics.com/wp-content/uploads/2024/05/Datasheet-TALOS.pdf', quote: Control Real-time ros_control loop at +1 kHz, read: fetch-summary}
+    bus: {value: EtherCAT, unit: '', conditions: '', source: 'https://pal-robotics.com/wp-content/uploads/2024/05/Datasheet-TALOS.pdf', quote: EtherCAT Possibility to connect external Master to control the robot, read: fetch-summary}
+  price: {value: null, currency: null, qty: 1, seller: null, source: null, read_date: '2026-12-22', stock: null, read: fetch-summary}
+  buyable_singly: unknown
+  notes: Joint position sensing not stated on the datasheet (it states joint torque sensing).
+- id: robot.iit-icub
+  kind: reference-robot
+  maker: Istituto Italiano di Tecnologia
+  part: iCub (spec rev 2.3)
+  measures: ''
+  interface: []
+  max_rate_hz: null
+  mass_g: null
+  dims_mm: null
+  shape: null
+  supply: null
+  figures:
+    imu_part: {value: 'BOSCH BNO055 sets, head mounted, 100 Hz', unit: '', conditions: 'the summary places them in the head, not the torso', source: 'https://www.iit.it/documents/175012/528824/Technical-specs_iCub_robot_Rev_2.3_05082019+%282%29.pdf/56ccea3f-af0d-8ecf-f1f5-a387d2223a45', quote: based on BOSCH BNO055 chip, read: fetch-summary}
+    joint_position_sensing: {value: '12-bit absolute magnetic encoder at joint, 1 kHz, plus motor incremental encoder (large joints)', unit: '', conditions: '', source: 'https://www.iit.it/documents/175012/528824/Technical-specs_iCub_robot_Rev_2.3_05082019+%282%29.pdf/56ccea3f-af0d-8ecf-f1f5-a387d2223a45', quote: Absolute magnetic encoder (12bit resolution @1kHz) at the joint, read: fetch-summary}
+    foot_contact_sensing: {value: '6-axis F/T sensors near the ankles, 100 Hz', unit: '', conditions: '', source: 'https://www.iit.it/documents/175012/528824/Technical-specs_iCub_robot_Rev_2.3_05082019+%282%29.pdf/56ccea3f-af0d-8ecf-f1f5-a387d2223a45', quote: 2 additional sensors mounted closer to the ankle for higher precision ZMP estimation (100Hz), read: fetch-summary}
+    control_rate_hz: {value: null, unit: '', conditions: not found, source: null, quote: null, read: fetch-summary}
+    bus: {value: null, unit: '', conditions: not found, source: null, quote: null, read: fetch-summary}
+  price: {value: null, currency: null, qty: 1, seller: null, source: null, read_date: '2026-12-22', stock: null, read: fetch-summary}
+  buyable_singly: unknown
+  notes: 'Control rate and internal bus not found. ergoCub: one search, no page read.'
+- id: robot.unitree-h1
+  kind: reference-robot
+  maker: Unitree
+  part: H1
+  measures: ''
+  interface: []
+  max_rate_hz: null
+  mass_g: null
+  dims_mm: null
+  shape: null
+  supply: null
+  figures:
+    imu_part: {value: null, unit: '', conditions: not found, source: null, quote: null, read: fetch-summary}
+    joint_position_sensing: {value: null, unit: '', conditions: not found, source: null, quote: null, read: fetch-summary}
+    foot_contact_sensing: {value: null, unit: '', conditions: not found, source: null, quote: null, read: fetch-summary}
+    control_rate_hz: {value: null, unit: '', conditions: not found, source: null, quote: null, read: fetch-summary}
+    bus: {value: null, unit: '', conditions: not found, source: null, quote: null, read: fetch-summary}
+  price: {value: null, currency: null, qty: 1, seller: null, source: null, read_date: '2026-12-22', stock: null, read: fetch-summary}
+  buyable_singly: unknown
+  notes: 'https://unitree.com/h1 fetched: it names no IMU, joint encoder, foot sensor, control rate or bus.'
+- id: robot.unitree-g1
+  kind: reference-robot
+  maker: Unitree
+  part: G1
+  measures: ''
+  interface: []
+  max_rate_hz: null
+  mass_g: null
+  dims_mm: null
+  shape: null
+  supply: null
+  figures:
+    imu_part: {value: 'IMU present, part not stated', unit: '', conditions: '', source: 'https://www.docs.mybotshop.de/downloads/G1_User_Manual.pdf', quote: Inertial Measurement Unit Publisher, read: fetch-summary}
+    joint_position_sensing: {value: dual encoders per motor, unit: '', conditions: '', source: 'https://www.docs.mybotshop.de/downloads/G1_User_Manual.pdf', quote: 'the motor is equipped with dual encoders, enabling precise position and velocity feedback.', read: fetch-summary}
+    foot_contact_sensing: {value: null, unit: '', conditions: not found, source: null, quote: null, read: fetch-summary}
+    control_rate_hz: {value: null, unit: '', conditions: not found, source: null, quote: null, read: fetch-summary}
+    bus: {value: null, unit: '', conditions: not found, source: null, quote: null, read: fetch-summary}
+  price: {value: null, currency: null, qty: 1, seller: null, source: null, read_date: '2026-12-22', stock: null, read: fetch-summary}
+  buyable_singly: unknown
+  notes: 'Brochure (https://www.jecafair.jp/online2025/wp-content/uploads/2025/04/G1-Brochure-EN-2025.4.2.pdf) spec row: "Joint Encoder" "Dual Encoder"; no foot sensor, control rate or bus stated there or in the reseller manual. DDS is the SDK middleware, not the joint bus.'
+- id: robot.mit-humanoid
+  kind: reference-robot
+  maker: MIT
+  part: MIT Humanoid (Chignoli et al. 2021 design)
+  measures: ''
+  interface: []
+  max_rate_hz: null
+  mass_g: null
+  dims_mm: null
+  shape: null
+  supply: null
+  figures:
+    imu_part: {value: null, unit: '', conditions: not found, source: null, quote: null, read: fetch-summary}
+    joint_position_sensing: {value: null, unit: '', conditions: not found, source: null, quote: null, read: fetch-summary}
+    foot_contact_sensing: {value: 'four wireless contact sensors, heel and toe of each foot', unit: '', conditions: on the robot feet (re-read to confirm), source: 'https://arxiv.org/pdf/2104.09025v1', quote: Four wireless contact sensors are attached on heel and toe of each foot to detect time of contact., read: fetch-summary}
+    control_rate_hz: {value: 500, unit: Hz, conditions: MPC at 10 Hz, source: 'https://arxiv.org/pdf/2104.09025v1', quote: our real-time control frequency of 500 Hz, read: fetch-summary}
+    bus: {value: null, unit: '', conditions: not found, source: null, quote: null, read: fetch-summary}
+  price: {value: null, currency: null, qty: 1, seller: null, source: null, read_date: '2026-12-22', stock: null, read: fetch-summary}
+  buyable_singly: unknown
+  notes: 'IMU, joint encoders and bus not stated in the paper read.'
+- id: robot.berkeley-humanoid
+  kind: reference-robot
+  maker: UC Berkeley
+  part: Berkeley Humanoid
+  measures: ''
+  interface: []
+  max_rate_hz: null
+  mass_g: null
+  dims_mm: null
+  shape: null
+  supply: null
+  figures:
+    imu_part: {value: 'low-cost cellphone-level IMU, part not named', unit: '', conditions: '', source: 'https://hybrid-robotics.berkeley.edu/publications/ICRA2025_Berkeley_Humanoid.pdf', quote: a cheap cellphone-level IMU sensor are installed, read: fetch-summary}
+    joint_position_sensing: {value: null, unit: '', conditions: not found, source: null, quote: null, read: fetch-summary}
+    foot_contact_sensing: {value: none; contact forces estimated by generalized momentum observer, unit: '', conditions: summary wording, source: 'https://hybrid-robotics.berkeley.edu/publications/ICRA2025_Berkeley_Humanoid.pdf', quote: The robot has no foot contact force sensors., read: fetch-summary}
+    control_rate_hz: {value: 1000, unit: Hz, conditions: 'policy 50 Hz, PD 25 kHz; summary wording', source: 'https://hybrid-robotics.berkeley.edu/publications/ICRA2025_Berkeley_Humanoid.pdf', quote: the state estimator at 1 kHz, read: fetch-summary}
+    bus: {value: 'EtherCAT, master at 1 to 4 kHz', unit: '', conditions: summary wording, source: 'https://hybrid-robotics.berkeley.edu/publications/ICRA2025_Berkeley_Humanoid.pdf', quote: The onboard PC runs the EtherCAT master at 1 to 4 kHz, read: fetch-summary}
+  price: {value: null, currency: null, qty: 1, seller: null, source: null, read_date: '2026-12-22', stock: null, read: fetch-summary}
+  buyable_singly: unknown
+  notes: Joint encoders not stated in the text read.
+- id: robot.berkeley-humanoid-lite
+  kind: reference-robot
+  maker: UC Berkeley
+  part: Berkeley Humanoid Lite
+  measures: ''
+  interface: []
+  max_rate_hz: null
+  mass_g: null
+  dims_mm: null
+  shape: null
+  supply: null
+  figures:
+    imu_part: {value: 'BNO085, via Arduino USB', unit: '', conditions: '', source: 'https://arxiv.org/html/2504.17249v1', quote: BNO085 IMU, read: fetch-summary}
+    joint_position_sensing: {value: AS5600 position encoder per actuator, unit: '', conditions: '', source: 'https://arxiv.org/html/2504.17249v1', quote: AS5600 Position Encoder, read: fetch-summary}
+    foot_contact_sensing: {value: none mentioned; policy uses IMU and joint states only, unit: '', conditions: 'policy input list, summary wording', source: 'https://arxiv.org/html/2504.17249v1', quote: 'base angular velocity, projected gravity, joint positions and velocities', read: fetch-summary}
+    control_rate_hz: {value: 250, unit: Hz, conditions: policy 25 Hz, source: 'https://arxiv.org/html/2504.17249v1', quote: The communication rate to both the actuators and IMU is configured to be 250 Hz., read: fetch-summary}
+    bus: {value: 'CAN 2.0, 1 Mbps, one bus per limb', unit: '', conditions: '', source: 'https://arxiv.org/html/2504.17249v1', quote: Each limb's joint actuators are connected via a 1 Mbps CAN 2.0 bus., read: fetch-summary}
+  price: {value: null, currency: null, qty: 1, seller: null, source: null, read_date: '2026-12-22', stock: null, read: fetch-summary}
+  buyable_singly: unknown
+  notes: ''
+- id: robot.tesla-optimus
+  kind: reference-robot
+  maker: Tesla
+  part: Optimus Gen 2
+  measures: ''
+  interface: []
+  max_rate_hz: null
+  mass_g: null
+  dims_mm: null
+  shape: null
+  supply: null
+  figures:
+    imu_part: {value: null, unit: '', conditions: not found, source: null, quote: null, read: fetch-summary}
+    joint_position_sensing: {value: null, unit: '', conditions: not found, source: null, quote: null, read: fetch-summary}
+    foot_contact_sensing: {value: foot force/torque sensing, unit: '', conditions: news report of Tesla announcement, source: 'https://www.notebookcheck.net/Tesla-outs-faster-Optimus-Gen-2-humanoid-robot-with-new-hands-and-foot-force-sensing.782872.0.html', quote: feet force/torque sensing and articulated toe sections, read: fetch-summary}
+    control_rate_hz: {value: null, unit: '', conditions: not found, source: null, quote: null, read: fetch-summary}
+    bus: {value: null, unit: '', conditions: not found, source: null, quote: null, read: fetch-summary}
+  price: {value: null, currency: null, qty: 1, seller: null, source: null, read_date: '2026-12-22', stock: null, read: fetch-summary}
+  buyable_singly: unknown
+  notes: News source only. IMU, joint sensing, rate and bus not found.
+- id: robot.ucla-artemis
+  kind: reference-robot
+  maker: UCLA RoMeLa
+  part: ARTEMIS
+  measures: ''
+  interface: []
+  max_rate_hz: null
+  mass_g: null
+  dims_mm: null
+  shape: null
+  supply: null
+  figures:
+    imu_part: {value: 'MicroStrain 3DM-CV7, sampled 500 Hz (plus a 6-axis IMU on each foot PCB)', unit: '', conditions: '', source: 'https://artemis.romela.org/static/pdfs/artemis_final.pdf', quote: distinct 1.5/h gyroscope bias instability and 1000 Hz data rate, read: fetch-summary}
+    joint_position_sensing: {value: null, unit: '', conditions: not found, source: null, quote: null, read: fetch-summary}
+    foot_contact_sensing: {value: 'cantilever beams in the foot, deflection read by hall-effect linear encoders (0.4 um)', unit: '', conditions: '', source: 'https://artemis.romela.org/static/pdfs/artemis_final.pdf', quote: hall-effect linear encoders with 0.4 µm resolution to measure the deflection of the cantilever beams, read: fetch-summary}
+    control_rate_hz: {value: 500, unit: Hz, conditions: 'controller 500 Hz, safety process 1000 Hz; summary wording', source: 'https://artemis.romela.org/static/pdfs/artemis_final.pdf', quote: The controller computes control input at 500 Hz, read: fetch-summary}
+    bus: {value: dual RS-485 chains at 1000 Hz, unit: '', conditions: '', source: 'https://artemis.romela.org/static/pdfs/artemis_final.pdf', quote: 'over dual RS-485 chains operating at 1,000 Hz', read: fetch-summary}
+  price: {value: null, currency: null, qty: 1, seller: null, source: null, read_date: '2026-12-22', stock: null, read: fetch-summary}
+  buyable_singly: unknown
+  notes: Joint encoder type not stated.
+- id: lit.bledt-2018-contact-fusion
+  kind: reference-robot
+  maker: Bledt, Wensing, Ingersoll, Kim (MIT)
+  part: Contact model fusion for event-based locomotion, ICRA 2018
+  measures: ''
+  interface: []
+  max_rate_hz: null
+  mass_g: null
+  dims_mm: null
+  shape: null
+  supply: null
+  figures:
+    detection_delay_ms: {value: 5, unit: ms, conditions: early-contact case; no late-contact delay reported, source: 'https://dspace.mit.edu/bitstream/handle/1721.1/120350/Main.pdf', quote: A small 4 − 5ms delay during the initial unexpected contact, read: fetch-summary}
+    accuracy_pct: {value: 99.3, unit: '%', conditions: 'MIT Cheetah 3, no foot force sensor', source: 'https://dspace.mit.edu/bitstream/handle/1721.1/120350/Main.pdf', quote: correctly identify contact 99.3% of the time in this test, read: fetch-summary}
+  price: {value: null, currency: null, qty: 1, seller: null, source: null, read_date: '2026-12-22', stock: null, read: fetch-summary}
+  buyable_singly: unknown
+  notes: Quadruped.
+- id: lit.multi-momentum-observer-2024
+  kind: reference-robot
+  maker: arXiv 2412.03462
+  part: Multi-momentum observer contact estimation for bipedal robots
+  measures: ''
+  interface: []
+  max_rate_hz: null
+  mass_g: null
+  dims_mm: null
+  shape: null
+  supply: null
+  figures:
+    accuracy_pct: {value: 77.12, unit: '%', conditions: 'hardware, 150 kg exoskeleton; planned contact sequence alone 70.15%', source: 'https://arxiv.org/html/2412.03462v2', quote: The corresponding mode accuracy for this system is 77.12%, read: fetch-summary}
+    accuracy_sim_pct: {value: 98.44, unit: '%', conditions: 'simulation, 5-link walker, 70 dB SNR', source: 'https://arxiv.org/html/2412.03462v2', quote: The associated mode accuracy for this system is 98.44%, read: fetch-summary}
+  price: {value: null, currency: null, qty: 1, seller: null, source: null, read_date: '2026-12-22', stock: null, read: fetch-summary}
+  buyable_singly: unknown
+  notes: No delay or force error reported.
+- id: lit.hartley-2020-invariant-ekf
+  kind: reference-robot
+  maker: Hartley et al.
+  part: Contact-aided invariant EKF (arXiv 1904.09251)
+  measures: ''
+  interface: []
+  max_rate_hz: null
+  mass_g: null
+  dims_mm: null
+  shape: null
+  supply: null
+  figures:
+    position_drift_pct: {value: 5, unit: '% of distance', conditions: 'upper bound, about 15 m motion-capture run, Cassie', source: 'https://arxiv.org/pdf/1904.09251', quote: the final position error accounts for less than 5% of the distance traveled, read: fetch-summary}
+  price: {value: null, currency: null, qty: 1, seller: null, source: null, read_date: '2026-12-22', stock: null, read: fetch-summary}
+  buyable_singly: unknown
+  notes: No numeric velocity error.
+- id: lit.camurri-2020-pronto
+  kind: reference-robot
+  maker: Camurri et al.
+  part: Pronto, Frontiers in Robotics and AI 2020
+  measures: ''
+  interface: []
+  max_rate_hz: null
+  mass_g: null
+  dims_mm: null
+  shape: null
+  supply: null
+  figures:
+    position_drift_pct: {value: 1.67, unit: '% of distance', conditions: 'Atlas, indoor', source: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7805780', quote: ~1.67 % traveled distance in preliminary indoor tests, read: fetch-summary}
+    position_drift_anymal_pct: {value: 3.4, unit: '% of distance', conditions: 'ANYmal, RPE 34 cm over 10 m', source: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7805780', quote: which corresponds to 3.4 % error, read: fetch-summary}
+  price: {value: null, currency: null, qty: 1, seller: null, source: null, read_date: '2026-12-22', stock: null, read: fetch-summary}
+  buyable_singly: unknown
+  notes: Humanoid figure uses foot F/T contact detection, not proprioception only.

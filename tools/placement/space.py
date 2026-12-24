@@ -14,7 +14,7 @@ import numpy as np
 from scipy import ndimage
 from scipy.spatial import cKDTree
 
-from envelope import field, occupancy, registry
+from envelope import field, occupancy, oracle, registry
 
 WALL_DEG = 0.5            # the wall's rows are interpolated to this angle for the distance to it (about 1.3 mm at a radius of 150 mm)
 NEAR_MM = 25.0
@@ -89,14 +89,23 @@ def _trilinear(grid, o, h, P) -> tuple:
     return v, G
 
 
+def _placed(p: dict) -> tuple:
+    """(oracle shape, its pose) of a piece with `at` and `axis` in the segment's frame."""
+    from . import bodies as bd
+    R = bd.rotation_to(p["axis"]) if "axis" in p else np.eye(3)
+    return {k: p[k] for k in ("type", "half", "radius", "diameter", "length", "rpy_deg") if k in p}, (*p["at"], *bd.euler_deg(R))
+
+
 class Space:
     """One segment's fields. `spine` is its reserved registry or None, `cage` a Cage or None, `planes_y` the shoulder plane's half width or None."""
 
     def __init__(self, seg: field.Segment, shell: float, spine: registry.Registry | None = None, cage: Cage | None = None, rib_depth: float = 0.0,
-                 plane_y: float | None = None, no_hardware=("breast", "rib_cover")):
+                 plane_y: float | None = None, no_hardware=("breast", "rib_cover"), regions: dict | None = None, bone_points=None):
         self.seg, self.shell, self.spine, self.cage, self.rib_depth, self.plane_y = seg, float(shell), spine, cage, float(rib_depth), plane_y
         self.o, self.h = np.asarray(seg.o, float), float(seg.h)
         self.no_hardware = no_hardware
+        self.regions, self.bone = regions or {}, bone_points
+        self._hold = {}
         C = [seg.centres(i) for i in range(3)]
         self.axes = C
         near = seg.sd > -15.0
@@ -120,7 +129,8 @@ class Space:
         if cage is not None:
             inside, reg = cage.at(self.P)
             d = self._wall_distance(cKDTree(cage.points()))
-            self.wall = self._grid(np.where(inside, d, -d), -FAR)           # positive inside the cage
+            self.wall = np.minimum(np.asarray(seg.sd, np.float32), -15.0)     # positive inside the cage; well outside the skin, at least this far from the wall
+            self.wall.ravel()[self.idx] = np.where(inside, d, -d)
             self.inside = np.zeros(self.shape, bool)
             self.inside.ravel()[self.idx] = inside
             self.region_letter = np.full(self.shape, " ")
@@ -146,7 +156,7 @@ class Space:
         if region in self._hard:
             return self._hard[region]
         seg = self.seg
-        if region == "hull":
+        if self.base(region) == "hull":
             out = np.full(self.shape, FAR, np.float32)                       # a part that straddles the segment's end answers to no plane
         else:
             zc = self.axes[2]
@@ -160,11 +170,91 @@ class Space:
             reg[:, :, :k[0] + 1] = reg[:, :, k[0] + 1][:, :, None]
             reg[:, :, k[-1]:] = reg[:, :, k[-1] - 1][:, :, None]
             out = np.minimum(out, self._signed(reg | (seg.sd < 0) & ndimage.binary_dilation(reg, iterations=4)))
-            if self.cage is not None and region != "inside-cage":
+            for nx, ny, nz, d in (self.regions.get(region) or {}).get("planes") or []:       # a neighbour's sweep: the part stays on its own side
+                X, Y, Z = np.meshgrid(*self.axes, indexing="ij", sparse=True)
+                out = np.minimum(out, d - (nx * X + ny * Y + nz * Z))
+            if self.cage is not None and self.base(region) != "inside-cage":
                 bad = np.isin(self.region_letter, [k_ for k_, v in self.cage.codes.items() if v in self.no_hardware]) & ~self.inside & (seg.sd > 0)
                 out = np.minimum(out, self._signed(~bad))
         self._hard[region] = np.asarray(out, np.float32)
         return self._hard[region]
+
+    # ---- the regions a segment's rules add (body plans brief 3): {base, avoid: [pieces], planes: [[nx, ny, nz, d]], hold: [holders], reach_mm}
+
+    def base(self, region: str) -> str:
+        """The plain region (any, inside-cage, outside-cage, hull) a named one is made from."""
+        return (self.regions.get(region) or {}).get("base", region)
+
+    def wall_mm(self, region: str, clearance: float) -> float:
+        """What a part keeps from the ribs: its own clearance, or the region's `wall_mm` (0: its mount is built into the ribs)."""
+        return float((self.regions.get(region) or {}).get("wall_mm", clearance))
+
+    def pieces(self, region: str) -> list:
+        """[(name, clearance, piece, pose)] of the structure a region's parts go round."""
+        return [(p.get("name", "bone"), float(p.get("clearance_mm", 5.0)), *_placed(p)) for p in (self.regions.get(region) or {}).get("avoid") or []]
+
+    def _on_grid(self, f, fill=FAR) -> np.ndarray:
+        return self._grid(f(self.P), fill)
+
+    def holders(self, region: str) -> list:
+        """[(name, distance function of points)] of what can carry a part in a region: exact, the segment's own frame."""
+        out = []
+        for h in (self.regions.get(region) or {}).get("hold") or []:
+            if h == "ribs":
+                tree, inside = self._wall_tree(), self.base(region) == "inside-cage"
+                out.append((h, lambda Q, t=tree, i=inside: self._to_wall(Q, t, i)))
+            elif h == "pelvis bones":
+                out.append((h, lambda Q: self._bone_tree().query(Q)[0]))
+            elif h == "lower rim":
+                out.append((h, lambda Q: Q[:, 2] - (self.seg.z_top - self.seg.length)))
+            elif h == "upper rim":
+                out.append((h, lambda Q: self.seg.z_top - Q[:, 2]))
+            elif isinstance(h, dict) and "spine" in h:
+                f = [occupancy.shape_sdf(c.primitive, pose) for n, c, pose in self.spine_items if n in h["spine"]]
+                out.append(("spine", lambda Q, f=f: np.min([g(Q) for g in f], axis=0)))
+            else:
+                piece, pose = _placed(h)
+                out.append((h.get("name", "bone"), occupancy.shape_sdf(piece, pose)))
+        return out
+
+    def _wall_tree(self):
+        if not hasattr(self, "_wt"):
+            self._wt = cKDTree(self.cage.points())
+        return self._wt
+
+    def _bone_tree(self):
+        if not hasattr(self, "_bt"):
+            self._bt = cKDTree(self.bone)
+        return self._bt
+
+    def _to_wall(self, Q, tree, inside_cage):
+        """The distance to the ribs' near face: their inner one from inside the cage, their outer one from outside."""
+        d = tree.query(Q)[0]
+        s = np.where(self.cage.at(Q)[0], d, -d)
+        return s - self.rib_depth if inside_cage else -s
+
+    def hold(self, region: str):
+        """The grid of the distance to the nearest holder, or None where the region names none."""
+        if region not in self._hold:
+            hs = self.holders(region)
+            v = None
+            if hs:
+                own = [self.wall - self.rib_depth if self.base(region) == "inside-cage" else -self.wall] if any(n == "ribs" for n, _ in hs) else []
+                rest = [self._on_grid(f) for n, f in hs if n != "ribs"]
+                v = np.ascontiguousarray(np.minimum.reduce(own + rest), np.float32)
+            self._hold[region] = v
+        return self._hold[region]
+
+    def hold_at(self, region: str, P) -> tuple:
+        return _trilinear(self.hold(region), self.o, self.h, P)
+
+    def air(self, region: str):
+        """The room a tool needs, as a margin: only the region's own structure (the bone) stops it. None where there is none."""
+        key = ("air", region)
+        if key not in self._soft:
+            ps = self.pieces(region)
+            self._soft[key] = np.ascontiguousarray(np.minimum.reduce([self._on_grid(occupancy.shape_sdf(p, pose)) for _, _, p, pose in ps]), np.float32) if ps else None
+        return self._soft[key]
 
     def _signed(self, mask):
         """The signed distance to a mask's boundary, positive inside it (half a cell off on either side, as the distance of cell centres is)."""
@@ -179,10 +269,12 @@ class Space:
             out = self.skin
             if self.spine_sd is not None:
                 out = np.minimum(out, self.spine_sd)
-            if self.cage is not None and region == "inside-cage":
-                out = np.minimum(out, self.wall - self.rib_depth - clearance)
+            if self.cage is not None and self.base(region) == "inside-cage":
+                out = np.minimum(out, self.wall - self.rib_depth - self.wall_mm(region, clearance))
             elif self.cage is not None:
-                out = np.minimum(out, -self.wall - clearance)
+                out = np.minimum(out, -self.wall - self.wall_mm(region, clearance))
+            for _, c, piece, pose in self.pieces(region):
+                out = np.minimum(out, self._on_grid(occupancy.shape_sdf(piece, pose)) - max(c, clearance))
             self._soft[key] = np.ascontiguousarray(out, np.float32)
         return self._soft[key]
 

@@ -1,0 +1,1009 @@
+{
+ "binding": [
+  {
+   "a": "spine-fe-motor + spine-fe-mount",
+   "asks_slack": true,
+   "b": "s1-plate",
+   "margin_mm": -10.92,
+   "rule": "part to part"
+  }
+ ],
+ "converged": true,
+ "estimates": [],
+ "fixed": [
+  {
+   "centre_mm": [
+    -114.41,
+    -46.74,
+    -70.71
+   ],
+   "part": "fall-zones 1",
+   "rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape": {
+    "half": [
+     14.5,
+     29.36,
+     29.36
+    ],
+    "type": "box"
+   }
+  },
+  {
+   "centre_mm": [
+    -114.41,
+    46.74,
+    -70.71
+   ],
+   "part": "fall-zones 2",
+   "rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape": {
+    "half": [
+     14.5,
+     29.36,
+     29.36
+    ],
+    "type": "box"
+   }
+  },
+  {
+   "centre_mm": [
+    -4.96,
+    -143.76,
+    -88.49
+   ],
+   "part": "fall-zones 3",
+   "rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape": {
+    "half": [
+     29.36,
+     14.5,
+     29.36
+    ],
+    "type": "box"
+   }
+  },
+  {
+   "centre_mm": [
+    -4.96,
+    143.76,
+    -88.49
+   ],
+   "part": "fall-zones 4",
+   "rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape": {
+    "half": [
+     29.36,
+     14.5,
+     29.36
+    ],
+    "type": "box"
+   }
+  },
+  {
+   "centre_mm": [
+    -25.7,
+    0.0,
+    -7.0
+   ],
+   "part": "s1-plate",
+   "rpy_deg": [
+    0.0,
+    22.28,
+    0.0
+   ],
+   "shape": {
+    "diameter": 60.0,
+    "length": 12.0,
+    "type": "cylinder"
+   }
+  }
+ ],
+ "generated_by": "fy bodyplan place (tools/placement/runs.py)",
+ "held": [
+  {
+   "gap_mm": 0.07,
+   "holder": "pelvis bones",
+   "part": "hip1-motor + hip1-mount",
+   "reach_mm": 25,
+   "side": "right"
+  },
+  {
+   "gap_mm": 0.14,
+   "holder": "pelvis bones",
+   "part": "hip1-motor + hip1-mount",
+   "reach_mm": 25,
+   "side": "left"
+  },
+  {
+   "gap_mm": 7.19,
+   "holder": "pelvis bones",
+   "part": "hip1-board",
+   "reach_mm": 25,
+   "side": "right"
+  },
+  {
+   "gap_mm": 6.3,
+   "holder": "pelvis bones",
+   "part": "hip1-board",
+   "reach_mm": 25,
+   "side": "left"
+  },
+  {
+   "gap_mm": 3.34,
+   "holder": "pelvis bones",
+   "part": "spine-fe-motor + spine-fe-mount",
+   "reach_mm": 25,
+   "side": null
+  },
+  {
+   "gap_mm": 0.08,
+   "holder": "pelvis bones",
+   "part": "spine-fe-board",
+   "reach_mm": 25,
+   "side": null
+  }
+ ],
+ "id": "pl.23e4a6d22e43",
+ "inputs": {
+  "bones": "37edd5a7f794",
+  "envelope": "1fc6d23c4c8f",
+  "ledger": "pelvis",
+  "regions": {
+   "across the hip line": {
+    "base": "hull"
+   },
+   "near a bone": {
+    "base": "any",
+    "hold": [
+     "pelvis bones"
+    ],
+    "reach_mm": 25
+   }
+  },
+  "shell_mm": 5.0
+ },
+ "margins": [
+  {
+   "a": "spine-fe-motor + spine-fe-mount",
+   "asks_slack": true,
+   "b": "s1-plate",
+   "margin_mm": -10.92,
+   "rule": "part to part"
+  },
+  {
+   "a": "spine-fe-board",
+   "asks_slack": true,
+   "b": "s1-plate",
+   "margin_mm": -10.0,
+   "rule": "part to part"
+  },
+  {
+   "a": "spine-fe-set",
+   "asks_slack": true,
+   "b": "spine-fe-motor + spine-fe-mount (tool room)",
+   "margin_mm": -9.78,
+   "rule": "tool room"
+  },
+  {
+   "a": "hip1-motor + hip1-mount (left)",
+   "asks_slack": true,
+   "b": "fall-zones 4",
+   "margin_mm": -9.7,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip1-motor + hip1-mount (right)",
+   "asks_slack": true,
+   "b": "fall-zones 3",
+   "margin_mm": -9.7,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip1-motor + hip1-mount (left)",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -9.63,
+   "rule": "end planes"
+  },
+  {
+   "a": "hip1-motor + hip1-mount (right)",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -9.63,
+   "rule": "end planes"
+  },
+  {
+   "a": "hip1-motor + hip1-mount (left)",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -9.63,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "hip1-motor + hip1-mount (right)",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -9.63,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "spine-fe-motor + spine-fe-mount",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -9.62,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "spine-fe-motor + spine-fe-mount",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -9.62,
+   "rule": "end planes"
+  },
+  {
+   "a": "spine-fe-set",
+   "asks_slack": true,
+   "b": "s1-plate",
+   "margin_mm": -9.62,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip1-motor + hip1-mount (right)",
+   "asks_slack": true,
+   "b": "spine-fe-motor + spine-fe-mount",
+   "margin_mm": -9.62,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip1-motor + hip1-mount (left)",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -9.62,
+   "rule": "skin"
+  },
+  {
+   "a": "hip1-motor + hip1-mount (left)",
+   "asks_slack": true,
+   "b": "spine-fe-set",
+   "margin_mm": -9.61,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip1-motor + hip1-mount (right)",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -9.58,
+   "rule": "skin"
+  },
+  {
+   "a": "spine-fe-board",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -9.46,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "spine-fe-board",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -9.46,
+   "rule": "end planes"
+  },
+  {
+   "a": "hip1-motor + hip1-mount (right)",
+   "asks_slack": true,
+   "b": "spine-fe-board",
+   "margin_mm": -9.24,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip1-motor + hip1-mount (left)",
+   "asks_slack": true,
+   "b": "hip1-board (left)",
+   "margin_mm": -8.38,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip1-motor + hip1-mount (right)",
+   "asks_slack": true,
+   "b": "hip1-board (right)",
+   "margin_mm": -8.38,
+   "rule": "part to part"
+  },
+  {
+   "a": "spine-fe-motor + spine-fe-mount",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -8.36,
+   "rule": "skin"
+  },
+  {
+   "a": "spine-fe-motor + spine-fe-mount (tool room)",
+   "asks_slack": true,
+   "b": "s1-plate",
+   "margin_mm": -8.25,
+   "rule": "tool room"
+  },
+  {
+   "a": "hip1-board (left)",
+   "asks_slack": true,
+   "b": "spine-fe-set",
+   "margin_mm": -7.72,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip1-board (right)",
+   "asks_slack": true,
+   "b": "spine-fe-board",
+   "margin_mm": -7.37,
+   "rule": "part to part"
+  },
+  {
+   "a": "spine-fe-set",
+   "asks_slack": true,
+   "b": "spine-fe-motor + spine-fe-mount",
+   "margin_mm": -6.3,
+   "rule": "part to part"
+  },
+  {
+   "a": "spine-fe-set",
+   "asks_slack": true,
+   "b": "fall-zones 2",
+   "margin_mm": -5.79,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip1-board (left)",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -5.55,
+   "rule": "end planes"
+  },
+  {
+   "a": "hip1-board (right)",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -5.55,
+   "rule": "end planes"
+  },
+  {
+   "a": "hip1-board (left)",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -5.55,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "hip1-board (right)",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -5.55,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "hip1-board (left)",
+   "asks_slack": true,
+   "b": "fall-zones 2",
+   "margin_mm": -4.75,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip1-board (right)",
+   "asks_slack": true,
+   "b": "fall-zones 1",
+   "margin_mm": -4.75,
+   "rule": "part to part"
+  },
+  {
+   "a": "spine-fe-board",
+   "asks_slack": true,
+   "b": "fall-zones 1",
+   "margin_mm": 1.31,
+   "rule": "part to part"
+  },
+  {
+   "a": "spine-fe-set",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": 2.01,
+   "rule": "skin"
+  },
+  {
+   "a": "hip1-motor + hip1-mount (tool room) (left)",
+   "asks_slack": true,
+   "b": "hip1-board (left)",
+   "margin_mm": 2.37,
+   "rule": "tool room"
+  },
+  {
+   "a": "hip1-motor + hip1-mount (tool room) (right)",
+   "asks_slack": true,
+   "b": "hip1-board (right)",
+   "margin_mm": 2.37,
+   "rule": "tool room"
+  },
+  {
+   "a": "spine-fe-board",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": 5.37,
+   "rule": "skin"
+  },
+  {
+   "a": "spine-fe-set",
+   "asks_slack": true,
+   "b": "fall-zones 1",
+   "margin_mm": 7.26,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip1-board (left)",
+   "asks_slack": true,
+   "b": "fall-zones 4",
+   "margin_mm": 7.84,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip1-board (right)",
+   "asks_slack": true,
+   "b": "fall-zones 3",
+   "margin_mm": 7.84,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip1-board (right)",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": 8.71,
+   "rule": "skin"
+  },
+  {
+   "a": "hip1-board (left)",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": 8.8,
+   "rule": "skin"
+  }
+ ],
+ "not_placed": [
+  {
+   "tenant": "hip1-motor",
+   "what": "its ropes to the hip"
+  },
+  {
+   "tenant": "hip1-board",
+   "what": "its cables"
+  },
+  {
+   "tenant": "spine-fe-set",
+   "what": "its front and back tendons"
+  },
+  {
+   "tenant": "spine-fe-motor",
+   "what": "its cables to the pulley"
+  },
+  {
+   "tenant": "spine-fe-board",
+   "what": "its cables"
+  }
+ ],
+ "outcome": "impossible",
+ "parts": [
+  {
+   "axis": [
+    0.058,
+    -0.9924,
+    0.1085
+   ],
+   "centre_mm": [
+    7.33,
+    -82.23,
+    -49.79
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": true,
+   "part": "hip1-motor + hip1-mount",
+   "region": "near a bone",
+   "rpy_deg": [
+    41.05,
+    81.729,
+    -45.31
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "diameter": 107.5,
+     "length": 43.5,
+     "type": "cylinder"
+    },
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      24.75
+     ],
+     "diameter": 113.5,
+     "length": 6,
+     "type": "cylinder"
+    },
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      45.4
+     ],
+     "diameter": 30,
+     "length": 35.3,
+     "type": "cylinder"
+    },
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      67.55
+     ],
+     "diameter": 42,
+     "length": 9,
+     "type": "cylinder"
+    }
+   ],
+   "tenant": "hip1-motor"
+  },
+  {
+   "axis": [
+    -0.7574,
+    -0.567,
+    -0.3238
+   ],
+   "centre_mm": [
+    -66.4,
+    -92.15,
+    -63.11
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": true,
+   "part": "hip1-board",
+   "region": "near a bone",
+   "rpy_deg": [
+    -130.821,
+    -60.313,
+    163.705
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "half": [
+      32,
+      25.5,
+      8.75
+     ],
+     "type": "box"
+    }
+   ],
+   "tenant": "hip1-board"
+  },
+  {
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "centre_mm": [
+    -53.3,
+    9.88,
+    -70.1
+   ],
+   "clearance_mm": 5,
+   "mirrored": false,
+   "part": "spine-fe-set",
+   "region": "across the hip line",
+   "rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape_names": {
+    "spine-fe-set": "faces forward"
+   },
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "diameter": 94.8,
+     "length": 30,
+     "rpy_deg": [
+      -90,
+      -90,
+      0
+     ],
+     "type": "cylinder"
+    },
+    {
+     "at_mm": [
+      0.0,
+      -24.0,
+      0.0
+     ],
+     "diameter": 62,
+     "length": 17,
+     "rpy_deg": [
+      -90,
+      -90,
+      0
+     ],
+     "type": "cylinder"
+    },
+    {
+     "at_mm": [
+      0.0,
+      48.5,
+      0.0
+     ],
+     "diameter": 62,
+     "length": 17,
+     "rpy_deg": [
+      -90,
+      -90,
+      0
+     ],
+     "type": "cylinder"
+    },
+    {
+     "at_mm": [
+      0.0,
+      12.0,
+      0.0
+     ],
+     "diameter": 25,
+     "length": 110,
+     "rpy_deg": [
+      -90,
+      -90,
+      0
+     ],
+     "type": "cylinder"
+    },
+    {
+     "at_mm": [
+      11.0,
+      27.5,
+      0.0
+     ],
+     "half": [
+      12,
+      87.31,
+      11
+     ],
+     "rpy_deg": [
+      90,
+      0,
+      90
+     ],
+     "type": "box"
+    },
+    {
+     "at_mm": [
+      33.0,
+      27.5,
+      0.0
+     ],
+     "half": [
+      12,
+      81.58,
+      11
+     ],
+     "rpy_deg": [
+      90,
+      0,
+      90
+     ],
+     "type": "box"
+    },
+    {
+     "at_mm": [
+      55.0,
+      27.5,
+      0.0
+     ],
+     "half": [
+      12,
+      68.69,
+      11
+     ],
+     "rpy_deg": [
+      90,
+      0,
+      90
+     ],
+     "type": "box"
+    },
+    {
+     "at_mm": [
+      77.0,
+      27.5,
+      0.0
+     ],
+     "half": [
+      12,
+      42.6,
+      11
+     ],
+     "rpy_deg": [
+      90,
+      0,
+      90
+     ],
+     "type": "box"
+    }
+   ],
+   "tenant": "spine-fe-set"
+  },
+  {
+   "axis": [
+    0.09,
+    0.9953,
+    -0.0369
+   ],
+   "centre_mm": [
+    32.48,
+    -36.88,
+    -49.64
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": false,
+   "part": "spine-fe-motor + spine-fe-mount",
+   "region": "near a bone",
+   "rpy_deg": [
+    92.144,
+    -9.502,
+    174.477
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "diameter": 107.5,
+     "length": 43.5,
+     "type": "cylinder"
+    },
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      24.75
+     ],
+     "diameter": 113.5,
+     "length": 6,
+     "type": "cylinder"
+    },
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      39.75
+     ],
+     "diameter": 44,
+     "length": 24,
+     "type": "cylinder"
+    },
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      56.25
+     ],
+     "diameter": 42,
+     "length": 9,
+     "type": "cylinder"
+    }
+   ],
+   "tenant": "spine-fe-motor"
+  },
+  {
+   "axis": [
+    0.0061,
+    -0.6078,
+    0.7941
+   ],
+   "centre_mm": [
+    -66.05,
+    -47.45,
+    -18.0
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": false,
+   "part": "spine-fe-board",
+   "region": "near a bone",
+   "rpy_deg": [
+    -3.144,
+    37.317,
+    -94.598
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "half": [
+      32,
+      25.5,
+      8.75
+     ],
+     "type": "box"
+    }
+   ],
+   "tenant": "spine-fe-board"
+  }
+ ],
+ "proofs": [
+  "spine-fe-set: nowhere on its line does it clear the skin, the spine, the cage and the fixed rooms; the best is -5.8 mm"
+ ],
+ "room_alone": [
+  {
+   "best_mm": 6.18,
+   "part": "hip1-motor + hip1-mount"
+  },
+  {
+   "best_mm": 30.12,
+   "part": "hip1-board"
+  },
+  {
+   "best_mm": -5.78,
+   "part": "spine-fe-set"
+  },
+  {
+   "best_mm": -7.84,
+   "part": "spine-fe-motor + spine-fe-mount"
+  },
+  {
+   "best_mm": 30.1,
+   "part": "spine-fe-board"
+  }
+ ],
+ "sampled_slack_mm": -9.62,
+ "schema": "placement-run/1",
+ "seeds": [
+  -11.22,
+  -10.92
+ ],
+ "segment": "seg.pelvis",
+ "settings": {
+  "coarse_mm": 12.0,
+  "elite": 4,
+  "fine_mm": 4.0,
+  "lps": 60,
+  "more": 60,
+  "push": 60,
+  "refine": 4,
+  "rethrow": 12,
+  "starts": 16,
+  "throws": 24,
+  "tries": 48
+ },
+ "slack_mm": -10.92,
+ "solver": "3",
+ "spread": {
+  "segment": {
+   "left_l": 1.962,
+   "need_l": 1.038,
+   "ok": true
+  }
+ },
+ "starts_used": 8,
+ "tenants": [
+  {
+   "count": 1,
+   "id": "torque-box",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "fall-zones",
+   "role": "reserve"
+  },
+  {
+   "count": 1,
+   "id": "shell-skin",
+   "role": "wall"
+  },
+  {
+   "count": 1,
+   "id": "harness",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "comms-imu",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "sensors",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "s1-plate",
+   "role": "fixed"
+  },
+  {
+   "count": 2,
+   "id": "hip1-motor",
+   "role": "near"
+  },
+  {
+   "count": 2,
+   "id": "hip1-mount",
+   "role": "attached"
+  },
+  {
+   "count": 2,
+   "id": "hip1-board",
+   "role": "float"
+  },
+  {
+   "count": 1,
+   "id": "hip-balls",
+   "role": "fixed"
+  },
+  {
+   "count": 1,
+   "id": "spine-fe-set",
+   "role": "posed"
+  },
+  {
+   "count": 1,
+   "id": "spine-fe-motor",
+   "role": "near"
+  },
+  {
+   "count": 1,
+   "id": "spine-fe-mount",
+   "role": "attached"
+  },
+  {
+   "count": 1,
+   "id": "spine-fe-board",
+   "role": "float"
+  }
+ ],
+ "variant": {
+  "without": "hip-balls"
+ }
+}

@@ -5,7 +5,8 @@ subject: jnt.shoulder
 summary: How the shoulder's actuators divide between the thorax and the upper arm.
 splits:
   - id: sp.shoulder.pitch-roll-thorax
-    status: proposed
+    status: retired
+    retired_because: "Joe, 2026-12-23 (memo 148 decision 5): bare parts with no mounts, bones or driver boards; the mounted plans of brief 3 take their place"
     summary: Pitch and roll driven from the thorax (pitch unit at the joint, roll by Bowden), yaw in the upper arm.
     source: adr-0025 (accepted)
     hosts:
@@ -17,7 +18,8 @@ splits:
         - {id: pitch-unit, name: "Pitch unit at the joint, AK80-9 class (the half outside the thorax)", primitive: {type: cylinder, diameter: 98, length: 38.5}, count: 1, inside_fraction: 0.5, mass_kg: 0.49, confidence: known, source: "catalog/actuators/cubemars-ak80-9-v3-kv100.md (class); memo 110 adds the other half of the thorax's straddling unit"}
         - {id: yaw-unit, name: "Yaw unit, RI30 (48 V) on a GP 32 HP 51:1 with a brake", primitive: {type: cylinder, diameter: 38, length: 94}, mass_kg: 0.373, confidence: known, source: "adr-0025 D4(c) (yaw in the proximal upper arm); memo 86 (94.0 mm, 373 g with the Kendrion brake; RI30 38 mm across)"}
   - id: sp.shoulder.chest-bowden
-    status: proposed
+    status: retired
+    retired_because: "Joe, 2026-12-23 (memo 148 decision 5): bare parts with no mounts, bones or driver boards; the mounted plans of brief 3 take their place"
     summary: Pitch (AK10-9) and roll (AKE90-8) both in the chest, each by Bowden to the joint; yaw with a brake in the upper arm.
     source: memo 86 (shoulder rerun at the sourced basis; both placed with reservations on, pitch fit margin 0.917 mm)
     hosts:
@@ -28,7 +30,8 @@ splits:
       seg.upper_arm:
         - {id: yaw-unit, name: "Yaw unit, RI30 (48 V) on a GP 32 HP 51:1 with a brake", primitive: {type: cylinder, diameter: 38, length: 94}, mass_kg: 0.373, confidence: known, source: "memo 86 (94.0 mm, 373 g with the Kendrion brake; RI30 38 mm across)"}
   - id: sp.shoulder.chest-bowden-yaw-chest
-    status: proposed
+    status: retired
+    retired_because: "Joe, 2026-12-23 (memo 148 decision 5): bare parts with no mounts, bones or driver boards; the mounted plans of brief 3 take their place"
     summary: All three shoulder units in the chest by Bowden (pitch AK10-9, roll AKE90-8, yaw AK80-9); the upper arm carries conduits only.
     source: "memo 86 for pitch and roll; memo 75 Y3 for yaw (fits the chest, but its two extra conduits do not fit the clavicle corridor with the spine reservation on)"
     hosts:
@@ -38,3 +41,20 @@ splits:
         - {id: yaw-unit, name: "Yaw unit, AK80-9, Bowden to the arm", primitive: {type: cylinder, diameter: 98, length: 38.5}, count: 2, mass_kg: 0.49, confidence: known, source: catalog/actuators/cubemars-ak80-9-v3-kv100.md; memo 75 Y3}
         - {id: fall-sweep, name: Swept volume of module and clavicle member over the fall strokes, volume_l: 0.6, mass_kg: 0.4, confidence: estimate, source: torso tenant list, zone: shoulder}
       seg.upper_arm: []
+  # Memo 148 (body plans brief 3): parts that are held. Sizes from memo 143, estimates unless marked known.
+  - id: sp.shoulder.chest-mounted
+    status: proposed
+    summary: "Pitch (AK10-9) and roll (AK60-39, driver built in) in the chest by Bowden, each with its plate and drum; yaw with a brake in the upper arm."
+    source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe): pitch.ak10v3-bowden, roll.ak60-39-bowden (passes at 0.93), yaw.ri30-gp32 (4 % over on speed)"
+    hosts:
+      seg.thorax:
+        - {id: pitch-motor, name: "Pitch unit, AK10-9 V3", primitive: {type: cylinder, diameter: 98, length: 61.7}, count: 2, mass_kg: 0.94, confidence: known, source: "catalog/actuators/cubemars-ak10-9-v3-kv60.md"}
+        - {id: pitch-mount, name: "Pitch unit: mounting plate and 35 mm drum", volume_l: 0.0663, count: 2, mass_kg: 0.12, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe)"}
+        - {id: roll-motor, name: "Roll unit, AK60-39", primitive: {type: cylinder, diameter: 79, length: 67}, count: 2, mass_kg: 0.75, confidence: known, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe); maker's figures"}
+        - {id: roll-mount, name: "Roll unit: mounting plate and 43 mm drum", volume_l: 0.0573, count: 2, mass_kg: 0.11, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe)"}
+        - {id: conduits, name: "Eight Bowden conduits, 5.6 mm, chest to shoulder", volume_l: 0.063, mass_kg: 0.25, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe)"}
+        - {id: fall-sweep, name: "Swept volume of module and clavicle member over the fall strokes", volume_l: 0.6, mass_kg: 0.4, confidence: estimate, source: "torso tenant list", zone: shoulder}
+      seg.upper_arm:
+        - {id: yaw-motor, name: "Yaw unit, RI30 (48 V) on a GP 32 HP 51:1 with a brake", primitive: {type: cylinder, diameter: 38, length: 94}, mass_kg: 0.373, confidence: known, source: "adr-0025 D4(c); memo 86 (94.0 mm, 373 g)"}
+        - {id: yaw-board, name: "Yaw driver board, EPOS4 Module 50/5", primitive: {type: box, half: [26.9, 19.4, 5.55]}, mass_kg: 0.017, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe)"}
+        - {id: yaw-bearing, name: "Shoulder yaw bearing, RB3010", volume_l: 0.024, mass_kg: 0.12, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe): 55 x 10 mm"}

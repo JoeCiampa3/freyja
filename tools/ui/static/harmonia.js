@@ -149,8 +149,9 @@
 
   /* ---------------------------------------------------------------- the plan page's pieces */
   function contents(d, p, seg) {
-    let rows = (d.allowances[seg] || []).slice();
-    rows = rows.concat(d.fitouts[p.fitouts[seg]].tenants);
+    const fo = d.fitouts[p.fitouts[seg]], own = fo.restates || [];
+    let rows = (d.allowances[seg] || []).filter((r) => !own.includes(r.id));
+    rows = rows.concat(fo.tenants);
     for (const s of Object.keys(p.splits).sort()) rows = rows.concat(d.subjects[s].splits[p.splits[s]].hosts[seg] || []);
     return rows;
   }

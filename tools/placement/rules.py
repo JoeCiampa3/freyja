@@ -19,7 +19,9 @@ from . import solve
 
 RULES = "bodyplan/placement.yaml"
 SCHEMA = "placement-rules/1"
-ROLES = ("wall", "spread", "reserve", "fixed", "axis", "near", "attached", "float")
+ROLES = ("wall", "spread", "reserve", "fixed", "posed", "axis", "near", "attached", "float")
+PLACED = ("near", "float", "axis", "posed")      # the roles whose part the search moves or chooses
+RULES_OFF = ("held", "bend", "built-in")          # what a variant may switch off
 VOLUME_TOL = 0.02
 KEYS = ("id", "count", "shape", "clearance_mm", "zone")
 
@@ -41,6 +43,12 @@ class Content:
     tenants: list                               # level 0's tenant rows with their rule and, for an estimate, its proposed shapes
     plans: list = dc_field(default_factory=list)      # body plan ids
     splits: list = dc_field(default_factory=list)     # the split ids that put something here, over the plans that share it
+
+    @property
+    def mounted(self) -> bool:
+        """Its parts are placed by brief 3's rules (held, with mounts, in named regions). The others are memo 136's bare motors: they ask what they
+        asked then, of the same spine column, so their runs stand."""
+        return any("regions" in t["rule"] for t in self.tenants)
 
 
 def rule_for(rules: dict, segment: str, row: dict) -> dict:
@@ -83,7 +91,22 @@ def _vol(p) -> float:
 
 
 def _geom(p: dict) -> dict:
-    return {k: p[k] for k in ("type", "half", "radius", "diameter", "length") if k in p}
+    return {k: p[k] for k in ("type", "half", "radius", "diameter", "length", "rpy_deg") if k in p}
+
+
+def _local(p: dict) -> tuple:
+    """(shape, offset) of a piece given in its part's own frame: `at`, and turned to `axis`."""
+    g = _geom(p)
+    if "axis" in p:
+        g["rpy_deg"] = [round(x, 6) for x in bd.euler_deg(bd.rotation_to(p["axis"]))]
+    return g, np.asarray(p.get("at", (0, 0, 0)), float)
+
+
+def region_specs(rules: dict, segment: str, variant: dict | None = None) -> dict:
+    """The named regions of a segment, with the rules a variant switches off taken out."""
+    off = (variant or {}).get("rule_off")
+    gone = {"held": ("hold", "reach_mm", "grip"), "bend": ("planes",), "built-in": ("wall_mm",)}.get(off, ())
+    return {n: {k: v for k, v in s.items() if k not in gone} for n, s in ((rules.get("regions") or {}).get(segment) or {}).items()}
 
 
 def _unit(v):
@@ -100,16 +123,35 @@ def _pieces(tenant: str, name: str, pieces, clearance: float) -> list:
     return out
 
 
+def _choice(parts, region, names, kit, grip, spec, rule):
+    """One choice of a part in a region. In a region with a `casing_mm` the part stands in line with its bone: the casing round it is the bone there,
+    so it needs no mounting plate and no tool room in front of one."""
+    tool = rule.get("tool_mm")
+    if "casing_mm" in spec:
+        w = float(spec["casing_mm"])
+        s, o = parts[0]
+        shapes = [({**s, "diameter": s["diameter"] + 2 * w, "length": s["length"] + 2 * w}, o)] + parts[1:] + [p for p, g in kit if not g]
+        return solve.Choice(shapes, region, names, air=[] if tool else None, grip=[], reach_mm=spec.get("reach_mm"))
+    shapes = parts + [p for p, _ in kit]
+    air = None
+    if tool:                                                              # in front of the plate, at the motor's own diameter
+        z = max([o[2] + s["length"] / 2 for s, o in grip] or [parts[0][0]["length"] / 2])
+        air = [({"type": "cylinder", "diameter": parts[0][0]["diameter"], "length": float(tool)}, np.array([0.0, 0.0, z + tool / 2]))]
+    return solve.Choice(shapes, region, names, air=air, grip=grip or shapes, reach_mm=spec.get("reach_mm"))
+
+
 def build(content: Content, rules: dict, space, variant: dict | None = None) -> tuple:
-    """(Problem, notes) of a content in its segment's space. `variant`: {"without": tenant id}, {"shape": [tenant id, shape name]} or
+    """(Problem, notes) of a content in its segment's space. `variant`: {"without": tenant id, or several}, {"shape": [tenant id, shape name]} or
     {"scale": [tenant id, volume factor]}; for the levers, which may be combined, {"swap": [tenant id, primitive]} and {"halves": tenant id} (two packs of half the
-    volume, each proposed shape cut across its longest side; {"spine_less_mm": x} is the space's, runs.load_space). notes: {"spread": zone -> litres, "not_placed": [...], "estimates": [...]}."""
+    volume, each proposed shape cut across its longest side; {"spine_less_mm": x}, {"column": "as it was"} and {"rule_off": one of RULES_OFF} are the space's, runs.load_space). notes: {"spread": zone -> litres, "not_placed": [...], "estimates": [...]}."""
     variant = variant or {}
     seg = content.segment
     caged = seg == rules["cage"]["segment"]
+    specs = space.regions if space is not None else region_specs(rules, seg, variant)
     movers, choices, statics = [], [], []
     spread, missing, estimates = {}, [], []
-    rows = [t for t in content.tenants if t["id"] != variant.get("without")]
+    out = variant.get("without") or ()
+    rows = [t for t in content.tenants if t["id"] not in ((out,) if isinstance(out, str) else out)]
     for t in rows:
         r, shape = t["rule"], t["shape"]
         role = r["role"]
@@ -124,7 +166,22 @@ def build(content: Content, rules: dict, space, variant: dict | None = None) -> 
             want = shape.get("volume_l")
             if want and r.get("volume_check", True) and abs(v / (want * t["count"]) - 1) > VOLUME_TOL:
                 raise RulesError(f"{RULES}: {seg} {t['id']}: its pieces hold {v:.4f} l and the tenant {want * t['count']} l")
-            statics += _pieces(t["id"], t["id"], r["pieces"], c)
+            new = _pieces(t["id"], t["id"], r["pieces"], c)
+            for b in new:
+                b.room = role == "reserve"
+            statics += new
+        elif role == "posed":
+            sets = r["options"]
+            for s in sets:
+                v = sum(_vol(p) for p in s["pieces"])
+                if "volume_l" in shape and r.get("volume_check", True) and abs(v / shape["volume_l"] - 1) > VOLUME_TOL:
+                    raise RulesError(f"{RULES}: {seg} {t['id']} {s['name']}: its pieces hold {v:.4f} l and the tenant {shape['volume_l']} l")
+            b = bd.Body(t["id"], t["id"], [], t["clearance_mm"] or r.get("clearance_mm", 0.0), free="slide", ignores=frozenset(r.get("ignores") or ()), estimate=t["estimate"],
+                        point=np.asarray(r["point"], float), line=_unit(r.get("line", (0, 1, 0))), slide=tuple(float(x) for x in r.get("slide_mm", (0, 0))))
+            only = variant["shape"][1] if variant.get("shape", [None])[0] == t["id"] else None
+            opts = [solve.Choice([_local(p) for p in s["pieces"]], reg, {t["id"]: s["name"]}) for s in sets if only in (None, s["name"]) for reg in r["regions"]]
+            b.shapes = opts[0].shapes
+            movers.append(b), choices.append(opts)
         elif role in ("near", "float", "axis"):
             mirror, n = bool(r.get("mirror")), t["count"]
             if mirror and n == 1 and "volume_l" in shape:
@@ -137,6 +194,8 @@ def build(content: Content, rules: dict, space, variant: dict | None = None) -> 
             if not options:
                 per = shape["volume_l"] * t["count"] / (n * (2 if mirror else 1))
                 for k, s in enumerate(t.get("shapes") or []):
+                    if abs(s.get("for_l", per) / per - 1) > VOLUME_TOL:
+                        continue                                          # the proposal of another size of this tenant
                     if abs(_vol(s) / per - 1) > VOLUME_TOL:
                         raise RulesError(f"{RULES}: {t['id']} shape {s['name']}: {_vol(s):.4f} l, and the tenant's part is {per:.4f} l")
                     options.append((k, _geom(s), s["name"]))
@@ -156,14 +215,23 @@ def build(content: Content, rules: dict, space, variant: dict | None = None) -> 
                 options = [(k, {q: ([x * f for x in v] if q == "half" else v if q == "type" else v * f) for q, v in s.items()}, nm) for k, s, nm in options]
             tail = [u for u in rows if u["rule"]["role"] == "attached" and u["rule"]["to"] == t["id"]]
             zone = t.get("zone")
-            if r.get("straddles"):
+            if r.get("regions"):
+                regions = list(r["regions"])
+            elif r.get("straddles"):
                 regions = ["hull"]
             elif not caged:
                 regions = ["any"]
             else:
                 regions = ["inside-cage"] if zone == "inside-cage" else ["outside-cage"] if zone else ["inside-cage", "outside-cage"]
             combos = [([(s, np.zeros(3))], {t["id"]: nm} if nm else {}, 0.0) for _, s, nm in options]
-            for u in tail:
+            kit, grip = [], []                                            # pieces rigid with the part, in its own frame; `grip` marks the face that must be held
+            for u in [u for u in tail if "pieces" in u["rule"]]:
+                v = sum(_vol(p) for p in u["rule"]["pieces"])
+                if "volume_l" in u["shape"] and abs(v / u["shape"]["volume_l"] - 1) > VOLUME_TOL:
+                    raise RulesError(f"{RULES}: {seg} {u['id']}: its pieces hold {v:.4f} l and the tenant {u['shape']['volume_l']} l")
+                kit += [(_local(p), bool(p.get("grip"))) for p in u["rule"]["pieces"]]
+            grip = [p for p, g in kit if g]
+            for u in [u for u in tail if "pieces" not in u["rule"]]:
                 ends = u["rule"].get("shapes") or [u["rule"]["shape"]]
                 if variant.get("shape", [None])[0] == u["id"]:
                     ends = [e for e in ends if e["name"] == variant["shape"][1]]
@@ -175,7 +243,7 @@ def build(content: Content, rules: dict, space, variant: dict | None = None) -> 
                         raise RulesError(f"{RULES}: {u['id']}: its shape holds {v:.4f} l and the tenant {u['shape']['volume_l']} l")
                 combos = [(parts + [(_geom(e), np.array([0.0, 0.0, parts[0][0]["length"] / 2 + e["length"] / 2]))], {**nms, **({u["id"]: e["name"]} if "name" in e else {})},
                            rest + e.get("rest_l", 0.0)) for parts, nms, rest in combos for e in ends]
-            opts = [solve.Choice(parts, reg, nms) for parts, nms, _ in combos for reg in regions]
+            opts = [_choice(parts, reg, nms, kit, grip, specs.get(reg) or {}, r) for parts, nms, _ in combos for reg in regions]
             rest = max(c_[2] for c_ in combos)
             if rest:                                                      # what a proposed shape leaves out is room to find, the most any of them leaves
                 spread["segment"] = spread.get("segment", 0.0) + rest
@@ -192,7 +260,7 @@ def build(content: Content, rules: dict, space, variant: dict | None = None) -> 
                     if tilt.get("across"):
                         b.slab_cone = rule
                     else:
-                        b.cone, b.signed = rule, bool(tail)
+                        b.cone, b.signed = rule, bool(tail) and not r.get("either_way")
                 if role == "axis":
                     b.free, b.line, b.slide = "slide", _unit(r["line"]), tuple(float(x) for x in r["slide_mm"])
                     b.R0 = b.R = bd.rotation_to(b.line)
@@ -201,4 +269,4 @@ def build(content: Content, rules: dict, space, variant: dict | None = None) -> 
             continue
     for k in (rules.get("keep_out") or {}).get(seg) or []:
         statics += _pieces(k["name"], k["name"], [k], 0.0)
-    return solve.Problem(space, movers, choices, statics), {"spread": spread, "not_placed": missing, "estimates": estimates}
+    return solve.Problem(space, movers, choices, statics, core=content.mounted), {"spread": spread, "not_placed": missing, "estimates": estimates}

@@ -63,7 +63,7 @@
         "object",
         "null"
       ],
-      "description": "null for a content as chosen; without: a tenant left out; shape: one proposed shape alone; scale: a guessed volume scaled"
+      "description": "null for a content as chosen; without: a tenant left out; shape: one proposed shape alone; scale: a guessed volume scaled; rule_off: a rule of brief 3 left out; column: the upper spine as it was; swap, halves, spine_less_mm: the levers"
     },
     "not_placed": {
       "type": "array"
@@ -131,6 +131,10 @@
     },
     "spread": {
       "type": "object"
+    },
+    "held": {
+      "type": "array",
+      "description": "solver 2: what carries each placed part, and the gap between it and the part's grip"
     }
   }
 }

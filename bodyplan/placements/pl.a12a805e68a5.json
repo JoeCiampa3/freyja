@@ -1,0 +1,785 @@
+{
+ "binding": [
+  {
+   "a": "dcdc",
+   "asks_slack": true,
+   "b": "spine_l5",
+   "margin_mm": -21.32,
+   "rule": "spine"
+  },
+  {
+   "a": "dcdc",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -20.95,
+   "rule": "skin"
+  },
+  {
+   "a": "spine-fe-motor + spine-fe-mount",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -20.94,
+   "rule": "skin"
+  },
+  {
+   "a": "spine-fe-motor + spine-fe-mount",
+   "asks_slack": true,
+   "b": "spine_l4",
+   "margin_mm": -20.72,
+   "rule": "spine"
+  }
+ ],
+ "converged": false,
+ "estimates": [
+  "switchgear"
+ ],
+ "fixed": [],
+ "generated_by": "fy bodyplan place (tools/placement/runs.py)",
+ "held": [
+  {
+   "gap_mm": -18.18,
+   "holder": "upper rim",
+   "part": "switchgear",
+   "reach_mm": 25,
+   "side": null
+  },
+  {
+   "gap_mm": -20.89,
+   "holder": "lower rim",
+   "part": "dcdc",
+   "reach_mm": 25,
+   "side": null
+  },
+  {
+   "gap_mm": 5.63,
+   "holder": "upper rim",
+   "part": "brake-resistor",
+   "reach_mm": 25,
+   "side": null
+  },
+  {
+   "gap_mm": -8.33,
+   "holder": "lower rim",
+   "part": "spine-fe-motor + spine-fe-mount",
+   "reach_mm": 25,
+   "side": null
+  },
+  {
+   "gap_mm": -7.05,
+   "holder": "lower rim",
+   "part": "spine-fe-board",
+   "reach_mm": 25,
+   "side": null
+  }
+ ],
+ "id": "pl.a12a805e68a5",
+ "inputs": {
+  "envelope": "1fc6d23c4c8f",
+  "ledger": "abdomen",
+  "regions": {
+   "on the chest": {
+    "base": "any",
+    "hold": [
+     "upper rim"
+    ],
+    "planes": [
+     [
+      0.6697,
+      0.0,
+      -0.7427,
+      105.12
+     ],
+     [
+      -0.1849,
+      0.0,
+      -0.9828,
+      128.45
+     ],
+     [
+      0.0,
+      -0.3092,
+      -0.951,
+      124.79
+     ],
+     [
+      0.0,
+      0.3092,
+      -0.951,
+      124.79
+     ]
+    ],
+    "reach_mm": 25
+   },
+   "on the pelvis": {
+    "base": "any",
+    "hold": [
+     "lower rim"
+    ],
+    "planes": [
+     [
+      0.6697,
+      0.0,
+      0.7427,
+      17.87
+     ],
+     [
+      -0.1849,
+      0.0,
+      0.9828,
+      4.53
+     ],
+     [
+      -0.0082,
+      -0.3091,
+      0.951,
+      4.23
+     ],
+     [
+      -0.0082,
+      0.3091,
+      0.951,
+      4.23
+     ]
+    ],
+    "reach_mm": 25
+   }
+  },
+  "shell_mm": 5.0,
+  "spine": "572cd53582d7"
+ },
+ "margins": [
+  {
+   "a": "dcdc",
+   "asks_slack": true,
+   "b": "spine_l5",
+   "margin_mm": -21.32,
+   "rule": "spine"
+  },
+  {
+   "a": "dcdc",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -20.95,
+   "rule": "skin"
+  },
+  {
+   "a": "spine-fe-motor + spine-fe-mount",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -20.94,
+   "rule": "skin"
+  },
+  {
+   "a": "dcdc",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -20.89,
+   "rule": "end planes"
+  },
+  {
+   "a": "dcdc",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -20.89,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "spine-fe-motor + spine-fe-mount",
+   "asks_slack": true,
+   "b": "spine_l4",
+   "margin_mm": -20.72,
+   "rule": "spine"
+  },
+  {
+   "a": "spine-fe-motor + spine-fe-mount",
+   "asks_slack": true,
+   "b": "spine_l5",
+   "margin_mm": -19.51,
+   "rule": "spine"
+  },
+  {
+   "a": "switchgear",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -18.18,
+   "rule": "end planes"
+  },
+  {
+   "a": "switchgear",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -18.18,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "spine-fe-board",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -18.1,
+   "rule": "skin"
+  },
+  {
+   "a": "switchgear",
+   "asks_slack": true,
+   "b": "spine-fe-motor + spine-fe-mount (tool room)",
+   "margin_mm": -17.74,
+   "rule": "tool room"
+  },
+  {
+   "a": "switchgear",
+   "asks_slack": true,
+   "b": "spine-fe-motor + spine-fe-mount",
+   "margin_mm": -15.72,
+   "rule": "part to part"
+  },
+  {
+   "a": "dcdc",
+   "asks_slack": true,
+   "b": "spine-fe-motor + spine-fe-mount (tool room)",
+   "margin_mm": -13.16,
+   "rule": "tool room"
+  },
+  {
+   "a": "switchgear",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -12.8,
+   "rule": "skin"
+  },
+  {
+   "a": "brake-resistor",
+   "asks_slack": true,
+   "b": "spine_l3",
+   "margin_mm": -12.28,
+   "rule": "spine"
+  },
+  {
+   "a": "spine-fe-motor + spine-fe-mount",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -11.55,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "spine-fe-motor + spine-fe-mount (tool room)",
+   "asks_slack": true,
+   "b": "spine_l3",
+   "margin_mm": -11.22,
+   "rule": "tool room"
+  },
+  {
+   "a": "brake-resistor",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -10.7,
+   "rule": "skin"
+  },
+  {
+   "a": "spine-fe-motor + spine-fe-mount (tool room)",
+   "asks_slack": true,
+   "b": "spine_l5",
+   "margin_mm": -10.35,
+   "rule": "tool room"
+  },
+  {
+   "a": "spine-fe-motor + spine-fe-mount (tool room)",
+   "asks_slack": true,
+   "b": "spine_l4",
+   "margin_mm": -8.64,
+   "rule": "tool room"
+  },
+  {
+   "a": "spine-fe-motor + spine-fe-mount",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -8.33,
+   "rule": "end planes"
+  },
+  {
+   "a": "spine-fe-board",
+   "asks_slack": true,
+   "b": "spine_l5",
+   "margin_mm": -7.72,
+   "rule": "spine"
+  },
+  {
+   "a": "dcdc",
+   "asks_slack": true,
+   "b": "spine_l4",
+   "margin_mm": -7.64,
+   "rule": "spine"
+  },
+  {
+   "a": "brake-resistor",
+   "asks_slack": true,
+   "b": "spine_l4",
+   "margin_mm": -7.16,
+   "rule": "spine"
+  },
+  {
+   "a": "spine-fe-board",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -7.05,
+   "rule": "end planes"
+  },
+  {
+   "a": "spine-fe-board",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -7.05,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "brake-resistor",
+   "asks_slack": true,
+   "b": "spine-fe-board",
+   "margin_mm": -5.28,
+   "rule": "part to part"
+  },
+  {
+   "a": "brake-resistor",
+   "asks_slack": true,
+   "b": "spine_l2",
+   "margin_mm": -4.84,
+   "rule": "spine"
+  },
+  {
+   "a": "dcdc",
+   "asks_slack": true,
+   "b": "spine-fe-motor + spine-fe-mount",
+   "margin_mm": -3.9,
+   "rule": "part to part"
+  },
+  {
+   "a": "brake-resistor",
+   "asks_slack": true,
+   "b": "spine_l5",
+   "margin_mm": -0.8,
+   "rule": "spine"
+  },
+  {
+   "a": "switchgear",
+   "asks_slack": true,
+   "b": "dcdc",
+   "margin_mm": 1.53,
+   "rule": "part to part"
+  },
+  {
+   "a": "spine-fe-board",
+   "asks_slack": true,
+   "b": "spine_l4",
+   "margin_mm": 2.43,
+   "rule": "spine"
+  },
+  {
+   "a": "spine-fe-motor + spine-fe-mount",
+   "asks_slack": true,
+   "b": "spine_l3",
+   "margin_mm": 2.9,
+   "rule": "spine"
+  },
+  {
+   "a": "dcdc",
+   "asks_slack": true,
+   "b": "brake-resistor",
+   "margin_mm": 3.18,
+   "rule": "part to part"
+  },
+  {
+   "a": "brake-resistor",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": 3.55,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "switchgear",
+   "asks_slack": true,
+   "b": "spine_l3",
+   "margin_mm": 4.71,
+   "rule": "spine"
+  },
+  {
+   "a": "brake-resistor",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": 5.63,
+   "rule": "end planes"
+  },
+  {
+   "a": "switchgear",
+   "asks_slack": true,
+   "b": "spine_l4",
+   "margin_mm": 7.11,
+   "rule": "spine"
+  },
+  {
+   "a": "switchgear",
+   "asks_slack": true,
+   "b": "spine_l2",
+   "margin_mm": 7.71,
+   "rule": "spine"
+  }
+ ],
+ "not_placed": [
+  {
+   "tenant": "switchgear",
+   "what": "its cables"
+  },
+  {
+   "tenant": "dcdc",
+   "what": "its cables"
+  },
+  {
+   "tenant": "brake-resistor",
+   "what": "its cables and what it heats"
+  },
+  {
+   "tenant": "spine-fe-motor",
+   "what": "its cables to the pulley"
+  },
+  {
+   "tenant": "spine-fe-board",
+   "what": "its cables"
+  }
+ ],
+ "outcome": "no fit found",
+ "parts": [
+  {
+   "axis": [
+    0.9899,
+    0.1276,
+    -0.0621
+   ],
+   "centre_mm": [
+    61.19,
+    9.72,
+    -30.29
+   ],
+   "clearance_mm": 0.0,
+   "mirrored": false,
+   "part": "switchgear",
+   "region": "on the chest",
+   "rpy_deg": [
+    -93.564,
+    1.839,
+    -82.771
+   ],
+   "shape_names": {
+    "switchgear": "brick"
+   },
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "half": [
+      62,
+      45,
+      25.6
+     ],
+     "type": "box"
+    }
+   ],
+   "tenant": "switchgear"
+  },
+  {
+   "axis": [
+    0.1158,
+    -0.133,
+    0.9843
+   ],
+   "centre_mm": [
+    38.56,
+    -37.53,
+    -113.4
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": false,
+   "part": "dcdc",
+   "region": "on the pelvis",
+   "rpy_deg": [
+    -8.801,
+    5.098,
+    -109.099
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "half": [
+      95.5,
+      43.05,
+      19.95
+     ],
+     "type": "box"
+    }
+   ],
+   "tenant": "dcdc"
+  },
+  {
+   "axis": [
+    -0.9602,
+    0.2688,
+    0.0755
+   ],
+   "centre_mm": [
+    -9.6,
+    -79.34,
+    -45.23
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": false,
+   "part": "brake-resistor",
+   "region": "on the chest",
+   "rpy_deg": [
+    -70.86,
+    -76.678,
+    55.699
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "half": [
+      33,
+      24,
+      30
+     ],
+     "type": "box"
+    }
+   ],
+   "tenant": "brake-resistor"
+  },
+  {
+   "axis": [
+    -0.04,
+    -0.9848,
+    -0.169
+   ],
+   "centre_mm": [
+    1.15,
+    94.85,
+    -74.9
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": false,
+   "part": "spine-fe-motor + spine-fe-mount",
+   "region": "on the pelvis",
+   "rpy_deg": [
+    99.832,
+    -8.3,
+    -3.761
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "diameter": 107.5,
+     "length": 43.5,
+     "type": "cylinder"
+    },
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      24.75
+     ],
+     "diameter": 113.5,
+     "length": 6,
+     "type": "cylinder"
+    },
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      39.75
+     ],
+     "diameter": 44,
+     "length": 24,
+     "type": "cylinder"
+    },
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      56.25
+     ],
+     "diameter": 42,
+     "length": 9,
+     "type": "cylinder"
+    }
+   ],
+   "tenant": "spine-fe-motor"
+  },
+  {
+   "axis": [
+    0.9395,
+    -0.0395,
+    -0.3402
+   ],
+   "centre_mm": [
+    -67.68,
+    -88.83,
+    -95.45
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": false,
+   "part": "spine-fe-board",
+   "region": "on the pelvis",
+   "rpy_deg": [
+    140.933,
+    -64.014,
+    39.674
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "half": [
+      32,
+      25.5,
+      8.75
+     ],
+     "type": "box"
+    }
+   ],
+   "tenant": "spine-fe-board"
+  }
+ ],
+ "proofs": [],
+ "room_alone": [
+  {
+   "best_mm": -3.94,
+   "part": "switchgear"
+  },
+  {
+   "best_mm": -10.83,
+   "part": "dcdc"
+  },
+  {
+   "best_mm": 6.87,
+   "part": "brake-resistor"
+  },
+  {
+   "best_mm": -16.93,
+   "part": "spine-fe-motor + spine-fe-mount"
+  },
+  {
+   "best_mm": 22.04,
+   "part": "spine-fe-board"
+  }
+ ],
+ "sampled_slack_mm": -20.9,
+ "schema": "placement-run/1",
+ "seeds": [
+  -21.32,
+  -22.63
+ ],
+ "segment": "seg.abdomen",
+ "settings": {
+  "coarse_mm": 12.0,
+  "elite": 8,
+  "fine_mm": 4.0,
+  "lps": 60,
+  "more": 60,
+  "push": 60,
+  "refine": 6,
+  "rethrow": 12,
+  "starts": 32,
+  "throws": 24,
+  "tries": 48
+ },
+ "slack_mm": -21.32,
+ "solver": "3",
+ "spread": {
+  "segment": {
+   "left_l": 1.057,
+   "need_l": 0.468,
+   "ok": true
+  }
+ },
+ "starts_used": 8,
+ "tenants": [
+  {
+   "count": 1,
+   "id": "waist-link",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "lower-ribs",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "shell-skin",
+   "role": "wall"
+  },
+  {
+   "count": 1,
+   "id": "harness",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "sensors",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "switchgear",
+   "role": "float"
+  },
+  {
+   "count": 1,
+   "id": "dcdc",
+   "role": "float"
+  },
+  {
+   "count": 1,
+   "id": "brake-resistor",
+   "role": "float"
+  },
+  {
+   "count": 1,
+   "id": "spine-column-lumbar",
+   "role": "wall"
+  },
+  {
+   "count": 1,
+   "id": "spine-fe-motor",
+   "role": "near"
+  },
+  {
+   "count": 1,
+   "id": "spine-fe-mount",
+   "role": "attached"
+  },
+  {
+   "count": 1,
+   "id": "spine-fe-board",
+   "role": "float"
+  }
+ ],
+ "variant": null
+}
