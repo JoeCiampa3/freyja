@@ -53,6 +53,9 @@ walking_rules:                           # M2 after the push, M3 to M6 while mov
   loaded_min_bw: 0.2
   min_contact_episode_s: 0.10            # a shorter foot contact is a scuff or chatter
   no_flight: true                        # at least one foot loaded at every step: walking, not running
+  contact_gap:                           # a foot off the floor this briefly and this low has not left it; read by scuff and no_flight
+    ignored_under_ms: 2                  # Joe, 2026-12-23 (memo 129j): one step of the 500 Hz controller
+    unless_risen_mm: 0.1                 # chosen by the builder, kept by Joe 2026-12-24 (memo 129m): the 1.4 m/s verdicts are the same from 0.015 mm up
 
 gates:
   harness:                               # M0 -> sim/benchmarks/proto_harness.json

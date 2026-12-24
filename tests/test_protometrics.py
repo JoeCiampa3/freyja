@@ -20,8 +20,9 @@ import protometrics as pm  # noqa: E402
 import protoplants as pp  # noqa: E402
 
 GATES_FILE = REPO / "sim" / "scenarios" / "proto" / "gates.yaml"
-GATES_SHA256 = "489cd157612a604930af2ffb70590c5a3d9721848e54a3f3cad475699e270544"   # brief section 4.1: only Joe changes the file
-# (10f795fef094... as dispatched; 489cd157612a... after Joe asked for stand.quiet.knee_flexion_max_deg, 2026-12-17)
+GATES_SHA256 = "ae0687efb0722c944669a976da9daa76f7990b7034dc0396771973a8d4b0c712"   # brief section 4.1: only Joe changes the file
+# (10f795fef094... as dispatched; 489cd157612a... after Joe asked for stand.quiet.knee_flexion_max_deg, 2026-12-17;
+# ae0687efb072... after Joe's yes to walking_rules.contact_gap, 2026-12-24)
 GATES = yaml.safe_load(GATES_FILE.read_text(encoding="utf-8"))
 
 
@@ -363,7 +364,10 @@ def test_a_foot_is_off_the_floor_only_after_2_ms_or_a_tenth_of_a_millimetre():
     """Memo 129j (Joe's decision of 2026-12-23: "ignore gaps under 2 ms", one step of the 500 Hz controller). Walking at 1.4 m/s
     the simulator lost the pressed toe's contact for exactly one of its own steps (0.25 ms; 0.125 at half the step) in every stride,
     the toe's lowest edge at most 0.025 mm up. The height limit is what a foot leaving at 0.05 m/s has reached in those 2 ms."""
-    assert pm.CONTACT_BLINK_S == 0.002 and pm.CONTACT_BLINK_LIFT_M == 0.0001
+    gap = GATES["walking_rules"]["contact_gap"]       # the gates file says what is tested (audit 6), and the code reads it there
+    assert gap == {"ignored_under_ms": 2, "unless_risen_mm": 0.1}
+    assert pm.CONTACT_BLINK_S == gap["ignored_under_ms"] / 1000.0 == 0.002
+    assert pm.CONTACT_BLINK_LIFT_M == gap["unless_risen_mm"] / 1000.0 == 0.0001
     tr = _fine_walk()
     f = tr["feet"]["left"]
     eps = [e for e in pm.contact_episodes(f["fz"], pm.contact_n(tr)) if not (e[2] or e[3])]

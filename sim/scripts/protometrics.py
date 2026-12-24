@@ -55,8 +55,10 @@ Definitions chosen here where the gates file leaves room (each is in memo 129):
 from __future__ import annotations
 
 import math
+from pathlib import Path
 
 import numpy as np
+import yaml
 
 CONTACT_BW = 0.05        # of body weight. In contact above this: gates.yaml standing_rules.loaded_foot_min_bw's value (memo 129b,
                          # decision 1; 1 N until then, which counted the soft floor's leftover force after a lift as a touch).
@@ -64,11 +66,13 @@ CONTACT_RELEASE_N = 1.0  # N. A foot has let go of the floor once its force fall
 CONTACT_MERGE_S = 0.02   # s. Two contacts of a foot closer together than this, with the force never below CONTACT_RELEASE_N between
                          # them, are one contact: the floor contact's time constant (MuJoCo's default solref, which the model
                          # uses). Memo 129d: the floor force ripples across the contact line for 0.25 to 2.5 ms at lift and landing.
-CONTACT_BLINK_S = 0.002  # s. A foot off the floor for less than this has not left it: one step of the 500 Hz controller (memo 129j, Joe's
+GATES_FILE = Path(__file__).resolve().parents[1] / "scenarios" / "proto" / "gates.yaml"
+_GAP = yaml.safe_load(GATES_FILE.read_text(encoding="utf-8"))["walking_rules"]["contact_gap"]
+CONTACT_BLINK_S = _GAP["ignored_under_ms"] / 1000.0      # s. A foot off the floor for less than this has not left it (memo 129j, Joe's
                          # decision of 2026-12-23). The simulator loses a pressed toe's contact for one of its own steps (0.25 ms).
-CONTACT_BLINK_LIFT_M = 0.0001   # m. ... unless its lowest point rose more than this: what a foot leaving at 0.05 m/s reaches in 2 ms.
-                         # Chosen by the builder, not Joe (memo 129j). The 1.4 m/s verdicts are the same for any limit from 0.015 mm to
-                         # none at all: the highest such gap rose 0.013 mm (memo 129m, 3 seeds).
+CONTACT_BLINK_LIFT_M = _GAP["unless_risen_mm"] / 1000.0  # m. ... unless its lowest point rose more than this: what a foot leaving at
+                         # 0.05 m/s reaches in 2 ms. The builder's choice, kept by Joe (2026-12-24). The 1.4 m/s verdicts are the same
+                         # for any limit from 0.015 mm to none at all: the highest such gap rose 0.013 mm (memo 129m, 3 seeds).
 STANDING_SETTLE_S = 0.5  # s. gates.yaml standing_rules.cop_margin_mm: "after the first 0.5 s".
 PRE_PUSH_S = 1.0         # s. "The position before the push" is the mean over this long before the push begins.
 SIDES = ("right", "left")
