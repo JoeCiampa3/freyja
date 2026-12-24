@@ -1,0 +1,85 @@
+# Authored. The inputs of the shoulder's adduction map that no address holds. Read by analysis/shoulder_adduction_map.py, which writes
+# data/shoulder/adduction_map.json and adduction_map.png. Each entry is {value, unit, source}, as in the characterization inputs
+# (CONVENTIONS section 8); a value whose source does not carry it carries source_needed: true. Every number is dg-014's
+# (experiments/dg-014-shoulder-adduction-map/package: claims.md, data/sources.yaml); [design] marks a choice that goal made.
+#
+# Angles are the model's: shoulder_fe (positive flexion) and shoulder_aa (positive adduction, toward the midline), degrees, right arm; the
+# left is its mirror. ISB directions (Wu et al. 2005): plane of elevation 0 = abduction, +90 = forward flexion; elevation from straight down.
+schema: shoulder-adduction-map-inputs/1
+side: right
+
+joint:
+  horizontal_flexion:
+    value: 137.1
+    unit: deg
+    source: ["Moromizato et al. 2016, J Physiol Anthropol 35:23, doi 10.1186/s40101-016-0112-8, Table 1, row Shoulder horizontal flexion, Female mean and SD"]
+    verbatim: "Shoulder horizontal flexion 133.6 9.4 137.1 9.2 130.7 8.6"
+    columns: "All mean, SD; Female mean, SD; Male mean, SD"
+    population: "women aged 20 to 29"
+  sd: {value: 9.2, unit: deg, source: ["the same row, Female SD"]}
+  n: {value: 36, unit: "1", source: ["Moromizato et al. 2016, the women measured (dg-014 claim C1)"]}
+  zero:
+    value: 90
+    unit: deg
+    source_needed: true
+    source: ["the Japanese standard (JOA/JARM, April 2022 revision) measures horizontal flexion from 90 degrees of abduction"]
+    note: "An assumption: the paper's Methods do not state the starting position; 90 degrees of abduction is the Japanese standard's (JOA/JARM) definition."
+  cautions:
+    - "The row was read twice, both times through a fetch that extracts the page's text, never on the page itself. Joe confirms it on the paper's page."
+    - "Measured at 90 degrees of flexion only. Carrying it as a constant to every other flexion angle is dg-014's choice [design] (claim C8)."
+
+grid:
+  flexion_step: {value: 2.5, unit: deg, source: ["dg-014 reference grid (claims.md, contact_map.py --step-deg 2.5); the flexion range is the model's own shoulder_fe range"]}
+  flexion_check_step: {value: 1.25, unit: deg, source: ["dg-014 check grid (claim C11): the table's rows are chosen against it; it holds every angle of the reference grid"]}
+  adduction_step: {value: 0.5, unit: deg, source: ["dg-014 reference grid (claims.md, contact_map.py --aa-step-deg 0.5)"]}
+  adduction_min: {value: -40, unit: deg, source: ["dg-014 contact_map.py, the scanned range [design]"]}
+  adduction_max: {value: 90, unit: deg, source: ["dg-014 contact_map.py, the scanned range [design]"]}
+  skin_spacing: {value: 2, unit: mm, source: ["dg-014 claim C3: the free line is converged at 2 mm (0.38 degrees on halving it); 4 mm fails (1.35 degrees)"]}
+
+pose:
+  rotation: {value: 0, unit: deg, source: ["dg-014 reference pose [design]; claim C10 has what other rotations change"]}
+  elbow: {value: 0, unit: deg, source: ["dg-014 reference pose [design]; claim C10 has what a bent elbow changes"]}
+  wrist: {value: 0, unit: deg, source: ["dg-014 reference pose [design]"]}
+
+contact:
+  tolerance: {value: 0, unit: mm, source: ["dg-014 claim C4: hard skin on hard skin [design]"]}
+  keepout_bin: {value: 5, unit: mm, source: ["dg-014 claim C4: the station bin of the zero-pose profile the keep-out rule reads [design]"]}
+  give: {value: [10, 20, 30], unit: mm, source: ["dg-014 adduction_map.py GIVE_MM: depths of soft give, reported lines only [design]"]}
+  clearance: {value: 5, unit: mm, source: ["dg-014 claim C7: clearance kept, a reported line only [design]"]}
+  reference_arm: {value: [upper_arm_R, forearm_R], unit: "1", source: ["dg-014 claim C5: the upper arm below the keep-out and the forearm [design]"]}
+  reported_apart: {value: [hand_R], unit: "1", source: ["dg-014 claim C5: the mesh's hand is relaxed with a splayed thumb, not a rigid design shape [design]"]}
+  obstacles: {value: [thorax, abdomen, pelvis, head_neck, thigh_R, thigh_L], unit: "1", source: ["dg-014 contact_map.py OBSTACLES: thigh_L is thigh_R mirrored; the left arm is not an obstacle [design]"]}
+
+table:
+  gate: {value: 2.0, unit: deg, source: ["dg-014 ticket gate G3"]}
+  greedy_fraction: {value: 0.75, unit: "1", source: ["dg-014 claim C11: rows are added until the error is within three quarters of the gate [design]"]}
+  step_threshold: {value: 6.0, unit: deg, source: ["dg-014 adduction_map.py STEP_DEG: a larger change between neighbouring rows is a step (a new body is met), not a slope [design]"]}
+  rounding: {value: 0.1, unit: deg, source: ["dg-014 adduction_map.py: the table as a tool holds it"]}
+
+# The daily tasks with a plane of elevation past 90 that dg-014 found (claim C12). Peak plane and peak elevation are taken together, which the
+# papers do not say. Both papers were read through a text-extracting fetch, as the joint's row was.
+tasks:
+  - name: "touch the other shoulder"
+    id: sheikhzadeh_2008
+    plane: {value: 111, unit: deg, source: ["Sheikhzadeh et al. 2008, J Shoulder Elbow Surg 17(6):936-942, doi 10.1016/j.jse.2008.04.008: the maximum HT plane of elevation was observed during touching the contralateral shoulder, 111 (8)."]}
+    elevation: {value: 54, unit: deg, source: ["Sheikhzadeh et al. 2008, Table II, humerothoracic elevation, same task"]}
+  - name: "touch the other ear"
+    id: sheikhzadeh_2008
+    plane: {value: 102, unit: deg, source: ["Sheikhzadeh et al. 2008, Table II, humerothoracic plane of elevation, touch contralateral ear"]}
+    elevation: {value: 62, unit: deg, source: ["Sheikhzadeh et al. 2008, Table II, humerothoracic elevation, same task"]}
+  - name: "perineal care, other-side arm"
+    id: gates_2016
+    plane: {value: 105, unit: deg, source: ["Gates et al. 2016, Am J Occup Ther 70(1), doi 10.5014/ajot.2016.015487, plane of elevation, perineal care, contralateral limb: 105 | 105 | [96, 115] (mean | median | 95% CI)"]}
+    elevation: {value: 63, unit: deg, source: ["Gates et al. 2016, humeral elevation, same task: 63 | 67 | [48, 77]"]}
+  - name: "deodorant"
+    id: gates_2016
+    plane: {value: 100, unit: deg, source: ["Gates et al. 2016, plane of elevation, deodorant, ipsilateral limb: 100 | 99 | [95, 104]"]}
+    elevation: {value: 55, unit: deg, source: ["Gates et al. 2016, humeral elevation, same task: 55 | 52 | [50, 60]"]}
+
+# Read by address, never typed here.
+by_address:
+  b1_cross_body_plane: {address: "data/shoulder/inputs/axis_search.yaml#/required/B1/plane_max/value", note: "adr-0025's required set B1, its cross-body edge"}
+  b1_elevation_min: {address: "data/shoulder/inputs/axis_search.yaml#/required/B1/elevation_min/value"}
+  b1_elevation_max: {address: "data/shoulder/inputs/axis_search.yaml#/required/B1/elevation_max/value"}
+  gimbal_axis: {address: "data/shoulder/axis_search.json#/basins/1/u1", note: "adr-0025 D2b; its lower end is the singular direction in front of the chest"}
+  gimbal_worst_angle: {address: "data/shoulder/axis_search.json#/basins/1/active/0/angle_deg", note: "adr-0025's own worst angle over the required set"}
