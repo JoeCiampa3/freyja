@@ -149,13 +149,16 @@ def test_the_feet_are_never_placed_on_top_of_or_across_each_other():
     m = ws()
     rng = np.random.default_rng(3)
     c, R, _ = _stance("right")
-    wmin = float(P["step_width_min_m"])
-    assert wmin >= 2 * 0.05 + 0.02                        # two soles 0.1 m wide side by side, with 20 mm between them
+    # two soles 0.1 m wide side by side, with 20 mm between them. Memo 129m: that is while they overlap lengthwise (0.19 m long);
+    # a foot landing further ahead than that may come as near sideways as step_width_min_ahead_m
+    beside, ahead = 2 * 0.05 + 0.02, float(P["step_width_min_ahead_m"])
+    assert float(P["step_width_min_m"]) >= beside and ahead >= 2 * 0.05
     for _ in range(400):
         xi = rng.uniform(-0.8, 0.8, 2)
         for side, sign in (("right", -1.0), ("left", 1.0)):
             t = m.place_step(c, R, side, xi, P)
-            assert sign * t[1] >= wmin - 1e-12, (side, xi, t)
+            assert sign * t[1] >= (ahead if t[0] > 0.19 else beside) - 1e-12, (side, xi, t)
+            assert t[0] > 0.0 or sign * t[1] >= float(P["step_width_min_m"]) - 1e-12, (side, xi, t)
 
 
 def test_the_swing_foot_is_the_one_on_the_capture_points_side_or_else_the_one_further_from_it():
@@ -866,7 +869,9 @@ def test_a_diagonal_full_shove_is_recovered_by_deliberate_steps_each_one_clean_c
 # met by behaviour at M2 session 2 pass 2 (strict xfail of memo 129b, 2.42 deg, removed). M2 session 3 pass 10 split it in two: the
 # roll target is missed again by the catch step's knee fold (below), the centre-of-pressure target is still met
 @pytest.mark.xfail(strict=True, reason="M2 session 3 pass 10: the loaded foot rolls 2.09 deg in this shove, over this test's own "
-                   "2.0 deg target (two thirds of the gate's 3.0 deg, which it meets); the target is kept, not loosened (memo 129d)")
+                   "2.0 deg target (two thirds of the gate's 3.0 deg, which it meets); the target is kept, not loosened (memo 129d); "
+                   "remove when a catch step on push-045-1p00 keeps the loaded foot's roll within 2.0 deg; owner Hephaestus; "
+                   "review by 2027-02-28")
 def test_in_that_shove_the_stance_foot_stays_flat(diagonal_full_shove):
     r, ctrl = diagonal_full_shove
     tr = r["trace"]
@@ -1435,7 +1440,7 @@ def test_after_a_capture_step_a_capture_point_leaving_the_landed_sole_gets_a_sec
     st.update(1.0 + after + 0.002, np.array([0.37, 0.25]), OMEGA, feet, fz, 0.0, margin, com_speed=0.8)
     assert st.state == "unload" and st.swing == "right"
     target = st.predict_target(1.0 + after + 0.002, np.array([0.37, 0.25]), OMEGA, feet, margin)
-    assert target[0] > 0.37 and target[1] <= 0.30 - float(P["step_width_min_m"]) + 1e-9
+    assert target[0] > 0.37 and target[1] <= 0.30 - float(P["step_width_min_ahead_m"]) + 1e-9
     # out past the landed foot's outer side: no step (the right foot cannot cross the left)
     st, feet = _capture_touchdown(m)
     st.update(1.0 + after, np.array([0.25, 0.36]), OMEGA, feet, fz, 0.0, margin, com_speed=0.8)
@@ -1672,6 +1677,30 @@ def test_after_a_long_fore_aft_capture_step_she_stays_in_a_split_stance_and_does
     st, feet = _capture_touchdown(m, at=(0.25, 0.30))
     st.update(1.0 + after - 0.004, np.array([0.24, 0.30]), OMEGA, feet, fz, 0.0, margin, com_speed=0.6)
     assert st.square_pending == "left"
+
+
+def test_a_catch_step_well_ahead_of_her_may_land_as_narrow_as_a_walking_step_and_one_behind_her_may_not():
+    """Memo 129m: at 0.15 m a step ahead of the loaded foot landed 40 mm further to the side than the capture point asked for."""
+    p, m = P, ws()
+    least, full = p["step_width_min_ahead_m"], p["step_width_min_m"]
+    assert least == p["walk_width_min_m"] < full
+    c, R2 = np.zeros(2), np.eye(2)
+    at = lambda x, v: m.place_step(c, R2, "left", np.array([x, -0.10]), p, xi_vel=np.array([v, 0.0]))
+    ahead, back = at(0.30, 0.3), at(-0.25, -0.3)
+    assert ahead[0] > p["step_width_ahead_at_m"] and back[0] < 0.0
+    assert np.isclose(ahead[1], least) and np.isclose(back[1], full)
+    spots = np.array([at(x, 0.0) for x in np.linspace(-0.1, 0.4, 501)])
+    assert np.abs(np.diff(spots[:, 1])).max() < 0.001            # no jump: the spot is asked for again every control step
+
+
+def test_a_catch_step_ahead_of_the_loaded_foot_leaves_her_standing_inside_her_feet_not_on_their_edge():
+    """Memo 129m, the unseen shove that failed the step gate at 7f091f53 (held-2, 0.39 m/s at 327 deg, seed 1): the left foot
+    landed 0.15 m beside the right one with the capture point 25 mm from the edge of the two soles; she drifted over it, lifted
+    the rear foot with 60 % of her weight on it and fell 2.4 s after the shove."""
+    case = next(c for c in proto.gate_cases(GATES, "step", "7f091f53") if c["id"] == "held-2")
+    r = proto.run_case(case, 1, STEP, gates=GATES, options=OPTIONS)
+    assert r["passed"], [f for f in r["findings"] if not f["ok"]]
+    assert next(f for f in r["findings"] if f["metric"] == "steps")["value"] == 1
 
 
 def test_after_a_step_the_stand_point_lies_between_the_feet_as_the_balance_law_sees_them_a_rolling_foot_by_its_ball():
@@ -2050,7 +2079,9 @@ def _run_recorded(case_id, onset=1.5, seed=0, scn=None):
 
 
 @pytest.mark.xfail(strict=True, reason="M2 session 2 passes 5-6: with the pre-swing on, the first step meets these targets but the "
-                   "trailing step from a heel-up foot falls (step --dev 33 of 48 with it on); the pre-swing ships switched off")
+                   "trailing step from a heel-up foot falls (step --dev 33 of 48 with it on); the pre-swing ships switched off; "
+                   "remove when the catch step's pre-swing is switched on and the step gate passes, or delete the test with the "
+                   "pre-swing if it is given up; owner Hephaestus; review by 2027-02-28")
 def test_the_forward_full_shove_rolls_the_swing_foot_over_its_ball_and_toe_and_lifts_it_on_a_bent_knee():
     """INTENT CHANGED in M2 session 3 pass 5 (the direction's targets, set before the run). Pass 3's targets were a 15 deg swing
     knee peak, a touchdown knee of 3 to 15 deg and a stance centre-of-pressure jump of at most 80 mm; pass 4's recordings showed

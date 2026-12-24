@@ -67,6 +67,8 @@ CONTACT_MERGE_S = 0.02   # s. Two contacts of a foot closer together than this, 
 CONTACT_BLINK_S = 0.002  # s. A foot off the floor for less than this has not left it: one step of the 500 Hz controller (memo 129j, Joe's
                          # decision of 2026-12-23). The simulator loses a pressed toe's contact for one of its own steps (0.25 ms).
 CONTACT_BLINK_LIFT_M = 0.0001   # m. ... unless its lowest point rose more than this: what a foot leaving at 0.05 m/s reaches in 2 ms.
+                         # Chosen by the builder, not Joe (memo 129j). The 1.4 m/s verdicts are the same for any limit from 0.015 mm to
+                         # none at all: the highest such gap rose 0.013 mm (memo 129m, 3 seeds).
 STANDING_SETTLE_S = 0.5  # s. gates.yaml standing_rules.cop_margin_mm: "after the first 0.5 s".
 PRE_PUSH_S = 1.0         # s. "The position before the push" is the mean over this long before the push begins.
 SIDES = ("right", "left")

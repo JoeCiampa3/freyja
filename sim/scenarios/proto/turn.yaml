@@ -172,6 +172,8 @@ params:
   step_reach_forward_m: 0.45         # landing spot limits in the stance foot's frame (sole centre to sole centre)
   step_reach_back_m: 0.35
   step_width_min_m: 0.15             # sideways, to the swing foot's own side: soles 0.10 m wide never overlap or cross
+  step_width_min_ahead_m: 0.11       # ... falling evenly to this (walk_width_min_m) for a capture step that lands ahead of the stance foot ...
+  step_width_ahead_at_m: 0.255       # ... by this much: soles that still overlap lengthwise (0.19 m long) keep 20 mm between them (memo 129m)
   step_width_max_m: 0.55             # straight out: at 0.40 the foot lands level with the capture point and a side step buys nothing (memo 129f)
   step_reach_m: 0.45                 # and at most this from the stance sole's centre (the legs' reach), shortened along the foot first
   step_reach_side_m: 0.20            # ... but always this much along the foot: what step_reach_m leaves at 0.40 m of width
