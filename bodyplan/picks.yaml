@@ -1,0 +1,27 @@
+# Working picks (memo 158): the choices we work with for now, so that a search can look only at the body plans that carry them. A pick is
+# not a decision: it changes no fit-out, split, allowance or run, and it retires nothing. To undo one, set its `status` to `open` and run
+# `python tools/fy bodyplan picks`; every plan is still there. Code adds a pick only when Joe has agreed to it, and names where.
+#
+# `rule` says which plans match, by what a segment holds and not by the names of today's splits, so a split written later is sorted by itself:
+#   segment   the segment asked about
+#   tenants   tenant ids, `*` allowed
+#   present   true: the plan has at least one of them there; false: it has none of them there
+schema: picks/1
+picks:
+  - id: pick.side-bend-out-of-pelvis
+    status: picked
+    title: The spine's side-bend drive stays out of the pelvis
+    rule: {segment: seg.pelvis, tenants: ["spine-side-*"], present: false}
+    why: "The pelvis has no room for both of the spine's bend drives beside the hips. Memo 151 found both screw drives together 13 to 15 mm short, the side-bend one alone 5.3 mm short, and today's cable drives about 19 mm short each."
+    agreed: "Joe, 2026-12-24, on memo 151 decision 1: \"yeah, I think this is the right way\""
+    source: "memo 151 (branch claude/project-thread-6o2ic2, not merged)"
+    reopen:
+      - "The top of the spine turns out to have no room for it either. Today it does not: the chest is short with it there, and whether that changes depends on where the shoulder motors go (memo 156)."
+      - "The pivot test measures less friction than we assume, so a smaller side-bend motor would do."
+      - "The room kept free at each hip joint shrinks a lot. It is a 53.3 mm ball now, and memo 153 asks for 55 to 60 mm."
+      - "A drive screw with a 2 mm lead and a published load rating is found. With one, memo 151 has the side-bend drive only 2.8 mm short alone."
+studying:
+  - title: Shoulder pitch motor at the shoulder
+    standing: "A direction, not a pick. Joe wants it kept alive; it is about 2 mm short and leaves little of the fall travel (memo 152). Memo 156 studies it with the ribs allowed to move in."
+  - title: Hip forward-back motor in the thigh
+    standing: "Not a pick. Joe doubts it leaves room for the other hip motors and the knee. Memo 151 placed only that motor, with about 10 mm to spare; memo 148 has two hip motors and the knee in the thigh 20.5 mm short."

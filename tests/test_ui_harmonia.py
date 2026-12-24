@@ -153,6 +153,37 @@ def test_the_body_figure_ranks_the_real_board_by_a_segment(tmp_path):
     assert out["checks"] == 6
 
 
+def test_the_route_serves_the_picks_as_they_stand_and_the_slot_map():
+    """Memo 158: the picks are read from their file, not from the build, so undoing one needs no rebuild to show."""
+    d = harmoniaview.board_doc(REPO)[1]
+    pk = d["picks"]
+    assert pk["on"] == 1 and pk["problems"] == [] and len(pk["match"]) == pk["picks"][0]["plans"] == 48 and pk["total"] == 144
+    seg = d["slots"]["segments"]["seg.pelvis"]
+    assert {r["motor"] for r in seg} == set(d["slots"]["motors"]) and all(set(r["ways"]) <= set(d["slots"]["directions"]) for r in seg)
+
+
+@needs_browser
+def test_the_board_shows_only_the_plans_with_the_picks_and_a_segments_motors(tmp_path):
+    d = harmoniaview.board_doc(REPO)[1]
+    data = {"match": d["picks"]["match"], "rows": len(d["slots"]["segments"]["seg.pelvis"])}
+    script = r"""
+    await go("#/home"); """ + CLEAR_PREFS + r""" await go("#/harmonia");
+    const box = () => $(".sec-harmonia .hpickw input");
+    const shown = () => $$(".sec-harmonia table.hgrid tbody tr").map((r) => r.dataset.plan);
+    check("the picks are off at first", box() && !box().checked && $(".sec-harmonia .hcontrols").textContent.includes("of 144"));
+    check("the fold lists the pick and what reopens it", $(".sec-harmonia .hpicks li[data-pick='pick.side-bend-out-of-pelvis']") && /reopen/.test($(".sec-harmonia .hpicks").textContent));
+    click(box());
+    check("only the plans that carry it", box().checked && shown().length === 10 && shown().every((p) => D.match.includes(p)) && $(".sec-harmonia .hcontrols").textContent.includes("of 48 (of 144)"), shown());
+    click(box());
+    check("and every plan comes back", $(".sec-harmonia .hcontrols").textContent.includes("of 144 body plans"));
+    click($(".sec-harmonia svg.hfig g.hsegshape[data-seg='seg.pelvis']"));
+    check("the pelvis lists its motors", $$(".sec-harmonia .hslots tr[data-motor]").length === D.rows, $$(".sec-harmonia .hslots tr").length);
+    """
+    out = app_page(tmp_path, app_for(REPO), ["/api/ui/index", "/api/ui/harmonia"], script, data=data, size=(2560, 1440))
+    assert out["fails"] == [], out["fails"][:8]
+    assert out["checks"] == 6
+
+
 def test_a_board_that_does_not_parse_is_a_500(tmp_path):
     root = fx.make(tmp_path)
     (root / "bodyplan" / "derived").mkdir(parents=True)

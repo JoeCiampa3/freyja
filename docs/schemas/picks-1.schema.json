@@ -1,0 +1,120 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "picks-1",
+ "title": "picks/1: the working picks of Harmonia (bodyplan/picks.yaml, memo 158)",
+ "type": "object",
+ "required": [
+  "schema",
+  "picks"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "schema": {
+   "const": "picks/1"
+  },
+  "picks": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "status",
+     "title",
+     "rule",
+     "why",
+     "agreed",
+     "source",
+     "reopen"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^pick\\.[a-z0-9]+(-[a-z0-9]+)*$"
+     },
+     "status": {
+      "enum": [
+       "picked",
+       "open"
+      ],
+      "description": "picked: the search and the board can be held to it; open: it was undone and holds nothing"
+     },
+     "title": {
+      "type": "string",
+      "minLength": 1
+     },
+     "rule": {
+      "type": "object",
+      "required": [
+       "segment",
+       "tenants",
+       "present"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "segment": {
+        "type": "string",
+        "pattern": "^seg\\.[a-z_]+$"
+       },
+       "tenants": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+         "type": "string",
+         "pattern": "^[a-z0-9*-]+$"
+        }
+       },
+       "present": {
+        "type": "boolean"
+       }
+      }
+     },
+     "why": {
+      "type": "string",
+      "minLength": 1
+     },
+     "agreed": {
+      "type": "string",
+      "minLength": 1,
+      "description": "who agreed, when and where"
+     },
+     "source": {
+      "type": "string",
+      "minLength": 1
+     },
+     "reopen": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "type": "string",
+       "minLength": 1
+      },
+      "description": "what would make us look again"
+     }
+    }
+   }
+  },
+  "studying": {
+   "type": "array",
+   "description": "directions under study that are not picks; nothing reads them but the page",
+   "items": {
+    "type": "object",
+    "required": [
+     "title",
+     "standing"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "title": {
+      "type": "string",
+      "minLength": 1
+     },
+     "standing": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   }
+  }
+ }
+}

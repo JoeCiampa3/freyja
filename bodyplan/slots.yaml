@@ -1,0 +1,28 @@
+# The slot map's question (memo 158): which motors to try in which rooms. `fy bodyplan slots` answers it in bodyplan/SLOTS.md. Nothing here is
+# a choice of motor, and no body plan, run or level reads this file. Every motor a live body plan uses is on the list (a test checks it).
+# diameter and length: the can, mm, as bodyplan/ has it where a body plan uses it, and as the catalog has it otherwise.
+schema: slots/1
+rooms:
+  seg.thorax: [inside-cage, outside-cage]
+  seg.abdomen: [on the pelvis, on the chest]
+  seg.pelvis: [near a bone, with the belly]
+  seg.thigh: [beside the bone, in line with the bone]
+  seg.shank: [beside the bone, in line with the bone]
+  seg.upper_arm: [beside the bone, in line with the bone]
+# "with the belly" reads the pelvis and the belly as one room, with no wall between them; its parts hang from the pelvis
+joined: {segment: seg.pelvis, region: near a bone, above: seg.abdomen, above_region: on the pelvis}
+motors:
+  - {name: AKE90-8, diameter: 107.5, length: 43.5, use: "hips, and the spine's forward-back drive", source: catalog/actuators/cubemars-ake90-8-kv35.md}
+  - {name: AK10-9 V3, diameter: 98, length: 61.7, use: shoulder pitch, source: catalog/actuators/cubemars-ak10-9-v3-kv60.md}
+  - {name: "RI85-PH, housed", diameter: 91, length: 55.5, use: knee, source: "bodyplan/ knee-drive (record 0003, proposed)"}
+  - {name: AKH70-48, diameter: 90, length: 81.5, use: the spine's side-bend drive, source: catalog/actuators/cubemars-akh70-48-v1-kv41.md}
+  - {name: AKE80-8, diameter: 87, length: 32, use: "candidate for shoulder pitch and roll (memo 152)", source: catalog/actuators/cubemars-ake80-8-kv30.md}
+  - {name: "4 RO60 lite, housed", diameter: 80.5, length: 96, use: ankle, source: "bodyplan/ ankle-drive (record 0016, proposed)"}
+  - {name: "3 RO60 lite, housed", diameter: 80.5, length: 77, use: ankle, source: "bodyplan/ ankle-drive (record 0016, proposed)"}
+  - {name: "1 RO60 lite, housed", diameter: 80, length: 30, use: "candidate for the spine's screw drives (memo 151)", source: "estimate, memo 151: the 70.5 x 15 mm kit with a housing, bearing and encoder"}
+  - {name: AK60-39, diameter: 79, length: 67, use: "shoulder roll, and the spine's twist", source: catalog/actuators/cubemars-ak60-39-v3-kv80.md}
+  - {name: AKE60-8, diameter: 69, length: 25, use: "candidate for shoulder pitch with a slower arm (memo 152)", source: catalog/actuators/cubemars-ake60-8-kv80.md}
+  - {name: AK45-36, diameter: 55, length: 56.5, use: neck, source: "bodyplan/ neck-motor"}
+  - {name: "K044050, housed", diameter: 50.5, length: 60.4, use: "elbow, second option", source: "bodyplan/ elbow-motor"}
+  - {name: "RI30, housed", diameter: 44, length: 36, use: elbow, source: "bodyplan/ elbow-motor"}
+  - {name: "RI30 on a 51:1 gearbox", diameter: 38, length: 94, use: upper arm yaw, source: "bodyplan/ yaw-motor"}

@@ -302,7 +302,17 @@ def _have(root, content, rules, inputs, st, variant) -> Path:
     return Path(root) / RUN_DIR / f"{key(content, rules, inputs, st, variant)}.json"
 
 
-def place_cli(root, segment=None, board=False, probe=0, levers=0) -> int:
+def picked(root, contents: list) -> set:
+    """The contents, by index, that some body plan with every working pick holds (memo 158). A pick is in no run's key."""
+    from bodyplan import picks
+    v = picks.view(root)
+    if v["match"] is None:
+        raise SystemExit("; ".join(v["problems"]))
+    match = set(v["match"])
+    return {i for i, c in enumerate(contents) if match & set(c.plans)}
+
+
+def place_cli(root, segment=None, board=False, probe=0, levers=0, only_picks=False) -> int:
     """`fy bodyplan place`: run every content (or, with probe or levers N, the variants of each segment's N best contents and of the best body plan's) that has no run file."""
     import parallel
     root = Path(root)
@@ -310,6 +320,7 @@ def place_cli(root, segment=None, board=False, probe=0, levers=0) -> int:
     if not board:
         cs = all_contents(root, rules)
         (root / RUN_DIR).mkdir(parents=True, exist_ok=True)
+        keep = picked(root, cs) if only_picks else set(range(len(cs)))
         lead = set()                                 # the best body plan's own contents are always asked too
         if (probe or levers) and (l1 := root / "bodyplan/derived/level1.json").is_file():
             b = json.loads(l1.read_text(encoding="utf-8"))
@@ -318,7 +329,7 @@ def place_cli(root, segment=None, board=False, probe=0, levers=0) -> int:
             if segment and seg != segment:
                 continue
             read = {m: segment_inputs(root, seg, rules, m) for m in (True, False)}
-            idx = [i for i, c in enumerate(cs) if c.segment == seg]
+            idx = [i for i, c in enumerate(cs) if c.segment == seg and i in keep]
             full = solve.Settings()
             if probe or levers:
                 done = [(i, json.loads(f.read_text(encoding="utf-8"))) for i in idx if (f := _have(root, cs[i], rules, read[cs[i].mounted], full, None)).is_file()]
@@ -330,8 +341,11 @@ def place_cli(root, segment=None, board=False, probe=0, levers=0) -> int:
             print(f"{seg}: {len(jobs)} to run", flush=True)
             for line in parallel.ordered_map(_one, jobs, _init, (str(root), seg)):
                 print(line, flush=True)
+    from bodyplan import picks
+
     from . import board as bo
-    return bo.build_cli(root)
+    code = bo.build_cli(root)
+    return picks.build_cli(root) or code
 
 
 OUTCOMES = ("fits", "no fit found", "impossible")
