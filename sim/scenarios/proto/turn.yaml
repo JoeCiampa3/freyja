@@ -70,6 +70,16 @@ params:
   thorax_kd: 28.0
   posture_kp: 60.0
   posture_kd: 15.0
+  w_arms: 0.5                        # M6: weight of a commanded arm pose while she walks (wbc.act)
+  arm_lean_share: 1.0                # M6: she leans back by this share of what keeps her weight over her hips with the arms out (wbc._lean_back)
+  arm_lean_max_deg: 12.0
+  arm_lean_rate_deg_per_s: 15.0
+  hand_load_rate_per_s: 3.0          # M6: how fast she takes on the weight she feels in a hand whose arm is commanded (wbc._feel_hands)
+  hand_load_floor_nm: 1.0            # below about this much torque per kg (a hanging arm) she hardly trusts the feeling
+  hand_load_max_kg: 3.0
+  arm_line_deg: 3.0                  # M6: with an arm straight out to the side the shoulder's first and third axes lie on one line
+                                     # and turning about it moves almost no mass (0.0003 kg m2 at 87 deg, 0 at 90, 0.005 hanging):
+                                     # she stops this far short of it
   w_com_xy: 10.0
   w_knee: 1.0
   w_pelvis: 1.0

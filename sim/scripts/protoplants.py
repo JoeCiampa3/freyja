@@ -451,6 +451,24 @@ def _p_final_position(tr, g, k):
     tr["pelvis_xy"][:, 1] = k * g["gates"]["turn"]["out_and_back"]["final_position_m"] * u
 
 
+HOLD_S = (4.0, 10.0)                                                         # the pose is held in this window
+
+
+def _ev_arms(tr, g):
+    return [pm.arm_pose(tr, *HOLD_S, {"shoulder_fe_left": 90.0, "elbow_right": 0.0}, g["gates"]["turn"]["out_and_back"]["final_heading_deg"])]
+
+
+def _arms_out():
+    tr = clean_stand(HOLD_S[1] + 1.0)
+    tr["q"][:, tr["joints"].index("shoulder_fe_left")] = 0.5 * math.pi * np.clip(tr["t"] / 2.0, 0.0, 1.0)
+    return tr
+
+
+def _p_arm_sags(tr, g, k):
+    held = (tr["t"] > 6.0) & (tr["t"] < 6.5)
+    tr["q"][held, tr["joints"].index("shoulder_fe_left")] -= math.radians(k * g["gates"]["turn"]["out_and_back"]["final_heading_deg"])
+
+
 def _walk_long(**kw):
     return lambda: clean_walk(steps=28, **kw)   # 0.5 m/s for 21.75 s: the pelvis passes 8 m
 
@@ -509,6 +527,7 @@ PLANTS = [
     ("out and back: the turn stops short", "turn_time", _out_and_back, _ev_back, _p_turn_short),
     ("out and back: she wanders off while turning", "turn_drift", _out_and_back, _ev_back, _p_turn_drift),
     ("out and back: ends away from the start", "final_position", _out_and_back, _ev_back, _p_final_position),
+    ("carrying: an arm sags off its pose", "arm_pose", _arms_out, _ev_arms, _p_arm_sags),
 ]
 
 # Things that look like a fault and are not: the metric must pass them at both scales.

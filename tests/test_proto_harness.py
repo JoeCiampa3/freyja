@@ -431,7 +431,8 @@ def test_obs_has_exactly_the_allowed_keys_and_holds_copies_and_act_runs_at_the_d
     assert spy.params["actuated"] == su.actuated
     assert len(spy.calls) == math.ceil(n / 4) and [c["t"] for c in spy.calls] == pytest.approx([4 * i * DT for i in range(len(spy.calls))])
     c0 = spy.calls[0]
-    assert c0["_keys"] == ["command", "foot_force", "qpos", "qvel", "t"] and c0["command"] == (0.0, 0.0, 0.0)
+    # "arms": the wanted arm angles as they are now, an input Joe added for M6 (2026-12-23); {} when no arm is commanded
+    assert c0["_keys"] == ["arms", "command", "foot_force", "qpos", "qvel", "t"] and c0["command"] == (0.0, 0.0, 0.0) and c0["arms"] == {}
     assert set(c0["foot_force"]) == {"right", "left"} and all(np.shape(v) == (3,) for v in c0["foot_force"].values())
     assert np.all(np.isfinite(tr["q"])) and np.max(np.abs(tr["q"])) < 4.0           # the 1e6 written into obs never arrived
     act_cols = [tr["joints"].index(j) for j in su.actuated]
@@ -673,3 +674,46 @@ def test_a_run_covers_its_whole_duration_even_when_the_onset_is_off_the_timestep
     n = proto.step_count(duration, dt)
     assert n * dt >= duration - 1e-9 and (n - 1) * dt < duration - 1e-9
     assert proto.step_count(12.0, dt) == 48000                  # a duration on the grid: exactly its steps
+
+
+# ------------------------------------------------------------------------------ M6: carrying
+
+def test_the_carrying_gate_is_two_held_poses_and_a_walk():
+    cases = {c["id"]: c for c in proto.gate_cases(GATES, "payload")}
+    assert {k: c["kind"] for k, c in cases.items()} == {"hold-both-forward": "hold", "hold-right-side": "hold", "walk-both-forward": "walk"}
+    assert cases["hold-both-forward"]["arms"]["target_deg"] == {"shoulder_fe_right": 90.0, "shoulder_fe_left": 90.0}
+    assert cases["hold-right-side"]["arms"]["target_deg"] == {"shoulder_aa_right": -90.0}
+    assert all(c["arms"]["kg"] == 1.0 for c in cases.values()) and cases["hold-right-side"]["duration_s"] == 2 + 2 + 30 + 2 + 3
+    assert cases["walk-both-forward"]["arms"]["hold_s"] is None              # carried to the end of the walk
+    assert proto.gate_cases(GATES, "payload", "a38f4721") == list(cases.values())
+
+
+def test_the_arm_command_names_the_whole_arm_and_rises_holds_and_returns_without_a_jump():
+    arms = {c["id"]: c["arms"] for c in proto.gate_cases(GATES, "payload")}
+    start = {f"{j}_{s}": 0.1 for j in proto.ARM_JOINTS for s in ("right", "left")}
+    cmd = proto.ArmCommand(arms["hold-right-side"], start)
+    assert set(cmd(0.0)) == {f"{j}_right" for j in proto.ARM_JOINTS}         # the empty arm gets no command
+    t = np.arange(0.0, 39.0, 0.002)
+    q = np.array([cmd(x)["shoulder_aa_right"] for x in t])
+    assert np.all(q[t <= 2.0] == 0.1) and q[-1] == pytest.approx(0.1) and np.allclose(q[(t >= 4.0) & (t <= 34.0)], -0.5 * math.pi)
+    v = np.gradient(q, t)
+    assert np.abs(np.diff(v)).max() / 0.002 < 6.0                            # a quintic's acceleration: 5.77 x 1.67 rad / (2 s)^2 = 2.4
+    assert cmd(20.0)["elbow_right"] == 0.1
+    walk = proto.ArmCommand(arms["walk-both-forward"], start)
+    assert len(walk(0.0)) == 8 and walk(500.0)["shoulder_fe_left"] == pytest.approx(0.5 * math.pi)
+
+
+def test_the_weights_are_in_the_plant_and_not_in_the_controllers_model():
+    spy, told = _spy(), []
+    reset = spy.reset
+    spy.reset = lambda model, params: (told.append(model), reset(model, params))[1]
+    case = {**[c for c in proto.gate_cases(GATES, "payload") if c["id"] == "hold-right-side"][0], "duration_s": 0.01}
+    r = proto.run_case(case, 0, SCN, gates=GATES, options=OPTIONS, controller=spy)
+    plant, told = r["setup"].derived.model, told[0]
+    hand = plant.body("hand_right").id
+    more = plant.body_mass - told.body_mass
+    assert more[hand] == pytest.approx(1.0) and np.count_nonzero(more) == 1
+    assert plant.body_subtreemass[0] == pytest.approx(plant.body_mass.sum())
+    # she is told the arm's angles and nothing else about the hand
+    assert set(spy.calls[0]["arms"]) == {f"{j}_right" for j in proto.ARM_JOINTS}
+    assert spy.calls[0]["_keys"] == ["arms", "command", "foot_force", "qpos", "qvel", "t"]

@@ -72,6 +72,7 @@ wbc_walk = _helper("wbc_walk")
 SIDES = wbc_model.SIDES
 LEG = ("hip_fe", "hip_aa", "hip_ier", "knee", "ankle_pdflex", "ankle_ie")
 ANKLE = ("ankle_pdflex", "ankle_ie")
+ARM = ("shoulder_fe", "shoulder_aa", "shoulder_ier", "elbow")
 
 
 def _base(name: str) -> str:
@@ -146,6 +147,10 @@ class Controller:
         self.held = {"body": False, "right": False, "left": False, "touchdown": -math.inf}   # _load_scale's latches
         self.ref = None
         self._turn0, self.turn_rate, self._turning, self._stood = None, 0.0, None, {}
+        # M6: the arm command's speed (_arm_references); the weight felt in each hand, kg, and the last step it was felt from (_feel_hands)
+        self.arm_v = np.zeros(len(r.hinge_names))
+        self.hand_kg, self._felt = {s: 0.0 for s in SIDES}, None
+        self.lean = 0.0                                                   # how far the thorax leans back for the arms (_lean_back), rad
         self.calls = 0
         # M3 session 2: the accelerations planned with the torques still on their way, when the torque takes effect torque_delay_s
         # after the observation (a whole number of control periods; 0: none) (_state_ahead)
@@ -864,6 +869,26 @@ class Controller:
         walk[named] += (top[named] - walk[named]) * share
         return np.minimum(self.tau_full, walk)
 
+    def _arms_out_moment(self):
+        """M6: the moment about her shoulders of the arms whose pose is commanded, with what she feels in the hands, N m, positive
+        with the arms ahead of her (0 for hanging arms)."""
+        r, d, total = self.robot, self.robot.d, 0.0
+        ahead = self.ref["R"]["pelvis"][:, 0]
+        for s in self._felt[1]:
+            for part in ("upper_arm", "forearm", "hand"):
+                b = r.body[f"{part}_{s}"]
+                total += float(r.m.body_mass[b]) * float(ahead @ (d.xipos[b] - d.xpos[r.body[f"upper_arm_{s}"]]))
+        return total * r.g
+
+    def _lean_back(self, dt):
+        """M6: how far she leans her thorax back about the lower back's joint, rad, to keep her centre of mass over her hips with the
+        arms (and what they carry) out in front."""
+        r, j = self.robot, self.robot.hinge_names.index("lsj_fe")
+        b, at = r.body["thorax"], r.d.xanchor[r.m.dof_jntid[r.hinge_dofs[j]]]
+        want = float(self.p["arm_lean_share"]) * self._arms_out_moment() / (float(r.m.body_subtreemass[b]) * r.g * float(r.d.subtree_com[b][2] - at[2]))
+        top, step = math.radians(float(self.p["arm_lean_max_deg"])), math.radians(float(self.p["arm_lean_rate_deg_per_s"])) * dt
+        self.lean += min(max(min(max(want, -top), top) - self.lean, -step), step)
+
     def _trail_cap(self, vcom):
         """The most load of the rear foot in a walking double support, N, or None: she pushes off less when she is too fast. The cap
         falls from walk_trail_free_bw of her weight (more than the plan ever asks) at walk_trail_fast_from over the speed asked for
@@ -922,6 +947,45 @@ class Controller:
                 self._stood = {s: self.ref["foot"][s][1].copy()}            # the heading it stands at until then
             self.ref["foot"][s] = (self.ref["foot"][s][0], rotmat((wk.last["next_yaw"] - yaw0) * up) @ F0[s])
 
+    def _arm_references(self, arms, dt):
+        """M6: the operator's arm command, {joint: the angle wanted now, rad}, becomes those hinges' posture target, with its speed."""
+        r = self.robot
+        for n, q in arms.items():
+            j = r.hinge_names.index(n)
+            if _base(n) == "shoulder_aa":
+                # straight out to the side her shoulder's first and third axes lie on one line: turned against each other they move
+                # no mass (the model has no motor inertia), and no torque can hold them still. She stops arm_line_deg short of it;
+                # an arm raised past it to the side is beyond this controller
+                most = 0.5 * math.pi - math.radians(float(self.p["arm_line_deg"]))
+                q = min(max(float(q), -most), most)
+            self.arm_v[j] = (float(q) - self.ref["q"][j]) / dt
+            self.ref["q"][j] = float(q)
+
+    def _feel_hands(self, arms, dt):
+        """M6: she is not told what her hands carry; in a hand whose arm is commanded she feels it. What the arm's four joints did over
+        the last control step, against the torques they were given, is explained by a point mass at the hand (least squares over
+        the four; hand_load_floor_nm keeps a hanging arm, which feels almost nothing, from guessing), and her own model's hand
+        takes it on at hand_load_rate_per_s. With 1 kg in each hand the arms hung 17 deg low without this."""
+        r, p = self.robot, self.p
+        now = {}
+        for s in SIDES:
+            if f"elbow_{s}" not in arms:
+                continue
+            b = r.body[f"hand_{s}"]
+            J, _ = r.jac_point(b, r.d.xipos[b])
+            now[s] = J @ r.qvel
+            if self._felt is None or s not in self._felt[1]:
+                continue
+            v0, hand0, tau0 = self._felt
+            dofs = np.array([d for d, n in zip(r.hinge_dofs, r.hinge_names) if n.endswith(f"_{s}") and _base(n) in ARM])
+            miss = r.M[dofs] @ ((r.qvel - v0) / dt) + r.h[dofs] - tau0[dofs]
+            per_kg = J[:, dofs].T @ ((now[s] - hand0[s]) / dt + np.array([0.0, 0.0, r.g]))
+            kg = -float(per_kg @ miss) / (float(per_kg @ per_kg) + float(p["hand_load_floor_nm"]) ** 2)
+            new = min(max(self.hand_kg[s] + float(p["hand_load_rate_per_s"]) * dt * kg, 0.0), float(p["hand_load_max_kg"]))
+            r.set_hand_load(s, new, self.hand_kg[s])
+            self.hand_kg[s] = new
+        self._felt = (r.qvel.copy(), now, np.zeros(r.nv))                  # act() fills in the torques it returns
+
     def _tip_hold_acc(self, low, v) -> float:
         """What is added to the upward acceleration asked of a leaving toe's tip, m/s2: a critically damped spring to
         walk_tip_hold_depth_m under the floor (low: its lowest corner over the floor, m; v: its speed up). Held still only, the tip
@@ -946,6 +1010,10 @@ class Controller:
         r.update(*self._state_ahead(obs["qpos"], obs["qvel"]))
         if self.ref is None:
             self._references()
+        if obs.get("arms"):
+            self._feel_hands(obs["arms"], 1.0 / float(p["rate_hz"]))
+            self._arm_references(obs["arms"], 1.0 / float(p["rate_hz"]))
+            self._lean_back(1.0 / float(p["rate_hz"]))
         ref = self.ref
         qd = r.qvel
         fz = {s: float(np.asarray(obs["foot_force"][s])[2]) for s in SIDES}
@@ -1399,7 +1467,10 @@ class Controller:
         for b in ("pelvis", "thorax"):
             bid = r.body[b]
             _, jr = r.jac_point(bid, r.body_pos(bid))
-            err = rotvec(ref["R"][b] @ r.body_rot(bid).T)
+            want = ref["R"][b]
+            if b == "thorax" and self.lean:
+                want = rotmat(-self.lean * want[:, 1]) @ want
+            err = rotvec(want @ r.body_rot(bid).T)
             a = float(p[f"{b}_kp"]) * err - float(p[f"{b}_kd"]) * (jr @ qd - self.turn_rate * np.array([0.0, 0.0, 1.0]))
             wt = float(p[f"w_{b}"])
             Ts = float(p.get("swing_pelvis_soft_s", 0.0))
@@ -1419,13 +1490,20 @@ class Controller:
         S[np.arange(int(own.sum())), r.hinge_dofs[own]] = 1.0
         dq = ref["stance"]["dq"]
         a_q = (dds * dq + float(p["posture_kp"]) * (ref["q"] + s * dq - r.qpos[r.hinge_qadr])
-               + float(p["posture_kd"]) * (ds * dq - qd[r.hinge_dofs]))
+               + float(p["posture_kd"]) * (ds * dq + self.arm_v - qd[r.hinge_dofs]))
+        a_q[r.hinge_names.index("lsj_fe")] -= float(p["posture_kp"]) * self.lean
         if st.walking():
             # M3 pass 1: while walking the legs' sagittal joints (hip and ankle flexion, knee) are only damped by the posture task:
             # pulled to the standing angles (posture_kp) they asked 17 rad/s^2 in double support and 50 to 100 after lift-off, and
             # the QP gave up the balance law for them (its centre of pressure 70 mm ahead of the law's, com_xy residual 0.65 m/s^2)
             sag = self._sagittal_leg
             a_q[sag] = -float(p["posture_kd"]) * qd[r.hinge_dofs[sag]]
+        # M6: an arm that was told its pose is a task of its own while she walks: at the posture's weight (0.05) the balance swung
+        # it as a damper, up to 13 deg off the pose with 1 kg in each hand
+        told = np.array([self.walker.active and n in (obs.get("arms") or {}) for n in r.hinge_names])
+        if told.any():
+            tasks.append(("arms", S[told[own]], a_q[told], float(p["w_arms"])))
+            S, own = S[~told[own]], own & ~told
         tasks.append(("posture", S, a_q[own], self.walker.by_speed("w_posture") if self.walker.active else float(p["w_posture"])))
         ts = time.perf_counter()
         res = self._solve(Jc, [(J, b, wt) for _, J, b, wt in tasks], foot_eq, sup_pts, fz_scale, self._range_bounds(self._landing_knee(t, push)),
@@ -1444,6 +1522,8 @@ class Controller:
                      "task_w": {n: wt for n, _, _, wt in tasks}}
         self.calls += 1
         self.act_s.append(time.perf_counter() - t0)
+        if self._felt is not None:
+            self._felt[2][r.act_dofs] = tau
         return tau
 
     def _state_ahead(self, qpos, qvel) -> tuple:

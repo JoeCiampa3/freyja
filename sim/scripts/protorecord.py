@@ -40,7 +40,7 @@ REPLAY_HZ = 100
 GRID_STEP_M, GRID_HALF_M = 0.25, 2.5
 VIEWS = {"side": 90.0, "front": 180.0}     # camera azimuth, degrees: side looks along +y (she walks to the right), front along -x
 COLORS = {"right": (0.9, 0.15, 0.15, 1.0), "left": (0.15, 0.35, 0.95, 1.0), "cp": (0.1, 0.8, 0.2, 1.0), "support": (0.95, 0.85, 0.1, 1.0),
-          "shove": (1.0, 0.55, 0.0, 1.0), "grid": (0.55, 0.55, 0.55, 1.0)}
+          "shove": (1.0, 0.55, 0.0, 1.0), "load": (0.25, 0.25, 0.3, 1.0), "grid": (0.55, 0.55, 0.55, 1.0)}
 # the camera: it looks at LOOKAT_Z_M above the pelvis's floor point from DISTANCE_M, ELEVATION_DEG down (MuJoCo's default 45 deg
 # vertical field of view): about 2.2 m of height in view, the whole body and about 0.6 m of floor in front of the feet
 CAMERA = {"distance_m": 2.7, "elevation_deg": -12.0, "lookat_z_m": 0.88}
@@ -83,9 +83,9 @@ def names(milestone, case_id, seed, view=None, variant=None) -> str:
 class Overlay:
     """Draws the ground grid and the overlays of row k into a renderer's scene."""
 
-    def __init__(self, omega):
+    def __init__(self, omega, loaded=()):
         import mujoco as mj
-        self.mj, self.omega = mj, float(omega)
+        self.mj, self.omega, self.loaded = mj, float(omega), tuple(loaded)
 
     def _geom(self, scene):
         if scene.ngeom >= scene.maxgeom:
@@ -150,6 +150,8 @@ class Overlay:
                 self.line(scene, (a[0], a[1], 0.003), (b[0], b[1], 0.003), COLORS["support"], 4.0)
         cp = it["cp"]
         self.sphere(scene, (cp[0], cp[1], 0.008), 0.024, COLORS["cp"])
+        for side in self.loaded:                                             # M6: the weight she carries, the size of 1 kg of steel
+            self.sphere(scene, data.xipos[self.mj.mj_name2id(model, self.mj.mjtObj.mjOBJ_BODY, f"hand_{side}")], 0.031, COLORS["load"])
         f = it["shove"]
         if np.any(f):
             p = it["pelvis"]
@@ -308,7 +310,7 @@ def record(milestone, case_id, seed=0, *, view="side", out_dir=None, replay_dir=
     dt = float(opts["timestep_s"])
     stride = max(1, int(round(1.0 / (FPS * dt))))
     keep = max(1, int(round(1.0 / (REPLAY_HZ * dt))))
-    overlay = Overlay(gates["references"]["lipm_omega_per_s"])
+    overlay = Overlay(gates["references"]["lipm_omega_per_s"], (case.get("arms") or {}).get("loaded_hands", ()))
     state = {"renderer": None, "frames": [], "times": []}
     cam = mj.MjvCamera()
     cam.type = mj.mjtCamera.mjCAMERA_FREE
@@ -337,6 +339,8 @@ def record(milestone, case_id, seed=0, *, view="side", out_dir=None, replay_dir=
             lines.append(f"turn rate: command {np.degrees(rec.tr['command'][k][2]):4.0f} deg/s   heading {np.degrees(a):5.0f} deg")
         if tag:
             lines.append(f"experiment {tag}")
+        if case.get("arms"):
+            lines.append(f"carrying {case['arms']['kg']:g} kg in {' and '.join(case['arms']['loaded_hands'])} hand (she is not told)")
         if push is not None:
             lines.append(f"shove {push['delta_v_mps']:.3f} m/s toward {push['direction_deg']:.0f} deg at {push['onset_s']:.2f} s"
                          + ("   << SHOVE" if np.any(items["shove"]) else ""))

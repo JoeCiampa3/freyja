@@ -372,17 +372,28 @@ def flight(trace, loaded_min_bw) -> dict:
 
 # ------------------------------------------------------------------------------ standing gates (M1, M2)
 
-def quiet_excursion(trace, limit_mm, reference_s=(5.0, 10.0)) -> dict:
+def quiet_excursion(trace, limit_mm, reference_s=(5.0, 10.0), to_s=None) -> dict:
     """The largest horizontal distance of the centre of mass from its mean over the reference window, from the start of that
-    window to the end of the run."""
+    window to to_s (None: the end of the run)."""
     ref = _mask(trace, *reference_s)
     if not ref.any():
         return finding("com_excursion", False, None, limit_mm, "mm", detail="the run ends before the reference window")
     mean = trace["com_xy"][ref].mean(axis=0)
-    use = _mask(trace, reference_s[0])
+    use = _mask(trace, reference_s[0], to_s)
     d = np.linalg.norm(trace["com_xy"][use] - mean, axis=1) * 1000.0
     i = int(np.argmax(d))
     return finding("com_excursion", d[i] <= limit_mm, d[i], limit_mm, "mm", trace["t"][use][i])
+
+
+def arm_pose(trace, from_s, to_s, target_deg, tol_deg) -> dict:
+    """M6: the largest difference between the arm joints that were commanded and their angles ({joint: deg}) from from_s to to_s."""
+    m = _mask(trace, from_s, to_s)
+    if not m.any() or trace["t"][-1] < to_s - 1.5 * _dt(trace):
+        return finding("arm_pose", False, None, tol_deg, "deg", detail="the run ended before the pose was over")
+    cols = [trace["joints"].index(n) for n in target_deg]
+    e = np.abs(np.degrees(trace["q"][m][:, cols]) - np.array(list(target_deg.values()), dtype=float))
+    i, j = np.unravel_index(int(np.argmax(e)), e.shape)
+    return finding("arm_pose", e[i, j] <= tol_deg, e[i, j], tol_deg, "deg", trace["t"][m][i], list(target_deg)[j])
 
 
 def knee_bend(trace, limit_deg, from_s=5.0) -> dict:
