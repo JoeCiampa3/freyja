@@ -1,0 +1,16 @@
+# Memo 148 (body plans brief 3): thigh with what holds its parts. Sizes from memo 143, estimates unless marked known.
+schema: fitout/1
+id: fo.thigh.femur-a
+segment: seg.thigh
+status: proposed
+summary: "A 34 mm femur tube; motors beside it or in line with it."
+source: "memo 148; memo 143"
+answers: null
+supports:
+  jnt.hip: [sp.hip.ake90-mounted]
+  jnt.knee: [sp.knee.ri85-mounted]
+tenants:
+  - {id: sensors, name: "Sensors (per side): 1 x Ring encoder on the joint (RLS AksIM-2, 29 mm ring)", volume_l: 0.003, mass_kg: 0.012, confidence: estimate, source: "data/sensors/sensor-list.md (memo 139, set R)"}
+  - {id: bone, name: "Femur, a straight tube from joint to joint", volume_l: 0.3617, mass_kg: 0.73, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe), 34 mm across, 398.4 mm from joint to joint"}
+  - {id: hip-ball, name: "Room about the hip centre for the second hip axis and its 126 mm wheel (the half in the thigh)", volume_l: 0.5752, mass_kg: 0.3, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe): the wheel's rim corner is 65.0 mm from the hip centre"}
+  - {id: knee-bearings, name: "Knee hinge bearing pair", volume_l: 0.026, mass_kg: 0.08, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe)"}

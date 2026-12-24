@@ -1,0 +1,2981 @@
+{
+ "binding": [
+  {
+   "a": "small-pack 1",
+   "asks_slack": true,
+   "b": "computer-cooling",
+   "margin_mm": -22.1,
+   "rule": "part to part"
+  }
+ ],
+ "converged": false,
+ "estimates": [
+  "computer-cooling",
+  "small-pack"
+ ],
+ "fixed": [
+  {
+   "centre_mm": [
+    -106.56,
+    -82.45,
+    -99.24
+   ],
+   "part": "back-fall-zone 1",
+   "rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape": {
+    "half": [
+     14.5,
+     51.7,
+     50.0
+    ],
+    "type": "box"
+   }
+  },
+  {
+   "centre_mm": [
+    -106.56,
+    82.45,
+    -99.24
+   ],
+   "part": "back-fall-zone 2",
+   "rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape": {
+    "half": [
+     14.5,
+     51.7,
+     50.0
+    ],
+    "type": "box"
+   }
+  },
+  {
+   "centre_mm": [
+    -7.27,
+    -108.74,
+    -57.3
+   ],
+   "part": "clavicle 1",
+   "rpy_deg": [
+    103.644,
+    -12.333,
+    -15.648
+   ],
+   "shape": {
+    "diameter": 26.72,
+    "length": 176.4,
+    "type": "cylinder"
+   }
+  },
+  {
+   "centre_mm": [
+    -7.27,
+    108.74,
+    -57.3
+   ],
+   "part": "clavicle 2",
+   "rpy_deg": [
+    -103.644,
+    -12.333,
+    15.648
+   ],
+   "shape": {
+    "diameter": 26.72,
+    "length": 176.4,
+    "type": "cylinder"
+   }
+  },
+  {
+   "centre_mm": [
+    -26.11,
+    -152.92,
+    -77.63
+   ],
+   "part": "fall-sweep 1",
+   "rpy_deg": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "shape": {
+    "length": 79.1,
+    "radius": 28.55,
+    "type": "capsule"
+   }
+  },
+  {
+   "centre_mm": [
+    -26.11,
+    152.92,
+    -77.63
+   ],
+   "part": "fall-sweep 2",
+   "rpy_deg": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "shape": {
+    "length": 79.1,
+    "radius": 28.55,
+    "type": "capsule"
+   }
+  },
+  {
+   "centre_mm": [
+    -39.0,
+    0.0,
+    -171.5
+   ],
+   "part": "twist-sector",
+   "rpy_deg": [
+    0.0,
+    -11.771,
+    0.0
+   ],
+   "shape": {
+    "diameter": 104,
+    "length": 22,
+    "type": "cylinder"
+   }
+  }
+ ],
+ "generated_by": "fy bodyplan place (tools/placement/runs.py)",
+ "held": [
+  {
+   "gap_mm": -11.92,
+   "holder": "spine",
+   "part": "neck-motor 1 + neck-mount",
+   "reach_mm": 25,
+   "side": null
+  },
+  {
+   "gap_mm": -10.5,
+   "holder": "ribs",
+   "part": "neck-motor 2 + neck-mount",
+   "reach_mm": 25,
+   "side": null
+  },
+  {
+   "gap_mm": 0.28,
+   "holder": "ribs",
+   "part": "neck-motor 3 + neck-mount",
+   "reach_mm": 25,
+   "side": null
+  },
+  {
+   "gap_mm": -13.73,
+   "holder": "ribs",
+   "part": "pitch-motor + pitch-mount",
+   "reach_mm": 25,
+   "side": "right"
+  },
+  {
+   "gap_mm": -13.77,
+   "holder": "ribs",
+   "part": "pitch-motor + pitch-mount",
+   "reach_mm": 25,
+   "side": "left"
+  },
+  {
+   "gap_mm": -11.84,
+   "holder": "ribs",
+   "part": "roll-motor + roll-mount",
+   "reach_mm": 25,
+   "side": "right"
+  },
+  {
+   "gap_mm": -11.71,
+   "holder": "ribs",
+   "part": "roll-motor + roll-mount",
+   "reach_mm": 25,
+   "side": "left"
+  },
+  {
+   "gap_mm": -11.05,
+   "holder": "spine",
+   "part": "small-pack 1",
+   "reach_mm": 25,
+   "side": null
+  },
+  {
+   "gap_mm": -13.95,
+   "holder": "ribs",
+   "part": "small-pack 2",
+   "reach_mm": 25,
+   "side": null
+  },
+  {
+   "gap_mm": -20.65,
+   "holder": "ribs",
+   "part": "small-pack 3",
+   "reach_mm": 25,
+   "side": null
+  },
+  {
+   "gap_mm": -20.43,
+   "holder": "ribs",
+   "part": "small-pack 4",
+   "reach_mm": 25,
+   "side": null
+  },
+  {
+   "gap_mm": -16.29,
+   "holder": "ribs",
+   "part": "small-pack 5",
+   "reach_mm": 25,
+   "side": null
+  },
+  {
+   "gap_mm": -17.71,
+   "holder": "ribs",
+   "part": "small-pack 6",
+   "reach_mm": 25,
+   "side": null
+  },
+  {
+   "gap_mm": -20.38,
+   "holder": "ribs",
+   "part": "computer",
+   "reach_mm": 25,
+   "side": null
+  },
+  {
+   "gap_mm": -15.57,
+   "holder": "ribs",
+   "part": "computer-cooling",
+   "reach_mm": 25,
+   "side": null
+  },
+  {
+   "gap_mm": 19.75,
+   "holder": "spine",
+   "part": "twist-motor + twist-mount",
+   "reach_mm": 25,
+   "side": null
+  }
+ ],
+ "id": "pl.0a94f0b05a7c",
+ "inputs": {
+  "cage": "067b46ea7acb",
+  "column": {
+   "file": "af4b18eb69be",
+   "rule": {
+    "file": "data/skeleton/spine_column.json",
+    "fin_high_mm": 22,
+    "fin_mm": 12,
+    "levels": [
+     "T1",
+     "T2",
+     "T3",
+     "T4",
+     "T5",
+     "T6",
+     "T7",
+     "T8"
+    ],
+    "segment": "seg.thorax",
+    "source": "estimate, brief 3 (memo 148); no part is designed",
+    "tube_mm": {
+     "T1": 40,
+     "T2": 40,
+     "T3": 40,
+     "T4": 40,
+     "T5": 40,
+     "T6": 40,
+     "T7": 52,
+     "T8": 52
+    }
+   }
+  },
+  "envelope": "1fc6d23c4c8f",
+  "ledger": "thorax",
+  "no_hardware": [
+   "breast",
+   "rib_cover"
+  ],
+  "regions": {
+   "in the ribs": {
+    "base": "inside-cage",
+    "hold": [
+     "ribs",
+     {
+      "spine": [
+       "spine_t1",
+       "spine_t2",
+       "spine_t3",
+       "spine_t4",
+       "spine_t5",
+       "spine_t6",
+       "spine_t7",
+       "spine_t8",
+       "spine_t1_fin",
+       "spine_t2_fin",
+       "spine_t3_fin",
+       "spine_t4_fin",
+       "spine_t5_fin",
+       "spine_t6_fin",
+       "spine_t7_fin",
+       "spine_t8_fin"
+      ]
+     }
+    ],
+    "reach_mm": 25,
+    "wall_mm": 0
+   },
+   "inside-cage": {
+    "base": "inside-cage",
+    "hold": [
+     "ribs",
+     {
+      "spine": [
+       "spine_t1",
+       "spine_t2",
+       "spine_t3",
+       "spine_t4",
+       "spine_t5",
+       "spine_t6",
+       "spine_t7",
+       "spine_t8",
+       "spine_t1_fin",
+       "spine_t2_fin",
+       "spine_t3_fin",
+       "spine_t4_fin",
+       "spine_t5_fin",
+       "spine_t6_fin",
+       "spine_t7_fin",
+       "spine_t8_fin"
+      ]
+     }
+    ],
+    "reach_mm": 25
+   },
+   "outside-cage": {
+    "base": "outside-cage",
+    "hold": [
+     "ribs"
+    ],
+    "reach_mm": 25
+   },
+   "swept": {
+    "base": "inside-cage"
+   }
+  },
+  "rib_depth_mm": 8.0,
+  "shell_mm": 5.0,
+  "shoulder_plane_mm": 192.47,
+  "spine": "5dd61bc91157"
+ },
+ "margins": [
+  {
+   "a": "small-pack 1",
+   "asks_slack": true,
+   "b": "computer-cooling",
+   "margin_mm": -22.1,
+   "rule": "part to part"
+  },
+  {
+   "a": "pitch-motor + pitch-mount (left)",
+   "asks_slack": true,
+   "b": "roll-motor + roll-mount (left)",
+   "margin_mm": -20.84,
+   "rule": "part to part"
+  },
+  {
+   "a": "pitch-motor + pitch-mount (right)",
+   "asks_slack": true,
+   "b": "roll-motor + roll-mount (right)",
+   "margin_mm": -20.84,
+   "rule": "part to part"
+  },
+  {
+   "a": "small-pack 3",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -20.65,
+   "rule": "ribcage"
+  },
+  {
+   "a": "pitch-motor + pitch-mount (right)",
+   "asks_slack": true,
+   "b": "small-pack 1",
+   "margin_mm": -20.58,
+   "rule": "part to part"
+  },
+  {
+   "a": "neck-motor 2 + neck-mount",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -20.45,
+   "rule": "ribcage"
+  },
+  {
+   "a": "small-pack 4",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -20.43,
+   "rule": "ribcage"
+  },
+  {
+   "a": "computer",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -20.38,
+   "rule": "ribcage"
+  },
+  {
+   "a": "small-pack 3",
+   "asks_slack": true,
+   "b": "small-pack 5",
+   "margin_mm": -20.19,
+   "rule": "part to part"
+  },
+  {
+   "a": "roll-motor + roll-mount (right)",
+   "asks_slack": true,
+   "b": "small-pack 6",
+   "margin_mm": -20.19,
+   "rule": "part to part"
+  },
+  {
+   "a": "pitch-motor + pitch-mount (right)",
+   "asks_slack": true,
+   "b": "computer-cooling",
+   "margin_mm": -20.14,
+   "rule": "part to part"
+  },
+  {
+   "a": "small-pack 3",
+   "asks_slack": true,
+   "b": "small-pack 4",
+   "margin_mm": -20.14,
+   "rule": "part to part"
+  },
+  {
+   "a": "small-pack 5",
+   "asks_slack": true,
+   "b": "clavicle 2",
+   "margin_mm": -20.13,
+   "rule": "part to part"
+  },
+  {
+   "a": "neck-motor 2 + neck-mount",
+   "asks_slack": true,
+   "b": "small-pack 5",
+   "margin_mm": -20.12,
+   "rule": "part to part"
+  },
+  {
+   "a": "neck-motor 1 + neck-mount",
+   "asks_slack": true,
+   "b": "spine_t7",
+   "margin_mm": -19.99,
+   "rule": "spine"
+  },
+  {
+   "a": "neck-motor 1 + neck-mount",
+   "asks_slack": true,
+   "b": "neck-motor 3 + neck-mount",
+   "margin_mm": -19.84,
+   "rule": "part to part"
+  },
+  {
+   "a": "neck-motor 2 + neck-mount",
+   "asks_slack": true,
+   "b": "neck-motor 3 + neck-mount (tool room)",
+   "margin_mm": -19.71,
+   "rule": "tool room"
+  },
+  {
+   "a": "neck-motor 3 + neck-mount",
+   "asks_slack": true,
+   "b": "small-pack 4",
+   "margin_mm": -19.59,
+   "rule": "part to part"
+  },
+  {
+   "a": "small-pack 1",
+   "asks_slack": true,
+   "b": "twist-motor + twist-mount",
+   "margin_mm": -19.41,
+   "rule": "part to part"
+  },
+  {
+   "a": "small-pack 6",
+   "asks_slack": true,
+   "b": "computer",
+   "margin_mm": -18.78,
+   "rule": "part to part"
+  },
+  {
+   "a": "pitch-motor + pitch-mount (left)",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -18.77,
+   "rule": "ribcage"
+  },
+  {
+   "a": "pitch-motor + pitch-mount (right)",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -18.73,
+   "rule": "ribcage"
+  },
+  {
+   "a": "neck-motor 3 + neck-mount",
+   "asks_slack": true,
+   "b": "small-pack 3",
+   "margin_mm": -18.71,
+   "rule": "part to part"
+  },
+  {
+   "a": "pitch-motor + pitch-mount (left)",
+   "asks_slack": true,
+   "b": "small-pack 6",
+   "margin_mm": -18.33,
+   "rule": "part to part"
+  },
+  {
+   "a": "neck-motor 2 + neck-mount",
+   "asks_slack": true,
+   "b": "clavicle 2",
+   "margin_mm": -18.22,
+   "rule": "part to part"
+  },
+  {
+   "a": "twist-motor + twist-mount",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -18.14,
+   "rule": "ribcage"
+  },
+  {
+   "a": "neck-motor 2 + neck-mount",
+   "asks_slack": true,
+   "b": "small-pack 2",
+   "margin_mm": -17.92,
+   "rule": "part to part"
+  },
+  {
+   "a": "small-pack 2",
+   "asks_slack": true,
+   "b": "twist-motor + twist-mount",
+   "margin_mm": -17.76,
+   "rule": "part to part"
+  },
+  {
+   "a": "small-pack 2",
+   "asks_slack": true,
+   "b": "small-pack 5",
+   "margin_mm": -17.75,
+   "rule": "part to part"
+  },
+  {
+   "a": "small-pack 6",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -17.71,
+   "rule": "ribcage"
+  },
+  {
+   "a": "neck-motor 2 + neck-mount",
+   "asks_slack": true,
+   "b": "neck-motor 3 + neck-mount",
+   "margin_mm": -17.65,
+   "rule": "part to part"
+  },
+  {
+   "a": "roll-motor + roll-mount (left)",
+   "asks_slack": true,
+   "b": "spine_l1",
+   "margin_mm": -17.56,
+   "rule": "spine"
+  },
+  {
+   "a": "small-pack 4",
+   "asks_slack": true,
+   "b": "small-pack 5",
+   "margin_mm": -17.56,
+   "rule": "part to part"
+  },
+  {
+   "a": "neck-motor 1 + neck-mount",
+   "asks_slack": true,
+   "b": "spine_t6",
+   "margin_mm": -16.97,
+   "rule": "spine"
+  },
+  {
+   "a": "roll-motor + roll-mount (right)",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -16.84,
+   "rule": "ribcage"
+  },
+  {
+   "a": "pitch-motor + pitch-mount (right)",
+   "asks_slack": true,
+   "b": "small-pack 6",
+   "margin_mm": -16.72,
+   "rule": "part to part"
+  },
+  {
+   "a": "roll-motor + roll-mount (left)",
+   "asks_slack": true,
+   "b": "small-pack 6",
+   "margin_mm": -16.71,
+   "rule": "part to part"
+  },
+  {
+   "a": "roll-motor + roll-mount (left)",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -16.71,
+   "rule": "ribcage"
+  },
+  {
+   "a": "small-pack 2",
+   "asks_slack": true,
+   "b": "computer-cooling",
+   "margin_mm": -16.64,
+   "rule": "part to part"
+  },
+  {
+   "a": "small-pack 3",
+   "asks_slack": true,
+   "b": "small-pack 6",
+   "margin_mm": -16.46,
+   "rule": "part to part"
+  },
+  {
+   "a": "computer-cooling",
+   "asks_slack": true,
+   "b": "spine_t5",
+   "margin_mm": -16.38,
+   "rule": "spine"
+  },
+  {
+   "a": "neck-motor 3 + neck-mount",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -16.37,
+   "rule": "ribcage"
+  },
+  {
+   "a": "pitch-motor + pitch-mount (right)",
+   "asks_slack": true,
+   "b": "spine_t10",
+   "margin_mm": -16.34,
+   "rule": "spine"
+  },
+  {
+   "a": "pitch-motor + pitch-mount (right)",
+   "asks_slack": true,
+   "b": "twist-sector",
+   "margin_mm": -16.29,
+   "rule": "part to part"
+  },
+  {
+   "a": "pitch-motor + pitch-mount (left)",
+   "asks_slack": true,
+   "b": "twist-sector",
+   "margin_mm": -16.29,
+   "rule": "part to part"
+  },
+  {
+   "a": "small-pack 5",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -16.29,
+   "rule": "ribcage"
+  },
+  {
+   "a": "small-pack 4",
+   "asks_slack": true,
+   "b": "small-pack 6",
+   "margin_mm": -16.28,
+   "rule": "part to part"
+  },
+  {
+   "a": "pitch-motor + pitch-mount (left)",
+   "asks_slack": true,
+   "b": "spine_t10",
+   "margin_mm": -16.12,
+   "rule": "spine"
+  },
+  {
+   "a": "small-pack 6",
+   "asks_slack": true,
+   "b": "twist-motor + twist-mount",
+   "margin_mm": -16.11,
+   "rule": "part to part"
+  },
+  {
+   "a": "small-pack 1",
+   "asks_slack": true,
+   "b": "spine_t6",
+   "margin_mm": -16.05,
+   "rule": "spine"
+  },
+  {
+   "a": "neck-motor 1 + neck-mount",
+   "asks_slack": true,
+   "b": "back-fall-zone 2",
+   "margin_mm": -15.64,
+   "rule": "part to part"
+  },
+  {
+   "a": "computer-cooling",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -15.57,
+   "rule": "ribcage"
+  },
+  {
+   "a": "twist-motor + twist-mount",
+   "asks_slack": true,
+   "b": "twist-sector",
+   "margin_mm": -15.56,
+   "rule": "part to part"
+  },
+  {
+   "a": "small-pack 2",
+   "asks_slack": true,
+   "b": "clavicle 1",
+   "margin_mm": -15.37,
+   "rule": "part to part"
+  },
+  {
+   "a": "pitch-motor + pitch-mount (right)",
+   "asks_slack": true,
+   "b": "twist-motor + twist-mount",
+   "margin_mm": -15.28,
+   "rule": "part to part"
+  },
+  {
+   "a": "pitch-motor + pitch-mount (left)",
+   "asks_slack": true,
+   "b": "small-pack 4",
+   "margin_mm": -14.92,
+   "rule": "part to part"
+  },
+  {
+   "a": "small-pack 2",
+   "asks_slack": true,
+   "b": "spine_t4",
+   "margin_mm": -14.77,
+   "rule": "spine"
+  },
+  {
+   "a": "roll-motor + roll-mount (right)",
+   "asks_slack": true,
+   "b": "spine_l1",
+   "margin_mm": -14.67,
+   "rule": "spine"
+  },
+  {
+   "a": "neck-motor 1 + neck-mount",
+   "asks_slack": true,
+   "b": "small-pack 4",
+   "margin_mm": -14.09,
+   "rule": "part to part"
+  },
+  {
+   "a": "small-pack 1",
+   "asks_slack": true,
+   "b": "small-pack 2",
+   "margin_mm": -14.07,
+   "rule": "part to part"
+  },
+  {
+   "a": "small-pack 2",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -13.95,
+   "rule": "ribcage"
+  },
+  {
+   "a": "neck-motor 1 + neck-mount",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -13.79,
+   "rule": "ribcage"
+  },
+  {
+   "a": "small-pack 2",
+   "asks_slack": true,
+   "b": "small-pack 3",
+   "margin_mm": -13.71,
+   "rule": "part to part"
+  },
+  {
+   "a": "neck-motor 3 + neck-mount (tool room)",
+   "asks_slack": true,
+   "b": "small-pack 5",
+   "margin_mm": -13.23,
+   "rule": "tool room"
+  },
+  {
+   "a": "computer-cooling",
+   "asks_slack": true,
+   "b": "spine_t6",
+   "margin_mm": -12.78,
+   "rule": "spine"
+  },
+  {
+   "a": "neck-motor 1 + neck-mount (tool room)",
+   "asks_slack": true,
+   "b": "neck-motor 3 + neck-mount",
+   "margin_mm": -12.76,
+   "rule": "tool room"
+  },
+  {
+   "a": "neck-motor 3 + neck-mount",
+   "asks_slack": true,
+   "b": "fall-sweep 2",
+   "margin_mm": -12.74,
+   "rule": "part to part"
+  },
+  {
+   "a": "roll-motor + roll-mount (right)",
+   "asks_slack": true,
+   "b": "spine_t12",
+   "margin_mm": -12.67,
+   "rule": "spine"
+  },
+  {
+   "a": "pitch-motor + pitch-mount (left)",
+   "asks_slack": true,
+   "b": "spine_t9",
+   "margin_mm": -12.28,
+   "rule": "spine"
+  },
+  {
+   "a": "neck-motor 3 + neck-mount",
+   "asks_slack": true,
+   "b": "small-pack 5",
+   "margin_mm": -12.26,
+   "rule": "part to part"
+  },
+  {
+   "a": "pitch-motor + pitch-mount (left)",
+   "asks_slack": true,
+   "b": "small-pack 3",
+   "margin_mm": -12.21,
+   "rule": "part to part"
+  },
+  {
+   "a": "pitch-motor + pitch-mount (right)",
+   "asks_slack": true,
+   "b": "spine_t9",
+   "margin_mm": -11.99,
+   "rule": "spine"
+  },
+  {
+   "a": "neck-motor 1 + neck-mount (tool room)",
+   "asks_slack": true,
+   "b": "spine_t6",
+   "margin_mm": -11.96,
+   "rule": "tool room"
+  },
+  {
+   "a": "roll-motor + roll-mount (left)",
+   "asks_slack": true,
+   "b": "spine_t12",
+   "margin_mm": -11.93,
+   "rule": "spine"
+  },
+  {
+   "a": "small-pack 2",
+   "asks_slack": true,
+   "b": "small-pack 4",
+   "margin_mm": -11.86,
+   "rule": "part to part"
+  },
+  {
+   "a": "neck-motor 1 + neck-mount",
+   "asks_slack": true,
+   "b": "spine_t8",
+   "margin_mm": -11.75,
+   "rule": "spine"
+  },
+  {
+   "a": "neck-motor 1 + neck-mount (tool room)",
+   "asks_slack": true,
+   "b": "spine_t5",
+   "margin_mm": -11.75,
+   "rule": "tool room"
+  },
+  {
+   "a": "small-pack 5",
+   "asks_slack": true,
+   "b": "twist-motor + twist-mount",
+   "margin_mm": -11.61,
+   "rule": "part to part"
+  },
+  {
+   "a": "small-pack 2",
+   "asks_slack": true,
+   "b": "clavicle 2",
+   "margin_mm": -11.22,
+   "rule": "part to part"
+  },
+  {
+   "a": "pitch-motor + pitch-mount (tool room) (right)",
+   "asks_slack": true,
+   "b": "roll-motor + roll-mount (right)",
+   "margin_mm": -11.12,
+   "rule": "tool room"
+  },
+  {
+   "a": "pitch-motor + pitch-mount (tool room) (left)",
+   "asks_slack": true,
+   "b": "roll-motor + roll-mount (left)",
+   "margin_mm": -11.12,
+   "rule": "tool room"
+  },
+  {
+   "a": "neck-motor 2 + neck-mount (tool room)",
+   "asks_slack": true,
+   "b": "clavicle 2",
+   "margin_mm": -11.01,
+   "rule": "tool room"
+  },
+  {
+   "a": "twist-motor + twist-mount (tool room)",
+   "asks_slack": true,
+   "b": "twist-sector",
+   "margin_mm": -11.0,
+   "rule": "tool room"
+  },
+  {
+   "a": "neck-motor 1 + neck-mount",
+   "asks_slack": true,
+   "b": "small-pack 3",
+   "margin_mm": -10.86,
+   "rule": "part to part"
+  },
+  {
+   "a": "roll-motor + roll-mount (left)",
+   "asks_slack": true,
+   "b": "computer",
+   "margin_mm": -10.65,
+   "rule": "part to part"
+  },
+  {
+   "a": "neck-motor 1 + neck-mount",
+   "asks_slack": true,
+   "b": "spine_t6_fin",
+   "margin_mm": -10.61,
+   "rule": "spine"
+  },
+  {
+   "a": "neck-motor 1 + neck-mount",
+   "asks_slack": true,
+   "b": "twist-sector",
+   "margin_mm": -10.27,
+   "rule": "part to part"
+  },
+  {
+   "a": "small-pack 5",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -10.19,
+   "rule": "skin"
+  },
+  {
+   "a": "neck-motor 1 + neck-mount",
+   "asks_slack": true,
+   "b": "spine_t5_fin",
+   "margin_mm": -10.15,
+   "rule": "spine"
+  },
+  {
+   "a": "neck-motor 1 + neck-mount (tool room)",
+   "asks_slack": true,
+   "b": "small-pack 4",
+   "margin_mm": -9.98,
+   "rule": "tool room"
+  },
+  {
+   "a": "neck-motor 1 + neck-mount",
+   "asks_slack": true,
+   "b": "spine_t5",
+   "margin_mm": -9.96,
+   "rule": "spine"
+  },
+  {
+   "a": "computer-cooling",
+   "asks_slack": true,
+   "b": "twist-motor + twist-mount",
+   "margin_mm": -9.86,
+   "rule": "part to part"
+  },
+  {
+   "a": "neck-motor 3 + neck-mount (tool room)",
+   "asks_slack": true,
+   "b": "small-pack 2",
+   "margin_mm": -9.79,
+   "rule": "tool room"
+  },
+  {
+   "a": "roll-motor + roll-mount (tool room) (left)",
+   "asks_slack": true,
+   "b": "spine_l2",
+   "margin_mm": -9.67,
+   "rule": "tool room"
+  },
+  {
+   "a": "roll-motor + roll-mount (tool room) (right)",
+   "asks_slack": true,
+   "b": "spine_l2",
+   "margin_mm": -9.64,
+   "rule": "tool room"
+  },
+  {
+   "a": "computer-cooling",
+   "asks_slack": true,
+   "b": "back-fall-zone 1",
+   "margin_mm": -9.47,
+   "rule": "part to part"
+  },
+  {
+   "a": "small-pack 1",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -9.03,
+   "rule": "ribcage"
+  },
+  {
+   "a": "neck-motor 3 + neck-mount",
+   "asks_slack": true,
+   "b": "small-pack 2",
+   "margin_mm": -8.72,
+   "rule": "part to part"
+  },
+  {
+   "a": "neck-motor 1 + neck-mount",
+   "asks_slack": true,
+   "b": "spine_t9",
+   "margin_mm": -8.71,
+   "rule": "spine"
+  },
+  {
+   "a": "roll-motor + roll-mount (left)",
+   "asks_slack": true,
+   "b": "spine_t11",
+   "margin_mm": -8.34,
+   "rule": "spine"
+  },
+  {
+   "a": "neck-motor 2 + neck-mount (tool room)",
+   "asks_slack": true,
+   "b": "small-pack 5",
+   "margin_mm": -8.26,
+   "rule": "tool room"
+  },
+  {
+   "a": "neck-motor 2 + neck-mount",
+   "asks_slack": true,
+   "b": "spine_t4",
+   "margin_mm": -8.26,
+   "rule": "spine"
+  },
+  {
+   "a": "small-pack 5",
+   "asks_slack": true,
+   "b": "spine_t4",
+   "margin_mm": -8.11,
+   "rule": "spine"
+  },
+  {
+   "a": "pitch-motor + pitch-mount (right)",
+   "asks_slack": true,
+   "b": "twist-motor + twist-mount (tool room)",
+   "margin_mm": -8.09,
+   "rule": "tool room"
+  },
+  {
+   "a": "roll-motor + roll-mount (right)",
+   "asks_slack": true,
+   "b": "spine_t11",
+   "margin_mm": -7.79,
+   "rule": "spine"
+  },
+  {
+   "a": "neck-motor 2 + neck-mount",
+   "asks_slack": true,
+   "b": "spine_t5",
+   "margin_mm": -7.77,
+   "rule": "spine"
+  },
+  {
+   "a": "roll-motor + roll-mount (right)",
+   "asks_slack": true,
+   "b": "computer",
+   "margin_mm": -7.7,
+   "rule": "part to part"
+  },
+  {
+   "a": "small-pack 5",
+   "asks_slack": true,
+   "b": "clavicle 1",
+   "margin_mm": -7.56,
+   "rule": "part to part"
+  },
+  {
+   "a": "small-pack 5",
+   "asks_slack": true,
+   "b": "spine_t3",
+   "margin_mm": -7.45,
+   "rule": "spine"
+  },
+  {
+   "a": "computer-cooling",
+   "asks_slack": true,
+   "b": "spine_t5_fin",
+   "margin_mm": -7.32,
+   "rule": "spine"
+  },
+  {
+   "a": "neck-motor 1 + neck-mount (tool room)",
+   "asks_slack": true,
+   "b": "small-pack 3",
+   "margin_mm": -7.0,
+   "rule": "tool room"
+  },
+  {
+   "a": "small-pack 1",
+   "asks_slack": true,
+   "b": "spine_t5",
+   "margin_mm": -6.96,
+   "rule": "spine"
+  },
+  {
+   "a": "neck-motor 1 + neck-mount",
+   "asks_slack": true,
+   "b": "spine_t7_fin",
+   "margin_mm": -6.9,
+   "rule": "spine"
+  },
+  {
+   "a": "computer-cooling",
+   "asks_slack": true,
+   "b": "spine_t4",
+   "margin_mm": -6.83,
+   "rule": "spine"
+  },
+  {
+   "a": "small-pack 1",
+   "asks_slack": true,
+   "b": "spine_t7",
+   "margin_mm": -6.76,
+   "rule": "spine"
+  },
+  {
+   "a": "small-pack 5",
+   "asks_slack": true,
+   "b": "computer-cooling",
+   "margin_mm": -6.48,
+   "rule": "part to part"
+  },
+  {
+   "a": "neck-motor 2 + neck-mount",
+   "asks_slack": true,
+   "b": "spine_t3",
+   "margin_mm": -6.39,
+   "rule": "spine"
+  },
+  {
+   "a": "small-pack 2",
+   "asks_slack": true,
+   "b": "spine_t5",
+   "margin_mm": -6.29,
+   "rule": "spine"
+  },
+  {
+   "a": "small-pack 2",
+   "asks_slack": true,
+   "b": "spine_t3",
+   "margin_mm": -6.19,
+   "rule": "spine"
+  },
+  {
+   "a": "small-pack 1",
+   "asks_slack": true,
+   "b": "twist-motor + twist-mount (tool room)",
+   "margin_mm": -5.91,
+   "rule": "tool room"
+  },
+  {
+   "a": "neck-motor 1 + neck-mount (tool room)",
+   "asks_slack": true,
+   "b": "neck-motor 2 + neck-mount",
+   "margin_mm": -5.84,
+   "rule": "tool room"
+  },
+  {
+   "a": "pitch-motor + pitch-mount (left)",
+   "asks_slack": true,
+   "b": "spine_t11",
+   "margin_mm": -5.73,
+   "rule": "spine"
+  },
+  {
+   "a": "pitch-motor + pitch-mount (right)",
+   "asks_slack": true,
+   "b": "spine_t11",
+   "margin_mm": -5.39,
+   "rule": "spine"
+  },
+  {
+   "a": "small-pack 2",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -4.88,
+   "rule": "skin"
+  },
+  {
+   "a": "computer-cooling",
+   "asks_slack": true,
+   "b": "clavicle 1",
+   "margin_mm": -4.56,
+   "rule": "part to part"
+  },
+  {
+   "a": "small-pack 3",
+   "asks_slack": true,
+   "b": "twist-motor + twist-mount",
+   "margin_mm": -4.33,
+   "rule": "part to part"
+  },
+  {
+   "a": "computer",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -4.28,
+   "rule": "skin"
+  },
+  {
+   "a": "neck-motor 2 + neck-mount",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -4.21,
+   "rule": "end planes"
+  },
+  {
+   "a": "neck-motor 2 + neck-mount",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -4.21,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "neck-motor 1 + neck-mount",
+   "asks_slack": true,
+   "b": "spine_t8_fin",
+   "margin_mm": -4.0,
+   "rule": "spine"
+  },
+  {
+   "a": "small-pack 3",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -3.97,
+   "rule": "skin"
+  },
+  {
+   "a": "small-pack 1",
+   "asks_slack": true,
+   "b": "small-pack 5",
+   "margin_mm": -3.95,
+   "rule": "part to part"
+  },
+  {
+   "a": "neck-motor 1 + neck-mount (tool room)",
+   "asks_slack": true,
+   "b": "spine_t5_fin",
+   "margin_mm": -3.91,
+   "rule": "tool room"
+  },
+  {
+   "a": "roll-motor + roll-mount (tool room) (left)",
+   "asks_slack": true,
+   "b": "computer",
+   "margin_mm": -3.9,
+   "rule": "tool room"
+  },
+  {
+   "a": "neck-motor 3 + neck-mount (tool room)",
+   "asks_slack": true,
+   "b": "small-pack 4",
+   "margin_mm": -3.7,
+   "rule": "tool room"
+  },
+  {
+   "a": "roll-motor + roll-mount (tool room) (left)",
+   "asks_slack": true,
+   "b": "spine_l1",
+   "margin_mm": -3.6,
+   "rule": "tool room"
+  },
+  {
+   "a": "small-pack 1",
+   "asks_slack": true,
+   "b": "clavicle 1",
+   "margin_mm": -3.57,
+   "rule": "part to part"
+  },
+  {
+   "a": "roll-motor + roll-mount (tool room) (right)",
+   "asks_slack": true,
+   "b": "spine_l1",
+   "margin_mm": -3.51,
+   "rule": "tool room"
+  },
+  {
+   "a": "twist-motor + twist-mount",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -3.32,
+   "rule": "skin"
+  },
+  {
+   "a": "neck-motor 3 + neck-mount (tool room)",
+   "asks_slack": true,
+   "b": "small-pack 3",
+   "margin_mm": -3.16,
+   "rule": "tool room"
+  },
+  {
+   "a": "neck-motor 1 + neck-mount (tool room)",
+   "asks_slack": true,
+   "b": "spine_t6_fin",
+   "margin_mm": -3.1,
+   "rule": "tool room"
+  },
+  {
+   "a": "small-pack 4",
+   "asks_slack": true,
+   "b": "fall-sweep 2",
+   "margin_mm": -2.87,
+   "rule": "part to part"
+  },
+  {
+   "a": "roll-motor + roll-mount (left)",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -2.79,
+   "rule": "skin"
+  },
+  {
+   "a": "roll-motor + roll-mount (right)",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -2.76,
+   "rule": "skin"
+  },
+  {
+   "a": "roll-motor + roll-mount (left)",
+   "asks_slack": true,
+   "b": "spine_l2",
+   "margin_mm": -2.51,
+   "rule": "spine"
+  },
+  {
+   "a": "neck-motor 3 + neck-mount",
+   "asks_slack": true,
+   "b": "pitch-motor + pitch-mount (left)",
+   "margin_mm": -2.3,
+   "rule": "part to part"
+  },
+  {
+   "a": "computer-cooling",
+   "asks_slack": true,
+   "b": "spine_t6_fin",
+   "margin_mm": -2.23,
+   "rule": "spine"
+  },
+  {
+   "a": "small-pack 1",
+   "asks_slack": true,
+   "b": "spine_t6_fin",
+   "margin_mm": -1.98,
+   "rule": "spine"
+  },
+  {
+   "a": "roll-motor + roll-mount (right)",
+   "asks_slack": true,
+   "b": "spine_l2",
+   "margin_mm": -1.97,
+   "rule": "spine"
+  },
+  {
+   "a": "neck-motor 1 + neck-mount (tool room)",
+   "asks_slack": true,
+   "b": "small-pack 2",
+   "margin_mm": -1.68,
+   "rule": "tool room"
+  },
+  {
+   "a": "neck-motor 2 + neck-mount (tool room)",
+   "asks_slack": true,
+   "b": "small-pack 2",
+   "margin_mm": -1.13,
+   "rule": "tool room"
+  },
+  {
+   "a": "neck-motor 3 + neck-mount",
+   "asks_slack": true,
+   "b": "back-fall-zone 2",
+   "margin_mm": -1.07,
+   "rule": "part to part"
+  },
+  {
+   "a": "neck-motor 1 + neck-mount",
+   "asks_slack": true,
+   "b": "neck-motor 2 + neck-mount",
+   "margin_mm": -0.98,
+   "rule": "part to part"
+  },
+  {
+   "a": "pitch-motor + pitch-mount (right)",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -0.94,
+   "rule": "skin"
+  },
+  {
+   "a": "pitch-motor + pitch-mount (left)",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -0.92,
+   "rule": "skin"
+  },
+  {
+   "a": "neck-motor 1 + neck-mount",
+   "asks_slack": true,
+   "b": "computer-cooling",
+   "margin_mm": -0.26,
+   "rule": "part to part"
+  },
+  {
+   "a": "roll-motor + roll-mount (tool room) (right)",
+   "asks_slack": true,
+   "b": "computer",
+   "margin_mm": -0.25,
+   "rule": "tool room"
+  },
+  {
+   "a": "neck-motor 1 + neck-mount (tool room)",
+   "asks_slack": true,
+   "b": "small-pack 5",
+   "margin_mm": -0.01,
+   "rule": "tool room"
+  },
+  {
+   "a": "small-pack 4",
+   "asks_slack": true,
+   "b": "twist-motor + twist-mount",
+   "margin_mm": 0.26,
+   "rule": "part to part"
+  },
+  {
+   "a": "neck-motor 1 + neck-mount",
+   "asks_slack": true,
+   "b": "pitch-motor + pitch-mount (left)",
+   "margin_mm": 0.42,
+   "rule": "part to part"
+  },
+  {
+   "a": "neck-motor 1 + neck-mount",
+   "asks_slack": true,
+   "b": "small-pack 2",
+   "margin_mm": 0.9,
+   "rule": "part to part"
+  },
+  {
+   "a": "twist-motor + twist-mount (tool room)",
+   "asks_slack": true,
+   "b": "spine_t7",
+   "margin_mm": 0.92,
+   "rule": "tool room"
+  },
+  {
+   "a": "neck-motor 2 + neck-mount",
+   "asks_slack": true,
+   "b": "spine_t2",
+   "margin_mm": 1.28,
+   "rule": "spine"
+  },
+  {
+   "a": "small-pack 1",
+   "asks_slack": true,
+   "b": "back-fall-zone 1",
+   "margin_mm": 1.3,
+   "rule": "part to part"
+  },
+  {
+   "a": "computer-cooling",
+   "asks_slack": true,
+   "b": "fall-sweep 1",
+   "margin_mm": 1.34,
+   "rule": "part to part"
+  },
+  {
+   "a": "neck-motor 1 + neck-mount",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": 1.47,
+   "rule": "skin"
+  },
+  {
+   "a": "computer-cooling",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": 1.47,
+   "rule": "skin"
+  },
+  {
+   "a": "twist-motor + twist-mount",
+   "asks_slack": true,
+   "b": "spine_t8",
+   "margin_mm": 1.67,
+   "rule": "spine"
+  },
+  {
+   "a": "computer-cooling",
+   "asks_slack": true,
+   "b": "spine_t7",
+   "margin_mm": 1.74,
+   "rule": "spine"
+  },
+  {
+   "a": "small-pack 5",
+   "asks_slack": true,
+   "b": "spine_t5",
+   "margin_mm": 1.84,
+   "rule": "spine"
+  },
+  {
+   "a": "small-pack 4",
+   "asks_slack": true,
+   "b": "clavicle 2",
+   "margin_mm": 1.85,
+   "rule": "part to part"
+  },
+  {
+   "a": "computer-cooling",
+   "asks_slack": true,
+   "b": "twist-motor + twist-mount (tool room)",
+   "margin_mm": 1.96,
+   "rule": "tool room"
+  },
+  {
+   "a": "small-pack 6",
+   "asks_slack": true,
+   "b": "twist-motor + twist-mount (tool room)",
+   "margin_mm": 2.13,
+   "rule": "tool room"
+  },
+  {
+   "a": "neck-motor 2 + neck-mount",
+   "asks_slack": true,
+   "b": "spine_t4_fin",
+   "margin_mm": 2.3,
+   "rule": "spine"
+  },
+  {
+   "a": "small-pack 4",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": 2.36,
+   "rule": "skin"
+  },
+  {
+   "a": "small-pack 3",
+   "asks_slack": true,
+   "b": "twist-sector",
+   "margin_mm": 2.37,
+   "rule": "part to part"
+  },
+  {
+   "a": "neck-motor 1 + neck-mount",
+   "asks_slack": true,
+   "b": "small-pack 5",
+   "margin_mm": 2.4,
+   "rule": "part to part"
+  },
+  {
+   "a": "twist-motor + twist-mount (tool room)",
+   "asks_slack": true,
+   "b": "spine_t8",
+   "margin_mm": 2.66,
+   "rule": "tool room"
+  },
+  {
+   "a": "small-pack 3",
+   "asks_slack": true,
+   "b": "twist-motor + twist-mount (tool room)",
+   "margin_mm": 2.82,
+   "rule": "tool room"
+  },
+  {
+   "a": "small-pack 3",
+   "asks_slack": true,
+   "b": "fall-sweep 2",
+   "margin_mm": 2.83,
+   "rule": "part to part"
+  },
+  {
+   "a": "neck-motor 2 + neck-mount",
+   "asks_slack": true,
+   "b": "back-fall-zone 2",
+   "margin_mm": 2.91,
+   "rule": "part to part"
+  },
+  {
+   "a": "small-pack 4",
+   "asks_slack": true,
+   "b": "spine_t6",
+   "margin_mm": 2.91,
+   "rule": "spine"
+  },
+  {
+   "a": "neck-motor 2 + neck-mount",
+   "asks_slack": true,
+   "b": "spine_t3_fin",
+   "margin_mm": 2.94,
+   "rule": "spine"
+  },
+  {
+   "a": "small-pack 5",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": 2.94,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "neck-motor 3 + neck-mount",
+   "asks_slack": true,
+   "b": "clavicle 2",
+   "margin_mm": 2.95,
+   "rule": "part to part"
+  },
+  {
+   "a": "neck-motor 1 + neck-mount (tool room)",
+   "asks_slack": true,
+   "b": "spine_t7",
+   "margin_mm": 3.12,
+   "rule": "tool room"
+  },
+  {
+   "a": "small-pack 2",
+   "asks_slack": true,
+   "b": "spine_t4_fin",
+   "margin_mm": 3.17,
+   "rule": "spine"
+  },
+  {
+   "a": "small-pack 4",
+   "asks_slack": true,
+   "b": "spine_t5",
+   "margin_mm": 3.29,
+   "rule": "spine"
+  },
+  {
+   "a": "neck-motor 3 + neck-mount (tool room)",
+   "asks_slack": true,
+   "b": "clavicle 2",
+   "margin_mm": 3.31,
+   "rule": "tool room"
+  },
+  {
+   "a": "small-pack 6",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": 3.35,
+   "rule": "skin"
+  },
+  {
+   "a": "small-pack 4",
+   "asks_slack": true,
+   "b": "twist-sector",
+   "margin_mm": 3.41,
+   "rule": "part to part"
+  },
+  {
+   "a": "small-pack 5",
+   "asks_slack": true,
+   "b": "spine_t2",
+   "margin_mm": 3.5,
+   "rule": "spine"
+  },
+  {
+   "a": "neck-motor 2 + neck-mount",
+   "asks_slack": true,
+   "b": "spine_t5_fin",
+   "margin_mm": 3.72,
+   "rule": "spine"
+  },
+  {
+   "a": "small-pack 2",
+   "asks_slack": true,
+   "b": "spine_t2",
+   "margin_mm": 4.09,
+   "rule": "spine"
+  },
+  {
+   "a": "small-pack 2",
+   "asks_slack": true,
+   "b": "spine_t3_fin",
+   "margin_mm": 4.4,
+   "rule": "spine"
+  },
+  {
+   "a": "small-pack 5",
+   "asks_slack": true,
+   "b": "spine_t3_fin",
+   "margin_mm": 4.41,
+   "rule": "spine"
+  },
+  {
+   "a": "neck-motor 2 + neck-mount",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": 4.61,
+   "rule": "skin"
+  },
+  {
+   "a": "computer-cooling",
+   "asks_slack": true,
+   "b": "spine_t4_fin",
+   "margin_mm": 4.63,
+   "rule": "spine"
+  },
+  {
+   "a": "small-pack 1",
+   "asks_slack": true,
+   "b": "spine_t5_fin",
+   "margin_mm": 4.7,
+   "rule": "spine"
+  },
+  {
+   "a": "pitch-motor + pitch-mount (left)",
+   "asks_slack": true,
+   "b": "computer",
+   "margin_mm": 4.99,
+   "rule": "part to part"
+  },
+  {
+   "a": "twist-motor + twist-mount",
+   "asks_slack": true,
+   "b": "spine_t7",
+   "margin_mm": 5.2,
+   "rule": "spine"
+  },
+  {
+   "a": "pitch-motor + pitch-mount (right)",
+   "asks_slack": true,
+   "b": "computer",
+   "margin_mm": 5.24,
+   "rule": "part to part"
+  },
+  {
+   "a": "twist-motor + twist-mount",
+   "asks_slack": false,
+   "b": "spine",
+   "margin_mm": 5.25,
+   "rule": "held"
+  },
+  {
+   "a": "small-pack 4",
+   "asks_slack": true,
+   "b": "spine_t7",
+   "margin_mm": 5.33,
+   "rule": "spine"
+  },
+  {
+   "a": "neck-motor 2 + neck-mount",
+   "asks_slack": true,
+   "b": "spine_t1",
+   "margin_mm": 5.49,
+   "rule": "spine"
+  },
+  {
+   "a": "roll-motor + roll-mount (left)",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": 5.5,
+   "rule": "end planes"
+  },
+  {
+   "a": "roll-motor + roll-mount (right)",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": 5.5,
+   "rule": "end planes"
+  },
+  {
+   "a": "roll-motor + roll-mount (left)",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": 5.5,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "roll-motor + roll-mount (right)",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": 5.5,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "neck-motor 1 + neck-mount",
+   "asks_slack": true,
+   "b": "spine_t4_fin",
+   "margin_mm": 5.61,
+   "rule": "spine"
+  },
+  {
+   "a": "neck-motor 1 + neck-mount",
+   "asks_slack": true,
+   "b": "small-pack 1",
+   "margin_mm": 5.66,
+   "rule": "part to part"
+  },
+  {
+   "a": "neck-motor 1 + neck-mount (tool room)",
+   "asks_slack": true,
+   "b": "computer-cooling",
+   "margin_mm": 5.68,
+   "rule": "tool room"
+  },
+  {
+   "a": "neck-motor 1 + neck-mount",
+   "asks_slack": true,
+   "b": "neck-motor 3 + neck-mount (tool room)",
+   "margin_mm": 5.73,
+   "rule": "tool room"
+  },
+  {
+   "a": "neck-motor 1 + neck-mount (tool room)",
+   "asks_slack": true,
+   "b": "spine_t4_fin",
+   "margin_mm": 5.95,
+   "rule": "tool room"
+  },
+  {
+   "a": "small-pack 1",
+   "asks_slack": true,
+   "b": "fall-sweep 1",
+   "margin_mm": 5.99,
+   "rule": "part to part"
+  },
+  {
+   "a": "small-pack 1",
+   "asks_slack": true,
+   "b": "spine_t4",
+   "margin_mm": 6.01,
+   "rule": "spine"
+  },
+  {
+   "a": "small-pack 3",
+   "asks_slack": true,
+   "b": "clavicle 2",
+   "margin_mm": 6.49,
+   "rule": "part to part"
+  },
+  {
+   "a": "small-pack 4",
+   "asks_slack": true,
+   "b": "twist-motor + twist-mount (tool room)",
+   "margin_mm": 6.64,
+   "rule": "tool room"
+  },
+  {
+   "a": "neck-motor 3 + neck-mount",
+   "asks_slack": true,
+   "b": "spine_t5",
+   "margin_mm": 6.97,
+   "rule": "spine"
+  },
+  {
+   "a": "neck-motor 1 + neck-mount (tool room)",
+   "asks_slack": true,
+   "b": "spine_t4",
+   "margin_mm": 7.0,
+   "rule": "tool room"
+  },
+  {
+   "a": "computer",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": 7.0,
+   "rule": "end planes"
+  },
+  {
+   "a": "computer",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": 7.0,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "small-pack 2",
+   "asks_slack": true,
+   "b": "spine_t6",
+   "margin_mm": 7.13,
+   "rule": "spine"
+  },
+  {
+   "a": "computer-cooling",
+   "asks_slack": true,
+   "b": "spine_t3",
+   "margin_mm": 7.19,
+   "rule": "spine"
+  },
+  {
+   "a": "small-pack 3",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": 7.56,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "small-pack 2",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": 7.58,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "small-pack 1",
+   "asks_slack": true,
+   "b": "spine_t7_fin",
+   "margin_mm": 7.67,
+   "rule": "spine"
+  },
+  {
+   "a": "small-pack 3",
+   "asks_slack": true,
+   "b": "spine_t5",
+   "margin_mm": 7.71,
+   "rule": "spine"
+  },
+  {
+   "a": "twist-motor + twist-mount",
+   "asks_slack": true,
+   "b": "spine_t9",
+   "margin_mm": 8.07,
+   "rule": "spine"
+  },
+  {
+   "a": "small-pack 2",
+   "asks_slack": true,
+   "b": "twist-motor + twist-mount (tool room)",
+   "margin_mm": 8.15,
+   "rule": "tool room"
+  },
+  {
+   "a": "pitch-motor + pitch-mount (tool room) (right)",
+   "asks_slack": true,
+   "b": "small-pack 6",
+   "margin_mm": 8.48,
+   "rule": "tool room"
+  },
+  {
+   "a": "small-pack 3",
+   "asks_slack": true,
+   "b": "spine_t6",
+   "margin_mm": 8.64,
+   "rule": "spine"
+  },
+  {
+   "a": "computer",
+   "asks_slack": true,
+   "b": "twist-motor + twist-mount",
+   "margin_mm": 8.75,
+   "rule": "part to part"
+  },
+  {
+   "a": "small-pack 5",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": 8.76,
+   "rule": "end planes"
+  },
+  {
+   "a": "neck-motor 2 + neck-mount",
+   "asks_slack": true,
+   "b": "spine_t6",
+   "margin_mm": 8.78,
+   "rule": "spine"
+  },
+  {
+   "a": "twist-motor + twist-mount (tool room)",
+   "asks_slack": true,
+   "b": "spine_t9",
+   "margin_mm": 9.07,
+   "rule": "tool room"
+  },
+  {
+   "a": "small-pack 3",
+   "asks_slack": true,
+   "b": "spine_t7",
+   "margin_mm": 9.07,
+   "rule": "spine"
+  },
+  {
+   "a": "small-pack 6",
+   "asks_slack": true,
+   "b": "spine_t12",
+   "margin_mm": 9.41,
+   "rule": "spine"
+  },
+  {
+   "a": "twist-motor + twist-mount (tool room)",
+   "asks_slack": true,
+   "b": "spine_t6",
+   "margin_mm": 9.95,
+   "rule": "tool room"
+  },
+  {
+   "a": "computer",
+   "asks_slack": true,
+   "b": "spine_l2",
+   "margin_mm": 9.97,
+   "rule": "spine"
+  }
+ ],
+ "not_placed": [
+  {
+   "tenant": "neck-motor",
+   "what": "its cables to the neck"
+  },
+  {
+   "tenant": "pitch-motor",
+   "what": "its Bowden cables to the shoulder"
+  },
+  {
+   "tenant": "roll-motor",
+   "what": "its Bowden cables to the shoulder"
+  },
+  {
+   "tenant": "small-pack",
+   "what": "its cables"
+  },
+  {
+   "tenant": "computer",
+   "what": "its cables"
+  },
+  {
+   "tenant": "computer-cooling",
+   "what": "its heat path to the computer and its air path"
+  },
+  {
+   "tenant": "twist-motor",
+   "what": "its cable pair to the twist sector"
+  }
+ ],
+ "outcome": "no fit found",
+ "parts": [
+  {
+   "axis": [
+    0.4345,
+    -0.0483,
+    0.8994
+   ],
+   "centre_mm": [
+    -69.35,
+    32.39,
+    -131.97
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": false,
+   "part": "neck-motor 1 + neck-mount",
+   "region": "inside-cage",
+   "rpy_deg": [
+    23.051,
+    12.201,
+    57.25
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "diameter": 55,
+     "length": 56.5,
+     "type": "cylinder"
+    },
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      31.25
+     ],
+     "diameter": 61,
+     "length": 6,
+     "type": "cylinder"
+    },
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      39.25
+     ],
+     "diameter": 60,
+     "length": 10,
+     "type": "cylinder"
+    }
+   ],
+   "tenant": "neck-motor"
+  },
+  {
+   "axis": [
+    0.759,
+    0.2301,
+    0.6091
+   ],
+   "centre_mm": [
+    -45.62,
+    46.36,
+    -46.53
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": false,
+   "part": "neck-motor 2 + neck-mount",
+   "region": "inside-cage",
+   "rpy_deg": [
+    49.511,
+    -20.265,
+    123.339
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "diameter": 55,
+     "length": 56.5,
+     "type": "cylinder"
+    },
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      31.25
+     ],
+     "diameter": 61,
+     "length": 6,
+     "type": "cylinder"
+    },
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      39.25
+     ],
+     "diameter": 60,
+     "length": 10,
+     "type": "cylinder"
+    }
+   ],
+   "tenant": "neck-motor"
+  },
+  {
+   "axis": [
+    0.3618,
+    -0.398,
+    0.843
+   ],
+   "centre_mm": [
+    -52.28,
+    77.29,
+    -106.95
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": false,
+   "part": "neck-motor 3 + neck-mount",
+   "region": "inside-cage",
+   "rpy_deg": [
+    -28.924,
+    -15.595,
+    -163.671
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "diameter": 55,
+     "length": 56.5,
+     "type": "cylinder"
+    },
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      31.25
+     ],
+     "diameter": 61,
+     "length": 6,
+     "type": "cylinder"
+    },
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      39.25
+     ],
+     "diameter": 60,
+     "length": 10,
+     "type": "cylinder"
+    }
+   ],
+   "tenant": "neck-motor"
+  },
+  {
+   "axis": [
+    -0.1838,
+    -0.8633,
+    -0.47
+   ],
+   "centre_mm": [
+    -9.46,
+    -78.62,
+    -188.25
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": true,
+   "part": "pitch-motor + pitch-mount",
+   "region": "inside-cage",
+   "rpy_deg": [
+    -172.677,
+    61.717,
+    86.285
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "diameter": 98,
+     "length": 61.7,
+     "type": "cylinder"
+    },
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      33.85
+     ],
+     "diameter": 104,
+     "length": 6,
+     "type": "cylinder"
+    },
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      44.85
+     ],
+     "diameter": 34.9,
+     "length": 16,
+     "type": "cylinder"
+    }
+   ],
+   "tenant": "pitch-motor"
+  },
+  {
+   "axis": [
+    0.0016,
+    -0.0297,
+    -0.9996
+   ],
+   "centre_mm": [
+    6.81,
+    -63.98,
+    -267.39
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": true,
+   "part": "roll-motor + roll-mount",
+   "region": "inside-cage",
+   "rpy_deg": [
+    179.207,
+    1.509,
+    65.362
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "diameter": 79,
+     "length": 67,
+     "type": "cylinder"
+    },
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      36.5
+     ],
+     "diameter": 85,
+     "length": 6,
+     "type": "cylinder"
+    },
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      47.5
+     ],
+     "diameter": 43,
+     "length": 16,
+     "type": "cylinder"
+    }
+   ],
+   "tenant": "roll-motor"
+  },
+  {
+   "axis": [
+    -0.3303,
+    0.7624,
+    0.5564
+   ],
+   "centre_mm": [
+    -27.86,
+    -55.86,
+    -107.2
+   ],
+   "clearance_mm": 0.0,
+   "mirrored": false,
+   "part": "small-pack 1",
+   "region": "in the ribs",
+   "rpy_deg": [
+    53.286,
+    21.449,
+    -171.829
+   ],
+   "shape_names": {
+    "small-pack": "4 on 3"
+   },
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "half": [
+      47.6,
+      23.6,
+      43
+     ],
+     "type": "box"
+    }
+   ],
+   "tenant": "small-pack"
+  },
+  {
+   "axis": [
+    -0.2456,
+    0.912,
+    -0.3284
+   ],
+   "centre_mm": [
+    10.7,
+    6.45,
+    -75.78
+   ],
+   "clearance_mm": 0.0,
+   "mirrored": false,
+   "part": "small-pack 2",
+   "region": "in the ribs",
+   "rpy_deg": [
+    -119.384,
+    47.981,
+    -7.63
+   ],
+   "shape_names": {
+    "small-pack": "4 on 3"
+   },
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "half": [
+      47.6,
+      23.6,
+      43
+     ],
+     "type": "box"
+    }
+   ],
+   "tenant": "small-pack"
+  },
+  {
+   "axis": [
+    -0.7214,
+    -0.5951,
+    -0.3542
+   ],
+   "centre_mm": [
+    22.93,
+    59.86,
+    -120.07
+   ],
+   "clearance_mm": 0.0,
+   "mirrored": false,
+   "part": "small-pack 3",
+   "region": "in the ribs",
+   "rpy_deg": [
+    130.175,
+    56.695,
+    -15.272
+   ],
+   "shape_names": {
+    "small-pack": "4 on 3"
+   },
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "half": [
+      47.6,
+      23.6,
+      43
+     ],
+     "type": "box"
+    }
+   ],
+   "tenant": "small-pack"
+  },
+  {
+   "axis": [
+    -0.6553,
+    -0.6059,
+    -0.4512
+   ],
+   "centre_mm": [
+    19.12,
+    62.4,
+    -119.67
+   ],
+   "clearance_mm": 0.0,
+   "mirrored": false,
+   "part": "small-pack 4",
+   "region": "in the ribs",
+   "rpy_deg": [
+    137.215,
+    52.068,
+    -6.804
+   ],
+   "shape_names": {
+    "small-pack": "4 on 3"
+   },
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "half": [
+      47.6,
+      23.6,
+      43
+     ],
+     "type": "box"
+    }
+   ],
+   "tenant": "small-pack"
+  },
+  {
+   "axis": [
+    0.334,
+    -0.8707,
+    0.3609
+   ],
+   "centre_mm": [
+    13.03,
+    18.31,
+    -73.29
+   ],
+   "clearance_mm": 0.0,
+   "mirrored": false,
+   "part": "small-pack 5",
+   "region": "in the ribs",
+   "rpy_deg": [
+    55.862,
+    49.972,
+    -6.448
+   ],
+   "shape_names": {
+    "small-pack": "4 on 3"
+   },
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "half": [
+      47.6,
+      23.6,
+      43
+     ],
+     "type": "box"
+    }
+   ],
+   "tenant": "small-pack"
+  },
+  {
+   "axis": [
+    0.0252,
+    -0.1954,
+    0.9804
+   ],
+   "centre_mm": [
+    41.59,
+    -22.01,
+    -214.31
+   ],
+   "clearance_mm": 0.0,
+   "mirrored": false,
+   "part": "small-pack 6",
+   "region": "in the ribs",
+   "rpy_deg": [
+    -0.427,
+    11.352,
+    -84.819
+   ],
+   "shape_names": {
+    "small-pack": "row"
+   },
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "half": [
+      81.45,
+      13.8,
+      43
+     ],
+     "type": "box"
+    }
+   ],
+   "tenant": "small-pack"
+  },
+  {
+   "axis": [
+    -0.9956,
+    0.0493,
+    0.0794
+   ],
+   "centre_mm": [
+    67.19,
+    9.99,
+    -257.66
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": false,
+   "part": "computer",
+   "region": "in the ribs",
+   "rpy_deg": [
+    -3.489,
+    85.438,
+    173.665
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "half": [
+      62.5,
+      52.3,
+      22.5
+     ],
+     "type": "box"
+    }
+   ],
+   "tenant": "computer"
+  },
+  {
+   "axis": [
+    0.1998,
+    0.6454,
+    -0.7373
+   ],
+   "centre_mm": [
+    -36.73,
+    -63.35,
+    -107.24
+   ],
+   "clearance_mm": 0.0,
+   "mirrored": false,
+   "part": "computer-cooling",
+   "region": "in the ribs",
+   "rpy_deg": [
+    157.22,
+    -36.903,
+    107.765
+   ],
+   "shape_names": {
+    "computer-cooling": "brick"
+   },
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "half": [
+      60,
+      50,
+      22.1
+     ],
+     "type": "box"
+    }
+   ],
+   "tenant": "computer-cooling"
+  },
+  {
+   "axis": [
+    -0.9077,
+    0.3039,
+    -0.2894
+   ],
+   "centre_mm": [
+    43.33,
+    -41.71,
+    -139.18
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": false,
+   "part": "twist-motor + twist-mount",
+   "region": "inside-cage",
+   "rpy_deg": [
+    107.219,
+    -12.186,
+    -112.257
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "diameter": 79,
+     "length": 67,
+     "type": "cylinder"
+    },
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      36.5
+     ],
+     "diameter": 85,
+     "length": 6,
+     "type": "cylinder"
+    },
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      47.5
+     ],
+     "diameter": 43,
+     "length": 16,
+     "type": "cylinder"
+    }
+   ],
+   "tenant": "twist-motor"
+  }
+ ],
+ "proofs": [],
+ "room_alone": [
+  {
+   "best_mm": 4.76,
+   "part": "neck-motor 1 + neck-mount"
+  },
+  {
+   "best_mm": 4.76,
+   "part": "neck-motor 2 + neck-mount"
+  },
+  {
+   "best_mm": 4.76,
+   "part": "neck-motor 3 + neck-mount"
+  },
+  {
+   "best_mm": -8.23,
+   "part": "pitch-motor + pitch-mount"
+  },
+  {
+   "best_mm": -3.36,
+   "part": "roll-motor + roll-mount"
+  },
+  {
+   "best_mm": 9.03,
+   "part": "small-pack 1"
+  },
+  {
+   "best_mm": 9.03,
+   "part": "small-pack 2"
+  },
+  {
+   "best_mm": 9.03,
+   "part": "small-pack 3"
+  },
+  {
+   "best_mm": 9.03,
+   "part": "small-pack 4"
+  },
+  {
+   "best_mm": 9.03,
+   "part": "small-pack 5"
+  },
+  {
+   "best_mm": 9.03,
+   "part": "small-pack 6"
+  },
+  {
+   "best_mm": 1.16,
+   "part": "computer"
+  },
+  {
+   "best_mm": 7.41,
+   "part": "computer-cooling"
+  },
+  {
+   "best_mm": -2.98,
+   "part": "twist-motor + twist-mount"
+  }
+ ],
+ "sampled_slack_mm": -20.14,
+ "schema": "placement-run/1",
+ "seeds": [
+  -23.6,
+  -22.1
+ ],
+ "segment": "seg.thorax",
+ "settings": {
+  "coarse_mm": 12.0,
+  "elite": 8,
+  "fine_mm": 4.0,
+  "lps": 60,
+  "more": 60,
+  "push": 60,
+  "refine": 6,
+  "rethrow": 12,
+  "starts": 32,
+  "throws": 24,
+  "tries": 48
+ },
+ "slack_mm": -22.1,
+ "solver": "3",
+ "spread": {
+  "back": {
+   "left_l": 0.088,
+   "need_l": 0.0,
+   "ok": true
+  },
+  "breast": {
+   "left_l": 0.724,
+   "need_l": 0.8,
+   "ok": false
+  },
+  "inside-cage": {
+   "left_l": 2.057,
+   "need_l": 0.386,
+   "ok": true
+  },
+  "segment": {
+   "left_l": 3.618,
+   "need_l": 0.08,
+   "ok": true
+  }
+ },
+ "starts_used": 8,
+ "tenants": [
+  {
+   "count": 1,
+   "id": "frame",
+   "role": "wall"
+  },
+  {
+   "count": 1,
+   "id": "breast-padding",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "shell-skin",
+   "role": "wall"
+  },
+  {
+   "count": 1,
+   "id": "chest-fall-zone",
+   "role": "wall"
+  },
+  {
+   "count": 1,
+   "id": "back-fall-zone",
+   "role": "reserve"
+  },
+  {
+   "count": 1,
+   "id": "catch-rig-hardpoint",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "harness",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "comms-imu",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "sensors",
+   "role": "spread"
+  },
+  {
+   "count": 2,
+   "id": "clavicle",
+   "role": "fixed"
+  },
+  {
+   "count": 3,
+   "id": "neck-motor",
+   "role": "near"
+  },
+  {
+   "count": 3,
+   "id": "neck-mount",
+   "role": "attached"
+  },
+  {
+   "count": 2,
+   "id": "pitch-motor",
+   "role": "float"
+  },
+  {
+   "count": 2,
+   "id": "pitch-mount",
+   "role": "attached"
+  },
+  {
+   "count": 2,
+   "id": "roll-motor",
+   "role": "float"
+  },
+  {
+   "count": 2,
+   "id": "roll-mount",
+   "role": "attached"
+  },
+  {
+   "count": 1,
+   "id": "conduits",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "fall-sweep",
+   "role": "reserve"
+  },
+  {
+   "count": 6,
+   "id": "small-pack",
+   "role": "float"
+  },
+  {
+   "count": 1,
+   "id": "computer",
+   "role": "float"
+  },
+  {
+   "count": 1,
+   "id": "computer-cooling",
+   "role": "float"
+  },
+  {
+   "count": 1,
+   "id": "spine-column-block",
+   "role": "wall"
+  },
+  {
+   "count": 1,
+   "id": "spine-column-junction",
+   "role": "wall"
+  },
+  {
+   "count": 1,
+   "id": "spine-column-lumbar",
+   "role": "wall"
+  },
+  {
+   "count": 1,
+   "id": "twist-motor",
+   "role": "near"
+  },
+  {
+   "count": 1,
+   "id": "twist-mount",
+   "role": "attached"
+  },
+  {
+   "count": 1,
+   "id": "twist-sector",
+   "role": "fixed"
+  }
+ ],
+ "variant": null
+}

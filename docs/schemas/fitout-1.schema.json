@@ -88,6 +88,15 @@
       },
       "description": "for every subject in play that involves this segment, the splits this fit-out can host (an empty list: none)"
     },
+    "restates": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true,
+      "minItems": 1,
+      "description": "ids of the segment's allowances this fit-out states itself, in full, under tenants: its body plans do not count them twice (body plans brief 3)"
+    },
     "tenants": {
       "type": "array",
       "items": {

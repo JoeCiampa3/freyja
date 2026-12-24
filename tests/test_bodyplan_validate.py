@@ -299,3 +299,19 @@ def test_a_date_in_a_record_does_not_break_the_inputs_hash(root):
     rec = dict(fx.RECORDS["seg.alpha"], reviewed=__import__("datetime").date(2026, 12, 10))
     fx.write_yaml(root / "thread" / "records" / "seg.alpha.yaml", rec)
     assert len(level0.inputs_hash(load.load(root))) == 12
+
+
+def test_a_fit_out_may_restate_only_its_own_segments_allowances(tmp_path):
+    """Body plans brief 3: the allowance is not counted twice, and a wrong id is an error."""
+    from bodyplan import level0
+    root = fx.make(tmp_path)
+    ids = lambda: {t["id"] for t in level0.contents(level0.build_doc(load.load(root), None), {"seg.alpha": "fo.alpha.a"}, {}, "seg.alpha")}
+    fo = copy.deepcopy(fx.FITOUTS["fo.alpha.a"])
+    before = ids()
+    fo.update(restates=["frame"], tenants=fo["tenants"] + [{"id": "own-frame", "name": "Its own frame", "volume_l": 0.7, "mass_kg": 0.6, "confidence": "estimate", "source": "fixture"}])
+    fx.write_yaml(root / "bodyplan" / "fitouts" / "fo.alpha.a.yaml", fo)
+    assert validate.validate(load.load(root)) == []
+    assert ids() == before - {"frame"} | {"own-frame"} and "frame" in before
+    fo["restates"] = ["skin"]
+    fx.write_yaml(root / "bodyplan" / "fitouts" / "fo.alpha.a.yaml", fo)
+    one(root, "bodyplan/fitouts/fo.alpha.a.yaml", "restates/0")

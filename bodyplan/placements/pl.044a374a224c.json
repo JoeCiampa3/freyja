@@ -1,0 +1,533 @@
+{
+ "binding": [
+  {
+   "a": "switchgear",
+   "asks_slack": true,
+   "b": "spine_l5",
+   "margin_mm": -12.87,
+   "rule": "spine"
+  },
+  {
+   "a": "dcdc",
+   "asks_slack": true,
+   "b": "spine_l5",
+   "margin_mm": -12.83,
+   "rule": "spine"
+  },
+  {
+   "a": "switchgear",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -12.83,
+   "rule": "end planes"
+  },
+  {
+   "a": "switchgear",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -12.83,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "dcdc",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -12.83,
+   "rule": "skin"
+  },
+  {
+   "a": "switchgear",
+   "asks_slack": true,
+   "b": "dcdc",
+   "margin_mm": -12.83,
+   "rule": "part to part"
+  },
+  {
+   "a": "brake-resistor",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -12.78,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "brake-resistor",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -12.78,
+   "rule": "end planes"
+  },
+  {
+   "a": "brake-resistor",
+   "asks_slack": true,
+   "b": "spine_l3",
+   "margin_mm": -12.56,
+   "rule": "spine"
+  },
+  {
+   "a": "dcdc",
+   "asks_slack": true,
+   "b": "spine_l4",
+   "margin_mm": -12.49,
+   "rule": "spine"
+  }
+ ],
+ "converged": true,
+ "estimates": [
+  "switchgear"
+ ],
+ "fixed": [],
+ "generated_by": "fy bodyplan place (tools/placement/runs.py)",
+ "held": [],
+ "id": "pl.044a374a224c",
+ "inputs": {
+  "envelope": "1fc6d23c4c8f",
+  "ledger": "abdomen",
+  "regions": {
+   "on the chest": {
+    "base": "any",
+    "hold": [
+     "upper rim"
+    ],
+    "planes": [
+     [
+      0.6697,
+      0.0,
+      -0.7427,
+      105.12
+     ],
+     [
+      -0.1849,
+      0.0,
+      -0.9828,
+      128.45
+     ],
+     [
+      0.0,
+      -0.3092,
+      -0.951,
+      124.79
+     ],
+     [
+      0.0,
+      0.3092,
+      -0.951,
+      124.79
+     ]
+    ],
+    "reach_mm": 25
+   },
+   "on the pelvis": {
+    "base": "any",
+    "hold": [
+     "lower rim"
+    ],
+    "planes": [
+     [
+      0.6697,
+      0.0,
+      0.7427,
+      17.87
+     ],
+     [
+      -0.1849,
+      0.0,
+      0.9828,
+      4.53
+     ],
+     [
+      -0.0082,
+      -0.3091,
+      0.951,
+      4.23
+     ],
+     [
+      -0.0082,
+      0.3091,
+      0.951,
+      4.23
+     ]
+    ],
+    "reach_mm": 25
+   }
+  },
+  "shell_mm": 5.0,
+  "spine": "572cd53582d7"
+ },
+ "margins": [
+  {
+   "a": "switchgear",
+   "asks_slack": true,
+   "b": "spine_l5",
+   "margin_mm": -12.87,
+   "rule": "spine"
+  },
+  {
+   "a": "dcdc",
+   "asks_slack": true,
+   "b": "spine_l5",
+   "margin_mm": -12.83,
+   "rule": "spine"
+  },
+  {
+   "a": "switchgear",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -12.83,
+   "rule": "end planes"
+  },
+  {
+   "a": "switchgear",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -12.83,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "dcdc",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -12.83,
+   "rule": "skin"
+  },
+  {
+   "a": "switchgear",
+   "asks_slack": true,
+   "b": "dcdc",
+   "margin_mm": -12.83,
+   "rule": "part to part"
+  },
+  {
+   "a": "brake-resistor",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -12.78,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "brake-resistor",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -12.78,
+   "rule": "end planes"
+  },
+  {
+   "a": "brake-resistor",
+   "asks_slack": true,
+   "b": "spine_l3",
+   "margin_mm": -12.56,
+   "rule": "spine"
+  },
+  {
+   "a": "dcdc",
+   "asks_slack": true,
+   "b": "spine_l4",
+   "margin_mm": -12.49,
+   "rule": "spine"
+  },
+  {
+   "a": "switchgear",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -11.16,
+   "rule": "skin"
+  },
+  {
+   "a": "dcdc",
+   "asks_slack": true,
+   "b": "brake-resistor",
+   "margin_mm": -11.1,
+   "rule": "part to part"
+  },
+  {
+   "a": "dcdc",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -10.58,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "brake-resistor",
+   "asks_slack": true,
+   "b": "spine_l2",
+   "margin_mm": -9.98,
+   "rule": "spine"
+  },
+  {
+   "a": "dcdc",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -9.32,
+   "rule": "end planes"
+  },
+  {
+   "a": "dcdc",
+   "asks_slack": true,
+   "b": "spine_l3",
+   "margin_mm": -7.3,
+   "rule": "spine"
+  },
+  {
+   "a": "brake-resistor",
+   "asks_slack": true,
+   "b": "spine_l4",
+   "margin_mm": -5.82,
+   "rule": "spine"
+  },
+  {
+   "a": "switchgear",
+   "asks_slack": true,
+   "b": "spine_l3",
+   "margin_mm": -5.79,
+   "rule": "spine"
+  },
+  {
+   "a": "switchgear",
+   "asks_slack": true,
+   "b": "spine_l4",
+   "margin_mm": -5.28,
+   "rule": "spine"
+  },
+  {
+   "a": "brake-resistor",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -5.03,
+   "rule": "skin"
+  },
+  {
+   "a": "switchgear",
+   "asks_slack": true,
+   "b": "spine_l2",
+   "margin_mm": -2.34,
+   "rule": "spine"
+  }
+ ],
+ "not_placed": [
+  {
+   "tenant": "switchgear",
+   "what": "its cables"
+  },
+  {
+   "tenant": "dcdc",
+   "what": "its cables"
+  },
+  {
+   "tenant": "brake-resistor",
+   "what": "its cables and what it heats"
+  }
+ ],
+ "outcome": "no fit found",
+ "parts": [
+  {
+   "axis": [
+    0.1944,
+    0.9809,
+    0.0
+   ],
+   "centre_mm": [
+    14.49,
+    69.97,
+    -78.02
+   ],
+   "clearance_mm": 0.0,
+   "mirrored": false,
+   "part": "switchgear",
+   "region": "on the pelvis",
+   "rpy_deg": [
+    -101.212,
+    -90.0,
+    0.0
+   ],
+   "shape_names": {
+    "switchgear": "brick"
+   },
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "half": [
+      62,
+      45,
+      25.6
+     ],
+     "type": "box"
+    }
+   ],
+   "tenant": "switchgear"
+  },
+  {
+   "axis": [
+    -0.846,
+    0.5331,
+    0.0
+   ],
+   "centre_mm": [
+    30.15,
+    -23.92,
+    -91.46
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": false,
+   "part": "dcdc",
+   "region": "on the pelvis",
+   "rpy_deg": [
+    -90.0,
+    1.205,
+    57.783
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "half": [
+      95.5,
+      43.05,
+      19.95
+     ],
+     "type": "box"
+    }
+   ],
+   "tenant": "dcdc"
+  },
+  {
+   "axis": [
+    -0.0062,
+    -0.1114,
+    0.9938
+   ],
+   "centre_mm": [
+    54.18,
+    -26.37,
+    -21.13
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": false,
+   "part": "brake-resistor",
+   "region": "on the chest",
+   "rpy_deg": [
+    5.653,
+    -3.016,
+    24.808
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "half": [
+      33,
+      24,
+      30
+     ],
+     "type": "box"
+    }
+   ],
+   "tenant": "brake-resistor"
+  }
+ ],
+ "proofs": [],
+ "room_alone": [
+  {
+   "best_mm": -3.94,
+   "part": "switchgear"
+  },
+  {
+   "best_mm": -10.83,
+   "part": "dcdc"
+  },
+  {
+   "best_mm": 6.87,
+   "part": "brake-resistor"
+  }
+ ],
+ "sampled_slack_mm": -12.83,
+ "schema": "placement-run/1",
+ "seeds": [
+  -12.87,
+  -12.97
+ ],
+ "segment": "seg.abdomen",
+ "settings": {
+  "coarse_mm": 12.0,
+  "elite": 4,
+  "fine_mm": 4.0,
+  "lps": 60,
+  "more": 60,
+  "push": 60,
+  "refine": 4,
+  "rethrow": 12,
+  "starts": 16,
+  "throws": 24,
+  "tries": 48
+ },
+ "slack_mm": -12.87,
+ "solver": "3",
+ "spread": {
+  "segment": {
+   "left_l": 1.573,
+   "need_l": 0.468,
+   "ok": true
+  }
+ },
+ "starts_used": 8,
+ "tenants": [
+  {
+   "count": 1,
+   "id": "waist-link",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "lower-ribs",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "shell-skin",
+   "role": "wall"
+  },
+  {
+   "count": 1,
+   "id": "harness",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "sensors",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "switchgear",
+   "role": "float"
+  },
+  {
+   "count": 1,
+   "id": "dcdc",
+   "role": "float"
+  },
+  {
+   "count": 1,
+   "id": "brake-resistor",
+   "role": "float"
+  },
+  {
+   "count": 1,
+   "id": "spine-column-lumbar",
+   "role": "wall"
+  }
+ ],
+ "variant": {
+  "rule_off": "held"
+ }
+}

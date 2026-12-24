@@ -21,7 +21,13 @@ from placement import bodies as bd  # noqa: E402
 # one colour per kind of part, the same in every picture
 COLOURS = {"battery-pack": "#1baf7a", "compute": "#2a78d6", "devkit": "#2a78d6", "cooling": "#86b6ef", "power-distribution": "#eda100", "neck-unit": "#4a3aa7", "spine-actuator": "#e34948",
            "pitch-unit": "#eb6834", "roll-unit": "#eb6834", "yaw-unit": "#f0a27f", "hip-unit-1": "#eb6834", "hip-unit-2": "#eb6834", "rotation-unit": "#f0a27f", "cable-stages": "#e87ba4",
-           "knee-motor": "#4a3aa7", "ankle-motor": "#4a3aa7", "elbow-drive": "#4a3aa7"}
+           "knee-motor": "#4a3aa7", "ankle-motor": "#4a3aa7", "elbow-drive": "#4a3aa7",
+           # memo 148's mounted parts
+           "small-pack": "#1baf7a", "computer": "#2a78d6", "computer-cooling": "#86b6ef", "switchgear": "#eda100", "dcdc": "#eda100", "brake-resistor": "#eda100", "neck-motor": "#4a3aa7",
+           "spine-fe-motor": "#e34948", "spine-side-motor": "#e34948", "twist-motor": "#e34948", "spine-fe-set": "#e87ba4", "spine-side-set": "#e87ba4", "spine-side-top": "#e87ba4",
+           "spine-fe-board": "#d9c36a", "pitch-motor": "#eb6834", "roll-motor": "#eb6834", "yaw-motor": "#eb6834", "hip1-motor": "#eb6834", "hip2-motor": "#eb6834", "rotation-motor": "#f0a27f",
+           "rotation-stage": "#e87ba4", "hip1-board": "#d9c36a", "hip-boards": "#d9c36a", "knee-board": "#d9c36a", "ankle-boards": "#d9c36a", "yaw-board": "#d9c36a", "elbow-board": "#d9c36a",
+           "knee-drive": "#4a3aa7", "ankle-drive": "#4a3aa7", "elbow-motor": "#4a3aa7"}
 FIXED, SPINE = "#b9b7ae", "#8b8980"
 VIEWS = (("from the front", (1.0, 0.0, 0.0)), ("from the front left, above", (0.72, 0.55, 0.42)), ("from the left side", (0.0, 1.0, 0.0)), ("from behind", (-1.0, 0.0, 0.0)))
 
@@ -36,13 +42,16 @@ def solids(docs, spaces, offsets) -> list:
     out = []
     for d, sp, off in zip(docs, spaces, offsets):
         for p in d["parts"]:
-            sh = [({k: v for k, v in s.items() if k != "along_mm"}, np.array([0, 0, s["along_mm"]])) for s in p["shapes"]]
+            sh = [({k: v for k, v in s.items() if k not in ("along_mm", "at_mm")}, np.array(s["at_mm"] if "at_mm" in s else [0, 0, s["along_mm"]], float)) for s in p["shapes"]]
             R, t = Rotation.from_euler("xyz", p["rpy_deg"], degrees=True).as_matrix(), np.array(p["centre_mm"], float)
             sides = [(R, t)] + ([(bd.MIRROR[:, None] * R * bd.MIRROR, bd.MIRROR * t)] if p["mirrored"] else [])
             out += [(sh, r, c + off, COLOURS.get(p["tenant"], "#898781"), p["part"]) for r, c in sides]
         for f in d["fixed"]:
             R = Rotation.from_euler("xyz", f["rpy_deg"], degrees=True).as_matrix()
             out.append(([(f["shape"], np.zeros(3))], R, np.array(f["centre_mm"], float) + off, FIXED, f["part"]))
+        for name in sorted({p["region"] for p in d["parts"]} & set(sp.regions)):     # the bone the parts stand beside
+            out += [([(piece, np.zeros(3))], Rotation.from_euler("xyz", pose[3:], degrees=True).as_matrix(), np.array(pose[:3], float) + off, SPINE, "bone")
+                    for _, _, piece, pose in sp.pieces(name)]
         for _, comp, pose in sp.spine_items:
             R = Rotation.from_euler("xyz", pose[3:], degrees=True).as_matrix()
             out.append(([(comp.primitive, np.zeros(3))], R, np.array(pose[:3]) + off, SPINE, "spine column"))
@@ -185,7 +194,7 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
     rules = rl.load(ROOT)
     docs = [json.loads((ROOT / runs.RUN_DIR / f"{r}.json").read_text(encoding="utf-8")) for r in args.runs]
-    spaces = [runs.load_space(ROOT, d["segment"], rules) for d in docs]
+    spaces = [runs.load_space(ROOT, d["segment"], rules, mounted=d["solver"] != runs.BARE_SOLVER) for d in docs]
     mark = None
     if args.mark:
         z = lambda sp: float(sp.seg.meta.get("origin_xyz", [0, 0, 0])[2])

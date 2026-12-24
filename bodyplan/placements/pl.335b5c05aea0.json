@@ -1,0 +1,645 @@
+{
+ "binding": [
+  {
+   "a": "hip1-motor + hip1-mount (right)",
+   "asks_slack": true,
+   "b": "hip1-motor + hip1-mount (left)",
+   "margin_mm": -10.43,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip1-motor + hip1-mount (tool room) (right)",
+   "asks_slack": true,
+   "b": "s1-plate",
+   "margin_mm": -10.0,
+   "rule": "tool room"
+  },
+  {
+   "a": "hip1-motor + hip1-mount (tool room) (left)",
+   "asks_slack": true,
+   "b": "s1-plate",
+   "margin_mm": -10.0,
+   "rule": "tool room"
+  },
+  {
+   "a": "hip1-motor + hip1-mount (left)",
+   "asks_slack": true,
+   "b": "fall-zones 2",
+   "margin_mm": -9.86,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip1-motor + hip1-mount (right)",
+   "asks_slack": true,
+   "b": "fall-zones 1",
+   "margin_mm": -9.86,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip1-motor + hip1-mount (left)",
+   "asks_slack": true,
+   "b": "hip-balls 2",
+   "margin_mm": -9.86,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip1-motor + hip1-mount (right)",
+   "asks_slack": true,
+   "b": "hip-balls 1",
+   "margin_mm": -9.86,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip1-motor + hip1-mount (left)",
+   "asks_slack": true,
+   "b": "s1-plate",
+   "margin_mm": -9.68,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip1-motor + hip1-mount (right)",
+   "asks_slack": true,
+   "b": "s1-plate",
+   "margin_mm": -9.68,
+   "rule": "part to part"
+  }
+ ],
+ "converged": true,
+ "estimates": [],
+ "fixed": [
+  {
+   "centre_mm": [
+    -114.41,
+    -46.74,
+    -70.71
+   ],
+   "part": "fall-zones 1",
+   "rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape": {
+    "half": [
+     14.5,
+     29.36,
+     29.36
+    ],
+    "type": "box"
+   }
+  },
+  {
+   "centre_mm": [
+    -114.41,
+    46.74,
+    -70.71
+   ],
+   "part": "fall-zones 2",
+   "rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape": {
+    "half": [
+     14.5,
+     29.36,
+     29.36
+    ],
+    "type": "box"
+   }
+  },
+  {
+   "centre_mm": [
+    -4.96,
+    -143.76,
+    -88.49
+   ],
+   "part": "fall-zones 3",
+   "rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape": {
+    "half": [
+     29.36,
+     14.5,
+     29.36
+    ],
+    "type": "box"
+   }
+  },
+  {
+   "centre_mm": [
+    -4.96,
+    143.76,
+    -88.49
+   ],
+   "part": "fall-zones 4",
+   "rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape": {
+    "half": [
+     29.36,
+     14.5,
+     29.36
+    ],
+    "type": "box"
+   }
+  },
+  {
+   "centre_mm": [
+    -25.7,
+    0.0,
+    -7.0
+   ],
+   "part": "s1-plate",
+   "rpy_deg": [
+    0.0,
+    22.28,
+    0.0
+   ],
+   "shape": {
+    "diameter": 60.0,
+    "length": 12.0,
+    "type": "cylinder"
+   }
+  },
+  {
+   "centre_mm": [
+    0.0,
+    -87.8,
+    -97.75
+   ],
+   "part": "hip-balls 1",
+   "rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape": {
+    "length": 0.0,
+    "radius": 53.3,
+    "type": "capsule"
+   }
+  },
+  {
+   "centre_mm": [
+    0.0,
+    87.8,
+    -97.75
+   ],
+   "part": "hip-balls 2",
+   "rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape": {
+    "length": 0.0,
+    "radius": 53.3,
+    "type": "capsule"
+   }
+  }
+ ],
+ "generated_by": "fy bodyplan place (tools/placement/runs.py)",
+ "held": [],
+ "id": "pl.335b5c05aea0",
+ "inputs": {
+  "bones": "37edd5a7f794",
+  "envelope": "1fc6d23c4c8f",
+  "ledger": "pelvis",
+  "regions": {
+   "across the hip line": {
+    "base": "hull"
+   },
+   "near a bone": {
+    "base": "any",
+    "hold": [
+     "pelvis bones"
+    ],
+    "reach_mm": 25
+   }
+  },
+  "shell_mm": 5.0
+ },
+ "margins": [
+  {
+   "a": "hip1-motor + hip1-mount (right)",
+   "asks_slack": true,
+   "b": "hip1-motor + hip1-mount (left)",
+   "margin_mm": -10.43,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip1-motor + hip1-mount (tool room) (right)",
+   "asks_slack": true,
+   "b": "s1-plate",
+   "margin_mm": -10.0,
+   "rule": "tool room"
+  },
+  {
+   "a": "hip1-motor + hip1-mount (tool room) (left)",
+   "asks_slack": true,
+   "b": "s1-plate",
+   "margin_mm": -10.0,
+   "rule": "tool room"
+  },
+  {
+   "a": "hip1-motor + hip1-mount (left)",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -9.88,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "hip1-motor + hip1-mount (right)",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -9.88,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "hip1-motor + hip1-mount (left)",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -9.88,
+   "rule": "end planes"
+  },
+  {
+   "a": "hip1-motor + hip1-mount (right)",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -9.88,
+   "rule": "end planes"
+  },
+  {
+   "a": "hip1-motor + hip1-mount (left)",
+   "asks_slack": true,
+   "b": "fall-zones 2",
+   "margin_mm": -9.86,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip1-motor + hip1-mount (right)",
+   "asks_slack": true,
+   "b": "fall-zones 1",
+   "margin_mm": -9.86,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip1-motor + hip1-mount (left)",
+   "asks_slack": true,
+   "b": "hip-balls 2",
+   "margin_mm": -9.86,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip1-motor + hip1-mount (right)",
+   "asks_slack": true,
+   "b": "hip-balls 1",
+   "margin_mm": -9.86,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip1-motor + hip1-mount (left)",
+   "asks_slack": true,
+   "b": "s1-plate",
+   "margin_mm": -9.68,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip1-motor + hip1-mount (right)",
+   "asks_slack": true,
+   "b": "s1-plate",
+   "margin_mm": -9.68,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip1-motor + hip1-mount (left)",
+   "asks_slack": true,
+   "b": "hip1-board (left)",
+   "margin_mm": -8.97,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip1-motor + hip1-mount (right)",
+   "asks_slack": true,
+   "b": "hip1-board (right)",
+   "margin_mm": -8.97,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip1-board (right)",
+   "asks_slack": true,
+   "b": "hip1-board (left)",
+   "margin_mm": -7.15,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip1-motor + hip1-mount (right)",
+   "asks_slack": true,
+   "b": "hip1-motor + hip1-mount (tool room) (left)",
+   "margin_mm": -5.46,
+   "rule": "tool room"
+  },
+  {
+   "a": "hip1-motor + hip1-mount (left)",
+   "asks_slack": true,
+   "b": "hip1-motor + hip1-mount (tool room) (right)",
+   "margin_mm": -5.46,
+   "rule": "tool room"
+  },
+  {
+   "a": "hip1-board (left)",
+   "asks_slack": true,
+   "b": "hip-balls 2",
+   "margin_mm": -2.16,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip1-board (right)",
+   "asks_slack": true,
+   "b": "hip-balls 1",
+   "margin_mm": -2.16,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip1-board (left)",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": 6.75,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "hip1-board (right)",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": 6.75,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "hip1-board (left)",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": 6.75,
+   "rule": "end planes"
+  },
+  {
+   "a": "hip1-board (right)",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": 6.75,
+   "rule": "end planes"
+  },
+  {
+   "a": "hip1-motor + hip1-mount (right)",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": 7.75,
+   "rule": "skin"
+  },
+  {
+   "a": "hip1-motor + hip1-mount (left)",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": 7.75,
+   "rule": "skin"
+  },
+  {
+   "a": "hip1-board (left)",
+   "asks_slack": true,
+   "b": "s1-plate",
+   "margin_mm": 8.94,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip1-board (right)",
+   "asks_slack": true,
+   "b": "s1-plate",
+   "margin_mm": 8.94,
+   "rule": "part to part"
+  }
+ ],
+ "not_placed": [
+  {
+   "tenant": "hip1-motor",
+   "what": "its ropes to the hip"
+  },
+  {
+   "tenant": "hip1-board",
+   "what": "its cables"
+  }
+ ],
+ "outcome": "no fit found",
+ "parts": [
+  {
+   "axis": [
+    -0.5107,
+    0.5894,
+    0.626
+   ],
+   "centre_mm": [
+    -41.81,
+    -53.8,
+    -51.74
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": true,
+   "part": "hip1-motor + hip1-mount",
+   "region": "near a bone",
+   "rpy_deg": [
+    47.728,
+    -21.477,
+    -120.682
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "diameter": 107.5,
+     "length": 43.5,
+     "type": "cylinder"
+    },
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      24.75
+     ],
+     "diameter": 113.5,
+     "length": 6,
+     "type": "cylinder"
+    },
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      45.4
+     ],
+     "diameter": 30,
+     "length": 35.3,
+     "type": "cylinder"
+    },
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      67.55
+     ],
+     "diameter": 42,
+     "length": 9,
+     "type": "cylinder"
+    }
+   ],
+   "tenant": "hip1-motor"
+  },
+  {
+   "axis": [
+    -0.7066,
+    0.0633,
+    -0.7047
+   ],
+   "centre_mm": [
+    30.21,
+    -38.35,
+    -41.91
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": true,
+   "part": "hip1-board",
+   "region": "near a bone",
+   "rpy_deg": [
+    146.349,
+    -32.156,
+    -133.759
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "half": [
+      32,
+      25.5,
+      8.75
+     ],
+     "type": "box"
+    }
+   ],
+   "tenant": "hip1-board"
+  }
+ ],
+ "proofs": [],
+ "room_alone": [
+  {
+   "best_mm": -10.09,
+   "part": "hip1-motor + hip1-mount"
+  },
+  {
+   "best_mm": 20.13,
+   "part": "hip1-board"
+  }
+ ],
+ "sampled_slack_mm": -9.86,
+ "schema": "placement-run/1",
+ "seeds": [
+  -10.43,
+  -10.92
+ ],
+ "segment": "seg.pelvis",
+ "settings": {
+  "coarse_mm": 12.0,
+  "elite": 4,
+  "fine_mm": 4.0,
+  "lps": 60,
+  "more": 60,
+  "push": 60,
+  "refine": 4,
+  "rethrow": 12,
+  "starts": 16,
+  "throws": 24,
+  "tries": 48
+ },
+ "slack_mm": -10.43,
+ "solver": "3",
+ "spread": {
+  "segment": {
+   "left_l": 2.666,
+   "need_l": 1.038,
+   "ok": true
+  }
+ },
+ "starts_used": 8,
+ "tenants": [
+  {
+   "count": 1,
+   "id": "torque-box",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "fall-zones",
+   "role": "reserve"
+  },
+  {
+   "count": 1,
+   "id": "shell-skin",
+   "role": "wall"
+  },
+  {
+   "count": 1,
+   "id": "harness",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "comms-imu",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "sensors",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "s1-plate",
+   "role": "fixed"
+  },
+  {
+   "count": 2,
+   "id": "hip1-motor",
+   "role": "near"
+  },
+  {
+   "count": 2,
+   "id": "hip1-mount",
+   "role": "attached"
+  },
+  {
+   "count": 2,
+   "id": "hip1-board",
+   "role": "float"
+  },
+  {
+   "count": 1,
+   "id": "hip-balls",
+   "role": "fixed"
+  }
+ ],
+ "variant": {
+  "rule_off": "held"
+ }
+}

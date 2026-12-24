@@ -1,0 +1,15 @@
+# Memo 148 (body plans brief 3): shank with what holds its parts. Sizes from memo 143, estimates unless marked known.
+schema: fitout/1
+id: fo.shank.tibia-a
+segment: seg.shank
+status: proposed
+summary: "A 34 mm tibia tube; motors beside it or in line with it."
+source: "memo 148; memo 143"
+answers: null
+supports:
+  jnt.knee: [sp.knee.ri85-mounted]
+  jnt.ankle: [sp.ankle.ro60-mounted-3, sp.ankle.ro60-mounted-4]
+tenants:
+  - {id: sensors, name: "Sensors (per side): 2 x Ring encoder on the joint (RLS AksIM-2, 29 mm ring)", volume_l: 0.006, mass_kg: 0.024, confidence: estimate, source: "data/sensors/sensor-list.md (memo 139, set R)"}
+  - {id: bone, name: "Tibia, a straight tube from joint to joint", volume_l: 0.3702, mass_kg: 0.72, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe), 34 mm across, 407.8 mm from joint to joint"}
+  - {id: ankle-bearings, name: "Ankle hinge bearing pair", volume_l: 0.026, mass_kg: 0.08, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe)"}

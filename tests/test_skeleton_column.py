@@ -111,6 +111,30 @@ def test_every_spine_split_carries_the_column_volumes_of_the_result(res):
             ("seg.thorax", "spine-column-junction"): res["zones"]["junction"]["harmonia_l"]["thorax"],
             ("seg.thorax", "spine-column-lumbar"): res["zones"]["lumbar"]["harmonia_l"]["thorax"],
             ("seg.abdomen", "spine-column-lumbar"): res["zones"]["lumbar"]["harmonia_l"]["abdomen"]}
+    slim = {**want, ("seg.thorax", "spine-column-block"): SLIM_BLOCK_L}      # memo 148: the rigid upper spine, in the mounted splits only
+    as_fitted = {"sp.spine.all-thorax", "sp.spine.thorax-pair-pelvis-one", "sp.spine.all-pelvis"}
+    assert as_fitted < {sp["id"] for sp in doc["splits"]}
     for sp in doc["splits"]:
         got = {(seg, t["id"]): t["volume_l"] for seg, ts in sp["hosts"].items() for t in ts if t["id"].startswith("spine-column")}
-        assert got == want, sp["id"]
+        assert got == (want if sp["id"] in as_fitted else slim), sp["id"]
+
+
+# memo 148: T1 to T8 as a tube and fins, T9 as memo 115 fitted it (grown bone), less the bone the thorax frame allowance already counts
+SLIM_UPPER_L, T9_L, SLIM_BLOCK_L = 0.307, 0.078, 0.229
+
+
+def test_the_slim_upper_spines_volume_is_that_of_the_tube_and_fins_the_placement_keeps_clear(res):
+    from envelope import occupancy, registry
+    from placement import rules as rl
+    from placement import runs
+    reg, rules = registry.load(ROOT / "data/envelope/reserved/thorax.yaml"), rl.load(ROOT)
+    runs.slim_column(ROOT, reg, rules["column"])
+    upper = [c for c in reg.components if c.name.split("_")[1].upper() in rules["column"]["levels"]]
+    assert len(upper) == 16                                                 # a tube and a fin a level
+    P, h = np.array([c.pose[:3] for c in upper]), 2.0
+    axes = [np.arange(lo + h / 2, hi, h) for lo, hi in zip(P.min(0) - 70, P.max(0) + 70)]
+    Q = np.stack(np.meshgrid(*axes, indexing="ij"), axis=-1).reshape(-1, 3)
+    inside = np.min([occupancy.shape_sdf(c.primitive, c.pose)(Q) for c in upper], axis=0) < 0
+    assert inside.sum() * h ** 3 / 1e6 == pytest.approx(SLIM_UPPER_L, abs=0.005)      # the 2 mm grid's own error is about 0.002 l
+    bone = res["zones"]["cage_block"]["bone_in_t5_shell_l"]["thorax"]
+    assert SLIM_UPPER_L + T9_L - bone == pytest.approx(SLIM_BLOCK_L, abs=0.001)
