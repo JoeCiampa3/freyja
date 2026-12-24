@@ -628,11 +628,26 @@ def _sided(names) -> set:
     return out
 
 
+HELD_S = 0.02                       # joint_loads: a torque counts as held once it lasted this long (ten control steps)
+
+
+def _held_torque(tau, steps) -> np.ndarray:
+    """(n_joints,): the largest |torque| each joint gave without a break for `steps` steps: the maximum over the trace of the least
+    |torque| in a window that long (of the whole trace, when it is shorter)."""
+    low, done = np.abs(np.asarray(tau, dtype=float)), 1
+    steps = min(max(int(steps), 1), len(low))
+    while done < steps:                                     # windows of `done` steps joined pairwise into longer ones
+        k = min(done, steps - done)
+        low, done = np.minimum(low[:-k], low[k:]), done + k
+    return low.max(axis=0)
+
+
 def joint_loads(trace) -> dict:
-    """Per joint: peak and RMS torque, peak speed and peak positive power over the trace (brief section 5, Loads)."""
-    out = {}
+    """Per joint: peak and RMS torque, the largest torque held for HELD_S, peak speed and peak positive power over the trace (brief
+    section 5, Loads). The held torque is there because a motor is not sized by a jolt of one control step (memo 129l section 5)."""
+    out, held = {}, _held_torque(trace["tau"], round(HELD_S / _dt(trace)))
     for j, name in enumerate(trace["joints"]):
         tau, qd = trace["tau"][:, j], trace["qd"][:, j]
         out[name] = {"torque_peak_nm": float(np.max(np.abs(tau))), "torque_rms_nm": float(np.sqrt(np.mean(tau ** 2))),
-                     "speed_peak_rad_s": float(np.max(np.abs(qd))), "power_positive_peak_w": float(max(0.0, np.max(tau * qd)))}
+                     "torque_held_20ms_nm": float(held[j]), "speed_peak_rad_s": float(np.max(np.abs(qd))), "power_positive_peak_w": float(max(0.0, np.max(tau * qd)))}
     return out

@@ -43,7 +43,7 @@
     "cases": {"type": "array", "items": {"$ref": "#/$defs/case"}},
     "joint_loads": {"type": "object", "additionalProperties": {
       "type": "object", "required": ["torque_peak_nm", "torque_rms_nm", "speed_peak_rad_s", "power_positive_peak_w"], "additionalProperties": false,
-      "properties": {"torque_peak_nm": {"type": "number"}, "torque_rms_nm": {"type": "number"}, "speed_peak_rad_s": {"type": "number"}, "power_positive_peak_w": {"type": "number"}}}},
+      "properties": {"torque_peak_nm": {"type": "number"}, "torque_held_20ms_nm": {"type": "number"}, "torque_rms_nm": {"type": "number"}, "speed_peak_rad_s": {"type": "number"}, "power_positive_peak_w": {"type": "number"}}}},
     "joint_loads_from": {"type": "string"},
     "attempts": {"type": "object", "required": ["count", "max", "log"], "additionalProperties": false,
                  "properties": {"count": {"type": "integer", "minimum": 0}, "max": {"type": "integer", "minimum": 1},

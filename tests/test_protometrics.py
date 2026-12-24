@@ -318,6 +318,18 @@ def test_joint_loads_are_peak_rms_speed_and_positive_power():
     loads = pm.joint_loads(tr)["knee_right"]
     assert loads["torque_peak_nm"] == 4.0 and loads["speed_peak_rad_s"] == 5.0 and loads["power_positive_peak_w"] == 6.0
     assert loads["torque_rms_nm"] == pytest.approx(math.sqrt(25 / 5))
+    assert loads["torque_held_20ms_nm"] == 0.0
+
+
+def test_the_held_torque_leaves_a_jolt_out_and_keeps_a_plateau():
+    tau = np.zeros((400, 2))
+    tau[50:60, 0], tau[200:300, 0], tau[250, 0] = 90.0, -20.0, -35.0        # a jolt; a plateau with a jolt in it
+    tau[10:87, 1] = 7.0                                                     # 77 steps: too short for 80
+    assert list(pm._held_torque(tau, 80)) == [20.0, 0.0]
+    assert list(pm._held_torque(tau, 77)) == [20.0, 7.0] and list(pm._held_torque(tau, 1)) == [90.0, 7.0]
+    brute = np.array([[np.abs(tau[i:i + 37, j]).min() for i in range(364)] for j in range(2)]).max(axis=1)
+    assert np.array_equal(pm._held_torque(tau, 37), brute)
+    assert list(pm._held_torque(tau, 9999)) == [0.0, 0.0]
 
 
 def test_apply_rules_refuses_a_rule_it_does_not_know():
