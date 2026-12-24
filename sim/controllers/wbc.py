@@ -563,9 +563,18 @@ class Controller:
         self._hand = {"key": push["key"], "t": float(t), "pos": None, "rot": None}
 
     def _sole_lift(self, side, R) -> float:
-        """How high the sole's centre is over its lowest point (the toe's tip with the toe straight, or the heel) at the attitude R."""
+        """How high the sole's centre is over its lowest point (the toe's tip with the toe straight, or the heel) at the attitude R.
+        The corner between the two, at a level foot, is a parabola over walk_swing_level_deg to each side: with the corner the planned
+        height's speed jumped 0.15 m/s in one control step (70 m/s2). Zero at a level foot, so up to that parabola's sagitta less
+        than the true height elsewhere."""
         hx, thx = float(self.robot.sole_half(side)[0]), float(self.robot.toe_half(side)[0])
-        return max(-R[2, 0] * (hx + 2.0 * thx), R[2, 0] * hx, 0.0)
+        up, toe, heel = float(R[2, 0]), hx + 2.0 * thx, hx
+        e = math.sin(math.radians(float(self.p.get("walk_swing_level_deg", 0.0))))
+        if e <= 0.0:
+            return max(-up * toe, up * heel, 0.0)
+        if abs(up) >= e:
+            return max(-up * toe, up * heel) - 0.25 * (toe + heel) * e
+        return 0.25 * (toe + heel) / e * up * up + 0.5 * (heel - toe) * up
 
     def _low_path(self, side, tau, c, R, v6):
         """M4 (wbc_walk item i): the height of the swing foot's lowest point over the floor from tau into the swing to its end: up
@@ -829,6 +838,8 @@ class Controller:
             # a swing foot whose bent toe still presses its tip on the floor: points 2 and 3 there (the toe's), 0 and 1 unused
             return np.vstack([pts[:2], self._toe_tip_points(side, self.p["toe_tip_contact_inset_m"])])
         side_in = float(self.p.get("contact_single_side_inset_m", 0.0))
+        if self.walker is not None and self.walker.active and self.walker.track is not None:
+            side_in = float(self.p.get("walk_turn_side_inset_m", side_in))
         heavy = False
         hs = float(self.p.get("support_heavy_share", 0.0))
         st = self.stepper

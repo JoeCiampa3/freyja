@@ -323,6 +323,15 @@ class Walker:
         """The path's heading (rad) at its point nearest to xy (2,)."""
         return self.path[2] if self.track is None or self.spin else self._pose(self._nearest(xy))[1]
 
+    def landing_yaw(self, xy) -> float:
+        """The heading (rad) of a foot that lands at xy: the path's there. In the last steps out of a curve the one she will stop with,
+        as far as walk_stop_turn_deg allows and as the speed she is heading for falls from walk_stop_turn_mps to nothing."""
+        yaw, most = self.heading_at(xy), math.radians(float(self.p.get("walk_stop_turn_deg", 0.0)))
+        if most <= 0.0 or self.track is None or self.spin or not self.buf:
+            return yaw
+        share = min(max(1.0 - self.buf[-1] / float(self.p["walk_stop_turn_mps"]), 0.0), 1.0)
+        return yaw + share * min(max(float(self.track[-1, 3]) - yaw, -most), most)
+
     def _axes(self, xy) -> tuple:
         """(forward, left) of the path at its point nearest to xy (2,)."""
         if self.track is None:
@@ -565,7 +574,7 @@ class Walker:
             xi = xi + (1.0 - s) * self.delta0
             vel = vel - (ds / Ts) * self.delta0
         self.last = {"xi_ref": xi, "xi_ref_vel": vel, "p_ref": p_now, "next": nxt,
-                     "next_yaw": self.spot_yaw(sum(float(q[2]) for q in segs[:i_td + 1])) if self.spin else self.heading_at(nxt)}
+                     "next_yaw": self.spot_yaw(sum(float(q[2]) for q in segs[:i_td + 1])) if self.spin else self.landing_yaw(nxt)}
         return xi, vel
 
     def learn(self, t, xi, side):
@@ -612,6 +621,9 @@ class Walker:
         e_td = law_carried_error(float(np.dot(now - xi_ref, f)), w, T_rem, self.by_speed("dcm_gain_per_s", "walk_carry_gain_per_s"),
                                  float(self.ball_m) - float(self.p["dcm_cop_margin_m"]))
         xi_td = xi_td + (float(np.dot(xi_td_plan - xi_td, f)) + e_td) * f
+        if self.track is not None and spin is not None:
+            # on a curve sideways too: her trunk and swinging leg roll and give it back after the touchdown
+            xi_td = xi_td + float(self.p.get("walk_turn_spin_share", 0.0)) * math.exp(w * T_rem) * float(np.dot(np.asarray(spin)[:2], n)) * n
         self.td_raw = xi_td.copy()
         if stepper.state == "swing" and (self.td_first is None or self.td_first[0] != stepper.t_lift):
             self.td_first = (stepper.t_lift, xi_td.copy(), w)

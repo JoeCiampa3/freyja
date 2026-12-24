@@ -109,3 +109,52 @@ def test_her_trunk_turns_with_the_path_and_a_foot_only_once_it_is_off_the_floor(
     assert turned(c.ref["foot"]["left"][1], F0) == pytest.approx(wk.last["next_yaw"] - c._turn0[0], abs=1e-9) and wk.last["next_yaw"] > 0.1
     assert np.array_equal(c._stood["left"], F0)                              # what it holds while its toe is still on the floor
     assert c.turn_rate == wk.wz
+
+
+# ------------------------------------------------------------------------------ memo 129m: stopping out of a turn
+
+def test_on_a_curve_the_landing_counts_sideways_what_the_bodys_roll_borrows():
+    w, rem, centres = 3.3, 0.3, {"right": np.array([0.0, -0.085]), "left": np.array([-0.35, 0.085])}
+    st, xi = base._FakeStepper("left", rem), np.array([0.05, -0.05])
+    for command, curve in ((_circle, True), (lambda t: (0.5, 0.0, 0.0), False)):
+        wk, _ = _asked(command, 6.0)
+        wk.steps_taken, wk.p = 3, {**P, "walk_pushoff": False}
+        x, y, a = wk.path
+        R = np.array([[math.cos(a), -math.sin(a)], [math.sin(a), math.cos(a)]])
+        at = lambda q: np.array([x, y]) + R @ q  # noqa: E731
+        c = {s: at(q) for s, q in centres.items()}
+        spin = 0.01 * R[:, 1]                                                # 10 mm to her left
+        got = [(wk.landing(0.0, st, at(xi), w, c, R, spin=k * spin), wk.last["xi_td"].copy())[1] for k in (0.0, 1.0)]
+        n = np.array(wk._axes(wk._plan(0.0, st, c)[2])[1])
+        moved = float((got[1] - got[0]) @ n)
+        want = float(P["walk_turn_spin_share"]) * math.exp(w * rem) * float(spin @ n) if curve else 0.0
+        assert moved == pytest.approx(want, abs=1e-9), curve
+
+
+def test_out_of_a_curve_the_last_steps_face_the_heading_she_stops_with():
+    def down(t):
+        r = min(1.0, t / 2.0, max(0.0, (8.0 - t) / 2.0))                     # 0.5 m/s and 0.5 rad/s, falling to nothing from 6 to 8 s
+        return (0.5 * r, 0.0, 0.5 * r)
+    wk, _ = _asked(down, 5.0)                                                # nothing of the stop is known yet
+    at = wk._pose(0.1)[0]
+    assert wk.landing_yaw(at) == wk.heading_at(at)
+    wk, _ = _asked(down, 8.0)                                                # the last command on its way is zero; one second to go
+    end = float(wk.track[-1, 3])
+    xy = wk._pose(0.02)[0]
+    assert 0.05 < end - wk.heading_at(xy) < math.radians(float(P["walk_stop_turn_deg"]))
+    assert wk.landing_yaw(xy) == pytest.approx(end, abs=1e-3)
+    wk.p = {**P, "walk_stop_turn_deg": 1.0}                                  # no further than allowed
+    assert wk.landing_yaw(xy) == pytest.approx(wk.heading_at(xy) + math.radians(1.0), abs=1e-3)
+
+
+def test_on_a_curve_the_foot_that_carries_her_alone_may_use_more_of_its_width():
+    su, c = base._controller({**TURN, "params": copy.deepcopy(P)})
+    c.act(base._obs(su, 0.0))
+    side = "left"
+    centre, R = c.robot.sole_frame(side)
+    reach = lambda: float(np.abs((c._contact_points(side, True, 1.0) - centre) @ R[:, 1]).max())  # noqa: E731
+    half = float(c.robot.sole_half(side)[1])
+    c.walker.active, c.walker.track = True, None
+    assert reach() == pytest.approx(half - float(P["contact_single_side_inset_m"]))
+    c.walker.track = np.zeros((2, 4))
+    assert reach() == pytest.approx(half - float(P["walk_turn_side_inset_m"])) and reach() > 0.02

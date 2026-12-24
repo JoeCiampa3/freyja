@@ -232,6 +232,7 @@ params:
   walk_tip_share_fast: 0.35          # walk_tip_share from walk_roll_full_mps on
   walk_tip_holds_roll: true          # the ankle, not the toe tip, holds a leaving foot's roll and turn
   walk_swing_clear_m: 0.045          # the swing foot's lowest point passes this high over the floor half way
+  walk_swing_level_deg: 2.0          # its height is rounded over this much pitch to each side of level, where its lowest point changes from toe tip to heel: the corner asked for 70 m/s2 upward in one control step, which jolted arms and trunk
   walk_knee_extend_share: 0.9        # the landed knee straightens over this share of a step instead of at once
   walk_knee_horizon_s: 0.04          # joint_limit_horizon_s of the landing knee
   # the most torque each leg joint may give while she walks, N m: the largest that her body needs to replay people's walking at 0.5 and
@@ -251,6 +252,10 @@ params:
   walk_tip_low_bend_s: 0.035         # second on over the plan's tip roll: 0.035 s in every step made the steady steps' toe touch again
   walk_turn_clear_m: 0.13
   walk_spot_width_m: 0.20            # M5: how far apart her feet land while she turns on the spot
+  walk_turn_spin_share: 1.0          # on a curve the landing also counts, sideways, what her body's roll borrows from the capture point (all of it): without it each foot landed 2 to 4 cm too far in, at the narrowest allowed, and she fell while slowing down
+  walk_turn_side_inset_m: 0.027      # on a curve contact_single_side_inset_m is this: her centre of pressure may go 23 mm to each side of the foot's middle line, not 15
+  walk_stop_turn_deg: 20.0           # out of a curve the last steps already face the heading she stops with, up to this far from the path's ...
+  walk_stop_turn_mps: 0.2            # ... more and more as the speed ahead falls from this to nothing: a foot 11 deg behind sprang inward as it left the floor and touched the other
   w_posture_fast: 0.15               # w_posture from walk_roll_full_mps on: at 0.05 the arms took over what the limited hip could no
                                      # longer give and swung harder with every step; at 0.5 m/s 0.15 lands the knee at 17 deg
   # what the whole controller uses while she walks, and only then (wbc.Controller.act); standing and the catch steps keep the values above

@@ -350,8 +350,10 @@ def test_a_swing_foots_lowest_point_is_what_the_path_lifts():
                                 [-math.sin(math.radians(deg)), 0.0, math.cos(math.radians(deg))]])
     hx, thx = float(c.robot.sole_half(side)[0]), float(c.robot.toe_half(side)[0])
     assert c._sole_lift(side, rot(0.0)) == 0.0                                # flat; toe down: the toe's tip; heel down: the heel
-    assert c._sole_lift(side, rot(20.0)) == pytest.approx((hx + 2.0 * thx) * math.sin(math.radians(20.0)))
-    assert c._sole_lift(side, rot(-20.0)) == pytest.approx(hx * math.sin(math.radians(20.0)))
+    less = 0.5 * (hx + thx) * math.sin(math.radians(float(P["walk_swing_level_deg"])))    # what rounding the corner takes off
+    assert less < 0.003
+    assert c._sole_lift(side, rot(20.0)) == pytest.approx((hx + 2.0 * thx) * math.sin(math.radians(20.0)) - less)
+    assert c._sole_lift(side, rot(-20.0)) == pytest.approx(hx * math.sin(math.radians(20.0)) - less)
     floor = float(c.ref["floor_z"])
     tau, R = 0.05, rot(30.0)
     centre = np.array([0.0, 0.0, floor + c._sole_lift(side, R)])              # the toe's tip on the floor, the foot at rest
@@ -363,6 +365,23 @@ def test_a_swing_foots_lowest_point_is_what_the_path_lifts():
     _, v, _ = c._low_height(side, tau + rest, lambda x: R)
     assert v == pytest.approx(-float(P["step_touchdown_speed_mps"]), abs=1e-9)
     assert _swinging({})[0]._low is None                                      # without the parameter
+
+
+def test_the_planned_height_has_no_corner_where_the_lowest_point_goes_from_toe_to_heel():
+    # M7 (memo 129m): the foot turned through level at 30 deg/s and the plan asked for 70 m/s2 upward in one control step
+    rot = lambda deg: np.array([[math.cos(math.radians(deg)), 0.0, math.sin(math.radians(deg))], [0.0, 1.0, 0.0],  # noqa: E731
+                                [-math.sin(math.radians(deg)), 0.0, math.cos(math.radians(deg))]])
+    asked = {}
+    for deg in (0.0, float(P["walk_swing_level_deg"])):
+        c, k, obs = _swinging({"walk_swing_clear_m": 0.045, "walk_swing_level_deg": deg})
+        side, tau0 = c.stepper.swing, 0.05
+        c._low = c._low_path(side, tau0, np.array([0.0, 0.0, float(c.ref["floor_z"])]), rot(0.0), np.zeros(6))
+        mid = tau0 + 0.5 * (c.stepper.T_swing - tau0)
+        att = lambda tau: rot(-30.0 * (tau - mid))  # noqa: E731
+        still = [c._low_height(side, mid + 0.002 * i, lambda tau: rot(0.0))[2] for i in range(-40, 41)]
+        turning = [c._low_height(side, mid + 0.002 * i, att)[2] for i in range(-40, 41)]
+        asked[deg] = max(abs(a - b) for a, b in zip(turning, still))
+    assert asked.pop(0.0) > 50.0 and max(asked.values()) < 3.0
 
 
 def test_the_balance_law_sees_the_stance_foot_shrink_to_the_strip_it_will_roll_onto():
