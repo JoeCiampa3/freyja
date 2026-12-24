@@ -182,6 +182,7 @@ class Walker:
         self.delta0 = None              # the opening shift's offset of the measured capture point from the plan's (reference)
         self.trail_c = None             # the trailing foot's sole centre (2,) in the last double support (the plan's weight shift)
         self.ball_m = 0.0               # the sole's front edge ahead of its centre (the controller sets it from the model)
+        self.roll_step = None           # (a swing's start, _roll_due then): whether that step's stance foot rolls is settled once
         self.last = {}
 
     # -------------------------------------------------------------- the path and the plan's frame
@@ -433,22 +434,32 @@ class Walker:
         a = float(self.p[slow] if default is None else self.p.get(slow, default))
         return a + (float(self.p.get(fast or slow + "_fast", a)) - a) * self.roll_share()
 
+    def _roll_due(self, t, stepper) -> float:
+        """How long before the touchdown the stance foot of the swing under way is on its ball (s), 0 for a step without a roll. Each
+        step's is settled once, walk_roll_ramp_s before its heel would let go. Read anew each time, it ended when she slowed down
+        past the speed from which a foot rolls: 12 ms before a touchdown the heel was ordered back to the floor, the planned load
+        fell from 841 to 339 N in one control step, and for 2 ms neither foot carried a fifth of her weight (memo 129m)."""
+        if stepper.state != "swing" or self.closing or not self.pushoff():
+            return 0.0
+        if self.roll_step is not None and self.roll_step[0] == stepper.t_phase:
+            return self.roll_step[1]
+        to = self.roll_s()[1] if self.roll_share() > 0.5 else 0.0
+        due = (1.0 - min(float(self.p.get("walk_roll_to", 1.0)), 1.0)) * self.phases()[2]
+        if stepper._remaining_s(t) <= due + float(self.p.get("walk_roll_ramp_s", 0.0)):
+            self.roll_step = (stepper.t_phase, to)
+        return to
+
     def rolls(self, t, stepper) -> bool:
         """Whether the stance foot of the swing under way is on its ball by now (item h)."""
-        if stepper.state != "swing" or self.closing or not self.pushoff():
-            return False
-        to = self.roll_s()[1]
-        return to > 0.0 and self.roll_share() > 0.5 and stepper._remaining_s(t) <= to
+        to = self._roll_due(t, stepper)
+        return to > 0.0 and stepper._remaining_s(t) <= to
 
     def heel_release(self, t, stepper) -> float:
         """How far the stance foot's back edge has come forward, 0 to 1, over the walk_roll_ramp_s before its heel lets go (item h).
         Without it the centre of pressure jumped 110 mm from the heel to the ball when the heel let go, and for 1 to 3 ms neither
         foot carried 5 % of her weight."""
-        ramp = float(self.p.get("walk_roll_ramp_s", 0.0))
-        if ramp <= 0.0 or stepper.state != "swing" or self.closing or not self.pushoff() or self.roll_share() <= 0.5:
-            return 0.0
-        to = self.roll_s()[1]
-        return 0.0 if to <= 0.0 else min(max(1.0 - (stepper._remaining_s(t) - to) / ramp, 0.0), 1.0)
+        ramp, to = float(self.p.get("walk_roll_ramp_s", 0.0)), self._roll_due(t, stepper)
+        return 0.0 if ramp <= 0.0 or to <= 0.0 else min(max(1.0 - (stepper._remaining_s(t) - to) / ramp, 0.0), 1.0)
 
     def _hold(self, c, D, v=None, roll=True) -> list:
         """The plan's pieces of the D seconds left on one foot (sole centre c) before a touchdown: at its centre, then (item h) to

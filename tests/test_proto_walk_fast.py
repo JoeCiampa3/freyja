@@ -277,6 +277,28 @@ def test_the_heel_lets_go_at_the_end_of_the_roll_after_its_back_edge_came_forwar
     assert not base._walker(walk_pushoff=True).rolls(0.0, st)                                  # without the parameters
 
 
+def test_a_step_that_began_to_roll_keeps_its_heel_up_until_the_other_foot_lands_and_no_other_begins_late():
+    # 1.4 m/s gate at fd2de6da, unseen walk at 1.238 m/s, seed 1: slowing down to stop she passed the speed from which her foot rolls
+    # (0.85 m/s) 12 ms before a touchdown. The heel had let go 40 ms earlier and was ordered back to the floor within one control step:
+    # her planned weight went from 841 to 339 N, and for 2 ms neither foot carried a fifth of it (flight)
+    wk = base._walker(**ROLL)
+    wk.v = 0.9
+    to = wk.roll_s()[1]
+    st = base._FakeStepper("left", to + 0.015)
+    assert wk.heel_release(0.0, st) == pytest.approx(0.5, abs=1e-9) and not wk.rolls(0.0, st)
+    st.rem = 0.5 * to
+    assert wk.rolls(0.0, st)
+    for v in (0.8, 0.4):                                                                        # slower than any step that rolls
+        wk.v = v
+        assert wk.rolls(0.0, st) and wk.heel_release(0.0, st) == 1.0, v
+    st = base._FakeStepper("right", to + 0.015)                                                 # the next step, slow at its time
+    st.t_phase = 1.0
+    wk.v = 0.8
+    assert not wk.rolls(0.0, st) and wk.heel_release(0.0, st) == 0.0
+    st.rem, wk.v = 0.5 * to, 0.9                                                                # faster too late: it stays flat
+    assert not wk.rolls(0.0, st) and wk.heel_release(0.0, st) == 0.0
+
+
 # ------------------------------------------------------------------------------ sideways
 
 def test_what_swings_pull_her_inward_puts_the_next_foot_that_much_further_out_shared_as_the_pendulum_shares_it():
