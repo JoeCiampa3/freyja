@@ -6,6 +6,9 @@
 #   segment   the segment asked about
 #   tenants   tenant ids, `*` allowed
 #   present   true: the plan has at least one of them there; false: it has none of them there
+#
+# `assumptions` are numbers the next study may use in place of the recorded ones. No plan carries one, so they sort nothing, and no load, record or
+# run changes for them: a study that uses one says so. Undo one the same way.
 schema: picks/1
 picks:
   - id: pick.side-bend-out-of-pelvis
@@ -20,8 +23,23 @@ picks:
       - "The pivot test measures less friction than we assume, so a smaller side-bend motor would do."
       - "The room kept free at each hip joint shrinks a lot. It is a 53.3 mm ball now, and memo 153 asks for 55 to 60 mm."
       - "A drive screw with a 2 mm lead and a published load rating is found. With one, memo 151 has the side-bend drive only 2.8 mm short alone."
+assumptions:
+  - id: assume.bow-1p5-s
+    status: picked
+    title: A full bow with empty hands takes longer
+    now: 1.5 s
+    was: 1 s
+    why: "It lets one small motor (RO60 lite) drive the spine's forward-bend screw where two were needed. That drive alone goes from 3.8 mm short in the pelvis to 2.0 mm to spare."
+    costs: "A slower bow. Reaching down with 1 kg is already 2 s and does not change."
+    agreed: "Joe, 2026-12-24, on memo 157 decision 1: \"I agree with all 3 recs. I dont think the slower spine will be painful\""
+    source: "memo 157 (light study, not refereed, not in the repo). The recorded bow is adr-0049's: 1 s empty, 2 s with the payload"
+    reopen:
+      - "Joe sees the bow played at 1.5 s and it looks too slow."
+      - "The whole-body controller needs a faster bend, for example to catch its balance."
+      - "The pivot test measures less friction than we assume, so one small motor would do the bow in 1 s."
+      - "The next pelvis study drops the screw drive, or finds room for two motors. Then the slower bow buys nothing."
 studying:
   - title: Shoulder pitch motor at the shoulder
-    standing: "A direction, not a pick. Joe wants it kept alive; it is about 2 mm short and leaves little of the fall travel (memo 152). Memo 156 studies it with the ribs allowed to move in."
+    standing: "A direction, not a pick. Joe wants it kept alive; it is about 2 mm short and leaves little of the fall travel (memo 152). With the ribs allowed to move in, memo 156 has two small motors behind the shoulder that keep the 60 mm fall travel but need a 35 mm dent in the ribs, or one with a 6 mm dent and a slower arm. Joe has not decided."
   - title: Hip forward-back motor in the thigh
     standing: "Not a pick. Joe doubts it leaves room for the other hip motors and the knee. Memo 151 placed only that motor, with about 10 mm to spare; memo 148 has two hip motors and the knee in the thigh 20.5 mm short."

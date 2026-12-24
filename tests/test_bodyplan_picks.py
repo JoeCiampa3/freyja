@@ -90,6 +90,29 @@ def test_no_picks_file_holds_nothing(root):
     assert v["picks"] == [] and v["match"] == [p["id"] for p in plans(root)]
 
 
+def assume(**kw):
+    out = {"id": "assume.slow-wave", "status": "picked", "title": "A slower wave", "now": "2 s", "was": "1 s", "why": "Because.", "costs": "Speed.",
+           "agreed": "the fixture", "source": "fixture", "reopen": ["Something changes."]}
+    out.update(kw)
+    return out
+
+
+def test_an_assumption_is_listed_and_sorts_no_plans(root):
+    write(root, pick(), assumptions=[assume()])
+    v = picks.view(root)
+    write(root, pick())
+    assert v["assumptions"] == [assume()] and v["match"] == picks.view(root)["match"] and v["on"] == 1
+    page = picks.render(v)
+    assert "## Working assumptions" in page and "2 s, not 1 s" in page and "Something changes." in page
+    assert "undone" in picks.render({**v, "assumptions": [assume(status="open")]})
+
+
+@pytest.mark.parametrize("bad", [assume(status="maybe"), assume(reopen=[]), assume(id="pick.slow-wave")])
+def test_an_assumption_says_what_would_reopen_it(root, bad):
+    write(root, assumptions=[bad])
+    assert picks.problems(root)
+
+
 # ---- the repo's own -----------------------------------------------------------------------------------------------------------------------
 
 def test_the_first_pick_keeps_side_bend_out_of_the_pelvis_and_retires_nothing():
@@ -101,6 +124,13 @@ def test_the_first_pick_keeps_side_bend_out_of_the_pelvis_and_retires_nothing():
     assert kept and others and all("split" in s for s in kept) and not any("split" in s for s in others)
     live = {s["id"] for s in yaml.safe_load((ROOT / "bodyplan/splits/sys.spine.yaml").read_text(encoding="utf-8"))["splits"] if s["status"] != "retired"}
     assert kept | others == live
+
+
+def test_the_slower_bow_is_an_assumption_and_changes_no_load():
+    """Joe, 2026-12-24, on memo 157: a working assumption for the next pelvis study. The arm's speed is not decided, so it is not here."""
+    bow, = picks.view(ROOT)["assumptions"]
+    assert bow["id"] == "assume.bow-1p5-s" and bow["status"] == "picked" and (bow["now"], bow["was"]) == ("1.5 s", "1 s") and len(bow["reopen"]) >= 2
+    assert "1 s with empty hands" in (ROOT / "decisions/0049-spine-load-basis.md").read_text(encoding="utf-8")
 
 
 def test_the_committed_page_is_current():

@@ -1,7 +1,10 @@
 """Working picks (memo 158): the provisional choices in bodyplan/picks.yaml, the body plans that carry them, and the page bodyplan/PICKS.md.
 
 A pick sorts plans and removes none: it is in no run's key and no input of level 0 or level 1, so undoing one costs nothing and stales nothing.
-Its rule asks what a segment holds, not which split was chosen, so a split written later is sorted by itself."""
+Its rule asks what a segment holds, not which split was chosen, so a split written later is sorted by itself.
+
+A working assumption is a number the next study may use in place of the recorded one, such as how fast a bow is. No body plan carries one, so it
+sorts nothing: it is listed with its reasons, and no load, record or run reads it."""
 from __future__ import annotations
 
 import json
@@ -45,10 +48,12 @@ def problems(root, level=None) -> list:
     if err:
         return [f"{FILE}: {err}"]
     out = [f"{FILE}: {'/'.join(str(x) for x in e.absolute_path)}: {e.message}" for e in Draft202012Validator(_schema()).iter_errors(data)]
-    if out or not data["picks"]:
+    if out:
         return out
-    ids = [p["id"] for p in data["picks"]]
+    ids = [p["id"] for p in [*data["picks"], *data.get("assumptions", [])]]
     out += [f"{FILE}: {i} is there twice" for i in sorted({i for i in ids if ids.count(i) > 1})]
+    if not data["picks"]:
+        return out
     path = Path(root) / level0.OUT_JSON
     if level is None and not path.is_file():
         return out + [f"{FILE}: {level0.OUT_JSON} does not exist; run fy bodyplan build"]
@@ -88,14 +93,14 @@ def _placed(root, match: set) -> dict | None:
 
 def view(root, level=None) -> dict:
     """The picks and the plans that carry them: {picks: [each with `plans`, how many match it alone], on, match: [plan ids] or None on a problem,
-    total, studying, placed, problems}. `level`: the expanded level 0 document when the caller holds it."""
+    total, assumptions, studying, placed, problems}. `level`: the expanded level 0 document when the caller holds it."""
     root = Path(root)
     data, _ = _read(root)
     path = root / level0.OUT_JSON
     doc = level or (level0.read(path) if path.is_file() else {"plans": [], "scope": []})
     probs = problems(root, level)
     if probs:
-        return {"picks": [], "on": 0, "match": None, "total": len(doc["plans"]), "studying": [], "placed": None, "problems": probs}
+        return {"picks": [], "on": 0, "match": None, "total": len(doc["plans"]), "assumptions": [], "studying": [], "placed": None, "problems": probs}
     held = _held(doc) if data["picks"] else {}
     out, ok = [], [True] * len(doc["plans"])
     for p in data["picks"]:
@@ -104,7 +109,8 @@ def view(root, level=None) -> dict:
         if p["status"] == "picked":
             ok = [a and b for a, b in zip(ok, m)]
     match = [p["id"] for p, k in zip(doc["plans"], ok) if k]
-    return {"picks": out, "on": sum(p["status"] == "picked" for p in out), "match": match, "total": len(doc["plans"]), "studying": data.get("studying", []),
+    return {"picks": out, "on": sum(p["status"] == "picked" for p in out), "match": match, "total": len(doc["plans"]),
+            "assumptions": data.get("assumptions", []), "studying": data.get("studying", []),
             "placed": _placed(root, set(match)), "problems": []}
 
 
@@ -144,6 +150,11 @@ def render(v: dict) -> str:
             says = f"{'at least one of' if r['present'] else 'none of'} {', '.join(f'`{t}`' for t in r['tenants'])} in the {_seg(r['segment'])}"
             out += [f"### {p['title']}", "", f"- **Why:** {p['why']}", f"- **Agreed:** {p['agreed']}", "- **What would reopen it:**"] + [f"  - {x}" for x in p["reopen"]]
             out += [f"- **Matches:** {p['plans']} of {v['total']} plans ({says})", f"- **From:** {p['source']}", ""]
+    if v["assumptions"]:
+        out += ["## Working assumptions", "", "Numbers the next study may use in place of the recorded ones. They sort no body plans, and no load, record or run has changed for them. Undo one the same way.", ""]
+        for a in v["assumptions"]:
+            out += [f"### {a['title']}{'' if a['status'] == 'picked' else ' (undone)'}", "", f"- **Use:** {a['now']}, not {a['was']}", f"- **Why:** {a['why']}", f"- **What it costs:** {a['costs']}", f"- **Agreed:** {a['agreed']}",
+                    "- **What would reopen it:**"] + [f"  - {x}" for x in a["reopen"]] + [f"- **From:** {a['source']}", ""]
     if v["studying"]:
         out += ["## Under study, not picks", ""] + [f"- **{s['title']}.** {s['standing']}" for s in v["studying"]] + [""]
     if on and pl and pl["plans"]:

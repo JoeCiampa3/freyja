@@ -309,7 +309,7 @@
     const zcols = st.zones ? order.flatMap((s) => (d.zones && d.zones[s] ? Object.keys(d.zones[s].zones).map((z) => [s, z]) : [])) : [];
     const hasZones = order.some((s) => d.zones && d.zones[s]);
 
-    const pk = r.picks || { picks: [], on: 0, match: null, studying: [], problems: [] };
+    const pk = r.picks || { picks: [], on: 0, match: null, assumptions: [], studying: [], problems: [] };
     const carry = pk.on && pk.match ? new Set(pk.match) : null; // the plans that carry every working pick; null when none is on
 
     const shown = () => {
@@ -386,12 +386,15 @@
               " ", h("button", { type: "button", class: "hlink", onclick: () => set({ config: { seg: st.seg, i } }) }, "show these"))))))));
     }
 
-    const picksBox = pk.picks.length || pk.problems.length ? h("details", { class: "hintro hpicks", open: pk.problems.length ? "" : null },
+    const picksBox = pk.picks.length || pk.assumptions.length || pk.problems.length ? h("details", { class: "hintro hpicks", open: pk.problems.length ? "" : null },
       h("summary", null, "Working picks (" + pk.on + " on)"),
       pk.problems.map((p) => banner(p)),
       h("p", { class: "muted small" }, "Choices we work with for now. None is a decision and none removes a plan. To undo one, set its status to open in ", h("code", null, pk.file), "; the page is ", h("code", null, pk.page), "."),
       h("ul", null, pk.picks.map((p) => h("li", { "data-pick": p.id }, h("b", null, p.title), p.status === "picked" ? "" : " (undone)", ", " + p.plans + " of " + pk.total + " plans. " + p.why,
         h("div", { class: "small" }, h("i", null, "Would reopen it: "), p.reopen.join(" "))))),
+      pk.assumptions.length ? h("p", { class: "small" }, h("b", null, "Working assumptions"), ", numbers for the next study. They sort no plans and change no recorded load.") : null,
+      pk.assumptions.length ? h("ul", null, pk.assumptions.map((a) => h("li", { "data-assume": a.id }, h("b", null, a.title), a.status === "picked" ? "" : " (undone)", ": " + a.now + ", not " + a.was + ". " + a.why,
+        h("div", { class: "small" }, h("i", null, "Would reopen it: "), a.reopen.join(" "))))) : null,
       pk.studying.length ? h("p", { class: "small" }, h("b", null, "Under study, not picks: "), pk.studying.map((s) => s.title).join("; ") + ".") : null) : null;
 
     // the chosen segment's slot map: which motors have room there alone, and which way their shafts can point

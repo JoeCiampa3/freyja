@@ -158,6 +158,7 @@ def test_the_route_serves_the_picks_as_they_stand_and_the_slot_map():
     d = harmoniaview.board_doc(REPO)[1]
     pk = d["picks"]
     assert pk["on"] == 1 and pk["problems"] == [] and len(pk["match"]) == pk["picks"][0]["plans"] == 48 and pk["total"] == 144
+    assert [a["id"] for a in pk["assumptions"]] == ["assume.bow-1p5-s"]
     seg = d["slots"]["segments"]["seg.pelvis"]
     assert {r["motor"] for r in seg} == set(d["slots"]["motors"]) and all(set(r["ways"]) <= set(d["slots"]["directions"]) for r in seg)
 
@@ -172,6 +173,7 @@ def test_the_board_shows_only_the_plans_with_the_picks_and_a_segments_motors(tmp
     const shown = () => $$(".sec-harmonia table.hgrid tbody tr").map((r) => r.dataset.plan);
     check("the picks are off at first", box() && !box().checked && $(".sec-harmonia .hcontrols").textContent.includes("of 144"));
     check("the fold lists the pick and what reopens it", $(".sec-harmonia .hpicks li[data-pick='pick.side-bend-out-of-pelvis']") && /reopen/.test($(".sec-harmonia .hpicks").textContent));
+    check("and the slower bow apart from it", /1\.5 s, not 1 s/.test(($(".sec-harmonia .hpicks li[data-assume='assume.bow-1p5-s']") || {}).textContent));
     click(box());
     check("only the plans that carry it", box().checked && shown().length === 10 && shown().every((p) => D.match.includes(p)) && $(".sec-harmonia .hcontrols").textContent.includes("of 48 (of 144)"), shown());
     click(box());
@@ -181,7 +183,7 @@ def test_the_board_shows_only_the_plans_with_the_picks_and_a_segments_motors(tmp
     """
     out = app_page(tmp_path, app_for(REPO), ["/api/ui/index", "/api/ui/harmonia"], script, data=data, size=(2560, 1440))
     assert out["fails"] == [], out["fails"][:8]
-    assert out["checks"] == 6
+    assert out["checks"] == 7
 
 
 def test_a_board_that_does_not_parse_is_a_500(tmp_path):

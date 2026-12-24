@@ -9,6 +9,7 @@ STATE: base fead9131c7f0 | brief architecture sha256:1b95d98f2eda, ariadne sha25
 - **Harmonia now has working picks.** A pick is a choice we work with for now: what it is, why, and what would reopen it. It is not a decision. It hides nothing for good and never removes a body plan. To undo one, change one word in a file.
 - **The first pick is yours: the spine's side-bend drive stays out of the pelvis.** 48 of the 144 body plans carry it.
 - **Today that pick moves the problem more than it solves it.** The pelvis gets 3.9 mm easier (16.1 mm short, was 20.0), but the drive then sits in the chest, which gets 24.5 mm harder (39.7 mm short, was 15.2). It pays off only if the shoulder motors leave room up there, or if the drive becomes much smaller.
+- **Your slower bow is on the same page, as a working assumption:** 1.5 s with empty hands, not 1 s. The next pelvis study will use it. No recorded load has changed.
 - **Harmonia now has the slot map.** It shows, for 14 motors in 12 rooms, how much room each has alone and which way its shaft can point.
 - **Today's side-bend motor fits nowhere in the trunk**, even alone: it misses by 8.2 mm in the chest, 19.6 in the belly and 6.1 in the pelvis and belly together. So getting it out of the pelvis also needs a flatter motor.
 - **Flat motors do fit.** The AKE80-8 (87 mm across, 32 mm thick) has 7 to 13 mm to spare in the chest, belly and pelvis. Whether a flat motor is strong enough for side bend is not checked here.
@@ -28,7 +29,7 @@ STATE: base fead9131c7f0 | brief architecture sha256:1b95d98f2eda, ariadne sha25
 |---|---|
 | Read the picks | `bodyplan/PICKS.md`, or the "Working picks" fold in the app's Harmonia tab |
 | See only the plans that match | the switch "only plans with the working picks" above the board, or `python tools/fy bodyplan place --picks` |
-| Undo a pick | set `status: open` in `bodyplan/picks.yaml`, then `python tools/fy bodyplan picks` |
+| Undo a pick or an assumption | set `status: open` in `bodyplan/picks.yaml`, then `python tools/fy bodyplan picks` |
 | Read the slot map | `bodyplan/SLOTS.md`, or click a body segment in the app |
 | Try another motor | add a line to `bodyplan/slots.yaml`, then `python tools/fy bodyplan slots` |
 
@@ -73,6 +74,12 @@ Spare room in mm with the motor alone in the room. Below zero it does not fit ho
 ### 3. Harmonia holds the lower spine still in the pelvis
 
 Its pelvis and belly rules keep the hips' motion clear but not the spine's bending inside the pelvis. I reran memo 151's own script both ways: with the spine held straight, the three motors I tried gain 0.5 to 4.8 mm. Example: in memo 151's map the hip motor pointing fore-aft has 2.7 mm with the spine still and is 0.8 mm short when it bends. So read pelvis numbers under about 5 mm as undecided. I changed no rule. **I would add the bending to Harmonia with the next hip study**, because it changes every pelvis run.
+
+### 4. The slower bow is an assumption, not a pick
+
+A pick says which body plans to look at. A bow time is in no body plan, so I gave it a list of its own: the number to use, the recorded one, what it costs and what would reopen it. By memo 157 it lets one small motor drive the forward-bend screw, which goes from 3.8 mm short to 2.0 mm to spare on its own. It reopens if the bow looks too slow to you, if the controller needs a faster bend, if the pivot test finds less friction, or if the next pelvis study drops the screw drive.
+
+The slower arm is not on the list, because you have not decided it. I also added two rows to `docs/levers.md` from memo 157: the bow time and the rule for repeated motor peaks. Neither lever is pulled.
 
 ## Where the numbers come from
 

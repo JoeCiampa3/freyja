@@ -32,9 +32,26 @@ To undo a pick, set its `status` to `open` in `bodyplan/picks.yaml` and run `pyt
 - **Matches:** 48 of 144 plans (none of `spine-side-*` in the pelvis)
 - **From:** memo 151 (branch claude/project-thread-6o2ic2, not merged)
 
+## Working assumptions
+
+Numbers the next study may use in place of the recorded ones. They sort no body plans, and no load, record or run has changed for them. Undo one the same way.
+
+### A full bow with empty hands takes longer
+
+- **Use:** 1.5 s, not 1 s
+- **Why:** It lets one small motor (RO60 lite) drive the spine's forward-bend screw where two were needed. That drive alone goes from 3.8 mm short in the pelvis to 2.0 mm to spare.
+- **What it costs:** A slower bow. Reaching down with 1 kg is already 2 s and does not change.
+- **Agreed:** Joe, 2026-12-24, on memo 157 decision 1: "I agree with all 3 recs. I dont think the slower spine will be painful"
+- **What would reopen it:**
+  - Joe sees the bow played at 1.5 s and it looks too slow.
+  - The whole-body controller needs a faster bend, for example to catch its balance.
+  - The pivot test measures less friction than we assume, so one small motor would do the bow in 1 s.
+  - The next pelvis study drops the screw drive, or finds room for two motors. Then the slower bow buys nothing.
+- **From:** memo 157 (light study, not refereed, not in the repo). The recorded bow is adr-0049's: 1 s empty, 2 s with the payload
+
 ## Under study, not picks
 
-- **Shoulder pitch motor at the shoulder.** A direction, not a pick. Joe wants it kept alive; it is about 2 mm short and leaves little of the fall travel (memo 152). Memo 156 studies it with the ribs allowed to move in.
+- **Shoulder pitch motor at the shoulder.** A direction, not a pick. Joe wants it kept alive; it is about 2 mm short and leaves little of the fall travel (memo 152). With the ribs allowed to move in, memo 156 has two small motors behind the shoulder that keep the 60 mm fall travel but need a 35 mm dent in the ribs, or one with a 6 mm dent and a slower arm. Joe has not decided.
 - **Hip forward-back motor in the thigh.** Not a pick. Joe doubts it leaves room for the other hip motors and the knee. Memo 151 placed only that motor, with about 10 mm to spare; memo 148 has two hip motors and the knee in the thigh 20.5 mm short.
 
 ## The best 10 plans that carry the picks
