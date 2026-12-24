@@ -79,7 +79,12 @@ what the whole controller uses while she walks only (wbc.Controller.act); standi
      between 1.3 and 1.6 m/s with growing swings until she fell (memo 129j).
   n. walk_knee_extend_share, walk_knee_horizon_s, walk_tip_holds_roll: the landed knee straightens gradually, the landing knee gets
      more room to stop, and the ankle holds a leaving foot's roll (wbc.Controller).
-  walk_roll_min_mps, walk_roll_full_mps: h, j, k, m, b's correction, n's knee and every <parameter>_fast grow in linearly between
+  o. walk_torque_max_nm, walk_torque_max_fast_nm: the most torque each leg joint may give while she walks (wbc.Controller._torque_ceiling),
+     what people's walking needs. The solver then spreads a landing's braking over the joints and the next 100 ms.
+  p. walk_trail_fast_bw, walk_trail_fast_from, walk_trail_fast_to, walk_trail_free_bw: the rear foot pushes less in the double support
+     while she is faster than asked (wbc.Controller._trail_cap).
+  q. walk_tip_hold_kp_per_s2, walk_tip_hold_depth_m: a leaving toe's tip is kept at a small depth until it lets go (_tip_hold_acc).
+  walk_roll_min_mps, walk_roll_full_mps: h, j, k, m, p, b's correction, n's knee and every <parameter>_fast grow in linearly between
   these two speeds (roll_share, by_speed), so that the walk of gate M3 stays what it was.
 
 With a zero command the walker never starts and nothing in the controller changes.
@@ -301,6 +306,10 @@ class Walker:
             return 0.0, 0.0
         T_ss = self.phases(v)[2]
         return (1.0 - min(a, b)) * T_ss, (1.0 - b) * T_ss
+
+    def heading(self) -> np.ndarray:
+        """The walking direction, a unit vector (2,)."""
+        return self._frame()[1]
 
     def roll_share(self, v=None) -> float:
         """How much of the way to the ball the plan's centre of pressure goes: none at walk_roll_min_mps, all from walk_roll_full_mps."""

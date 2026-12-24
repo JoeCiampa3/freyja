@@ -4,6 +4,7 @@ wbc_qp.py, wbc.py). Every part is off without its own parameter. The tests here 
 gate M3 (test_proto_walk.P); the scenarios hold them all.
 """
 import copy
+import json
 import math
 
 import numpy as np
@@ -381,3 +382,158 @@ def test_the_balance_law_sees_the_stance_foot_shrink_to_the_strip_it_will_roll_o
     assert front(half) == pytest.approx(front(full)) and front(last) == pytest.approx(front(full))
     assert back(full) < back(half) < back(last) and last[2][0] == pytest.approx(margin + 0.005)
     assert back(half) == pytest.approx(0.5 * (back(full) + back(last)))
+
+
+# ------------------------------------------------------------------------------ the torque she may use while she walks
+
+SLOW, FAST = {"hip_fe": 62, "knee": 62}, {"hip_fe": 138, "knee": 158}
+
+
+def _ceiling(c, joint):
+    i = [k for k, n in enumerate(c.robot.actuated) if n.startswith(joint + "_") and n[len(joint) + 1:] in ("right", "left")]
+    assert len(i) == 2 and c.tau_max[i[0]] == c.tau_max[i[1]] and c.qp.tau_max is c.tau_max
+    return float(c.tau_max[i[0]])
+
+
+def test_the_walks_torque_ceilings_hold_only_while_she_walks_and_only_for_the_joints_they_name():
+    scn = copy.deepcopy(base.WALK)
+    scn["params"].update(walk_torque_max_nm=dict(SLOW), walk_torque_max_fast_nm=dict(FAST), **FADE)
+    su, c = base._controller(scn)
+    _, plain = base._controller()
+    for k in range(5):
+        o = base._obs(su, 0.002 * k)
+        assert np.array_equal(c.act(o), plain.act(o)), k
+    full = {j: float(P["torque_limit_nm"][j]) * float(P["torque_limit_use"]) for j in ("hip_fe", "knee", "hip_aa")}
+    assert {j: _ceiling(c, j) for j in full} == pytest.approx(full)
+    for k in range(5, 7):                                                     # she starts in the first step and walks from the next
+        c.act(base._obs(su, 0.002 * k, (0.5, 0.0, 0.0)))
+    assert c.walker.active and _ceiling(c, "hip_fe") == 62.0 and _ceiling(c, "knee") == 62.0
+    assert _ceiling(c, "hip_aa") == pytest.approx(full["hip_aa"])
+
+
+def test_the_walks_torque_ceilings_grow_with_speed_and_never_pass_the_full_ones():
+    scn = copy.deepcopy(base.WALK)
+    scn["params"].update(walk_torque_max_nm=dict(SLOW), walk_torque_max_fast_nm={"hip_fe": 138, "knee": 9999}, **FADE)
+    su, c = base._controller(scn)
+    for k in range(2):
+        c.act(base._obs(su, 0.002 * k, (0.5, 0.0, 0.0)))
+    for v, hip in ((0.3, 62.0), (0.5, 62.0), (0.85, 100.0), (1.2, 138.0), (1.4, 138.0)):
+        c.walker.v = v
+        c.tau_max = c.qp.tau_max = c._torque_ceiling()
+        assert _ceiling(c, "hip_fe") == pytest.approx(hip), v
+    assert _ceiling(c, "knee") == pytest.approx(317 * 0.98)
+
+
+def test_her_torques_stay_under_the_walks_ceilings():
+    scn = copy.deepcopy(base.WALK)
+    scn["params"].update(walk_torque_max_nm={"hip_fe": 10, "knee": 10})    # without them: 15 and 14
+    su, c = base._controller(scn)
+    k, obs = base._to_swing(c, su)
+    for i in range(10):
+        tau = np.abs(np.asarray(c.act(obs(k + i))))
+        for j in ("hip_fe", "knee"):
+            assert max(tau[n] for n, a in enumerate(c.robot.actuated) if a.startswith(j + "_")) <= 10 + 1e-9
+
+
+def test_under_the_walks_ceilings_a_solve_that_runs_out_of_iterations_goes_on_up_to_three_times():
+    su, c = base._controller()
+    c.act(base._obs(su, 0.0))
+    c.toe, c.toe_state = {"right": False, "left": False}, {"right": "locked", "left": "locked"}
+    seen, answers = [], []
+
+    def solve(*args, **kw):
+        ok, status = answers[len(seen)]
+        seen.append(status)
+        c.qp.solver_fail += int(not ok)
+        return {"ok": ok, "status": status}
+
+    c.qp.solve = solve
+    late, ok = (False, "maximum iterations reached"), (True, "solved")
+    # with the full ceilings (standing, the catch steps) nothing goes on: (the answers, on the walk's ceilings, solves, went on, failures)
+    failures = went_on = 0
+    for answers_, walks, n, on, failed in (([late, ok], False, 1, 0, 1), ([late, ok], True, 2, 1, 0), ([late, late, late, ok], True, 4, 1, 0), ([late] * 4, True, 4, 0, 1),
+                                           ([(False, "primal infeasible"), ok], True, 1, 0, 1)):
+        seen.clear()
+        answers[:] = answers_
+        c.tau_max = c.tau_full.copy() if walks else c.tau_full
+        c._solve(None, [], [None, None])
+        failures, went_on = failures + failed, went_on + on
+        assert len(seen) == n and c.stats()["qp_failures"] == failures and c.stats()["qp_continued"] == went_on, answers_
+
+
+def test_the_scenarios_torque_ceilings_are_the_largest_that_peoples_walking_needs():
+    d = json.loads((base.proto.REPO / "sim/benchmarks/gait_extract.json").read_text(encoding="utf-8"))["results"]
+    for key, speed in (("walk_torque_max_nm", "0.5"), ("walk_torque_max_fast_nm", "1.4")):
+        joints = d[speed]["rigid"]["joints"]
+        have = base.SHIPPED["params"][key]
+        assert set(have) == {"hip_fe", "hip_aa", "hip_ier", "knee", "ankle_pdflex", "ankle_ie"}
+        for j, top in have.items():
+            assert top == math.floor(max(joints[f"{j}_{s}"]["A_filtered"]["peak_torque_nm"]["all"]["max"] for s in ("right", "left"))), (speed, j)
+
+
+# ------------------------------------------------------------------------------ the rear foot's push and the leaving toe's hold
+
+TRAIL = {"walk_trail_fast_bw": 0.9, "walk_trail_fast_from": 0.02, "walk_trail_fast_to": 0.06, "walk_trail_free_bw": 2.0}
+
+
+def _in_double_support(**params):
+    """A controller in the first double support after a walking step, asked for 1.4 m/s."""
+    scn = copy.deepcopy(base.WALK)
+    scn["params"].update(**FADE, **params)
+    su, c = base._controller(scn)
+    base._to_swing(c, su)
+    c.stepper.state, c.stepper.landed, c.walker.v = "stand", c.stepper.swing, 1.4
+    return c
+
+
+def test_the_rear_foot_pushes_less_when_she_is_faster_than_asked():
+    c = _in_double_support(**TRAIL)
+    weight, f = c.robot.mass * c.robot.g, c.walker.heading()
+    for over, bw in ((-0.1, None), (0.0, None), (0.019, None), (0.04, 1.45), (0.06, 0.9), (0.3, 0.9)):
+        got = c._trail_cap(1.4 * (1.0 + over) * f)
+        assert got is None if bw is None else got == pytest.approx(bw * weight), over
+    c.walker.v = 0.5                                                          # the walk of gate M3 is not changed
+    assert c._trail_cap(0.6 * f) is None
+    c.walker.v = 1.4
+    c.stepper.state = "swing"
+    assert c._trail_cap(1.6 * f) is None
+    assert _in_double_support()._trail_cap(1.6 * f) is None
+
+
+def test_a_leaving_toes_tip_is_held_at_its_depth_critically_damped():
+    c = _in_double_support(walk_tip_hold_kp_per_s2=2500.0, walk_tip_hold_depth_m=0.0005)
+    assert c._tip_hold_acc(-0.0005, 0.0) == pytest.approx(0.0)
+    assert c._tip_hold_acc(0.0, 0.0) == pytest.approx(-1.25)                  # drifted up: down again
+    assert c._tip_hold_acc(-0.001, 0.0) == pytest.approx(1.25)
+    # with the row's own damping (foot_kd_per_s) 100 per s in all, 2 sqrt(2500)
+    assert c._tip_hold_acc(-0.0005, 0.01) == pytest.approx(-(100.0 - P["foot_kd_per_s"]) * 0.01)
+    assert _in_double_support()._tip_hold_acc(0.0, 0.01) == 0.0
+
+
+def test_the_posture_is_held_harder_only_in_a_fast_walk():
+    P = base.SHIPPED["params"]
+    slow, fast = float(P["w_posture"]), float(P["w_posture_fast"])
+    assert fast > slow
+    c = _in_double_support(w_posture_fast=fast)
+    lo, hi = float(P["walk_roll_min_mps"]), float(P["walk_roll_full_mps"])
+    for v, w in ((lo, slow), (0.5 * (lo + hi), 0.5 * (slow + fast)), (hi, fast)):
+        c.walker.v = c.walker.brisk = v
+        assert c.walker.by_speed("w_posture") == pytest.approx(w), v
+
+
+def test_a_little_bent_toe_straightens_in_less_time():
+    def straight_after(bend, **params):
+        """How long after the ball's lift the toe hinge's height goal stops moving (s), and the tip roll the plan gives it."""
+        c = _in_double_support(**params)
+        c.walker.steps_taken, c.walker.v = 5, 0.6
+        T = c.walker.tip_s()
+        assert T > 0.05
+        c._tip_bend = ((c.stepper.t_lift, "right"), math.radians(bend))
+        moving = [k for k in range(1, 201) if abs(c._tip_roll(c.stepper.t_lift + 0.0005 * k, "right", 0.5, 0.06, 0.02)[1]) > 1e-9]
+        return 0.0005 * (moving[-1] + 1), T
+
+    low = dict(walk_tip_low_bend_deg=[8, 12], walk_tip_low_bend_s=0.035)
+    got, T = straight_after(7.0)
+    assert got == pytest.approx(min(T, 0.1), abs=2e-3)
+    assert straight_after(7.0, **low)[0] == pytest.approx(0.035, abs=2e-3)
+    assert straight_after(15.0, **low)[0] == pytest.approx(min(T, 0.1), abs=2e-3)
