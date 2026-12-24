@@ -1,0 +1,37 @@
+{
+ "case": "ride-S-45",
+ "mode": "ride",
+ "set": "S",
+ "travel_mm": 45.0,
+ "ball_alone_dent_mm": 5.1313157081604,
+ "best": {
+  "dent_mm": 23.417375564575195,
+  "limits_margin_mm": 0.050009291619062424,
+  "gap_between_motors_mm": null,
+  "dent_per_motor_mm": [
+   23.417375564575195
+  ],
+  "motors": [
+   {
+    "unit": "S",
+    "centre": [
+     -15.125005717673544,
+     -136.72377712823692,
+     -55.9739479803104
+    ],
+    "axis": [
+     -0.6540794952078944,
+     -0.6378597269610032,
+     0.40658945223630744
+    ],
+    "from_joint_mm": 67.92487281418471,
+    "angle_to_pitch_axis_deg": 21.090104349632334
+   }
+  ]
+ },
+ "seconds": 47,
+ "litres": {
+  "ball_alone_l": 0.001016,
+  "with_motors_l": 0.11490399999999999
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "case": "ride-B-45",
+ "mode": "ride",
+ "set": "B",
+ "travel_mm": 45.0,
+ "ball_alone_dent_mm": 5.1313157081604,
+ "best": {
+  "dent_mm": 37.094234466552734,
+  "limits_margin_mm": 0.05253594368696213,
+  "gap_between_motors_mm": null,
+  "dent_per_motor_mm": [
+   37.094234466552734
+  ],
+  "motors": [
+   {
+    "unit": "B",
+    "centre": [
+     12.02120303425652,
+     -131.9689021253272,
+     -64.80187129870494
+    ],
+    "axis": [
+     -0.24371278937605514,
+     0.8647093240574771,
+     -0.43918317497668746
+    ],
+    "from_joint_mm": 62.052680496158615,
+    "angle_to_pitch_axis_deg": 46.22411594011733
+   }
+  ]
+ },
+ "seconds": 57,
+ "litres": {
+  "ball_alone_l": 0.001016,
+  "with_motors_l": 0.34654399999999996
+ }
+}
