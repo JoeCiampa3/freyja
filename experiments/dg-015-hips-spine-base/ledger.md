@@ -31,3 +31,9 @@ Mistakes, stated plainly:
 - 12: slot scan rerun on the floor rule the claims state. Quoting the other rule's numbers was my mistake.
 - 13: both drives joined with the shafts free (`pairs.py`). I had been reporting each drive alone at places that nearly coincide.
 - 14: a first draft of C21 said smaller joint rooms close neither drive. My own fine search says 35 mm closes the forward-back one. Corrected before the package went out.
+
+## After referee round 2
+
+- 15: hip motor drawn as can, plate and drum: +0.93 in the pelvis at 53.3 mm, none at 55 and up; +10.35 in the thigh. Not refereed.
+- 16: spine drives alone by a climb over every parameter: -3.8 and -5.3 on the sourced screw. Not refereed.
+- 17: both together by a climb: -14.6 to -16.3; the referee's own search reached -13.2. Not refereed.

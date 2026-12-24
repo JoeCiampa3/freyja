@@ -2,7 +2,7 @@
   "schema": "agent-status/1",
   "goal": "dg-015-hips-spine-base",
   "title": "Design the hips and the base of the spine as one mechanism",
-  "phase": "p3-review",
+  "phase": "j2-awaiting-joe",
   "placement": "cloud",
   "models": {
     "daedalus": "fable, then opus from late in P3",
@@ -14,8 +14,8 @@
       "title": "Slots first, then paths",
       "idea": "Scan where a motor of each size has room in the pelvis and belly and which way its axis can point, before building any drive.",
       "state": "promising",
-      "why": "With 53.3 mm kept free at each hip joint an AKE90-8 with its plate has room only across the body on the midline, never two at once, and none with its drum (best -8.4 mm). RI85 and RO60 lite kits have many places.",
-      "athena": "weakened",
+      "why": "Useful as a tool, wrong in its first answer: one hip motor with its drum just fits in the pelvis at 53.3 mm (+0.9 mm) and nowhere at 58 mm; two never fit. Corrected after round 2, not refereed.",
+      "athena": "refuted",
       "links": [
         "experiments/dg-015-hips-spine-base/package/claims.md"
       ]
@@ -25,7 +25,7 @@
       "title": "Hip flexion driven from the thigh",
       "idea": "Flexion as the last hip axis with its AKE90-8 in the thigh on a rope wheel; turn and side swing from small drives in the pelvis.",
       "state": "promising",
-      "why": "Loads close at a ratio of 3.2 (0.834 at 48 V, direct basis; fails on the filtered basis as the present order does). The motor with a 25 mm drum fits in the thigh by 0.85 mm. The joint, its wheel and the linkage for the other two axes are not drawn, so this is a lead and not a fit.",
+      "why": "The motor with its drum fits in the thigh by about 10 mm (corrected after round 2). Loads pass on the direct torque basis (0.834) and fail on the filtered one (1.227). The joint, its wheel and the other two drives are not drawn.",
       "athena": "weakened",
       "links": [
         "experiments/dg-015-hips-spine-base/package/claims.md"
@@ -47,7 +47,7 @@
       "title": "Spine bend drives as tangent screws",
       "idea": "A screw along a tangent of a small arc on the shaft, a band each way, kit motors.",
       "state": "disproven",
-      "why": "Redrawn clear of its own wheel. At its best shaft place forward-back misses alone by 1.7 mm on an unsourced 2 mm lead or 5.6 mm on the sourced screw; side by 3.2 or 9.8 mm; the two together by 14.7 mm.",
+      "why": "Alone, on the sourced screw: forward-back 3.8 mm short, side 5.3. Together 13 to 15 mm short. Corrected after round 2, not refereed.",
       "athena": "weakened",
       "links": [
         "experiments/dg-015-hips-spine-base/package/claims.md"
@@ -56,29 +56,33 @@
   ],
   "findings": [
     {
-      "text": "No concept tried fits the pelvis; the ticket's disproven branch applies.",
+      "text": "No concept tried fits the pelvis; the two spine bend drives do not fit together.",
       "verdict": "weakened",
       "links": [
-        "experiments/dg-015-hips-spine-base/package/claims.md"
+        "experiments/dg-015-hips-spine-base/report.md"
       ]
     },
     {
-      "text": "The room kept free at each hip joint decides the hip motors and the forward-back screw drive; it does not decide the cable stages or the side drive, which miss alone.",
-      "verdict": "weakened",
-      "links": [
-        "experiments/dg-015-hips-spine-base/package/claims.md"
-      ]
-    },
-    {
-      "text": "Memo 148's numbers hold on its stored runs; its pulley sizes, shaft pose and the 4:1 rule need the corrections listed in the report.",
+      "text": "With memo 153's hip joint of 55 to 66 mm the pelvis gets tighter, and a present-size hip motor with its drum has no place in it.",
       "verdict": null,
       "links": [
-        "experiments/dg-015-hips-spine-base/helper-notes/spine-drive.md"
+        "experiments/dg-015-hips-spine-base/report.md"
+      ]
+    },
+    {
+      "text": "The hip's forward-back motor and drum fit in the thigh at every joint size tried.",
+      "verdict": "weakened",
+      "links": [
+        "experiments/dg-015-hips-spine-base/report.md"
       ]
     }
   ],
-  "questions": [],
-  "rounds": 1,
+  "questions": [
+    "Take side bend out of the pelvis as the working plan?",
+    "Draw the whole hip joint next, with the forward-back motor in the thigh?",
+    "Give Harmonia the map of where each motor fits and which way it can point?"
+  ],
+  "rounds": 2,
   "clock": {
     "p1-explore": {
       "minutes": 45,
@@ -89,9 +93,13 @@
       "turns": 1
     },
     "p3-review": {
-      "minutes": 135,
-      "turns": 2
+      "minutes": 257,
+      "turns": 4
+    },
+    "p4-report": {
+      "minutes": 10,
+      "turns": 1
     }
   },
-  "updated_commit": "c9bb2b4ef0dc"
+  "updated_commit": "9dc6d012f409"
 }
