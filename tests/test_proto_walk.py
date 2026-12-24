@@ -31,7 +31,9 @@ M4_ADDED = ("walk_command_lag_s", "walk_slow_lag_s", "walk_reach_m", "walk_width
             "walk_miss_gain", "walk_miss_max_m", "walk_miss_start_m", "walk_side_gain", "walk_side_max_m", "walk_line_gain", "walk_late_gain",
             "walk_boost_gain", "walk_boost_aim", "walk_boost_aim_fast", "walk_boost_max", "walk_boost_max_fast", "walk_carry_gain_per_s",
             "walk_roll_from", "walk_roll_to", "walk_roll_min_mps", "walk_roll_full_mps", "walk_roll_ramp_s", "walk_tip_share_fast",
-            "walk_tip_holds_roll", "walk_swing_clear_m", "walk_knee_extend_share", "walk_knee_horizon_s", "walk_overrides")
+            "walk_tip_holds_roll", "walk_swing_clear_m", "walk_knee_extend_share", "walk_knee_horizon_s", "walk_overrides",
+            "walk_torque_max_nm", "walk_torque_max_fast_nm", "walk_trail_fast_bw", "walk_trail_fast_from", "walk_trail_fast_to",
+            "walk_trail_free_bw", "walk_tip_hold_kp_per_s2", "walk_tip_hold_depth_m", "walk_tip_low_bend_deg", "walk_tip_low_bend_s", "w_posture_fast")
 P = {**{k: v for k, v in SHIPPED["params"].items() if k not in M4_ADDED}, **M4_CHANGED}
 WALK = {**SHIPPED, "params": P}
 G = 9.81
@@ -979,7 +981,7 @@ def test_a_pushing_off_legs_knee_may_not_straighten_past_the_landing_knee_before
 def test_the_push_offs_parameters_are_the_same_in_every_scenario():
     P = SHIPPED["params"]
     keys = [k for k in P if k.startswith(("walk_pushoff", "walk_tip", "walk_handover", "walk_swing_knee", "walk_swing_horizontal"))]
-    assert len(keys) == 14 and "walk_preswing" not in P
+    assert len(keys) == 18 and "walk_preswing" not in P
     for scn in ("stand", "step", "walk-1p4"):
         q = proto.load_scenario(scn)["params"]
         assert {k: q[k] for k in keys} == {k: P[k] for k in keys}, scn
