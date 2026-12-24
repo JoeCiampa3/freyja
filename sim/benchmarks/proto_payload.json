@@ -29,6 +29,13 @@
     "counted": 0,
     "held_out_seed": "3ed089db",
     "passed": 1
+   },
+   {
+    "attempt": 5,
+    "commit": "fd2de6dacfb0139e1e6b02512830f09c412fc276",
+    "counted": 0,
+    "held_out_seed": "fd2de6da",
+    "passed": 1
    }
   ],
   "max": 5
@@ -1391,26 +1398,8 @@
  },
  "dev": 0,
  "generated_by": "fy proto gate payload",
- "half_step": {
-  "cases": [
-   {
-    "id": "hold-both-forward",
-    "verdict": 1
-   },
-   {
-    "id": "hold-right-side",
-    "verdict": 1
-   },
-   {
-    "id": "walk-both-forward",
-    "verdict": 1
-   }
-  ],
-  "changed": [],
-  "passed": 1,
-  "timestep_s": 0.000125
- },
- "held_out_seed": "3ed089db",
+ "half_step": null,
+ "held_out_seed": "fd2de6da",
  "inputs": {
   "controllers": {
    "sim/controllers/wbc.py": "d5df807d9b4466b7",
@@ -1421,7 +1410,7 @@
    "sim/controllers/wbc_walk.py": "37160aafc28e5407"
   },
   "gates": {
-   "sim/scenarios/proto/gates.yaml": "489cd157612a6049"
+   "sim/scenarios/proto/gates.yaml": "ae0687efb0722c94"
   },
   "harness": {
    "sim/scripts/leanpose.py": "e7c02ba733449509",
@@ -1431,7 +1420,7 @@
    "sim/scripts/simrun.py": "c0e4129d8d379c06"
   },
   "metrics": {
-   "sim/scripts/protometrics.py": "45f0c6c6f6290ad8",
+   "sim/scripts/protometrics.py": "2564e02118afe2a6",
    "sim/scripts/protoplants.py": "d4e8b67bf0782800"
   },
   "model": {
@@ -1648,5 +1637,5 @@
  },
  "passed": 1,
  "schema": "proto-result/1",
- "wall_s_per_simulated_s": 4.057052
+ "wall_s_per_simulated_s": 2.846349
 }
