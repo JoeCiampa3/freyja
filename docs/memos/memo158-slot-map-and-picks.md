@@ -1,6 +1,6 @@
 # Memo 158: which motor fits where, and a way to work with provisional choices
 
-STATE: base fead9131c7f0 | brief architecture sha256:1b95d98f2eda, ariadne sha256:97e5b717332b | snapshot sha256:08f442c49af1 | tests 4961/5050 | dirty no
+STATE: base ebb71b14411b | brief architecture sha256:1b95d98f2eda, ariadne sha256:97e5b717332b | snapshot sha256:08f442c49af1 | tests 4966/5055 | dirty no
 
 **Review: light.** Reading time about five minutes. One small thing to decide.
 
@@ -99,7 +99,7 @@ To go deeper: the idea and the first map are in memo 151; the placement rules ar
 - **Against memo 151:** a like-for-like rerun, made before I let shafts lean, gave 3 to 8.5 mm more room in the pelvis than memo 151 for the motors both tried. Part is the spine bending (finding 3). The rest is probably memo 151's coarser search, which I did not prove.
 - **The picks change no result:** a test checks that no run, board number or plan status depends on them.
 
-**Tests.** `fy test`: 1503 passed and 2 failed in 80 files; 3547 tests in 187 files reused; 452 s. The two failures are the known cloud ones in `tests/test_workbench.py` (the top bar at 1100 and 1280 px, a font difference), not from this work.
+**Tests.** On main after PR 174, 4966 of 5055 tests pass. Two fail: the known cloud ones in `tests/test_workbench.py` (the top bar at 1100 and 1280 px, a font difference), not from this work. The rest are skipped or expected to fail.
 
 ## My mistakes
 
