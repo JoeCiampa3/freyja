@@ -78,6 +78,13 @@
     "counted": 0,
     "held_out_seed": "3ed089db",
     "passed": 1
+   },
+   {
+    "attempt": 12,
+    "commit": "095fa72751fe481e0ed0cd2004d7ee08bc2e4494",
+    "counted": 0,
+    "held_out_seed": "095fa727",
+    "passed": 1
    }
   ],
   "max": 5
@@ -7554,14 +7561,14 @@
   "passed": 1,
   "timestep_s": 0.000125
  },
- "held_out_seed": "3ed089db",
+ "held_out_seed": "095fa727",
  "inputs": {
   "controllers": {
    "sim/controllers/pd_hold.py": "19f11364205a3486",
    "sim/controllers/zero_torque.py": "22f95170ca5e8c87"
   },
   "gates": {
-   "sim/scenarios/proto/gates.yaml": "489cd157612a6049"
+   "sim/scenarios/proto/gates.yaml": "ae0687efb0722c94"
   },
   "harness": {
    "sim/scripts/leanpose.py": "e7c02ba733449509",
@@ -7571,7 +7578,7 @@
    "sim/scripts/simrun.py": "c0e4129d8d379c06"
   },
   "metrics": {
-   "sim/scripts/protometrics.py": "45f0c6c6f6290ad8",
+   "sim/scripts/protometrics.py": "2564e02118afe2a6",
    "sim/scripts/protoplants.py": "d4e8b67bf0782800"
   },
   "model": {
@@ -7788,5 +7795,5 @@
  },
  "passed": 1,
  "schema": "proto-result/1",
- "wall_s_per_simulated_s": 1.070274
+ "wall_s_per_simulated_s": 1.07051
 }

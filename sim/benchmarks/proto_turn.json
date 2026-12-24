@@ -36,6 +36,13 @@
     "counted": 0,
     "held_out_seed": "fd2de6da",
     "passed": 1
+   },
+   {
+    "attempt": 6,
+    "commit": "095fa72751fe481e0ed0cd2004d7ee08bc2e4494",
+    "counted": 0,
+    "held_out_seed": "095fa727",
+    "passed": 1
    }
   ],
   "max": 5
@@ -2133,8 +2140,30 @@
  },
  "dev": 0,
  "generated_by": "fy proto gate turn",
- "half_step": null,
- "held_out_seed": "fd2de6da",
+ "half_step": {
+  "cases": [
+   {
+    "id": "circle-left",
+    "verdict": 1
+   },
+   {
+    "id": "circle-right",
+    "verdict": 1
+   },
+   {
+    "id": "out-and-back-left",
+    "verdict": 1
+   },
+   {
+    "id": "out-and-back-right",
+    "verdict": 1
+   }
+  ],
+  "changed": [],
+  "passed": 1,
+  "timestep_s": 0.000125
+ },
+ "held_out_seed": "095fa727",
  "inputs": {
   "controllers": {
    "sim/controllers/wbc.py": "d5df807d9b4466b7",
@@ -2142,7 +2171,7 @@
    "sim/controllers/wbc_model.py": "5e53520e4e024cc8",
    "sim/controllers/wbc_qp.py": "9ea40a72022e2cde",
    "sim/controllers/wbc_step.py": "7916965855afa2b7",
-   "sim/controllers/wbc_walk.py": "37160aafc28e5407"
+   "sim/controllers/wbc_walk.py": "ccfa766986a38803"
   },
   "gates": {
    "sim/scenarios/proto/gates.yaml": "ae0687efb0722c94"
@@ -2372,5 +2401,5 @@
  },
  "passed": 1,
  "schema": "proto-result/1",
- "wall_s_per_simulated_s": 4.065188
+ "wall_s_per_simulated_s": 4.120597
 }
