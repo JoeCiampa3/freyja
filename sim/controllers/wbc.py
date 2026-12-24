@@ -127,7 +127,7 @@ class Controller:
         self.robot = r = wbc_model.Robot(model, p["actuated"])
         limits = p["torque_limit_nm"]
         scale = float(p.get("torque_limit_use", 1.0))
-        self.tau_max = np.array([float(limits[_base(n)]) * scale for n in r.actuated])
+        self.tau_full = self.tau_max = np.array([float(limits[_base(n)]) * scale for n in r.actuated])
         self.inset = float(p["contact_inset_m"])
         self.front_inset = float(p.get("contact_front_inset_m", self.inset))
         self.single_inset = float(p.get("contact_single_inset_m", self.inset))
@@ -153,6 +153,7 @@ class Controller:
             raise ValueError(f"wbc: torque_delay_s {p['torque_delay_s']} is not a whole number of control periods of {1.0 / self.rate_hz:g} s")
         self.planned, self.n_ahead = [], int(round(n_ahead))
         self.toe_freed = 0                                        # control steps solved with a rolling foot's toe set free (_solve)
+        self.qp_continued = 0                                     # control steps whose solve went on past its most iterations (_solve)
         self.tip_held, self._tip_held_last = 0, False            # steps that kept the last solution as a leaving toe's tip let go (_solve)
         self.solve_s = []
         self.act_s = []
@@ -628,12 +629,18 @@ class Controller:
     def _tip_roll(self, t, side, pitch, toe_m, hinge_m) -> tuple:
         """(height, vertical speed) of the pushing-off foot's toe hinge t - t_lift into the tip roll: the toe, its tip on the floor,
         unbends from its bend at the ball's lift to straight over walk_tip_s (quintic), the foot at its present pitch; and the hinge
-        gains toe_tip_clear_m over the same time. toe_m, hinge_m: the toe box's length and the hinge's height over its bottom."""
+        gains toe_tip_clear_m over the same time. toe_m, hinge_m: the toe box's length and the hinge's height over its bottom.
+        A little-bent toe (walk_tip_low_bend_deg) has walk_tip_low_bend_s: in the slowing steps of a stop the tip roll is longer
+        (0.07 s) and the toe bent 7 deg, and the heel then rose faster than the hinge: the toe hung on the floor at 30 to 34 N,
+        around the 31.9 N contact line."""
         r, p, T = self.robot, self.p, max(self.walker.tip_s(), 1e-6)
         key = (self.stepper.t_lift, side)
         if self._tip_bend is None or self._tip_bend[0] != key:
             self._tip_bend = (key, float(r.qpos[r.hinge_qadr[r.hinge_names.index(f"toe_{side}")]]))
         bend, clear = self._tip_bend[1], float(p["toe_tip_clear_m"])
+        if "walk_tip_low_bend_s" in p:
+            lo, hi = (math.radians(float(x)) for x in p["walk_tip_low_bend_deg"])
+            T = min(T, float(p["walk_tip_low_bend_s"]) + min(max((bend - lo) / (hi - lo), 0.0), 1.0) * T)
         s, ds, _ = wbc_step._smooth5((t - self.stepper.t_lift) / T)
         up = max(pitch - bend * (1.0 - s), 0.0)            # the toe box's pitch on its tip
         return (float(self.ref["floor_z"]) + toe_m * math.sin(up) + hinge_m * math.cos(up) + clear * s,
@@ -842,12 +849,51 @@ class Controller:
             pts = a + max(0.0, float(shrink)) * (pts - a)
         return pts
 
+    def _torque_ceiling(self):
+        """The torque each joint may give now, N m: torque_limit_nm x torque_limit_use, and while she walks no more than
+        walk_torque_max_nm, which grows to walk_torque_max_fast_nm as the walk's other parameters do (Walker.roll_share). A joint that
+        neither names keeps its full ceiling; so do standing and the catch steps."""
+        slow = self.p.get("walk_torque_max_nm") if self._walk_set else None
+        if not slow:
+            return self.tau_full
+        fast, share = self.p.get("walk_torque_max_fast_nm") or slow, self.walker.roll_share()
+        walk = np.array([float(slow.get(_base(n), np.inf)) for n in self.robot.actuated])
+        top = np.array([float(fast.get(_base(n), slow.get(_base(n), np.inf))) for n in self.robot.actuated])
+        named = np.isfinite(walk)
+        walk[named] += (top[named] - walk[named]) * share
+        return np.minimum(self.tau_full, walk)
+
+    def _trail_cap(self, vcom):
+        """The most load of the rear foot in a walking double support, N, or None: she pushes off less when she is too fast. The cap
+        falls from walk_trail_free_bw of her weight (more than the plan ever asks) at walk_trail_fast_from over the speed asked for
+        to walk_trail_fast_bw at walk_trail_fast_to, and grows in with roll_share. With the hip held to what people's walking needs,
+        a walk that started 5 % fast grew faster from step to step and fell (seeds 1 and 3 of 12 at 1.4 m/s); a foot set further
+        ahead made it worse (longer steps, lower hips), a push-off held back ends it."""
+        p, st = self.p, self.stepper
+        least = float(p.get("walk_trail_fast_bw", 0.0))
+        if least <= 0.0 or not st.walking() or st.state != "stand" or st.landed is None or self.walker.v <= 0.0:
+            return None
+        a, b, free = float(p["walk_trail_fast_from"]), float(p["walk_trail_fast_to"]), float(p["walk_trail_free_bw"])
+        over = float(np.asarray(vcom, dtype=float)[:2] @ self.walker.heading()) / self.walker.v - 1.0
+        share = min(max((over - a) / (b - a), 0.0), 1.0) * self.walker.roll_share()
+        return (free + (least - free) * share) * self.robot.mass * self.robot.g if share > 0.0 else None
+
+    def _tip_hold_acc(self, low, v) -> float:
+        """What is added to the upward acceleration asked of a leaving toe's tip, m/s2: a critically damped spring to
+        walk_tip_hold_depth_m under the floor (low: its lowest corner over the floor, m; v: its speed up). Held still only, the tip
+        drifted up while it carried 35 N and let go for 0.25 ms, and the floor's force then crossed the contact line once more."""
+        kp = float(self.p.get("walk_tip_hold_kp_per_s2", 0.0))
+        if kp <= 0.0:
+            return 0.0
+        return -kp * (low + float(self.p["walk_tip_hold_depth_m"])) - max(2.0 * math.sqrt(kp) - float(self.p["foot_kd_per_s"]), 0.0) * v
+
     # ---------------------------------------------------------------- one control step
     def act(self, obs) -> np.ndarray:
         t0 = time.perf_counter()
         if self.stepper.walking() != self._walk_set:
             self._walk_set = not self._walk_set
             self.p = self.stepper.p = self.p_walk if self._walk_set else self.p_stand
+        self.tau_max = self.qp.tau_max = self._torque_ceiling()
         r, p = self.robot, self.p
         t = float(obs["t"])
         self.t = t
@@ -1020,6 +1066,12 @@ class Controller:
             if max_load is None:
                 max_load = np.full(len(SIDES), np.inf)
             max_load[SIDES.index(st.landed)] = r.mass * r.g * (t - st.t_touchdown) / T_load
+        trail = self._trail_cap(vcom)
+        if trail is not None:
+            if max_load is None:
+                max_load = np.full(len(SIDES), np.inf)
+            i = 1 - SIDES.index(st.landed)
+            max_load[i] = min(max_load[i], trail)
         cap_bw = float(p.get("step_stance_max_bw", 0.0))
         if cap_bw > 0.0 and st.state in ("unload", "swing"):
             # M2 pass 5: the stance foot plans at most step_stance_max_bw of her weight: a stretched trailing leg cannot lift its
@@ -1120,6 +1172,8 @@ class Controller:
                     Jt = np.vstack([jpt, TR[:, 0] @ jrt, az @ jrt, np.zeros(r.nv)])
                     bt = np.concatenate([-(jdpt @ qd) - kd * (jpt @ qd), [TR[:, 0] @ (-drt - kd * omt), az @ (-drt - kd * omt)], [0.0]])
                     if free:
+                        low = float(self._toe_tip_points(s, p["toe_tip_contact_inset_m"])[:, 2].min()) - float(ref["floor_z"])
+                        bt[2] += self._tip_hold_acc(low, float(jpt[2] @ qd))
                         # M4: a toe tip pressed with 50 to 150 N does not hold the foot's roll and yaw, as those two rows have it: the
                         # ankle, given no torque, spun at 18 rad/s and 7 deg past its stop. The ankle holds them instead (below)
                         Jt[3:5], bt[3:5] = 0.0, 0.0
@@ -1325,7 +1379,7 @@ class Controller:
             # the QP gave up the balance law for them (its centre of pressure 70 mm ahead of the law's, com_xy residual 0.65 m/s^2)
             sag = self._sagittal_leg
             a_q[sag] = -float(p["posture_kd"]) * qd[r.hinge_dofs[sag]]
-        tasks.append(("posture", S, a_q[own], float(p["w_posture"])))
+        tasks.append(("posture", S, a_q[own], self.walker.by_speed("w_posture") if self.walker.active else float(p["w_posture"])))
         ts = time.perf_counter()
         res = self._solve(Jc, [(J, b, wt) for _, J, b, wt in tasks], foot_eq, sup_pts, fz_scale, self._range_bounds(self._landing_knee(t, push)),
                           min_load, max_load, fz_min_scale=fz_min_scale, passive_acc=self._passive_acc(),
@@ -1368,7 +1422,9 @@ class Controller:
         M4: a leaving toe that has straightened to 2 deg has no force left to keep its tip down with, as the plan still asks in the one
         control step before the tip is let go (about every second step at 1.4 m/s). That step keeps the last solution (2 ms), counted
         as qp_tip_held; two in a row are failures. Solved again with the tip free, the QP bent the knee with 32 N m for that step and
-        pressed the toe back onto the floor over the contact line, on 4 of 6 seeds."""
+        pressed the toe back onto the floor over the contact line, on 4 of 6 seeds.
+        With the walk's torque ceilings (_torque_ceiling) the solver now and then stops at its most iterations with an answer near
+        (up to 5 of some 10,000 control steps of a walk): it goes on from where it stopped, up to three times. Counted in stats (qp_continued)."""
         r = self.robot
         res = self.qp.solve(r.M, r.h, Jc, tasks, foot_eq, *args, **kw)
         held, self._tip_held_last = self._tip_held_last, False
@@ -1377,6 +1433,12 @@ class Controller:
             self.tip_held += 1
             self._tip_held_last = True
             return res
+        more = 0
+        while more < 3 and not res["ok"] and self.tau_max is not self.tau_full and "maximum iterations" in res["status"]:
+            more += 1
+            self.qp.solver_fail -= 1                      # one control step, one failure at most
+            res = self.qp.solve(r.M, r.h, Jc, tasks, foot_eq, *args, **kw)
+        self.qp_continued += int(more > 0 and res["ok"])
         if res["ok"] or not any(self.toe.values()):
             return res
         freed = []
@@ -1577,7 +1639,8 @@ class Controller:
     def stats(self) -> dict:
         s = np.array(self.solve_s) * 1e3 if self.solve_s else np.zeros(1)
         a = np.array(self.act_s) * 1e3 if self.act_s else np.zeros(1)
-        return {"calls": self.calls, "qp_failures": self.qp.solver_fail, "qp_toe_freed": self.toe_freed, "qp_tip_held": self.tip_held, "qp_vars": self.qp.nx, "qp_constraints": self.qp.nc,
+        return {"calls": self.calls, "qp_failures": self.qp.solver_fail, "qp_toe_freed": self.toe_freed, "qp_tip_held": self.tip_held,
+                "qp_continued": self.qp_continued, "qp_vars": self.qp.nx, "qp_constraints": self.qp.nc,
                 "solve_ms_mean": float(s.mean()), "solve_ms_p99": float(np.percentile(s, 99)), "act_ms_mean": float(a.mean())}
 
 

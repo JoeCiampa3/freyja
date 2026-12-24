@@ -274,7 +274,7 @@ params:
   walk_reach_m: 0.85                 # a walking step's own reach box (step_reach_m, 0.45, cut every step from 0.8 m/s on) ...
   walk_width_min_m: 0.11             # ... and least width (step_width_min_m, 0.15, is the walk's own mean width)
   walk_touchdown_from_swing: true    # the touchdown rule's guard counts from the swing proper, not from the ball's lift
-  walk_force_lean_w: 0.3             # weight of sharing the floor's push between the feet along the legs
+  walk_force_lean_w: 3.0             # weight of sharing the floor's push between the feet along the legs
   walk_miss_gain: 0.35               # share of what the last landing's prediction missed that goes into the next ones ...
   walk_miss_max_m: 0.10              # ... held to this ...
   walk_miss_start_m: -0.03           # ... from this before the first landing (what it settles near)
@@ -302,6 +302,23 @@ params:
   walk_swing_clear_m: 0.045          # the swing foot's lowest point passes this high over the floor half way
   walk_knee_extend_share: 0.9        # the landed knee straightens over this share of a step instead of at once
   walk_knee_horizon_s: 0.04          # joint_limit_horizon_s of the landing knee
+  # the most torque each leg joint may give while she walks, N m: the largest that her body needs to replay people's walking at 0.5 and
+  # 1.4 m/s (sim/benchmarks/gait_extract.json, all strides, rounded down), up to walk_roll_min_mps and from walk_roll_full_mps on, linear
+  # between. Without them each landing at 1.4 m/s took a 30 ms peak of 224 N m from the hip
+  walk_torque_max_nm: {hip_fe: 62, hip_aa: 81, hip_ier: 21, knee: 62, ankle_pdflex: 122, ankle_ie: 41}
+  walk_torque_max_fast_nm: {hip_fe: 138, hip_aa: 122, hip_ier: 56, knee: 158, ankle_pdflex: 181, ankle_ie: 112}
+  # her speed is corrected by the rear foot's push: its most load in a double support falls from walk_trail_free_bw to walk_trail_fast_bw
+  # of her weight as she goes from 2 to 6 % faster than asked. By trial at 1.4 m/s: 1.3 and 0.9 both kept seeds 1 and 3 up
+  walk_trail_fast_bw: 0.9
+  walk_trail_fast_from: 0.02
+  walk_trail_fast_to: 0.06
+  walk_trail_free_bw: 2.0
+  walk_tip_hold_kp_per_s2: 2500.0    # a leaving toe's tip is held (critically damped) ...
+  walk_tip_hold_depth_m: 0.0005      # ... this deep in the floor until it lets go
+  walk_tip_low_bend_deg: [8, 12]     # a toe bent less than the first at its lift is unbent within walk_tip_low_bend_s, and from the
+  walk_tip_low_bend_s: 0.035         # second on over the plan's tip roll: 0.035 s in every step made the steady steps' toe touch again
+  w_posture_fast: 0.15               # w_posture from walk_roll_full_mps on: at 0.05 the arms took over what the limited hip could no
+                                     # longer give and swung harder with every step; at 0.5 m/s 0.15 lands the knee at 17 deg
   # what the whole controller uses while she walks, and only then (wbc.Controller.act); standing and the catch steps keep the values above
   walk_overrides:
     w_pelvis: 5
@@ -312,7 +329,7 @@ params:
     step_touchdown_depth_m: 0.006
     step_retarget_until: 0.75
     step_stance_max_bw: 1.32
-    swing_knee_land_deg: 5
+    swing_knee_land_deg: 5.5           # the least of the 5 to 15 deg asked for, and a margin: a stopping step landed at 4.97
     toe_tip_mu_share: 0.4              # at 0.1 the hold of the leaving toe had no answer
     toe_tip_clear_m: 0.045
   reg_qdd: 1.0e-6
