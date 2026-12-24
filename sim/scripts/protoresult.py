@@ -18,7 +18,7 @@ HASH_CHARS = 16           # hex digits of sha256 kept per input
 BALANCE_METRICS = {"fall", "cop_margin", "sole_lift", "sole_move", "recover_position", "recover_speed"}   # M0 (c): pd_hold must fail on one
 REPORT_ONLY = {"arm_body_contact", "must_step"}
 LOWER_BOUND = {"cop_margin", "scuff"}      # value must be at least the limit
-BAND = {"mean_speed", "cadence"}          # value inside [low, high]
+BAND = {"mean_speed", "cadence", "circle_radius", "heading_change", "leg_length"}          # value inside [low, high]
 NONE_PASSES = {"scuff", "arm_body_contact", "must_step"}   # a missing value passes: no complete contact episode, nothing to report
 
 

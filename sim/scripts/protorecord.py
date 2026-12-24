@@ -329,7 +329,12 @@ def record(milestone, case_id, seed=0, *, view="side", out_dir=None, replay_dir=
         items = overlay.draw(r.scene, model, data, rec, k)
         img = Image.fromarray(r.render())
         cmd, act = rec.tr["command"][k][0], rec.tr["com_vel_xy"][k][0]
+        if case.get("kind") == "turn":                                       # forward is where the pelvis points
+            a = rec.tr["pelvis_yaw"][k]
+            act = float(rec.tr["com_vel_xy"][k] @ (np.cos(a), np.sin(a)))
         lines = [f"{milestone} {case_id} seed {seed}   t {k * dt:6.2f} s", f"forward speed: command {cmd:5.2f}  actual {act:5.2f} m/s"]
+        if case.get("kind") == "turn":
+            lines.append(f"turn rate: command {np.degrees(rec.tr['command'][k][2]):4.0f} deg/s   heading {np.degrees(a):5.0f} deg")
         if tag:
             lines.append(f"experiment {tag}")
         if push is not None:

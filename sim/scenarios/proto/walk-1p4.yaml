@@ -247,6 +247,8 @@ params:
   walk_tip_hold_depth_m: 0.0005      # ... this deep in the floor until it lets go
   walk_tip_low_bend_deg: [8, 12]     # a toe bent less than the first at its lift is unbent within walk_tip_low_bend_s, and from the
   walk_tip_low_bend_s: 0.035         # second on over the plan's tip roll: 0.035 s in every step made the steady steps' toe touch again
+  walk_turn_clear_m: 0.13
+  walk_spot_width_m: 0.20            # M5: how far apart her feet land while she turns on the spot
   w_posture_fast: 0.15               # w_posture from walk_roll_full_mps on: at 0.05 the arms took over what the limited hip could no
                                      # longer give and swung harder with every step; at 0.5 m/s 0.15 lands the knee at 17 deg
   # what the whole controller uses while she walks, and only then (wbc.Controller.act); standing and the catch steps keep the values above

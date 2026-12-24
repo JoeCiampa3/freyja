@@ -496,8 +496,8 @@ def test_stand_and_step_run_the_same_controller_version_with_the_same_parameters
 
 def test_the_walk_runs_the_same_controller_version_with_the_same_parameters_as_stand_and_step():
     # M3 pass 1: one controller and one parameter set for standing, stepping and walking (the walk_* keys in all three files)
-    # (M4: and the walk at 1.4 m/s)
-    for name in ("walk-0p5", "walk-1p4"):
+    # (M4: and the walk at 1.4 m/s; M5: and turning)
+    for name in ("walk-0p5", "walk-1p4", "turn"):
         walk = proto.load_scenario(name)
         assert walk["name"] == name and walk["controller"] == STEP["controller"] and walk["pose"] == STEP["pose"]
         diff = {k for k in set(walk["params"]) | set(STEP["params"]) if walk["params"].get(k) != STEP["params"].get(k)}

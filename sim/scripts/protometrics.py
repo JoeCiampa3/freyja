@@ -488,6 +488,68 @@ def final_heading(trace, limit_deg, target_deg=0.0) -> dict:
     return finding("final_heading", abs(h) <= limit_deg, abs(h), limit_deg, "deg", trace["t"][-1])
 
 
+def circle_radius(trace, from_s, to_s, band_m) -> dict:
+    """M5: the radius of the circle that fits the pelvis's path from from_s to to_s best (least squares of x2 + y2 = 2ax + 2by + c)."""
+    m = _mask(trace, from_s, to_s)
+    p = trace["pelvis_xy"][m]
+    if len(p) < 3:
+        return finding("circle_radius", False, None, list(band_m), "m", detail="the run ended before the circle")
+    o = p.mean(axis=0)
+    x, y = (p - o).T
+    (a, b, c), _, rank, _ = np.linalg.lstsq(np.column_stack([2 * x, 2 * y, np.ones(len(x))]), x * x + y * y, rcond=None)
+    if rank < 3:
+        return finding("circle_radius", False, None, list(band_m), "m", detail="the pelvis did not go round")
+    r = math.sqrt(max(c + a * a + b * b, 0.0))
+    off = float(np.max(np.abs(np.hypot(x - a, y - b) - r)))
+    return finding("circle_radius", band_m[0] <= r <= band_m[1], r, list(band_m), "m", detail=f"the path is at most {1000 * off:.0f} mm off that circle")
+
+
+def heading_change(trace, band_deg, sign) -> dict:
+    """M5: how far the pelvis's heading turned over the whole run, positive the way that was asked for (sign: 1 left, -1 right)."""
+    h = sign * math.degrees(float(trace["pelvis_yaw"][-1] - trace["pelvis_yaw"][0]))
+    return finding("heading_change", band_deg[0] <= h <= band_deg[1], h, list(band_deg), "deg", trace["t"][-1])
+
+
+def leg_length(trace, at_s, leg_m, tol_m) -> dict:
+    """M5: how far along the start line the pelvis is at at_s, when the turn is asked for: the leg, within tol_m."""
+    i = int(np.searchsorted(trace["t"], at_s))
+    if i >= len(trace["t"]):
+        return finding("leg_length", False, None, [leg_m - tol_m, leg_m + tol_m], "m", detail="the run ended before the turn")
+    x = float(trace["pelvis_xy"][i, 0] - trace["pelvis_xy"][0, 0])
+    return finding("leg_length", abs(x - leg_m) <= tol_m, x, [leg_m - tol_m, leg_m + tol_m], "m", trace["t"][i])
+
+
+def turn_time(trace, from_s, to_s, turn_deg, tol_deg, within_s) -> dict:
+    """M5: the time from the turn's command (from_s) until the pelvis's heading is within tol_deg of turn_deg (signed, from its
+    heading at from_s) and stays there until to_s, when she is asked to walk on."""
+    m = np.flatnonzero(_mask(trace, from_s, to_s))
+    if not m.size or trace["t"][-1] < to_s - 1.5 * _dt(trace):
+        return finding("turn_time", False, None, within_s, "s", detail="the run ended before the turn was over")
+    off = np.abs(np.degrees(trace["pelvis_yaw"][m] - trace["pelvis_yaw"][m[0]]) - turn_deg) > tol_deg
+    if off[-1]:
+        return finding("turn_time", False, None, within_s, "s", detail=f"never within {tol_deg:g} deg of {turn_deg:g} deg for good")
+    i = int(np.flatnonzero(off)[-1]) + 1 if off.any() else 0
+    v = float(trace["t"][m[i]] - from_s)
+    return finding("turn_time", v <= within_s, v, within_s, "s", trace["t"][m[i]])
+
+
+def turn_drift(trace, from_s, to_s, limit_m) -> dict:
+    """M5: the pelvis's largest horizontal distance, from from_s to to_s, from where it was at from_s."""
+    m = _mask(trace, from_s, to_s)
+    if not m.any():
+        return finding("turn_drift", False, None, limit_m, "m", detail="the run ended before the turn")
+    p = trace["pelvis_xy"][m]
+    d = np.hypot(*(p - p[0]).T)
+    i = int(np.argmax(d))
+    return finding("turn_drift", d[i] <= limit_m, d[i], limit_m, "m", trace["t"][m][i])
+
+
+def final_position(trace, limit_m) -> dict:
+    """M5: the pelvis's horizontal distance at the last step from where it was at the first."""
+    d = float(np.hypot(*(trace["pelvis_xy"][-1] - trace["pelvis_xy"][0])))
+    return finding("final_position", d <= limit_m, d, limit_m, "m", trace["t"][-1])
+
+
 def cadence(trace, from_m, to_m, band_spm=None) -> dict:
     """Steps a minute over a section of the walk: the touchdowns between the pelvis reaching from_m and reaching to_m, as
     60 x (touchdowns - 1) / (last - first). Report only when no band is given."""

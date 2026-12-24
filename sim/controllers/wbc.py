@@ -145,6 +145,7 @@ class Controller:
         self.ankle = {s: np.array([_base(n) in ANKLE and n.endswith("_" + s) for n in r.actuated]) for s in SIDES}
         self.held = {"body": False, "right": False, "left": False, "touchdown": -math.inf}   # _load_scale's latches
         self.ref = None
+        self._turn0, self.turn_rate, self._turning, self._stood = None, 0.0, None, {}
         self.calls = 0
         # M3 session 2: the accelerations planned with the torques still on their way, when the torque takes effect torque_delay_s
         # after the observation (a whole number of control periods; 0: none) (_state_ahead)
@@ -874,9 +875,52 @@ class Controller:
         if least <= 0.0 or not st.walking() or st.state != "stand" or st.landed is None or self.walker.v <= 0.0:
             return None
         a, b, free = float(p["walk_trail_fast_from"]), float(p["walk_trail_fast_to"]), float(p["walk_trail_free_bw"])
-        over = float(np.asarray(vcom, dtype=float)[:2] @ self.walker.heading()) / self.walker.v - 1.0
+        over = float(np.asarray(vcom, dtype=float)[:2] @ self.walker._axes(self.robot.com())[0]) / self.walker.v - 1.0
         share = min(max((over - a) / (b - a), 0.0), 1.0) * self.walker.roll_share()
         return (free + (least - free) * share) * self.robot.mass * self.robot.g if share > 0.0 else None
+
+    def _go_round(self, st, side, frames, tau, pr, vr, ar):
+        """M5: on a curve the swinging foot goes round the other one: its path gets a sideways bulge away from the stance foot (none at
+        its ends), as large as the straight way from lift-off to landing passes closer than walk_turn_clear_m plus what the two feet's
+        different headings take (half a sole's length times the sine). Changes pr, vr, ar in place."""
+        T, stance = st.T_swing, st.stance()
+        c, R = frames[stance]
+        n = np.array([-R[1, 0], R[0, 0]]) / math.hypot(R[1, 0], R[0, 0]) * (1.0 if side == "left" else -1.0)
+        a, b = st.traj.p0[:2] - np.asarray(c)[:2], st.traj.p1[:2] - np.asarray(c)[:2]
+        f = np.array([R[0, 0], R[1, 0]]) / math.hypot(R[1, 0], R[0, 0])
+        da, db = float(a @ f), float(b @ f)
+        u = min(max(-da / (db - da), 0.0), 1.0) if db - da > 1e-6 else 0.5         # where it passes the stance foot
+        turn = rotvec(self.ref["foot"][side][1] @ R.T)[2]
+        want = float(self.p["walk_turn_clear_m"]) + float(self.robot.sole_half(side)[0]) * abs(math.sin(turn))
+        A = max(0.0, want - float((a + u * (b - a)) @ n))
+        x = min(max(tau / T, 0.0), 1.0)
+        pr[:2] += A * 64.0 * (x * (1.0 - x)) ** 3 * n
+        vr[:2] += A * 64.0 * 3.0 * (x * (1.0 - x)) ** 2 * (1.0 - 2.0 * x) / T * n
+        ar[:2] += A * 64.0 * (6.0 * x * (1.0 - x) * (1.0 - 2.0 * x) ** 2 - 6.0 * (x * (1.0 - x)) ** 2) / T ** 2 * n
+
+    def _turn_references(self, st, com_xy):
+        """M5: the pelvis and thorax follow the path's heading, and the swinging foot the heading at its landing spot: the ones she
+        stood with at the walk's start, turned about the vertical."""
+        wk = st.planner
+        if not wk.active:
+            self._turn0, self.turn_rate, self._stood = None, 0.0, {}
+            return
+        if self._turn0 is None:
+            self._turn0 = (wk.path[2], {b: R.copy() for b, R in self.ref["R"].items()}, {s: self.ref["foot"][s][1].copy() for s in SIDES})
+        yaw0, R0, F0 = self._turn0
+        self.turn_rate = wk.wz
+        if wk.track is None and wk.path[2] == yaw0:
+            return
+        yaw = wk.heading_at(com_xy)
+        up = np.array([0.0, 0.0, 1.0])
+        for b in R0:
+            self.ref["R"][b] = rotmat((yaw - yaw0) * up) @ R0[b]
+        if st.state in ("unload", "swing") and wk.last.get("next") is not None:
+            s = st.swing
+            if self._turning != (wk.steps_taken, s):
+                self._turning = (wk.steps_taken, s)
+                self._stood = {s: self.ref["foot"][s][1].copy()}            # the heading it stands at until then
+            self.ref["foot"][s] = (self.ref["foot"][s][0], rotmat((wk.last["next_yaw"] - yaw0) * up) @ F0[s])
 
     def _tip_hold_acc(self, low, v) -> float:
         """What is added to the upward acceleration asked of a leaving toe's tip, m/s2: a critically damped spring to
@@ -931,6 +975,7 @@ class Controller:
         if st.planner is not None:
             # M3 pass 1: the walk's reference path and start/stop (nothing happens while the command is zero)
             st.planner.update(t, obs.get("command"), st, frames, ref["com"][:2])
+            self._turn_references(st, com[:2])
         # M3 pass 5: while she walks, what the body's angular momentum adds to the capture point, once per control step, for the
         # walking step's landing (wbc_walk.Walker.landing); with a zero command nothing is computed
         st.spin = (wbc_balance.angular_momentum_shift(r.angular_momentum(), r.mass, com[2] - ref["floor_z"], w)
@@ -1188,6 +1233,8 @@ class Controller:
                     self._low = self._low_path(s, t - st.t_phase, c, R, v6)
                 pr, vr, ar = st.traj.sample(t - st.t_phase)
                 pr, vr, ar = pr.copy(), vr.copy(), ar.copy()
+                if st.walking() and self.walker.track is not None:
+                    self._go_round(st, s, frames, t - st.t_phase, pr, vr, ar)
                 # the sole's attitude: from the one at lift-off (heel up after rolling on the ball, M2 session 2) to flat at the
                 # foot's heading, along the shortest rotation, from a fifth of the swing to its 70 % (quintic; the toe first clears
                 # the floor); a foot that lifted flat stays flat
@@ -1238,7 +1285,7 @@ class Controller:
                         rows, want = [jph[2]], [az]
                         if bool(p.get("walk_tip_holds_roll", False)):
                             # M4: the foot's roll about its own long axis and its turn about its own normal, toward the heading's
-                            flat, om = ref["foot"][s][1], v6[3:]
+                            flat, om = self._stood.get(s, ref["foot"][s][1]), v6[3:]     # M5: it turns once it is off the floor
                             tilt = rotvec(flat @ rotmat(pitch * np.array([0.0, 1.0, 0.0])) @ R.T)
                             for ax_ in (R[:, 0], R[:, 2]):
                                 rows.append(ax_ @ jr)
@@ -1353,7 +1400,7 @@ class Controller:
             bid = r.body[b]
             _, jr = r.jac_point(bid, r.body_pos(bid))
             err = rotvec(ref["R"][b] @ r.body_rot(bid).T)
-            a = float(p[f"{b}_kp"]) * err - float(p[f"{b}_kd"]) * (jr @ qd)
+            a = float(p[f"{b}_kp"]) * err - float(p[f"{b}_kd"]) * (jr @ qd - self.turn_rate * np.array([0.0, 0.0, 1.0]))
             wt = float(p[f"w_{b}"])
             Ts = float(p.get("swing_pelvis_soft_s", 0.0))
             if b == "pelvis" and Ts > 0.0 and st.state == "swing" and 0.0 <= t - st.t_lift < Ts:

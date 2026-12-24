@@ -417,6 +417,56 @@ class Command:
         return (v, 0.0, 0.0)
 
 
+# M5's turn on the spot as the operator asks for it. gates.yaml gives its angle and its time (180 deg within 8 s), not its rate: at
+# 0.6 rad/s, reached at 1 rad/s2, the command itself takes 5.8 s and leaves 2.2 s for the time she is behind it
+SPOT_TURN_RAD_S, SPOT_TURN_RAD_S2 = 0.6, 1.0
+
+
+def _turn_block(gates, shape, sign) -> dict:
+    """M5: the command of a turning case as pieces on a clock: {"shape", "sign", "stand_s", "pieces": [{"at_s", "ramp_s", "hold_s",
+    "speed_mps", "yaw_rate_rad_s"}], "end_s"}. The stand before, the ramp and the stand after every piece are M3's (walk-0p5)."""
+    g, w = gates["gates"]["turn"], gates["gates"]["walk-0p5"]["command"]
+    a, stop, t = float(w["accel_mps2"]), float(w["stop_stand_s"]), float(w["stand_s"])
+    pieces = []
+
+    def add(amount, top, accel, speed, rate):
+        nonlocal t
+        ramp = top / accel
+        pieces.append({"at_s": t, "ramp_s": ramp, "hold_s": amount / top - ramp, "speed_mps": speed, "yaw_rate_rad_s": rate})
+        t += amount / top + ramp + stop
+
+    if shape == "circle":
+        v, rate = float(g["circle"]["speed_mps"]), float(g["circle"]["yaw_rate_rad_s"])
+        add(2.0 * math.pi * float(g["circle"]["turns"]) * v / rate, v, a, v, sign * rate)
+    else:
+        b = g["out_and_back"]
+        leg, v = float(b["leg_m"]), float(b["speed_mps"])
+        add(leg, v, a, v, 0.0)
+        add(math.radians(float(b["turn_deg"])), SPOT_TURN_RAD_S, SPOT_TURN_RAD_S2, 0.0, sign * SPOT_TURN_RAD_S)
+        add(leg, v, a, v, 0.0)
+    return {"shape": shape, "sign": sign, "stand_s": float(w["stand_s"]), "pieces": pieces, "end_s": t}
+
+
+class TurnCommand:
+    """The operator command of an M5 case (_turn_block): each piece ramps up, holds and ramps down, by the clock alone."""
+
+    def __init__(self, block: dict):
+        self.block, self.outcome, self.section_from = block, None, None
+
+    def max_duration_s(self) -> float:
+        return float(self.block["end_s"]) + 1.0
+
+    def __call__(self, t: float, pelvis_x: float) -> tuple:
+        if t >= self.block["end_s"]:
+            self.outcome = "completed"
+        for q in self.block["pieces"]:
+            u = t - q["at_s"]
+            if 0.0 <= u < 2.0 * q["ramp_s"] + q["hold_s"]:
+                share = min(1.0, u / q["ramp_s"], (2.0 * q["ramp_s"] + q["hold_s"] - u) / q["ramp_s"])
+                return (share * q["speed_mps"], 0.0, share * q["yaw_rate_rad_s"])
+        return (0.0, 0.0, 0.0)
+
+
 # ------------------------------------------------------------------------------ the trace
 
 class Recorder:
@@ -795,6 +845,11 @@ def gate_cases(gates: dict, milestone: str, held_out_seed: str | None = None) ->
             tol = float(h["mean_speed_tolerance"])
             out.append({"id": "held-walk", "milestone": milestone, "kind": "walk", "held_out": True, "command": cmd,
                         "band_mps": [v * (1 - tol), v * (1 + tol)]})
+    elif milestone == "turn":
+        for shape in ("circle", "out-and-back"):
+            for name, sign in (("left", 1), ("right", -1)):
+                out.append({"id": f"{shape}-{name}", "milestone": milestone, "kind": "turn", "held_out": False,
+                            "turn": _turn_block(gates, shape, sign)})
     else:
         raise ProtoError(f"no case construction for gate '{milestone}' yet")
     return out
@@ -863,6 +918,22 @@ def measures(trace, case, gates, sim_section_from=None) -> tuple:
                 report.append({**pm.cadence(trace, a, b, None), "detail": f"report only; human band {band}" if band else "report only"})
             if "trunk_pitch_peak_to_peak_deg" in g:
                 gating.append(pm.trunk_pitch_swing(trace, a, b, g["trunk_pitch_peak_to_peak_deg"]))
+    elif kind == "turn":
+        c = case["turn"]
+        if c["shape"] == "circle":
+            q, b = c["pieces"][0], g["circle"]
+            gating.append(pm.circle_radius(trace, q["at_s"] + q["ramp_s"], q["at_s"] + q["ramp_s"] + q["hold_s"], b["radius_m"]))
+            gating.append(pm.heading_change(trace, b["heading_change_deg"], c["sign"]))
+        else:
+            # leg_length is not in gates.yaml: without it a robot that never walked would end where it began. Its tolerance is the
+            # gate's own for the final position
+            b, turn, back = g["out_and_back"], c["pieces"][1]["at_s"], c["pieces"][2]["at_s"]
+            angle = c["sign"] * float(b["turn_deg"])
+            gating.append(pm.leg_length(trace, turn, b["leg_m"], b["final_position_m"]))
+            gating.append(pm.turn_time(trace, turn, back, angle, b["final_heading_deg"], b["turn_within_s"]))
+            gating.append(pm.turn_drift(trace, turn, back, b["turn_drift_m"]))
+            gating.append(pm.final_position(trace, b["final_position_m"]))
+            gating.append(pm.final_heading(trace, b["final_heading_deg"], angle))
     return gating, report
 
 
@@ -877,6 +948,8 @@ def walking_rules_from_s(case) -> float:
         return float(case["push"]["onset_s"])
     if case["kind"] == "walk":
         return float(case["command"]["stand_s"])
+    if case["kind"] == "turn":
+        return float(case["turn"]["stand_s"])
     return 0.0
 
 
@@ -928,6 +1001,8 @@ def run_case(case: dict, seed: int, scenario: dict, *, gates=None, options=None,
         shove = Shove(p["onset_s"], p["duration_s"], p["direction_deg"], p["delta_v_mps"])
     if case["kind"] == "walk":
         command = Command(case["command"], float(su.data.qpos[_root_qposadr(su.derived.model)]))
+    if case["kind"] == "turn":
+        command = TurnCommand(case["turn"])
     sim = simulate(su, driver, duration_s=float(case.get("duration_s") or 0.0), shove=shove, command=command, fall=gates["common"]["fall"],
                    on_row=on_row, keep_qpos_every=keep_qpos_every)
     findings, report = case_findings(sim.trace, case, gates, sim.outcome, sim.section_from_m)

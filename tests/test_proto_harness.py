@@ -21,6 +21,7 @@ sys.path.insert(0, str(REPO / "sim" / "scripts"))
 
 import protometrics as pm  # noqa: E402
 import protoplants as pp  # noqa: E402
+import protoresult  # noqa: E402
 import proto  # noqa: E402
 import simrun  # noqa: E402
 import viewscenario  # noqa: E402
@@ -563,6 +564,48 @@ def test_the_command_times_out_when_the_pelvis_never_gets_there():
         cmd(t, 0.0)
         t += 0.01
     assert cmd.outcome == "timeout" and t == pytest.approx(2.0 + 3 * 10 / 0.5, abs=0.021)     # two 0.01 s ticks of float round-off
+
+
+def test_the_turning_gate_is_two_circles_and_an_out_and_back_each_way():
+    cases = {c["id"]: c for c in proto.gate_cases(GATES, "turn")}
+    assert list(cases) == ["circle-left", "circle-right", "out-and-back-left", "out-and-back-right"]
+    assert all(c["kind"] == "turn" and not c["held_out"] for c in cases.values())
+    assert proto.gate_cases(GATES, "turn", "a38f4721") == list(cases.values())            # gates.yaml names no unseen case for it
+
+
+@pytest.mark.parametrize("case_id, sign", [("circle-left", 1), ("circle-right", -1), ("out-and-back-left", 1), ("out-and-back-right", -1)])
+def test_a_perfect_follower_of_a_turning_command_passes_every_turning_measure(case_id, sign):
+    case = {c["id"]: c for c in proto.gate_cases(GATES, "turn")}[case_id]
+    cmd = proto.TurnCommand(case["turn"])
+    dt = 0.005
+    x, y, yaw, rows = 0.0, 0.0, 0.0, []
+    for k in range(int(cmd.max_duration_s() / dt)):
+        v, side, w = cmd(k * dt, x)
+        assert side == 0.0
+        rows.append((k * dt, x, y, yaw, v, w))
+        if cmd.outcome:
+            break
+        x, y, yaw = x + v * math.cos(yaw) * dt, y + v * math.sin(yaw) * dt, yaw + w * dt
+    r = np.array(rows)
+    assert cmd.outcome == "completed" and r[-1, 0] < cmd.max_duration_s()
+    assert np.all(r[r[:, 0] < 2.0 - 1e-9, 4:] == 0.0) and np.abs(r[:, 4]).max() == pytest.approx(0.5)
+    if case_id.startswith("circle"):
+        moving = r[:, 4] > 0.0
+        assert np.allclose(r[moving, 5] / r[moving, 4], sign * 1.0)                       # 0.5 rad/s at 0.5 m/s: 1 m, also in the ramps
+        assert math.degrees(yaw) == pytest.approx(sign * 360.0, abs=0.5)
+    else:
+        assert np.all((r[:, 4] == 0.0) | (r[:, 5] == 0.0))                                # she turns on the spot
+        assert math.degrees(yaw) == pytest.approx(sign * 180.0, abs=0.5) and r[:, 1].max() == pytest.approx(5.0, abs=0.01)
+    trace = {"t": r[:, 0], "pelvis_xy": r[:, 1:3], "pelvis_yaw": r[:, 3]}
+    gating, _ = proto.measures(trace, case, GATES)
+    want = ({"circle_radius", "heading_change"} if case_id.startswith("circle") else
+            {"leg_length", "turn_time", "turn_drift", "final_position", "final_heading"})
+    assert {f["metric"] for f in gating} == want and all(f["ok"] for f in gating), gating
+    trace["pelvis_yaw"] = -r[:, 3]                                                        # turned the wrong way round
+    wrong = proto.measures(trace, case, GATES)[0]
+    assert not all(f["ok"] for f in wrong)
+    assert all(protoresult.finding_ok(f) == f["ok"] for f in gating + wrong)              # the result file is judged again from its values
+    assert proto.walking_rules_from_s(case) == 2.0
 
 
 def test_walk_measures_work_on_a_synthetic_walk():

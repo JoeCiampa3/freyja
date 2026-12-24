@@ -89,7 +89,8 @@ def test_run_all_reports_every_plant_and_one_miss_spoils_it(monkeypatch):
 
 METRIC_FUNCTIONS = ["fall", "torque_sanity", "passive_untouched", "locked_joints", "joint_range", "leg_self_contact", "cop_margin", "no_step",
                     "foot_slip", "foot_yaw_slip", "loaded_foot_roll", "scuff", "flight", "quiet_excursion", "push_recovery", "at_rest",
-                    "step_count", "mean_speed", "lateral_deviation", "final_heading", "cadence", "trunk_pitch_swing", "knee_bend"]
+                    "step_count", "mean_speed", "lateral_deviation", "final_heading", "cadence", "trunk_pitch_swing", "knee_bend",
+                    "circle_radius", "heading_change", "leg_length", "turn_time", "turn_drift", "final_position"]
 
 
 @pytest.mark.parametrize("name", METRIC_FUNCTIONS)
