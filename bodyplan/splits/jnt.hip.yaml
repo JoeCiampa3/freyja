@@ -6,7 +6,8 @@ subject: jnt.hip
 summary: How the hip's actuators divide between the pelvis and the thigh.
 splits:
   - id: sp.hip.two-ake90-turned
-    status: proposed
+    status: retired
+    retired_because: "Joe, 2026-12-23 (memo 148 decision 5): bare parts with no mounts, bones or driver boards; the mounted plans of brief 3 take their place"
     summary: Two AKE90-8 on turned axes, one in the pelvis per side with cable stages, one in the thigh.
     source: record 0010 (proposed)
     hosts:
@@ -18,7 +19,8 @@ splits:
         - {id: hip-unit-2, name: "Hip unit 2, AKE90-8", primitive: {type: cylinder, diameter: 107.5, length: 43.5}, count: 1, mass_kg: 1.4, confidence: known, source: catalog/actuators/cubemars-ake90-8-kv35.md}
         - {id: rotation-unit, name: "Hip rotation unit on the thigh axis, AK10-9 V3 (its ratio stage not placed)", primitive: {type: cylinder, diameter: 98, length: 61.7}, count: 1, mass_kg: 0.94, confidence: known, source: "record 0010 D3 (proposed, PR 103): the lightest housed unit that closes rotation through a ratio; catalog/actuators/cubemars-ak10-9-v3-kv60.md"}
   - id: sp.hip.two-ake90-turned-ake90-rotation
-    status: proposed
+    status: retired
+    retired_because: "Joe, 2026-12-23 (memo 148 decision 5): bare parts with no mounts, bones or driver boards; the mounted plans of brief 3 take their place"
     summary: As two-ake90-turned, with an AKE90-8 can as the rotation unit (passes rotation on the vendor chart at 3.5:1; the layout still fits by 3.1 mm).
     source: record 0010 D3(b) (proposed, PR 103)
     hosts:

@@ -4,7 +4,8 @@ subject: sys.compute
 summary: The main computer and its cooling.
 splits:
   - id: sp.compute.carrier-thorax
-    status: proposed
+    status: retired
+    retired_because: "Joe, 2026-12-23 (memo 148 decision 5): bare parts with no mounts, bones or driver boards; the mounted plans of brief 3 take their place"
     summary: T5000 module on a compact carrier with a cold plate, and its cooling, in the thorax.
     source: torso tenant list (Thor form); module 100 x 87 mm from NVIDIA
     hosts:
@@ -12,7 +13,8 @@ splits:
         - {id: compute, name: Jetson T5000 on a compact carrier with a cold plate, primitive: {type: box, half: [55, 50, 22.5]}, mass_kg: 0.6, heat_w: 130, confidence: estimate, source: "torso tenant list; module 100 x 87 mm known, carrier size an estimate", zone: inside-cage}
         - {id: cooling, name: Cooling loop or heatsink and fan, volume_l: 0.6, mass_kg: 0.5, confidence: estimate, source: torso tenant list, zone: inside-cage}
   - id: sp.compute.devkit-thorax
-    status: proposed
+    status: retired
+    retired_because: "Joe, 2026-12-23 (memo 148 decision 5): bare parts with no mounts, bones or driver boards; the mounted plans of brief 3 take their place"
     summary: The Jetson AGX Thor developer kit as sold, in the thorax.
     source: torso tenant list (Thor form); dev kit 243.19 x 112.40 x 56.88 mm from NVIDIA
     hosts:

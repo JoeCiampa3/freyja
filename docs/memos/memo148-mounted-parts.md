@@ -1,6 +1,6 @@
 # Memo 148: with mounts, bones and boards in, nothing fits, and the parts themselves must change
 
-STATE: base 1cb629b402b4 | brief architecture sha256:1b95d98f2eda, ariadne sha256:97e5b717332b | snapshot sha256:08f442c49af1 | tests 4829/4917 | dirty yes
+STATE: base c6364c69708d | brief architecture sha256:1b95d98f2eda, ariadne sha256:97e5b717332b | snapshot sha256:08f442c49af1 | tests 4892/4980 | dirty no
 
 ## Decision summary
 
@@ -14,7 +14,7 @@ STATE: base 1cb629b402b4 | brief architecture sha256:1b95d98f2eda, ariadne sha25
 
 ![The best trunk](memo148-assets/trunk1.png)
 
-**Decisions for you**
+**Decisions for you** (all answered on 2026-12-23, see "Your answers" below)
 
 1. *Design the hips and the base of the spine together, before any more placing?* Recommended: yes, as the next Daedalus goal. It is one mechanism fighting over one spot, and no placement run can settle it.
 2. *Shoulder motors: look for smaller or relocated pitch motors next?* Recommended: yes, as a second goal. They limit the chest even when it is otherwise nearly empty.
@@ -25,6 +25,16 @@ STATE: base 1cb629b402b4 | brief architecture sha256:1b95d98f2eda, ariadne sha25
 The 1.5 safety factor on the spine bends does not decide anything here: without it the front-back drive is 15 mm short alone, with it 30 mm. I would leave that choice until the pelvis has a design.
 
 **What would change this.** A smaller hip wheel, or one that only needs the arc it swings through (I kept a whole ball free round each hip joint). A thinner drum on the spine motor. Real sizes in place of memo 143's estimates, which you have not accepted.
+
+## Your answers, 2026-12-23
+
+1. **Hips and spine base together: yes.** Running as the Daedalus goal dg-015. You want the hip's torque, speed and bearing loads for its three axes first, and the 53 mm ball round the hip checked for being too big.
+2. **Smaller or moved shoulder pitch motors: yes,** with what they would cost in motion. Running as dg-016.
+3. **Where the electronics live: on hold** until you have a clear picture of the converter, the switch box and the brake resistor. Nothing here has changed.
+4. **Side-bend motor at the top of the spine: not dropped.** You want to keep the option of a bend motor in the chest there, since moving both pairs of shoulder motors out of the ribcage could make room. Its two layouts stay in Harmonia as `proposed`.
+5. **Both approved and done.** The 288 bare plans are retired (9 fit-outs, 18 splits). The 24 plans that paired the old chest with the new legs went with that chest, so **144 plans remain**. The catch-rig mount is zero (it was 0.05 l and 0.1 kg). I ran the 12 chest placements and the nine chest questions that carried it again: every part landed in the same place with the same shortfall, and the chest has 0.05 l more room to spare.
+
+The neck is shelved while you think: both the rigid neck and the motorised one stay in Harmonia.
 
 ## Findings
 
@@ -150,15 +160,15 @@ I left its stored runs as they were, with a note on the board.
 | Memo 136's shortfalls measured again | `analysis/overlap_recheck.py` |
 | Every placement and the ranking | `bodyplan/placements/`, `bodyplan/PLACEMENT.md` |
 
-`CONVENTIONS.md` changed with it: the paths, `restates` (a fit-out that states an allowance itself, so that it is not counted twice) and the words mounted, bare, held, grip, tool room and overlap. `policy.yaml`, `zones.yaml`, `allowances.yaml`, the model and the sheet are unchanged.
+`CONVENTIONS.md` changed with it: the paths, `restates` (a fit-out that states an allowance itself, so that it is not counted twice) and the words mounted, bare, held, grip, tool room and overlap. `policy.yaml`, `zones.yaml`, the model and the sheet are unchanged. `allowances.yaml` changed only in the catch-rig row, by your answer 5.
 
-456 body plans now stand side by side: 288 bare ones from before, 144 mounted, and 24 that pair the old chest-only spine with the new legs, because that split and the legs share no choice.
+When you read this memo there were 456 body plans: 288 bare ones from before, 144 mounted, and 24 that paired the old chest-only spine with the new legs. Since your answer 5 only the 144 are live. The old plans' runs stay in `bodyplan/placements/`, because memo 136 is built on them.
 
 ## Where this departs from the brief
 
-- **The bare plans were not retired.** The brief says `retired`; `CONVENTIONS.md` says Code never sets that. They stay `proposed`, and it is decision 5.
+- **The bare plans waited for you.** The brief says `retired`; `CONVENTIONS.md` says that is yours to set. They were retired after your answer 5.
 - **The sensor rows sit in the new fit-outs, not in `allowances.yaml`.** In `allowances.yaml` they would have changed all 288 old plans and their stored runs.
-- **The catch-rig allowance (0.05 l) stays.** It is your unanswered decision from memo 136.
+- **The catch-rig allowance (0.05 l) stayed in the first round of runs,** until your answer 5.
 
 ## What I chose, and why
 
@@ -184,3 +194,5 @@ Cable paths, bracket shapes and strength, ribs as mounts, assembly order, heat, 
 - The full run (255 files, 4 at a time in the cloud, 4052 s) had 4798 passed and 7 failed in 4 files. Two are the known top-bar width reds of `test_workbench.py` (cloud fonts). Three in `test_ui_library.py` came from this clone (shallow history, and record 0027 not yet tracked) and pass now. One in `test_parallel.py` timed out at 60 s beside three heavy files and passes alone in 4.5 s.
 - The seventh was mine: `test_skeleton_column.py` pinned the old upper spine volume (0.5435 l) on every spine split. It still does for the three older splits. The mounted ones are held to 0.229 l, and a new test recomputes the tube and fins from the shapes the placement keeps clear.
 - The run after that: 44 files run, 215 reused, 804 passed, and only the two top-bar reds failed.
+- After your answers and two merges of main: 48 files run, 214 reused, 901 passed, 3 failed. Two are the top-bar reds. The third, a frame-time check in `test_ui_render.py`, sometimes fails when other work runs beside it (so did `test_ui_graph.py` once). Both pass with one test file at a time, which leaves only the two top-bar reds.
+- `test_bodyplan_seed.py` held the old bare plans to hand sums. It still does, on the seed as it was before you retired them. A new test checks that nothing retired is in a live plan and that both top-of-spine layouts are still open.

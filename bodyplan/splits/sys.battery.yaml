@@ -4,14 +4,16 @@ subject: sys.battery
 summary: Where the main battery pack sits.
 splits:
   - id: sp.battery.thorax
-    status: proposed
+    status: retired
+    retired_because: "Joe, 2026-12-23 (memo 148 decision 5): bare parts with no mounts, bones or driver boards; the mounted plans of brief 3 take their place"
     summary: One pack in the chest.
     source: Joe, 13S P50B choice; pack size an estimate
     hosts:
       seg.thorax:
         - {id: battery-pack, name: "Battery 13S3P P50B, about 700 Wh", volume_l: 1.6, mass_kg: 3.3, confidence: estimate, source: torso tenant list, zone: inside-cage}
   - id: sp.battery.abdomen
-    status: proposed
+    status: retired
+    retired_because: "Joe, 2026-12-23 (memo 148 decision 5): bare parts with no mounts, bones or driver boards; the mounted plans of brief 3 take their place"
     summary: The same pack in the abdomen.
     source: Joe, 13S P50B choice; torso tenant list (battery to the abdomen); pack size an estimate
     hosts:

@@ -5,7 +5,8 @@ subject: jnt.knee
 summary: How the knee's drive divides between the thigh and the shank.
 splits:
   - id: sp.knee.ri85-screw-crank
-    status: proposed
+    status: retired
+    retired_because: "Joe, 2026-12-23 (memo 148 decision 5): bare parts with no mounts, bones or driver boards; the mounted plans of brief 3 take their place"
     summary: Frameless RI85-PH in the thigh on a 16 mm ball screw, pushing a 30 mm crank behind the knee (record 0014's reference drive).
     source: record 0014 D1, D2, D6 (proposed, PR 102)
     hosts:
@@ -14,7 +15,8 @@ splits:
         - {id: knee-screw, name: "Ball screw 16 mm with nut, trunnion, rod end and crank", volume_l: 0.08, mass_kg: 0.54, confidence: estimate, source: "record 0014 D6; mass the rest of the record's 1.35 kg; volume a guess (nut and screw over about 130 mm of travel)"}
       seg.shank: []
   - id: sp.knee.ake90-rod
-    status: proposed
+    status: retired
+    retired_because: "Joe, 2026-12-23 (memo 148 decision 5): bare parts with no mounts, bones or driver boards; the mounted plans of brief 3 take their place"
     summary: AKE90-8 lying across the thigh with a 2.5:1 rod linkage (record 0014's fallback; passes only on a vendor repeated-peak rating).
     source: record 0014 Consequences (proposed, PR 102), not recommended there
     hosts:

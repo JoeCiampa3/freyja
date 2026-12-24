@@ -10,7 +10,8 @@ subject: sys.spine
 summary: The spine column by zone, and where its three actuators and their drivetrain sit.
 splits:
   - id: sp.spine.all-thorax
-    status: proposed
+    status: retired
+    retired_because: "Joe, 2026-12-23 (memo 148 decision 5): bare parts with no mounts, bones or driver boards; the mounted plans of brief 3 take their place"
     summary: The column by zone; all three actuators and the drivetrain in the thorax.
     source: Joe, spine design 2026-12-12 (four zones, one actuator per axis); memo 115 column
     hosts:
@@ -23,7 +24,8 @@ splits:
       seg.abdomen:
         - {id: spine-column-lumbar, name: "Spine column L2 to L5 (lumbar)", volume_l: 0.6201, mass_kg: 0.22, confidence: estimate, source: "data/skeleton/spine_column.json#/zones/lumbar/harmonia_l/abdomen (memo 115); mass: bone 0.1725 l at about 1.3 kg/l"}
   - id: sp.spine.thorax-pair-pelvis-one
-    status: proposed
+    status: retired
+    retired_because: "Joe, 2026-12-23 (memo 148 decision 5): bare parts with no mounts, bones or driver boards; the mounted plans of brief 3 take their place"
     summary: The column by zone; two actuators and the drivetrain in the thorax, one actuator in the pelvis.
     source: Joe, spine design 2026-12-12; the twist drive's option A (a pelvis motor and a shaft up the middle); memo 115 column
     hosts:
@@ -38,7 +40,8 @@ splits:
       seg.pelvis:
         - {id: spine-actuator, name: "Spine actuator, twist; stand-in envelope", primitive: {type: cylinder, diameter: 90, length: 81.5}, count: 1, mass_kg: 1.4, confidence: estimate, source: "Joe, spine design 2026-12-12 (one actuator per axis); envelope: catalog/actuators/cubemars-akh70-48-v1-kv41.md as a stand-in, size not chosen"}
   - id: sp.spine.all-pelvis
-    status: proposed
+    status: retired
+    retired_because: "Joe, 2026-12-23 (memo 148 decision 5): bare parts with no mounts, bones or driver boards; the mounted plans of brief 3 take their place"
     summary: The column by zone; all three actuators and the drivetrain in the pelvis.
     source: Joe, spine design 2026-12-12; memo 115 column
     hosts:

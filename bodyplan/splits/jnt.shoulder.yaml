@@ -5,7 +5,8 @@ subject: jnt.shoulder
 summary: How the shoulder's actuators divide between the thorax and the upper arm.
 splits:
   - id: sp.shoulder.pitch-roll-thorax
-    status: proposed
+    status: retired
+    retired_because: "Joe, 2026-12-23 (memo 148 decision 5): bare parts with no mounts, bones or driver boards; the mounted plans of brief 3 take their place"
     summary: Pitch and roll driven from the thorax (pitch unit at the joint, roll by Bowden), yaw in the upper arm.
     source: adr-0025 (accepted)
     hosts:
@@ -17,7 +18,8 @@ splits:
         - {id: pitch-unit, name: "Pitch unit at the joint, AK80-9 class (the half outside the thorax)", primitive: {type: cylinder, diameter: 98, length: 38.5}, count: 1, inside_fraction: 0.5, mass_kg: 0.49, confidence: known, source: "catalog/actuators/cubemars-ak80-9-v3-kv100.md (class); memo 110 adds the other half of the thorax's straddling unit"}
         - {id: yaw-unit, name: "Yaw unit, RI30 (48 V) on a GP 32 HP 51:1 with a brake", primitive: {type: cylinder, diameter: 38, length: 94}, mass_kg: 0.373, confidence: known, source: "adr-0025 D4(c) (yaw in the proximal upper arm); memo 86 (94.0 mm, 373 g with the Kendrion brake; RI30 38 mm across)"}
   - id: sp.shoulder.chest-bowden
-    status: proposed
+    status: retired
+    retired_because: "Joe, 2026-12-23 (memo 148 decision 5): bare parts with no mounts, bones or driver boards; the mounted plans of brief 3 take their place"
     summary: Pitch (AK10-9) and roll (AKE90-8) both in the chest, each by Bowden to the joint; yaw with a brake in the upper arm.
     source: memo 86 (shoulder rerun at the sourced basis; both placed with reservations on, pitch fit margin 0.917 mm)
     hosts:
@@ -28,7 +30,8 @@ splits:
       seg.upper_arm:
         - {id: yaw-unit, name: "Yaw unit, RI30 (48 V) on a GP 32 HP 51:1 with a brake", primitive: {type: cylinder, diameter: 38, length: 94}, mass_kg: 0.373, confidence: known, source: "memo 86 (94.0 mm, 373 g with the Kendrion brake; RI30 38 mm across)"}
   - id: sp.shoulder.chest-bowden-yaw-chest
-    status: proposed
+    status: retired
+    retired_because: "Joe, 2026-12-23 (memo 148 decision 5): bare parts with no mounts, bones or driver boards; the mounted plans of brief 3 take their place"
     summary: All three shoulder units in the chest by Bowden (pitch AK10-9, roll AKE90-8, yaw AK80-9); the upper arm carries conduits only.
     source: "memo 86 for pitch and roll; memo 75 Y3 for yaw (fits the chest, but its two extra conduits do not fit the clavicle corridor with the spine reservation on)"
     hosts:

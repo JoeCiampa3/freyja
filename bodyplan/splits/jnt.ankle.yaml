@@ -6,7 +6,8 @@ subject: jnt.ankle
 summary: How the ankle's drive divides between the shank and the foot.
 splits:
   - id: sp.ankle.ro60-stack-4
-    status: proposed
+    status: retired
+    retired_because: "Joe, 2026-12-23 (memo 148 decision 5): bare parts with no mounts, bones or driver boards; the mounted plans of brief 3 take their place"
     summary: Four RO60 lite kits on one shaft in the upper calf, a fixed 16 mm ball screw and a rod to one heel pin (record 0016's reference).
     source: record 0016 D2 to D5 (proposed, PR 104)
     hosts:
@@ -15,7 +16,8 @@ splits:
         - {id: ankle-screw, name: "Ball screw 16 mm, guided nut and connecting rod", volume_l: 0.12, mass_kg: 0.94, confidence: estimate, source: "record 0016 D3, D5; mass the rest of the record's 2.24 kg; volume a guess (screw and guide to about station 250, a 10 mm rod of 209 mm)"}
       seg.foot: []
   - id: sp.ankle.ro60-stack-3
-    status: proposed
+    status: retired
+    retired_because: "Joe, 2026-12-23 (memo 148 decision 5): bare parts with no mounts, bones or driver boards; the mounted plans of brief 3 take their place"
     summary: The same drive with three RO60 lite kits (worst row 0.90 on basis D, 1.05 on A).
     source: record 0016 D5 and memo 105 (proposed, PR 104)
     hosts:

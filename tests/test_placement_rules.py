@@ -105,9 +105,9 @@ pl.e10d401a99a5 pl.e97ee2d2c2c1 pl.ec39f0ef97b1 pl.ff31206fe296
 # Gate H2, the same gate for memo 148's mounted runs: missed by these, all more than 10 mm short, by 1.2 to 2.7 mm, and by 5.4 mm by the six chests
 # with the side-bend drive at the top of the spine, which has parts far outside the ribs.
 H2_MISSES = frozenset("""
-pl.014c4b22e551 pl.1d1abd5864b6 pl.1dd4c0bd3310 pl.2201f63eb93d pl.2329b57a084a pl.23e4a6d22e43
-pl.394cce879a52 pl.3a4cc57a6dd6 pl.5aa14df17ed8 pl.7275bd2694ee pl.77d9cc309e4f pl.814b71105121
-pl.9f7a3ebefbe0 pl.a9c67bbb4edf pl.b5376be7515a pl.c71a82ca1912 pl.dbef3a532c36 pl.f3cdbd21c7a6
+pl.db019d4c602f pl.1d1abd5864b6 pl.9b5a80f2b9e5 pl.129c5e978355 pl.2329b57a084a pl.23e4a6d22e43
+pl.394cce879a52 pl.385a8879516c pl.c83fc4433a53 pl.efe4d70c5a27 pl.9aeb335729a4 pl.0a94f0b05a7c
+pl.97d884636f32 pl.1b4180141dfe pl.d89a5bb9e53c pl.9b7322edb168 pl.7b8d3cf55db1 pl.d4d59ee2c641
 """.split())
 
 

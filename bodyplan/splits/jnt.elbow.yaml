@@ -5,7 +5,8 @@ subject: jnt.elbow
 summary: How the elbow's drive divides between the upper arm and the forearm.
 splits:
   - id: sp.elbow.upper-arm-room
-    status: proposed
+    status: retired
+    retired_because: "Joe, 2026-12-23 (memo 148 decision 5): bare parts with no mounts, bones or driver boards; the mounted plans of brief 3 take their place"
     summary: "An elbow drive not yet chosen, given the room the yaw concepts leave it in the lower upper arm (44 mm across, 71 mm long)."
     source: memo 82 B-E1 (data/shoulder/yaw_elbow_room.json); no elbow concept exists
     hosts:
