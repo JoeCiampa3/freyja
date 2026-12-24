@@ -14183,27 +14183,27 @@
  "generated_by": "fy proto experiment e2-ankle-roll-off",
  "inputs": {
   "controllers": {
-   "sim/controllers/wbc.py": "8bfb31d32b29ff94",
+   "sim/controllers/wbc.py": "7eb7367178718b39",
    "sim/controllers/wbc_balance.py": "02a7a481abc82b95",
-   "sim/controllers/wbc_model.py": "174536bfd9f7fef6",
+   "sim/controllers/wbc_model.py": "5e53520e4e024cc8",
    "sim/controllers/wbc_qp.py": "9ea40a72022e2cde",
    "sim/controllers/wbc_step.py": "d3462f2f1d4783f6",
-   "sim/controllers/wbc_walk.py": "f912bbc71948ea9c"
+   "sim/controllers/wbc_walk.py": "127a811789087add"
   },
   "gates": {
    "sim/scenarios/proto/gates.yaml": "489cd157612a6049"
   },
   "harness": {
    "sim/scripts/leanpose.py": "e7c02ba733449509",
-   "sim/scripts/proto.py": "0447223e95f3fde9",
+   "sim/scripts/proto.py": "78be23528a2407fb",
    "sim/scripts/protoexperiment.py": "dfc72a080c002c8a",
    "sim/scripts/protogate.py": "655309d341723ce8",
-   "sim/scripts/protoresult.py": "c09af40a0e53d784",
+   "sim/scripts/protoresult.py": "b4f1a49f3bd84721",
    "sim/scripts/simrun.py": "c0e4129d8d379c06"
   },
   "metrics": {
-   "sim/scripts/protometrics.py": "e8c68feeaef05c41",
-   "sim/scripts/protoplants.py": "32070c007a14c6d8"
+   "sim/scripts/protometrics.py": "f066c687696a6035",
+   "sim/scripts/protoplants.py": "d4e8b67bf0782800"
   },
   "model": {
    "params/snapshot.csv": "08f442c49af1f9c0",
@@ -14211,8 +14211,8 @@
   },
   "scenarios": {
    "sim/scenarios/proto/options.yaml": "802c94615273931f",
-   "sim/scenarios/proto/stand.yaml": "f34da057b1d22031",
-   "sim/scenarios/proto/walk-0p5.yaml": "ff092527f5dcd605"
+   "sim/scenarios/proto/stand.yaml": "1ce4492dfe42a654",
+   "sim/scenarios/proto/walk-0p5.yaml": "d386f7478e1efa3d"
   }
  },
  "locked_joints": {

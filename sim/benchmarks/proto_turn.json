@@ -8,6 +8,13 @@
     "counted": 1,
     "held_out_seed": "ae133ae0",
     "passed": 1
+   },
+   {
+    "attempt": 2,
+    "commit": "6fc3c9d514741d3d19a122e4dc90211b25736d36",
+    "counted": 0,
+    "held_out_seed": "6fc3c9d5",
+    "passed": 1
    }
   ],
   "max": 5
@@ -2128,10 +2135,10 @@
   "passed": 1,
   "timestep_s": 0.000125
  },
- "held_out_seed": "ae133ae0",
+ "held_out_seed": "6fc3c9d5",
  "inputs": {
   "controllers": {
-   "sim/controllers/wbc.py": "620bae2236c256ba",
+   "sim/controllers/wbc.py": "7eb7367178718b39",
    "sim/controllers/wbc_balance.py": "02a7a481abc82b95",
    "sim/controllers/wbc_model.py": "5e53520e4e024cc8",
    "sim/controllers/wbc_qp.py": "9ea40a72022e2cde",
@@ -2341,5 +2348,5 @@
  },
  "passed": 1,
  "schema": "proto-result/1",
- "wall_s_per_simulated_s": 4.431797
+ "wall_s_per_simulated_s": 3.678889
 }
