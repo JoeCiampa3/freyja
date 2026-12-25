@@ -25,8 +25,7 @@ the full-strength shoves of the stand gate from four sides). A body HANDLES a ta
 divergence, no time-out. The gates' other rules are counted beside that and not required: a toe that touches early is no reason to
 send a robot back, and some of the rules measure heights above a flat floor.
 
-Nothing the gates hash is changed. The plant is edited in memory through proto.run_case's `experiment` hook, and floor() lets the
-recorder count a height field as floor for the length of one run.
+Nothing the gates hash is changed. The plant is edited in memory through proto.run_case's `experiment` hook.
 
     fy proto bodies [--only a,b | --without a,b] [--scale S] [--bodies 0-99] [--tasks a,b] [--jobs N] [--dev]
     fy proto bodies --record TASK --body N [--view side|front] [--only ...] [--out DIR]
@@ -65,10 +64,9 @@ KINDS = ("mass", "strength", "delay", "friction", "joint_angle", "tilt", "bumps"
 MASS, STRENGTH_LOSS, FRICTION_LOSS = 0.2, 0.2, 0.5
 JOINT_DEG, TILT_DEG, BUMP_M = 0.25, 0.8, 0.010
 DELAY_MID_S, DELAY_HALF_S, DELAY_TOLD_S = 0.003, 0.001, 0.004
-# the bumpy floor: a grid of 0.1 m over everything the tasks walk on, smoothed over BUMP_LENGTH_M, flat where she starts
+# the bumpy floor: heights on a grid of 0.1 m over everything the tasks walk on, smoothed over BUMP_LENGTH_M, flat where she starts
 FLOOR_X, FLOOR_Y, FLOOR_CELL_M, BUMP_LENGTH_M, FLAT_START_M = (-3.0, 35.0), (-4.0, 4.0), 0.1, 0.12, 0.4
-PLANE_DROP_M = 0.05             # the flat floor waits this far below the bumpy one, past its edges
-FLOOR_NAME = "bumps"
+PLANES = {s: f"floor_{s}" for s in proto.SIDES}
 SHOVE_CASES = ("push-000-1p00", "push-090-1p00", "push-180-1p00", "push-270-1p00")
 TASKS = ("walk-0p5", "walk-1p4", "circle", "shoves")
 
@@ -155,50 +153,120 @@ def heights(body: int, top_to_bottom_m: float) -> np.ndarray:
     return z * np.clip(far / 0.4, 0.0, 1.0)
 
 
-def bumpy_model(su, h: np.ndarray):
-    """The plant's model again with a height field in place of the flat floor, which stays PLANE_DROP_M below."""
+def foot_floors(su):
+    """The plant's model again with a floor of its own under each foot (planes named PLANES, at the height of the flat floor), which
+    only that foot and its toe touch. Everything else, and nothing of the feet, touches the floor that was there.
+
+    Why not a height field: MuJoCo meets a box and a height field at one point per triangle, not at the box's corners, so her flat foot
+    stood on a few points in the middle of the sole. With bumps of 0.03 mm she fell at 14 s of a walk she does on the flat floor."""
     import mujoco as mj
-    spec = mj.MjSpec.from_file(str(proto.simrun.MODEL_FILE))
-    half = float(np.abs(h).max())
-    sx, sy = (FLOOR_X[1] - FLOOR_X[0]) / 2, (FLOOR_Y[1] - FLOOR_Y[0]) / 2
-    spec.add_hfield(name=FLOOR_NAME, nrow=h.shape[0], ncol=h.shape[1], size=[sx, sy, 2 * half, 0.1], userdata=[0.0, 1.0] + [0.5] * (h.size - 2))
     old = su.derived.model
     floor = ex._floor_geoms(old)[0]
-    spec.worldbody.add_geom(name=FLOOR_NAME, type=mj.mjtGeom.mjGEOM_HFIELD, hfieldname=FLOOR_NAME, pos=[sum(FLOOR_X) / 2, sum(FLOOR_Y) / 2, -half],
-                            friction=[float(f) for f in old.geom_friction[floor]], condim=int(old.geom_condim[floor]))
+    text = Path(proto.simrun.MODEL_FILE).read_text(encoding="utf-8")
+    after = text.index("/>", text.index(f'<geom name="{mj.mj_id2name(old, mj.mjtObj.mjOBJ_GEOM, floor)}"')) + 2
+    # into the file's own text: MjSpec writes a model out with rounded numbers, which is another robot in the tenth digit. The size is for pictures
+    text = text[:after] + "".join(f'<geom name="{n}" type="plane" size="0.2 0.12 0.1"/>' for n in PLANES.values()) + text[after:]
     with tempfile.TemporaryDirectory() as tmp:
-        path = Path(tmp) / "bumpy.xml"
-        spec.compile()
-        path.write_text(spec.to_xml(), encoding="utf-8")
+        path = Path(tmp) / "floors.xml"
+        path.write_text(text, encoding="utf-8")
         new = proto.derive_model(path, su.derived.full_qpos, list(su.derived.locked), proto.load_options()).model
     new.opt.timestep = old.opt.timestep
-    g = mj.mj_name2id(new, mj.mjtObj.mjOBJ_GEOM, FLOOR_NAME)
-    for f in ("geom_solref", "geom_solimp", "geom_margin", "geom_gap", "geom_priority", "geom_solmix", "geom_contype", "geom_conaffinity"):
-        getattr(new, f)[g] = getattr(old, f)[floor]
-    plane = ex._floor_geoms(new)[0]
-    new.geom_pos[plane][2] -= PLANE_DROP_M
-    new.geom_sameframe[plane] = 0                                   # else MuJoCo takes the world's own frame and never reads geom_pos
-    new.hfield_data[:] = ((h + half) / (2 * half)).ravel()          # row 0 lies at the smallest y; the heights in the file were a stand-in
+    new.opt.disableflags |= int(mj.mjtDisableBit.mjDSBL_MIDPHASE)        # its boxes are drawn up once, for planes that stay where they are
+    gid = lambda n: mj.mj_name2id(new, mj.mjtObj.mjOBJ_GEOM, n)  # noqa: E731
+    was = mj.mj_name2id(new, mj.mjtObj.mjOBJ_GEOM, mj.mj_id2name(old, mj.mjtObj.mjOBJ_GEOM, floor))
+    feet = {s: [g for g in ex._geoms_of(new, ex.FOOT_BODIES) if mj.mj_id2name(new, mj.mjtObj.mjOBJ_BODY, int(new.geom_bodyid[g])).endswith(s)]
+            for s in proto.SIDES}
+    planes = {s: gid(n) for s, n in PLANES.items()}
+    for g in range(new.ngeom):
+        if g not in (was, *planes.values(), *feet["left"], *feet["right"]):
+            new.geom_conaffinity[g] |= 8
+    new.geom_contype[was], new.geom_conaffinity[was] = 8, 0
+    for i, s in enumerate(proto.SIDES):
+        g = planes[s]
+        for f in ("geom_friction", "geom_solref", "geom_solimp", "geom_margin", "geom_gap", "geom_priority", "geom_solmix", "geom_condim"):
+            getattr(new, f)[g] = getattr(new, f)[was]
+        new.geom_contype[g], new.geom_conaffinity[g] = 2 << i, 0
+        new.geom_sameframe[g] = 0                                   # else MuJoCo takes the world's own frame and never reads geom_pos
+        for b in feet[s]:
+            new.geom_conaffinity[b] |= 2 << i
     return new
 
 
-class BumpyRecorder(proto.Recorder):
-    """The harness's recorder with a height field of the world counted as floor."""
+class Ground:
+    """A driver that keeps under each foot the piece of the bumpy floor it is over: while the foot is in the air its plane follows it, as
+    the best flat fit to the heights under sole and toe; from 1 mm before the touch until the foot has left again the plane stays. So
+    each footprint is flat, at its own height and slope, which is what a stiff sole makes of bumps of its own length or longer."""
 
-    def __init__(self, model, data, n, joints):
+    CLEAR_M = 0.001
+
+    def __init__(self, inner, model, h):
         import mujoco as mj
-        super().__init__(model, data, n, joints)
-        self.is_floor = self.is_floor | ((self.geom_body == 0) & (np.asarray(model.geom_type) == mj.mjtGeom.mjGEOM_HFIELD))
+        self.inner, self.h = inner, h
+        bid = lambda n: mj.mj_name2id(model, mj.mjtObj.mjOBJ_BODY, n)  # noqa: E731
+        self.plane = {s: mj.mj_name2id(model, mj.mjtObj.mjOBJ_GEOM, n) for s, n in PLANES.items()}
+        self.sole = {s: proto.sole_geom(model, s) for s in proto.SIDES}
+        self.boxes = {s: [g for g in range(model.ngeom) if int(model.geom_bodyid[g]) in (bid(f"foot_{s}"), bid(f"toe_{s}"))] for s in proto.SIDES}
+        hx, hy, _ = model.geom_size[self.sole["left"]]
+        toe = max(model.geom_size[g][0] for g in self.boxes["left"] if g != self.sole["left"])
+        self.at = np.array([(x, y) for x in np.linspace(-hx, hx + 2 * toe, 7) for y in (-hy, 0.0, hy)])
+        self.fit = np.linalg.pinv(np.column_stack((np.ones(len(self.at)), self.at)))
+
+    def __getattr__(self, name):
+        return getattr(self.inner, name)
+
+    def height(self, xy) -> np.ndarray:
+        """The floor's height at (n, 2) points, between its grid points; 0 past its edges."""
+        u, v = (xy[:, 0] - FLOOR_X[0]) / FLOOR_CELL_M, (xy[:, 1] - FLOOR_Y[0]) / FLOOR_CELL_M
+        i, j = np.floor(v).astype(int), np.floor(u).astype(int)
+        ok = (i >= 0) & (j >= 0) & (i < self.h.shape[0] - 1) & (j < self.h.shape[1] - 1)
+        i, j, a, b = np.where(ok, i, 0), np.where(ok, j, 0), v - i, u - j
+        return ok * ((1 - a) * ((1 - b) * self.h[i, j] + b * self.h[i, j + 1]) + a * ((1 - b) * self.h[i + 1, j] + b * self.h[i + 1, j + 1]))
+
+    def under(self, data, side) -> tuple:
+        """-> (a point of the foot's piece of floor, its unit normal), for where the foot is now."""
+        g = self.sole[side]
+        R, p = data.geom_xmat[g].reshape(3, 3), data.geom_xpos[g]
+        f = np.array([R[0, 0], R[1, 0]]) / math.hypot(R[0, 0], R[1, 0])
+        c, gx, gy = self.fit @ self.height(p[:2] + self.at @ np.array([f, [-f[1], f[0]]]))
+        n = np.array([-(gx * f[0] - gy * f[1]), -(gx * f[1] + gy * f[0]), 1.0])
+        return np.array([p[0], p[1], c]), n / np.linalg.norm(n)
+
+    def before(self, k, model, data, obs):
+        for s in proto.SIDES:
+            g = self.plane[s]
+            R, q = data.geom_xmat[g].reshape(3, 3), data.geom_xpos[g]
+            low = min(float(R[:, 2] @ (data.geom_xpos[b] - q)) - float(np.abs(R[:, 2] @ data.geom_xmat[b].reshape(3, 3)) @ model.geom_size[b]) for b in self.boxes[s])
+            if low > self.CLEAR_M:
+                p, n = self.under(data, s)
+                model.geom_pos[g] = p
+                half = 0.5 * math.acos(min(1.0, n[2]))
+                a = math.hypot(n[0], n[1]) or 1.0
+                model.geom_quat[g] = [math.cos(half), -n[1] / a * math.sin(half), n[0] / a * math.sin(half), 0.0]
+        self.inner.before(k, model, data, obs)
+
+
+# ------------------------------------------------------------------------------ the judge
+
+_gate_findings = proto.case_findings
+
+
+def _findings(trace, case, gates, outcome, sim_section_from=None) -> tuple:
+    """The gate's findings; for a body that is down before the walking rules begin (in the opening stand) they have no trace to read,
+    and the fall is the only one."""
+    if len(trace["t"]) < 2 or trace["t"][-1] <= proto.walking_rules_from_s(case):
+        return [proto.pm.finding(k, outcome not in (o, "diverged"), int(outcome in (o, "diverged")), 0, u, float(trace["t"][-1]) if len(trace["t"]) else None)
+                for k, o, u in (("fall", "fell", "fell"), ("diverged", "diverged", "runs"))], []
+    return _gate_findings(trace, case, gates, outcome, sim_section_from)
 
 
 @contextlib.contextmanager
-def floor():
-    """For the runs inside: proto.simulate records with BumpyRecorder. On a flat floor the two recorders are the same."""
-    kept, proto.Recorder = proto.Recorder, BumpyRecorder
+def judged():
+    """For the runs inside, proto judges with _findings (its own for every body that is still up when the walking begins)."""
+    proto.case_findings = _findings
     try:
         yield
     finally:
-        proto.Recorder = kept
+        proto.case_findings = _gate_findings
 
 
 # ------------------------------------------------------------------------------ one body
@@ -236,9 +304,10 @@ class Body:
     def __call__(self, su, driver):
         import mujoco as mj
         n, s = self.number, self.scale
+        h = None
         if not self.off("bumps"):
             h = heights(n, s * BUMP_M * unit(n, "bumps"))
-            new = bumpy_model(su, h)
+            new = foot_floors(su)
             data = mj.MjData(new)
             data.qpos[:], data.qvel[:] = su.data.qpos, su.data.qvel
             su.derived.model, su.data = new, data
@@ -257,7 +326,7 @@ class Body:
             self.drawn["total_mass_kg"] = round(float(model.body_mass.sum()), 3)
         if not self.off("friction"):
             mu = max(0.05, 1.0 - s * FRICTION_LOSS * unit(n, "friction"))
-            for g in ex._floor_geoms(model) + ex._geoms_of(model, ex.FOOT_BODIES) + [g for g in range(model.ngeom) if model.geom_type[g] == mj.mjtGeom.mjGEOM_HFIELD]:
+            for g in ex._floor_geoms(model) + ex._geoms_of(model, ex.FOOT_BODIES):
                 model.geom_friction[g][0] = mu
             self.drawn["friction"] = round(mu, 4)
         if not self.off("delay"):
@@ -278,6 +347,8 @@ class Body:
             self.drawn["tilt"] = {"deg": round(size, 4), "towards_deg": round(math.degrees(to), 1)}
         if joints or tilt[0] != 1.0:
             driver = Sensors(driver, model, joints, tilt)
+        if h is not None:
+            driver = Ground(driver, model, h)
         return driver
 
 
@@ -316,7 +387,7 @@ def run_one(number: int, case: dict, kinds=KINDS, scale=1.0, gates=None, options
     """One body on one case; the initial noise's seed is the body's number."""
     body = Body(number, tuple(kinds), float(scale))
     scenario = body.scenario(proto.load_scenario(case["milestone"]))
-    with floor():
+    with judged():
         r = proto.run_case(case, number, scenario, gates=gates, options=options, experiment=body.hook())
     val = lambda m: next((f["value"] for f in r["findings"] + r["report"] if f["metric"] == m), None)  # noqa: E731
     t = r["trace"]["t"]
@@ -412,7 +483,7 @@ def record(task: str, number: int, *, kinds=KINDS, scale=1.0, case_id=None, view
     gates = proto.load_gates()
     cases = task_cases(task, number, gates)
     case = next((c for c in cases if c["id"] == case_id), cases[0])
-    with floor():
+    with judged():
         return protorecord.record(case["milestone"], case["id"], number, view=view, out_dir=out_dir, replay_dir=replay_dir, gates=gates,
                                   variant=Body(number, tuple(kinds), float(scale)))
 

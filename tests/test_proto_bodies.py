@@ -47,7 +47,7 @@ def _spy(torque=0.5):
 
 def _run(kinds, body=3, scale=1.0, case=SHORT, spy=None, on_row=None):
     b, spy = pb.Body(body, tuple(kinds), scale), spy or _spy()
-    with pb.floor():
+    with pb.judged():
         r = proto.run_case(case, body, b.scenario(SCN), gates=GATES, options=OPTIONS, controller=spy, experiment=b.hook(), on_row=on_row)
     return r, spy, b
 
@@ -154,17 +154,79 @@ def test_the_bumpy_floor_has_its_range_everywhere_but_under_the_start():
     assert not np.array_equal(h, pb.heights(6, 0.010))
 
 
-def test_the_bumpy_floor_counts_as_floor_and_carries_her():
-    r, spy, b = _run(("bumps",))
-    model, nominal = r["setup"].derived.model, _nominal().derived.model
-    assert model.nhfield == 1 and spy.model.nhfield == 0 and 0.0 < b.drawn["bumps_mm"] <= 10.0
-    assert np.array_equal(model.body_mass, nominal.body_mass) and model.opt.timestep == nominal.opt.timestep and model.nv == nominal.nv
-    fz = sum(r["trace"]["feet"][s]["fz"] for s in proto.SIDES)
-    assert not r["trace"]["other_floor"].any() and r["outcome"] == "completed"
-    flat = _run(())[0]
-    # the same weight on the same flat patch of floor: the height field's contacts are solved with other points, so only to 5 %
-    assert np.allclose(fz[4:], sum(flat["trace"]["feet"][s]["fz"] for s in proto.SIDES)[4:], rtol=0.05)
-    assert proto.Recorder is not pb.BumpyRecorder
+def test_without_height_the_two_foot_floors_are_the_flat_floor():
+    """The control that caught the first bumpy floor (a height field): no bumps on it must be the flat floor, contact for contact."""
+    su = _nominal()
+    hook = lambda s, d: _floors(s, d, np.zeros((81, 381)))  # noqa: E731
+    flat = proto.run_case(SHORT, 3, SCN, gates=GATES, options=OPTIONS, controller=_spy())
+    r = proto.run_case(SHORT, 3, SCN, gates=GATES, options=OPTIONS, controller=_spy(), experiment=hook)
+    assert su.derived.model.ngeom + 2 == r["setup"].derived.model.ngeom
+    for s in proto.SIDES:
+        # rounding of the same contacts solved in another order
+        assert np.allclose(r["trace"]["feet"][s]["fz"], flat["trace"]["feet"][s]["fz"], atol=1e-6)
+    assert np.allclose(r["trace"]["q"], flat["trace"]["q"], atol=1e-10)
+
+
+def _floors(su, driver, h):
+    import mujoco as mj
+    new = pb.foot_floors(su)
+    data = mj.MjData(new)
+    data.qpos[:], data.qvel[:] = su.data.qpos, su.data.qvel
+    su.derived.model, su.data = new, data
+    mj.mj_forward(new, data)
+    return pb.Ground(driver, new, h)
+
+
+def test_a_foot_lands_on_the_floor_where_it_is_and_each_foot_on_its_own():
+    """Held 20 mm above a slope of 5 % that rises along x, then let down: the plane is the slope, and the sole meets it."""
+    import mujoco as mj
+    su = _nominal()
+    x = np.linspace(*pb.FLOOR_X, 381)
+    g = _floors(su, types.SimpleNamespace(before=lambda *a: None), np.tile(0.05 * x, (81, 1)))
+    m, d = su.derived.model, su.data
+    r = proto._root_qposadr(m)
+    d.qpos[r:r + 3] += [2.0, 0.3, 0.12]                                 # 2 m on the floor is 100 mm up, so the soles hang 20 mm over it
+    mj.mj_forward(m, d)
+    assert d.ncon == 0
+    g.before(0, m, d, None)
+    mj.mj_forward(m, d)
+    for s in proto.SIDES:
+        p, n = d.geom_xpos[g.plane[s]], d.geom_xmat[g.plane[s]].reshape(3, 3)[:, 2]
+        assert abs(p[2] - 0.05 * d.geom_xpos[g.sole[s]][0]) < 2e-3 and np.allclose(n, np.array([-0.05, 0, 1]) / math.hypot(1, 0.05), atol=1e-6)
+    d.qpos[r + 2] -= 0.030
+    mj.mj_forward(m, d)
+    names = {mj.mj_id2name(m, mj.mjtObj.mjOBJ_GEOM, int(c.geom[0])) for c in d.contact}
+    assert names == {"floor_left", "floor_right"}
+    kept = m.geom_pos[g.plane["left"]].copy()
+    d.qpos[r] += 0.05                                                   # a foot that touches does not take its floor along
+    mj.mj_forward(m, d)
+    g.before(1, m, d, None)
+    assert np.array_equal(kept, m.geom_pos[g.plane["left"]])
+
+
+def test_only_the_feet_leave_the_old_floor():
+    import mujoco as mj
+    su = _nominal()
+    m = pb.foot_floors(su)
+    d = mj.MjData(m)
+    d.qpos[:] = su.data.qpos
+    r = proto._root_qposadr(m)
+    d.qpos[r + 2] = 0.05                                                 # her hips on the floor, whatever that does to the rest
+    mj.mj_forward(m, d)
+    pairs = {(mj.mj_id2name(m, mj.mjtObj.mjOBJ_GEOM, int(c.geom[0])), mj.mj_id2name(m, mj.mjtObj.mjOBJ_BODY, int(m.geom_bodyid[c.geom[1]]))) for c in d.contact}
+    old = {b for a, b in pairs if a == "floor"}
+    assert old and not any(b.startswith(("foot", "toe")) for b in old)
+    assert {b for a, b in pairs if a == "floor_left"} <= {"foot_left", "toe_left"}
+
+
+def test_a_body_that_falls_before_she_walks_is_a_fall_not_an_error():
+    """Body 54 of the first set went down in the two seconds of standing before the walk, and the walking rules had no trace to read."""
+    walk = {**proto.gate_cases(GATES, "walk-0p5")[0]}
+    b = pb.Body(54)
+    with pb.judged():
+        r = proto.run_case(walk, 54, b.scenario(proto.load_scenario("walk-0p5")), gates=GATES, options=OPTIONS, controller=_spy(0.0), experiment=b.hook())
+    assert r["outcome"] == "fell" and r["trace"]["t"][-1] < 2.0 and [f["metric"] for f in r["findings"] if not f["ok"]] == ["fall"]
+    assert proto.case_findings is pb._gate_findings
 
 
 def test_kinds_and_set_names():
@@ -226,16 +288,3 @@ def test_a_committed_set_is_whole_and_its_counts_add_up(path):
         assert n == sum(b["tasks"][t]["handled"] for b in r["bodies"])
         assert all(b["tasks"][t]["handled"] == int(all(x["outcome"] == "completed" for x in b["tasks"][t]["runs"])) for b in r["bodies"])
     assert not any(x["outcome"] == "error" for b in r["bodies"] for t in b["tasks"].values() for x in t["runs"])
-
-
-def test_a_ray_from_above_meets_the_floor_at_the_height_drawn():
-    import mujoco as mj
-    su = _nominal()
-    h = pb.heights(5, 0.010)
-    m = pb.bumpy_model(su, h)
-    d = mj.MjData(m)
-    mj.mj_forward(m, d)
-    for i, j in ((12, 80), (60, 200), (33, 341)):                       # grid points well away from her: y is the row, x the column
-        p = np.array([pb.FLOOR_X[0] + j * pb.FLOOR_CELL_M, pb.FLOOR_Y[0] + i * pb.FLOOR_CELL_M, 1.0])
-        hit = 1.0 - mj.mj_ray(m, d, p, np.array([0.0, 0.0, -1.0]), None, 1, -1, np.zeros(1, dtype=np.int32))
-        assert abs(hit - h[i, j]) < 1e-6
