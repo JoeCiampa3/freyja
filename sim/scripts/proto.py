@@ -21,8 +21,10 @@ uses. What it adds:
     line is the world x axis), the case seed's uniform joint angle and speed noise on the actuated hinges, then the root
     re-seated so the lowest sole corner is simrun.SETTLE_M below the floor.
   - The controller contract (brief section 2): a module with CONTRACT = "proto/1", VERSION, reset(model, params) ->
-    {"rate_hz": ...} and act(obs) -> one torque per actuated joint. obs holds copies of t, qpos, qvel, foot_force and
-    command, nothing else. Legacy modules (reset(model, data, params), step(model, data, t)) run unchanged, every step.
+    {"rate_hz": ...} and act(obs) -> one torque per actuated joint. obs holds copies of t, qpos, qvel, foot_force,
+    command and arms, nothing else. arms (M6; Joe, 2026-12-23): the operator's arm pose command, {joint: the angle wanted now, rad} of
+    the arm joints that are commanded, empty when none is. What the hands carry is not told.
+    Legacy modules (reset(model, data, params), step(model, data, t)) run unchanged, every step.
   - Shoves through xfrc_applied (with the torque that moves the force to the pelvis body origin) and operator commands.
 
 Row k of the trace is the state at the start of step k, read between mj_step1 and mj_step2; its contact forces are read
@@ -417,6 +419,100 @@ class Command:
         return (v, 0.0, 0.0)
 
 
+# M5's turn on the spot as the operator asks for it. gates.yaml gives its angle and its time (180 deg within 8 s), not its rate: at
+# 0.6 rad/s, reached at 1 rad/s2, the command itself takes 5.8 s and leaves 2.2 s for the time she is behind it
+SPOT_TURN_RAD_S, SPOT_TURN_RAD_S2 = 0.6, 1.0
+
+
+def _turn_block(gates, shape, sign) -> dict:
+    """M5: the command of a turning case as pieces on a clock: {"shape", "sign", "stand_s", "pieces": [{"at_s", "ramp_s", "hold_s",
+    "speed_mps", "yaw_rate_rad_s"}], "end_s"}. The stand before, the ramp and the stand after every piece are M3's (walk-0p5)."""
+    g, w = gates["gates"]["turn"], gates["gates"]["walk-0p5"]["command"]
+    a, stop, t = float(w["accel_mps2"]), float(w["stop_stand_s"]), float(w["stand_s"])
+    pieces = []
+
+    def add(amount, top, accel, speed, rate):
+        nonlocal t
+        ramp = top / accel
+        pieces.append({"at_s": t, "ramp_s": ramp, "hold_s": amount / top - ramp, "speed_mps": speed, "yaw_rate_rad_s": rate})
+        t += amount / top + ramp + stop
+
+    if shape == "circle":
+        v, rate = float(g["circle"]["speed_mps"]), float(g["circle"]["yaw_rate_rad_s"])
+        add(2.0 * math.pi * float(g["circle"]["turns"]) * v / rate, v, a, v, sign * rate)
+    else:
+        b = g["out_and_back"]
+        leg, v = float(b["leg_m"]), float(b["speed_mps"])
+        add(leg, v, a, v, 0.0)
+        add(math.radians(float(b["turn_deg"])), SPOT_TURN_RAD_S, SPOT_TURN_RAD_S2, 0.0, sign * SPOT_TURN_RAD_S)
+        add(leg, v, a, v, 0.0)
+    return {"shape": shape, "sign": sign, "stand_s": float(w["stand_s"]), "pieces": pieces, "end_s": t}
+
+
+class TurnCommand:
+    """The operator command of an M5 case (_turn_block): each piece ramps up, holds and ramps down, by the clock alone."""
+
+    def __init__(self, block: dict):
+        self.block, self.outcome, self.section_from = block, None, None
+
+    def max_duration_s(self) -> float:
+        return float(self.block["end_s"]) + 1.0
+
+    def __call__(self, t: float, pelvis_x: float) -> tuple:
+        if t >= self.block["end_s"]:
+            self.outcome = "completed"
+        for q in self.block["pieces"]:
+            u = t - q["at_s"]
+            if 0.0 <= u < 2.0 * q["ramp_s"] + q["hold_s"]:
+                share = min(1.0, u / q["ramp_s"], (2.0 * q["ramp_s"] + q["hold_s"] - u) / q["ramp_s"])
+                return (share * q["speed_mps"], 0.0, share * q["yaw_rate_rad_s"])
+        return (0.0, 0.0, 0.0)
+
+
+# M6. A held pose is measured from this long after the arms are up, as M1's quiet standing is from its reference window; and a
+# commanded arm joint counts as held within the turning gate's own angle tolerance: gates.yaml names none for the arms
+HOLD_REFERENCE_S = 5.0
+ARM_JOINTS = ("shoulder_fe", "shoulder_aa", "shoulder_ier", "elbow")
+
+
+def _arm_block(gates, name, at_s, hold=True) -> dict:
+    """M6: the arm command of a pose of gates.yaml's payload.poses: {"pose", "at_s", "raise_s", "hold_s" (None: to the end), "lower_s",
+    "target_deg": {joint: angle}, "loaded_hands", "kg"}. The arms that carry are the arms that move."""
+    g = gates["gates"]["payload"]
+    pose, h = g["poses"][name], g["hold"]
+    target = {f"{k.removesuffix('_deg')}_{side}": float(v) for side in pose["loaded"] for k, v in pose.items() if k != "loaded"}
+    return {"pose": name, "at_s": float(at_s), "raise_s": float(h["raise_s"]), "hold_s": float(h["hold_s"]) if hold else None,
+            "lower_s": float(h["lower_s"]), "target_deg": target, "loaded_hands": list(pose["loaded"]), "kg": float(g["mass_per_hand_kg"])}
+
+
+class ArmCommand:
+    """The operator's arm command (_arm_block): from the angles the scenario's pose gives the joints (start, {joint: rad}) to the target
+    along a quintic with no speed or acceleration at its ends, held, and back the same way. The command names every joint of an
+    arm that moves; those without a target of their own stay at start."""
+
+    def __init__(self, block: dict, start: dict):
+        self.block = block
+        self.start = {f"{j}_{side}": float(start[f"{j}_{side}"]) for side in block["loaded_hands"] for j in ARM_JOINTS}
+        self.target = {**self.start, **{n: math.radians(v) for n, v in block["target_deg"].items()}}
+
+    def __call__(self, t: float) -> dict:
+        b = self.block
+        u = min(1.0, max(0.0, (t - b["at_s"]) / b["raise_s"]))
+        if b["hold_s"] is not None:
+            u = min(u, max(0.0, 1.0 - max(0.0, t - b["at_s"] - b["raise_s"] - b["hold_s"]) / b["lower_s"]))
+        s = u ** 3 * (10.0 - 15.0 * u + 6.0 * u * u)
+        return {n: q + s * (self.target[n] - q) for n, q in self.start.items()}
+
+
+def load_hands(model, hands, kg):
+    """M6: `kg` added at the centre of mass of each named hand ("right", "left"), as record 0049's payload is
+    (spine_loads.payload_model), on the compiled model in memory."""
+    import mujoco as mj
+    for side in hands:
+        model.body_mass[mj.mj_name2id(model, mj.mjtObj.mjOBJ_BODY, f"hand_{side}")] += float(kg)
+    mj.mj_setConst(model, mj.MjData(model))          # on a scratch MjData: the run's own state is not touched
+
+
 # ------------------------------------------------------------------------------ the trace
 
 class Recorder:
@@ -673,7 +769,7 @@ def step_count(duration_s: float, dt: float) -> int:
     return int(math.ceil(float(duration_s) / float(dt) - 1e-6))
 
 
-def simulate(setup_: Setup, driver=None, *, duration_s: float, shove: Shove | None = None, command: Command | None = None,
+def simulate(setup_: Setup, driver=None, *, duration_s: float, shove: Shove | None = None, command: Command | None = None, arms: ArmCommand | None = None,
              fall: dict | None = None, disturb=None, on_row=None, keep_qpos_every: int | None = None) -> Sim:
     """Step the setup's model through simrun.step_loop. driver: a ContractDriver or LegacyDriver (None: no torque at all).
     fall: gates.yaml's common.fall (None: never stop for a fall). disturb(k, model, data): a test's extra xfrc_applied.
@@ -695,7 +791,8 @@ def simulate(setup_: Setup, driver=None, *, duration_s: float, shove: Shove | No
 
     def obs():
         return {"t": float(data.time), "qpos": data.qpos.copy(), "qvel": data.qvel.copy(),
-                "foot_force": {s: rec.last_force[s].copy() for s in SIDES}, "command": tuple(float(c) for c in cmd[0])}
+                "foot_force": {s: rec.last_force[s].copy() for s in SIDES}, "command": tuple(float(c) for c in cmd[0]),
+                "arms": arms(float(data.time)) if arms is not None else {}}
 
     def before(k):
         t = k * dt
@@ -795,6 +892,20 @@ def gate_cases(gates: dict, milestone: str, held_out_seed: str | None = None) ->
             tol = float(h["mean_speed_tolerance"])
             out.append({"id": "held-walk", "milestone": milestone, "kind": "walk", "held_out": True, "command": cmd,
                         "band_mps": [v * (1 - tol), v * (1 + tol)]})
+    elif milestone == "turn":
+        for shape in ("circle", "out-and-back"):
+            for name, sign in (("left", 1), ("right", -1)):
+                out.append({"id": f"{shape}-{name}", "milestone": milestone, "kind": "turn", "held_out": False,
+                            "turn": _turn_block(gates, shape, sign)})
+    elif milestone == "payload":
+        stand, w = gates["gates"]["walk-0p5"]["command"], g["walk"]
+        for name in g["poses"]:
+            arms = _arm_block(gates, name, stand["stand_s"])
+            out.append({"id": f"hold-{name.replace('_', '-')}", "milestone": milestone, "kind": "hold", "held_out": False, "arms": arms,
+                        "duration_s": arms["at_s"] + arms["raise_s"] + arms["hold_s"] + arms["lower_s"] + float(stand["stop_stand_s"])})
+        # the arms rise during the walk command's own opening stand, which lasts as long as the raise
+        out.append({"id": f"walk-{w['pose'].replace('_', '-')}", "milestone": milestone, "kind": "walk", "held_out": False,
+                    "command": dict(w["command"]), "band_mps": list(w["mean_speed_mps"]), "arms": _arm_block(gates, w["pose"], 0.0, hold=False)})
     else:
         raise ProtoError(f"no case construction for gate '{milestone}' yet")
     return out
@@ -832,6 +943,16 @@ def measures(trace, case, gates, sim_section_from=None) -> tuple:
     g = gates["gates"][case["milestone"]]
     gating, report = [], []
     kind = case["kind"]
+    if case["milestone"] == "payload":
+        a, tol = case["arms"], gates["gates"]["turn"]["out_and_back"]["final_heading_deg"]
+        up = a["at_s"] + a["raise_s"]
+        if kind == "hold":
+            down = up + a["hold_s"]
+            gating.append(pm.quiet_excursion(trace, g["hold"]["com_excursion_mm"], (up, up + HOLD_REFERENCE_S), down))
+            gating.append(pm.arm_pose(trace, up + HOLD_REFERENCE_S, down, a["target_deg"], tol))
+            return gating, report
+        g = g["walk"]
+        gating.append(pm.arm_pose(trace, up + HOLD_REFERENCE_S, float(trace["t"][-1]), a["target_deg"], tol))
     if kind == "quiet":
         gating.append(pm.quiet_excursion(trace, g["quiet"]["com_excursion_mm"]))
         if "knee_flexion_max_deg" in g["quiet"]:
@@ -854,7 +975,8 @@ def measures(trace, case, gates, sim_section_from=None) -> tuple:
         else:
             gating.append(pm.mean_speed(trace, a, b, case["band_mps"]))
         gating.append(pm.lateral_deviation(trace, g["lateral_deviation_m"]))
-        gating.append(pm.final_heading(trace, g["final_heading_deg"]))
+        if "final_heading_deg" in g:
+            gating.append(pm.final_heading(trace, g["final_heading_deg"]))
         if a is not None:
             if "cadence_spm" in g and not case["held_out"]:
                 gating.append(pm.cadence(trace, a, b, g["cadence_spm"]))
@@ -863,6 +985,22 @@ def measures(trace, case, gates, sim_section_from=None) -> tuple:
                 report.append({**pm.cadence(trace, a, b, None), "detail": f"report only; human band {band}" if band else "report only"})
             if "trunk_pitch_peak_to_peak_deg" in g:
                 gating.append(pm.trunk_pitch_swing(trace, a, b, g["trunk_pitch_peak_to_peak_deg"]))
+    elif kind == "turn":
+        c = case["turn"]
+        if c["shape"] == "circle":
+            q, b = c["pieces"][0], g["circle"]
+            gating.append(pm.circle_radius(trace, q["at_s"] + q["ramp_s"], q["at_s"] + q["ramp_s"] + q["hold_s"], b["radius_m"]))
+            gating.append(pm.heading_change(trace, b["heading_change_deg"], c["sign"]))
+        else:
+            # leg_length is not in gates.yaml: without it a robot that never walked would end where it began. Its tolerance is the
+            # gate's own for the final position
+            b, turn, back = g["out_and_back"], c["pieces"][1]["at_s"], c["pieces"][2]["at_s"]
+            angle = c["sign"] * float(b["turn_deg"])
+            gating.append(pm.leg_length(trace, turn, b["leg_m"], b["final_position_m"]))
+            gating.append(pm.turn_time(trace, turn, back, angle, b["final_heading_deg"], b["turn_within_s"]))
+            gating.append(pm.turn_drift(trace, turn, back, b["turn_drift_m"]))
+            gating.append(pm.final_position(trace, b["final_position_m"]))
+            gating.append(pm.final_heading(trace, b["final_heading_deg"], angle))
     return gating, report
 
 
@@ -877,6 +1015,8 @@ def walking_rules_from_s(case) -> float:
         return float(case["push"]["onset_s"])
     if case["kind"] == "walk":
         return float(case["command"]["stand_s"])
+    if case["kind"] == "turn":
+        return float(case["turn"]["stand_s"])
     return 0.0
 
 
@@ -895,6 +1035,9 @@ def case_findings(trace, case, gates, outcome, sim_section_from=None) -> tuple:
         rules, report = HARNESS_RULES, pm.apply_rules(trace, gates, HARNESS_REPORT_RULES)
     else:
         rules, report = gates["gates"][case["milestone"]]["rules"], []
+        if case["milestone"] == "payload":           # its last two entries say which case each of the two rule sets is for
+            own = "standing_rules" if case["kind"] == "hold" else "walking_rules"
+            rules = [r for r in rules if not r.startswith(("standing_rules", "walking_rules"))] + [own]
     findings = pm.apply_rules(trace, gates, [r for r in rules if r != "walking_rules"])
     if "walking_rules" in rules:
         findings += pm.apply_rules(subtrace(trace, walking_rules_from_s(case)), gates, ["walking_rules"])
@@ -928,7 +1071,14 @@ def run_case(case: dict, seed: int, scenario: dict, *, gates=None, options=None,
         shove = Shove(p["onset_s"], p["duration_s"], p["direction_deg"], p["delta_v_mps"])
     if case["kind"] == "walk":
         command = Command(case["command"], float(su.data.qpos[_root_qposadr(su.derived.model)]))
-    sim = simulate(su, driver, duration_s=float(case.get("duration_s") or 0.0), shove=shove, command=command, fall=gates["common"]["fall"],
+    if case["kind"] == "turn":
+        command = TurnCommand(case["turn"])
+    arms = None
+    if case.get("arms"):
+        # the weights go into the plant after the controller was given its copy of the model: it is not told about them
+        load_hands(su.derived.model, case["arms"]["loaded_hands"], case["arms"]["kg"])
+        arms = ArmCommand(case["arms"], dict(zip(su.derived.names, su.derived.full_qpos)))
+    sim = simulate(su, driver, duration_s=float(case.get("duration_s") or 0.0), shove=shove, command=command, arms=arms, fall=gates["common"]["fall"],
                    on_row=on_row, keep_qpos_every=keep_qpos_every)
     findings, report = case_findings(sim.trace, case, gates, sim.outcome, sim.section_from_m)
     ver = str(getattr(module, "VERSION", ""))

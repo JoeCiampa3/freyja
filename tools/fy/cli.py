@@ -28,6 +28,7 @@ CONVENTIONS.md, so it works from any directory.
                                          brief 1): gate <milestone> [--dev] [--jobs N] [--half-step], case <milestone> <case-id> [--seed K],
                                          status, record <milestone> <case-id> [--seed K] [--view side|front] [--out DIR], numerics
     fy proto lumbar [--jobs N] [--record free|rigid]   experiment E4: the lumbosacral joint rigid against free at 1.4 m/s
+    fy proto loads [--dev]               the load table of the official gate results, sim/benchmarks/PROTO_LOADS.md (sim/scripts/protoloads.py)
     fy runs list|show|compare|digest|envelope   read run records; digest and envelope write sim/runs/*.md
     fy roadmap validate|build|show|frontier|refs|open|fixture|notify|serve|install-hooks   the roadmap graph (tools/roadmap); serve starts the
                                          app below at its roadmap page
@@ -232,6 +233,9 @@ def run_proto(root: Path, args: list):
     if args[:1] == ["lumbar"]:            # here and not in protogate.py: that file is an input of every gate result
         import protolumbar
         return protolumbar.main(args[1:])
+    if args[:1] == ["loads"]:
+        import protoloads
+        return protoloads.main(args[1:])
     import protogate
     return protogate.main(args)
 

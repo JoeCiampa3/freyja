@@ -277,6 +277,28 @@ def test_the_heel_lets_go_at_the_end_of_the_roll_after_its_back_edge_came_forwar
     assert not base._walker(walk_pushoff=True).rolls(0.0, st)                                  # without the parameters
 
 
+def test_a_step_that_began_to_roll_keeps_its_heel_up_until_the_other_foot_lands_and_no_other_begins_late():
+    # 1.4 m/s gate at fd2de6da, unseen walk at 1.238 m/s, seed 1: slowing down to stop she passed the speed from which her foot rolls
+    # (0.85 m/s) 12 ms before a touchdown. The heel had let go 40 ms earlier and was ordered back to the floor within one control step:
+    # her planned weight went from 841 to 339 N, and for 2 ms neither foot carried a fifth of it (flight)
+    wk = base._walker(**ROLL)
+    wk.v = 0.9
+    to = wk.roll_s()[1]
+    st = base._FakeStepper("left", to + 0.015)
+    assert wk.heel_release(0.0, st) == pytest.approx(0.5, abs=1e-9) and not wk.rolls(0.0, st)
+    st.rem = 0.5 * to
+    assert wk.rolls(0.0, st)
+    for v in (0.8, 0.4):                                                                        # slower than any step that rolls
+        wk.v = v
+        assert wk.rolls(0.0, st) and wk.heel_release(0.0, st) == 1.0, v
+    st = base._FakeStepper("right", to + 0.015)                                                 # the next step, slow at its time
+    st.t_phase = 1.0
+    wk.v = 0.8
+    assert not wk.rolls(0.0, st) and wk.heel_release(0.0, st) == 0.0
+    st.rem, wk.v = 0.5 * to, 0.9                                                                # faster too late: it stays flat
+    assert not wk.rolls(0.0, st) and wk.heel_release(0.0, st) == 0.0
+
+
 # ------------------------------------------------------------------------------ sideways
 
 def test_what_swings_pull_her_inward_puts_the_next_foot_that_much_further_out_shared_as_the_pendulum_shares_it():
@@ -350,8 +372,10 @@ def test_a_swing_foots_lowest_point_is_what_the_path_lifts():
                                 [-math.sin(math.radians(deg)), 0.0, math.cos(math.radians(deg))]])
     hx, thx = float(c.robot.sole_half(side)[0]), float(c.robot.toe_half(side)[0])
     assert c._sole_lift(side, rot(0.0)) == 0.0                                # flat; toe down: the toe's tip; heel down: the heel
-    assert c._sole_lift(side, rot(20.0)) == pytest.approx((hx + 2.0 * thx) * math.sin(math.radians(20.0)))
-    assert c._sole_lift(side, rot(-20.0)) == pytest.approx(hx * math.sin(math.radians(20.0)))
+    less = 0.5 * (hx + thx) * math.sin(math.radians(float(P["walk_swing_level_deg"])))    # what rounding the corner takes off
+    assert less < 0.003
+    assert c._sole_lift(side, rot(20.0)) == pytest.approx((hx + 2.0 * thx) * math.sin(math.radians(20.0)) - less)
+    assert c._sole_lift(side, rot(-20.0)) == pytest.approx(hx * math.sin(math.radians(20.0)) - less)
     floor = float(c.ref["floor_z"])
     tau, R = 0.05, rot(30.0)
     centre = np.array([0.0, 0.0, floor + c._sole_lift(side, R)])              # the toe's tip on the floor, the foot at rest
@@ -363,6 +387,23 @@ def test_a_swing_foots_lowest_point_is_what_the_path_lifts():
     _, v, _ = c._low_height(side, tau + rest, lambda x: R)
     assert v == pytest.approx(-float(P["step_touchdown_speed_mps"]), abs=1e-9)
     assert _swinging({})[0]._low is None                                      # without the parameter
+
+
+def test_the_planned_height_has_no_corner_where_the_lowest_point_goes_from_toe_to_heel():
+    # M7 (memo 129m): the foot turned through level at 30 deg/s and the plan asked for 70 m/s2 upward in one control step
+    rot = lambda deg: np.array([[math.cos(math.radians(deg)), 0.0, math.sin(math.radians(deg))], [0.0, 1.0, 0.0],  # noqa: E731
+                                [-math.sin(math.radians(deg)), 0.0, math.cos(math.radians(deg))]])
+    asked = {}
+    for deg in (0.0, float(P["walk_swing_level_deg"])):
+        c, k, obs = _swinging({"walk_swing_clear_m": 0.045, "walk_swing_level_deg": deg})
+        side, tau0 = c.stepper.swing, 0.05
+        c._low = c._low_path(side, tau0, np.array([0.0, 0.0, float(c.ref["floor_z"])]), rot(0.0), np.zeros(6))
+        mid = tau0 + 0.5 * (c.stepper.T_swing - tau0)
+        att = lambda tau: rot(-30.0 * (tau - mid))  # noqa: E731
+        still = [c._low_height(side, mid + 0.002 * i, lambda tau: rot(0.0))[2] for i in range(-40, 41)]
+        turning = [c._low_height(side, mid + 0.002 * i, att)[2] for i in range(-40, 41)]
+        asked[deg] = max(abs(a - b) for a, b in zip(turning, still))
+    assert asked.pop(0.0) > 50.0 and max(asked.values()) < 3.0
 
 
 def test_the_balance_law_sees_the_stance_foot_shrink_to_the_strip_it_will_roll_onto():
