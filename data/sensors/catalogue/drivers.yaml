@@ -1,0 +1,623 @@
+schema: sensor-candidates/1
+read_date: 2026-12-22
+entries:
+- id: driver.mjbots-moteus-r4-11
+  kind: driver
+  maker: mjbots
+  part: moteus r4.11
+  measures: motor-side absolute angle, velocity, phase current
+  interface:
+  - CAN-FD
+  max_rate_hz: null
+  mass_g: 14.2
+  dims_mm:
+  - 46
+  - 53
+  - null
+  shape: box
+  supply: null
+  figures:
+    motor_encoder_bits:
+      value: null
+      unit: bit
+      conditions: onboard absolute magnetic encoder; part and bits not stated
+      source: https://mjbots.com/products/moteus-r4-11
+      quote: an absolute magnetic encoder
+      read: fetch-summary
+    bus:
+      value: CAN-FD
+      unit: ''
+      conditions: ''
+      source: https://mjbots.com/products/moteus-r4-11
+      quote: 'Communications: 5Mbps CAN-FD'
+      read: fetch-summary
+    bus_bitrate_mbps:
+      value: 5
+      unit: Mbit/s
+      conditions: ''
+      source: https://mjbots.com/products/moteus-r4-11
+      quote: 'Communications: 5Mbps CAN-FD'
+      read: fetch-summary
+    control_rate_hz:
+      value: 30000
+      unit: Hz
+      conditions: upper end of 15 to 30 kHz
+      source: https://mjbots.com/products/moteus-r4-11
+      quote: 'Control rate: 15-30kHz'
+      read: fetch-summary
+    max_voltage_v:
+      value: 44
+      unit: V
+      conditions: ''
+      source: https://mjbots.com/products/moteus-r4-11
+      quote: 'Voltage Input: 10-44V (<=10S)'
+      read: fetch-summary
+    peak_phase_current_a:
+      value: 100
+      unit: A
+      conditions: peak
+      source: https://mjbots.com/products/moteus-r4-11
+      quote: 'Peak Phase Current: 100A'
+      read: fetch-summary
+  price:
+    value: 94.0
+    currency: USD
+    qty: 1
+    seller: mjbots
+    source: https://mjbots.com/products/moteus-r4-11
+    read_date: '2026-12-22'
+    stock: 218 in stock More on the way
+    read: fetch-summary
+  buyable_singly: 'true'
+  notes: Aux protocols not listed on the r4.11 product page (hardware page gives only 3 V 100 mA on aux). Page also shows
+    a 'Sold out' label that conflicts with the stock count. Current-sense resolution, torque accuracy, maximum telemetry query
+    rate and encoder part are not stated on the pages read. mass_g and dims_mm are from the product page cited in price.source
+    (dims quoted there as 46x53mm).
+- id: driver.mjbots-moteus-n1
+  kind: driver
+  maker: mjbots
+  part: moteus n1
+  measures: motor-side absolute angle, velocity, phase current
+  interface:
+  - CAN-FD
+  max_rate_hz: null
+  mass_g: 14.6
+  dims_mm:
+  - 46
+  - 46
+  - 8
+  shape: box
+  supply: null
+  figures:
+    motor_encoder_bits:
+      value: null
+      unit: bit
+      conditions: onboard absolute magnetic encoder; part and bits not stated
+      source: https://mjbots.com/products/moteus-n1
+      quote: an absolute magnetic encoder
+      read: fetch-summary
+    bus:
+      value: CAN-FD
+      unit: ''
+      conditions: ''
+      source: https://mjbots.com/products/moteus-n1
+      quote: 'Communications: 5Mbps CAN-FD'
+      read: fetch-summary
+    bus_bitrate_mbps:
+      value: 5
+      unit: Mbit/s
+      conditions: ''
+      source: https://mjbots.com/products/moteus-n1
+      quote: 'Communications: 5Mbps CAN-FD'
+      read: fetch-summary
+    control_rate_hz:
+      value: 30000
+      unit: Hz
+      conditions: upper end of 15 to 30 kHz
+      source: https://mjbots.com/products/moteus-n1
+      quote: 'Control rate: 15-30kHz'
+      read: fetch-summary
+    max_voltage_v:
+      value: 54
+      unit: V
+      conditions: ''
+      source: https://mjbots.com/products/moteus-n1
+      quote: 'Input voltage: 10-54V (up to 12S)'
+      read: fetch-summary
+    peak_phase_current_a:
+      value: 100
+      unit: A
+      conditions: peak
+      source: https://mjbots.com/products/moteus-n1
+      quote: 'Peak phase current: 100A'
+      read: fetch-summary
+    aux_encoder_ports:
+      value: &id001
+      - SPI
+      - UART
+      - quadrature
+      - Hall
+      - I2C
+      unit: ''
+      conditions: from the product page connector list
+      source: https://mjbots.com/products/moteus-n1
+      quote: SPI, UART, GPIO, ADC, quadrature, Hall, I2C
+      read: fetch-summary
+  price:
+    value: 149.0
+    currency: USD
+    qty: 1
+    seller: mjbots
+    source: https://mjbots.com/products/moteus-n1
+    read_date: '2026-12-22'
+    stock: 117 in stock, More on the way (600 est. 2027-01-04)
+    read: fetch-summary
+  buyable_singly: 'true'
+  notes: Continuous 9 A, 26 A with thermal management. Has an RS422 connector. Spec quotes came through a paraphrasing summary.
+    Page also shows a 'Sold out' label that conflicts with the stock count. Current-sense resolution, torque accuracy, maximum
+    telemetry query rate and encoder part are not stated on the pages read. mass_g and dims_mm are from the product page cited
+    in price.source (dims quoted there as 46x46x8mm).
+- id: driver.mjbots-moteus-c1
+  kind: driver
+  maker: mjbots
+  part: moteus c1
+  measures: motor-side absolute angle, velocity, phase current
+  interface:
+  - CAN-FD
+  max_rate_hz: null
+  mass_g: 8.9
+  dims_mm:
+  - 38
+  - 38
+  - 9
+  shape: box
+  supply: null
+  figures:
+    motor_encoder_bits:
+      value: null
+      unit: bit
+      conditions: onboard absolute magnetic encoder; part and bits not stated
+      source: https://mjbots.com/products/moteus-c1
+      quote: an absolute magnetic encoder
+      read: fetch-summary
+    bus:
+      value: CAN-FD
+      unit: ''
+      conditions: ''
+      source: https://mjbots.com/products/moteus-c1
+      quote: 'Communications: 5Mbps CAN-FD'
+      read: fetch-summary
+    bus_bitrate_mbps:
+      value: 5
+      unit: Mbit/s
+      conditions: ''
+      source: https://mjbots.com/products/moteus-c1
+      quote: 'Communications: 5Mbps CAN-FD'
+      read: fetch-summary
+    control_rate_hz:
+      value: 30000
+      unit: Hz
+      conditions: upper end of 15 to 30 kHz
+      source: https://mjbots.com/products/moteus-c1
+      quote: 'Control rate: 15-30kHz'
+      read: fetch-summary
+    max_voltage_v:
+      value: 51
+      unit: V
+      conditions: ''
+      source: https://mjbots.com/products/moteus-c1
+      quote: 'Voltage Input: 10-51V (<=12S)'
+      read: fetch-summary
+    peak_phase_current_a:
+      value: 20
+      unit: A
+      conditions: peak
+      source: https://mjbots.com/products/moteus-c1
+      quote: 'Peak phase current: 20A'
+      read: fetch-summary
+    aux_encoder_ports:
+      value: *id001
+      unit: ''
+      conditions: from the product page connector list
+      source: https://mjbots.com/products/moteus-c1
+      quote: SPI, UART, GPIO, ADC, Quadrature, Hall, and I2C support
+      read: fetch-summary
+  price:
+    value: 69.0
+    currency: USD
+    qty: 1
+    seller: mjbots
+    source: https://mjbots.com/products/moteus-c1
+    read_date: '2026-12-22'
+    stock: 2498 in stock
+    read: fetch-summary
+  buyable_singly: 'true'
+  notes: Continuous 5 A, 14 A with thermal management. 51 V abs max is only 3 V over a 48 V bus. Page also shows a 'Sold out'
+    label that conflicts with the stock count. Current-sense resolution, torque accuracy, maximum telemetry query rate and
+    encoder part are not stated on the pages read. mass_g and dims_mm are from the product page cited in price.source (dims
+    quoted there as 38x38x9mm).
+- id: driver.mjbots-moteus-x1
+  kind: driver
+  maker: mjbots
+  part: moteus x1
+  measures: motor-side absolute angle, velocity, phase current
+  interface:
+  - CAN-FD
+  max_rate_hz: null
+  mass_g: 23.7
+  dims_mm:
+  - 56
+  - 56
+  - 10
+  shape: box
+  supply: null
+  figures:
+    motor_encoder_bits:
+      value: null
+      unit: bit
+      conditions: onboard absolute magnetic encoder; part and bits not stated
+      source: https://mjbots.com/products/moteus-x1
+      quote: an absolute magnetic encoder
+      read: fetch-summary
+    bus:
+      value: CAN-FD
+      unit: ''
+      conditions: ''
+      source: https://mjbots.com/products/moteus-x1
+      quote: 'Communications: 5Mbps CAN-FD'
+      read: fetch-summary
+    bus_bitrate_mbps:
+      value: 5
+      unit: Mbit/s
+      conditions: ''
+      source: https://mjbots.com/products/moteus-x1
+      quote: 'Communications: 5Mbps CAN-FD'
+      read: fetch-summary
+    control_rate_hz:
+      value: 30000
+      unit: Hz
+      conditions: upper end of 15 to 30 kHz
+      source: https://mjbots.com/products/moteus-x1
+      quote: 'Control rate: 15-30kHz'
+      read: fetch-summary
+    max_voltage_v:
+      value: 54
+      unit: V
+      conditions: ''
+      source: https://mjbots.com/products/moteus-x1
+      quote: 10–54V, up to 12S (summariser wording)
+      read: fetch-summary
+    peak_phase_current_a:
+      value: 120
+      unit: A
+      conditions: peak
+      source: https://mjbots.com/products/moteus-x1
+      quote: Peak phase current is 120A (summariser wording)
+      read: fetch-summary
+    aux_encoder_ports:
+      value: *id001
+      unit: ''
+      conditions: from the product page connector list
+      source: https://mjbots.com/products/moteus-x1
+      quote: SPI, UART, GPIO, ADC, quadrature, Hall, and I2C
+      read: fetch-summary
+  price:
+    value: 175.0
+    currency: USD
+    qty: 1
+    seller: mjbots
+    source: https://mjbots.com/products/moteus-x1
+    read_date: '2026-12-22'
+    stock: 486 in stock
+    read: fetch-summary
+  buyable_singly: 'true'
+  notes: Continuous 25 A, 62 A with thermal management. Has an RS422 connector. Spec quotes came through a paraphrasing summary.
+    Page also shows a 'Sold out' label that conflicts with the stock count. Current-sense resolution, torque accuracy, maximum
+    telemetry query rate and encoder part are not stated on the pages read. mass_g and dims_mm are from the product page cited
+    in price.source (dims quoted there as 56x56x10mm).
+- id: driver.odrive-s1
+  kind: driver
+  maker: ODrive Robotics
+  part: ODrive S1
+  measures: motor-side absolute angle, velocity, phase current
+  interface:
+  - CAN
+  - CAN-FD
+  - USB
+  - UART
+  - STEP/DIR
+  - PWM
+  max_rate_hz: null
+  mass_g: 35
+  dims_mm:
+  - 66
+  - 50
+  - null
+  shape: box
+  supply: 12 to 48 V, 50.5 V max
+  figures:
+    motor_encoder_bits:
+      value: null
+      unit: bit
+      conditions: onboard MA702; bits not stated on the pages read
+      source: https://shop.odriverobotics.com/products/odrive-s1
+      quote: MA702
+      read: fetch-summary
+    aux_encoder_ports:
+      value:
+      - RS485
+      - SPI
+      - Hall/ENC0
+      unit: ''
+      conditions: RS485 and SPI mutually exclusive
+      source: https://docs.odriverobotics.com/v/latest/hardware/s1-datasheet.html
+      quote: The RS485 and SPI feedback interfaces are mutually exclusive on S1.
+      read: fetch-summary
+    bus:
+      value: CAN 2.0B
+      unit: ''
+      conditions: shop page; docs comparison table also ticks CAN-FD
+      source: https://shop.odriverobotics.com/products/odrive-s1
+      quote: CAN 2.0B at 1 Mbps
+      read: fetch-summary
+    bus_bitrate_mbps:
+      value: 8
+      unit: Mbit/s
+      conditions: datasheet max, subject to firmware limits; shop page says CAN 2.0B at 1 Mbps
+      source: https://docs.odriverobotics.com/v/latest/hardware/s1-datasheet.html
+      quote: CAN baudrate... 8 | Mbit/s
+      read: fetch-summary
+    control_rate_hz:
+      value: 8000
+      unit: Hz
+      conditions: 24 kHz PWM
+      source: https://shop.odriverobotics.com/products/odrive-s1
+      quote: 8 kHz control loop (summariser wording)
+      read: fetch-summary
+    max_voltage_v:
+      value: 50.5
+      unit: V
+      conditions: ''
+      source: https://docs.odriverobotics.com/v/latest/hardware/s1-datasheet.html
+      quote: DC Voltage | 12 | 16-48 | 50.5 | V
+      read: fetch-summary
+    peak_phase_current_a:
+      value: 80
+      unit: A
+      conditions: peak 40 to 80 A, limited by bus voltage
+      source: https://docs.odriverobotics.com/v/latest/hardware/s1-datasheet.html
+      quote: Operating Motor Current... 40-80 | A
+      read: fetch-summary
+  price:
+    value: 149.0
+    currency: USD
+    qty: 1
+    seller: ODrive Robotics
+    source: https://shop.odriverobotics.com/products/odrive-s1
+    read_date: '2026-12-22'
+    stock: Sold out (both variants)
+    read: fetch-summary
+  buyable_singly: 'true'
+  notes: 'Mass 35 g without screw terminals, 55 g with. 40 A continuous with heat spreader. Current-sense accuracy, torque
+    accuracy and max telemetry rate not found. mass_g and dims_mm: https://docs.odriverobotics.com/v/latest/hardware/odrive-comparison.html
+    (''35g'', ''66 mm x 50 mm'').'
+- id: driver.odrive-pro
+  kind: driver
+  maker: ODrive Robotics
+  part: ODrive Pro
+  measures: motor-side absolute angle, velocity, phase current
+  interface:
+  - CAN
+  - CAN-FD
+  - UART
+  - STEP/DIR
+  - PWM
+  max_rate_hz: null
+  mass_g: 32
+  dims_mm:
+  - 64
+  - 51
+  - 17.5
+  shape: box
+  supply: 15 to 58 V
+  figures:
+    motor_encoder_bits:
+      value: null
+      unit: bit
+      conditions: onboard MA702; bits not stated on the pages read
+      source: https://shop.odriverobotics.com/products/odrive-pro
+      quote: MA702
+      read: fetch-summary
+    aux_encoder_ports:
+      value:
+      - SSI
+      - BiSS
+      - RS422 SPI (half duplex)
+      unit: ''
+      conditions: ENC0/ENC1 configurable
+      source: https://docs.odriverobotics.com/v/latest/hardware/pro-datasheet.html
+      quote: SSI (RS422 or single ended), BiSS or RS422 SPI (half duplex only).
+      read: fetch-summary
+    bus:
+      value: CAN 2.0B
+      unit: ''
+      conditions: shop page; docs comparison table also ticks CAN-FD
+      source: https://shop.odriverobotics.com/products/odrive-pro
+      quote: CAN 2.0B at 1 Mbps (summariser wording)
+      read: fetch-summary
+    bus_bitrate_mbps:
+      value: 12
+      unit: Mbit/s
+      conditions: datasheet max, firmware limits apply; shop page says 1 Mbps
+      source: https://docs.odriverobotics.com/v/latest/hardware/pro-datasheet.html
+      quote: 12 Mbit/s
+      read: fetch-summary
+    max_voltage_v:
+      value: 58
+      unit: V
+      conditions: ''
+      source: https://shop.odriverobotics.com/products/odrive-pro
+      quote: 12-56V Operation (58V max)
+      read: fetch-summary
+    peak_phase_current_a:
+      value: 100
+      unit: A
+      conditions: peak, 3 s max; comparison table says 120 A
+      source: https://docs.odriverobotics.com/v/latest/hardware/pro-datasheet.html
+      quote: Peak (3 second max).
+      read: fetch-summary
+  price:
+    value: 229.0
+    currency: USD
+    qty: 1
+    seller: ODrive Robotics
+    source: https://shop.odriverobotics.com/products/odrive-pro
+    read_date: '2026-12-22'
+    stock: Sold out
+    read: fetch-summary
+  buyable_singly: 'true'
+  notes: 'Sources disagree: peak current 100 A (datasheet, shop) vs 120 A (comparison table); bare-board mass 32 g (datasheet)
+    vs 34 g (comparison); heat spreader 72 g, full case 140 g. Control rate not stated on the pages read. mass_g and dims_mm:
+    https://docs.odriverobotics.com/v/latest/hardware/pro-datasheet.html (32 g bare board; width 51, length 64, height 17.5
+    mm).'
+- id: driver.cubemars-ak-series
+  kind: driver
+  maker: CubeMars
+  part: AK80-9 V3 / AK10-9 V3 / AK70-10 integrated driver and encoders
+  measures: integrated encoders and current sensing of the actuator
+  interface:
+  - CAN
+  max_rate_hz: null
+  mass_g: null
+  dims_mm: null
+  shape: box
+  supply: null
+  figures:
+    motor_encoder_bits:
+      value: null
+      unit: bit
+      conditions: not read
+      source: null
+      quote: null
+      read: null
+    bus_bitrate_mbps:
+      value: null
+      unit: Mbit/s
+      conditions: not read
+      source: null
+      quote: null
+      read: null
+    feedback_rate_hz:
+      value: null
+      unit: Hz
+      conditions: not read
+      source: null
+      quote: null
+      read: null
+  price:
+    value: null
+    currency: null
+    qty: 1
+    seller: null
+    source: null
+    read_date: '2026-12-22'
+    stock: null
+    read: null
+  buyable_singly: unknown
+  notes: 'Nothing read. Candidate sources: https://www.cubemars.com/goods-982-AK80-9.html , https://www.cubemars.com/images/file/20250522/1747899365958473.pdf
+    , https://www.cubemars.com/images/file/20250207/1738921575887499.pdf , https://store.tmotor.com/product/actuator-motor-ak10-9-v3.html
+    . CubeMars stand-alone driver (item C) not catalogued. The session WebFetch budget ran out (proxy 403) before this could
+    be read.'
+- id: lit.wensing-2017-proprioceptive
+  kind: driver
+  maker: Wensing et al.
+  part: Proprioceptive actuator design in the MIT Cheetah (IEEE T-RO 2017)
+  measures: 'literature: torque/force estimation from motor current, low-ratio proprioceptive planetary'
+  interface: []
+  max_rate_hz: null
+  mass_g: null
+  dims_mm: null
+  shape: box
+  supply: null
+  figures:
+    torque_accuracy_pct:
+      value: null
+      unit: '%'
+      conditions: not read
+      source: http://www.mit.edu/~pwensing/Papers/Wensing_et_al-2017-TRO.pdf
+      quote: null
+      read: null
+  price:
+    value: null
+    currency: null
+    qty: 1
+    seller: null
+    source: null
+    read_date: '2026-12-22'
+    stock: null
+    read: null
+  buyable_singly: unknown
+  notes: Paper located by search but not read, so no number. No ball-screw source was located. The session WebFetch budget
+    ran out (proxy 403) before this could be read.
+- id: lit.qdd-torque-estimation-ieee-9846110
+  kind: driver
+  maker: IEEE (authors not read)
+  part: Torque Estimation Base on Quasi-Direct Drive Actuators
+  measures: 'literature: torque/force estimation from motor current, quasi-direct drive'
+  interface: []
+  max_rate_hz: null
+  mass_g: null
+  dims_mm: null
+  shape: box
+  supply: null
+  figures:
+    torque_accuracy_pct:
+      value: null
+      unit: '%'
+      conditions: not read
+      source: https://ieeexplore.ieee.org/document/9846110/
+      quote: null
+      read: null
+  price:
+    value: null
+    currency: null
+    qty: 1
+    seller: null
+    source: null
+    read_date: '2026-12-22'
+    stock: null
+    read: null
+  buyable_singly: unknown
+  notes: Paper located by search but not read, so no number. No ball-screw source was located. The session WebFetch budget
+    ran out (proxy 403) before this could be read.
+- id: lit.harmonic-torque-estimation
+  kind: driver
+  maker: authors not read
+  part: A novel method to improve the accuracy of torque estimation for robotic joint with harmonic drive transmission
+  measures: 'literature: torque/force estimation from motor current, high-ratio (harmonic)'
+  interface: []
+  max_rate_hz: null
+  mass_g: null
+  dims_mm: null
+  shape: box
+  supply: null
+  figures:
+    torque_accuracy_pct:
+      value: null
+      unit: '%'
+      conditions: not read
+      source: https://www.researchgate.net/publication/332168050_A_novel_method_to_improve_the_accuracy_of_torque_estimation_for_robotic_joint_with_harmonic_drive_transmission
+      quote: null
+      read: null
+  price:
+    value: null
+    currency: null
+    qty: 1
+    seller: null
+    source: null
+    read_date: '2026-12-22'
+    stock: null
+    read: null
+  buyable_singly: unknown
+  notes: Paper located by search but not read, so no number. No ball-screw source was located. The session WebFetch budget
+    ran out (proxy 403) before this could be read.

@@ -40,6 +40,17 @@ def test_the_rigid_arm_locks_the_three_lumbosacral_joints_and_nothing_else():
     assert all(np.isfinite(rigid.derived.locked[j]) for j in pl.LUMBAR)
 
 
+@pytest.mark.parametrize("arms", [{}, {"shoulder_fe_left": 1.5, "elbow_left": 0.1}])
+def test_the_controller_runs_with_the_lower_back_held_rigid(arms):
+    # the carrying code of M6 leaned her back about a joint that is not there: the experiment stopped on its first control step
+    import simrun
+    scn = proto.load_scenario("walk-1p4")
+    su, ctrl = _setup("rigid"), simrun.load_controller({"name": "wbc"}, None)
+    drv = proto.make_driver(ctrl, su, scn["params"])
+    sim = proto.simulate(su, drv, duration_s=0.02, arms=(lambda t: dict(arms)) if arms else None)
+    assert sim.outcome == "completed" and ctrl.controller().lean == 0.0
+
+
 def test_the_free_arm_is_the_gates_and_the_gates_are_never_edited():
     before = json.dumps(GATES, sort_keys=True, default=str)
     assert pl.arm_gates(GATES, "free") == GATES and pl.arm_gates(GATES, "free") is not GATES

@@ -17,8 +17,9 @@ from scipy.optimize import linprog
 from scipy.stats import qmc
 
 from . import bodies as bd
+from .space import _trilinear
 
-VERSION = "1"                 # part of every run's key: raised by hand when the search or a rule changes what a run would find
+VERSION = "3"                 # part of every run's key: raised by hand when the search or a rule changes what a run would find
 COARSE_MM, FINE_MM = 12.0, 4.0    # sample spacing of the starts and of the refinement
 FAR = 1e3
 SEE_MM = 30.0                 # margins above this are only bounded from below: a slack is never that large in a segment this full
@@ -53,14 +54,20 @@ class Choice:
     region: str
     names: dict | None = None         # tenant -> the proposed shape's name, for the parts known only by volume
     solo_mm: float | None = None      # its slack with nothing but the static obstacles in the segment
+    air: list | None = None           # the tool room in front of its mount, as `shapes`; [] where this choice needs none and another of the body's does
+    grip: list | None = None          # the part of it that must be near a holder, as `shapes`; [] is its centre
+    reach_mm: float | None = None     # how near; None where nothing need hold it
 
 
 class Problem:
     """The bodies of one content in one segment. `movers` are Body masters with their choices; an entry of `mirrored` adds the image."""
 
-    def __init__(self, space, movers: list, choices: list, statics: list):
+    def __init__(self, space, movers: list, choices: list, statics: list, core: bool = True):
+        self.core = core          # a part's own middle counts among its samples; False is memo 136's measure, the parts' outsides alone
         self.space, self.statics = space, statics
         self.movers, self.choices = movers, choices
+        self.airs = [bd.Body(b.name + " (tool room)", b.tenant, [], 0.0, side=b.side, ignores=b.ignores, air=True) if any(c.air is not None for c in ch) else None
+                     for b, ch in zip(movers, choices)]
         self._local, self._reach, self._ask = {}, {}, None
         self._spine = {}
 
@@ -70,18 +77,37 @@ class Problem:
         """[(body, R, t, master index or -1, mirrored?)] of a state X, a list of (R, t, choice index) per mover."""
         out = []
         for i, (R, t, c) in enumerate(X):
-            out.append((self.movers[i], R, t, i, False))
-            if self.movers[i].side:
-                out.append((self.movers[i], bd.MIRROR[:, None] * R * bd.MIRROR, bd.MIRROR * t, i, True))
+            sides = [(R, t, False)] + ([(bd.MIRROR[:, None] * R * bd.MIRROR, bd.MIRROR * t, True)] if self.movers[i].side else [])
+            out += [(self.movers[i], r, p, i, mir) for r, p, mir in sides]
+            if self.airs[i] is not None:
+                out += [(self.airs[i], r, p, i, mir) for r, p, mir in sides]
         return out + [(b, b.R, b.t, -1, False) for b in self.statics]
 
-    def shapes(self, X, k, i):
-        return self.choices[i][X[i][2]].shapes if i >= 0 else self.statics[k].shapes
+    def shapes(self, X, entry) -> list:
+        """The shapes of one entry of bodies(X)."""
+        b, _, _, i, _ = entry
+        if i < 0:
+            return b.shapes
+        ch = self.choices[i][X[i][2]]
+        return (ch.air or []) if b.air else ch.shapes
+
+    def held(self, X, step) -> list:
+        """[(mover, mirrored?, world points of its grip)] of every body something must hold."""
+        out = []
+        for i, (R, t, c) in enumerate(X):
+            ch = self.choices[i][c]
+            if ch.reach_mm is None:
+                continue
+            Q = self.local(ch.grip, step) if ch.grip else np.zeros((1, 3))
+            out.append((i, False, Q @ R.T + t))
+            if self.movers[i].side:
+                out.append((i, True, (Q @ R.T + t) * bd.MIRROR))
+        return out
 
     def local(self, shapes, step):
-        key = (id(shapes), step)
+        key = (id(shapes), step, self.core)
         if key not in self._local:
-            self._local[key] = (shapes, np.vstack([bd.samples(s, step) + o for s, o in shapes]))      # held, so its id is not reused
+            self._local[key] = (shapes, np.vstack([np.zeros((0, 3))] + [f(s, step) + o for s, o in shapes for f in ((bd.samples, bd.core) if self.core else (bd.samples,))]))      # held, so its id is not reused
         return self._local[key][1]
 
     # ---- margins
@@ -95,10 +121,12 @@ class Problem:
             for a in range(n):
                 for b in range(a + 1, n):
                     ba, bb = B[a][0], B[b][0]
-                    c[a, b] = c[b, a] = max(ba.clearance, bb.clearance)
+                    air = ba.air or bb.air
+                    c[a, b] = c[b, a] = 0.0 if air else max(ba.clearance, bb.clearance)
                     still = B[a][3] < 0 and B[b][3] < 0 or bb.tenant in ba.ignores or ba.tenant in bb.ignores
                     image = B[a][4] and bb.side and B[a][3] != B[b][3]              # the image of a pair already taken
-                    ok[a, b] = ok[b, a] = not (still or image)
+                    own = air and (ba.air and bb.air or ba.room or bb.room or B[a][3] == B[b][3] and B[a][4] == B[b][4])      # air over air, or over its own part
+                    ok[a, b] = ok[b, a] = not (still or image or own)
             self._ask = ok, c
         return self._ask
 
@@ -107,7 +135,7 @@ class Problem:
         least. A margin above `limit` may be reported as a floor of itself."""
         B = self.bodies(X)
         ok, ask = self._pairs(X)
-        shapes = [self.choices[i][X[i][2]].shapes if i >= 0 else b.shapes for b, _, _, i, _ in B]
+        shapes = [self.shapes(X, e) for e in B]
         reach = [self.reach(sh) for sh in shapes]
         master = np.array([e[3] for e in B])
         T = np.array([e[2] for e in B])
@@ -118,7 +146,7 @@ class Problem:
         P = np.vstack(pts)
         own = np.repeat(np.arange(n_b + 1), [len(p) for p in pts])
         ok = np.vstack([ok, master >= 0])
-        ask = np.vstack([ask, [self.spine_ask] * n_b])
+        ask = np.vstack([ask, [0.0 if e[0].air else self.spine_ask for e in B]])
         master, flip, T = np.r_[master, -1], np.r_[flip, False], np.vstack([T, np.zeros(3)])
         low = [np.inf, np.inf]
         worst = np.full(n_b + 1, np.inf)
@@ -148,13 +176,23 @@ class Problem:
 
         groups = {}
         for k, (b, _, _, i, _) in enumerate(B):
-            if i >= 0:                                              # an image reads its own side's room: the body is not quite symmetric
+            if i >= 0 and not b.air:                                # an image reads its own side's room: the body is not quite symmetric
                 groups.setdefault((self.choices[i][X[i][2]].region, b.clearance), []).append(k)
         for (region, c), ks in groups.items():
             j = np.flatnonzero(np.isin(own, ks))
             (ms, gs), (mh, gh) = self.space.margin(region, c, P[j])
             take(ms, gs, P[j], own[j], -1, 0)
             take(mh, gh, P[j], own[j], -1, 1)
+        for k, (b, _, _, i, _) in enumerate(B):
+            if b.air and shapes[k] and (F := self.space.air(self.choices[i][X[i][2]].region)) is not None:
+                j = np.flatnonzero(own == k)
+                take(*_trilinear(F, self.space.o, self.space.h, P[j]), P[j], own[j], -1, 0)
+        entry = {(e[3], e[4]): k for k, e in reversed(list(enumerate(B))) if e[3] >= 0 and not e[0].air}
+        for i, mir, Q in self.held(X, step):                        # what must be held: its nearest grip point is within reach of a holder
+            ch = self.choices[i][X[i][2]]
+            d, g = self.space.hold_at(ch.region, Q)
+            j = int(d.argmin())
+            take(ch.reach_mm - d[j:j + 1], -g[j:j + 1], Q[j:j + 1], np.array([entry[i, mir]]), -1, 1)
         for q in range(len(B)):                                     # every other body's samples against the solid q
             if not ok[:, q].any():
                 continue
@@ -205,7 +243,7 @@ class Problem:
     def reach(self, shapes) -> float:
         k = id(shapes)
         if k not in self._reach:
-            self._reach[k] = (shapes, max(float(np.linalg.norm(o)) + bd.reach_mm(s) for s, o in shapes))
+            self._reach[k] = (shapes, max((float(np.linalg.norm(o)) + bd.reach_mm(s) for s, o in shapes), default=0.0))
         return self._reach[k][1]
 
     @staticmethod
@@ -262,6 +300,9 @@ class Problem:
                 ok &= ((sp.P - b.point) ** 2).sum(1) <= b.within ** 2
             if b.z_range is not None:
                 ok &= (sp.P[:, 2] >= b.z_range[0]) & (sp.P[:, 2] <= b.z_range[1])
+            if ch.reach_mm is not None and ch.grip is not None and not ch.grip:         # held at its centre: only there
+                near = sp.hold(ch.region).ravel()[sp.idx] <= ch.reach_mm
+                ok = ok & near if (ok & near).any() else near
             top = min(max(bd.ball_mm(s) for s, _ in ch.shapes) * 0.5, float(F[ok].max()) * 0.8 if ok.any() else 0.0)
             C = sp.P[ok & (F >= top)]
             self._room[key] = C if len(C) else (sp.P[ok] if ok.any() else np.asarray(b.point if b.point is not None else np.zeros(3), float)[None])
@@ -315,14 +356,26 @@ class Problem:
             (ms, _), (mh, _) = self.space.margin(str(r), me.clearance, P[k])
             m[k] = np.minimum(ms, np.where(mh < 0, mh, FAR))
         for b, R, t, sh in others:
-            if b.tenant in me.ignores or me.tenant in b.ignores:
+            if b.tenant in me.ignores or me.tenant in b.ignores or b.air and me.room:
                 continue
             d, _ = _union(sh, (P - t) @ R)
-            np.minimum(m, d - max(b.clearance, me.clearance), out=m)
+            np.minimum(m, d - (0.0 if b.air else max(b.clearance, me.clearance)), out=m)
         if me.side:                                                 # its own image: the plane between them
             np.minimum(m, P[:, 1] * me.side - me.clearance / 2, out=m)
         best = np.full(tries, np.inf)
         np.minimum.at(best, own, m)
+        for k, (R, t, c) in enumerate(poses):
+            ch = self.choices[i][c]
+            if ch.reach_mm is not None:
+                Q = self.local(ch.grip, COARSE_MM) if ch.grip else np.zeros((1, 3))
+                best[k] = min(best[k], ch.reach_mm - float(self.space.hold_at(ch.region, Q @ R.T + t)[0].min()))
+            if ch.air:
+                Q = self.local(ch.air, COARSE_MM) @ R.T + t
+                if (F := self.space.air(ch.region)) is not None:
+                    best[k] = min(best[k], float(_trilinear(F, self.space.o, self.space.h, Q)[0].min()))
+                for b, Rb, tb, sh in others:
+                    if not (b.air or b.room or b.tenant in me.ignores or me.tenant in b.ignores):
+                        best[k] = min(best[k], float(_union(sh, (Q - tb) @ Rb)[0].min()))
         return poses[int(best.argmax())]
 
     def _placed(self, X, skip):
@@ -331,10 +384,12 @@ class Problem:
             if x is None or j == skip:
                 continue
             (R, t, c), b = x, self.movers[j]
-            sh = self.choices[j][c].shapes
-            out.append(((b, R, t, j, False), sh))
-            if b.side:
-                out.append(((b, bd.MIRROR[:, None] * R * bd.MIRROR, bd.MIRROR * t, j, True), sh))
+            for e, sh in ((b, self.choices[j][c].shapes), (self.airs[j], self.choices[j][c].air)):
+                if not sh:
+                    continue
+                out.append(((e, R, t, j, False), sh))
+                if b.side:
+                    out.append(((e, bd.MIRROR[:, None] * R * bd.MIRROR, bd.MIRROR * t, j, True), sh))
         return out + [((b, b.R, b.t, -1, False), b.shapes) for b in self.statics]
 
     @staticmethod
@@ -471,11 +526,16 @@ def _cross(a, b):
 
 def _union(shapes, Q):
     best = grad = None
+    if not shapes:
+        return np.full(len(Q), FAR), np.zeros((len(Q), 3))
     for s, o in shapes:
-        d, g = bd.sdf(s, Q - o)
         if best is None:
-            best, grad = d, g
-        else:
-            k = d < best
-            best, grad = np.where(k, d, best), np.where(k[:, None], g, grad)
+            best, grad = bd.sdf(s, Q - o)
+            continue
+        q = Q - o
+        near = np.flatnonzero(np.einsum("ij,ij->i", q, q) < np.maximum(best + bd.reach_mm(s), 0.0) ** 2)      # elsewhere it is further than the best so far
+        if len(near):
+            d, g = bd.sdf(s, q[near])
+            k = d < best[near]
+            best[near[k]], grad[near[k]] = d[k], g[k]
     return best, grad

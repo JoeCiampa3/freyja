@@ -20,8 +20,9 @@ import protometrics as pm  # noqa: E402
 import protoplants as pp  # noqa: E402
 
 GATES_FILE = REPO / "sim" / "scenarios" / "proto" / "gates.yaml"
-GATES_SHA256 = "489cd157612a604930af2ffb70590c5a3d9721848e54a3f3cad475699e270544"   # brief section 4.1: only Joe changes the file
-# (10f795fef094... as dispatched; 489cd157612a... after Joe asked for stand.quiet.knee_flexion_max_deg, 2026-12-17)
+GATES_SHA256 = "ae0687efb0722c944669a976da9daa76f7990b7034dc0396771973a8d4b0c712"   # brief section 4.1: only Joe changes the file
+# (10f795fef094... as dispatched; 489cd157612a... after Joe asked for stand.quiet.knee_flexion_max_deg, 2026-12-17;
+# ae0687efb072... after Joe's yes to walking_rules.contact_gap, 2026-12-24)
 GATES = yaml.safe_load(GATES_FILE.read_text(encoding="utf-8"))
 
 
@@ -89,7 +90,8 @@ def test_run_all_reports_every_plant_and_one_miss_spoils_it(monkeypatch):
 
 METRIC_FUNCTIONS = ["fall", "torque_sanity", "passive_untouched", "locked_joints", "joint_range", "leg_self_contact", "cop_margin", "no_step",
                     "foot_slip", "foot_yaw_slip", "loaded_foot_roll", "scuff", "flight", "quiet_excursion", "push_recovery", "at_rest",
-                    "step_count", "mean_speed", "lateral_deviation", "final_heading", "cadence", "trunk_pitch_swing", "knee_bend"]
+                    "step_count", "mean_speed", "lateral_deviation", "final_heading", "cadence", "trunk_pitch_swing", "knee_bend",
+                    "circle_radius", "heading_change", "leg_length", "turn_time", "turn_drift", "final_position", "arm_pose"]
 
 
 @pytest.mark.parametrize("name", METRIC_FUNCTIONS)
@@ -317,6 +319,18 @@ def test_joint_loads_are_peak_rms_speed_and_positive_power():
     loads = pm.joint_loads(tr)["knee_right"]
     assert loads["torque_peak_nm"] == 4.0 and loads["speed_peak_rad_s"] == 5.0 and loads["power_positive_peak_w"] == 6.0
     assert loads["torque_rms_nm"] == pytest.approx(math.sqrt(25 / 5))
+    assert loads["torque_held_20ms_nm"] == 0.0
+
+
+def test_the_held_torque_leaves_a_jolt_out_and_keeps_a_plateau():
+    tau = np.zeros((400, 2))
+    tau[50:60, 0], tau[200:300, 0], tau[250, 0] = 90.0, -20.0, -35.0        # a jolt; a plateau with a jolt in it
+    tau[10:87, 1] = 7.0                                                     # 77 steps: too short for 80
+    assert list(pm._held_torque(tau, 80)) == [20.0, 0.0]
+    assert list(pm._held_torque(tau, 77)) == [20.0, 7.0] and list(pm._held_torque(tau, 1)) == [90.0, 7.0]
+    brute = np.array([[np.abs(tau[i:i + 37, j]).min() for i in range(364)] for j in range(2)]).max(axis=1)
+    assert np.array_equal(pm._held_torque(tau, 37), brute)
+    assert list(pm._held_torque(tau, 9999)) == [0.0, 0.0]
 
 
 def test_apply_rules_refuses_a_rule_it_does_not_know():
@@ -350,7 +364,10 @@ def test_a_foot_is_off_the_floor_only_after_2_ms_or_a_tenth_of_a_millimetre():
     """Memo 129j (Joe's decision of 2026-12-23: "ignore gaps under 2 ms", one step of the 500 Hz controller). Walking at 1.4 m/s
     the simulator lost the pressed toe's contact for exactly one of its own steps (0.25 ms; 0.125 at half the step) in every stride,
     the toe's lowest edge at most 0.025 mm up. The height limit is what a foot leaving at 0.05 m/s has reached in those 2 ms."""
-    assert pm.CONTACT_BLINK_S == 0.002 and pm.CONTACT_BLINK_LIFT_M == 0.0001
+    gap = GATES["walking_rules"]["contact_gap"]       # the gates file says what is tested (audit 6), and the code reads it there
+    assert gap == {"ignored_under_ms": 2, "unless_risen_mm": 0.1}
+    assert pm.CONTACT_BLINK_S == gap["ignored_under_ms"] / 1000.0 == 0.002
+    assert pm.CONTACT_BLINK_LIFT_M == gap["unless_risen_mm"] / 1000.0 == 0.0001
     tr = _fine_walk()
     f = tr["feet"]["left"]
     eps = [e for e in pm.contact_episodes(f["fz"], pm.contact_n(tr)) if not (e[2] or e[3])]

@@ -81,6 +81,18 @@ class Robot:
         self.h -= d.qfrc_passive
         mj.mj_fullM(m, d, self.M)
 
+    def set_hand_load(self, side, kg, was=0.0):
+        """M6: a point mass of kg at the centre of mass of a hand, in place of one of `was` kg, in this model only. The subtree masses
+        up to the root go with it (mj_comPos reads them)."""
+        m, b, d = self.m, self.body[f"hand_{side}"], float(kg) - float(was)
+        m.body_mass[b] += d
+        while True:
+            m.body_subtreemass[b] += d
+            if b == 0:
+                break
+            b = int(m.body_parentid[b])
+        self.mass += d
+
     @property
     def qpos(self):
         return self.d.qpos

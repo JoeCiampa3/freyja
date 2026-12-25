@@ -246,10 +246,10 @@ def test_a_rerun_of_a_gate_that_has_passed_is_logged_but_not_counted():
 
 
 def test_joint_loads_combine_peaks_and_rms_over_every_step_of_every_run():
-    a = {"knee_right": {"torque_peak_nm": 4.0, "torque_rms_nm": 2.0, "speed_peak_rad_s": 1.0, "power_positive_peak_w": 3.0}}
-    b = {"knee_right": {"torque_peak_nm": 6.0, "torque_rms_nm": 1.0, "speed_peak_rad_s": 0.5, "power_positive_peak_w": 1.0}}
+    a = {"knee_right": {"torque_peak_nm": 4.0, "torque_rms_nm": 2.0, "torque_held_20ms_nm": 1.0, "speed_peak_rad_s": 1.0, "power_positive_peak_w": 3.0}}
+    b = {"knee_right": {"torque_peak_nm": 6.0, "torque_rms_nm": 1.0, "torque_held_20ms_nm": 1.5, "speed_peak_rad_s": 0.5, "power_positive_peak_w": 1.0}}
     c = pr.combine_loads([(a, 100), (b, 300)])["knee_right"]
-    assert c["torque_peak_nm"] == 6.0 and c["speed_peak_rad_s"] == 1.0 and c["power_positive_peak_w"] == 3.0
+    assert c["torque_peak_nm"] == 6.0 and c["torque_held_20ms_nm"] == 1.5 and c["speed_peak_rad_s"] == 1.0 and c["power_positive_peak_w"] == 3.0
     assert c["torque_rms_nm"] == pytest.approx(((4.0 * 100 + 1.0 * 300) / 400) ** 0.5)
 
 

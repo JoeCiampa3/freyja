@@ -1,0 +1,13 @@
+# Memo 148 (body plans brief 3): foot with what holds its parts. Sizes from memo 143, estimates unless marked known.
+schema: fitout/1
+id: fo.foot.ribs-a
+segment: seg.foot
+status: proposed
+summary: "Two ribs from the heel pin to the toe hinge on a 3 mm sole plate."
+source: "memo 148; memo 143"
+answers: null
+supports:
+  jnt.ankle: [sp.ankle.ro60-mounted-3, sp.ankle.ro60-mounted-4]
+tenants:
+  - {id: sensors, name: "Sensors (per side): 2 x Magnet-and-chip encoder on the joint (MagnTek MT6835); 4 x Button load cell (TE FX29, 100 lbf); 2 x Load-cell converter board (TI ADS131M04), to be made; the plates the cells sit between", volume_l: 0.015035, mass_kg: 0.078, confidence: estimate, source: "data/sensors/sensor-list.md (memo 139, set R)"}
+  - {id: foot-frame, name: "Foot frame and heel pin", volume_l: 0.173, mass_kg: 0.3, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe)"}

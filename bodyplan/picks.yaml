@@ -1,0 +1,46 @@
+# Working picks (memo 158): the choices we work with for now, so that a search can look only at the body plans that carry them. A pick is
+# not a decision: it changes no fit-out, split, allowance or run, and it retires nothing. To undo one, set its `status` to `open` and run
+# `python tools/fy bodyplan picks`; every plan is still there. Code adds a pick only when Joe has agreed to it, and names where.
+#
+# `rule` says which plans match, by what a segment holds and not by the names of today's splits, so a split written later is sorted by itself:
+#   segment   the segment asked about
+#   tenants   tenant ids, `*` allowed
+#   present   true: the plan has at least one of them there; false: it has none of them there
+#
+# `assumptions` are numbers the next study may use in place of the recorded ones. No plan carries one, so they sort nothing, and no load, record or
+# run changes for them: a study that uses one says so. Undo one the same way.
+schema: picks/1
+picks:
+  - id: pick.side-bend-out-of-pelvis
+    status: picked
+    title: The spine's side-bend drive stays out of the pelvis
+    rule: {segment: seg.pelvis, tenants: ["spine-side-*"], present: false}
+    why: "The pelvis has no room for both of the spine's bend drives beside the hips. Memo 151 found both screw drives together 13 to 15 mm short, the side-bend one alone 5.3 mm short, and today's cable drives about 19 mm short each. The pick is part of a wider plan: get the shoulder motors out of the ribcage, at least pitch and ideally roll too, and give side bend the room they leave. Nobody has a layout for that yet, so today the pick makes the chest worse on paper."
+    agreed: "Joe, 2026-12-24, on memo 151 decision 1: \"yeah, I think this is the right way\". Kept on the same day after memo 158 showed what it costs the chest."
+    source: "memo 151 (branch claude/project-thread-6o2ic2, not merged)"
+    reopen:
+      - "No way is found to get the shoulder motors out of the ribcage, so the chest never gets the room."
+      - "The top of the spine turns out to have no room for it either. Today it does not: the chest is short with it there, and whether that changes depends on where the shoulder motors go (memo 156)."
+      - "The pivot test measures less friction than we assume, so a smaller side-bend motor would do."
+      - "The room kept free at each hip joint shrinks a lot. It is a 53.3 mm ball now, and memo 153 asks for 55 to 60 mm."
+      - "A drive screw with a 2 mm lead and a published load rating is found. With one, memo 151 has the side-bend drive only 2.8 mm short alone."
+assumptions:
+  - id: assume.bow-1p5-s
+    status: picked
+    title: A full bow with empty hands takes longer
+    now: 1.5 s
+    was: 1 s
+    why: "It lets one small motor (RO60 lite) drive the spine's forward-bend screw where two were needed. That drive alone goes from 3.8 mm short in the pelvis to 2.0 mm to spare."
+    costs: "A slower bow. Reaching down with 1 kg is already 2 s and does not change."
+    agreed: "Joe, 2026-12-24, on memo 157 decision 1: \"I agree with all 3 recs. I dont think the slower spine will be painful\""
+    source: "memo 157 (light study, not refereed, not in the repo). The recorded bow is adr-0049's: 1 s empty, 2 s with the payload"
+    reopen:
+      - "Joe sees the bow played at 1.5 s and it looks too slow."
+      - "The whole-body controller needs a faster bend, for example to catch its balance."
+      - "The pivot test measures less friction than we assume, so one small motor would do the bow in 1 s."
+      - "The next pelvis study drops the screw drive, or finds room for two motors. Then the slower bow buys nothing."
+studying:
+  - title: Shoulder pitch motor at the shoulder
+    standing: "A direction, not a pick. Joe wants it kept alive, and ideally the roll motor out of the ribs as well; it is about 2 mm short and leaves little of the fall travel (memo 152). With the ribs allowed to move in, memo 156 has two small motors behind the shoulder that keep the 60 mm fall travel but need a 35 mm dent in the ribs, or one with a 6 mm dent and a slower arm. Joe has not decided."
+  - title: Hip forward-back motor in the thigh
+    standing: "Not a pick. Joe doubts it leaves room for the other hip motors and the knee. Memo 151 placed only that motor, with about 10 mm to spare; memo 148 has two hip motors and the knee in the thigh 20.5 mm short."

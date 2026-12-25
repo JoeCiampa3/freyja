@@ -69,6 +69,16 @@ params:
   thorax_kd: 28.0
   posture_kp: 60.0
   posture_kd: 15.0
+  w_arms: 0.5                        # M6: weight of a commanded arm pose while she walks (wbc.act)
+  arm_lean_share: 1.0                # M6: she leans back by this share of what keeps her weight over her hips with the arms out (wbc._lean_back)
+  arm_lean_max_deg: 12.0
+  arm_lean_rate_deg_per_s: 15.0
+  hand_load_rate_per_s: 3.0          # M6: how fast she takes on the weight she feels in a hand whose arm is commanded (wbc._feel_hands)
+  hand_load_floor_nm: 1.0            # below about this much torque per kg (a hanging arm) she hardly trusts the feeling
+  hand_load_max_kg: 3.0
+  arm_line_deg: 3.0                  # M6: with an arm straight out to the side the shoulder's first and third axes lie on one line
+                                     # and turning about it moves almost no mass (0.0003 kg m2 at 87 deg, 0 at 90, 0.005 hanging):
+                                     # she stops this far short of it
   w_com_xy: 10.0
   w_knee: 1.0
   w_pelvis: 1.0
@@ -154,6 +164,8 @@ params:
   step_reach_forward_m: 0.45         # landing spot limits in the stance foot's frame (sole centre to sole centre)
   step_reach_back_m: 0.35
   step_width_min_m: 0.15             # sideways, to the swing foot's own side: soles 0.10 m wide never overlap or cross
+  step_width_min_ahead_m: 0.11       # ... falling evenly to this (walk_width_min_m) for a capture step that lands ahead of the stance foot ...
+  step_width_ahead_at_m: 0.255       # ... by this much: soles that still overlap lengthwise (0.19 m long) keep 20 mm between them (memo 129m)
   step_width_max_m: 0.55             # straight out: at 0.40 the foot lands level with the capture point and a side step buys nothing (memo 129f)
   step_reach_m: 0.45                 # and at most this from the stance sole's centre (the legs' reach), shortened along the foot first
   step_reach_side_m: 0.20            # ... but always this much along the foot: what step_reach_m leaves at 0.40 m of width
@@ -222,6 +234,7 @@ params:
   walk_tip_share_fast: 0.35          # walk_tip_share from walk_roll_full_mps on
   walk_tip_holds_roll: true          # the ankle, not the toe tip, holds a leaving foot's roll and turn
   walk_swing_clear_m: 0.045          # the swing foot's lowest point passes this high over the floor half way
+  walk_swing_level_deg: 2.0          # its height is rounded over this much pitch to each side of level, where its lowest point changes from toe tip to heel: the corner asked for 70 m/s2 upward in one control step, which jolted arms and trunk
   walk_knee_extend_share: 0.9        # the landed knee straightens over this share of a step instead of at once
   walk_knee_horizon_s: 0.04          # joint_limit_horizon_s of the landing knee
   # the most torque each leg joint may give while she walks, N m: the largest that her body needs to replay people's walking at 0.5 and
@@ -239,6 +252,12 @@ params:
   walk_tip_hold_depth_m: 0.0005      # ... this deep in the floor until it lets go
   walk_tip_low_bend_deg: [8, 12]     # a toe bent less than the first at its lift is unbent within walk_tip_low_bend_s, and from the
   walk_tip_low_bend_s: 0.035         # second on over the plan's tip roll: 0.035 s in every step made the steady steps' toe touch again
+  walk_turn_clear_m: 0.13
+  walk_spot_width_m: 0.20            # M5: how far apart her feet land while she turns on the spot
+  walk_turn_spin_share: 1.0          # on a curve the landing also counts, sideways, what her body's roll borrows from the capture point (all of it): without it each foot landed 2 to 4 cm too far in, at the narrowest allowed, and she fell while slowing down
+  walk_turn_side_inset_m: 0.027      # on a curve contact_single_side_inset_m is this: her centre of pressure may go 23 mm to each side of the foot's middle line, not 15
+  walk_stop_turn_deg: 20.0           # out of a curve the last steps already face the heading she stops with, up to this far from the path's ...
+  walk_stop_turn_mps: 0.2            # ... more and more as the speed ahead falls from this to nothing: a foot 11 deg behind sprang inward as it left the floor and touched the other
   w_posture_fast: 0.15               # w_posture from walk_roll_full_mps on: at 0.05 the arms took over what the limited hip could no
                                      # longer give and swung harder with every step; at 0.5 m/s 0.15 lands the knee at 17 deg
   # what the whole controller uses while she walks, and only then (wbc.Controller.act); standing and the catch steps keep the values above
