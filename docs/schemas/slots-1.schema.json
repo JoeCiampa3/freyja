@@ -1,0 +1,97 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "slots-1",
+ "title": "slots/1: the motors and rooms the slot map asks about (bodyplan/slots.yaml, memo 158)",
+ "type": "object",
+ "required": [
+  "schema",
+  "rooms",
+  "joined",
+  "motors"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "schema": {
+   "const": "slots/1"
+  },
+  "rooms": {
+   "type": "object",
+   "propertyNames": {
+    "pattern": "^seg\\.[a-z_]+$"
+   },
+   "additionalProperties": {
+    "type": "array",
+    "minItems": 1,
+    "items": {
+     "type": "string",
+     "minLength": 1
+    }
+   },
+   "description": "segment -> the regions of bodyplan/placement.yaml, or any, inside-cage, outside-cage"
+  },
+  "joined": {
+   "type": "object",
+   "description": "the two segments the region `with the belly` reads as one room",
+   "required": [
+    "segment",
+    "region",
+    "above",
+    "above_region"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "segment": {
+     "type": "string",
+     "pattern": "^seg\\.[a-z_]+$"
+    },
+    "region": {
+     "type": "string"
+    },
+    "above": {
+     "type": "string",
+     "pattern": "^seg\\.[a-z_]+$"
+    },
+    "above_region": {
+     "type": "string"
+    }
+   }
+  },
+  "motors": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": [
+     "name",
+     "diameter",
+     "length",
+     "use",
+     "source"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "name": {
+      "type": "string",
+      "minLength": 1
+     },
+     "diameter": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "length": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "use": {
+      "type": "string",
+      "minLength": 1
+     },
+     "source": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   }
+  }
+ }
+}

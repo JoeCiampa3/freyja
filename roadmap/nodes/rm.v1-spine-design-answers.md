@@ -9,5 +9,6 @@ estimate_days: 0.5
 tags: ["region:spine", "phase:spec"]
 done_when:
   type: manual
+signed_off: true
 ---
 Roadmap pass 2 (memo 125, approved by Joe 2026-12-15). Manual: Joe signs off when his answers are recorded in the living spine doc and the spec is frozen.

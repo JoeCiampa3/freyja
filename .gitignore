@@ -72,3 +72,5 @@ notebook/musings
 cad/workbench/mesh/ribcage/
 # analysis/torso_skeleton_fit.py (memo 112): the lumbar spine, discs, pelvis and femurs fitted the same way (same licence, ~5 MB; regenerate with --source, or take them from the project files)
 cad/workbench/mesh/skeleton/
+# tools/cad/spine_bench.py (spine pivot CAD brief 1, T2): L4 and L5 of that fit moved into the L4/5 bench frame for the Freyja L45 Bench document (same licence; `fy cad bench --dry-run` rewrites them)
+cad/spine_bench/mesh/
