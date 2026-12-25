@@ -18,7 +18,7 @@ HASH_CHARS = 16           # hex digits of sha256 kept per input
 BALANCE_METRICS = {"fall", "cop_margin", "sole_lift", "sole_move", "recover_position", "recover_speed"}   # M0 (c): pd_hold must fail on one
 REPORT_ONLY = {"arm_body_contact", "must_step"}
 LOWER_BOUND = {"cop_margin", "scuff"}      # value must be at least the limit
-BAND = {"mean_speed", "cadence"}          # value inside [low, high]
+BAND = {"mean_speed", "cadence", "circle_radius", "heading_change", "leg_length"}          # value inside [low, high]
 NONE_PASSES = {"scuff", "arm_body_contact", "must_step"}   # a missing value passes: no complete contact episode, nothing to report
 
 
@@ -173,14 +173,16 @@ def combine_loads(parts: list) -> dict:
     out = {}
     for loads, n in parts:
         for j, v in loads.items():
-            o = out.setdefault(j, {"torque_peak_nm": 0.0, "_sq": 0.0, "_n": 0, "speed_peak_rad_s": 0.0, "power_positive_peak_w": 0.0})
+            o = out.setdefault(j, {"torque_peak_nm": 0.0, "_sq": 0.0, "_n": 0, "torque_held_20ms_nm": 0.0, "speed_peak_rad_s": 0.0,
+                                   "power_positive_peak_w": 0.0})
+            o["torque_held_20ms_nm"] = max(o["torque_held_20ms_nm"], v["torque_held_20ms_nm"])
             o["torque_peak_nm"] = max(o["torque_peak_nm"], v["torque_peak_nm"])
             o["speed_peak_rad_s"] = max(o["speed_peak_rad_s"], v["speed_peak_rad_s"])
             o["power_positive_peak_w"] = max(o["power_positive_peak_w"], v["power_positive_peak_w"])
             o["_sq"] += v["torque_rms_nm"] ** 2 * n
             o["_n"] += n
     return {j: {"torque_peak_nm": o["torque_peak_nm"], "torque_rms_nm": math.sqrt(o["_sq"] / o["_n"]) if o["_n"] else 0.0,
-                "speed_peak_rad_s": o["speed_peak_rad_s"], "power_positive_peak_w": o["power_positive_peak_w"]} for j, o in out.items()}
+                "torque_held_20ms_nm": o["torque_held_20ms_nm"], "speed_peak_rad_s": o["speed_peak_rad_s"], "power_positive_peak_w": o["power_positive_peak_w"]} for j, o in out.items()}
 
 
 def next_attempts(existing: dict | None, max_attempts: int, commit: str, held_out_seed: str) -> dict:

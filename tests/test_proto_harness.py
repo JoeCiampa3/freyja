@@ -21,6 +21,7 @@ sys.path.insert(0, str(REPO / "sim" / "scripts"))
 
 import protometrics as pm  # noqa: E402
 import protoplants as pp  # noqa: E402
+import protoresult  # noqa: E402
 import proto  # noqa: E402
 import simrun  # noqa: E402
 import viewscenario  # noqa: E402
@@ -430,7 +431,8 @@ def test_obs_has_exactly_the_allowed_keys_and_holds_copies_and_act_runs_at_the_d
     assert spy.params["actuated"] == su.actuated
     assert len(spy.calls) == math.ceil(n / 4) and [c["t"] for c in spy.calls] == pytest.approx([4 * i * DT for i in range(len(spy.calls))])
     c0 = spy.calls[0]
-    assert c0["_keys"] == ["command", "foot_force", "qpos", "qvel", "t"] and c0["command"] == (0.0, 0.0, 0.0)
+    # "arms": the wanted arm angles as they are now, an input Joe added for M6 (2026-12-23); {} when no arm is commanded
+    assert c0["_keys"] == ["arms", "command", "foot_force", "qpos", "qvel", "t"] and c0["command"] == (0.0, 0.0, 0.0) and c0["arms"] == {}
     assert set(c0["foot_force"]) == {"right", "left"} and all(np.shape(v) == (3,) for v in c0["foot_force"].values())
     assert np.all(np.isfinite(tr["q"])) and np.max(np.abs(tr["q"])) < 4.0           # the 1e6 written into obs never arrived
     act_cols = [tr["joints"].index(j) for j in su.actuated]
@@ -565,6 +567,48 @@ def test_the_command_times_out_when_the_pelvis_never_gets_there():
     assert cmd.outcome == "timeout" and t == pytest.approx(2.0 + 3 * 10 / 0.5, abs=0.021)     # two 0.01 s ticks of float round-off
 
 
+def test_the_turning_gate_is_two_circles_and_an_out_and_back_each_way():
+    cases = {c["id"]: c for c in proto.gate_cases(GATES, "turn")}
+    assert list(cases) == ["circle-left", "circle-right", "out-and-back-left", "out-and-back-right"]
+    assert all(c["kind"] == "turn" and not c["held_out"] for c in cases.values())
+    assert proto.gate_cases(GATES, "turn", "a38f4721") == list(cases.values())            # gates.yaml names no unseen case for it
+
+
+@pytest.mark.parametrize("case_id, sign", [("circle-left", 1), ("circle-right", -1), ("out-and-back-left", 1), ("out-and-back-right", -1)])
+def test_a_perfect_follower_of_a_turning_command_passes_every_turning_measure(case_id, sign):
+    case = {c["id"]: c for c in proto.gate_cases(GATES, "turn")}[case_id]
+    cmd = proto.TurnCommand(case["turn"])
+    dt = 0.005
+    x, y, yaw, rows = 0.0, 0.0, 0.0, []
+    for k in range(int(cmd.max_duration_s() / dt)):
+        v, side, w = cmd(k * dt, x)
+        assert side == 0.0
+        rows.append((k * dt, x, y, yaw, v, w))
+        if cmd.outcome:
+            break
+        x, y, yaw = x + v * math.cos(yaw) * dt, y + v * math.sin(yaw) * dt, yaw + w * dt
+    r = np.array(rows)
+    assert cmd.outcome == "completed" and r[-1, 0] < cmd.max_duration_s()
+    assert np.all(r[r[:, 0] < 2.0 - 1e-9, 4:] == 0.0) and np.abs(r[:, 4]).max() == pytest.approx(0.5)
+    if case_id.startswith("circle"):
+        moving = r[:, 4] > 0.0
+        assert np.allclose(r[moving, 5] / r[moving, 4], sign * 1.0)                       # 0.5 rad/s at 0.5 m/s: 1 m, also in the ramps
+        assert math.degrees(yaw) == pytest.approx(sign * 360.0, abs=0.5)
+    else:
+        assert np.all((r[:, 4] == 0.0) | (r[:, 5] == 0.0))                                # she turns on the spot
+        assert math.degrees(yaw) == pytest.approx(sign * 180.0, abs=0.5) and r[:, 1].max() == pytest.approx(5.0, abs=0.01)
+    trace = {"t": r[:, 0], "pelvis_xy": r[:, 1:3], "pelvis_yaw": r[:, 3]}
+    gating, _ = proto.measures(trace, case, GATES)
+    want = ({"circle_radius", "heading_change"} if case_id.startswith("circle") else
+            {"leg_length", "turn_time", "turn_drift", "final_position", "final_heading"})
+    assert {f["metric"] for f in gating} == want and all(f["ok"] for f in gating), gating
+    trace["pelvis_yaw"] = -r[:, 3]                                                        # turned the wrong way round
+    wrong = proto.measures(trace, case, GATES)[0]
+    assert not all(f["ok"] for f in wrong)
+    assert all(protoresult.finding_ok(f) == f["ok"] for f in gating + wrong)              # the result file is judged again from its values
+    assert proto.walking_rules_from_s(case) == 2.0
+
+
 def test_walk_measures_work_on_a_synthetic_walk():
     tr = pp.clean_walk(speed=0.5, steps=28)
     case = proto.gate_cases(GATES, "walk-0p5")[0]
@@ -630,3 +674,46 @@ def test_a_run_covers_its_whole_duration_even_when_the_onset_is_off_the_timestep
     n = proto.step_count(duration, dt)
     assert n * dt >= duration - 1e-9 and (n - 1) * dt < duration - 1e-9
     assert proto.step_count(12.0, dt) == 48000                  # a duration on the grid: exactly its steps
+
+
+# ------------------------------------------------------------------------------ M6: carrying
+
+def test_the_carrying_gate_is_two_held_poses_and_a_walk():
+    cases = {c["id"]: c for c in proto.gate_cases(GATES, "payload")}
+    assert {k: c["kind"] for k, c in cases.items()} == {"hold-both-forward": "hold", "hold-right-side": "hold", "walk-both-forward": "walk"}
+    assert cases["hold-both-forward"]["arms"]["target_deg"] == {"shoulder_fe_right": 90.0, "shoulder_fe_left": 90.0}
+    assert cases["hold-right-side"]["arms"]["target_deg"] == {"shoulder_aa_right": -90.0}
+    assert all(c["arms"]["kg"] == 1.0 for c in cases.values()) and cases["hold-right-side"]["duration_s"] == 2 + 2 + 30 + 2 + 3
+    assert cases["walk-both-forward"]["arms"]["hold_s"] is None              # carried to the end of the walk
+    assert proto.gate_cases(GATES, "payload", "a38f4721") == list(cases.values())
+
+
+def test_the_arm_command_names_the_whole_arm_and_rises_holds_and_returns_without_a_jump():
+    arms = {c["id"]: c["arms"] for c in proto.gate_cases(GATES, "payload")}
+    start = {f"{j}_{s}": 0.1 for j in proto.ARM_JOINTS for s in ("right", "left")}
+    cmd = proto.ArmCommand(arms["hold-right-side"], start)
+    assert set(cmd(0.0)) == {f"{j}_right" for j in proto.ARM_JOINTS}         # the empty arm gets no command
+    t = np.arange(0.0, 39.0, 0.002)
+    q = np.array([cmd(x)["shoulder_aa_right"] for x in t])
+    assert np.all(q[t <= 2.0] == 0.1) and q[-1] == pytest.approx(0.1) and np.allclose(q[(t >= 4.0) & (t <= 34.0)], -0.5 * math.pi)
+    v = np.gradient(q, t)
+    assert np.abs(np.diff(v)).max() / 0.002 < 6.0                            # a quintic's acceleration: 5.77 x 1.67 rad / (2 s)^2 = 2.4
+    assert cmd(20.0)["elbow_right"] == 0.1
+    walk = proto.ArmCommand(arms["walk-both-forward"], start)
+    assert len(walk(0.0)) == 8 and walk(500.0)["shoulder_fe_left"] == pytest.approx(0.5 * math.pi)
+
+
+def test_the_weights_are_in_the_plant_and_not_in_the_controllers_model():
+    spy, told = _spy(), []
+    reset = spy.reset
+    spy.reset = lambda model, params: (told.append(model), reset(model, params))[1]
+    case = {**[c for c in proto.gate_cases(GATES, "payload") if c["id"] == "hold-right-side"][0], "duration_s": 0.01}
+    r = proto.run_case(case, 0, SCN, gates=GATES, options=OPTIONS, controller=spy)
+    plant, told = r["setup"].derived.model, told[0]
+    hand = plant.body("hand_right").id
+    more = plant.body_mass - told.body_mass
+    assert more[hand] == pytest.approx(1.0) and np.count_nonzero(more) == 1
+    assert plant.body_subtreemass[0] == pytest.approx(plant.body_mass.sum())
+    # she is told the arm's angles and nothing else about the hand
+    assert set(spy.calls[0]["arms"]) == {f"{j}_right" for j in proto.ARM_JOINTS}
+    assert spy.calls[0]["_keys"] == ["arms", "command", "foot_force", "qpos", "qvel", "t"]

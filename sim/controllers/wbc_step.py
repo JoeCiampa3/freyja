@@ -93,6 +93,13 @@ def place_step(stance_xy, R2, swing, xi_target, params, xi_vel=None) -> np.ndarr
         else:
             local[0] -= float(params.get("step_capture_offset_back_m", params["step_capture_offset_m"]))
         local[1] += s * float(params["step_capture_lateral_m"])
+    if local[0] > 0.0 and "step_width_min_ahead_m" in params:
+        # memo 129m: ahead of the stance foot the least width falls evenly to step_width_min_ahead_m, reached step_width_ahead_at_m
+        # ahead: at 0.15 m a step across her front landed 40 mm short of the capture point's side and she stood on the edge of her
+        # two soles (7f091f53 held-2, a fall). Soles that still overlap lengthwise keep 20 mm between them
+        w0, w1 = float(params["step_width_min_m"]), float(params["step_width_min_ahead_m"])
+        u = min(1.0, float(local[0]) / float(params["step_width_ahead_at_m"]))
+        params = dict(params, step_width_min_m=min(w0, w0 + u * (w1 - w0)))
     return c + R2 @ clip_reach(local, swing, params)
 
 
@@ -578,7 +585,9 @@ class Stepper:
 
     def landing_errors(self, xi, omega, feet, margin_m, sides=SIDES) -> dict:
         """{swing side: how far the reach box clips its landing spot} for each feasible capture step (choose's rule)."""
-        p = self.p
+        # memo 129m: which foot may step is judged as before, without step_width_min_ahead_m: that only moves the landing of the foot
+        # chosen, and counted here it made a foot a candidate that would have to cross the other
+        p = {k: v for k, v in self.p.items() if k != "step_width_min_ahead_m"}
         T = self.unload_s() + float(p["step_swing_s"])
         xi2 = np.asarray(xi, dtype=float)[:2]
         err = {}

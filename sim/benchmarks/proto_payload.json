@@ -1,0 +1,1666 @@
+{
+ "attempts": {
+  "count": 1,
+  "log": [
+   {
+    "attempt": 1,
+    "commit": "ae133ae06aeb1573d0ff4b6ef07cfb82859c899c",
+    "counted": 1,
+    "held_out_seed": "ae133ae0",
+    "passed": 1
+   },
+   {
+    "attempt": 2,
+    "commit": "6fc3c9d514741d3d19a122e4dc90211b25736d36",
+    "counted": 0,
+    "held_out_seed": "6fc3c9d5",
+    "passed": 1
+   },
+   {
+    "attempt": 3,
+    "commit": "7f091f533e1a5c6ee30277457e6dc2fb1f548439",
+    "counted": 0,
+    "held_out_seed": "7f091f53",
+    "passed": 1
+   },
+   {
+    "attempt": 4,
+    "commit": "3ed089db7850092af733512657e075353a1fe0e5",
+    "counted": 0,
+    "held_out_seed": "3ed089db",
+    "passed": 1
+   },
+   {
+    "attempt": 5,
+    "commit": "fd2de6dacfb0139e1e6b02512830f09c412fc276",
+    "counted": 0,
+    "held_out_seed": "fd2de6da",
+    "passed": 1
+   },
+   {
+    "attempt": 6,
+    "commit": "095fa72751fe481e0ed0cd2004d7ee08bc2e4494",
+    "counted": 0,
+    "held_out_seed": "095fa727",
+    "passed": 1
+   }
+  ],
+  "max": 5
+ },
+ "cases": [
+  {
+   "held_out": false,
+   "id": "hold-both-forward",
+   "kind": "hold",
+   "runs": [
+    {
+     "findings": [
+      {
+       "at_s": null,
+       "detail": "",
+       "limit": 0,
+       "metric": "fall",
+       "ok": true,
+       "unit": "fell",
+       "value": 0.0
+      },
+      {
+       "at_s": null,
+       "detail": "",
+       "limit": 2.0,
+       "metric": "locked_joints",
+       "ok": true,
+       "unit": "deg",
+       "value": 0.0
+      },
+      {
+       "at_s": null,
+       "detail": "",
+       "limit": 0.0,
+       "metric": "passive_untouched",
+       "ok": true,
+       "unit": "N m",
+       "value": 0.0
+      },
+      {
+       "at_s": 0.0,
+       "detail": "shoulder_aa_right",
+       "limit": 1.0,
+       "metric": "joint_range",
+       "ok": true,
+       "unit": "deg",
+       "value": 0.1452716
+      },
+      {
+       "at_s": 4.196,
+       "detail": "elbow_right 5.0 N m of 13",
+       "limit": 1.0,
+       "metric": "torque_sanity",
+       "ok": true,
+       "unit": "of limit",
+       "value": 0.3875284
+      },
+      {
+       "at_s": null,
+       "detail": "",
+       "limit": 0,
+       "metric": "leg_self_contact",
+       "ok": true,
+       "unit": "steps",
+       "value": 0.0
+      },
+      {
+       "at_s": 0.50175,
+       "detail": "right",
+       "limit": 5,
+       "metric": "cop_margin",
+       "ok": true,
+       "unit": "mm",
+       "value": 49.71855
+      },
+      {
+       "at_s": 0.0,
+       "detail": "right",
+       "limit": 5,
+       "metric": "sole_lift",
+       "ok": true,
+       "unit": "mm",
+       "value": 1.35069
+      },
+      {
+       "at_s": 0.093,
+       "detail": "right",
+       "limit": 10,
+       "metric": "sole_move",
+       "ok": true,
+       "unit": "mm",
+       "value": 0.331352
+      },
+      {
+       "at_s": 4.0,
+       "detail": "",
+       "limit": 10,
+       "metric": "com_excursion",
+       "ok": true,
+       "unit": "mm",
+       "value": 3.457093
+      },
+      {
+       "at_s": 10.383,
+       "detail": "shoulder_fe_left",
+       "limit": 10,
+       "metric": "arm_pose",
+       "ok": true,
+       "unit": "deg",
+       "value": 0.04679679
+      },
+      {
+       "at_s": null,
+       "detail": "",
+       "limit": 0,
+       "metric": "diverged",
+       "ok": true,
+       "unit": "runs",
+       "value": 0.0
+      }
+     ],
+     "outcome": "completed",
+     "passed": 1,
+     "report": [
+      {
+       "at_s": null,
+       "detail": "",
+       "limit": null,
+       "metric": "arm_body_contact",
+       "ok": true,
+       "unit": "steps",
+       "value": 0.0
+      }
+     ],
+     "seed": 0,
+     "simulated_s": 39.0
+    },
+    {
+     "findings": [
+      {
+       "at_s": null,
+       "detail": "",
+       "limit": 0,
+       "metric": "fall",
+       "ok": true,
+       "unit": "fell",
+       "value": 0.0
+      },
+      {
+       "at_s": null,
+       "detail": "",
+       "limit": 2.0,
+       "metric": "locked_joints",
+       "ok": true,
+       "unit": "deg",
+       "value": 0.0
+      },
+      {
+       "at_s": null,
+       "detail": "",
+       "limit": 0.0,
+       "metric": "passive_untouched",
+       "ok": true,
+       "unit": "N m",
+       "value": 0.0
+      },
+      {
+       "at_s": 0.0,
+       "detail": "shoulder_aa_left",
+       "limit": 1.0,
+       "metric": "joint_range",
+       "ok": true,
+       "unit": "deg",
+       "value": 0.1001459
+      },
+      {
+       "at_s": 4.196,
+       "detail": "elbow_left 5.0 N m of 13",
+       "limit": 1.0,
+       "metric": "torque_sanity",
+       "ok": true,
+       "unit": "of limit",
+       "value": 0.3873535
+      },
+      {
+       "at_s": null,
+       "detail": "",
+       "limit": 0,
+       "metric": "leg_self_contact",
+       "ok": true,
+       "unit": "steps",
+       "value": 0.0
+      },
+      {
+       "at_s": 0.50175,
+       "detail": "left",
+       "limit": 5,
+       "metric": "cop_margin",
+       "ok": true,
+       "unit": "mm",
+       "value": 49.7709
+      },
+      {
+       "at_s": 0.0,
+       "detail": "left",
+       "limit": 5,
+       "metric": "sole_lift",
+       "ok": true,
+       "unit": "mm",
+       "value": 1.432263
+      },
+      {
+       "at_s": 0.04475,
+       "detail": "right",
+       "limit": 10,
+       "metric": "sole_move",
+       "ok": true,
+       "unit": "mm",
+       "value": 0.2331413
+      },
+      {
+       "at_s": 4.0,
+       "detail": "",
+       "limit": 10,
+       "metric": "com_excursion",
+       "ok": true,
+       "unit": "mm",
+       "value": 3.394391
+      },
+      {
+       "at_s": 10.50575,
+       "detail": "shoulder_fe_right",
+       "limit": 10,
+       "metric": "arm_pose",
+       "ok": true,
+       "unit": "deg",
+       "value": 0.05058336
+      },
+      {
+       "at_s": null,
+       "detail": "",
+       "limit": 0,
+       "metric": "diverged",
+       "ok": true,
+       "unit": "runs",
+       "value": 0.0
+      }
+     ],
+     "outcome": "completed",
+     "passed": 1,
+     "report": [
+      {
+       "at_s": null,
+       "detail": "",
+       "limit": null,
+       "metric": "arm_body_contact",
+       "ok": true,
+       "unit": "steps",
+       "value": 0.0
+      }
+     ],
+     "seed": 1,
+     "simulated_s": 39.0
+    },
+    {
+     "findings": [
+      {
+       "at_s": null,
+       "detail": "",
+       "limit": 0,
+       "metric": "fall",
+       "ok": true,
+       "unit": "fell",
+       "value": 0.0
+      },
+      {
+       "at_s": null,
+       "detail": "",
+       "limit": 2.0,
+       "metric": "locked_joints",
+       "ok": true,
+       "unit": "deg",
+       "value": 0.0
+      },
+      {
+       "at_s": null,
+       "detail": "",
+       "limit": 0.0,
+       "metric": "passive_untouched",
+       "ok": true,
+       "unit": "N m",
+       "value": 0.0
+      },
+      {
+       "at_s": 0.0,
+       "detail": "shoulder_aa_right",
+       "limit": 1.0,
+       "metric": "joint_range",
+       "ok": true,
+       "unit": "deg",
+       "value": 0.1869744
+      },
+      {
+       "at_s": 4.196,
+       "detail": "elbow_left 5.0 N m of 13",
+       "limit": 1.0,
+       "metric": "torque_sanity",
+       "ok": true,
+       "unit": "of limit",
+       "value": 0.3873848
+      },
+      {
+       "at_s": null,
+       "detail": "",
+       "limit": 0,
+       "metric": "leg_self_contact",
+       "ok": true,
+       "unit": "steps",
+       "value": 0.0
+      },
+      {
+       "at_s": 0.50175,
+       "detail": "left",
+       "limit": 5,
+       "metric": "cop_margin",
+       "ok": true,
+       "unit": "mm",
+       "value": 49.93012
+      },
+      {
+       "at_s": 0.0,
+       "detail": "left",
+       "limit": 5,
+       "metric": "sole_lift",
+       "ok": true,
+       "unit": "mm",
+       "value": 1.101395
+      },
+      {
+       "at_s": 0.43225,
+       "detail": "left",
+       "limit": 10,
+       "metric": "sole_move",
+       "ok": true,
+       "unit": "mm",
+       "value": 0.1792501
+      },
+      {
+       "at_s": 4.0,
+       "detail": "",
+       "limit": 10,
+       "metric": "com_excursion",
+       "ok": true,
+       "unit": "mm",
+       "value": 3.410328
+      },
+      {
+       "at_s": 10.209,
+       "detail": "shoulder_fe_left",
+       "limit": 10,
+       "metric": "arm_pose",
+       "ok": true,
+       "unit": "deg",
+       "value": 0.04761543
+      },
+      {
+       "at_s": null,
+       "detail": "",
+       "limit": 0,
+       "metric": "diverged",
+       "ok": true,
+       "unit": "runs",
+       "value": 0.0
+      }
+     ],
+     "outcome": "completed",
+     "passed": 1,
+     "report": [
+      {
+       "at_s": null,
+       "detail": "",
+       "limit": null,
+       "metric": "arm_body_contact",
+       "ok": true,
+       "unit": "steps",
+       "value": 0.0
+      }
+     ],
+     "seed": 2,
+     "simulated_s": 39.0
+    }
+   ],
+   "spec": {
+    "arms": {
+     "at_s": 2.0,
+     "hold_s": 30.0,
+     "kg": 1.0,
+     "loaded_hands": [
+      "right",
+      "left"
+     ],
+     "lower_s": 2.0,
+     "pose": "both_forward",
+     "raise_s": 2.0,
+     "target_deg": {
+      "shoulder_fe_left": 90.0,
+      "shoulder_fe_right": 90.0
+     }
+    },
+    "duration_s": 39.0
+   },
+   "verdict": 1
+  },
+  {
+   "held_out": false,
+   "id": "hold-right-side",
+   "kind": "hold",
+   "runs": [
+    {
+     "findings": [
+      {
+       "at_s": null,
+       "detail": "",
+       "limit": 0,
+       "metric": "fall",
+       "ok": true,
+       "unit": "fell",
+       "value": 0.0
+      },
+      {
+       "at_s": null,
+       "detail": "",
+       "limit": 2.0,
+       "metric": "locked_joints",
+       "ok": true,
+       "unit": "deg",
+       "value": 0.0
+      },
+      {
+       "at_s": null,
+       "detail": "",
+       "limit": 0.0,
+       "metric": "passive_untouched",
+       "ok": true,
+       "unit": "N m",
+       "value": 0.0
+      },
+      {
+       "at_s": 0.0,
+       "detail": "shoulder_aa_right",
+       "limit": 1.0,
+       "metric": "joint_range",
+       "ok": true,
+       "unit": "deg",
+       "value": 0.1452716
+      },
+      {
+       "at_s": 4.022,
+       "detail": "shoulder_aa_right 12.3 N m of 37",
+       "limit": 1.0,
+       "metric": "torque_sanity",
+       "ok": true,
+       "unit": "of limit",
+       "value": 0.331441
+      },
+      {
+       "at_s": null,
+       "detail": "",
+       "limit": 0,
+       "metric": "leg_self_contact",
+       "ok": true,
+       "unit": "steps",
+       "value": 0.0
+      },
+      {
+       "at_s": 3.67975,
+       "detail": "right",
+       "limit": 5,
+       "metric": "cop_margin",
+       "ok": true,
+       "unit": "mm",
+       "value": 47.82079
+      },
+      {
+       "at_s": 0.0,
+       "detail": "right",
+       "limit": 5,
+       "metric": "sole_lift",
+       "ok": true,
+       "unit": "mm",
+       "value": 1.35069
+      },
+      {
+       "at_s": 3.383,
+       "detail": "right",
+       "limit": 10,
+       "metric": "sole_move",
+       "ok": true,
+       "unit": "mm",
+       "value": 0.3408286
+      },
+      {
+       "at_s": 4.0,
+       "detail": "",
+       "limit": 10,
+       "metric": "com_excursion",
+       "ok": true,
+       "unit": "mm",
+       "value": 2.110569
+      },
+      {
+       "at_s": 34.0,
+       "detail": "shoulder_aa_right",
+       "limit": 10,
+       "metric": "arm_pose",
+       "ok": true,
+       "unit": "deg",
+       "value": 2.986765
+      },
+      {
+       "at_s": null,
+       "detail": "",
+       "limit": 0,
+       "metric": "diverged",
+       "ok": true,
+       "unit": "runs",
+       "value": 0.0
+      }
+     ],
+     "outcome": "completed",
+     "passed": 1,
+     "report": [
+      {
+       "at_s": null,
+       "detail": "",
+       "limit": null,
+       "metric": "arm_body_contact",
+       "ok": true,
+       "unit": "steps",
+       "value": 0.0
+      }
+     ],
+     "seed": 0,
+     "simulated_s": 39.0
+    },
+    {
+     "findings": [
+      {
+       "at_s": null,
+       "detail": "",
+       "limit": 0,
+       "metric": "fall",
+       "ok": true,
+       "unit": "fell",
+       "value": 0.0
+      },
+      {
+       "at_s": null,
+       "detail": "",
+       "limit": 2.0,
+       "metric": "locked_joints",
+       "ok": true,
+       "unit": "deg",
+       "value": 0.0
+      },
+      {
+       "at_s": null,
+       "detail": "",
+       "limit": 0.0,
+       "metric": "passive_untouched",
+       "ok": true,
+       "unit": "N m",
+       "value": 0.0
+      },
+      {
+       "at_s": 0.0,
+       "detail": "shoulder_aa_left",
+       "limit": 1.0,
+       "metric": "joint_range",
+       "ok": true,
+       "unit": "deg",
+       "value": 0.1001459
+      },
+      {
+       "at_s": 4.024,
+       "detail": "shoulder_aa_right 12.3 N m of 37",
+       "limit": 1.0,
+       "metric": "torque_sanity",
+       "ok": true,
+       "unit": "of limit",
+       "value": 0.3313248
+      },
+      {
+       "at_s": null,
+       "detail": "",
+       "limit": 0,
+       "metric": "leg_self_contact",
+       "ok": true,
+       "unit": "steps",
+       "value": 0.0
+      },
+      {
+       "at_s": 3.67975,
+       "detail": "right",
+       "limit": 5,
+       "metric": "cop_margin",
+       "ok": true,
+       "unit": "mm",
+       "value": 47.98198
+      },
+      {
+       "at_s": 0.0,
+       "detail": "left",
+       "limit": 5,
+       "metric": "sole_lift",
+       "ok": true,
+       "unit": "mm",
+       "value": 1.432263
+      },
+      {
+       "at_s": 0.045,
+       "detail": "right",
+       "limit": 10,
+       "metric": "sole_move",
+       "ok": true,
+       "unit": "mm",
+       "value": 0.2325578
+      },
+      {
+       "at_s": 4.0,
+       "detail": "",
+       "limit": 10,
+       "metric": "com_excursion",
+       "ok": true,
+       "unit": "mm",
+       "value": 2.057168
+      },
+      {
+       "at_s": 9.0,
+       "detail": "shoulder_aa_right",
+       "limit": 10,
+       "metric": "arm_pose",
+       "ok": true,
+       "unit": "deg",
+       "value": 2.986771
+      },
+      {
+       "at_s": null,
+       "detail": "",
+       "limit": 0,
+       "metric": "diverged",
+       "ok": true,
+       "unit": "runs",
+       "value": 0.0
+      }
+     ],
+     "outcome": "completed",
+     "passed": 1,
+     "report": [
+      {
+       "at_s": null,
+       "detail": "",
+       "limit": null,
+       "metric": "arm_body_contact",
+       "ok": true,
+       "unit": "steps",
+       "value": 0.0
+      }
+     ],
+     "seed": 1,
+     "simulated_s": 39.0
+    },
+    {
+     "findings": [
+      {
+       "at_s": null,
+       "detail": "",
+       "limit": 0,
+       "metric": "fall",
+       "ok": true,
+       "unit": "fell",
+       "value": 0.0
+      },
+      {
+       "at_s": null,
+       "detail": "",
+       "limit": 2.0,
+       "metric": "locked_joints",
+       "ok": true,
+       "unit": "deg",
+       "value": 0.0
+      },
+      {
+       "at_s": null,
+       "detail": "",
+       "limit": 0.0,
+       "metric": "passive_untouched",
+       "ok": true,
+       "unit": "N m",
+       "value": 0.0
+      },
+      {
+       "at_s": 0.0,
+       "detail": "shoulder_aa_right",
+       "limit": 1.0,
+       "metric": "joint_range",
+       "ok": true,
+       "unit": "deg",
+       "value": 0.1869744
+      },
+      {
+       "at_s": 4.022,
+       "detail": "shoulder_aa_right 12.3 N m of 37",
+       "limit": 1.0,
+       "metric": "torque_sanity",
+       "ok": true,
+       "unit": "of limit",
+       "value": 0.3313391
+      },
+      {
+       "at_s": null,
+       "detail": "",
+       "limit": 0,
+       "metric": "leg_self_contact",
+       "ok": true,
+       "unit": "steps",
+       "value": 0.0
+      },
+      {
+       "at_s": 3.67975,
+       "detail": "right",
+       "limit": 5,
+       "metric": "cop_margin",
+       "ok": true,
+       "unit": "mm",
+       "value": 48.1173
+      },
+      {
+       "at_s": 0.0,
+       "detail": "left",
+       "limit": 5,
+       "metric": "sole_lift",
+       "ok": true,
+       "unit": "mm",
+       "value": 1.101395
+      },
+      {
+       "at_s": 0.3435,
+       "detail": "left",
+       "limit": 10,
+       "metric": "sole_move",
+       "ok": true,
+       "unit": "mm",
+       "value": 0.176566
+      },
+      {
+       "at_s": 4.0,
+       "detail": "",
+       "limit": 10,
+       "metric": "com_excursion",
+       "ok": true,
+       "unit": "mm",
+       "value": 2.048926
+      },
+      {
+       "at_s": 34.0,
+       "detail": "shoulder_aa_right",
+       "limit": 10,
+       "metric": "arm_pose",
+       "ok": true,
+       "unit": "deg",
+       "value": 2.98819
+      },
+      {
+       "at_s": null,
+       "detail": "",
+       "limit": 0,
+       "metric": "diverged",
+       "ok": true,
+       "unit": "runs",
+       "value": 0.0
+      }
+     ],
+     "outcome": "completed",
+     "passed": 1,
+     "report": [
+      {
+       "at_s": null,
+       "detail": "",
+       "limit": null,
+       "metric": "arm_body_contact",
+       "ok": true,
+       "unit": "steps",
+       "value": 0.0
+      }
+     ],
+     "seed": 2,
+     "simulated_s": 39.0
+    }
+   ],
+   "spec": {
+    "arms": {
+     "at_s": 2.0,
+     "hold_s": 30.0,
+     "kg": 1.0,
+     "loaded_hands": [
+      "right"
+     ],
+     "lower_s": 2.0,
+     "pose": "right_side",
+     "raise_s": 2.0,
+     "target_deg": {
+      "shoulder_aa_right": -90.0
+     }
+    },
+    "duration_s": 39.0
+   },
+   "verdict": 1
+  },
+  {
+   "held_out": false,
+   "id": "walk-both-forward",
+   "kind": "walk",
+   "runs": [
+    {
+     "findings": [
+      {
+       "at_s": null,
+       "detail": "",
+       "limit": 0,
+       "metric": "fall",
+       "ok": true,
+       "unit": "fell",
+       "value": 0.0
+      },
+      {
+       "at_s": null,
+       "detail": "",
+       "limit": 2.0,
+       "metric": "locked_joints",
+       "ok": true,
+       "unit": "deg",
+       "value": 0.0
+      },
+      {
+       "at_s": null,
+       "detail": "",
+       "limit": 0.0,
+       "metric": "passive_untouched",
+       "ok": true,
+       "unit": "N m",
+       "value": 0.0
+      },
+      {
+       "at_s": 20.83225,
+       "detail": "toe_right",
+       "limit": 1.0,
+       "metric": "joint_range",
+       "ok": true,
+       "unit": "deg",
+       "value": 0.3424603
+      },
+      {
+       "at_s": 12.06,
+       "detail": "elbow_right 8.5 N m of 13",
+       "limit": 1.0,
+       "metric": "torque_sanity",
+       "ok": true,
+       "unit": "of limit",
+       "value": 0.6533516
+      },
+      {
+       "at_s": null,
+       "detail": "",
+       "limit": 0,
+       "metric": "leg_self_contact",
+       "ok": true,
+       "unit": "steps",
+       "value": 0.0
+      },
+      {
+       "at_s": 12.1455,
+       "detail": "left path 1.9 mm",
+       "limit": 10,
+       "metric": "foot_slip",
+       "ok": true,
+       "unit": "mm",
+       "value": 0.8087284
+      },
+      {
+       "at_s": 10.65175,
+       "detail": "left",
+       "limit": 5,
+       "metric": "foot_yaw_slip",
+       "ok": true,
+       "unit": "deg",
+       "value": 0.501089
+      },
+      {
+       "at_s": 14.44225,
+       "detail": "right",
+       "limit": 3,
+       "metric": "loaded_foot_roll",
+       "ok": true,
+       "unit": "deg",
+       "value": 1.836537
+      },
+      {
+       "at_s": 25.2745,
+       "detail": "left",
+       "limit": 0.1,
+       "metric": "scuff",
+       "ok": true,
+       "unit": "s",
+       "value": 0.9435
+      },
+      {
+       "at_s": null,
+       "detail": "",
+       "limit": 0,
+       "metric": "flight",
+       "ok": true,
+       "unit": "steps",
+       "value": 0.0
+      },
+      {
+       "at_s": 12.17825,
+       "detail": "shoulder_fe_left",
+       "limit": 10,
+       "metric": "arm_pose",
+       "ok": true,
+       "unit": "deg",
+       "value": 2.005459
+      },
+      {
+       "at_s": 23.98135,
+       "detail": "",
+       "limit": [
+        0.45,
+        0.55
+       ],
+       "metric": "mean_speed",
+       "ok": true,
+       "unit": "m/s",
+       "value": 0.5058208
+      },
+      {
+       "at_s": 26.5205,
+       "detail": "",
+       "limit": 0.2,
+       "metric": "lateral_deviation",
+       "ok": true,
+       "unit": "m",
+       "value": 0.07154565
+      },
+      {
+       "at_s": null,
+       "detail": "",
+       "limit": 0,
+       "metric": "diverged",
+       "ok": true,
+       "unit": "runs",
+       "value": 0.0
+      }
+     ],
+     "outcome": "completed",
+     "passed": 1,
+     "report": [
+      {
+       "at_s": null,
+       "detail": "report only",
+       "limit": null,
+       "metric": "cadence",
+       "ok": true,
+       "unit": "steps/min",
+       "value": 77.12734
+      },
+      {
+       "at_s": null,
+       "detail": "",
+       "limit": null,
+       "metric": "arm_body_contact",
+       "ok": true,
+       "unit": "steps",
+       "value": 0.0
+      }
+     ],
+     "seed": 0,
+     "simulated_s": 28.98175
+    },
+    {
+     "findings": [
+      {
+       "at_s": null,
+       "detail": "",
+       "limit": 0,
+       "metric": "fall",
+       "ok": true,
+       "unit": "fell",
+       "value": 0.0
+      },
+      {
+       "at_s": null,
+       "detail": "",
+       "limit": 2.0,
+       "metric": "locked_joints",
+       "ok": true,
+       "unit": "deg",
+       "value": 0.0
+      },
+      {
+       "at_s": null,
+       "detail": "",
+       "limit": 0.0,
+       "metric": "passive_untouched",
+       "ok": true,
+       "unit": "N m",
+       "value": 0.0
+      },
+      {
+       "at_s": 10.71625,
+       "detail": "toe_left",
+       "limit": 1.0,
+       "metric": "joint_range",
+       "ok": true,
+       "unit": "deg",
+       "value": 0.3447041
+      },
+      {
+       "at_s": 11.278,
+       "detail": "elbow_left 8.4 N m of 13",
+       "limit": 1.0,
+       "metric": "torque_sanity",
+       "ok": true,
+       "unit": "of limit",
+       "value": 0.6426413
+      },
+      {
+       "at_s": null,
+       "detail": "",
+       "limit": 0,
+       "metric": "leg_self_contact",
+       "ok": true,
+       "unit": "steps",
+       "value": 0.0
+      },
+      {
+       "at_s": 11.3645,
+       "detail": "right path 1.9 mm",
+       "limit": 10,
+       "metric": "foot_slip",
+       "ok": true,
+       "unit": "mm",
+       "value": 0.8950249
+      },
+      {
+       "at_s": 11.42575,
+       "detail": "right",
+       "limit": 5,
+       "metric": "foot_yaw_slip",
+       "ok": true,
+       "unit": "deg",
+       "value": 0.4944311
+      },
+      {
+       "at_s": 24.554,
+       "detail": "left",
+       "limit": 3,
+       "metric": "loaded_foot_roll",
+       "ok": true,
+       "unit": "deg",
+       "value": 1.703353
+      },
+      {
+       "at_s": 25.272,
+       "detail": "left",
+       "limit": 0.1,
+       "metric": "scuff",
+       "ok": true,
+       "unit": "s",
+       "value": 0.944
+      },
+      {
+       "at_s": null,
+       "detail": "",
+       "limit": 0,
+       "metric": "flight",
+       "ok": true,
+       "unit": "steps",
+       "value": 0.0
+      },
+      {
+       "at_s": 12.9505,
+       "detail": "shoulder_fe_right",
+       "limit": 10,
+       "metric": "arm_pose",
+       "ok": true,
+       "unit": "deg",
+       "value": 2.013442
+      },
+      {
+       "at_s": 23.98482,
+       "detail": "",
+       "limit": [
+        0.45,
+        0.55
+       ],
+       "metric": "mean_speed",
+       "ok": true,
+       "unit": "m/s",
+       "value": 0.5057396
+      },
+      {
+       "at_s": 5.557,
+       "detail": "",
+       "limit": 0.2,
+       "metric": "lateral_deviation",
+       "ok": true,
+       "unit": "m",
+       "value": 0.05497898
+      },
+      {
+       "at_s": null,
+       "detail": "",
+       "limit": 0,
+       "metric": "diverged",
+       "ok": true,
+       "unit": "runs",
+       "value": 0.0
+      }
+     ],
+     "outcome": "completed",
+     "passed": 1,
+     "report": [
+      {
+       "at_s": null,
+       "detail": "report only",
+       "limit": null,
+       "metric": "cadence",
+       "ok": true,
+       "unit": "steps/min",
+       "value": 77.14039
+      },
+      {
+       "at_s": null,
+       "detail": "",
+       "limit": null,
+       "metric": "arm_body_contact",
+       "ok": true,
+       "unit": "steps",
+       "value": 0.0
+      }
+     ],
+     "seed": 1,
+     "simulated_s": 28.98525
+    },
+    {
+     "findings": [
+      {
+       "at_s": null,
+       "detail": "",
+       "limit": 0,
+       "metric": "fall",
+       "ok": true,
+       "unit": "fell",
+       "value": 0.0
+      },
+      {
+       "at_s": null,
+       "detail": "",
+       "limit": 2.0,
+       "metric": "locked_joints",
+       "ok": true,
+       "unit": "deg",
+       "value": 0.0
+      },
+      {
+       "at_s": null,
+       "detail": "",
+       "limit": 0.0,
+       "metric": "passive_untouched",
+       "ok": true,
+       "unit": "N m",
+       "value": 0.0
+      },
+      {
+       "at_s": 21.60025,
+       "detail": "toe_left",
+       "limit": 1.0,
+       "metric": "joint_range",
+       "ok": true,
+       "unit": "deg",
+       "value": 0.3406643
+      },
+      {
+       "at_s": 12.052,
+       "detail": "elbow_right 8.3 N m of 13",
+       "limit": 1.0,
+       "metric": "torque_sanity",
+       "ok": true,
+       "unit": "of limit",
+       "value": 0.6379457
+      },
+      {
+       "at_s": null,
+       "detail": "",
+       "limit": 0,
+       "metric": "leg_self_contact",
+       "ok": true,
+       "unit": "steps",
+       "value": 0.0
+      },
+      {
+       "at_s": 12.13875,
+       "detail": "left path 2.0 mm",
+       "limit": 10,
+       "metric": "foot_slip",
+       "ok": true,
+       "unit": "mm",
+       "value": 0.8058142
+      },
+      {
+       "at_s": 12.19975,
+       "detail": "left",
+       "limit": 5,
+       "metric": "foot_yaw_slip",
+       "ok": true,
+       "unit": "deg",
+       "value": 0.5155384
+      },
+      {
+       "at_s": 18.32625,
+       "detail": "left",
+       "limit": 3,
+       "metric": "loaded_foot_roll",
+       "ok": true,
+       "unit": "deg",
+       "value": 1.824758
+      },
+      {
+       "at_s": 25.26025,
+       "detail": "left",
+       "limit": 0.1,
+       "metric": "scuff",
+       "ok": true,
+       "unit": "s",
+       "value": 0.94375
+      },
+      {
+       "at_s": null,
+       "detail": "",
+       "limit": 0,
+       "metric": "flight",
+       "ok": true,
+       "unit": "steps",
+       "value": 0.0
+      },
+      {
+       "at_s": 15.277,
+       "detail": "shoulder_fe_left",
+       "limit": 10,
+       "metric": "arm_pose",
+       "ok": true,
+       "unit": "deg",
+       "value": 2.024258
+      },
+      {
+       "at_s": 23.98817,
+       "detail": "",
+       "limit": [
+        0.45,
+        0.55
+       ],
+       "metric": "mean_speed",
+       "ok": true,
+       "unit": "m/s",
+       "value": 0.5056627
+      },
+      {
+       "at_s": 27.30075,
+       "detail": "",
+       "limit": 0.2,
+       "metric": "lateral_deviation",
+       "ok": true,
+       "unit": "m",
+       "value": 0.07707483
+      },
+      {
+       "at_s": null,
+       "detail": "",
+       "limit": 0,
+       "metric": "diverged",
+       "ok": true,
+       "unit": "runs",
+       "value": 0.0
+      }
+     ],
+     "outcome": "completed",
+     "passed": 1,
+     "report": [
+      {
+       "at_s": null,
+       "detail": "report only",
+       "limit": null,
+       "metric": "cadence",
+       "ok": true,
+       "unit": "steps/min",
+       "value": 77.18217
+      },
+      {
+       "at_s": null,
+       "detail": "",
+       "limit": null,
+       "metric": "arm_body_contact",
+       "ok": true,
+       "unit": "steps",
+       "value": 0.0
+      }
+     ],
+     "seed": 2,
+     "simulated_s": 28.9885
+    }
+   ],
+   "spec": {
+    "arms": {
+     "at_s": 0.0,
+     "hold_s": null,
+     "kg": 1.0,
+     "loaded_hands": [
+      "right",
+      "left"
+     ],
+     "lower_s": 2.0,
+     "pose": "both_forward",
+     "raise_s": 2.0,
+     "target_deg": {
+      "shoulder_fe_left": 90.0,
+      "shoulder_fe_right": 90.0
+     }
+    },
+    "band_mps": [
+     0.45,
+     0.55
+    ],
+    "command": {
+     "accel_mps2": 0.25,
+     "distance_m": 10,
+     "speed_mps": 0.5,
+     "stand_s": 2,
+     "stop_stand_s": 3
+    }
+   },
+   "verdict": 1
+  }
+ ],
+ "controller": {
+  "name": "wbc",
+  "rate_hz": 500.0,
+  "version": "2"
+ },
+ "dev": 0,
+ "generated_by": "fy proto gate payload",
+ "half_step": {
+  "cases": [
+   {
+    "id": "hold-both-forward",
+    "verdict": 1
+   },
+   {
+    "id": "hold-right-side",
+    "verdict": 1
+   },
+   {
+    "id": "walk-both-forward",
+    "verdict": 1
+   }
+  ],
+  "changed": [],
+  "passed": 1,
+  "timestep_s": 0.000125
+ },
+ "held_out_seed": "095fa727",
+ "inputs": {
+  "controllers": {
+   "sim/controllers/wbc.py": "d5df807d9b4466b7",
+   "sim/controllers/wbc_balance.py": "02a7a481abc82b95",
+   "sim/controllers/wbc_model.py": "5e53520e4e024cc8",
+   "sim/controllers/wbc_qp.py": "9ea40a72022e2cde",
+   "sim/controllers/wbc_step.py": "7916965855afa2b7",
+   "sim/controllers/wbc_walk.py": "ccfa766986a38803"
+  },
+  "gates": {
+   "sim/scenarios/proto/gates.yaml": "ae0687efb0722c94"
+  },
+  "harness": {
+   "sim/scripts/leanpose.py": "e7c02ba733449509",
+   "sim/scripts/proto.py": "78be23528a2407fb",
+   "sim/scripts/protogate.py": "655309d341723ce8",
+   "sim/scripts/protoresult.py": "a43fe4157520b910",
+   "sim/scripts/simrun.py": "c0e4129d8d379c06"
+  },
+  "metrics": {
+   "sim/scripts/protometrics.py": "2564e02118afe2a6",
+   "sim/scripts/protoplants.py": "d4e8b67bf0782800"
+  },
+  "model": {
+   "params/snapshot.csv": "08f442c49af1f9c0",
+   "sim/models/freyja.xml": "a13a1de34867fef2"
+  },
+  "scenarios": {
+   "sim/scenarios/proto/options.yaml": "802c94615273931f",
+   "sim/scenarios/proto/payload.yaml": "db62d9992ecf3fdc"
+  }
+ },
+ "joint_loads": {
+  "ankle_ie_left": {
+   "power_positive_peak_w": 20.93623,
+   "speed_peak_rad_s": 1.54004,
+   "torque_held_20ms_nm": 18.35237,
+   "torque_peak_nm": 25.48511,
+   "torque_rms_nm": 2.106591
+  },
+  "ankle_ie_right": {
+   "power_positive_peak_w": 21.28156,
+   "speed_peak_rad_s": 1.561432,
+   "torque_held_20ms_nm": 18.4331,
+   "torque_peak_nm": 24.93869,
+   "torque_rms_nm": 2.184975
+  },
+  "ankle_pdflex_left": {
+   "power_positive_peak_w": 90.01443,
+   "speed_peak_rad_s": 4.602831,
+   "torque_held_20ms_nm": 97.20716,
+   "torque_peak_nm": 122.0,
+   "torque_rms_nm": 16.56776
+  },
+  "ankle_pdflex_right": {
+   "power_positive_peak_w": 96.61204,
+   "speed_peak_rad_s": 4.585684,
+   "torque_held_20ms_nm": 94.43748,
+   "torque_peak_nm": 122.0,
+   "torque_rms_nm": 17.01498
+  },
+  "elbow_left": {
+   "power_positive_peak_w": 5.510468,
+   "speed_peak_rad_s": 0.7094441,
+   "torque_held_20ms_nm": 7.715461,
+   "torque_peak_nm": 8.354337,
+   "torque_rms_nm": 3.734161
+  },
+  "elbow_right": {
+   "power_positive_peak_w": 5.3182,
+   "speed_peak_rad_s": 0.6860495,
+   "torque_held_20ms_nm": 7.783859,
+   "torque_peak_nm": 8.493571,
+   "torque_rms_nm": 3.747323
+  },
+  "hip_aa_left": {
+   "power_positive_peak_w": 54.89965,
+   "speed_peak_rad_s": 1.576169,
+   "torque_held_20ms_nm": 71.75734,
+   "torque_peak_nm": 76.50572,
+   "torque_rms_nm": 15.26972
+  },
+  "hip_aa_right": {
+   "power_positive_peak_w": 51.0396,
+   "speed_peak_rad_s": 1.600268,
+   "torque_held_20ms_nm": 70.51708,
+   "torque_peak_nm": 81.0,
+   "torque_rms_nm": 15.3259
+  },
+  "hip_fe_left": {
+   "power_positive_peak_w": 102.2004,
+   "speed_peak_rad_s": 3.591623,
+   "torque_held_20ms_nm": 61.99969,
+   "torque_peak_nm": 62.0,
+   "torque_rms_nm": 10.45162
+  },
+  "hip_fe_right": {
+   "power_positive_peak_w": 102.0193,
+   "speed_peak_rad_s": 3.597264,
+   "torque_held_20ms_nm": 61.99859,
+   "torque_peak_nm": 62.0,
+   "torque_rms_nm": 10.46321
+  },
+  "hip_ier_left": {
+   "power_positive_peak_w": 9.955379,
+   "speed_peak_rad_s": 0.9075239,
+   "torque_held_20ms_nm": 12.94641,
+   "torque_peak_nm": 21.0,
+   "torque_rms_nm": 1.739716
+  },
+  "hip_ier_right": {
+   "power_positive_peak_w": 8.436434,
+   "speed_peak_rad_s": 0.9048564,
+   "torque_held_20ms_nm": 19.38373,
+   "torque_peak_nm": 21.0,
+   "torque_rms_nm": 1.784832
+  },
+  "knee_left": {
+   "power_positive_peak_w": 55.40184,
+   "speed_peak_rad_s": 6.759746,
+   "torque_held_20ms_nm": 62.0,
+   "torque_peak_nm": 62.0,
+   "torque_rms_nm": 9.715671
+  },
+  "knee_right": {
+   "power_positive_peak_w": 55.43096,
+   "speed_peak_rad_s": 6.828687,
+   "torque_held_20ms_nm": 62.0,
+   "torque_peak_nm": 62.0,
+   "torque_rms_nm": 10.03261
+  },
+  "lsj_ax": {
+   "power_positive_peak_w": 0.1510043,
+   "speed_peak_rad_s": 0.4522168,
+   "torque_held_20ms_nm": 3.780697,
+   "torque_peak_nm": 6.986412,
+   "torque_rms_nm": 1.13746
+  },
+  "lsj_fe": {
+   "power_positive_peak_w": 6.211983,
+   "speed_peak_rad_s": 0.4575346,
+   "torque_held_20ms_nm": 40.10989,
+   "torque_peak_nm": 44.89225,
+   "torque_rms_nm": 16.4992
+  },
+  "lsj_lat": {
+   "power_positive_peak_w": 8.434184,
+   "speed_peak_rad_s": 1.373132,
+   "torque_held_20ms_nm": 14.36043,
+   "torque_peak_nm": 14.36148,
+   "torque_rms_nm": 8.029959
+  },
+  "shoulder_aa_left": {
+   "power_positive_peak_w": 0.168932,
+   "speed_peak_rad_s": 0.2155801,
+   "torque_held_20ms_nm": 2.102349,
+   "torque_peak_nm": 4.394402,
+   "torque_rms_nm": 0.3598157
+  },
+  "shoulder_aa_right": {
+   "power_positive_peak_w": 14.44039,
+   "speed_peak_rad_s": 1.550854,
+   "torque_held_20ms_nm": 12.26251,
+   "torque_peak_nm": 12.26332,
+   "torque_rms_nm": 6.533347
+  },
+  "shoulder_fe_left": {
+   "power_positive_peak_w": 14.76374,
+   "speed_peak_rad_s": 1.550065,
+   "torque_held_20ms_nm": 18.54353,
+   "torque_peak_nm": 20.01478,
+   "torque_rms_nm": 9.04232
+  },
+  "shoulder_fe_right": {
+   "power_positive_peak_w": 14.76839,
+   "speed_peak_rad_s": 3.153194,
+   "torque_held_20ms_nm": 18.7225,
+   "torque_peak_nm": 20.30715,
+   "torque_rms_nm": 9.030302
+  },
+  "shoulder_ier_left": {
+   "power_positive_peak_w": 0.009122008,
+   "speed_peak_rad_s": 0.3812825,
+   "torque_held_20ms_nm": 0.03686534,
+   "torque_peak_nm": 0.1912682,
+   "torque_rms_nm": 0.01330883
+  },
+  "shoulder_ier_right": {
+   "power_positive_peak_w": 0.2929466,
+   "speed_peak_rad_s": 3.143159,
+   "torque_held_20ms_nm": 0.1646715,
+   "torque_peak_nm": 0.1672082,
+   "torque_rms_nm": 0.07880166
+  },
+  "toe_left": {
+   "power_positive_peak_w": 0.0,
+   "speed_peak_rad_s": 16.84954,
+   "torque_held_20ms_nm": 0.0,
+   "torque_peak_nm": 0.0,
+   "torque_rms_nm": 0.0
+  },
+  "toe_right": {
+   "power_positive_peak_w": 0.0,
+   "speed_peak_rad_s": 16.84323,
+   "torque_held_20ms_nm": 0.0,
+   "torque_peak_nm": 0.0,
+   "torque_rms_nm": 0.0
+  }
+ },
+ "joint_loads_from": "every passing run of the gate's own cases",
+ "locked_joints": {
+  "joints": [
+   "cj_ax",
+   "cj_fe",
+   "cj_lat",
+   "tj_ax",
+   "tj_fe",
+   "tj_lat",
+   "wrist_left",
+   "wrist_right"
+  ],
+  "method": "removed with mujoco.MjSpec; each body fixed to its parent at the joint's starting angle"
+ },
+ "milestone": "payload",
+ "numerics": {
+  "cone": "elliptic",
+  "impratio": 10.0,
+  "integrator": "implicitfast",
+  "iterations": 100,
+  "ls_iterations": 50,
+  "noslip_iterations": 0,
+  "solver": "newton",
+  "timestep_s": 0.00025,
+  "tolerance": 1e-08
+ },
+ "passed": 1,
+ "schema": "proto-result/1",
+ "wall_s_per_simulated_s": 3.616532
+}
