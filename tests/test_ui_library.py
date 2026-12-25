@@ -248,7 +248,7 @@ def test_g_c4_current_briefs_their_hashes_and_citing_memos(lib):
         assert [b["path"] for b in cur] == [path]
         # the gate's equality holds once `fy state` has run on the brief's commit (checked at the checkpoint); here the page reports it truly
         assert cur[0]["state_sha"] == state_sha[track] and cur[0]["state_matches"] == cur[0]["sha256"].startswith(state_sha[track])
-    assert sum(b["current"] for t in briefs["tracks"] for b in t["briefs"]) == len(current) == 2
+    assert sum(b["current"] for t in briefs["tracks"] for b in t["briefs"]) == len(current) == 3
 
 
 # ---- the pages
@@ -330,7 +330,7 @@ extra.tracks = $$(".sec-library h2").map((e) => e.textContent);
     assert r["memoRows"] == len(py_memos()) and r["first"].startswith("#/library/memo/")
     plain = lambda s: re.sub(r"[\s*`⧉-]+", " ", s).strip()  # rendered text against the Markdown: markup and the copy buttons' glyph aside
     assert plain(r["summary"]).startswith("Decision summary " + plain(py_summary(py_memos()["memo76"][2]))[:200])
-    assert r["mentions"] > 0 and r["current"] == 2 and any(t.startswith("architecture") for t in r["tracks"])
+    assert r["mentions"] > 0 and r["current"] == 3 and any(t.startswith("architecture") for t in r["tracks"])
     # G-C1: the record page's evidence links land on anchors the decision page has
     anchors = {d["id"]: {c["label"] for c in d["clauses"]} for d in get(app, "/api/library/decisions")["decisions"]}
     ev = [e for e in build.build_root(REPO).docs["lc.fall-hand-arm"]["evidence"] if e["kind"] == "decision"]
