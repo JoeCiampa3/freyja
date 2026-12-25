@@ -1,6 +1,6 @@
 # Memo 158b: the geared motor in the thigh bone is now a pick you can switch
 
-STATE: pending
+STATE: base 47e6ea2341d1 | brief architecture sha256:1b95d98f2eda, ariadne sha256:97e5b717332b | snapshot sha256:08f442c49af1 | tests 5030/5119 | dirty no
 
 **Review: light.** Reading time about three minutes. Nothing to decide.
 
@@ -62,4 +62,4 @@ Cables past the turning joint, the motor's housing as a piece of the bone, beari
 
 - **My first run stacked the thigh in an order that can't be built,** with the knee motor above the joint that turns the leg. It read 14.2 mm short. The turning motor may now sit only 110 to 200 mm below the hip, which keeps the order right, and a test checks it. Memo 159 had already warned of this.
 
-**Tests.** pending
+**Tests.** 5030 of 5119 tests pass. Two fail: the known cloud ones in `tests/test_workbench.py` (the top bar at 1100 and 1280 px, a font difference), not from this work. The rest are skipped or expected to fail. One page test in `tests/test_ui_graph.py` failed once while the machine was busy, and passed before that and twice after it on the same files.
