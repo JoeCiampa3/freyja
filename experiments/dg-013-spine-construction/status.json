@@ -1,0 +1,199 @@
+{
+ "schema": "agent-status/1",
+ "goal": "dg-013-spine-construction",
+ "title": "Fix the spine's known construction problems, starting with the cable bosses",
+ "phase": "j2-awaiting-joe",
+ "placement": "cloud",
+ "models": {
+  "daedalus": "fable",
+  "athena": "sonnet"
+ },
+ "approaches": [
+  {
+   "id": "A0",
+   "title": "Baseline re-measured",
+   "idea": "Round 3's layout through this goal's scorer.",
+   "state": "promising",
+   "why": "Round 3 reproduced: canal -1.17 mm, cable 4.63, flares 5, pads 8; reach 18.5 vs 17.9 (denser sampling). claims C1-C3",
+   "athena": null,
+   "links": [
+    "experiments/dg-013-spine-construction/package/claims.md"
+   ]
+  },
+  {
+   "id": "A1",
+   "title": "Slim metal boss",
+   "idea": "No printed wall outside the bush.",
+   "state": "disproven",
+   "why": "Slim boss alone still reaches 17.0 mm (C7)",
+   "athena": null,
+   "links": [
+    "experiments/dg-013-spine-construction/package/claims.md"
+   ]
+  },
+  {
+   "id": "A2",
+   "title": "Thinner cable, more of them",
+   "idea": "3.18 mm 7x19 in place of 4 mm.",
+   "state": "disproven",
+   "why": "Indication only, scored with the wall-less ear (C11)",
+   "athena": null,
+   "links": [
+    "experiments/dg-013-spine-construction/package/claims.md"
+   ]
+  },
+  {
+   "id": "A3",
+   "title": "Tubes moved in, ratio kept",
+   "idea": "Levers cut until the reach is 10 mm, level by level.",
+   "state": "disproven",
+   "why": "Printed bosses moved in at ratio 0.57: no admissible ratio, canal cut, cable factor 3.71 (C8)",
+   "athena": null,
+   "links": [
+    "experiments/dg-013-spine-construction/package/claims.md"
+   ]
+  },
+  {
+   "id": "A4",
+   "title": "Free front-to-back ratio per level",
+   "idea": "The front comes in, the back stays.",
+   "state": "promising",
+   "why": "One column ratio of 0.44 instead of 0.57 lets the front come in; used by the lead layout (C14)",
+   "athena": null,
+   "links": [
+    "experiments/dg-013-spine-construction/package/claims.md"
+   ]
+  },
+  {
+   "id": "A5",
+   "title": "Back bosses into the lamina",
+   "idea": "Back tubes moved sideways into bone.",
+   "state": "promising",
+   "why": "Back pair at 11 or 13 mm clears the pads and admits the 10 mm thin-wall layout (C11, C18)",
+   "athena": null,
+   "links": [
+    "experiments/dg-013-spine-construction/package/claims.md"
+   ]
+  },
+  {
+   "id": "A6",
+   "title": "Side tubes in",
+   "idea": "Side levers cut or metal ears.",
+   "state": "promising",
+   "why": "Side tubes moved in 2 to 3 mm with plate ears pass; side stiffness kept 0.75 to 0.87 (C14, C22)",
+   "athena": null,
+   "links": [
+    "experiments/dg-013-spine-construction/package/claims.md"
+   ]
+  },
+  {
+   "id": "A7",
+   "title": "Two zones",
+   "idea": "A layout for T9 to T12 and one for L1 to S1.",
+   "state": "abandoned",
+   "why": "Not needed as a separate idea: the search already sets each level on its own",
+   "athena": null,
+   "links": [
+    "experiments/dg-013-spine-construction/package/claims.md"
+   ]
+  },
+  {
+   "id": "A8",
+   "title": "Plate ears",
+   "idea": "Bushes in ears of the aluminium end plates, bare lined cable between.",
+   "state": "promising",
+   "why": "Plate ears: 10 mm only with a 1.0 mm wall or no bush (C11, C12); a 1.5 mm round ear needs 12 mm (C13)",
+   "athena": null,
+   "links": [
+    "experiments/dg-013-spine-construction/package/claims.md"
+   ]
+  },
+  {
+   "id": "A9",
+   "title": "Vertebra load path",
+   "idea": "Free body of each vertebra; joint options.",
+   "state": "promising",
+   "why": "Vertebra passes at most 39 N m (58 factored), not 121 to 214; four M3 do not fit above L3 (C18-C21)",
+   "athena": null,
+   "links": [
+    "experiments/dg-013-spine-construction/package/claims.md"
+   ]
+  },
+  {
+   "id": "A10",
+   "title": "Mouths and pads",
+   "idea": "Flares and pad overlaps on the chosen layout.",
+   "state": "promising",
+   "why": "Pads clear at 11 or 13 mm spacing (C18); flares still fail the approved rule, 3 short (C16)",
+   "athena": null,
+   "links": [
+    "experiments/dg-013-spine-construction/package/claims.md"
+   ]
+  },
+  {
+   "id": "A11",
+   "title": "Drive side effects",
+   "idea": "What the boss fix does to memo 137's findings.",
+   "state": "promising",
+   "why": "Table only: front sector 25.9 to 18.2 mm, front pull x1.42 (C24)",
+   "athena": null,
+   "links": [
+    "experiments/dg-013-spine-construction/package/claims.md"
+   ]
+  }
+ ],
+ "findings": [
+  {
+   "text": "Cable bosses fit inside 10 mm only with a 1.0 mm-wall metal ear or no bush, at 1 % cable margin; a 1.5 mm-wall ear or the printed boss needs 11 to 12 mm",
+   "verdict": "weakened",
+   "links": [
+    "experiments/dg-013-spine-construction/report.md"
+   ]
+  },
+  {
+   "text": "No boss or cable meets the skin: 11.3 mm round 3, 12.9 to 15.9 mm on the options",
+   "verdict": "upheld",
+   "links": [
+    "experiments/dg-013-spine-construction/report.md"
+   ]
+  },
+  {
+   "text": "Stop pad overlap goes away with the back pair at 13 mm instead of 9",
+   "verdict": "upheld",
+   "links": [
+    "experiments/dg-013-spine-construction/report.md"
+   ]
+  },
+  {
+   "text": "A vertebra passes about 39 to 43 N m in bending, not 121 to 214; four M3 do not fit from T9 to L2",
+   "verdict": "weakened",
+   "links": [
+    "experiments/dg-013-spine-construction/report.md"
+   ]
+  },
+  {
+   "text": "Flare room, the flare's bell, the T9 to L2 joint and the back ear arms are unsolved on every layout",
+   "verdict": "upheld",
+   "links": [
+    "experiments/dg-013-spine-construction/report.md"
+   ]
+  }
+ ],
+ "questions": [],
+ "rounds": 3,
+ "clock": {
+  "p1-explore": {
+   "minutes": 25,
+   "turns": 30
+  },
+  "p2-execute": {
+   "minutes": 60,
+   "turns": 60
+  },
+  "p3-review": {
+   "minutes": 150,
+   "turns": 90
+  }
+ },
+ "updated_commit": "d7b9bac5ae3e"
+}

@@ -1,0 +1,20 @@
+# dg-013 resume note
+
+State: FINISHED. Three referee rounds done (cap), report.md and docs/memos/memo144-spine-construction.md written, status.json at j2-awaiting-joe, everything pushed on `claude/project-thread-zmmssi`. No pull request (overnight rules). The one page for Joe is /mnt/project-files/holiday-window/review-shelf/memo144.md.
+
+If picked up again: the open items are in report.md under "Limits" and in responses/response-3.md (corrections stated but not refereed; claims.md is as review 3 saw it).
+
+Environment after a container restart:
+- `pip install --ignore-installed pyparsing -r requirements.txt` (system Python 3.13, no .venv).
+- Meshes are git-ignored. Rebuild: sparse-checkout BodyParts3D (commit 2c83c698, the BPnn STL ids named in `tools/skeleton/*.py`), run the `tools/skeleton` fit scripts, copy the four skeleton OBJ files and the body OBJ into `package/inputs/meshes/`, then `git checkout -- data/skeleton/`. `conlib.check_meshes()` checks the hashes (5c7ab4dc7df0, 4bdb437b0b77, b5572660f204, f9aa755e34b4).
+- Run order and times: `package/README.md`.
+
+## After Joe's answers (2026-12-23)
+
+State: pull request 178 is open from this branch (merged with main). Memo 144 holds Joe's answers; `decisions/0064-spine-cable-positions.md` is proposed; `docs/levers.md` has the run's rows. All committed and pushed.
+
+Left to do:
+1. Done: `fy test` finished; the result is in the pull request (two files red, the same two as main).
+2. Nothing else. The next spine round waits on dg-015; the coordinator says when.
+3. Done: the new record is 0064 (0059 to 0063 are reserved for Brisingamen).
+4. Done: 2847 N is in the record as the coordinator's pick.

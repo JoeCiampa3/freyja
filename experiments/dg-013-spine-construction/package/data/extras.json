@@ -1,0 +1,319 @@
+{
+ "drive": {
+  "memo137_travel_back_flex_mm": 43.94,
+  "sector_at_l5s1": {
+   "back": {
+    "lead_radius_mm": 41.4,
+    "lead_radius_over_d": 10.35,
+    "pull_for_same_torque_ratio": 1.0966,
+    "round3_radius_mm": 45.4,
+    "round3_radius_over_d": 11.35
+   },
+   "front": {
+    "lead_radius_mm": 18.216,
+    "lead_radius_over_d": 4.554,
+    "pull_for_same_torque_ratio": 1.4206,
+    "round3_radius_mm": 25.878,
+    "round3_radius_over_d": 6.4695
+   },
+   "side": {
+    "lead_radius_mm": 31.1,
+    "lead_radius_over_d": 7.775,
+    "pull_for_same_torque_ratio": 1.0723,
+    "round3_radius_mm": 33.35,
+    "round3_radius_over_d": 8.3375
+   }
+  },
+  "travel": {
+   "lead": {
+    "back_ext_mm": 13.6694,
+    "back_flex_mm": 39.3459,
+    "front_flex_mm": 17.3122,
+    "side_each_way_mm": 12.4872
+   },
+   "round3": {
+    "back_ext_mm": 14.8847,
+    "back_flex_mm": 43.9413,
+    "front_flex_mm": 25.0466,
+    "side_each_way_mm": 13.8948
+   }
+  }
+ },
+ "generated_by": "package/scripts/extras.py",
+ "levers": [
+  {
+   "back": {
+    "lead_mm": 35.05,
+    "lead_share": 1.1881,
+    "round3_mm": 33.55,
+    "round3_share": 1.1373
+   },
+   "body_depth_mm": 29.5,
+   "body_width_mm": 30.7,
+   "front": {
+    "lead_mm": 15.422,
+    "lead_share": 0.5228,
+    "round3_mm": 19.1235,
+    "round3_share": 0.6483
+   },
+   "level": "T9/10",
+   "side": {
+    "lead_mm": 19.35,
+    "lead_share": 1.2606,
+    "round3_mm": 21.35,
+    "round3_share": 1.3909
+   }
+  },
+  {
+   "back": {
+    "lead_mm": 34.4,
+    "lead_share": 1.1701,
+    "round3_mm": 33.65,
+    "round3_share": 1.1446
+   },
+   "body_depth_mm": 29.4,
+   "body_width_mm": 31.3,
+   "front": {
+    "lead_mm": 15.136,
+    "lead_share": 0.5148,
+    "round3_mm": 19.1805,
+    "round3_share": 0.6524
+   },
+   "level": "T10/11",
+   "side": {
+    "lead_mm": 19.4,
+    "lead_share": 1.2396,
+    "round3_mm": 21.65,
+    "round3_share": 1.3834
+   }
+  },
+  {
+   "back": {
+    "lead_mm": 33.9174,
+    "lead_share": 1.0977,
+    "round3_mm": 33.9174,
+    "round3_share": 1.0977
+   },
+   "body_depth_mm": 30.9,
+   "body_width_mm": 31.9,
+   "front": {
+    "lead_mm": 14.9237,
+    "lead_share": 0.483,
+    "round3_mm": 19.3329,
+    "round3_share": 0.6257
+   },
+   "level": "T11/12",
+   "side": {
+    "lead_mm": 19.7,
+    "lead_share": 1.2351,
+    "round3_mm": 21.95,
+    "round3_share": 1.3762
+   }
+  },
+  {
+   "back": {
+    "lead_mm": 34.5119,
+    "lead_share": 1.1353,
+    "round3_mm": 38.5119,
+    "round3_share": 1.2668
+   },
+   "body_depth_mm": 30.4,
+   "body_width_mm": 33.4,
+   "front": {
+    "lead_mm": 15.1852,
+    "lead_share": 0.4995,
+    "round3_mm": 21.9518,
+    "round3_share": 0.7221
+   },
+   "level": "T12/L1",
+   "side": {
+    "lead_mm": 20.7,
+    "lead_share": 1.2395,
+    "round3_mm": 22.7,
+    "round3_share": 1.3593
+   }
+  },
+  {
+   "back": {
+    "lead_mm": 37.4649,
+    "lead_share": 1.27,
+    "round3_mm": 40.9649,
+    "round3_share": 1.3886
+   },
+   "body_depth_mm": 29.5,
+   "body_width_mm": 31.4,
+   "front": {
+    "lead_mm": 16.4846,
+    "lead_share": 0.5588,
+    "round3_mm": 23.35,
+    "round3_share": 0.7915
+   },
+   "level": "L1/2",
+   "side": {
+    "lead_mm": 19.95,
+    "lead_share": 1.2707,
+    "round3_mm": 21.7,
+    "round3_share": 1.3822
+   }
+  },
+  {
+   "back": {
+    "lead_mm": 38.8596,
+    "lead_share": 1.2182,
+    "round3_mm": 43.8596,
+    "round3_share": 1.3749
+   },
+   "body_depth_mm": 31.9,
+   "body_width_mm": 36.1,
+   "front": {
+    "lead_mm": 17.0982,
+    "lead_share": 0.536,
+    "round3_mm": 25.0,
+    "round3_share": 0.7837
+   },
+   "level": "L2/3",
+   "side": {
+    "lead_mm": 20.8,
+    "lead_share": 1.1524,
+    "round3_mm": 24.05,
+    "round3_share": 1.3324
+   }
+  },
+  {
+   "back": {
+    "lead_mm": 40.5921,
+    "lead_share": 1.1904,
+    "round3_mm": 46.8421,
+    "round3_share": 1.3737
+   },
+   "body_depth_mm": 34.1,
+   "body_width_mm": 41.1,
+   "front": {
+    "lead_mm": 17.8605,
+    "lead_share": 0.5238,
+    "round3_mm": 26.7,
+    "round3_share": 0.783
+   },
+   "level": "L3/4",
+   "side": {
+    "lead_mm": 23.3,
+    "lead_share": 1.1338,
+    "round3_mm": 26.55,
+    "round3_share": 1.292
+   }
+  },
+  {
+   "back": {
+    "lead_mm": 42.121,
+    "lead_share": 1.1114,
+    "round3_mm": 48.8,
+    "round3_share": 1.2876
+   },
+   "body_depth_mm": 37.9,
+   "body_width_mm": 50.6,
+   "front": {
+    "lead_mm": 18.5332,
+    "lead_share": 0.489,
+    "round3_mm": 27.816,
+    "round3_share": 0.7339
+   },
+   "level": "L4/5",
+   "side": {
+    "lead_mm": 28.55,
+    "lead_share": 1.1285,
+    "round3_mm": 31.3,
+    "round3_share": 1.2372
+   }
+  },
+  {
+   "back": {
+    "lead_mm": 41.4,
+    "lead_share": 1.0049,
+    "round3_mm": 45.4,
+    "round3_share": 1.1019
+   },
+   "body_depth_mm": 41.2,
+   "body_width_mm": 54.7,
+   "front": {
+    "lead_mm": 18.216,
+    "lead_share": 0.4421,
+    "round3_mm": 25.878,
+    "round3_share": 0.6281
+   },
+   "level": "L5/S1",
+   "side": {
+    "lead_mm": 31.1,
+    "lead_share": 1.1371,
+    "round3_mm": 33.35,
+    "round3_share": 1.2194
+   }
+  }
+ ],
+ "schema": "dg-013-extras/1",
+ "skin": {
+  "L1": {
+   "bone_to_back_skin_mm": 13.0156,
+   "lead_boss_to_skin_mm": 24.9404,
+   "round3_boss_to_skin_mm": 19.5564
+  },
+  "L2": {
+   "bone_to_back_skin_mm": 5.8485,
+   "lead_boss_to_skin_mm": 22.2289,
+   "round3_boss_to_skin_mm": 15.8564
+  },
+  "L3": {
+   "bone_to_back_skin_mm": 5.3942,
+   "lead_boss_to_skin_mm": 19.3778,
+   "round3_boss_to_skin_mm": 11.8461
+  },
+  "L4": {
+   "bone_to_back_skin_mm": 9.2295,
+   "lead_boss_to_skin_mm": 20.0072,
+   "round3_boss_to_skin_mm": 12.1382
+  },
+  "L5": {
+   "bone_to_back_skin_mm": 14.4434,
+   "lead_boss_to_skin_mm": 22.4435,
+   "round3_boss_to_skin_mm": 14.5243
+  },
+  "S": {
+   "bone_to_back_skin_mm": 5.7731,
+   "lead_boss_to_skin_mm": 27.2823,
+   "round3_boss_to_skin_mm": 21.8418
+  },
+  "T10": {
+   "bone_to_back_skin_mm": 7.8964,
+   "lead_boss_to_skin_mm": 21.5491,
+   "round3_boss_to_skin_mm": 20.9049
+  },
+  "T11": {
+   "bone_to_back_skin_mm": 10.6352,
+   "lead_boss_to_skin_mm": 21.4657,
+   "round3_boss_to_skin_mm": 20.7097
+  },
+  "T12": {
+   "bone_to_back_skin_mm": 10.9975,
+   "lead_boss_to_skin_mm": 24.9216,
+   "round3_boss_to_skin_mm": 19.6418
+  },
+  "T9": {
+   "bone_to_back_skin_mm": 10.1334,
+   "lead_boss_to_skin_mm": 22.1195,
+   "round3_boss_to_skin_mm": 22.1212
+  }
+ },
+ "volume": {
+  "lead": {
+   "beyond_10mm_l": 0.0,
+   "boss_volume_l": 0.0564,
+   "outside_bone_l": 0.0504
+  },
+  "n_mc_per_piece": 4000,
+  "round3_print55": {
+   "beyond_10mm_l": 0.0311,
+   "boss_volume_l": 0.1368,
+   "outside_bone_l": 0.1316
+  },
+  "seed": 13
+ }
+}

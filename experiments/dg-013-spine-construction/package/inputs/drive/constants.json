@@ -1,0 +1,106 @@
+{
+ "bowden": {
+  "source": "inputs/maker/cable.md C7 (KIPP K1646, maker PDF) and C6 (Carl Stahl Konkavex); no friction figure on either page",
+  "value": {
+   "kipp_k1646": {
+    "cable_d_mm": 1.5,
+    "max_tension_n": 1000.0,
+    "min_bend_radius_mm": 65.0,
+    "sheath_od_mm": 4.8
+   },
+   "konkavex": {
+    "min_bend_radius_mm": [
+     40.0,
+     50.0
+    ],
+    "od_mm": 5.0,
+    "rope_d_mm": [
+     1.2,
+     1.5
+    ]
+   }
+  }
+ },
+ "cable_factor": {
+  "source": "[design] dg-006 C6 / dg-007 spec 5.3: breaking load at least 4 x the tension",
+  "value": 4.0
+ },
+ "conduit_mu": {
+  "source": "data/shoulder/inputs/packaging.yaml bowden.mu, source_needed there ([design], memo 75); adr-0035 D6(b) runs both",
+  "value": {
+   "bound": 0.2,
+   "nominal": 0.1
+  }
+ },
+ "link_cables": {
+  "steel_7x19_1p59": {
+   "d_mm": 1.59,
+   "e_rope_gpa": 47.5,
+   "mbl_n": 2135.0,
+   "source": "inputs/maker/cable.md C3 Loos SF06379 (480 lb min); E from targets.json cable.steel_7x19 (fetch-summary)"
+  },
+  "steel_7x19_2p38": {
+   "d_mm": 2.38,
+   "e_rope_gpa": 47.5,
+   "mbl_n": 4092.0,
+   "source": "inputs/maker/cable.md C3 Loos SF09479 (920 lb min); E as above"
+  },
+  "steel_7x19_3p18": {
+   "d_mm": 3.18,
+   "e_rope_gpa": 47.5,
+   "mbl_n": 7829.0,
+   "source": "inputs/maker/cable.md C3 Loos SF12579 (1760 lb min); E as above"
+  }
+ },
+ "load_factor": {
+  "source": "ticket (Promising): record 0049 loads at the 1.5 factor on bends; adr-0009 D4",
+  "value": 1.5
+ },
+ "lost_motion_bar_deg": {
+  "source": "adr-0056 D6 B2 (lost motion at reversal under 0.05 deg at one level) and B4 (twist play at most 0.20 deg). Applied to the drive here [design]: with no springs a tendon's lost travel lands on one level, so the drive's lost travel is charged to the level with the shortest lever",
+  "value": {
+   "bend_per_level": 0.05,
+   "twist": 0.2
+  }
+ },
+ "mu_pivot": {
+  "source": "adr-0056 D6 A1: expected 0.15, pass at most 0.22 (PET-P on steel, top of the maker range, fetch-summary)",
+  "value": {
+   "bound": 0.22,
+   "nominal": 0.15
+  }
+ },
+ "pivot_friction_arm_mm_at_rp12": {
+  "source": "adr-0056 Amendments 2026-12-19 (branch claude/spine-pivot-cad): r_p f_zone 24.99 mm at L4/5, r_p 12.00; the 30.9 mm of dg-007's band was r_p 14. Scaled with r_p here [design]",
+  "value": 24.99
+ },
+ "preload_n": {
+  "source": "dg-007 C59 (inputs/r3/lead_column.json as_detailed.cable_preload_n), per cable; searched on the ring column, open for the no-springs column (spec 6)",
+  "value": {
+   "back": 940.9,
+   "front": 1400.0,
+   "side": 300.0
+  }
+ },
+ "rho": {
+  "source": "dg-007 C45, C59: front lever = 0.57 x back lever at 9 of 9 levels (inputs/r3/lead_column.json as_detailed)",
+  "value": 0.57
+ },
+ "speeds_rad_s": {
+  "source": "decisions/0049-spine-load-basis.md D3: peak joint speeds in the moves (brisk forward bend, side bend, twist)",
+  "value": {
+   "fe": 2.29,
+   "side": 1.19,
+   "twist": 1.26
+  }
+ },
+ "tendon": {
+  "source": "dg-006 C19 / inputs/r2/package/data/targets.json cable.steel_7x19: 4 mm row computed 4.69 kN x (4/3)^2, fetch-summary (s3i); 25 d from the same page, fetch-summary",
+  "value": {
+   "d_mm": 4.0,
+   "e_rope_gpa": 47.5,
+   "mbl_n": 8340.0,
+   "min_bend_dia_per_d": 25
+  }
+ }
+}
