@@ -55,8 +55,10 @@ Definitions chosen here where the gates file leaves room (each is in memo 129):
 from __future__ import annotations
 
 import math
+from pathlib import Path
 
 import numpy as np
+import yaml
 
 CONTACT_BW = 0.05        # of body weight. In contact above this: gates.yaml standing_rules.loaded_foot_min_bw's value (memo 129b,
                          # decision 1; 1 N until then, which counted the soft floor's leftover force after a lift as a touch).
@@ -64,9 +66,13 @@ CONTACT_RELEASE_N = 1.0  # N. A foot has let go of the floor once its force fall
 CONTACT_MERGE_S = 0.02   # s. Two contacts of a foot closer together than this, with the force never below CONTACT_RELEASE_N between
                          # them, are one contact: the floor contact's time constant (MuJoCo's default solref, which the model
                          # uses). Memo 129d: the floor force ripples across the contact line for 0.25 to 2.5 ms at lift and landing.
-CONTACT_BLINK_S = 0.002  # s. A foot off the floor for less than this has not left it: one step of the 500 Hz controller (memo 129j, Joe's
+GATES_FILE = Path(__file__).resolve().parents[1] / "scenarios" / "proto" / "gates.yaml"
+_GAP = yaml.safe_load(GATES_FILE.read_text(encoding="utf-8"))["walking_rules"]["contact_gap"]
+CONTACT_BLINK_S = _GAP["ignored_under_ms"] / 1000.0      # s. A foot off the floor for less than this has not left it (memo 129j, Joe's
                          # decision of 2026-12-23). The simulator loses a pressed toe's contact for one of its own steps (0.25 ms).
-CONTACT_BLINK_LIFT_M = 0.0001   # m. ... unless its lowest point rose more than this: what a foot leaving at 0.05 m/s reaches in 2 ms.
+CONTACT_BLINK_LIFT_M = _GAP["unless_risen_mm"] / 1000.0  # m. ... unless its lowest point rose more than this: what a foot leaving at
+                         # 0.05 m/s reaches in 2 ms. The builder's choice, kept by Joe (2026-12-24). The 1.4 m/s verdicts are the same
+                         # for any limit from 0.015 mm to none at all: the highest such gap rose 0.013 mm (memo 129m, 3 seeds).
 STANDING_SETTLE_S = 0.5  # s. gates.yaml standing_rules.cop_margin_mm: "after the first 0.5 s".
 PRE_PUSH_S = 1.0         # s. "The position before the push" is the mean over this long before the push begins.
 SIDES = ("right", "left")
@@ -372,17 +378,28 @@ def flight(trace, loaded_min_bw) -> dict:
 
 # ------------------------------------------------------------------------------ standing gates (M1, M2)
 
-def quiet_excursion(trace, limit_mm, reference_s=(5.0, 10.0)) -> dict:
+def quiet_excursion(trace, limit_mm, reference_s=(5.0, 10.0), to_s=None) -> dict:
     """The largest horizontal distance of the centre of mass from its mean over the reference window, from the start of that
-    window to the end of the run."""
+    window to to_s (None: the end of the run)."""
     ref = _mask(trace, *reference_s)
     if not ref.any():
         return finding("com_excursion", False, None, limit_mm, "mm", detail="the run ends before the reference window")
     mean = trace["com_xy"][ref].mean(axis=0)
-    use = _mask(trace, reference_s[0])
+    use = _mask(trace, reference_s[0], to_s)
     d = np.linalg.norm(trace["com_xy"][use] - mean, axis=1) * 1000.0
     i = int(np.argmax(d))
     return finding("com_excursion", d[i] <= limit_mm, d[i], limit_mm, "mm", trace["t"][use][i])
+
+
+def arm_pose(trace, from_s, to_s, target_deg, tol_deg) -> dict:
+    """M6: the largest difference between the arm joints that were commanded and their angles ({joint: deg}) from from_s to to_s."""
+    m = _mask(trace, from_s, to_s)
+    if not m.any() or trace["t"][-1] < to_s - 1.5 * _dt(trace):
+        return finding("arm_pose", False, None, tol_deg, "deg", detail="the run ended before the pose was over")
+    cols = [trace["joints"].index(n) for n in target_deg]
+    e = np.abs(np.degrees(trace["q"][m][:, cols]) - np.array(list(target_deg.values()), dtype=float))
+    i, j = np.unravel_index(int(np.argmax(e)), e.shape)
+    return finding("arm_pose", e[i, j] <= tol_deg, e[i, j], tol_deg, "deg", trace["t"][m][i], list(target_deg)[j])
 
 
 def knee_bend(trace, limit_deg, from_s=5.0) -> dict:
@@ -488,6 +505,68 @@ def final_heading(trace, limit_deg, target_deg=0.0) -> dict:
     return finding("final_heading", abs(h) <= limit_deg, abs(h), limit_deg, "deg", trace["t"][-1])
 
 
+def circle_radius(trace, from_s, to_s, band_m) -> dict:
+    """M5: the radius of the circle that fits the pelvis's path from from_s to to_s best (least squares of x2 + y2 = 2ax + 2by + c)."""
+    m = _mask(trace, from_s, to_s)
+    p = trace["pelvis_xy"][m]
+    if len(p) < 3:
+        return finding("circle_radius", False, None, list(band_m), "m", detail="the run ended before the circle")
+    o = p.mean(axis=0)
+    x, y = (p - o).T
+    (a, b, c), _, rank, _ = np.linalg.lstsq(np.column_stack([2 * x, 2 * y, np.ones(len(x))]), x * x + y * y, rcond=None)
+    if rank < 3:
+        return finding("circle_radius", False, None, list(band_m), "m", detail="the pelvis did not go round")
+    r = math.sqrt(max(c + a * a + b * b, 0.0))
+    off = float(np.max(np.abs(np.hypot(x - a, y - b) - r)))
+    return finding("circle_radius", band_m[0] <= r <= band_m[1], r, list(band_m), "m", detail=f"the path is at most {1000 * off:.0f} mm off that circle")
+
+
+def heading_change(trace, band_deg, sign) -> dict:
+    """M5: how far the pelvis's heading turned over the whole run, positive the way that was asked for (sign: 1 left, -1 right)."""
+    h = sign * math.degrees(float(trace["pelvis_yaw"][-1] - trace["pelvis_yaw"][0]))
+    return finding("heading_change", band_deg[0] <= h <= band_deg[1], h, list(band_deg), "deg", trace["t"][-1])
+
+
+def leg_length(trace, at_s, leg_m, tol_m) -> dict:
+    """M5: how far along the start line the pelvis is at at_s, when the turn is asked for: the leg, within tol_m."""
+    i = int(np.searchsorted(trace["t"], at_s))
+    if i >= len(trace["t"]):
+        return finding("leg_length", False, None, [leg_m - tol_m, leg_m + tol_m], "m", detail="the run ended before the turn")
+    x = float(trace["pelvis_xy"][i, 0] - trace["pelvis_xy"][0, 0])
+    return finding("leg_length", abs(x - leg_m) <= tol_m, x, [leg_m - tol_m, leg_m + tol_m], "m", trace["t"][i])
+
+
+def turn_time(trace, from_s, to_s, turn_deg, tol_deg, within_s) -> dict:
+    """M5: the time from the turn's command (from_s) until the pelvis's heading is within tol_deg of turn_deg (signed, from its
+    heading at from_s) and stays there until to_s, when she is asked to walk on."""
+    m = np.flatnonzero(_mask(trace, from_s, to_s))
+    if not m.size or trace["t"][-1] < to_s - 1.5 * _dt(trace):
+        return finding("turn_time", False, None, within_s, "s", detail="the run ended before the turn was over")
+    off = np.abs(np.degrees(trace["pelvis_yaw"][m] - trace["pelvis_yaw"][m[0]]) - turn_deg) > tol_deg
+    if off[-1]:
+        return finding("turn_time", False, None, within_s, "s", detail=f"never within {tol_deg:g} deg of {turn_deg:g} deg for good")
+    i = int(np.flatnonzero(off)[-1]) + 1 if off.any() else 0
+    v = float(trace["t"][m[i]] - from_s)
+    return finding("turn_time", v <= within_s, v, within_s, "s", trace["t"][m[i]])
+
+
+def turn_drift(trace, from_s, to_s, limit_m) -> dict:
+    """M5: the pelvis's largest horizontal distance, from from_s to to_s, from where it was at from_s."""
+    m = _mask(trace, from_s, to_s)
+    if not m.any():
+        return finding("turn_drift", False, None, limit_m, "m", detail="the run ended before the turn")
+    p = trace["pelvis_xy"][m]
+    d = np.hypot(*(p - p[0]).T)
+    i = int(np.argmax(d))
+    return finding("turn_drift", d[i] <= limit_m, d[i], limit_m, "m", trace["t"][m][i])
+
+
+def final_position(trace, limit_m) -> dict:
+    """M5: the pelvis's horizontal distance at the last step from where it was at the first."""
+    d = float(np.hypot(*(trace["pelvis_xy"][-1] - trace["pelvis_xy"][0])))
+    return finding("final_position", d <= limit_m, d, limit_m, "m", trace["t"][-1])
+
+
 def cadence(trace, from_m, to_m, band_spm=None) -> dict:
     """Steps a minute over a section of the walk: the touchdowns between the pelvis reaching from_m and reaching to_m, as
     60 x (touchdowns - 1) / (last - first). Report only when no band is given."""
@@ -555,11 +634,26 @@ def _sided(names) -> set:
     return out
 
 
+HELD_S = 0.02                       # joint_loads: a torque counts as held once it lasted this long (ten control steps)
+
+
+def _held_torque(tau, steps) -> np.ndarray:
+    """(n_joints,): the largest |torque| each joint gave without a break for `steps` steps: the maximum over the trace of the least
+    |torque| in a window that long (of the whole trace, when it is shorter)."""
+    low, done = np.abs(np.asarray(tau, dtype=float)), 1
+    steps = min(max(int(steps), 1), len(low))
+    while done < steps:                                     # windows of `done` steps joined pairwise into longer ones
+        k = min(done, steps - done)
+        low, done = np.minimum(low[:-k], low[k:]), done + k
+    return low.max(axis=0)
+
+
 def joint_loads(trace) -> dict:
-    """Per joint: peak and RMS torque, peak speed and peak positive power over the trace (brief section 5, Loads)."""
-    out = {}
+    """Per joint: peak and RMS torque, the largest torque held for HELD_S, peak speed and peak positive power over the trace (brief
+    section 5, Loads). The held torque is there because a motor is not sized by a jolt of one control step (memo 129l section 5)."""
+    out, held = {}, _held_torque(trace["tau"], round(HELD_S / _dt(trace)))
     for j, name in enumerate(trace["joints"]):
         tau, qd = trace["tau"][:, j], trace["qd"][:, j]
         out[name] = {"torque_peak_nm": float(np.max(np.abs(tau))), "torque_rms_nm": float(np.sqrt(np.mean(tau ** 2))),
-                     "speed_peak_rad_s": float(np.max(np.abs(qd))), "power_positive_peak_w": float(max(0.0, np.max(tau * qd)))}
+                     "torque_held_20ms_nm": float(held[j]), "speed_peak_rad_s": float(np.max(np.abs(qd))), "power_positive_peak_w": float(max(0.0, np.max(tau * qd)))}
     return out

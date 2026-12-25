@@ -1,0 +1,482 @@
+{
+ "binding": [
+  {
+   "a": "hip1-board (left)",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -0.0,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "hip1-board (right)",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -0.0,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "hip1-board (left)",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -0.0,
+   "rule": "end planes"
+  },
+  {
+   "a": "hip1-board (right)",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -0.0,
+   "rule": "end planes"
+  },
+  {
+   "a": "hip1-board (left)",
+   "asks_slack": true,
+   "b": "hip-balls 2",
+   "margin_mm": 20.12,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip1-board (right)",
+   "asks_slack": true,
+   "b": "hip-balls 1",
+   "margin_mm": 20.12,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip1-board (left)",
+   "asks_slack": true,
+   "b": "s1-plate",
+   "margin_mm": 20.12,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip1-board (right)",
+   "asks_slack": true,
+   "b": "s1-plate",
+   "margin_mm": 20.12,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip1-board (left)",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": 20.13,
+   "rule": "skin"
+  },
+  {
+   "a": "hip1-board (right)",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": 20.13,
+   "rule": "skin"
+  }
+ ],
+ "converged": true,
+ "estimates": [],
+ "fixed": [
+  {
+   "centre_mm": [
+    -114.41,
+    -46.74,
+    -70.71
+   ],
+   "part": "fall-zones 1",
+   "rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape": {
+    "half": [
+     14.5,
+     29.36,
+     29.36
+    ],
+    "type": "box"
+   }
+  },
+  {
+   "centre_mm": [
+    -114.41,
+    46.74,
+    -70.71
+   ],
+   "part": "fall-zones 2",
+   "rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape": {
+    "half": [
+     14.5,
+     29.36,
+     29.36
+    ],
+    "type": "box"
+   }
+  },
+  {
+   "centre_mm": [
+    -4.96,
+    -143.76,
+    -88.49
+   ],
+   "part": "fall-zones 3",
+   "rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape": {
+    "half": [
+     29.36,
+     14.5,
+     29.36
+    ],
+    "type": "box"
+   }
+  },
+  {
+   "centre_mm": [
+    -4.96,
+    143.76,
+    -88.49
+   ],
+   "part": "fall-zones 4",
+   "rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape": {
+    "half": [
+     29.36,
+     14.5,
+     29.36
+    ],
+    "type": "box"
+   }
+  },
+  {
+   "centre_mm": [
+    -25.7,
+    0.0,
+    -7.0
+   ],
+   "part": "s1-plate",
+   "rpy_deg": [
+    0.0,
+    22.28,
+    0.0
+   ],
+   "shape": {
+    "diameter": 60.0,
+    "length": 12.0,
+    "type": "cylinder"
+   }
+  },
+  {
+   "centre_mm": [
+    0.0,
+    -87.8,
+    -97.75
+   ],
+   "part": "hip-balls 1",
+   "rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape": {
+    "length": 0.0,
+    "radius": 53.3,
+    "type": "capsule"
+   }
+  },
+  {
+   "centre_mm": [
+    0.0,
+    87.8,
+    -97.75
+   ],
+   "part": "hip-balls 2",
+   "rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape": {
+    "length": 0.0,
+    "radius": 53.3,
+    "type": "capsule"
+   }
+  }
+ ],
+ "generated_by": "fy bodyplan place (tools/placement/runs.py)",
+ "held": [
+  {
+   "gap_mm": 0.14,
+   "holder": "pelvis bones",
+   "part": "hip1-board",
+   "reach_mm": 25,
+   "side": "right"
+  },
+  {
+   "gap_mm": 0.19,
+   "holder": "pelvis bones",
+   "part": "hip1-board",
+   "reach_mm": 25,
+   "side": "left"
+  }
+ ],
+ "id": "pl.7d2c69536d67",
+ "inputs": {
+  "bones": "37edd5a7f794",
+  "envelope": "1fc6d23c4c8f",
+  "ledger": "pelvis",
+  "regions": {
+   "across the hip line": {
+    "base": "hull"
+   },
+   "near a bone": {
+    "base": "any",
+    "hold": [
+     "pelvis bones"
+    ],
+    "reach_mm": 25
+   }
+  },
+  "shell_mm": 5.0
+ },
+ "margins": [
+  {
+   "a": "hip1-board (left)",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -0.0,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "hip1-board (right)",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -0.0,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "hip1-board (left)",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -0.0,
+   "rule": "end planes"
+  },
+  {
+   "a": "hip1-board (right)",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -0.0,
+   "rule": "end planes"
+  },
+  {
+   "a": "hip1-board (left)",
+   "asks_slack": true,
+   "b": "hip-balls 2",
+   "margin_mm": 20.12,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip1-board (right)",
+   "asks_slack": true,
+   "b": "hip-balls 1",
+   "margin_mm": 20.12,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip1-board (left)",
+   "asks_slack": true,
+   "b": "s1-plate",
+   "margin_mm": 20.12,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip1-board (right)",
+   "asks_slack": true,
+   "b": "s1-plate",
+   "margin_mm": 20.12,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip1-board (left)",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": 20.13,
+   "rule": "skin"
+  },
+  {
+   "a": "hip1-board (right)",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": 20.13,
+   "rule": "skin"
+  },
+  {
+   "a": "hip1-board (left)",
+   "asks_slack": false,
+   "b": "pelvis bones",
+   "margin_mm": 24.81,
+   "rule": "held"
+  },
+  {
+   "a": "hip1-board (right)",
+   "asks_slack": false,
+   "b": "pelvis bones",
+   "margin_mm": 24.86,
+   "rule": "held"
+  }
+ ],
+ "not_placed": [
+  {
+   "tenant": "hip1-board",
+   "what": "its cables"
+  }
+ ],
+ "outcome": "fits",
+ "parts": [
+  {
+   "axis": [
+    -0.0821,
+    -0.0207,
+    -0.9964
+   ],
+   "centre_mm": [
+    9.76,
+    -80.15,
+    -11.24
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": true,
+   "part": "hip1-board",
+   "region": "near a bone",
+   "rpy_deg": [
+    -175.192,
+    -0.681,
+    112.166
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "half": [
+      32,
+      25.5,
+      8.75
+     ],
+     "type": "box"
+    }
+   ],
+   "tenant": "hip1-board"
+  }
+ ],
+ "proofs": [],
+ "room_alone": [
+  {
+   "best_mm": 20.13,
+   "part": "hip1-board"
+  }
+ ],
+ "sampled_slack_mm": 20.13,
+ "schema": "placement-run/1",
+ "seeds": [
+  20.12,
+  20.1
+ ],
+ "segment": "seg.pelvis",
+ "settings": {
+  "coarse_mm": 12.0,
+  "elite": 4,
+  "fine_mm": 4.0,
+  "lps": 60,
+  "more": 60,
+  "push": 60,
+  "refine": 4,
+  "rethrow": 12,
+  "starts": 16,
+  "throws": 24,
+  "tries": 48
+ },
+ "slack_mm": 20.12,
+ "solver": "3",
+ "spread": {
+  "segment": {
+   "left_l": 3.965,
+   "need_l": 1.038,
+   "ok": true
+  }
+ },
+ "starts_used": 16,
+ "tenants": [
+  {
+   "count": 1,
+   "id": "torque-box",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "fall-zones",
+   "role": "reserve"
+  },
+  {
+   "count": 1,
+   "id": "shell-skin",
+   "role": "wall"
+  },
+  {
+   "count": 1,
+   "id": "harness",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "comms-imu",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "sensors",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "s1-plate",
+   "role": "fixed"
+  },
+  {
+   "count": 2,
+   "id": "hip1-motor",
+   "role": "near"
+  },
+  {
+   "count": 2,
+   "id": "hip1-mount",
+   "role": "attached"
+  },
+  {
+   "count": 2,
+   "id": "hip1-board",
+   "role": "float"
+  },
+  {
+   "count": 1,
+   "id": "hip-balls",
+   "role": "fixed"
+  }
+ ],
+ "variant": {
+  "without": "hip1-motor"
+ }
+}

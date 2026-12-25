@@ -1,0 +1,12 @@
+# Memo 148 (body plans brief 3): head neck with what holds its parts. Sizes from memo 143, estimates unless marked known.
+schema: fitout/1
+id: fo.head_neck.locked-a
+segment: seg.head_neck
+status: proposed
+summary: "A head with nothing described in it yet; the ballast memo 143 lists is not counted."
+source: "memo 148; memo 143"
+answers: null
+supports:
+  jnt.cervicothoracic: [sp.cervicothoracic.rigid, sp.cervicothoracic.ak45-mounted]
+tenants:
+  - {id: sensors, name: "Sensors: 1 x Reader board for the locked joints' chips, to be made; 3 x Magnet-and-chip encoder on the joint (MagnTek MT6835)", volume_l: 0.0075, mass_kg: 0.013, confidence: estimate, source: "data/sensors/sensor-list.md (memo 139, set R)"}

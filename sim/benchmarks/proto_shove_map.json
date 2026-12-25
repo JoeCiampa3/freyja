@@ -35,27 +35,27 @@
  "generated_by": "fy proto shovemap",
  "inputs": {
   "controllers": {
-   "sim/controllers/wbc.py": "8bfb31d32b29ff94",
+   "sim/controllers/wbc.py": "d5df807d9b4466b7",
    "sim/controllers/wbc_balance.py": "02a7a481abc82b95",
-   "sim/controllers/wbc_model.py": "174536bfd9f7fef6",
+   "sim/controllers/wbc_model.py": "5e53520e4e024cc8",
    "sim/controllers/wbc_qp.py": "9ea40a72022e2cde",
-   "sim/controllers/wbc_step.py": "d3462f2f1d4783f6",
-   "sim/controllers/wbc_walk.py": "f912bbc71948ea9c"
+   "sim/controllers/wbc_step.py": "7916965855afa2b7",
+   "sim/controllers/wbc_walk.py": "ccfa766986a38803"
   },
   "gates": {
-   "sim/scenarios/proto/gates.yaml": "489cd157612a6049"
+   "sim/scenarios/proto/gates.yaml": "ae0687efb0722c94"
   },
   "harness": {
    "sim/scripts/leanpose.py": "e7c02ba733449509",
-   "sim/scripts/proto.py": "0447223e95f3fde9",
+   "sim/scripts/proto.py": "78be23528a2407fb",
    "sim/scripts/protogate.py": "655309d341723ce8",
-   "sim/scripts/protoresult.py": "c09af40a0e53d784",
+   "sim/scripts/protoresult.py": "a43fe4157520b910",
    "sim/scripts/protoshovemap.py": "72f09e3c2443dc90",
    "sim/scripts/simrun.py": "c0e4129d8d379c06"
   },
   "metrics": {
-   "sim/scripts/protometrics.py": "e8c68feeaef05c41",
-   "sim/scripts/protoplants.py": "32070c007a14c6d8"
+   "sim/scripts/protometrics.py": "2564e02118afe2a6",
+   "sim/scripts/protoplants.py": "d4e8b67bf0782800"
   },
   "model": {
    "params/snapshot.csv": "08f442c49af1f9c0",
@@ -63,8 +63,8 @@
   },
   "scenarios": {
    "sim/scenarios/proto/options.yaml": "802c94615273931f",
-   "sim/scenarios/proto/stand.yaml": "f34da057b1d22031",
-   "sim/scenarios/proto/step.yaml": "a11bf159317b0f49"
+   "sim/scenarios/proto/stand.yaml": "8d9c428e99119499",
+   "sim/scenarios/proto/step.yaml": "97ce17b125b79418"
   }
  },
  "on_the_spot": {
@@ -661,27 +661,27 @@
     ],
     [
      0.75,
-     1
-    ],
-    [
-     0.875,
      0
     ],
     [
-     0.8125,
+     0.625,
      0
     ],
     [
-     0.78125,
+     0.5625,
      1
     ],
     [
-     0.796875,
+     0.59375,
+     0
+    ],
+    [
+     0.578125,
      0
     ]
    ],
-   "failed_mps": 0.796875,
-   "survived_mps": 0.78125
+   "failed_mps": 0.578125,
+   "survived_mps": 0.5625
   },
   "112.5": {
    "capped": 0,
@@ -867,31 +867,31 @@
     ],
     [
      0.5,
+     1
+    ],
+    [
+     0.75,
      0
     ],
     [
-     0.25,
+     0.625,
      1
     ],
     [
-     0.375,
+     0.6875,
      1
     ],
     [
-     0.4375,
-     1
+     0.71875,
+     0
     ],
     [
-     0.46875,
-     1
-    ],
-    [
-     0.484375,
+     0.703125,
      1
     ]
    ],
-   "failed_mps": 0.5,
-   "survived_mps": 0.484375
+   "failed_mps": 0.71875,
+   "survived_mps": 0.703125
   },
   "225": {
    "capped": 0,
@@ -1042,31 +1042,31 @@
     ],
     [
      0.5,
+     1
+    ],
+    [
+     0.75,
      0
     ],
     [
-     0.25,
-     1
-    ],
-    [
-     0.375,
-     1
-    ],
-    [
-     0.4375,
-     1
-    ],
-    [
-     0.46875,
+     0.625,
      0
     ],
     [
-     0.453125,
-     1
+     0.5625,
+     0
+    ],
+    [
+     0.53125,
+     0
+    ],
+    [
+     0.515625,
+     0
     ]
    ],
-   "failed_mps": 0.46875,
-   "survived_mps": 0.453125
+   "failed_mps": 0.515625,
+   "survived_mps": 0.5
   },
   "337.5": {
    "capped": 0,
@@ -1089,19 +1089,19 @@
     ],
     [
      0.6875,
+     1
+    ],
+    [
+     0.71875,
      0
     ],
     [
-     0.65625,
-     1
-    ],
-    [
-     0.671875,
+     0.703125,
      1
     ]
    ],
-   "failed_mps": 0.6875,
-   "survived_mps": 0.671875
+   "failed_mps": 0.71875,
+   "survived_mps": 0.703125
   },
   "45": {
    "capped": 0,
@@ -1112,31 +1112,31 @@
     ],
     [
      0.5,
+     1
+    ],
+    [
+     0.75,
      0
     ],
     [
-     0.25,
-     1
+     0.625,
+     0
     ],
     [
-     0.375,
-     1
+     0.5625,
+     0
     ],
     [
-     0.4375,
-     1
+     0.53125,
+     0
     ],
     [
-     0.46875,
-     1
-    ],
-    [
-     0.484375,
-     1
+     0.515625,
+     0
     ]
    ],
-   "failed_mps": 0.5,
-   "survived_mps": 0.484375
+   "failed_mps": 0.515625,
+   "survived_mps": 0.5
   },
   "67.5": {
    "capped": 0,

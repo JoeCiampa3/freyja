@@ -7,7 +7,11 @@ first test below says so before the table is compared. Memo 113b's ledgers (14.3
 new usable volumes (on_live_ledgers, hand-checked on two rows below).
 
 Memo 110 brings every segment into scope. The brief's appendix still holds for the plans that keep the brief's shoulder split
-(pitch-roll-thorax): the two hip splits put the same parts in the pelvis, and the new splits touch no trunk segment. G2 becomes 288 plans."""
+(pitch-roll-thorax): the two hip splits put the same parts in the pelvis, and the new splits touch no trunk segment. G2 becomes 288 plans.
+
+Joe retired those 288 bare plans on 2026-12-23 (memo 148 decision 5) and set the catch-rig allowance to zero. The hand sums still check level 0's
+arithmetic, so they are held against the seed as it was (`bare_seed`); the live board is checked as it is."""
+import copy
 import json
 import sys
 from pathlib import Path
@@ -81,6 +85,26 @@ def fresh():
     return level0.build_doc(load.load(ROOT), com.read_model(ROOT))
 
 
+CATCH_RIG = {"volume_l": 0.05, "mass_kg": 0.1}      # as it was until 2026-12-23
+
+
+@pytest.fixture(scope="module")
+def bare_seed():
+    """Level 0 of the seed before memo 148: what Joe retired put back, what memo 148 added left out, the catch-rig allowance as it was."""
+    inp = copy.deepcopy(load.load(ROOT))
+    items = [f.data for f in inp.fitouts.values()] + [sp for f in inp.split_sets.values() for sp in f.data["splits"]]
+    back = {d["id"] for d in items if d["status"] == "retired"}
+    assert len(back) == 9 + 18
+    for d in items:
+        if d["id"] != "fo.hand.bare-a":              # nothing mounts in the hand: both sets carry it
+            d.pop("retired_because", None)
+            d.update({"status": "proposed"} if d["id"] in back else {"status": "retired", "retired_because": "not in this seed"})
+    next(t for t in inp.allowances.data["segments"]["seg.thorax"] if t["id"] == "catch-rig-hardpoint").update(CATCH_RIG)
+    doc = level0.build_doc(inp, com.read_model(ROOT))
+    assert doc["problems"] == []
+    return doc
+
+
 def key(p):
     s = p["splits"]
     return tuple(render.short(s[k]) for k in ("sys.spine", "sys.battery", "sys.compute"))
@@ -118,14 +142,28 @@ def test_g1_the_seed_validates():
     assert [str(p) for p in validate.validate(load.load(ROOT))] == []
 
 
-def test_g2_the_body_plans_and_their_bands(fresh):
-    """Memo 110: 12 trunk plans x 3 shoulder x 2 hip x 2 knee x 2 ankle splits (elbow and neck have one each) = 288."""
-    assert fresh["counts"] == {"plans": 288, "clear": 0, "tight": 88, "over": 200, "blocked": 0}   # memo 115: the spine column (was 24 / 104 / 160 after memo 109c)
-    assert fresh["scope"] == SCOPE
+def test_g2_the_body_plans_and_their_bands(bare_seed, fresh):
+    """Memo 110: 12 trunk plans x 3 shoulder x 2 hip x 2 knee x 2 ankle splits (elbow and neck have one each) = 288, retired by Joe (memo 148). The
+    mounted parts: 6 spine x 3 battery x 2 neck x 2 ankle x 2 elbow = 144. The 24 that joined the bare chest to the mounted legs went with that chest."""
+    assert bare_seed["counts"] == {"plans": 288, "clear": 0, "tight": 88, "over": 200, "blocked": 0}   # memo 115 (was 24 / 104 / 160 after memo 109c)
+    assert fresh["counts"] == {"plans": 144, "clear": 0, "tight": 0, "over": 144, "blocked": 0}
+    assert fresh["scope"] == bare_seed["scope"] == SCOPE
 
 
-def test_g3_the_fills_match_the_appendix(fresh):
-    plans = brief_shoulder(fresh["plans"])
+def test_what_joe_retired_is_in_no_plan_and_the_catch_rig_takes_nothing(fresh):
+    inp = load.load(ROOT)
+    items = [f.data for f in inp.fitouts.values()] + [sp for f in inp.split_sets.values() for sp in f.data["splits"]]
+    gone = {d["id"] for d in items if d["status"] == "retired"}
+    used = {v for p in fresh["plans"] for v in (*p["fitouts"].values(), *p["splits"].values())}
+    assert not gone & used
+    assert all("Joe, 2026-12-23" in d["retired_because"] for d in items if d["id"] in gone)
+    assert not any(d["id"].startswith("sp.spine.split-") for d in items if d["id"] in gone)      # Joe keeps a bend motor at the top of the spine open
+    rig = next(t for t in inp.allowances.data["segments"]["seg.thorax"] if t["id"] == "catch-rig-hardpoint")
+    assert (rig["volume_l"], rig["mass_kg"]) == (0.0, 0.0)
+
+
+def test_g3_the_fills_match_the_appendix(bare_seed):
+    plans = brief_shoulder(bare_seed["plans"])
     assert [key(p) for p in plans[:8]] == ORDER
     for p in plans[:8]:
         t, a, pv, b = EXPECTED[key(p)]
@@ -139,8 +177,8 @@ def test_g3_the_fills_match_the_appendix(fresh):
         assert any(abs(p["segments"]["seg.thorax"]["fill_pct"] - on_live_ledgers(t + D_T, 0, 0)[0]) <= TOL_PP for t in ALL_PELVIS_THORAX)
 
 
-def test_g3_the_appendix_masses(fresh):
-    by = {key(p): p for p in brief_shoulder(fresh["plans"])}
+def test_g3_the_appendix_masses(bare_seed):
+    by = {key(p): p for p in brief_shoulder(bare_seed["plans"])}
     m = lambda k: tuple(by[k]["segments"][s]["mass_kg"] for s in ("seg.thorax", "seg.abdomen", "seg.pelvis"))
     assert m(("all-thorax", "thorax", "carrier-thorax")) == (18.18, 1.84, 6.45)      # lower ribs 0.15 -> 0.05 (memo 109b) -> 0.02 kg (112c); memo 115: column 0.02 / 0.22 kg
     assert m(("all-thorax", "abdomen", "carrier-thorax")) == (14.88, 5.14, 6.45)
@@ -150,9 +188,9 @@ def test_no_open_ports_once_every_segment_has_a_fit_out(fresh):
     assert fresh["open_ports"] == []
 
 
-def test_memo110_new_segments_match_hand_sums(fresh):
+def test_memo110_new_segments_match_hand_sums(bare_seed):
     """Memo 110's hand rows, from the split files' sizes and the 5 mm clearance, computed here without level0."""
-    reach = fresh["reach"]
+    reach = bare_seed["reach"]
     ua = {s: reach["jnt.shoulder"][s]["segments"]["seg.upper_arm"]["fill_max_pct"] for s in reach["jnt.shoulder"]}
     elbow = cyl_l(44, 71)
     hand = {"sp.shoulder.pitch-roll-thorax": 0.02 + 0.5 * cyl_l(98, 38.5) + cyl_l(38, 94) + elbow,
@@ -213,9 +251,9 @@ def test_the_thorax_frame_allowance_is_the_covers_frame_volume():
     assert abs(frame["volume_l"] - frame_l) <= FRAME_ROUNDING_L, (frame["volume_l"], frame_l)
 
 
-def test_g2_the_leaders_zone_fills_equal_the_hand_sums(fresh):
-    s = fresh["plans"][0]["segments"]["seg.thorax"]
-    z = fresh["zones"]["seg.thorax"]["zones"]
+def test_g2_the_leaders_zone_fills_equal_the_hand_sums(bare_seed):
+    s = bare_seed["plans"][0]["segments"]["seg.thorax"]
+    z = bare_seed["zones"]["seg.thorax"]["zones"]
     close = lambda got, want: abs(got - want) <= TOL_ZONE_PCT / 100 * max(want, 1e-9)
     unz = sum(UNZONED.values())
     assert close(s["unzoned_l"], unz)
@@ -223,7 +261,7 @@ def test_g2_the_leaders_zone_fills_equal_the_hand_sums(fresh):
         want = 100 * sum(tenants.values()) / z[zid]["usable_l"]
         assert close(s["zones"][zid]["fill_pct"], want), (zid, s["zones"][zid]["fill_pct"], want)
         assert close(s["zones"][zid]["fill_if_unzoned_pct"], want + 100 * unz / z[zid]["usable_l"]), zid
-    assert fresh["plans"][0]["band"] == "tight"              # memo 115: the abdomen at 75.531 % with the lumbar column (was clear)
+    assert bare_seed["plans"][0]["band"] == "tight"              # memo 115: the abdomen at 75.531 % with the lumbar column (was clear)
 
 
 def test_the_zones_change_no_band_on_the_seed(fresh):

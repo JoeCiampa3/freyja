@@ -1,0 +1,970 @@
+{
+ "binding": [
+  {
+   "a": "switchgear",
+   "asks_slack": true,
+   "b": "dcdc",
+   "margin_mm": -24.94,
+   "rule": "part to part"
+  }
+ ],
+ "converged": true,
+ "estimates": [
+  "small-pack",
+  "switchgear"
+ ],
+ "fixed": [],
+ "generated_by": "fy bodyplan place (tools/placement/runs.py)",
+ "held": [
+  {
+   "gap_mm": -18.15,
+   "holder": "lower rim",
+   "part": "switchgear",
+   "reach_mm": 25,
+   "side": null
+  },
+  {
+   "gap_mm": -19.96,
+   "holder": "lower rim",
+   "part": "dcdc",
+   "reach_mm": 25,
+   "side": null
+  },
+  {
+   "gap_mm": 8.87,
+   "holder": "upper rim",
+   "part": "brake-resistor",
+   "reach_mm": 25,
+   "side": null
+  },
+  {
+   "gap_mm": -0.39,
+   "holder": "upper rim",
+   "part": "small-pack 1",
+   "reach_mm": 25,
+   "side": null
+  },
+  {
+   "gap_mm": -7.67,
+   "holder": "upper rim",
+   "part": "small-pack 2",
+   "reach_mm": 25,
+   "side": null
+  },
+  {
+   "gap_mm": -9.91,
+   "holder": "upper rim",
+   "part": "small-pack 3",
+   "reach_mm": 25,
+   "side": null
+  },
+  {
+   "gap_mm": -23.41,
+   "holder": "upper rim",
+   "part": "small-pack 4",
+   "reach_mm": 25,
+   "side": null
+  }
+ ],
+ "id": "pl.1d1abd5864b6",
+ "inputs": {
+  "envelope": "1fc6d23c4c8f",
+  "ledger": "abdomen",
+  "regions": {
+   "on the chest": {
+    "base": "any",
+    "hold": [
+     "upper rim"
+    ],
+    "planes": [
+     [
+      0.6697,
+      0.0,
+      -0.7427,
+      105.12
+     ],
+     [
+      -0.1849,
+      0.0,
+      -0.9828,
+      128.45
+     ],
+     [
+      0.0,
+      -0.3092,
+      -0.951,
+      124.79
+     ],
+     [
+      0.0,
+      0.3092,
+      -0.951,
+      124.79
+     ]
+    ],
+    "reach_mm": 25
+   },
+   "on the pelvis": {
+    "base": "any",
+    "hold": [
+     "lower rim"
+    ],
+    "planes": [
+     [
+      0.6697,
+      0.0,
+      0.7427,
+      17.87
+     ],
+     [
+      -0.1849,
+      0.0,
+      0.9828,
+      4.53
+     ],
+     [
+      -0.0082,
+      -0.3091,
+      0.951,
+      4.23
+     ],
+     [
+      -0.0082,
+      0.3091,
+      0.951,
+      4.23
+     ]
+    ],
+    "reach_mm": 25
+   }
+  },
+  "shell_mm": 5.0,
+  "spine": "572cd53582d7"
+ },
+ "margins": [
+  {
+   "a": "switchgear",
+   "asks_slack": true,
+   "b": "dcdc",
+   "margin_mm": -24.94,
+   "rule": "part to part"
+  },
+  {
+   "a": "small-pack 2",
+   "asks_slack": true,
+   "b": "small-pack 4",
+   "margin_mm": -23.6,
+   "rule": "part to part"
+  },
+  {
+   "a": "small-pack 4",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -23.41,
+   "rule": "skin"
+  },
+  {
+   "a": "switchgear",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -23.41,
+   "rule": "skin"
+  },
+  {
+   "a": "small-pack 4",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -23.41,
+   "rule": "end planes"
+  },
+  {
+   "a": "small-pack 4",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -23.41,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "dcdc",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -23.33,
+   "rule": "skin"
+  },
+  {
+   "a": "dcdc",
+   "asks_slack": true,
+   "b": "small-pack 4",
+   "margin_mm": -21.97,
+   "rule": "part to part"
+  },
+  {
+   "a": "dcdc",
+   "asks_slack": true,
+   "b": "spine_l5",
+   "margin_mm": -21.48,
+   "rule": "spine"
+  },
+  {
+   "a": "small-pack 2",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -20.27,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "dcdc",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -19.96,
+   "rule": "end planes"
+  },
+  {
+   "a": "dcdc",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -19.96,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "small-pack 1",
+   "asks_slack": true,
+   "b": "small-pack 3",
+   "margin_mm": -19.14,
+   "rule": "part to part"
+  },
+  {
+   "a": "switchgear",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -18.15,
+   "rule": "end planes"
+  },
+  {
+   "a": "switchgear",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -18.15,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "switchgear",
+   "asks_slack": true,
+   "b": "brake-resistor",
+   "margin_mm": -15.94,
+   "rule": "part to part"
+  },
+  {
+   "a": "small-pack 1",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -15.77,
+   "rule": "skin"
+  },
+  {
+   "a": "brake-resistor",
+   "asks_slack": true,
+   "b": "spine_l4",
+   "margin_mm": -14.19,
+   "rule": "spine"
+  },
+  {
+   "a": "small-pack 3",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -13.42,
+   "rule": "skin"
+  },
+  {
+   "a": "dcdc",
+   "asks_slack": true,
+   "b": "small-pack 1",
+   "margin_mm": -12.47,
+   "rule": "part to part"
+  },
+  {
+   "a": "brake-resistor",
+   "asks_slack": true,
+   "b": "spine_l3",
+   "margin_mm": -12.3,
+   "rule": "spine"
+  },
+  {
+   "a": "dcdc",
+   "asks_slack": true,
+   "b": "small-pack 3",
+   "margin_mm": -11.75,
+   "rule": "part to part"
+  },
+  {
+   "a": "brake-resistor",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -10.67,
+   "rule": "skin"
+  },
+  {
+   "a": "small-pack 3",
+   "asks_slack": true,
+   "b": "spine_l3",
+   "margin_mm": -10.6,
+   "rule": "spine"
+  },
+  {
+   "a": "brake-resistor",
+   "asks_slack": true,
+   "b": "spine_l5",
+   "margin_mm": -10.46,
+   "rule": "spine"
+  },
+  {
+   "a": "small-pack 3",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -9.91,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "small-pack 3",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -9.91,
+   "rule": "end planes"
+  },
+  {
+   "a": "small-pack 3",
+   "asks_slack": true,
+   "b": "spine_l5",
+   "margin_mm": -9.87,
+   "rule": "spine"
+  },
+  {
+   "a": "switchgear",
+   "asks_slack": true,
+   "b": "spine_l5",
+   "margin_mm": -9.76,
+   "rule": "spine"
+  },
+  {
+   "a": "switchgear",
+   "asks_slack": true,
+   "b": "small-pack 4",
+   "margin_mm": -9.58,
+   "rule": "part to part"
+  },
+  {
+   "a": "brake-resistor",
+   "asks_slack": true,
+   "b": "small-pack 2",
+   "margin_mm": -9.02,
+   "rule": "part to part"
+  },
+  {
+   "a": "small-pack 3",
+   "asks_slack": true,
+   "b": "spine_l2",
+   "margin_mm": -8.57,
+   "rule": "spine"
+  },
+  {
+   "a": "small-pack 2",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -7.67,
+   "rule": "end planes"
+  },
+  {
+   "a": "small-pack 1",
+   "asks_slack": true,
+   "b": "small-pack 4",
+   "margin_mm": -7.28,
+   "rule": "part to part"
+  },
+  {
+   "a": "small-pack 4",
+   "asks_slack": true,
+   "b": "spine_l4",
+   "margin_mm": -6.78,
+   "rule": "spine"
+  },
+  {
+   "a": "small-pack 1",
+   "asks_slack": true,
+   "b": "spine_l3",
+   "margin_mm": -6.51,
+   "rule": "spine"
+  },
+  {
+   "a": "small-pack 4",
+   "asks_slack": true,
+   "b": "spine_l5",
+   "margin_mm": -6.46,
+   "rule": "spine"
+  },
+  {
+   "a": "switchgear",
+   "asks_slack": true,
+   "b": "small-pack 2",
+   "margin_mm": -6.07,
+   "rule": "part to part"
+  },
+  {
+   "a": "small-pack 3",
+   "asks_slack": true,
+   "b": "small-pack 4",
+   "margin_mm": -5.62,
+   "rule": "part to part"
+  },
+  {
+   "a": "small-pack 3",
+   "asks_slack": true,
+   "b": "spine_l4",
+   "margin_mm": -5.62,
+   "rule": "spine"
+  },
+  {
+   "a": "switchgear",
+   "asks_slack": true,
+   "b": "spine_l4",
+   "margin_mm": -5.6,
+   "rule": "spine"
+  },
+  {
+   "a": "small-pack 1",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -5.59,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "brake-resistor",
+   "asks_slack": true,
+   "b": "spine_l2",
+   "margin_mm": -5.15,
+   "rule": "spine"
+  },
+  {
+   "a": "small-pack 2",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -5.06,
+   "rule": "skin"
+  },
+  {
+   "a": "small-pack 1",
+   "asks_slack": true,
+   "b": "spine_l2",
+   "margin_mm": -3.25,
+   "rule": "spine"
+  },
+  {
+   "a": "dcdc",
+   "asks_slack": true,
+   "b": "brake-resistor",
+   "margin_mm": -1.49,
+   "rule": "part to part"
+  },
+  {
+   "a": "dcdc",
+   "asks_slack": true,
+   "b": "small-pack 2",
+   "margin_mm": -0.79,
+   "rule": "part to part"
+  },
+  {
+   "a": "small-pack 1",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -0.39,
+   "rule": "end planes"
+  },
+  {
+   "a": "dcdc",
+   "asks_slack": true,
+   "b": "spine_l4",
+   "margin_mm": -0.36,
+   "rule": "spine"
+  },
+  {
+   "a": "small-pack 1",
+   "asks_slack": true,
+   "b": "spine_l5",
+   "margin_mm": 0.09,
+   "rule": "spine"
+  },
+  {
+   "a": "small-pack 1",
+   "asks_slack": true,
+   "b": "spine_l4",
+   "margin_mm": 1.14,
+   "rule": "spine"
+  },
+  {
+   "a": "small-pack 2",
+   "asks_slack": true,
+   "b": "spine_l2",
+   "margin_mm": 3.11,
+   "rule": "spine"
+  },
+  {
+   "a": "small-pack 2",
+   "asks_slack": true,
+   "b": "spine_l3",
+   "margin_mm": 3.2,
+   "rule": "spine"
+  },
+  {
+   "a": "brake-resistor",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": 3.26,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "small-pack 4",
+   "asks_slack": true,
+   "b": "spine_l3",
+   "margin_mm": 4.07,
+   "rule": "spine"
+  },
+  {
+   "a": "small-pack 2",
+   "asks_slack": true,
+   "b": "small-pack 3",
+   "margin_mm": 4.37,
+   "rule": "part to part"
+  },
+  {
+   "a": "small-pack 1",
+   "asks_slack": true,
+   "b": "small-pack 2",
+   "margin_mm": 5.82,
+   "rule": "part to part"
+  },
+  {
+   "a": "brake-resistor",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": 8.87,
+   "rule": "end planes"
+  },
+  {
+   "a": "small-pack 2",
+   "asks_slack": true,
+   "b": "spine_l4",
+   "margin_mm": 9.19,
+   "rule": "spine"
+  }
+ ],
+ "not_placed": [
+  {
+   "tenant": "switchgear",
+   "what": "its cables"
+  },
+  {
+   "tenant": "dcdc",
+   "what": "its cables"
+  },
+  {
+   "tenant": "brake-resistor",
+   "what": "its cables and what it heats"
+  },
+  {
+   "tenant": "small-pack",
+   "what": "its cables"
+  }
+ ],
+ "outcome": "no fit found",
+ "parts": [
+  {
+   "axis": [
+    0.0133,
+    0.1241,
+    0.9922
+   ],
+   "centre_mm": [
+    28.79,
+    74.79,
+    -110.61
+   ],
+   "clearance_mm": 0.0,
+   "mirrored": false,
+   "part": "switchgear",
+   "region": "on the pelvis",
+   "rpy_deg": [
+    -5.383,
+    -4.74,
+    -47.371
+   ],
+   "shape_names": {
+    "switchgear": "brick"
+   },
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "half": [
+      62,
+      45,
+      25.6
+     ],
+     "type": "box"
+    }
+   ],
+   "tenant": "switchgear"
+  },
+  {
+   "axis": [
+    -0.0332,
+    -0.0957,
+    -0.9949
+   ],
+   "centre_mm": [
+    39.59,
+    33.44,
+    -116.93
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": false,
+   "part": "dcdc",
+   "region": "on the pelvis",
+   "rpy_deg": [
+    -176.526,
+    4.662,
+    107.608
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "half": [
+      95.5,
+      43.05,
+      19.95
+     ],
+     "type": "box"
+    }
+   ],
+   "tenant": "dcdc"
+  },
+  {
+   "axis": [
+    0.8167,
+    -0.4722,
+    0.3318
+   ],
+   "centre_mm": [
+    -1.65,
+    65.21,
+    -53.04
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": false,
+   "part": "brake-resistor",
+   "region": "on the chest",
+   "rpy_deg": [
+    -23.408,
+    68.807,
+    -54.945
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "half": [
+      33,
+      24,
+      30
+     ],
+     "type": "box"
+    }
+   ],
+   "tenant": "brake-resistor"
+  },
+  {
+   "axis": [
+    -0.9771,
+    -0.1717,
+    0.126
+   ],
+   "centre_mm": [
+    -3.14,
+    -79.54,
+    -56.17
+   ],
+   "clearance_mm": 0.0,
+   "mirrored": false,
+   "part": "small-pack 1",
+   "region": "on the chest",
+   "rpy_deg": [
+    59.287,
+    75.714,
+    -109.962
+   ],
+   "shape_names": {
+    "small-pack": "4 on 3"
+   },
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "half": [
+      47.6,
+      23.6,
+      43
+     ],
+     "type": "box"
+    }
+   ],
+   "tenant": "small-pack"
+  },
+  {
+   "axis": [
+    -0.0513,
+    -0.0601,
+    0.9969
+   ],
+   "centre_mm": [
+    59.67,
+    4.83,
+    -38.93
+   ],
+   "clearance_mm": 0.0,
+   "mirrored": false,
+   "part": "small-pack 2",
+   "region": "on the chest",
+   "rpy_deg": [
+    -3.651,
+    -2.685,
+    103.252
+   ],
+   "shape_names": {
+    "small-pack": "4 on 3"
+   },
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "half": [
+      47.6,
+      23.6,
+      43
+     ],
+     "type": "box"
+    }
+   ],
+   "tenant": "small-pack"
+  },
+  {
+   "axis": [
+    0.9816,
+    0.1408,
+    -0.1288
+   ],
+   "centre_mm": [
+    -5.52,
+    -71.14,
+    -45.67
+   ],
+   "clearance_mm": 0.0,
+   "mirrored": false,
+   "part": "small-pack 3",
+   "region": "on the chest",
+   "rpy_deg": [
+    132.536,
+    -79.016,
+    56.155
+   ],
+   "shape_names": {
+    "small-pack": "4 on 3"
+   },
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "half": [
+      47.6,
+      23.6,
+      43
+     ],
+     "type": "box"
+    }
+   ],
+   "tenant": "small-pack"
+  },
+  {
+   "axis": [
+    0.5088,
+    0.7457,
+    0.4303
+   ],
+   "centre_mm": [
+    68.11,
+    -7.49,
+    -43.02
+   ],
+   "clearance_mm": 0.0,
+   "mirrored": false,
+   "part": "small-pack 4",
+   "region": "on the chest",
+   "rpy_deg": [
+    -45.18,
+    -52.378,
+    -72.513
+   ],
+   "shape_names": {
+    "small-pack": "4 on 3"
+   },
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "half": [
+      47.6,
+      23.6,
+      43
+     ],
+     "type": "box"
+    }
+   ],
+   "tenant": "small-pack"
+  }
+ ],
+ "proofs": [],
+ "room_alone": [
+  {
+   "best_mm": -3.94,
+   "part": "switchgear"
+  },
+  {
+   "best_mm": -10.83,
+   "part": "dcdc"
+  },
+  {
+   "best_mm": 6.87,
+   "part": "brake-resistor"
+  },
+  {
+   "best_mm": -1.36,
+   "part": "small-pack 1"
+  },
+  {
+   "best_mm": -1.36,
+   "part": "small-pack 2"
+  },
+  {
+   "best_mm": -1.36,
+   "part": "small-pack 3"
+  },
+  {
+   "best_mm": -1.36,
+   "part": "small-pack 4"
+  }
+ ],
+ "sampled_slack_mm": -23.41,
+ "schema": "placement-run/1",
+ "seeds": [
+  -24.94,
+  -24.95
+ ],
+ "segment": "seg.abdomen",
+ "settings": {
+  "coarse_mm": 12.0,
+  "elite": 8,
+  "fine_mm": 4.0,
+  "lps": 60,
+  "more": 60,
+  "push": 60,
+  "refine": 6,
+  "rethrow": 12,
+  "starts": 32,
+  "throws": 24,
+  "tries": 48
+ },
+ "slack_mm": -24.94,
+ "solver": "3",
+ "spread": {
+  "segment": {
+   "left_l": 1.16,
+   "need_l": 0.468,
+   "ok": true
+  }
+ },
+ "starts_used": 8,
+ "tenants": [
+  {
+   "count": 1,
+   "id": "waist-link",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "lower-ribs",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "shell-skin",
+   "role": "wall"
+  },
+  {
+   "count": 1,
+   "id": "harness",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "sensors",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "switchgear",
+   "role": "float"
+  },
+  {
+   "count": 1,
+   "id": "dcdc",
+   "role": "float"
+  },
+  {
+   "count": 1,
+   "id": "brake-resistor",
+   "role": "float"
+  },
+  {
+   "count": 4,
+   "id": "small-pack",
+   "role": "float"
+  },
+  {
+   "count": 1,
+   "id": "spine-column-lumbar",
+   "role": "wall"
+  }
+ ],
+ "variant": null
+}

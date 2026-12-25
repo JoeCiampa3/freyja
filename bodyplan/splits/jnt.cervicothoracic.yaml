@@ -4,10 +4,28 @@ subject: jnt.cervicothoracic
 summary: How the neck's actuators divide between the thorax and the head and neck.
 splits:
   - id: sp.cervicothoracic.three-units-thorax
-    status: proposed
+    status: retired
+    retired_because: "Joe, 2026-12-23 (memo 148 decision 5): bare parts with no mounts, bones or driver boards; the mounted plans of brief 3 take their place"
     summary: Three neck units in the top of the thorax.
     source: torso tenant list
     hosts:
       seg.thorax:
         - {id: neck-unit, name: "Neck unit, AK60-6 class", primitive: {type: cylinder, diameter: 79, length: 43}, count: 3, mass_kg: 0.38, confidence: estimate, source: "torso tenant list; catalog/actuators/cubemars-ak60-6-v3-kv80.md (class)"}
+      seg.head_neck: []
+  # Memo 148 (body plans brief 3): parts that are held. Sizes from memo 143, estimates unless marked known.
+  - id: sp.cervicothoracic.rigid
+    status: proposed
+    summary: "The neck does not move in v1: no motor."
+    source: "memo 143 decision 1 (recommended to Joe, open); the roadmap says rigid"
+    hosts:
+      seg.thorax: []
+      seg.head_neck: []
+  - id: sp.cervicothoracic.ak45-mounted
+    status: proposed
+    summary: "Three AK45-36 in the chest, each with its plate and a 60 mm cable drum."
+    source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe), neck.ak45-36"
+    hosts:
+      seg.thorax:
+        - {id: neck-motor, name: "Neck unit, AK45-36", primitive: {type: cylinder, diameter: 55, length: 56.5}, count: 3, mass_kg: 0.349, confidence: known, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe); maker's figures"}
+        - {id: neck-mount, name: "Neck unit: mounting plate and 60 mm drum", volume_l: 0.0458, count: 3, mass_kg: 0.1, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe)"}
       seg.head_neck: []

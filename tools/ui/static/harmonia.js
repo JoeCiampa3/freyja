@@ -8,6 +8,8 @@
  *                       the fit-outs. Keys: p opens the selected plan (the leader by default), w flips best and worst, Esc clears the
  *                       segment, + and - show more or fewer rows.
  *   #/harmonia/<id>     one body plan (bp.), fit-out (fo.) or split (sp.), laid out across the screen; p, b or Esc goes back to the board.
+ * Memo 158: a switch keeps only the plans that carry the working picks (bodyplan/picks.yaml), a fold lists them, and a chosen segment also lists
+ * the slot map: which motors have room there alone and which way they can point.
  * A segment with zones (bodyplan/zones.yaml: the thorax inside and outside the ribcage) also shows each zone's fill, the zone of every tenant,
  * and the fill a zone would reach if every tenant with no zone went there.
  * app.js hands render() its page kit (U); the board's choices (rows shown, the segment, best or worst, the zone columns, the selected plan)
@@ -149,8 +151,9 @@
 
   /* ---------------------------------------------------------------- the plan page's pieces */
   function contents(d, p, seg) {
-    let rows = (d.allowances[seg] || []).slice();
-    rows = rows.concat(d.fitouts[p.fitouts[seg]].tenants);
+    const fo = d.fitouts[p.fitouts[seg]], own = fo.restates || [];
+    let rows = (d.allowances[seg] || []).filter((r) => !own.includes(r.id));
+    rows = rows.concat(fo.tenants);
     for (const s of Object.keys(p.splits).sort()) rows = rows.concat(d.subjects[s].splits[p.splits[s]].hosts[seg] || []);
     return rows;
   }
@@ -246,13 +249,13 @@
   function loadState(U) {
     const g = (k) => (U.pref ? U.pref("harmonia." + k) : null);
     const n = parseInt(g("rows"), 10);
-    return { rows: ROWS.includes(n) ? n : 10, seg: g("seg") || null, worst: g("worst") === "1", zones: g("zones") !== "0", plan: g("plan") || null,
+    return { rows: ROWS.includes(n) ? n : 10, seg: g("seg") || null, worst: g("worst") === "1", picks: g("picks") === "1", zones: g("zones") !== "0", plan: g("plan") || null,
       config: g("config") ? JSON.parse(g("config")) : null };
   }
   function saveState(U, st) {
     if (!U.pref) return;
     U.pref("harmonia.rows", st.rows); U.pref("harmonia.seg", st.seg); U.pref("harmonia.worst", st.worst ? "1" : "0");
-    U.pref("harmonia.zones", st.zones ? "1" : "0"); U.pref("harmonia.plan", st.plan); U.pref("harmonia.config", st.config ? JSON.stringify(st.config) : null);
+    U.pref("harmonia.picks", st.picks ? "1" : "0"); U.pref("harmonia.zones", st.zones ? "1" : "0"); U.pref("harmonia.plan", st.plan); U.pref("harmonia.config", st.config ? JSON.stringify(st.config) : null);
   }
   /** A page key listener that removes itself once the page is gone. */
   function onKeys(live, fn) {
@@ -306,8 +309,12 @@
     const zcols = st.zones ? order.flatMap((s) => (d.zones && d.zones[s] ? Object.keys(d.zones[s].zones).map((z) => [s, z]) : [])) : [];
     const hasZones = order.some((s) => d.zones && d.zones[s]);
 
+    const pk = r.picks || { picks: [], on: 0, match: null, assumptions: [], studying: [], problems: [] };
+    const carry = pk.on && pk.match ? new Set(pk.match) : null; // the plans that carry every working pick; null when none is on
+
     const shown = () => {
       let ps = d.plans;
+      if (st.picks && carry) ps = ps.filter((p) => carry.has(p.id));
       if (st.config) ps = ps.filter((p) => p.pick && p.pick[st.config.seg] === st.config.i);
       if (st.seg) ps = ps.slice().sort((a, b) => (st.worst ? -1 : 1) * (a.segments[st.seg].fill_pct - b.segments[st.seg].fill_pct) || a.rank - b.rank);
       return ps;
@@ -315,6 +322,7 @@
     const ps = shown();
     const rows = st.rows ? ps.slice(0, st.rows) : ps;
     const current = d.plans.find((p) => p.id === st.plan) || rows[0] || d.plans[0];
+    const lead = rows[0] || d.plans[0]; // names the choices every plan shown shares, even when the picks leave none
     const set = (patch) => { Object.assign(st, patch); saveState(U, st); rerender(); };
     const pickSeg = (seg) => set({ seg: st.seg === seg ? null : seg, config: st.config && st.config.seg !== seg ? null : st.config });
 
@@ -322,8 +330,8 @@
     const subjects = d.subjects_in_play;
     const vary = (get, keys) => keys.filter((k) => new Set(rows.map((p) => get(p, k))).size > 1);
     const vs = vary((p, s) => p.fitouts[s], order), vj = vary((p, s) => p.splits[s], subjects);
-    const fixed = order.filter((s) => !vs.includes(s) && new Set(d.plans.map((p) => p.fitouts[s])).size > 1).map((s) => [label(s), short(rows[0].fitouts[s])])
-      .concat(subjects.filter((s) => !vj.includes(s)).map((s) => [tail(s), short(rows[0].splits[s])]));
+    const fixed = order.filter((s) => !vs.includes(s) && new Set(d.plans.map((p) => p.fitouts[s])).size > 1).map((s) => [label(s), short(lead.fitouts[s])])
+      .concat(subjects.filter((s) => !vj.includes(s)).map((s) => [tail(s), short(lead.splits[s])]));
 
     const choiceTitle = (s) => (d.subjects[s] ? d.subjects[s].summary : "");
     const head1 = h("tr", { class: "hgroup" }, h("th", { colspan: 1 }),
@@ -354,6 +362,8 @@
         " ", h("button", { type: "button", onclick: () => set({ seg: null }), title: "Esc" }, "× back to the level 0 rank")] : "Ranked by level 0: band, then worst segment fill. Choose a segment to rank by it."),
       st.config ? h("span", { class: "hfilter" }, "Only plans whose " + label(st.config.seg) + " holds contents " + (st.config.i + 1) + " ",
         h("button", { type: "button", onclick: () => set({ config: null }) }, "× clear")) : null,
+      carry ? h("label", { class: "hz hpickw", title: "The working picks, below; switching this off brings every plan back" },
+        h("input", { type: "checkbox", checked: st.picks ? "" : null, onchange: (ev) => set({ picks: ev.target.checked, config: null }) }), " only plans with the working picks (" + carry.size + ")") : null,
       hasZones ? h("label", { class: "hz" }, h("input", { type: "checkbox", checked: st.zones ? "" : null, onchange: (ev) => set({ zones: ev.target.checked }) }), " zone columns") : null);
 
     // the segment panel: the chosen segment's distinct contents, best first
@@ -376,9 +386,32 @@
               " ", h("button", { type: "button", class: "hlink", onclick: () => set({ config: { seg: st.seg, i } }) }, "show these"))))))));
     }
 
+    const picksBox = pk.picks.length || pk.assumptions.length || pk.problems.length ? h("details", { class: "hintro hpicks", open: pk.problems.length ? "" : null },
+      h("summary", null, "Working picks (" + pk.on + " on)"),
+      pk.problems.map((p) => banner(p)),
+      h("p", { class: "muted small" }, "Choices we work with for now. None is a decision and none removes a plan. To undo one, set its status to open in ", h("code", null, pk.file), "; the page is ", h("code", null, pk.page), "."),
+      h("ul", null, pk.picks.map((p) => h("li", { "data-pick": p.id }, h("b", null, p.title), p.status === "picked" ? "" : " (undone)", ", " + p.plans + " of " + pk.total + " plans. " + p.why,
+        h("div", { class: "small" }, h("i", null, "Would reopen it: "), p.reopen.join(" "))))),
+      pk.assumptions.length ? h("p", { class: "small" }, h("b", null, "Working assumptions"), ", numbers for the next study. They sort no plans and change no recorded load.") : null,
+      pk.assumptions.length ? h("ul", null, pk.assumptions.map((a) => h("li", { "data-assume": a.id }, h("b", null, a.title), a.status === "picked" ? "" : " (undone)", ": " + a.now + ", not " + a.was + ". " + a.why,
+        h("div", { class: "small" }, h("i", null, "Would reopen it: "), a.reopen.join(" "))))) : null,
+      pk.studying.length ? h("p", { class: "small" }, h("b", null, "Under study, not picks: "), pk.studying.map((s) => s.title).join("; ") + ".") : null) : null;
+
+    // the chosen segment's slot map: which motors have room there alone, and which way their shafts can point
+    const slotRows = st.seg && r.slots ? r.slots.segments[st.seg] || [] : [];
+    const slotPanel = slotRows.length ? h("div", { class: "hsegpanel hslots", "data-seg": st.seg },
+      h("h2", { class: "sec" }, "Which motors fit the " + label(st.seg) + ", each alone"),
+      h("p", { class: "muted small" }, "Spare room in mm and the ways the shaft can point. A miss is firm; a fit is a place to start, without the drum, cables or the other parts."),
+      h("table", { class: "hcfg" }, h("tbody", null, slotRows.map((x) => {
+        const m = r.slots.motors[x.motor], main = x.ways.filter((w) => !/ /.test(w)), more = x.ways.length - main.length, fits = x.best_mm !== null && x.best_mm >= 0;
+        return h("tr", { "data-motor": x.motor, title: m.diameter + " x " + m.length + " mm, " + m.use }, h("td", null, x.motor, h("div", { class: "muted small" }, x.region)),
+          h("td", { class: "num" }, x.best_mm === null ? "no place" : signed(x.best_mm, 1)),
+          h("td", { class: "small" }, fits ? main.concat(more ? [more + " slanted"] : []).join(", ") : ""));
+      })))) : null;
+
     const side = h("aside", { class: "hside" },
       h("p", { class: "small muted hfigcap" }, "Plan ", link(U, current.id, "#" + current.rank), " ", pill(U, current.band), " drawn; click a row to draw another."),
-      bodyFigure(U, d, current, st, pickSeg), legend(U, pol), segPanel);
+      bodyFigure(U, d, current, st, pickSeg), legend(U, pol), segPanel, slotPanel);
 
     // below: what decides the ranking and the fit-outs, side by side
     const reach = Object.keys(d.reach).length ? h("table", { class: "hreach" },
@@ -400,7 +433,7 @@
         h("div", { class: "hviews" }, h("a", { class: "hview on", href: "#/harmonia", "aria-current": "page" }, "Board"),
           h("a", { class: "hview", href: "#/harmonia/" + encodeURIComponent(current.id), title: "p" }, "Plan #" + current.rank + " in full")),
         keyHint(U, [["p", "selected plan in full"], ["w", "best / worst"], ["Esc", "clear the segment"], ["+ −", "rows"]])),
-      ...headBits(U, r), intro,
+      ...headBits(U, r), intro, picksBox,
       h("div", { class: "hmain" }, side,
         h("div", { class: "htablew" }, controls,
           fixed.length ? h("p", { class: "muted small" }, "Every plan shown uses: " + fixed.map(([a, b]) => a + " " + b).join(", ") + ".") : null,

@@ -1,0 +1,14 @@
+# Memo 148 (body plans brief 3): forearm with what holds its parts. Sizes from memo 143, estimates unless marked known.
+schema: fitout/1
+id: fo.forearm.radius-a
+segment: seg.forearm
+status: proposed
+summary: "A 22 mm forearm tube to a locked wrist."
+source: "memo 148; memo 143"
+answers: null
+supports:
+  jnt.elbow: [sp.elbow.ri30-screw-mounted, sp.elbow.k044050-screw-mounted]
+tenants:
+  - {id: sensors, name: "Sensors (per side): 1 x Reader board for the locked joints' chips, to be made; 1 x Magnet-and-chip encoder on the joint (MagnTek MT6835)", volume_l: 0.0045, mass_kg: 0.007, confidence: estimate, source: "data/sensors/sensor-list.md (memo 139, set R)"}
+  - {id: bone, name: "Forearm member, a straight tube from joint to joint", volume_l: 0.0987, mass_kg: 0.18, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe), 22 mm across, 259.6 mm from joint to joint"}
+  - {id: wrist-lock, name: "Rigid wrist interface", volume_l: 0.006, mass_kg: 0.01, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe)"}

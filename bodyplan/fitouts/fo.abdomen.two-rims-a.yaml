@@ -1,0 +1,18 @@
+# Memo 148 (body plans brief 3): abdomen with what holds its parts. Sizes from memo 143, estimates unless marked known.
+schema: fitout/1
+id: fo.abdomen.two-rims-a
+segment: seg.abdomen
+status: proposed
+summary: "The belly holds parts on the pelvis rim or on the chest rim, never on the moving vertebrae; power distribution as its real boxes."
+source: "memo 148; memo 143"
+answers: null
+supports:
+  sys.battery: [sp.battery.six-packs-4-2, sp.battery.six-packs-2-4]
+  sys.spine: [sp.spine.belly-4to1, sp.spine.belly-5p65to1, sp.spine.pelvis-4to1, sp.spine.pelvis-5p65to1, sp.spine.split-4to1, sp.spine.split-5p65to1]
+restates: [harness, power-distribution]
+tenants:
+  - {id: harness, name: "Harness", volume_l: 0.158, mass_kg: 0.219, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe)"}
+  - {id: sensors, name: "Sensors: 1 x Motion sensor (Xsens MTi-3)", volume_l: 0.000373, mass_kg: 0.0006, confidence: estimate, source: "data/sensors/sensor-list.md (memo 139, set R)"}
+  - {id: switchgear, name: "Contactor, e-stop relay, fuses and bus capacitors in one box", volume_l: 0.572, mass_kg: 0.4, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe): 0.497 l of parts, 15 % for the box and its wiring (memo 148)"}
+  - {id: dcdc, name: "Converter 48 V to 24 V, 200 W (RSD-200C-24)", primitive: {type: box, half: [95.5, 43.05, 19.95]}, mass_kg: 0.6, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe): 191 x 86.1 x 39.9 mm"}
+  - {id: brake-resistor, name: "Braking resistor 100 W and its switch", primitive: {type: box, half: [33, 24, 30]}, mass_kg: 0.2, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe)"}

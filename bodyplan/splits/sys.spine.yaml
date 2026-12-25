@@ -10,7 +10,8 @@ subject: sys.spine
 summary: The spine column by zone, and where its three actuators and their drivetrain sit.
 splits:
   - id: sp.spine.all-thorax
-    status: proposed
+    status: retired
+    retired_because: "Joe, 2026-12-23 (memo 148 decision 5): bare parts with no mounts, bones or driver boards; the mounted plans of brief 3 take their place"
     summary: The column by zone; all three actuators and the drivetrain in the thorax.
     source: Joe, spine design 2026-12-12 (four zones, one actuator per axis); memo 115 column
     hosts:
@@ -23,7 +24,8 @@ splits:
       seg.abdomen:
         - {id: spine-column-lumbar, name: "Spine column L2 to L5 (lumbar)", volume_l: 0.6201, mass_kg: 0.22, confidence: estimate, source: "data/skeleton/spine_column.json#/zones/lumbar/harmonia_l/abdomen (memo 115); mass: bone 0.1725 l at about 1.3 kg/l"}
   - id: sp.spine.thorax-pair-pelvis-one
-    status: proposed
+    status: retired
+    retired_because: "Joe, 2026-12-23 (memo 148 decision 5): bare parts with no mounts, bones or driver boards; the mounted plans of brief 3 take their place"
     summary: The column by zone; two actuators and the drivetrain in the thorax, one actuator in the pelvis.
     source: Joe, spine design 2026-12-12; the twist drive's option A (a pelvis motor and a shaft up the middle); memo 115 column
     hosts:
@@ -38,7 +40,8 @@ splits:
       seg.pelvis:
         - {id: spine-actuator, name: "Spine actuator, twist; stand-in envelope", primitive: {type: cylinder, diameter: 90, length: 81.5}, count: 1, mass_kg: 1.4, confidence: estimate, source: "Joe, spine design 2026-12-12 (one actuator per axis); envelope: catalog/actuators/cubemars-akh70-48-v1-kv41.md as a stand-in, size not chosen"}
   - id: sp.spine.all-pelvis
-    status: proposed
+    status: retired
+    retired_because: "Joe, 2026-12-23 (memo 148 decision 5): bare parts with no mounts, bones or driver boards; the mounted plans of brief 3 take their place"
     summary: The column by zone; all three actuators and the drivetrain in the pelvis.
     source: Joe, spine design 2026-12-12; memo 115 column
     hosts:
@@ -51,3 +54,132 @@ splits:
       seg.pelvis:
         - {id: spine-actuator, name: "Spine actuator, one per axis (bend, side bend, twist); stand-in envelope", primitive: {type: cylinder, diameter: 90, length: 81.5}, count: 3, mass_kg: 1.4, confidence: estimate, source: "Joe, spine design 2026-12-12 (one actuator per axis); envelope: catalog/actuators/cubemars-akh70-48-v1-kv41.md as a stand-in, size not chosen"}
         - {id: spine-drivetrain, name: "Spine drivetrain (tendons, pulleys, brakes)", volume_l: 0.5, mass_kg: 0.5, confidence: estimate, source: torso tenant list}
+  # Memo 148 (body plans brief 3): parts that are held. Sizes from memo 143, estimates unless marked known.
+  - id: sp.spine.belly-4to1
+    status: proposed
+    summary: "Both bend shafts under the spine: forward-back motor in the belly on the pelvis, side-bend motor in the pelvis. Needs the 1.5 factor checked against the momentary peak (proposed to Joe, not decided)."
+    source: "Joe, 2026-12-23; memo 143 follow-up one_motor.py for the ratio"
+    hosts:
+      seg.thorax:
+        - {id: spine-column-block, name: "Rigid upper spine T1 to T8 as a tube and fins, and T9 with its 10 mm allowance, less the bone the frame counts", volume_l: 0.229, mass_kg: 0.0, confidence: estimate, source: "memo 148: tube and fins 0.307 l, T9 0.078 l, less 0.156 l of bone already in the frame allowance; was 0.5435 l (Joe, 2026-12-23: no cables above the last moving joint)"}
+        - {id: spine-column-junction, name: "Spine column T10 to L1 (junction): the vertebrae grown by the 10 mm route allowance, less the bone the frame counts", volume_l: 0.3219, mass_kg: 0.0, confidence: estimate, source: "data/skeleton/spine_column.json#/zones/junction/harmonia_l/thorax (memo 115); its bone and mass are in the thorax frame allowance"}
+        - {id: spine-column-lumbar, name: "Spine column, top of L2 above the TJC plane (lumbar)", volume_l: 0.0609, mass_kg: 0.02, confidence: estimate, source: "data/skeleton/spine_column.json#/zones/lumbar/harmonia_l/thorax (memo 115); mass: bone 0.0142 l at about 1.3 kg/l"}
+        - {id: twist-motor, name: "Twist unit, AK60-39", primitive: {type: cylinder, diameter: 79, length: 67}, mass_kg: 0.75, confidence: known, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe); maker's figures"}
+        - {id: twist-mount, name: "Twist unit: mounting plate and 43 mm drum", volume_l: 0.0573, mass_kg: 0.11, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe)"}
+        - {id: twist-sector, name: "Twist sector, 50 mm radius, on the piece below the T8/9 joint", volume_l: 0.1869, mass_kg: 0.252, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe); memo 137"}
+      seg.abdomen:
+        - {id: spine-column-lumbar, name: "Spine column L2 to L5 (lumbar)", volume_l: 0.6201, mass_kg: 0.22, confidence: estimate, source: "data/skeleton/spine_column.json#/zones/lumbar/harmonia_l/abdomen (memo 115); mass: bone 0.1725 l at about 1.3 kg/l"}
+        - {id: spine-fe-motor, name: "Forward-back unit, AKE90-8", primitive: {type: cylinder, diameter: 107.5, length: 43.5}, mass_kg: 1.4, confidence: known, source: "catalog/actuators/cubemars-ake90-8-kv35.md"}
+        - {id: spine-fe-mount, name: "Forward-back unit: mounting plate, 44 mm drum, outboard bearing", volume_l: 0.1097, mass_kg: 0.3, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe)"}
+        - {id: spine-fe-board, name: "Forward-back driver board", primitive: {type: box, half: [32, 25.5, 8.75]}, mass_kg: 0.14, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe): ODrive Pro with its case and spreader, 64 x 51 x 17.5 mm"}
+      seg.pelvis:
+        - {id: spine-fe-set, name: "Forward-back shaft, tendon sector, two bearings and the swept half of its 176 mm pulley (4.0:1)", volume_l: 0.6643, mass_kg: 1.3, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe); memo 137 (shaft and sector); pulley 24 mm wide on a 44 mm drum"}
+        - {id: spine-side-set, name: "Side-bend shaft, tendon sector, two bearings and the swept half of its 135 mm pulley (3:1)", volume_l: 0.3389, mass_kg: 0.9, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe); memo 137 (shaft and sector); pulley 24 mm wide"}
+        - {id: spine-side-motor, name: "Side-bend unit, AKH70-48", primitive: {type: cylinder, diameter: 90, length: 81.5}, mass_kg: 1.4, confidence: known, source: "catalog/actuators/cubemars-akh70-48-v1-kv41.md"}
+        - {id: spine-side-mount, name: "Side-bend unit: mounting plate and 45 mm drum", volume_l: 0.0816, mass_kg: 0.22, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe)"}
+  - id: sp.spine.belly-5p65to1
+    status: proposed
+    summary: "Both bend shafts under the spine: forward-back motor in the belly on the pelvis, side-bend motor in the pelvis. Meets the 1.5 factor as it stands (adr-0009, record 0049)."
+    source: "Joe, 2026-12-23; memo 143 follow-up one_motor.py for the ratio"
+    hosts:
+      seg.thorax:
+        - {id: spine-column-block, name: "Rigid upper spine T1 to T8 as a tube and fins, and T9 with its 10 mm allowance, less the bone the frame counts", volume_l: 0.229, mass_kg: 0.0, confidence: estimate, source: "memo 148: tube and fins 0.307 l, T9 0.078 l, less 0.156 l of bone already in the frame allowance; was 0.5435 l (Joe, 2026-12-23: no cables above the last moving joint)"}
+        - {id: spine-column-junction, name: "Spine column T10 to L1 (junction): the vertebrae grown by the 10 mm route allowance, less the bone the frame counts", volume_l: 0.3219, mass_kg: 0.0, confidence: estimate, source: "data/skeleton/spine_column.json#/zones/junction/harmonia_l/thorax (memo 115); its bone and mass are in the thorax frame allowance"}
+        - {id: spine-column-lumbar, name: "Spine column, top of L2 above the TJC plane (lumbar)", volume_l: 0.0609, mass_kg: 0.02, confidence: estimate, source: "data/skeleton/spine_column.json#/zones/lumbar/harmonia_l/thorax (memo 115); mass: bone 0.0142 l at about 1.3 kg/l"}
+        - {id: twist-motor, name: "Twist unit, AK60-39", primitive: {type: cylinder, diameter: 79, length: 67}, mass_kg: 0.75, confidence: known, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe); maker's figures"}
+        - {id: twist-mount, name: "Twist unit: mounting plate and 43 mm drum", volume_l: 0.0573, mass_kg: 0.11, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe)"}
+        - {id: twist-sector, name: "Twist sector, 50 mm radius, on the piece below the T8/9 joint", volume_l: 0.1869, mass_kg: 0.252, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe); memo 137"}
+      seg.abdomen:
+        - {id: spine-column-lumbar, name: "Spine column L2 to L5 (lumbar)", volume_l: 0.6201, mass_kg: 0.22, confidence: estimate, source: "data/skeleton/spine_column.json#/zones/lumbar/harmonia_l/abdomen (memo 115); mass: bone 0.1725 l at about 1.3 kg/l"}
+        - {id: spine-fe-motor, name: "Forward-back unit, AKE90-8", primitive: {type: cylinder, diameter: 107.5, length: 43.5}, mass_kg: 1.4, confidence: known, source: "catalog/actuators/cubemars-ake90-8-kv35.md"}
+        - {id: spine-fe-mount, name: "Forward-back unit: mounting plate, 44 mm drum, outboard bearing", volume_l: 0.1097, mass_kg: 0.3, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe)"}
+        - {id: spine-fe-board, name: "Forward-back driver board", primitive: {type: box, half: [32, 25.5, 8.75]}, mass_kg: 0.14, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe): ODrive Pro with its case and spreader, 64 x 51 x 17.5 mm"}
+      seg.pelvis:
+        - {id: spine-fe-set, name: "Forward-back shaft, tendon sector, two bearings and the swept half of its 249 mm pulley (5.65:1)", volume_l: 0.9606, mass_kg: 1.8, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe); memo 137 (shaft and sector); pulley 24 mm wide on a 44 mm drum"}
+        - {id: spine-side-set, name: "Side-bend shaft, tendon sector, two bearings and the swept half of its 135 mm pulley (3:1)", volume_l: 0.3389, mass_kg: 0.9, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe); memo 137 (shaft and sector); pulley 24 mm wide"}
+        - {id: spine-side-motor, name: "Side-bend unit, AKH70-48", primitive: {type: cylinder, diameter: 90, length: 81.5}, mass_kg: 1.4, confidence: known, source: "catalog/actuators/cubemars-akh70-48-v1-kv41.md"}
+        - {id: spine-side-mount, name: "Side-bend unit: mounting plate and 45 mm drum", volume_l: 0.0816, mass_kg: 0.22, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe)"}
+  - id: sp.spine.pelvis-4to1
+    status: proposed
+    summary: "Both bend shafts under the spine, both motors in the pelvis. Needs the 1.5 factor checked against the momentary peak (proposed to Joe, not decided)."
+    source: "Joe, 2026-12-23; memo 143 follow-up one_motor.py for the ratio"
+    hosts:
+      seg.thorax:
+        - {id: spine-column-block, name: "Rigid upper spine T1 to T8 as a tube and fins, and T9 with its 10 mm allowance, less the bone the frame counts", volume_l: 0.229, mass_kg: 0.0, confidence: estimate, source: "memo 148: tube and fins 0.307 l, T9 0.078 l, less 0.156 l of bone already in the frame allowance; was 0.5435 l (Joe, 2026-12-23: no cables above the last moving joint)"}
+        - {id: spine-column-junction, name: "Spine column T10 to L1 (junction): the vertebrae grown by the 10 mm route allowance, less the bone the frame counts", volume_l: 0.3219, mass_kg: 0.0, confidence: estimate, source: "data/skeleton/spine_column.json#/zones/junction/harmonia_l/thorax (memo 115); its bone and mass are in the thorax frame allowance"}
+        - {id: spine-column-lumbar, name: "Spine column, top of L2 above the TJC plane (lumbar)", volume_l: 0.0609, mass_kg: 0.02, confidence: estimate, source: "data/skeleton/spine_column.json#/zones/lumbar/harmonia_l/thorax (memo 115); mass: bone 0.0142 l at about 1.3 kg/l"}
+        - {id: twist-motor, name: "Twist unit, AK60-39", primitive: {type: cylinder, diameter: 79, length: 67}, mass_kg: 0.75, confidence: known, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe); maker's figures"}
+        - {id: twist-mount, name: "Twist unit: mounting plate and 43 mm drum", volume_l: 0.0573, mass_kg: 0.11, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe)"}
+        - {id: twist-sector, name: "Twist sector, 50 mm radius, on the piece below the T8/9 joint", volume_l: 0.1869, mass_kg: 0.252, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe); memo 137"}
+      seg.abdomen:
+        - {id: spine-column-lumbar, name: "Spine column L2 to L5 (lumbar)", volume_l: 0.6201, mass_kg: 0.22, confidence: estimate, source: "data/skeleton/spine_column.json#/zones/lumbar/harmonia_l/abdomen (memo 115); mass: bone 0.1725 l at about 1.3 kg/l"}
+      seg.pelvis:
+        - {id: spine-fe-set, name: "Forward-back shaft, tendon sector, two bearings and the swept half of its 176 mm pulley (4.0:1)", volume_l: 0.6643, mass_kg: 1.3, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe); memo 137 (shaft and sector); pulley 24 mm wide on a 44 mm drum"}
+        - {id: spine-side-set, name: "Side-bend shaft, tendon sector, two bearings and the swept half of its 135 mm pulley (3:1)", volume_l: 0.3389, mass_kg: 0.9, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe); memo 137 (shaft and sector); pulley 24 mm wide"}
+        - {id: spine-side-motor, name: "Side-bend unit, AKH70-48", primitive: {type: cylinder, diameter: 90, length: 81.5}, mass_kg: 1.4, confidence: known, source: "catalog/actuators/cubemars-akh70-48-v1-kv41.md"}
+        - {id: spine-side-mount, name: "Side-bend unit: mounting plate and 45 mm drum", volume_l: 0.0816, mass_kg: 0.22, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe)"}
+        - {id: spine-fe-motor, name: "Forward-back unit, AKE90-8", primitive: {type: cylinder, diameter: 107.5, length: 43.5}, mass_kg: 1.4, confidence: known, source: "catalog/actuators/cubemars-ake90-8-kv35.md"}
+        - {id: spine-fe-mount, name: "Forward-back unit: mounting plate, 44 mm drum, outboard bearing", volume_l: 0.1097, mass_kg: 0.3, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe)"}
+        - {id: spine-fe-board, name: "Forward-back driver board", primitive: {type: box, half: [32, 25.5, 8.75]}, mass_kg: 0.14, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe): ODrive Pro with its case and spreader, 64 x 51 x 17.5 mm"}
+  - id: sp.spine.pelvis-5p65to1
+    status: proposed
+    summary: "Both bend shafts under the spine, both motors in the pelvis. Meets the 1.5 factor as it stands (adr-0009, record 0049)."
+    source: "Joe, 2026-12-23; memo 143 follow-up one_motor.py for the ratio"
+    hosts:
+      seg.thorax:
+        - {id: spine-column-block, name: "Rigid upper spine T1 to T8 as a tube and fins, and T9 with its 10 mm allowance, less the bone the frame counts", volume_l: 0.229, mass_kg: 0.0, confidence: estimate, source: "memo 148: tube and fins 0.307 l, T9 0.078 l, less 0.156 l of bone already in the frame allowance; was 0.5435 l (Joe, 2026-12-23: no cables above the last moving joint)"}
+        - {id: spine-column-junction, name: "Spine column T10 to L1 (junction): the vertebrae grown by the 10 mm route allowance, less the bone the frame counts", volume_l: 0.3219, mass_kg: 0.0, confidence: estimate, source: "data/skeleton/spine_column.json#/zones/junction/harmonia_l/thorax (memo 115); its bone and mass are in the thorax frame allowance"}
+        - {id: spine-column-lumbar, name: "Spine column, top of L2 above the TJC plane (lumbar)", volume_l: 0.0609, mass_kg: 0.02, confidence: estimate, source: "data/skeleton/spine_column.json#/zones/lumbar/harmonia_l/thorax (memo 115); mass: bone 0.0142 l at about 1.3 kg/l"}
+        - {id: twist-motor, name: "Twist unit, AK60-39", primitive: {type: cylinder, diameter: 79, length: 67}, mass_kg: 0.75, confidence: known, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe); maker's figures"}
+        - {id: twist-mount, name: "Twist unit: mounting plate and 43 mm drum", volume_l: 0.0573, mass_kg: 0.11, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe)"}
+        - {id: twist-sector, name: "Twist sector, 50 mm radius, on the piece below the T8/9 joint", volume_l: 0.1869, mass_kg: 0.252, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe); memo 137"}
+      seg.abdomen:
+        - {id: spine-column-lumbar, name: "Spine column L2 to L5 (lumbar)", volume_l: 0.6201, mass_kg: 0.22, confidence: estimate, source: "data/skeleton/spine_column.json#/zones/lumbar/harmonia_l/abdomen (memo 115); mass: bone 0.1725 l at about 1.3 kg/l"}
+      seg.pelvis:
+        - {id: spine-fe-set, name: "Forward-back shaft, tendon sector, two bearings and the swept half of its 249 mm pulley (5.65:1)", volume_l: 0.9606, mass_kg: 1.8, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe); memo 137 (shaft and sector); pulley 24 mm wide on a 44 mm drum"}
+        - {id: spine-side-set, name: "Side-bend shaft, tendon sector, two bearings and the swept half of its 135 mm pulley (3:1)", volume_l: 0.3389, mass_kg: 0.9, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe); memo 137 (shaft and sector); pulley 24 mm wide"}
+        - {id: spine-side-motor, name: "Side-bend unit, AKH70-48", primitive: {type: cylinder, diameter: 90, length: 81.5}, mass_kg: 1.4, confidence: known, source: "catalog/actuators/cubemars-akh70-48-v1-kv41.md"}
+        - {id: spine-side-mount, name: "Side-bend unit: mounting plate and 45 mm drum", volume_l: 0.0816, mass_kg: 0.22, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe)"}
+        - {id: spine-fe-motor, name: "Forward-back unit, AKE90-8", primitive: {type: cylinder, diameter: 107.5, length: 43.5}, mass_kg: 1.4, confidence: known, source: "catalog/actuators/cubemars-ake90-8-kv35.md"}
+        - {id: spine-fe-mount, name: "Forward-back unit: mounting plate, 44 mm drum, outboard bearing", volume_l: 0.1097, mass_kg: 0.3, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe)"}
+        - {id: spine-fe-board, name: "Forward-back driver board", primitive: {type: box, half: [32, 25.5, 8.75]}, mass_kg: 0.14, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe): ODrive Pro with its case and spreader, 64 x 51 x 17.5 mm"}
+  - id: sp.spine.split-4to1
+    status: proposed
+    summary: "A rough check: forward-back under the spine with its motor in the pelvis; side bend at the top, on the piece below the T8/9 twist joint. Needs the 1.5 factor checked against the momentary peak (proposed to Joe, not decided)."
+    source: "Joe, 2026-12-23; memo 143 follow-up one_motor.py for the ratio"
+    hosts:
+      seg.thorax:
+        - {id: spine-column-block, name: "Rigid upper spine T1 to T8 as a tube and fins, and T9 with its 10 mm allowance, less the bone the frame counts", volume_l: 0.229, mass_kg: 0.0, confidence: estimate, source: "memo 148: tube and fins 0.307 l, T9 0.078 l, less 0.156 l of bone already in the frame allowance; was 0.5435 l (Joe, 2026-12-23: no cables above the last moving joint)"}
+        - {id: spine-column-junction, name: "Spine column T10 to L1 (junction): the vertebrae grown by the 10 mm route allowance, less the bone the frame counts", volume_l: 0.3219, mass_kg: 0.0, confidence: estimate, source: "data/skeleton/spine_column.json#/zones/junction/harmonia_l/thorax (memo 115); its bone and mass are in the thorax frame allowance"}
+        - {id: spine-column-lumbar, name: "Spine column, top of L2 above the TJC plane (lumbar)", volume_l: 0.0609, mass_kg: 0.02, confidence: estimate, source: "data/skeleton/spine_column.json#/zones/lumbar/harmonia_l/thorax (memo 115); mass: bone 0.0142 l at about 1.3 kg/l"}
+        - {id: twist-motor, name: "Twist unit, AK60-39", primitive: {type: cylinder, diameter: 79, length: 67}, mass_kg: 0.75, confidence: known, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe); maker's figures"}
+        - {id: twist-mount, name: "Twist unit: mounting plate and 43 mm drum", volume_l: 0.0573, mass_kg: 0.11, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe)"}
+        - {id: twist-sector, name: "Twist sector, 50 mm radius, on the piece below the T8/9 joint", volume_l: 0.1869, mass_kg: 0.252, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe); memo 137"}
+        - {id: spine-side-top, name: "Side-bend unit, shaft and pulley on the piece below the T8/9 joint, less the room they sweep", volume_l: 1.1391, mass_kg: 2.5, confidence: estimate, source: "memo 148, a rough fit check: Joe asked whether a shaft can sit at the top (2026-12-23); nobody has studied it"}
+      seg.abdomen:
+        - {id: spine-column-lumbar, name: "Spine column L2 to L5 (lumbar)", volume_l: 0.6201, mass_kg: 0.22, confidence: estimate, source: "data/skeleton/spine_column.json#/zones/lumbar/harmonia_l/abdomen (memo 115); mass: bone 0.1725 l at about 1.3 kg/l"}
+      seg.pelvis:
+        - {id: spine-fe-set, name: "Forward-back shaft, tendon sector, two bearings and the swept half of its 176 mm pulley (4.0:1)", volume_l: 0.6643, mass_kg: 1.3, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe); memo 137 (shaft and sector); pulley 24 mm wide on a 44 mm drum"}
+        - {id: spine-fe-motor, name: "Forward-back unit, AKE90-8", primitive: {type: cylinder, diameter: 107.5, length: 43.5}, mass_kg: 1.4, confidence: known, source: "catalog/actuators/cubemars-ake90-8-kv35.md"}
+        - {id: spine-fe-mount, name: "Forward-back unit: mounting plate, 44 mm drum, outboard bearing", volume_l: 0.1097, mass_kg: 0.3, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe)"}
+        - {id: spine-fe-board, name: "Forward-back driver board", primitive: {type: box, half: [32, 25.5, 8.75]}, mass_kg: 0.14, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe): ODrive Pro with its case and spreader, 64 x 51 x 17.5 mm"}
+  - id: sp.spine.split-5p65to1
+    status: proposed
+    summary: "A rough check: forward-back under the spine with its motor in the pelvis; side bend at the top, on the piece below the T8/9 twist joint. Meets the 1.5 factor as it stands (adr-0009, record 0049)."
+    source: "Joe, 2026-12-23; memo 143 follow-up one_motor.py for the ratio"
+    hosts:
+      seg.thorax:
+        - {id: spine-column-block, name: "Rigid upper spine T1 to T8 as a tube and fins, and T9 with its 10 mm allowance, less the bone the frame counts", volume_l: 0.229, mass_kg: 0.0, confidence: estimate, source: "memo 148: tube and fins 0.307 l, T9 0.078 l, less 0.156 l of bone already in the frame allowance; was 0.5435 l (Joe, 2026-12-23: no cables above the last moving joint)"}
+        - {id: spine-column-junction, name: "Spine column T10 to L1 (junction): the vertebrae grown by the 10 mm route allowance, less the bone the frame counts", volume_l: 0.3219, mass_kg: 0.0, confidence: estimate, source: "data/skeleton/spine_column.json#/zones/junction/harmonia_l/thorax (memo 115); its bone and mass are in the thorax frame allowance"}
+        - {id: spine-column-lumbar, name: "Spine column, top of L2 above the TJC plane (lumbar)", volume_l: 0.0609, mass_kg: 0.02, confidence: estimate, source: "data/skeleton/spine_column.json#/zones/lumbar/harmonia_l/thorax (memo 115); mass: bone 0.0142 l at about 1.3 kg/l"}
+        - {id: twist-motor, name: "Twist unit, AK60-39", primitive: {type: cylinder, diameter: 79, length: 67}, mass_kg: 0.75, confidence: known, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe); maker's figures"}
+        - {id: twist-mount, name: "Twist unit: mounting plate and 43 mm drum", volume_l: 0.0573, mass_kg: 0.11, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe)"}
+        - {id: twist-sector, name: "Twist sector, 50 mm radius, on the piece below the T8/9 joint", volume_l: 0.1869, mass_kg: 0.252, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe); memo 137"}
+        - {id: spine-side-top, name: "Side-bend unit, shaft and pulley on the piece below the T8/9 joint, less the room they sweep", volume_l: 1.1391, mass_kg: 2.5, confidence: estimate, source: "memo 148, a rough fit check: Joe asked whether a shaft can sit at the top (2026-12-23); nobody has studied it"}
+      seg.abdomen:
+        - {id: spine-column-lumbar, name: "Spine column L2 to L5 (lumbar)", volume_l: 0.6201, mass_kg: 0.22, confidence: estimate, source: "data/skeleton/spine_column.json#/zones/lumbar/harmonia_l/abdomen (memo 115); mass: bone 0.1725 l at about 1.3 kg/l"}
+      seg.pelvis:
+        - {id: spine-fe-set, name: "Forward-back shaft, tendon sector, two bearings and the swept half of its 249 mm pulley (5.65:1)", volume_l: 0.9606, mass_kg: 1.8, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe); memo 137 (shaft and sector); pulley 24 mm wide on a 44 mm drum"}
+        - {id: spine-fe-motor, name: "Forward-back unit, AKE90-8", primitive: {type: cylinder, diameter: 107.5, length: 43.5}, mass_kg: 1.4, confidence: known, source: "catalog/actuators/cubemars-ake90-8-kv35.md"}
+        - {id: spine-fe-mount, name: "Forward-back unit: mounting plate, 44 mm drum, outboard bearing", volume_l: 0.1097, mass_kg: 0.3, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe)"}
+        - {id: spine-fe-board, name: "Forward-back driver board", primitive: {type: box, half: [32, 25.5, 8.75]}, mass_kg: 0.14, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe): ODrive Pro with its case and spreader, 64 x 51 x 17.5 mm"}

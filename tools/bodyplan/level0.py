@@ -279,7 +279,8 @@ def build_doc(inp: ld.Inputs, model) -> dict:
         d = src.data
         doc["fitouts"][fid] = {"segment": d["segment"], "status": d["status"], "summary": d["summary"], "source": d.get("source"),
                                "answers": d.get("answers"), "retired_because": d.get("retired_because"), "supports": d["supports"],
-                               "tenants": [tenant_row(t, fid, policy) for t in d["tenants"]], "file": src.path}
+                               "tenants": [tenant_row(t, fid, policy) for t in d["tenants"]], "file": src.path,
+                               **({"restates": d["restates"]} if d.get("restates") else {})}
         if vd.live(d):
             fitouts[d["segment"]].append(d)
     subjects = {}
@@ -348,9 +349,10 @@ def _split_costs(doc: dict, policy: dict, subject: str, split_id: str, using: li
 
 
 def contents(doc: dict, fitouts: dict, splits: dict, seg: str) -> list:
-    """The tenant rows of one segment in one body plan: allowances, then the fit-out's, then each chosen split's (by subject)."""
-    rows = list(doc["allowances"].get(seg, []))
-    rows += doc["fitouts"][fitouts[seg]]["tenants"]
+    """The tenant rows of one segment in one body plan: allowances (less those its fit-out restates), then the fit-out's, then each chosen split's (by subject)."""
+    fo = doc["fitouts"][fitouts[seg]]
+    rows = [r for r in doc["allowances"].get(seg, []) if r["id"] not in fo.get("restates", ())]
+    rows += fo["tenants"]
     for subject in sorted(splits):
         rows += doc["subjects"][subject]["splits"][splits[subject]]["hosts"].get(seg, [])
     return rows

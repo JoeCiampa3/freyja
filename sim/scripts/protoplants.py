@@ -379,6 +379,96 @@ def _p_pitch(tr, g, k):
     tr["trunk_pitch"] = amp * np.sin(2 * math.pi * np.clip(tr["t"] - 1.0, 0, None) / 0.75)
 
 
+# M5, turning: traces of the pelvis only (its path and heading), on the clock below
+CIRCLE_S = (2.0, 2.0 + 4.0 * math.pi)            # a full circle of 1 m radius at 0.5 m/s, after 2 s of standing
+BACK_S = (12.0, 24.0, 34.0)                      # 2 to 12 s: 5 m out; the turn is asked for at 12 s, the way back runs 24 to 34 s
+
+
+def _circle() -> dict:
+    tr = clean_stand(CIRCLE_S[1] + 2.0)
+    a = 0.5 * (np.clip(tr["t"], *CIRCLE_S) - CIRCLE_S[0])
+    tr["pelvis_xy"], tr["pelvis_yaw"] = np.column_stack([np.sin(a), 1.0 - np.cos(a)]), a
+    return tr
+
+
+def _out_and_back() -> dict:
+    tr = clean_stand(BACK_S[2] + 2.0)
+    t = tr["t"]
+    tr["pelvis_xy"][:, 0] = 0.5 * (np.clip(t, 2.0, 12.0) - 2.0) - 0.5 * (np.clip(t, *BACK_S[1:]) - BACK_S[1])
+    tr["pelvis_yaw"] = math.pi * np.clip((t - 12.0) / 6.0, 0.0, 1.0)
+    return tr
+
+
+def _ev_circle(tr, g):
+    c = g["gates"]["turn"]["circle"]
+    return [pm.circle_radius(tr, *CIRCLE_S, c["radius_m"]), pm.heading_change(tr, c["heading_change_deg"], 1)]
+
+
+def _p_circle(small):
+    def plant(tr, g, k):
+        lo, hi = g["gates"]["turn"]["circle"]["radius_m"]
+        tr["pelvis_xy"] *= 1.0 + ((lo if small else hi) - 1.0) * k
+    return plant
+
+
+def _p_circle_turn(short):
+    def plant(tr, g, k):
+        lo, hi = g["gates"]["turn"]["circle"]["heading_change_deg"]
+        tr["pelvis_yaw"] = tr["pelvis_yaw"] * (1.0 + ((lo if short else hi) / 360.0 - 1.0) * k)
+    return plant
+
+
+def _ev_back(tr, g):
+    b = g["gates"]["turn"]["out_and_back"]
+    return [pm.leg_length(tr, BACK_S[0], b["leg_m"], b["final_position_m"]),
+            pm.turn_time(tr, BACK_S[0], BACK_S[1], b["turn_deg"], b["final_heading_deg"], b["turn_within_s"]),
+            pm.turn_drift(tr, BACK_S[0], BACK_S[1], b["turn_drift_m"]), pm.final_position(tr, b["final_position_m"])]
+
+
+def _p_leg(tr, g, k):
+    b = g["gates"]["turn"]["out_and_back"]
+    tr["pelvis_xy"][:, 0] *= 1.0 - k * b["final_position_m"] / b["leg_m"]
+
+
+def _p_turn_slow(tr, g, k):
+    b = g["gates"]["turn"]["out_and_back"]
+    reach = (b["turn_deg"] - b["final_heading_deg"]) / b["turn_deg"]              # the share of the turn at which it counts as done
+    tr["pelvis_yaw"] = math.pi * np.clip((tr["t"] - BACK_S[0]) * reach / (k * b["turn_within_s"]), 0.0, 1.0)
+
+
+def _p_turn_short(tr, g, k):
+    b = g["gates"]["turn"]["out_and_back"]
+    tr["pelvis_yaw"] *= 1.0 - k * b["final_heading_deg"] / b["turn_deg"]
+
+
+def _p_turn_drift(tr, g, k):
+    u = np.clip((tr["t"] - BACK_S[0]) / 6.0, 0.0, 1.0)
+    tr["pelvis_xy"][:, 1] = k * g["gates"]["turn"]["out_and_back"]["turn_drift_m"] * np.sin(math.pi * u)
+
+
+def _p_final_position(tr, g, k):
+    u = np.clip((tr["t"] - BACK_S[1]) / 10.0, 0.0, 1.0)
+    tr["pelvis_xy"][:, 1] = k * g["gates"]["turn"]["out_and_back"]["final_position_m"] * u
+
+
+HOLD_S = (4.0, 10.0)                                                         # the pose is held in this window
+
+
+def _ev_arms(tr, g):
+    return [pm.arm_pose(tr, *HOLD_S, {"shoulder_fe_left": 90.0, "elbow_right": 0.0}, g["gates"]["turn"]["out_and_back"]["final_heading_deg"])]
+
+
+def _arms_out():
+    tr = clean_stand(HOLD_S[1] + 1.0)
+    tr["q"][:, tr["joints"].index("shoulder_fe_left")] = 0.5 * math.pi * np.clip(tr["t"] / 2.0, 0.0, 1.0)
+    return tr
+
+
+def _p_arm_sags(tr, g, k):
+    held = (tr["t"] > 6.0) & (tr["t"] < 6.5)
+    tr["q"][held, tr["joints"].index("shoulder_fe_left")] -= math.radians(k * g["gates"]["turn"]["out_and_back"]["final_heading_deg"])
+
+
 def _walk_long(**kw):
     return lambda: clean_walk(steps=28, **kw)   # 0.5 m/s for 21.75 s: the pelvis passes 8 m
 
@@ -428,6 +518,16 @@ PLANTS = [
     ("cadence: too slow", "cadence", _walk, _ev_cadence, _walk_cadence(True)),
     ("cadence: too fast", "cadence", _walk, _ev_cadence, _walk_cadence(False)),
     ("trunk pitch: swings too far", "trunk_pitch_swing", _walk_long(), _ev_pitch, _p_pitch),
+    ("circle: too small", "circle_radius", _circle, _ev_circle, _p_circle(True)),
+    ("circle: too large", "circle_radius", _circle, _ev_circle, _p_circle(False)),
+    ("circle: not all the way round", "heading_change", _circle, _ev_circle, _p_circle_turn(True)),
+    ("circle: too far round", "heading_change", _circle, _ev_circle, _p_circle_turn(False)),
+    ("out and back: the leg is too short", "leg_length", _out_and_back, _ev_back, _p_leg),
+    ("out and back: the turn takes too long", "turn_time", _out_and_back, _ev_back, _p_turn_slow),
+    ("out and back: the turn stops short", "turn_time", _out_and_back, _ev_back, _p_turn_short),
+    ("out and back: she wanders off while turning", "turn_drift", _out_and_back, _ev_back, _p_turn_drift),
+    ("out and back: ends away from the start", "final_position", _out_and_back, _ev_back, _p_final_position),
+    ("carrying: an arm sags off its pose", "arm_pose", _arms_out, _ev_arms, _p_arm_sags),
 ]
 
 # Things that look like a fault and are not: the metric must pass them at both scales.
