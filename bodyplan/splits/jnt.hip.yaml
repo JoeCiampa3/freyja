@@ -49,3 +49,19 @@ splits:
         - {id: rotation-mount, name: "Rotation unit: mounting plate, 30 mm drum, outboard bearing", volume_l: 0.0959, mass_kg: 0.25, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe)"}
         - {id: rotation-stage, name: "Rotation wheel 90 mm (3:1) and its bearing pair on the thigh axis", volume_l: 0.2844, mass_kg: 0.54, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe): wheel 90 x 32.1 mm, two 32006 X bearings 55 x 17 mm"}
         - {id: hip-boards, name: "Driver boards of hip unit 2 and the rotation unit", primitive: {type: box, half: [32, 25.5, 8.75]}, count: 2, mass_kg: 0.14, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe): ODrive Pro with its case and spreader, 64 x 51 x 17.5 mm"}
+  # Memo 158b: memo 159's way to turn the leg without a wheel round the thigh bone.
+  - id: sp.hip.ake90-geared-bone
+    status: proposed
+    summary: "As ake90-mounted, but the leg is turned by a geared motor in line with the thigh bone, with no wheel round it. No real motor is shown to work there yet."
+    source: "memo 159 (light study, not refereed, not in the repo), accepted by Joe on 2026-12-24 as a pick that can be switched off; the other parts as ake90-mounted"
+    hosts:
+      seg.pelvis:
+        - {id: hip1-motor, name: "Hip unit 1, AKE90-8", primitive: {type: cylinder, diameter: 107.5, length: 43.5}, count: 2, mass_kg: 1.4, confidence: known, source: "catalog/actuators/cubemars-ake90-8-kv35.md"}
+        - {id: hip1-mount, name: "Hip unit 1: mounting plate, 30 mm drum, outboard bearing", volume_l: 0.0981, count: 2, mass_kg: 0.26, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe)"}
+        - {id: hip1-board, name: "Hip unit 1 driver board", primitive: {type: box, half: [32, 25.5, 8.75]}, count: 2, mass_kg: 0.14, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe): ODrive Pro with its case and spreader, 64 x 51 x 17.5 mm"}
+        - {id: hip-balls, name: "Room about each hip centre for the joint, its bearings and the 100.5 mm wheel (the half in the pelvis)", volume_l: 0.6343, mass_kg: 0.34, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe): the wheel's rim corner is 53.3 mm from the hip centre"}
+      seg.thigh:
+        - {id: hip2-motor, name: "Hip unit 2, AKE90-8", primitive: {type: cylinder, diameter: 107.5, length: 43.5}, mass_kg: 1.4, confidence: known, source: "catalog/actuators/cubemars-ake90-8-kv35.md"}
+        - {id: hip2-mount, name: "Hip unit 2: mounting plate, 30 mm drum, outboard bearing", volume_l: 0.0955, mass_kg: 0.25, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe)"}
+        - {id: leg-turn-in-bone, name: "Geared motor in line with the thigh bone that turns the leg, 90 x 76 mm, and the bearing pair the leg turns on", volume_l: 0.5642, mass_kg: 1.89, confidence: estimate, source: "a size to aim at, not a chosen motor: a seller's page for the ZeroErr eRob90I V6 gives 90 x 75.9 mm and 1.51 kg without a brake (the T type Joe found is 96 x 121 to 124 mm and 2.6 kg); the bearing pair, 55 x 34 mm and 0.38 kg, is a guess carried over from memo 143's stage"}
+        - {id: hip-boards, name: "Driver boards of hip unit 2 and the leg-turn motor", primitive: {type: box, half: [32, 25.5, 8.75]}, count: 2, mass_kg: 0.14, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe): ODrive Pro with its case and spreader, 64 x 51 x 17.5 mm"}

@@ -8,8 +8,8 @@
  *                       the fit-outs. Keys: p opens the selected plan (the leader by default), w flips best and worst, Esc clears the
  *                       segment, + and - show more or fewer rows.
  *   #/harmonia/<id>     one body plan (bp.), fit-out (fo.) or split (sp.), laid out across the screen; p, b or Esc goes back to the board.
- * Memo 158: a switch keeps only the plans that carry the working picks (bodyplan/picks.yaml), a fold lists them, and a chosen segment also lists
- * the slot map: which motors have room there alone and which way they can point.
+ * Memo 158: a switch for each working pick (bodyplan/picks.yaml) keeps only the plans that carry it, a fold explains them, and a chosen segment also
+ * lists the slot map: which motors have room there alone and which way they can point.
  * A segment with zones (bodyplan/zones.yaml: the thorax inside and outside the ribcage) also shows each zone's fill, the zone of every tenant,
  * and the fill a zone would reach if every tenant with no zone went there.
  * app.js hands render() its page kit (U); the board's choices (rows shown, the segment, best or worst, the zone columns, the selected plan)
@@ -249,13 +249,13 @@
   function loadState(U) {
     const g = (k) => (U.pref ? U.pref("harmonia." + k) : null);
     const n = parseInt(g("rows"), 10);
-    return { rows: ROWS.includes(n) ? n : 10, seg: g("seg") || null, worst: g("worst") === "1", picks: g("picks") === "1", zones: g("zones") !== "0", plan: g("plan") || null,
+    return { rows: ROWS.includes(n) ? n : 10, seg: g("seg") || null, worst: g("worst") === "1", picks: g("picks.on") ? JSON.parse(g("picks.on")) : [], zones: g("zones") !== "0", plan: g("plan") || null,
       config: g("config") ? JSON.parse(g("config")) : null };
   }
   function saveState(U, st) {
     if (!U.pref) return;
     U.pref("harmonia.rows", st.rows); U.pref("harmonia.seg", st.seg); U.pref("harmonia.worst", st.worst ? "1" : "0");
-    U.pref("harmonia.picks", st.picks ? "1" : "0"); U.pref("harmonia.zones", st.zones ? "1" : "0"); U.pref("harmonia.plan", st.plan); U.pref("harmonia.config", st.config ? JSON.stringify(st.config) : null);
+    U.pref("harmonia.picks.on", st.picks.length ? JSON.stringify(st.picks) : null); U.pref("harmonia.zones", st.zones ? "1" : "0"); U.pref("harmonia.plan", st.plan); U.pref("harmonia.config", st.config ? JSON.stringify(st.config) : null);
   }
   /** A page key listener that removes itself once the page is gone. */
   function onKeys(live, fn) {
@@ -310,11 +310,12 @@
     const hasZones = order.some((s) => d.zones && d.zones[s]);
 
     const pk = r.picks || { picks: [], on: 0, match: null, assumptions: [], studying: [], problems: [] };
-    const carry = pk.on && pk.match ? new Set(pk.match) : null; // the plans that carry every working pick; null when none is on
+    const onPicks = pk.picks.filter((p) => p.status === "picked"); // each has its own switch; an undone pick has none
+    const held = onPicks.filter((p) => st.picks.includes(p.id)).map((p) => new Set(p.ids));
 
     const shown = () => {
       let ps = d.plans;
-      if (st.picks && carry) ps = ps.filter((p) => carry.has(p.id));
+      if (held.length) ps = ps.filter((p) => held.every((s) => s.has(p.id)));
       if (st.config) ps = ps.filter((p) => p.pick && p.pick[st.config.seg] === st.config.i);
       if (st.seg) ps = ps.slice().sort((a, b) => (st.worst ? -1 : 1) * (a.segments[st.seg].fill_pct - b.segments[st.seg].fill_pct) || a.rank - b.rank);
       return ps;
@@ -362,9 +363,10 @@
         " ", h("button", { type: "button", onclick: () => set({ seg: null }), title: "Esc" }, "× back to the level 0 rank")] : "Ranked by level 0: band, then worst segment fill. Choose a segment to rank by it."),
       st.config ? h("span", { class: "hfilter" }, "Only plans whose " + label(st.config.seg) + " holds contents " + (st.config.i + 1) + " ",
         h("button", { type: "button", onclick: () => set({ config: null }) }, "× clear")) : null,
-      carry ? h("label", { class: "hz hpickw", title: "The working picks, below; switching this off brings every plan back" },
-        h("input", { type: "checkbox", checked: st.picks ? "" : null, onchange: (ev) => set({ picks: ev.target.checked, config: null }) }), " only plans with the working picks (" + carry.size + ")") : null,
-      hasZones ? h("label", { class: "hz" }, h("input", { type: "checkbox", checked: st.zones ? "" : null, onchange: (ev) => set({ zones: ev.target.checked }) }), " zone columns") : null);
+      hasZones ? h("label", { class: "hz" }, h("input", { type: "checkbox", checked: st.zones ? "" : null, onchange: (ev) => set({ zones: ev.target.checked }) }), " zone columns") : null,
+      onPicks.length ? h("div", { class: "hpickw", title: "The working picks, explained above; with every switch off, every plan is back" }, h("span", { class: "muted" }, "Only plans where:"),
+        onPicks.map((p) => h("label", null, h("input", { type: "checkbox", "data-switch": p.id, checked: st.picks.includes(p.id) ? "" : null,
+          onchange: (ev) => set({ picks: onPicks.map((q) => q.id).filter((q) => (q === p.id ? ev.target.checked : st.picks.includes(q))), config: null }) }), " " + p.title + " (" + p.plans + ")"))) : null);
 
     // the segment panel: the chosen segment's distinct contents, best first
     let segPanel = h("p", { class: "muted small hsegpanel" }, "Choose a segment on the body or in the table's header to rank the plans by it and list its distinct contents.");

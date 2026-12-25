@@ -127,8 +127,8 @@ def test_the_committed_runs_pass_their_schema_and_agree_with_the_oracle():
 
 
 def test_every_placed_part_is_held():
-    """Gate H3 (body plans brief 3): each mounted part's gap to what holds it is in the run file and within its reach, to half a voxel. Missed by 24 parts
-    of 396, by up to 19 mm, only in runs that do not fit: there the reach is stretched like every other rule, never by more than the shortfall."""
+    """Gate H3 (body plans brief 3): each mounted part's gap to what holds it is in the run file and within its reach, to half a voxel. Missed by 25 parts
+    of 401, by up to 19 mm, only in runs that do not fit: there the reach is stretched like every other rule, never by more than the shortfall."""
     n = missed = 0
     for f in RUNS:
         d = json.loads(f.read_text(encoding="utf-8"))
@@ -141,7 +141,7 @@ def test_every_placed_part_is_held():
         over = [h["gap_mm"] - h["reach_mm"] for h in d["held"]]
         assert all(x <= max(0.0, -(d["slack_mm"] or 0.0)) + 1.0 for x in over), f.stem
         missed += sum(x > 1.0 for x in over)
-    assert (n, missed) == (396, 24)
+    assert (n, missed) == (401, 25)  # the 25th: the side-swing motor of the thigh with the geared motor in the bone (memo 158b), 14.7 mm over in a run 14.7 mm short
 
 
 def test_the_board_is_what_the_runs_say():

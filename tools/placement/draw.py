@@ -26,7 +26,7 @@ COLOURS = {"battery-pack": "#1baf7a", "compute": "#2a78d6", "devkit": "#2a78d6",
            "small-pack": "#1baf7a", "computer": "#2a78d6", "computer-cooling": "#86b6ef", "switchgear": "#eda100", "dcdc": "#eda100", "brake-resistor": "#eda100", "neck-motor": "#4a3aa7",
            "spine-fe-motor": "#e34948", "spine-side-motor": "#e34948", "twist-motor": "#e34948", "spine-fe-set": "#e87ba4", "spine-side-set": "#e87ba4", "spine-side-top": "#e87ba4",
            "spine-fe-board": "#d9c36a", "pitch-motor": "#eb6834", "roll-motor": "#eb6834", "yaw-motor": "#eb6834", "hip1-motor": "#eb6834", "hip2-motor": "#eb6834", "rotation-motor": "#f0a27f",
-           "rotation-stage": "#e87ba4", "hip1-board": "#d9c36a", "hip-boards": "#d9c36a", "knee-board": "#d9c36a", "ankle-boards": "#d9c36a", "yaw-board": "#d9c36a", "elbow-board": "#d9c36a",
+           "rotation-stage": "#e87ba4", "leg-turn-in-bone": "#f0a27f", "hip1-board": "#d9c36a", "hip-boards": "#d9c36a", "knee-board": "#d9c36a", "ankle-boards": "#d9c36a", "yaw-board": "#d9c36a", "elbow-board": "#d9c36a",
            "knee-drive": "#4a3aa7", "ankle-drive": "#4a3aa7", "elbow-motor": "#4a3aa7"}
 FIXED, SPINE = "#b9b7ae", "#8b8980"
 VIEWS = (("from the front", (1.0, 0.0, 0.0)), ("from the front left, above", (0.72, 0.55, 0.42)), ("from the left side", (0.0, 1.0, 0.0)), ("from behind", (-1.0, 0.0, 0.0)))
