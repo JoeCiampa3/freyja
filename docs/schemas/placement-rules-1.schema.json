@@ -1,0 +1,589 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "placement-rules-1",
+  "title": "placement-rules/1: bodyplan/placement.yaml, what level 1 may do with every tenant (body plans briefs 2 and 3)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "cage",
+    "shapes",
+    "segments"
+  ],
+  "properties": {
+    "schema": {
+      "const": "placement-rules/1"
+    },
+    "cage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "segment",
+        "file",
+        "rib_depth_mm",
+        "no_hardware"
+      ],
+      "properties": {
+        "segment": {
+          "type": "string",
+          "minLength": 1
+        },
+        "file": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rib_depth_mm": {
+          "type": "number"
+        },
+        "no_hardware": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "shapes": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 4,
+        "items": {
+          "$ref": "#/$defs/piece"
+        }
+      }
+    },
+    "segments": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^seg\\.[a-z0-9_-]+$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": {
+          "$ref": "#/$defs/rule"
+        }
+      }
+    },
+    "keep_out": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^seg\\.[a-z0-9_-]+$"
+      },
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/piece"
+        }
+      }
+    },
+    "regions": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^seg\\.[a-z0-9_-]+$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": {
+          "$ref": "#/$defs/region"
+        }
+      }
+    },
+    "bones": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "segment",
+        "file"
+      ],
+      "properties": {
+        "segment": {
+          "type": "string",
+          "minLength": 1
+        },
+        "file": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "column": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "segment",
+        "file",
+        "levels",
+        "tube_mm",
+        "fin_mm",
+        "fin_high_mm"
+      ],
+      "properties": {
+        "segment": {
+          "type": "string",
+          "minLength": 1
+        },
+        "file": {
+          "type": "string",
+          "minLength": 1
+        },
+        "levels": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "tube_mm": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "fin_mm": {
+          "type": "number"
+        },
+        "fin_high_mm": {
+          "type": "number"
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  },
+  "$defs": {
+    "piece": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "enum": [
+            "cylinder",
+            "capsule",
+            "box"
+          ]
+        },
+        "diameter": {
+          "type": "number"
+        },
+        "radius": {
+          "type": "number"
+        },
+        "length": {
+          "type": "number"
+        },
+        "half": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "at": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "axis": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "rest_l": {
+          "type": "number",
+          "minimum": 0,
+          "description": "litres of the tenant this shape leaves out, found as gap room"
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rpy_deg": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "how the piece is turned, in place of `axis`"
+        },
+        "grip": {
+          "type": "boolean",
+          "description": "the face that must be held (an attached part's mounting plate)"
+        },
+        "for_l": {
+          "type": "number",
+          "description": "litres: the shape is proposed for the tenant of this size only"
+        }
+      }
+    },
+    "rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "role"
+      ],
+      "properties": {
+        "role": {
+          "enum": [
+            "wall",
+            "spread",
+            "reserve",
+            "fixed",
+            "posed",
+            "axis",
+            "near",
+            "attached",
+            "float"
+          ]
+        },
+        "mirror": {
+          "type": "boolean"
+        },
+        "not_placed": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "point": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "line": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "slide_mm": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "within_mm": {
+          "type": "number"
+        },
+        "z_mm": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "tilt": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "axis",
+            "max_deg"
+          ],
+          "properties": {
+            "axis": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "max_deg": {
+              "type": "number"
+            },
+            "across": {
+              "type": "boolean"
+            }
+          }
+        },
+        "straddles": {
+          "type": "boolean"
+        },
+        "ignores": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "volume_check": {
+          "type": "boolean"
+        },
+        "to": {
+          "type": "string",
+          "minLength": 1
+        },
+        "shape": {
+          "$ref": "#/$defs/piece"
+        },
+        "shapes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/piece"
+          },
+          "minItems": 1,
+          "maxItems": 3
+        },
+        "pieces": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/piece"
+          },
+          "minItems": 1
+        },
+        "by_split": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/rule"
+          }
+        },
+        "regions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "description": "where the part may be: names under `regions`, or plain regions"
+        },
+        "tool_mm": {
+          "type": "number",
+          "minimum": 0,
+          "description": "clear air in front of the mounting plate"
+        },
+        "either_way": {
+          "type": "boolean"
+        },
+        "clearance_mm": {
+          "type": "number",
+          "minimum": 0
+        },
+        "options": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "pieces"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "pieces": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/piece"
+                },
+                "minItems": 1
+              }
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "role": {
+                "const": "axis"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "point",
+              "line",
+              "slide_mm"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "role": {
+                "const": "attached"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "to"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "role": {
+                "const": "reserve"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "pieces"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "role": {
+                "const": "fixed"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "pieces"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "role": {
+                "const": "posed"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "point",
+              "options",
+              "regions"
+            ]
+          }
+        }
+      ]
+    },
+    "region": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "base"
+      ],
+      "properties": {
+        "base": {
+          "enum": [
+            "any",
+            "inside-cage",
+            "outside-cage",
+            "hull"
+          ]
+        },
+        "avoid": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/piece"
+          }
+        },
+        "planes": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "description": "[nx, ny, nz, d]: the part stays where n . p <= d"
+        },
+        "hold": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "enum": [
+                  "ribs",
+                  "pelvis bones",
+                  "lower rim",
+                  "upper rim"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "spine"
+                ],
+                "properties": {
+                  "spine": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "minItems": 1
+                  }
+                }
+              },
+              {
+                "$ref": "#/$defs/piece"
+              }
+            ]
+          },
+          "minItems": 1,
+          "description": "what can carry the part"
+        },
+        "reach_mm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "wall_mm": {
+          "type": "number",
+          "minimum": 0,
+          "description": "what the part keeps from the ribs in place of its clearance"
+        },
+        "casing_mm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "the part stands in line with its bone inside a casing this thick"
+        }
+      }
+    }
+  }
+}

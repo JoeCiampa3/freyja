@@ -1,0 +1,126 @@
+# Prototype controller gates: every pass threshold, written before the run (roadmap README section 8).
+# Authored with Joe in the thread "Plan the whole-body controller", 2026-12-16. Copied byte for byte to
+# sim/scenarios/proto/gates.yaml by the run's first commit; a test pins its sha256. Only Joe changes a value here.
+# The brief (docs/briefs/ariadne/controller-prototype-brief1.md) explains each rule; where the two differ, stop and ask.
+schema: proto-gates/1
+model_sha256_prefix: a13a1de34867        # sim/models/freyja.xml at main a38f472; a different model is a stop
+references:
+  lipm_omega_per_s: 3.225                # sqrt(9.81 / 0.943 m), CoM height at the neutral pose; used only to explain the push sizes
+  walk_reference: sim/benchmarks/walk_spatiotemporal.json   # memo 128, sensitivity.piecewise_linear, mean +/- 2 SD
+  torque_reference: sim/benchmarks/gait_extract.json        # results.1.4.rigid.joints.<joint>.A_filtered.peak_torque_nm.all.max, larger of left and right
+
+common:
+  seeds_per_case: 3                      # every case runs 3 times with the initial noise below; all 3 must pass
+  initial_noise: {joint_angle_deg: 0.2, joint_speed_deg_s: 1.0}   # uniform, drawn from the case seed
+  held_out_seed: first 8 hex digits of the commit the gate runs on (clean tree required)
+  max_gate_attempts: 5                   # per milestone; every attempt is logged, pass or fail
+  fall:
+    pelvis_height_fraction: 0.6          # simrun.DEFAULT_FALL
+    trunk_tilt_deg: 45.0                 # simrun.DEFAULT_FALL
+    floor_contact_other_than_feet: true  # any geom that is not a foot or toe box touching the floor
+  joints:
+    actuated: [hip_fe, hip_aa, hip_ier, knee, ankle_pdflex, ankle_ie, lsj_fe, lsj_lat, lsj_ax, shoulder_fe, shoulder_aa, shoulder_ier, elbow]
+    locked: [tj_fe, tj_lat, tj_ax, cj_fe, cj_lat, cj_ax, wrist_right, wrist_left]
+    locked_max_deviation_deg: 2.0        # from the angle at the start of the run
+    passive: [toe_right, toe_left]       # the model's own spring and damper; the controller applies no torque
+    range_overshoot_deg: 1.0             # no limited joint beyond its range by more than this
+  torque_sanity_nm:                      # |torque| at or below this at every step. 2 x the human reference, not an actuator
+    hip_fe: 277                          # 2 x 138.4
+    hip_aa: 245                          # 2 x 122.5
+    hip_ier: 114                         # 2 x 56.8
+    knee: 317                            # 2 x 158.5
+    ankle_pdflex: 363                    # 2 x 181.5
+    ankle_ie: 225                        # 2 x 112.7
+    lsj_fe: 285                          # 2 x 142.7, record 0049 D3 (bending move with payload)
+    lsj_lat: 131                         # 2 x 65.6, record 0049 D3
+    lsj_ax: 34                           # 2 x 16.9, record 0049 D3
+    shoulder_fe: 37                      # 2 x 18.30, the largest port peak of data/drives/jnt.shoulder.json, on each shoulder hinge
+    shoulder_aa: 37
+    shoulder_ier: 37
+    elbow: 13                            # 2 x 6.34, the characterization's S3 row (record 0053's interim elbow demand)
+  leg_self_contact: fail                 # any contact between a geom of one leg or foot and a geom of the other
+  arm_body_contact: report               # the body primitives are coarse; counted and reported, never a fail
+
+standing_rules:                          # M1, and the standing parts of M6
+  cop_margin_mm: 5                       # each loaded foot's centre of pressure inside its sole rectangle shrunk by this, after the first 0.5 s
+  loaded_foot_min_bw: 0.05               # a foot counts as loaded above this share of body weight
+  no_step: {sole_lift_mm: 5, sole_move_mm: 10}
+
+walking_rules:                           # M2 after the push, M3 to M6 while moving
+  foot_slip_mm: 10                       # travel along the floor of the sole point under the centre of pressure, per stance
+  foot_yaw_slip_deg: 5                   # rotation of a loaded foot about the vertical, per stance
+  loaded_foot_roll_deg: 3                # sideways tilt of a foot carrying more than loaded_min_bw
+  loaded_min_bw: 0.2
+  min_contact_episode_s: 0.10            # a shorter foot contact is a scuff or chatter
+  no_flight: true                        # at least one foot loaded at every step: walking, not running
+  contact_gap:                           # a foot off the floor this briefly and this low has not left it; read by scuff and no_flight
+    ignored_under_ms: 2                  # Joe, 2026-12-23 (memo 129j): one step of the 500 Hz controller
+    unless_risen_mm: 0.1                 # chosen by the builder, kept by Joe 2026-12-24 (memo 129m): the 1.4 m/s verdicts are the same from 0.015 mm up
+
+gates:
+  harness:                               # M0 -> sim/benchmarks/proto_harness.json
+    pd_hold_stand_s: 10                  # the existing pd_hold controller through the new harness, no fall
+    metric_self_tests: all planted violations caught (brief section 5)
+    negative_controls: {zero_torque_falls: true, pd_hold_fails_stand_pushes: true}
+    recording_written: true
+
+  stand:                                 # M1 -> sim/benchmarks/proto_stand.json
+    quiet: {duration_s: 60, com_excursion_mm: 10, knee_flexion_max_deg: 5}   # excursion horizontal, from the mean position over 5 to 10 s;
+                                         # knee: either knee's flexion from 5 s on, no crouch (Joe, 2026-12-17, memo 129c)
+    push:
+      point: pelvis body origin, horizontal force, unknown to the controller
+      duration_s: 0.1
+      impulse: total mass x delta_v
+      delta_v_fore_aft_mps: 0.15         # capture point moves 47 mm; the sole reaches 95 mm either way from mid-foot
+      delta_v_lateral_mps: 0.20          # capture point moves 62 mm; the outer sole edge is 138 mm from the midline
+      limit_by_direction: ellipse through the two values
+      published: {directions_deg: [0, 45, 90, 135, 180, 225, 270, 315], fractions: [0.5, 1.0]}
+      held_out: {count: 8, direction_deg: uniform 0 to 360, fraction: uniform 0.5 to 1.0, onset_s: uniform 5 to 8}
+      recover: {within_s: 3, com_within_mm: 20, com_speed_mps: 0.02}   # of the position before the push
+    rules: [fall, joints, torque_sanity, leg_self_contact, standing_rules]
+
+  step:                                  # M2 -> sim/benchmarks/proto_step.json
+    push:
+      duration_s: 0.1
+      delta_v_fore_aft_mps: 0.50         # capture point moves 155 mm, past the sole from any standing position
+      delta_v_lateral_mps: 0.30          # capture point moves 93 mm: inside the stance, so a step is allowed, not forced
+      limit_by_direction: ellipse through the two values
+      published: {directions_deg: [0, 45, 90, 135, 180, 225, 270, 315], fractions: [0.7, 1.0]}
+      held_out: {count: 8, direction_deg: uniform 0 to 360, fraction: uniform 0.7 to 1.0, onset_s: uniform 5 to 8}
+    max_steps: 3
+    at_rest: {within_s: 5, com_speed_mps: 0.05, both_feet_loaded_for_s: 1.0}
+    must_step_cases: fore-aft at fraction 1.0   # these are expected to need a step; surviving without one is reported as a finding, not a fail
+    rules: [fall, joints, torque_sanity, leg_self_contact, walking_rules]
+
+  walk-0p5:                              # M3 -> sim/benchmarks/proto_walk-0p5.json
+    command: {stand_s: 2, accel_mps2: 0.25, speed_mps: 0.5, distance_m: 10, stop_stand_s: 3}
+    mean_speed_mps: [0.45, 0.55]         # over 2 m to 10 m
+    lateral_deviation_m: 0.20            # of the pelvis from the start line, at any time
+    final_heading_deg: 10
+    held_out: {speed_mps: uniform 0.25 to 0.5, distance_m: 6, mean_speed_tolerance: 0.10}
+    report_only: {cadence_spm_band: [65.6, 93.9]}   # 79.74 +/- 2 x 7.07
+    rules: [fall, joints, torque_sanity, leg_self_contact, walking_rules]
+
+  walk-1p4:                              # M4 -> sim/benchmarks/proto_walk-1p4.json
+    command: {stand_s: 2, accel_mps2: 0.5, speed_mps: 1.4, settle_s: 2, distance_m: 20, stop_stand_s: 3}
+    mean_speed_mps: [1.33, 1.47]         # over the 20 m section
+    lateral_deviation_m: 0.20
+    final_heading_deg: 10
+    cadence_spm: [116.9, 138.0]          # 127.48 +/- 2 x 5.27, over the 20 m section
+    trunk_pitch_peak_to_peak_deg: 10     # thorax, within a stride; a sanity bound (people: about 3 to 4)
+    held_out: {speed_mps: uniform 0.7 to 1.4, distance_m: 10, mean_speed_tolerance: 0.10}
+    rules: [fall, joints, torque_sanity, leg_self_contact, walking_rules]
+
+  turn:                                  # M5 -> sim/benchmarks/proto_turn.json
+    circle: {speed_mps: 0.5, yaw_rate_rad_s: 0.5, both_directions: true, turns: 1, radius_m: [0.8, 1.2], heading_change_deg: [340, 380]}
+    out_and_back: {leg_m: 5, speed_mps: 0.5, turn_deg: 180, turn_within_s: 8, turn_drift_m: 0.2, final_position_m: 0.3, final_heading_deg: 10}
+    rules: [fall, joints, torque_sanity, leg_self_contact, walking_rules]
+
+  payload:                               # M6 -> sim/benchmarks/proto_payload.json
+    mass_per_hand_kg: 1.0                # record 0008, as record 0049 uses it; added at the hand at load time, not in the model file
+    poses:
+      both_forward: {shoulder_fe_deg: 90, loaded: [right, left]}
+      right_side: {shoulder_aa_deg: -90, loaded: [right]}
+    hold: {raise_s: 2, hold_s: 30, lower_s: 2, com_excursion_mm: 10}
+    walk: {pose: both_forward, command: {stand_s: 2, accel_mps2: 0.25, speed_mps: 0.5, distance_m: 10, stop_stand_s: 3}, mean_speed_mps: [0.45, 0.55], lateral_deviation_m: 0.20}
+    rules: [fall, joints, torque_sanity, leg_self_contact, standing_rules for the holds, walking_rules for the walk]

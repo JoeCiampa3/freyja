@@ -1,0 +1,139 @@
+{
+ "binding": [
+  {
+   "a": "elbow-drive",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -0.79,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "elbow-drive",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": 5.44,
+   "rule": "skin"
+  }
+ ],
+ "converged": true,
+ "estimates": [],
+ "fixed": [],
+ "generated_by": "fy bodyplan place (tools/placement/runs.py)",
+ "id": "pl.e25d454f0caf",
+ "inputs": {
+  "envelope": "8aff8ba087e4",
+  "ledger": "upper_arm_R",
+  "shell_mm": 5.0
+ },
+ "margins": [
+  {
+   "a": "elbow-drive",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -0.79,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "elbow-drive",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": 5.44,
+   "rule": "skin"
+  }
+ ],
+ "not_placed": [
+  {
+   "tenant": "elbow-drive",
+   "what": "its drive to the elbow"
+  }
+ ],
+ "outcome": "fits",
+ "parts": [
+  {
+   "axis": [
+    -0.023,
+    0.0863,
+    0.996
+   ],
+   "centre_mm": [
+    -1.64,
+    6.45,
+    -130.0
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": false,
+   "part": "elbow-drive",
+   "region": "any",
+   "rpy_deg": [
+    -4.745,
+    -1.937,
+    -7.206
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "along_mm": 0.0,
+     "diameter": 44,
+     "length": 71,
+     "type": "cylinder"
+    }
+   ],
+   "tenant": "elbow-drive"
+  }
+ ],
+ "proofs": [],
+ "room_alone": [
+  {
+   "best_mm": 5.55,
+   "part": "elbow-drive"
+  }
+ ],
+ "sampled_slack_mm": 5.55,
+ "schema": "placement-run/1",
+ "seeds": [
+  5.43,
+  5.44
+ ],
+ "segment": "seg.upper_arm",
+ "settings": {
+  "coarse_mm": 12.0,
+  "elite": 8,
+  "fine_mm": 4.0,
+  "lps": 60,
+  "more": 60,
+  "push": 60,
+  "refine": 6,
+  "rethrow": 12,
+  "starts": 32,
+  "throws": 24,
+  "tries": 48
+ },
+ "slack_mm": 5.44,
+ "solver": "1",
+ "spread": {
+  "segment": {
+   "left_l": 0.651,
+   "need_l": 0.02,
+   "ok": true
+  }
+ },
+ "starts_used": 16,
+ "tenants": [
+  {
+   "count": 1,
+   "id": "shell-skin",
+   "role": "wall"
+  },
+  {
+   "count": 1,
+   "id": "harness",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "elbow-drive",
+   "role": "near"
+  }
+ ],
+ "variant": null
+}

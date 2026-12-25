@@ -1,0 +1,545 @@
+{
+ "generated_by": "experiments/dg-010-sensor-set/package/scripts/failures.py",
+ "sets": {
+  "A1": {
+   "single_failures_that_lose_a_quantity": 2,
+   "single_failures_that_lose_a_quantity_the_controller_reads": 2,
+   "unit_kinds": 4,
+   "units": {
+    "current-sense": {
+     "degraded": [],
+     "lost": [
+      "Q7",
+      "Q9"
+     ],
+     "seen_by": "the drive's own fault",
+     "what": "one drive's phase-current measurement",
+     "why": "in this set the floor force is inferred from leg currents, so one leg drive's current loss takes that foot's force with it"
+    },
+    "l1-imu": {
+     "degraded": [],
+     "lost": [],
+     "seen_by": "disagreement with the pelvis IMU through the spine angles",
+     "what": "the IMU on L1",
+     "why": "the spare; nothing the controller reads depends on it alone"
+    },
+    "motor-encoder": {
+     "degraded": [],
+     "lost": [
+      "Q1",
+      "Q2"
+     ],
+     "seen_by": "the drive's own fault; nothing else measures that joint",
+     "what": "one joint's motor-side encoder (inside the drive)",
+     "why": "the only angle and speed sensor of that joint; the drive also cannot commutate, so the joint is lost with it"
+    },
+    "pelvis-imu": {
+     "degraded": [
+      "Q3",
+      "Q4",
+      "Q5",
+      "Q6"
+     ],
+     "lost": [],
+     "seen_by": "disagreement with the L1 IMU carried through the three spine angles",
+     "what": "the pelvis IMU",
+     "why": "the L1 IMU through the spine joints gives the pelvis attitude and rate, with the spine angles' error added"
+    }
+   }
+  },
+  "A2": {
+   "single_failures_that_lose_a_quantity": 3,
+   "single_failures_that_lose_a_quantity_the_controller_reads": 2,
+   "unit_kinds": 8,
+   "units": {
+    "current-sense": {
+     "degraded": [],
+     "lost": [
+      "Q9"
+     ],
+     "seen_by": "the drive's own fault",
+     "what": "one drive's phase-current measurement",
+     "why": "the delivered torque of that joint is no longer measured; the joint is lost as a torque source anyway"
+    },
+    "foot-converter": {
+     "degraded": [],
+     "lost": [
+      "Q7"
+     ],
+     "seen_by": "silence on the bus",
+     "what": "one foot's load-cell converter board (all four cells of that foot)",
+     "why": "all four cells of that foot go with their one board; that foot's floor force is not measured"
+    },
+    "joint-encoder": {
+     "degraded": [
+      "Q1"
+     ],
+     "lost": [],
+     "seen_by": "disagreement with the motor encoder through the drive ratio",
+     "what": "one driven joint's output-side absolute encoder",
+     "why": "the motor encoder carries the angle on from the last agreed value; backlash and the drive's stretch are no longer seen"
+    },
+    "l1-imu": {
+     "degraded": [],
+     "lost": [],
+     "seen_by": "disagreement with the pelvis IMU through the spine encoders",
+     "what": "the IMU on L1",
+     "why": "the spare; it also cross-checks the spine's three angles, which is lost"
+    },
+    "load-cell": {
+     "degraded": [
+      "Q7"
+     ],
+     "lost": [],
+     "seen_by": "the four cells no longer sum to body weight in single support; the centre of pressure jumps to a corner",
+     "what": "one of a foot's four load cells",
+     "why": "three cells still show whether the foot is loaded; the force's size and the centre of pressure on that foot are wrong"
+    },
+    "motor-encoder": {
+     "degraded": [
+      "Q2"
+     ],
+     "lost": [],
+     "seen_by": "the drive's own fault; disagreement with the joint encoder",
+     "what": "one joint's motor-side encoder (inside the drive)",
+     "why": "speed from the joint encoder's differences is noisier; the drive needs the motor angle to commutate, so the joint may be lost as an actuator, which is not a sensing loss"
+    },
+    "pelvis-imu": {
+     "degraded": [
+      "Q3",
+      "Q4",
+      "Q5",
+      "Q6"
+     ],
+     "lost": [],
+     "seen_by": "disagreement with the L1 IMU through the spine encoders, and with the flat-foot attitude",
+     "what": "the pelvis IMU",
+     "why": "the L1 IMU through the three spine encoders; and while a foot is flat the leg encoders give the attitude without any IMU"
+    },
+    "toe-encoder": {
+     "degraded": [],
+     "lost": [
+      "Q1",
+      "Q2"
+     ],
+     "seen_by": "nothing else measures the toe",
+     "what": "one toe's encoder (a passive joint: no motor, so no motor-side encoder behind it)",
+     "why": "the toe has no motor, so no second encoder; its angle and speed are lost (review 1)"
+    }
+   }
+  },
+  "A2b": {
+   "single_failures_that_lose_a_quantity": 2,
+   "single_failures_that_lose_a_quantity_the_controller_reads": 1,
+   "unit_kinds": 8,
+   "units": {
+    "current-sense": {
+     "degraded": [],
+     "lost": [
+      "Q9"
+     ],
+     "seen_by": "as A2",
+     "what": "one drive's phase-current measurement",
+     "why": "as A2"
+    },
+    "foot-converter": {
+     "degraded": [
+      "Q7"
+     ],
+     "lost": [],
+     "seen_by": "silence on the bus from one board while the other still reports",
+     "what": "one foot's load-cell converter board (all four cells of that foot)",
+     "why": "the heel pair and the ball pair have a board each, so one board's loss leaves two cells: loaded or not is still measured whenever that end of the foot is on the floor, the force's size and the centre of pressure are not"
+    },
+    "joint-encoder": {
+     "degraded": [
+      "Q1"
+     ],
+     "lost": [],
+     "seen_by": "as A2",
+     "what": "one driven joint's output-side absolute encoder",
+     "why": "as A2"
+    },
+    "l1-imu": {
+     "degraded": [],
+     "lost": [],
+     "seen_by": "as A2",
+     "what": "the IMU on L1",
+     "why": "as A2"
+    },
+    "load-cell": {
+     "degraded": [
+      "Q7"
+     ],
+     "lost": [],
+     "seen_by": "as A2",
+     "what": "one of a foot's four load cells",
+     "why": "as A2"
+    },
+    "motor-encoder": {
+     "degraded": [
+      "Q2"
+     ],
+     "lost": [],
+     "seen_by": "as A2",
+     "what": "one joint's motor-side encoder (inside the drive)",
+     "why": "as A2"
+    },
+    "pelvis-imu": {
+     "degraded": [
+      "Q3",
+      "Q4",
+      "Q5",
+      "Q6"
+     ],
+     "lost": [],
+     "seen_by": "as A2",
+     "what": "the pelvis IMU",
+     "why": "as A2"
+    },
+    "toe-encoder": {
+     "degraded": [],
+     "lost": [
+      "Q1",
+      "Q2"
+     ],
+     "seen_by": "nothing else measures the toe",
+     "what": "one toe's encoder (a passive joint: no motor, so no motor-side encoder behind it)",
+     "why": "the toe has no motor, so no second encoder; its angle and speed are lost (review 1)"
+    }
+   }
+  },
+  "A2c": {
+   "single_failures_that_lose_a_quantity": 2,
+   "single_failures_that_lose_a_quantity_the_controller_reads": 1,
+   "unit_kinds": 8,
+   "units": {
+    "current-sense": {
+     "degraded": [],
+     "lost": [
+      "Q9"
+     ],
+     "seen_by": "as A2",
+     "what": "one drive's phase-current measurement",
+     "why": "as A2"
+    },
+    "foot-converter": {
+     "degraded": [
+      "Q7"
+     ],
+     "lost": [],
+     "seen_by": "silence on the bus from one board while the other still reports",
+     "what": "one foot's load-cell converter board (all four cells of that foot)",
+     "why": "the heel pair and the ball pair have a board each, so one board's loss leaves two cells: loaded or not is still measured whenever that end of the foot is on the floor, the force's size and the centre of pressure are not"
+    },
+    "joint-encoder": {
+     "degraded": [
+      "Q1"
+     ],
+     "lost": [],
+     "seen_by": "as A2",
+     "what": "one driven joint's output-side absolute encoder",
+     "why": "as A2"
+    },
+    "l1-imu": {
+     "degraded": [],
+     "lost": [],
+     "seen_by": "as A2",
+     "what": "the IMU on L1",
+     "why": "as A2"
+    },
+    "load-cell": {
+     "degraded": [
+      "Q7"
+     ],
+     "lost": [],
+     "seen_by": "as A2",
+     "what": "one of a foot's four load cells",
+     "why": "as A2"
+    },
+    "motor-encoder": {
+     "degraded": [
+      "Q2"
+     ],
+     "lost": [],
+     "seen_by": "as A2",
+     "what": "one joint's motor-side encoder (inside the drive)",
+     "why": "as A2"
+    },
+    "pelvis-imu": {
+     "degraded": [
+      "Q3",
+      "Q4",
+      "Q5",
+      "Q6"
+     ],
+     "lost": [],
+     "seen_by": "as A2",
+     "what": "the pelvis IMU",
+     "why": "as A2"
+    },
+    "toe-encoder": {
+     "degraded": [],
+     "lost": [
+      "Q1",
+      "Q2"
+     ],
+     "seen_by": "nothing else measures the toe",
+     "what": "one toe's encoder (a passive joint: no motor, so no motor-side encoder behind it)",
+     "why": "the toe has no motor, so no second encoder; its angle and speed are lost (review 1)"
+    }
+   }
+  },
+  "A3": {
+   "single_failures_that_lose_a_quantity": 3,
+   "single_failures_that_lose_a_quantity_the_controller_reads": 2,
+   "unit_kinds": 7,
+   "units": {
+    "current-sense": {
+     "degraded": [],
+     "lost": [
+      "Q9"
+     ],
+     "seen_by": "as A2",
+     "what": "one drive's phase-current measurement",
+     "why": "as A2"
+    },
+    "joint-encoder": {
+     "degraded": [
+      "Q1"
+     ],
+     "lost": [],
+     "seen_by": "as A2",
+     "what": "one driven joint's output-side absolute encoder",
+     "why": "as A2"
+    },
+    "l1-imu": {
+     "degraded": [],
+     "lost": [],
+     "seen_by": "as A2",
+     "what": "the IMU on L1",
+     "why": "as A2"
+    },
+    "motor-encoder": {
+     "degraded": [
+      "Q2"
+     ],
+     "lost": [],
+     "seen_by": "as A2",
+     "what": "one joint's motor-side encoder (inside the drive)",
+     "why": "as A2"
+    },
+    "pelvis-imu": {
+     "degraded": [
+      "Q3",
+      "Q4",
+      "Q5",
+      "Q6"
+     ],
+     "lost": [],
+     "seen_by": "as A2",
+     "what": "the pelvis IMU",
+     "why": "as A2"
+    },
+    "six-axis": {
+     "degraded": [],
+     "lost": [
+      "Q7"
+     ],
+     "seen_by": "silence on the bus, or a force that does not match body weight",
+     "what": "one ankle's six-axis sensor",
+     "why": "one device carries all of that foot's force sensing"
+    },
+    "toe-encoder": {
+     "degraded": [],
+     "lost": [
+      "Q1",
+      "Q2"
+     ],
+     "seen_by": "nothing else measures the toe",
+     "what": "one toe's encoder (a passive joint: no motor, so no motor-side encoder behind it)",
+     "why": "the toe has no motor, so no second encoder; its angle and speed are lost (review 1)"
+    }
+   }
+  },
+  "A4": {
+   "single_failures_that_lose_a_quantity": 2,
+   "single_failures_that_lose_a_quantity_the_controller_reads": 1,
+   "unit_kinds": 9,
+   "units": {
+    "current-sense": {
+     "degraded": [],
+     "lost": [
+      "Q9"
+     ],
+     "seen_by": "as A2",
+     "what": "one drive's phase-current measurement",
+     "why": "as A2"
+    },
+    "foot-converter": {
+     "degraded": [
+      "Q7"
+     ],
+     "lost": [],
+     "seen_by": "silence on the bus",
+     "what": "one foot's load-cell converter board (all four cells of that foot)",
+     "why": "the foot IMU shows the landing shock and that the foot has stopped moving, which with the leg encoders gives a yes or no contact; the force's size is not measured. This holds only if the foot IMU has its own board and wires, apart from the converter"
+    },
+    "foot-imu": {
+     "degraded": [],
+     "lost": [],
+     "seen_by": "disagreement with the foot attitude from the leg encoders",
+     "what": "one foot's small IMU",
+     "why": "a spare; nothing the controller reads depends on it alone"
+    },
+    "joint-encoder": {
+     "degraded": [
+      "Q1"
+     ],
+     "lost": [],
+     "seen_by": "as A2",
+     "what": "one driven joint's output-side absolute encoder",
+     "why": "as A2"
+    },
+    "l1-imu": {
+     "degraded": [],
+     "lost": [],
+     "seen_by": "as A2",
+     "what": "the IMU on L1",
+     "why": "as A2"
+    },
+    "load-cell": {
+     "degraded": [
+      "Q7"
+     ],
+     "lost": [],
+     "seen_by": "as A2",
+     "what": "one of a foot's four load cells",
+     "why": "as A2"
+    },
+    "motor-encoder": {
+     "degraded": [
+      "Q2"
+     ],
+     "lost": [],
+     "seen_by": "as A2",
+     "what": "one joint's motor-side encoder (inside the drive)",
+     "why": "as A2"
+    },
+    "pelvis-imu": {
+     "degraded": [
+      "Q3",
+      "Q4",
+      "Q5",
+      "Q6"
+     ],
+     "lost": [],
+     "seen_by": "as A2",
+     "what": "the pelvis IMU",
+     "why": "as A2"
+    },
+    "toe-encoder": {
+     "degraded": [],
+     "lost": [
+      "Q1",
+      "Q2"
+     ],
+     "seen_by": "nothing else measures the toe",
+     "what": "one toe's encoder (a passive joint: no motor, so no motor-side encoder behind it)",
+     "why": "the toe has no motor, so no second encoder; its angle and speed are lost (review 1)"
+    }
+   }
+  },
+  "R": {
+   "single_failures_that_lose_a_quantity": 2,
+   "single_failures_that_lose_a_quantity_the_controller_reads": 1,
+   "unit_kinds": 9,
+   "units": {
+    "current-sense": {
+     "degraded": [],
+     "lost": [
+      "Q9"
+     ],
+     "seen_by": "as A2",
+     "what": "one drive's phase-current measurement",
+     "why": "as A2"
+    },
+    "foot-converter": {
+     "degraded": [
+      "Q7"
+     ],
+     "lost": [],
+     "seen_by": "silence on the bus from one board while the other still reports",
+     "what": "one foot's load-cell converter board (all four cells of that foot)",
+     "why": "the heel pair and the ball pair have a board each, so one board's loss leaves two cells: loaded or not is still measured whenever that end of the foot is on the floor, the force's size and the centre of pressure are not"
+    },
+    "joint-encoder": {
+     "degraded": [
+      "Q1"
+     ],
+     "lost": [],
+     "seen_by": "as A2",
+     "what": "one driven joint's output-side absolute encoder",
+     "why": "as A2"
+    },
+    "l1-imu": {
+     "degraded": [],
+     "lost": [],
+     "seen_by": "as A2",
+     "what": "the IMU on L1",
+     "why": "as A2"
+    },
+    "load-cell": {
+     "degraded": [
+      "Q7"
+     ],
+     "lost": [],
+     "seen_by": "as A2",
+     "what": "one of a foot's four load cells",
+     "why": "as A2"
+    },
+    "locked-joint-encoder": {
+     "degraded": [],
+     "lost": [
+      "Q1",
+      "Q2"
+     ],
+     "seen_by": "the reading stops or jumps; nothing else measures the joint",
+     "what": "one locked joint's chip, or the reader board of its group (no drive, so no motor-side encoder behind it)",
+     "why": "one chip per locked joint and one reader per group (review 2). Counted as lost. The mitigation is the lock itself: a locked joint keeps its last known angle, which is an argument about the lock, not a second sensor, so it is not counted"
+    },
+    "motor-encoder": {
+     "degraded": [
+      "Q2"
+     ],
+     "lost": [],
+     "seen_by": "as A2",
+     "what": "one joint's motor-side encoder (inside the drive)",
+     "why": "as A2"
+    },
+    "pelvis-imu": {
+     "degraded": [
+      "Q3",
+      "Q4",
+      "Q5",
+      "Q6"
+     ],
+     "lost": [],
+     "seen_by": "as A2",
+     "what": "the pelvis IMU",
+     "why": "as A2"
+    },
+    "toe-encoder": {
+     "degraded": [
+      "Q1",
+      "Q2"
+     ],
+     "lost": [],
+     "seen_by": "the toe's two chips disagree",
+     "what": "one toe's encoder (a passive joint: no motor, so no motor-side encoder behind it)",
+     "why": "two chips read the same magnet; the other one carries on"
+    }
+   }
+  }
+ }
+}

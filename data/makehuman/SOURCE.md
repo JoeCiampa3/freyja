@@ -7,6 +7,7 @@
 | `freyja-body-v1.mhm`, `freyja-body-v1.obj` | The v1 sculpt as exported from MakeHuman 1.2.1 alpha (pose standing02). Never edited. |
 | `freyja-body-v2.mhm` | v1 with three slider changes and the pose removed, written by `python analysis/makehuman_v2.py write-mhm`. `freyja-body-v2.obj` is exported by hand from it. |
 | `freyja-body-v3.obj`, `.mhm`, `.mtl` | The baseline (adr-0042): v2 plus the pinned arm-length targets at weights 0.381365 and 0.512871, written by `python analysis/makehuman_v3.py write`, never exported by hand. The `.mtl` is v2's. |
+| `freyja-body-v3-helpers.obj` | The helper vertices of `base.obj` (eyes, lashes, hair cap, garment guides; 5,778 vertices) moved by v3's own sliders, written by `python analysis/makehuman_helpers.py`, never edited. Same CC0 source as `base.obj` and the targets. Read by `tools/look` for drawing only (memo 142). |
 | `ruler_measures.json` | Vertex lists of MakeHuman's Ruler measures. |
 | `mhm_sources.json` | Pins: the upstream commit, `base.obj`, the license statement for the targets folder, and sha256 and size of every target file the analysis scripts read. |
 

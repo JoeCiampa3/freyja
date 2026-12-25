@@ -39,6 +39,7 @@ class Ledger:
     sections_csv: str | None
     widths: list = field(default_factory=list)      # per station: (hw_left + hw_right, hw_ant + hw_post), mm
     error: str | None = None
+    skin_volume_l: float | None = None              # the outer skin's volume: the wall's outside (memo 146)
 
 
 @dataclass
@@ -143,7 +144,8 @@ def read_ledger(root: Path, stem: str) -> Ledger | None:
     if not isinstance(d, dict):
         return Ledger(stem, rel, {}, None, None, None, error="is not a mapping")
     ivl = d.get("inner_volume_l")
-    led = Ledger(stem, rel, dict(ivl) if isinstance(ivl, dict) else {}, d.get("sheet_mass_kg"), d.get("length_mm"), d.get("sections_csv"))
+    led = Ledger(stem, rel, dict(ivl) if isinstance(ivl, dict) else {}, d.get("sheet_mass_kg"), d.get("length_mm"), d.get("sections_csv"),
+                 skin_volume_l=d.get("skin_volume_l"))
     if not isinstance(led.sections_csv, str) or not led.sections_csv:
         led.error = "has no sections_csv"
         return led

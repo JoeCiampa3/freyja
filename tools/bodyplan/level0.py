@@ -120,6 +120,16 @@ def tenant_row(t: dict, origin: str, policy: dict) -> dict:
             "confidence": t["confidence"], "source": t.get("source"), **({"zone": t["zone"]} if "zone" in t else {})}
 
 
+def allowance_mass(t: dict, led: ld.Ledger, shell: str) -> dict:
+    """An allowance with its mass: one written with `wall_kg_per_l` weighs the ledger's wall, skin volume less inner volume at the policy
+    shell, at that density, so a rebuilt ledger moves it and no copy of a ledger volume is typed (memo 146). Others pass unchanged."""
+    if "wall_kg_per_l" not in t:
+        return t
+    outer, inner = led.skin_volume_l, led.inner_volume_l[shell]
+    return {**t, "mass_kg": r_kg((outer - inner) * t["wall_kg_per_l"]),
+            "source": f"{t['source'] + '; ' if t.get('source') else ''}({outer} - {inner}) l at {t['wall_kg_per_l']} kg/l"}
+
+
 # ---- the join -----------------------------------------------------------------------------------------------------------------------
 
 def _join(segs: list, fitouts: dict, subjects: dict, scope: set, count_only: bool = False):
@@ -204,7 +214,7 @@ def inputs_hash(inp: ld.Inputs) -> str:
         if isinstance(rec, dict) and "id" in rec:
             led = inp.ledger(ld.ledger_stem(rec))
             if led:
-                h["ledgers"][led.stem] = [led.inner_volume_l, led.sheet_mass_kg, led.length_mm, led.widths]
+                h["ledgers"][led.stem] = [led.inner_volume_l, led.sheet_mass_kg, led.length_mm, led.widths, led.skin_volume_l]
     return hashlib.sha256(_canon(h).encode()).hexdigest()[:12]
 
 
@@ -262,13 +272,15 @@ def build_doc(inp: ld.Inputs, model) -> dict:
                                         for z in e["zones"]}}
                         for seg, e in sorted(inp.zones.data["segments"].items()) if seg in scope}
     allow = inp.allowances.data["segments"]
-    doc["allowances"] = {seg: [tenant_row(t, "allowance", policy) for t in allow.get(seg, [])] for seg in scope}
+    doc["allowances"] = {seg: [tenant_row(allowance_mass(t, inp.ledger(ld.ledger_stem(inp.records[seg])), policy["shell"]), "allowance", policy)
+                               for t in allow.get(seg, [])] for seg in scope}
     fitouts = {seg: [] for seg in scope}
     for fid, src in sorted(inp.fitouts.items()):
         d = src.data
         doc["fitouts"][fid] = {"segment": d["segment"], "status": d["status"], "summary": d["summary"], "source": d.get("source"),
                                "answers": d.get("answers"), "retired_because": d.get("retired_because"), "supports": d["supports"],
-                               "tenants": [tenant_row(t, fid, policy) for t in d["tenants"]], "file": src.path}
+                               "tenants": [tenant_row(t, fid, policy) for t in d["tenants"]], "file": src.path,
+                               **({"restates": d["restates"]} if d.get("restates") else {})}
         if vd.live(d):
             fitouts[d["segment"]].append(d)
     subjects = {}
@@ -337,9 +349,10 @@ def _split_costs(doc: dict, policy: dict, subject: str, split_id: str, using: li
 
 
 def contents(doc: dict, fitouts: dict, splits: dict, seg: str) -> list:
-    """The tenant rows of one segment in one body plan: allowances, then the fit-out's, then each chosen split's (by subject)."""
-    rows = list(doc["allowances"].get(seg, []))
-    rows += doc["fitouts"][fitouts[seg]]["tenants"]
+    """The tenant rows of one segment in one body plan: allowances (less those its fit-out restates), then the fit-out's, then each chosen split's (by subject)."""
+    fo = doc["fitouts"][fitouts[seg]]
+    rows = [r for r in doc["allowances"].get(seg, []) if r["id"] not in fo.get("restates", ())]
+    rows += fo["tenants"]
     for subject in sorted(splits):
         rows += doc["subjects"][subject]["splits"][splits[subject]]["hosts"].get(seg, [])
     return rows

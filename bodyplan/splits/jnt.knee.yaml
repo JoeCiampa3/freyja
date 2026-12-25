@@ -5,7 +5,8 @@ subject: jnt.knee
 summary: How the knee's drive divides between the thigh and the shank.
 splits:
   - id: sp.knee.ri85-screw-crank
-    status: proposed
+    status: retired
+    retired_because: "Joe, 2026-12-23 (memo 148 decision 5): bare parts with no mounts, bones or driver boards; the mounted plans of brief 3 take their place"
     summary: Frameless RI85-PH in the thigh on a 16 mm ball screw, pushing a 30 mm crank behind the knee (record 0014's reference drive).
     source: record 0014 D1, D2, D6 (proposed, PR 102)
     hosts:
@@ -14,7 +15,8 @@ splits:
         - {id: knee-screw, name: "Ball screw 16 mm with nut, trunnion, rod end and crank", volume_l: 0.08, mass_kg: 0.54, confidence: estimate, source: "record 0014 D6; mass the rest of the record's 1.35 kg; volume a guess (nut and screw over about 130 mm of travel)"}
       seg.shank: []
   - id: sp.knee.ake90-rod
-    status: proposed
+    status: retired
+    retired_because: "Joe, 2026-12-23 (memo 148 decision 5): bare parts with no mounts, bones or driver boards; the mounted plans of brief 3 take their place"
     summary: AKE90-8 lying across the thigh with a 2.5:1 rod linkage (record 0014's fallback; passes only on a vendor repeated-peak rating).
     source: record 0014 Consequences (proposed, PR 102), not recommended there
     hosts:
@@ -22,3 +24,15 @@ splits:
         - {id: knee-motor, name: "Knee unit, AKE90-8, across the thigh", primitive: {type: cylinder, diameter: 107.5, length: 43.5}, mass_kg: 1.4, confidence: known, source: catalog/actuators/cubemars-ake90-8-kv35.md; record 0014 (fits across the thigh at stations 180 to 260)}
         - {id: knee-rod, name: "Rod linkage, 2.5:1", volume_l: 0.05, mass_kg: 0.15, confidence: estimate, source: memo 110 guess}
       seg.shank: []
+  # Memo 148 (body plans brief 3): parts that are held. Sizes from memo 143, estimates unless marked known.
+  - id: sp.knee.ri85-mounted
+    status: proposed
+    summary: "RI85-PH housed on a 16 mm ball screw, in line with the femur or beside it, with its driver board; the crank in the shank."
+    source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe); record 0014 (proposed). Heat passes only if stairs are not continuous"
+    hosts:
+      seg.thigh:
+        - {id: knee-drive, name: "Knee motor, RI85-PH frameless, housed", primitive: {type: cylinder, diameter: 91, length: 55.5}, mass_kg: 0.68, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe): 91 x 55.5 mm outside"}
+        - {id: knee-drive-screw, name: "Ball screw 16 mm, nut, push tube, rod end and screw bearings", volume_l: 0.123, mass_kg: 0.62, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe): screw 148.7 mm; nut 28 mm across; rod end and bearings as gap room"}
+        - {id: knee-board, name: "Knee driver board", primitive: {type: box, half: [32, 25.5, 8.75]}, mass_kg: 0.14, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe): ODrive Pro with its case and spreader, 64 x 51 x 17.5 mm"}
+      seg.shank:
+        - {id: knee-crank, name: "Knee crank, 30 mm arm, two lugs and a pin", volume_l: 0.024, mass_kg: 0.101, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe)"}

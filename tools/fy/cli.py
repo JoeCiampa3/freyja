@@ -20,7 +20,15 @@ CONVENTIONS.md, so it works from any directory.
     fy gait <spec>                       walking joint loads from the Camargo dataset (sim/scenarios/gait/)
     fy gait replay <spec> --speed S [--subject ID] [--strides N]
                                          a stride for the sim pane (body mesh brief 1, T5): sim/gait/<id>/replay/, gitignored
-    fy view <scenario> [--set k=v] [--speed x]   watch a scenario live in the MuJoCo viewer
+    fy view <scenario> [--set k=v] [--speed x] [--look [human|shapes]]   watch a scenario live in the MuJoCo viewer; --look draws her as a person or a mannequin;
+                                         fy view --replay FILE [--speed x] plays a replay file of `fy proto record`
+    fy look still|sheet|film|play        the human-looking figure (tools/look, memo 142): a picture, a review sheet, a video of a run or
+                                         replay, or the live viewer; display only
+    fy proto gate|case|status|record|numerics   the controller prototype's gates (sim/scripts/protogate.py, controller prototype
+                                         brief 1): gate <milestone> [--dev] [--jobs N] [--half-step], case <milestone> <case-id> [--seed K],
+                                         status, record <milestone> <case-id> [--seed K] [--view side|front] [--out DIR], numerics
+    fy proto lumbar [--jobs N] [--record free|rigid]   experiment E4: the lumbosacral joint rigid against free at 1.4 m/s
+    fy proto loads [--dev]               the load table of the official gate results, sim/benchmarks/PROTO_LOADS.md (sim/scripts/protoloads.py)
     fy runs list|show|compare|digest|envelope   read run records; digest and envelope write sim/runs/*.md
     fy roadmap validate|build|show|frontier|refs|open|fixture|notify|serve|install-hooks   the roadmap graph (tools/roadmap); serve starts the
                                          app below at its roadmap page
@@ -144,7 +152,27 @@ def run_suite(root: Path, mode: str, files, args: list) -> int:
     return 0 if runner.Runner(root).run(mode, files, args).ok else 1
 
 
+TEST_HELP = """usage: fy test [--changed | --all | --quick | --ui] [--serial] [--no-build] [pytest options]
+       fy test <file> ... [pytest options]
+
+Runs `fy roadmap build` and `fy thread build`, then the tests. With no file named, each test file runs in its own traced process.
+
+  --changed    the default: run the files whose recorded inputs changed, reuse the rest
+  --all        run every file fresh and rewrite the records (--rerun-cached is an alias)
+  --quick      only the CAD, thread, roadmap, UI, envelope registry and conventions files
+  --ui         only the app's, the roadmap viewer's, fy's and the conventions' files
+  --serial     one pytest in this process, untraced; so do a named file, -n and --pdb
+  --no-build   skip the two builds
+  -h, --help   print this and run nothing
+
+PYTEST_XDIST_AUTO_NUM_WORKERS sets how many files run at a time, FY_SHARE_DIR a folder of records shared between clones, and FY_NO_TRACE=1
+runs untraced and writes no record. pytest's own options: python -m pytest --help"""
+
+
 def run_tests(root: Path, args: list) -> int:
+    if "-h" in args or "--help" in args:
+        print(TEST_HELP)
+        return 0
     import pytest
     _use(root, "tools")
     import testkit
@@ -200,10 +228,28 @@ def run_state(root: Path, args: list):
     return state.main(args)
 
 
+def run_proto(root: Path, args: list):
+    _use(root, "sim/scripts")
+    if args[:1] == ["lumbar"]:            # here and not in protogate.py: that file is an input of every gate result
+        import protolumbar
+        return protolumbar.main(args[1:])
+    if args[:1] == ["loads"]:
+        import protoloads
+        return protoloads.main(args[1:])
+    import protogate
+    return protogate.main(args)
+
+
 def run_view(root: Path, args: list):
     _use(root, "sim/scripts")
     import viewscenario
     return viewscenario.main(args)
+
+
+def run_look(root: Path, args: list):
+    _use(root, "tools")
+    from look import cli as look_cli
+    return look_cli.main(args, default_root=root)
 
 
 def run_runs(root: Path, args: list):
@@ -308,7 +354,9 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("sweep", help="sweep pose parameters (static standing torques)", add_help=False)
     sub.add_parser("gait", help="walking joint loads from the Camargo dataset", add_help=False)
     sub.add_parser("state", help="write docs/STATE.md (--no-run skips the tests and checks)", add_help=False)
-    sub.add_parser("view", help="watch a scenario in the MuJoCo viewer", add_help=False)
+    sub.add_parser("view", help="watch a scenario in the MuJoCo viewer, or play a replay file (--replay)", add_help=False)
+    sub.add_parser("proto", help="the controller prototype's gates: gate, case, status, record, numerics", add_help=False)
+    sub.add_parser("look", help="the human-looking figure: still, sheet, film, play (display only)", add_help=False)
     sub.add_parser("roadmap", help="the roadmap graph: validate, build, show, frontier, refs, open, fixture, install-hooks", add_help=False)
     sub.add_parser("thread", help="the system model: validate, build, show, refs, impact, why, stamp, fixture", add_help=False)
     sub.add_parser("cad", help="the CAD bridge to Fusion: validate, push, pull, drift, stamp, status, workbench", add_help=False)
@@ -330,7 +378,7 @@ def main(argv=None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     ap = build_parser()
     # build, watch, test, run and runs hand everything after the command to the tool that owns the options
-    if argv[:1] and argv[0] in ("build", "watch", "test", "run", "runs", "view", "sweep", "gait", "state", "roadmap", "thread", "envelope", "cad", "characterize", "drive", "ui", "workbench", "agents", "bodyplan", "skeleton"):
+    if argv[:1] and argv[0] in ("build", "watch", "test", "run", "runs", "view", "sweep", "gait", "state", "roadmap", "thread", "envelope", "cad", "characterize", "drive", "ui", "workbench", "agents", "bodyplan", "proto", "skeleton", "look"):
         command, rest = argv[0], argv[1:]
         tier = None
     else:
@@ -351,6 +399,8 @@ def main(argv=None) -> int:
         return run_runs(root, rest)
     if command == "view":
         return run_view(root, rest)
+    if command == "look":
+        return run_look(root, rest)
     if command == "sweep":
         return run_sweep(root, rest)
     if command == "gait":
@@ -377,6 +427,8 @@ def main(argv=None) -> int:
         return run_agents(root, rest)
     if command == "bodyplan":
         return run_bodyplan(root, rest)
+    if command == "proto":
+        return run_proto(root, rest)
     if command == "skeleton":
         return run_skeleton(root, rest)
     return run_check(root, tier)

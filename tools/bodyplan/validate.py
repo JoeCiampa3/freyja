@@ -96,6 +96,12 @@ def _segment(inp: ld.Inputs, seg: str, path: str, key: str, out: list, shell: st
     return ok
 
 
+def _wall(led: ld.Ledger, shell: str | None, out: list) -> None:
+    """An allowance weighed from the ledger's wall needs a skin volume larger than the inner volume it is taken from."""
+    if not _number(led.skin_volume_l) or (shell and led.skin_volume_l <= led.inner_volume_l[shell]):
+        out.append(Problem(led.path, "skin_volume_l", f"missing, not a number, or not above inner_volume_l/{shell}: an allowance takes its mass from this wall"))
+
+
 def hosts_of(split) -> dict:
     """A split's hosts, or {} when the split or its hosts are malformed (the schema reports that; the rules must not crash on it)."""
     h = split.get("hosts") if isinstance(split, dict) else None
@@ -168,6 +174,12 @@ def declared_zones(inp: ld.Inputs):
     return {seg: [z["id"] for z in e["zones"]] for seg, e in inp.zones.data["segments"].items()}
 
 
+def _allowance_ids(inp: ld.Inputs, seg: str) -> list:
+    if inp.allowances is None or not isinstance(inp.allowances.data, dict):
+        return []
+    return [t.get("id") for t in (inp.allowances.data.get("segments") or {}).get(seg, []) or [] if isinstance(t, dict)]
+
+
 def _zones_file(inp: ld.Inputs, shell, out: list):
     src = inp.zones
     if src is None:
@@ -188,8 +200,7 @@ def _zones_file(inp: ld.Inputs, shell, out: list):
         if not (inp.root / e["file"]).is_file():
             out.append(Problem(src.path, f"{key}/file", f"{e['file']} does not exist"))
             continue
-        allowed = [t.get("id") for t in ((inp.allowances.data or {}).get("segments") or {}).get(seg, []) or [] if isinstance(t, dict)] \
-            if inp.allowances is not None and isinstance(inp.allowances.data, dict) else []
+        allowed = _allowance_ids(inp, seg)
         for i, w in enumerate(e.get("walls") or []):
             if w not in allowed:
                 out.append(Problem(src.path, f"{key}/walls/{i}", f"{w} is not an allowance of {seg} in bodyplan/allowances.yaml"))
@@ -248,7 +259,8 @@ def validate(inp: ld.Inputs) -> list:
         out += ps
         if not ps:
             for seg, tenants in inp.allowances.data["segments"].items():
-                _segment(inp, seg, inp.allowances.path, f"segments/{seg}", out, shell)
+                if _segment(inp, seg, inp.allowances.path, f"segments/{seg}", out, shell) and any("wall_kg_per_l" in t for t in tenants):
+                    _wall(inp.ledger(ld.ledger_stem(inp.records[seg])), shell, out)
                 _tenant_ids(inp.allowances.path, f"segments/{seg}", tenants, out)
                 _tenant_zones(inp, declared, inp.allowances.path, f"segments/{seg}", seg, tenants, out)
     # ---- split sets
@@ -308,6 +320,9 @@ def validate(inp: ld.Inputs) -> list:
         _segment(inp, d["segment"], src.path, "segment", out, shell)
         _tenant_ids(src.path, "tenants", d["tenants"], out)
         _tenant_zones(inp, declared, src.path, "tenants", d["segment"], d["tenants"], out)
+        for i, a in enumerate(d.get("restates") or []):
+            if a not in _allowance_ids(inp, d["segment"]):
+                out.append(Problem(src.path, f"restates/{i}", f"{a} is not an allowance of {d['segment']} in bodyplan/allowances.yaml"))
         fit_ok[fid] = d
     # ---- zones
     _zones_file(inp, shell, out)

@@ -1,0 +1,257 @@
+{
+ "binding": [
+  {
+   "a": "pitch-unit",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -18.13,
+   "rule": "skin"
+  }
+ ],
+ "converged": true,
+ "estimates": [],
+ "fixed": [],
+ "generated_by": "fy bodyplan place (tools/placement/runs.py)",
+ "id": "pl.59f6ebe0268a",
+ "inputs": {
+  "envelope": "8aff8ba087e4",
+  "ledger": "upper_arm_R",
+  "shell_mm": 5.0
+ },
+ "margins": [
+  {
+   "a": "pitch-unit",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -18.13,
+   "rule": "skin"
+  },
+  {
+   "a": "yaw-unit",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -13.87,
+   "rule": "skin"
+  },
+  {
+   "a": "elbow-drive",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -9.78,
+   "rule": "skin"
+  },
+  {
+   "a": "pitch-unit",
+   "asks_slack": true,
+   "b": "yaw-unit",
+   "margin_mm": -5.05,
+   "rule": "part to part"
+  },
+  {
+   "a": "yaw-unit",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -0.98,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "elbow-drive",
+   "asks_slack": true,
+   "b": "yaw-unit",
+   "margin_mm": -0.77,
+   "rule": "part to part"
+  },
+  {
+   "a": "elbow-drive",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": 3.36,
+   "rule": "planes and zones"
+  }
+ ],
+ "not_placed": [
+  {
+   "tenant": "elbow-drive",
+   "what": "its drive to the elbow"
+  },
+  {
+   "tenant": "pitch-unit",
+   "what": "its output to the arm"
+  },
+  {
+   "tenant": "yaw-unit",
+   "what": "its output to the arm"
+  }
+ ],
+ "outcome": "impossible",
+ "parts": [
+  {
+   "axis": [
+    0.1188,
+    -0.0329,
+    0.9924
+   ],
+   "centre_mm": [
+    15.68,
+    0.04,
+    -160.0
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": false,
+   "part": "elbow-drive",
+   "region": "any",
+   "rpy_deg": [
+    -2.082,
+    6.769,
+    -32.639
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "along_mm": 0.0,
+     "diameter": 44,
+     "length": 71,
+     "type": "cylinder"
+    }
+   ],
+   "tenant": "elbow-drive"
+  },
+  {
+   "axis": [
+    -0.4381,
+    -0.5711,
+    0.6942
+   ],
+   "centre_mm": [
+    5.54,
+    7.23,
+    -8.79
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": false,
+   "part": "pitch-unit",
+   "region": "hull",
+   "rpy_deg": [
+    39.446,
+    -25.983,
+    -9.457
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "along_mm": 0.0,
+     "diameter": 98,
+     "length": 38.5,
+     "type": "cylinder"
+    }
+   ],
+   "tenant": "pitch-unit"
+  },
+  {
+   "axis": [
+    0.148,
+    -0.0716,
+    0.9864
+   ],
+   "centre_mm": [
+    -20.91,
+    9.47,
+    -102.43
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": false,
+   "part": "yaw-unit",
+   "region": "any",
+   "rpy_deg": [
+    -7.242,
+    6.108,
+    -75.874
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "along_mm": 0.0,
+     "diameter": 38,
+     "length": 94,
+     "type": "cylinder"
+    }
+   ],
+   "tenant": "yaw-unit"
+  }
+ ],
+ "proofs": [
+  "pitch-unit: nowhere on its line does it clear the skin, the spine, the cage and the fixed rooms; the best is -18.2 mm"
+ ],
+ "room_alone": [
+  {
+   "best_mm": 5.55,
+   "part": "elbow-drive"
+  },
+  {
+   "best_mm": -18.08,
+   "part": "pitch-unit"
+  },
+  {
+   "best_mm": 8.92,
+   "part": "yaw-unit"
+  }
+ ],
+ "sampled_slack_mm": -18.08,
+ "schema": "placement-run/1",
+ "seeds": [
+  -18.13,
+  -18.13
+ ],
+ "segment": "seg.upper_arm",
+ "settings": {
+  "coarse_mm": 12.0,
+  "elite": 8,
+  "fine_mm": 4.0,
+  "lps": 60,
+  "more": 60,
+  "push": 60,
+  "refine": 6,
+  "rethrow": 12,
+  "starts": 32,
+  "throws": 24,
+  "tries": 48
+ },
+ "slack_mm": -18.13,
+ "solver": "1",
+ "spread": {
+  "segment": {
+   "left_l": 0.421,
+   "need_l": 0.02,
+   "ok": true
+  }
+ },
+ "starts_used": 8,
+ "tenants": [
+  {
+   "count": 1,
+   "id": "shell-skin",
+   "role": "wall"
+  },
+  {
+   "count": 1,
+   "id": "harness",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "elbow-drive",
+   "role": "near"
+  },
+  {
+   "count": 1,
+   "id": "pitch-unit",
+   "role": "axis"
+  },
+  {
+   "count": 1,
+   "id": "yaw-unit",
+   "role": "near"
+  }
+ ],
+ "variant": null
+}

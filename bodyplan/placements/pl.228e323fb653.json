@@ -1,0 +1,357 @@
+{
+ "binding": [
+  {
+   "a": "ankle-drive + ankle-drive-screw",
+   "asks_slack": true,
+   "b": "ankle-boards",
+   "margin_mm": -6.33,
+   "rule": "part to part"
+  },
+  {
+   "a": "ankle-drive + ankle-drive-screw",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -6.0,
+   "rule": "skin"
+  },
+  {
+   "a": "ankle-boards",
+   "asks_slack": true,
+   "b": "tibia",
+   "margin_mm": -5.85,
+   "rule": "bone"
+  },
+  {
+   "a": "ankle-boards",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -5.79,
+   "rule": "skin"
+  }
+ ],
+ "converged": false,
+ "estimates": [
+  "ankle-boards",
+  "ankle-drive-screw"
+ ],
+ "fixed": [
+  {
+   "centre_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "part": "knee joint",
+   "rpy_deg": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "shape": {
+    "diameter": 74.0,
+    "length": 200.0,
+    "type": "cylinder"
+   }
+  }
+ ],
+ "generated_by": "fy bodyplan place (tools/placement/runs.py)",
+ "held": [],
+ "id": "pl.228e323fb653",
+ "inputs": {
+  "envelope": "b6236086cb62",
+  "ledger": "shank_R",
+  "regions": {
+   "beside the bone": {
+    "avoid": [
+     {
+      "at": [
+       0.0,
+       0.0,
+       -203.9
+      ],
+      "diameter": 34,
+      "length": 407.8,
+      "name": "tibia",
+      "type": "cylinder"
+     }
+    ],
+    "base": "any",
+    "hold": [
+     {
+      "at": [
+       0.0,
+       0.0,
+       -203.9
+      ],
+      "diameter": 34,
+      "length": 407.8,
+      "name": "tibia",
+      "type": "cylinder"
+     }
+    ],
+    "reach_mm": 25
+   },
+   "in line with the bone": {
+    "base": "any",
+    "casing_mm": 4,
+    "hold": [
+     {
+      "at": [
+       0.0,
+       0.0,
+       -203.9
+      ],
+      "length": 407.8,
+      "name": "bone line",
+      "radius": 0.001,
+      "type": "capsule"
+     }
+    ],
+    "reach_mm": 15
+   }
+  },
+  "shell_mm": 5.0
+ },
+ "margins": [
+  {
+   "a": "ankle-drive + ankle-drive-screw",
+   "asks_slack": true,
+   "b": "ankle-boards",
+   "margin_mm": -6.33,
+   "rule": "part to part"
+  },
+  {
+   "a": "ankle-drive + ankle-drive-screw",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -6.0,
+   "rule": "skin"
+  },
+  {
+   "a": "ankle-boards",
+   "asks_slack": true,
+   "b": "tibia",
+   "margin_mm": -5.85,
+   "rule": "bone"
+  },
+  {
+   "a": "ankle-boards",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -5.79,
+   "rule": "skin"
+  },
+  {
+   "a": "ankle-drive + ankle-drive-screw",
+   "asks_slack": true,
+   "b": "knee joint",
+   "margin_mm": -0.87,
+   "rule": "part to part"
+  },
+  {
+   "a": "ankle-drive + ankle-drive-screw",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": 6.97,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "ankle-boards",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": 7.0,
+   "rule": "planes and zones"
+  }
+ ],
+ "not_placed": [
+  {
+   "tenant": "ankle-drive-screw",
+   "what": "the rod from the nut to the heel pin"
+  },
+  {
+   "tenant": "ankle-boards",
+   "what": "their cables"
+  }
+ ],
+ "outcome": "no fit found",
+ "parts": [
+  {
+   "axis": [
+    -0.1986,
+    0.0617,
+    -0.9781
+   ],
+   "centre_mm": [
+    -20.18,
+    -8.04,
+    -83.94
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": false,
+   "part": "ankle-drive + ankle-drive-screw",
+   "region": "in line with the bone",
+   "rpy_deg": [
+    -168.2,
+    -2.218,
+    83.249
+   ],
+   "shape_names": {
+    "ankle-drive-screw": "tube and rod"
+   },
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "diameter": 88.5,
+     "length": 85.0,
+     "type": "cylinder"
+    },
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      94.5
+     ],
+     "diameter": 34.3,
+     "length": 112,
+     "type": "cylinder"
+    }
+   ],
+   "tenant": "ankle-drive"
+  },
+  {
+   "axis": [
+    0.3147,
+    0.936,
+    0.1575
+   ],
+   "centre_mm": [
+    -33.09,
+    -30.94,
+    -227.66
+   ],
+   "clearance_mm": 0.0,
+   "mirrored": false,
+   "part": "ankle-boards",
+   "region": "beside the bone",
+   "rpy_deg": [
+    -3.769,
+    80.917,
+    67.602
+   ],
+   "shape_names": {
+    "ankle-boards": "row of 3"
+   },
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "half": [
+      96,
+      25.5,
+      8.75
+     ],
+     "type": "box"
+    }
+   ],
+   "tenant": "ankle-boards"
+  }
+ ],
+ "proofs": [],
+ "room_alone": [
+  {
+   "best_mm": -1.4,
+   "part": "ankle-drive + ankle-drive-screw"
+  },
+  {
+   "best_mm": 5.1,
+   "part": "ankle-boards"
+  }
+ ],
+ "sampled_slack_mm": -5.83,
+ "schema": "placement-run/1",
+ "seeds": [
+  -7.47,
+  -6.33
+ ],
+ "segment": "seg.shank",
+ "settings": {
+  "coarse_mm": 12.0,
+  "elite": 4,
+  "fine_mm": 4.0,
+  "lps": 60,
+  "more": 60,
+  "push": 60,
+  "refine": 4,
+  "rethrow": 12,
+  "starts": 16,
+  "throws": 24,
+  "tries": 48
+ },
+ "slack_mm": -6.33,
+ "solver": "3",
+ "spread": {
+  "segment": {
+   "left_l": 0.644,
+   "need_l": 0.123,
+   "ok": true
+  }
+ },
+ "starts_used": 16,
+ "tenants": [
+  {
+   "count": 1,
+   "id": "shell-skin",
+   "role": "wall"
+  },
+  {
+   "count": 1,
+   "id": "harness",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "sensors",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "bone",
+   "role": "wall"
+  },
+  {
+   "count": 1,
+   "id": "ankle-bearings",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "ankle-drive",
+   "role": "near"
+  },
+  {
+   "count": 1,
+   "id": "ankle-drive-screw",
+   "role": "attached"
+  },
+  {
+   "count": 1,
+   "id": "ankle-boards",
+   "role": "float"
+  },
+  {
+   "count": 1,
+   "id": "knee-crank",
+   "role": "spread"
+  }
+ ],
+ "variant": {
+  "rule_off": "held"
+ }
+}

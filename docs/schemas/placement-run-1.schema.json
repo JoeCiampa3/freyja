@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "placement-run-1",
+  "title": "placement-run/1: bodyplan/placements/pl.<12 hex>.json, one content placed (body plans brief 2)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "generated_by",
+    "id",
+    "segment",
+    "inputs",
+    "solver",
+    "settings",
+    "variant",
+    "not_placed",
+    "estimates",
+    "tenants",
+    "outcome",
+    "slack_mm",
+    "seeds",
+    "converged",
+    "parts",
+    "fixed",
+    "margins",
+    "binding",
+    "proofs",
+    "room_alone",
+    "spread"
+  ],
+  "properties": {
+    "schema": {
+      "const": "placement-run/1"
+    },
+    "generated_by": {
+      "type": "string",
+      "minLength": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^pl\\.[0-9a-f]{12}$",
+      "description": "the hash of everything the run reads; equals the filename stem"
+    },
+    "segment": {
+      "type": "string",
+      "minLength": 1
+    },
+    "inputs": {
+      "type": "object"
+    },
+    "solver": {
+      "type": "string",
+      "minLength": 1
+    },
+    "settings": {
+      "type": "object"
+    },
+    "starts_used": {
+      "type": "integer"
+    },
+    "variant": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "null for a content as chosen; without: a tenant left out; shape: one proposed shape alone; scale: a guessed volume scaled; rule_off: a rule of brief 3 left out; column: the upper spine as it was; swap, halves, spine_less_mm: the levers"
+    },
+    "not_placed": {
+      "type": "array"
+    },
+    "estimates": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "tenants": {
+      "type": "array"
+    },
+    "outcome": {
+      "enum": [
+        "fits",
+        "no fit found",
+        "impossible"
+      ]
+    },
+    "slack_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "verified: how much every rule could be tightened at once; null when the content has nothing to place"
+    },
+    "sampled_slack_mm": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "seeds": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      }
+    },
+    "converged": {
+      "type": "boolean"
+    },
+    "parts": {
+      "type": "array"
+    },
+    "fixed": {
+      "type": "array"
+    },
+    "margins": {
+      "type": "array"
+    },
+    "binding": {
+      "type": "array"
+    },
+    "proofs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "room_alone": {
+      "type": "array"
+    },
+    "spread": {
+      "type": "object"
+    },
+    "held": {
+      "type": "array",
+      "description": "solver 2: what carries each placed part, and the gap between it and the part's grip"
+    }
+  }
+}

@@ -3,7 +3,7 @@ schema: roadmap-node/2
 id: rm.freyja-v1
 title: "Freyja v1 stands, balances and walks 10 m indoors untethered at 0.5 m/s"
 short: Freyja v1
-parent: null
+parent: rm.freyja
 ---
 Mission: a biomimetic synthetic lifeform, built over decades; v1 is the first
 version that stands, balances and walks on its own.

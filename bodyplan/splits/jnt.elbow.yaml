@@ -5,10 +5,34 @@ subject: jnt.elbow
 summary: How the elbow's drive divides between the upper arm and the forearm.
 splits:
   - id: sp.elbow.upper-arm-room
-    status: proposed
+    status: retired
+    retired_because: "Joe, 2026-12-23 (memo 148 decision 5): bare parts with no mounts, bones or driver boards; the mounted plans of brief 3 take their place"
     summary: "An elbow drive not yet chosen, given the room the yaw concepts leave it in the lower upper arm (44 mm across, 71 mm long)."
     source: memo 82 B-E1 (data/shoulder/yaw_elbow_room.json); no elbow concept exists
     hosts:
       seg.upper_arm:
         - {id: elbow-drive, name: "Elbow drive, not chosen: a reservation of the room memo 82 leaves it", primitive: {type: cylinder, diameter: 44, length: 71}, mass_kg: 0.38, confidence: estimate, source: "memo 82 B-E1 (44 x 71 mm off axis from 100 mm below the SJC); mass at the yaw unit's 3.5 kg/l (memo 86: 373 g in 38 x 94 mm)"}
+      seg.forearm: []
+  # Memo 148 (body plans brief 3): parts that are held. Sizes from memo 143, estimates unless marked known.
+  - id: sp.elbow.ri30-screw-mounted
+    status: proposed
+    summary: "RI30 on an 8 mm ball screw and a cable pair to an 18 mm pulley. 14 % over its thermal limit."
+    source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe), elbow.ri30-screw"
+    hosts:
+      seg.upper_arm:
+        - {id: elbow-motor, name: "Elbow motor, RI30, housed", primitive: {type: cylinder, diameter: 44, length: 36}, mass_kg: 0.1, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe): motor 38 x 14 mm; housed with end plates and bearings to 44 x 36 mm, so that the set is its 112.8 mm long"}
+        - {id: elbow-screw, name: "Ball screw 8 mm with its nut", volume_l: 0.0118, mass_kg: 0.043, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe)"}
+        - {id: elbow-board, name: "Elbow driver board, EPOS4 Module 50/5", primitive: {type: box, half: [26.9, 19.4, 5.55]}, mass_kg: 0.017, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe)"}
+        - {id: elbow-pulley, name: "Elbow pulley, cable pair and hinge bearings", volume_l: 0.03, mass_kg: 0.1, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe)"}
+      seg.forearm: []
+  - id: sp.elbow.k044050-screw-mounted
+    status: proposed
+    summary: "Parker K044050 on an 8 mm ball screw and a cable pair to an 18 mm pulley. Passes its loads."
+    source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe), elbow.k044050-screw"
+    hosts:
+      seg.upper_arm:
+        - {id: elbow-motor, name: "Elbow motor, K044050, housed", primitive: {type: cylinder, diameter: 50.5, length: 60.4}, mass_kg: 0.19, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe): motor 44.5 x 38.4 mm; housed with end plates and bearings to 50.5 x 60.4 mm, so that the set is its 137.2 mm long"}
+        - {id: elbow-screw, name: "Ball screw 8 mm with its nut", volume_l: 0.0118, mass_kg: 0.043, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe)"}
+        - {id: elbow-board, name: "Elbow driver board, SOLO PICO", primitive: {type: box, half: [34, 28.5, 10]}, mass_kg: 0.028, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe)"}
+        - {id: elbow-pulley, name: "Elbow pulley, cable pair and hinge bearings", volume_l: 0.03, mass_kg: 0.1, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe)"}
       seg.forearm: []
