@@ -1,0 +1,814 @@
+{
+ "cup_wall": {
+  "along_axis_at_bore_edge_mm": {
+   "source": "[derived: cup bottom below the centre - bore edge below the centre, layout pivot]",
+   "unit": "mm",
+   "value": 3.0
+  },
+  "along_axis_at_rim_mm": {
+   "source": "[derived: cup bottom below the centre - sqrt(r_p^2 - r_rim^2)]",
+   "unit": "mm",
+   "value": 10.9698
+  },
+  "along_normal_at_bore_edge_mm": {
+   "source": "[derived: along the sphere's normal at the bore edge, wall x r_p / bore-edge depth]",
+   "unit": "mm",
+   "value": 3.6935
+  },
+  "harmonic_mean_mm": {
+   "source": "[derived: projected contact area / integral of dA / h over the bore edge to the rim]",
+   "unit": "mm",
+   "value": 5.3666
+  }
+ },
+ "first_slack": {
+  "model": "turning from the layout's neutral, the first tendon whose tension reaches zero; the moment is the holding moment there",
+  "rows": [
+   {
+    "back": {
+     "angle_deg": {
+      "source": "[derived: first zero tension turning from neutral, scanned at 0.002 deg and bisected]",
+      "unit": "deg",
+      "value": -0.03256
+     },
+     "moment_nm": {
+      "source": "[derived: the holding moment at that angle]",
+      "unit": "N m",
+      "value": -36.471
+     },
+     "moment_nm_e_0_7": {
+      "source": "[derived: the same at 0.7 x the rope modulus]",
+      "unit": "N m",
+      "value": -36.469
+     },
+     "moment_nm_e_1_3": {
+      "source": "[derived: the same at 1.3 x the rope modulus]",
+      "unit": "N m",
+      "value": -36.471
+     },
+     "tendon": "back_L"
+    },
+    "forward": {
+     "angle_deg": {
+      "source": "[derived: first zero tension turning from neutral, scanned at 0.002 deg and bisected]",
+      "unit": "deg",
+      "value": 0.12892
+     },
+     "moment_nm": {
+      "source": "[derived: the holding moment at that angle]",
+      "unit": "N m",
+      "value": 170.44
+     },
+     "moment_nm_e_0_7": {
+      "source": "[derived: the same at 0.7 x the rope modulus]",
+      "unit": "N m",
+      "value": 170.427
+     },
+     "moment_nm_e_1_3": {
+      "source": "[derived: the same at 1.3 x the rope modulus]",
+      "unit": "N m",
+      "value": 170.447
+     },
+     "tendon": "front_R"
+    },
+    "scale": 0.75,
+    "side_left": {
+     "angle_deg": {
+      "source": "[derived: first zero tension turning from neutral, scanned at 0.002 deg and bisected]",
+      "unit": "deg",
+      "value": -0.04407
+     },
+     "moment_nm": {
+      "source": "[derived: the holding moment at that angle]",
+      "unit": "N m",
+      "value": -16.644
+     },
+     "moment_nm_e_0_7": {
+      "source": "[derived: the same at 0.7 x the rope modulus]",
+      "unit": "N m",
+      "value": -16.642
+     },
+     "moment_nm_e_1_3": {
+      "source": "[derived: the same at 1.3 x the rope modulus]",
+      "unit": "N m",
+      "value": -16.644
+     },
+     "tendon": "side_L"
+    },
+    "side_right": {
+     "angle_deg": {
+      "source": "[derived: first zero tension turning from neutral, scanned at 0.002 deg and bisected]",
+      "unit": "deg",
+      "value": 0.04397
+     },
+     "moment_nm": {
+      "source": "[derived: the holding moment at that angle]",
+      "unit": "N m",
+      "value": 16.575
+     },
+     "moment_nm_e_0_7": {
+      "source": "[derived: the same at 0.7 x the rope modulus]",
+      "unit": "N m",
+      "value": 16.574
+     },
+     "moment_nm_e_1_3": {
+      "source": "[derived: the same at 1.3 x the rope modulus]",
+      "unit": "N m",
+      "value": 16.576
+     },
+     "tendon": "side_R"
+    }
+   },
+   {
+    "back": {
+     "angle_deg": {
+      "source": "[derived: first zero tension turning from neutral, scanned at 0.002 deg and bisected]",
+      "unit": "deg",
+      "value": -0.04341
+     },
+     "moment_nm": {
+      "source": "[derived: the holding moment at that angle]",
+      "unit": "N m",
+      "value": -48.626
+     },
+     "moment_nm_e_0_7": {
+      "source": "[derived: the same at 0.7 x the rope modulus]",
+      "unit": "N m",
+      "value": -48.624
+     },
+     "moment_nm_e_1_3": {
+      "source": "[derived: the same at 1.3 x the rope modulus]",
+      "unit": "N m",
+      "value": -48.627
+     },
+     "tendon": "back_L"
+    },
+    "forward": {
+     "angle_deg": {
+      "source": "[derived: first zero tension turning from neutral, scanned at 0.002 deg and bisected]",
+      "unit": "deg",
+      "value": 0.17189
+     },
+     "moment_nm": {
+      "source": "[derived: the holding moment at that angle]",
+      "unit": "N m",
+      "value": 227.239
+     },
+     "moment_nm_e_0_7": {
+      "source": "[derived: the same at 0.7 x the rope modulus]",
+      "unit": "N m",
+      "value": 227.216
+     },
+     "moment_nm_e_1_3": {
+      "source": "[derived: the same at 1.3 x the rope modulus]",
+      "unit": "N m",
+      "value": 227.252
+     },
+     "tendon": "front_R"
+    },
+    "scale": 1.0,
+    "side_left": {
+     "angle_deg": {
+      "source": "[derived: first zero tension turning from neutral, scanned at 0.002 deg and bisected]",
+      "unit": "deg",
+      "value": -0.05876
+     },
+     "moment_nm": {
+      "source": "[derived: the holding moment at that angle]",
+      "unit": "N m",
+      "value": -22.19
+     },
+     "moment_nm_e_0_7": {
+      "source": "[derived: the same at 0.7 x the rope modulus]",
+      "unit": "N m",
+      "value": -22.187
+     },
+     "moment_nm_e_1_3": {
+      "source": "[derived: the same at 1.3 x the rope modulus]",
+      "unit": "N m",
+      "value": -22.191
+     },
+     "tendon": "side_L"
+    },
+    "side_right": {
+     "angle_deg": {
+      "source": "[derived: first zero tension turning from neutral, scanned at 0.002 deg and bisected]",
+      "unit": "deg",
+      "value": 0.05863
+     },
+     "moment_nm": {
+      "source": "[derived: the holding moment at that angle]",
+      "unit": "N m",
+      "value": 22.098
+     },
+     "moment_nm_e_0_7": {
+      "source": "[derived: the same at 0.7 x the rope modulus]",
+      "unit": "N m",
+      "value": 22.096
+     },
+     "moment_nm_e_1_3": {
+      "source": "[derived: the same at 1.3 x the rope modulus]",
+      "unit": "N m",
+      "value": 22.1
+     },
+     "tendon": "side_R"
+    }
+   },
+   {
+    "back": {
+     "angle_deg": {
+      "source": "[derived: first zero tension turning from neutral, scanned at 0.002 deg and bisected]",
+      "unit": "deg",
+      "value": -0.05426
+     },
+     "moment_nm": {
+      "source": "[derived: the holding moment at that angle]",
+      "unit": "N m",
+      "value": -60.782
+     },
+     "moment_nm_e_0_7": {
+      "source": "[derived: the same at 0.7 x the rope modulus]",
+      "unit": "N m",
+      "value": -60.779
+     },
+     "moment_nm_e_1_3": {
+      "source": "[derived: the same at 1.3 x the rope modulus]",
+      "unit": "N m",
+      "value": -60.783
+     },
+     "tendon": "back_L"
+    },
+    "forward": {
+     "angle_deg": {
+      "source": "[derived: first zero tension turning from neutral, scanned at 0.002 deg and bisected]",
+      "unit": "deg",
+      "value": 0.21486
+     },
+     "moment_nm": {
+      "source": "[derived: the holding moment at that angle]",
+      "unit": "N m",
+      "value": 284.032
+     },
+     "moment_nm_e_0_7": {
+      "source": "[derived: the same at 0.7 x the rope modulus]",
+      "unit": "N m",
+      "value": 283.995
+     },
+     "moment_nm_e_1_3": {
+      "source": "[derived: the same at 1.3 x the rope modulus]",
+      "unit": "N m",
+      "value": 284.052
+     },
+     "tendon": "front_R"
+    },
+    "scale": 1.25,
+    "side_left": {
+     "angle_deg": {
+      "source": "[derived: first zero tension turning from neutral, scanned at 0.002 deg and bisected]",
+      "unit": "deg",
+      "value": -0.07345
+     },
+     "moment_nm": {
+      "source": "[derived: the holding moment at that angle]",
+      "unit": "N m",
+      "value": -27.735
+     },
+     "moment_nm_e_0_7": {
+      "source": "[derived: the same at 0.7 x the rope modulus]",
+      "unit": "N m",
+      "value": -27.731
+     },
+     "moment_nm_e_1_3": {
+      "source": "[derived: the same at 1.3 x the rope modulus]",
+      "unit": "N m",
+      "value": -27.738
+     },
+     "tendon": "side_L"
+    },
+    "side_right": {
+     "angle_deg": {
+      "source": "[derived: first zero tension turning from neutral, scanned at 0.002 deg and bisected]",
+      "unit": "deg",
+      "value": 0.07329
+     },
+     "moment_nm": {
+      "source": "[derived: the holding moment at that angle]",
+      "unit": "N m",
+      "value": 27.621
+     },
+     "moment_nm_e_0_7": {
+      "source": "[derived: the same at 0.7 x the rope modulus]",
+      "unit": "N m",
+      "value": 27.617
+     },
+     "moment_nm_e_1_3": {
+      "source": "[derived: the same at 1.3 x the rope modulus]",
+      "unit": "N m",
+      "value": 27.623
+     },
+     "tendon": "side_R"
+    }
+   }
+  ]
+ },
+ "for": "adr-0056 D5 (b): predictions D6 tests against",
+ "frame": "the bench frame of data/spine_bench/l45_layout.json; forward positive turns L4's front down (about -z), side positive bends right (about +x)",
+ "friction": {
+  "a1_moment_nm_mu_0_15": {
+   "source": "[derived: mu 0.15 x squeeze x rp_f_zone]",
+   "unit": "N m",
+   "value": 11.025
+  },
+  "a1_moment_nm_mu_0_22": {
+   "source": "[derived: mu 0.22 x squeeze x rp_f_zone]",
+   "unit": "N m",
+   "value": 16.17
+  },
+  "bore_mm": {
+   "source": "experiments/dg-007-spine-column-r3/package/r2/package/data/targets.json#/r2/leadcheck/pivot_custom/bore_mm",
+   "unit": "mm",
+   "value": 14.0
+  },
+  "expected_a1_nm": {
+   "source": "[source: spine pivot CAD brief 1, T3; adr-0056 A1]",
+   "unit": "N m",
+   "value": [
+    13.6,
+    20.0
+   ]
+  },
+  "expected_note": "30.9 = 14 mm x 2.2072, round 2's chosen r_p 14 at its largest f_zone (T9/10), carried by leadcheck.pivot_friction_params; at r_p 12 the column's largest f_zone is T9/10's 2.3465 (28.16 mm) and L4/5's is the value above",
+  "expected_rp_f_zone_mm": {
+   "source": "[source: spine pivot CAD brief 1, T3; adr-0056 A1]",
+   "unit": "mm",
+   "value": 30.9
+  },
+  "f_zone": {
+   "source": "[derived: leadcheck.pivot_level at r_p 12, bore 14 and the tilt need]",
+   "unit": "-",
+   "value": 2.082664
+  },
+  "matches_expected": false,
+  "model": "round 2's leadcheck.pivot_level: friction moment = mu x squeeze x r_p x f_zone, f_zone = 2 (cos b_bore - cos b_rim) / (sin^2 b_rim - sin^2 b_bore)",
+  "moments_match_expected": false,
+  "mu": {
+   "source": "experiments/dg-007-spine-column-r3/package/data/bom.json#/test_plan/mu_range",
+   "unit": "-",
+   "value": [
+    0.15,
+    0.22
+   ]
+  },
+  "mu_read_low_if_30_9_used": {
+   "source": "[derived: a measured moment read as mu = M / (squeeze x 30.9 mm) gives the true mu times rp_f_zone / 30.9; this is the inverse]",
+   "unit": "-",
+   "value": 1.2364
+  },
+  "r_p_mm": {
+   "source": "data/spine_bench/l45_layout.json#/pivot/r_p",
+   "unit": "mm",
+   "value": 12.0
+  },
+  "round_3_expected_nm": {
+   "source": "experiments/dg-007-spine-column-r3/package/data/bom.json#/test_plan/friction_torque_expected_nm",
+   "unit": "N m",
+   "value": [
+    5.294,
+    7.764
+   ]
+  },
+  "round_3_rule": "[design] T = mu x standing squeeze x r_p 12 mm (no spherical-seat factor: unsourced)",
+  "rp_f_zone_mm": {
+   "source": "[derived: r_p x f_zone]",
+   "unit": "mm",
+   "value": 24.992
+  },
+  "squeeze_n": {
+   "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/headline/new_rule_j6/standing_squeeze_n",
+   "unit": "N",
+   "value": 2940.941
+  },
+  "tilt_need_deg": {
+   "source": "[derived: leadcheck.tilt_need on round 3's L4/5 range, 12.7449 / 1.9551 / 4.3 deg]",
+   "unit": "deg",
+   "value": 8.5154
+  }
+ },
+ "generated_by": "analysis/spine_pivot_predict.py",
+ "input_files": [
+  "analysis/spine_pivot_layout.py",
+  "analysis/spine_pivot_predict.py",
+  "data/spine_bench/l45_layout.json",
+  "experiments/dg-007-spine-column-r3/package/data/bom.json",
+  "experiments/dg-007-spine-column-r3/package/data/detail.json",
+  "experiments/dg-007-spine-column-r3/package/data/materials.json",
+  "experiments/dg-007-spine-column-r3/package/r2/inputs/spine_articulation.json",
+  "experiments/dg-007-spine-column-r3/package/r2/package/data/column.json",
+  "experiments/dg-007-spine-column-r3/package/r2/package/data/dynamics.json",
+  "experiments/dg-007-spine-column-r3/package/r2/package/data/leadcheck.json",
+  "experiments/dg-007-spine-column-r3/package/r2/package/data/levels.json",
+  "experiments/dg-007-spine-column-r3/package/r2/package/data/parts.json",
+  "experiments/dg-007-spine-column-r3/package/r2/package/data/reversal.json",
+  "experiments/dg-007-spine-column-r3/package/r2/package/data/targets.json",
+  "experiments/dg-007-spine-column-r3/package/r2/package/data/twist.json",
+  "experiments/dg-007-spine-column-r3/package/r2/package/scripts/column.py",
+  "experiments/dg-007-spine-column-r3/package/r2/package/scripts/leadcheck.py",
+  "experiments/dg-007-spine-column-r3/package/r2/package/scripts/levels.py",
+  "experiments/dg-007-spine-column-r3/package/r2/package/scripts/ringfit.py",
+  "experiments/dg-007-spine-column-r3/package/r2/package/scripts/spinelib.py",
+  "experiments/dg-007-spine-column-r3/package/scripts/detail_geom.py",
+  "experiments/dg-007-spine-column-r3/package/scripts/detail_route.py",
+  "experiments/dg-007-spine-column-r3/package/scripts/r2path.py"
+ ],
+ "inputs": "sha256:1c32e8cfa443",
+ "level": "L4/5",
+ "not_predicted": {
+  "cad_mass": "the article's CAD mass waits for the solids Joe models in the Freyja L45 Bench document (Part B)"
+ },
+ "preload_loss_7_day": {
+  "b5_limit_fraction": {
+   "source": "[source: adr-0056 D6 B5]",
+   "unit": "-",
+   "value": 0.1
+  },
+  "bound_exceeds_b5": true,
+  "creep_bound_mm": {
+   "source": "[design: creep strain bound x harmonic thickness]",
+   "unit": "mm",
+   "value": 0.01972
+  },
+  "creep_strain_bound": {
+   "source": "[design: total strain bound - elastic strain]",
+   "unit": "-",
+   "value": 0.003675
+  },
+  "criterion": "[design] long-term allowable = the constant stress that gives 1 % total compressive strain at 10^4 h, 23 C. Same criterion round 2 used for PETG (C17), chosen for consistency and fixed before any ratio here was computed. Basis order: (a) the material's own creep modulus; (b) a maker's published maximum static or recommended surface pressure; (c) the material's short-term compressive stress at 1 % strain (ISO 604) times the POM creep knockdown K_POM (borrowed: conservative for PET-P and PEEK, which creep less than POM [unsourced], unconservative for UHMW-PE, which creeps more [unsourced]).",
+  "cup_harmonic_thickness_mm": {
+   "source": "[derived: cup_wall.harmonic_mean_mm]",
+   "unit": "mm",
+   "value": 5.3666
+  },
+  "cup_modulus_mpa": {
+   "source": "experiments/dg-007-spine-column-r3/package/data/materials.json#/materials/pet_p_tx/props/tensile_modulus_mpa/value (tensile, used in compression: [design])",
+   "unit": "MPa",
+   "value": 3300.0
+  },
+  "cup_stiffness_n_per_mm": {
+   "source": "[derived: cup modulus x integral dA / h]",
+   "unit": "N/mm",
+   "value": 177421.9
+  },
+  "elastic_strain": {
+   "source": "[derived: mean pressure / cup modulus]",
+   "unit": "-",
+   "value": 0.003089
+  },
+  "estimate_7_day_borrowed_fraction": {
+   "source": "[derived: total strain scaled by (168 / 10^4)^n with POM-C's n 0.04711 (experiments/dg-007-spine-column-r3/package/data/materials.json#/k_pom/n_creep), borrowed, not PET-P's]",
+   "unit": "-",
+   "value": 0.2055
+  },
+  "long_term_allow_mpa": {
+   "source": "experiments/dg-007-spine-column-r3/package/data/materials.json#/pivot_cup_verdict/4/long_term_allow_mpa (borrowed: ISO 604 1 % x K_POM, round 3)",
+   "unit": "MPa",
+   "value": 15.07
+  },
+  "loss_bound_fraction": {
+   "source": "[design: loss bound / standing squeeze; 10^4 h bound used for 7 days]",
+   "unit": "-",
+   "value": 0.3032
+  },
+  "loss_bound_fraction_e_0_7": {
+   "source": "[design: the bound at 0.7 x the rope modulus]",
+   "unit": "-",
+   "value": 0.2298
+  },
+  "loss_bound_fraction_e_1_3": {
+   "source": "[design: the bound at 1.3 x the rope modulus]",
+   "unit": "-",
+   "value": 0.3662
+  },
+  "loss_bound_n": {
+   "source": "[design: creep_bound x K_t K_c / (K_t + K_c)]",
+   "unit": "N",
+   "value": 891.78
+  },
+  "mean_pressure_mpa": {
+   "source": "[derived: squeeze / projected contact area, bore edge to rim]",
+   "unit": "MPa",
+   "value": 10.1928
+  },
+  "model": "cup creep delta = creep strain x the cup's harmonic-mean thickness (a rigid dome sinks uniformly); the tendons and the cup in a loop give back loss = delta K_t K_c / (K_t + K_c); K_t = sum k_i c_i^2, c_i the free span's component along the disc normal; K_c = E_cup x integral dA / h. Rope relaxation, cable bedding-in (round 2: unsourced), swage and seat settling and printed-bone creep under the seats are not modelled and all add loss",
+  "sourced_creep_curve": false,
+  "sourced_creep_note": "no PET-P (Ertalyte TX) creep curve is in the package: materials.json carries only the [design] long-term criterion and a borrowed allowable",
+  "tendon_axial_stiffness_n_per_mm": {
+   "source": "[derived: sum k_i c_i^2 at the rope modulus]",
+   "unit": "N/mm",
+   "value": 60684.3
+  },
+  "total_strain_bound": {
+   "source": "[design: the criterion's 1 % at the allowable, scaled linearly to the mean pressure, at 10^4 h]",
+   "unit": "-",
+   "value": 0.006764
+  }
+ },
+ "schema": "spine-bench-predictions/1",
+ "stiffness": {
+  "model": "the fixture's holding moment about the pivot from the six tendons, stops not touching, frictionless rigid pivot",
+  "rows": [
+   {
+    "forward_back": {
+     "k_nm_per_deg": {
+      "source": "[derived: central difference of the holding moment at neutral, step 1e-3 deg]",
+      "unit": "N m/deg",
+      "value": 1281.367
+     },
+     "k_nm_per_deg_e_0_7": {
+      "source": "[derived: the same at 0.7 x the rope modulus]",
+      "unit": "N m/deg",
+      "value": 896.935
+     },
+     "k_nm_per_deg_e_1_3": {
+      "source": "[derived: the same at 1.3 x the rope modulus]",
+      "unit": "N m/deg",
+      "value": 1665.799
+     },
+     "moment_at_neutral_nm": {
+      "source": "[derived: the holding moment at the layout's neutral; the preloads' levers do not balance]",
+      "unit": "N m",
+      "value": 5.246
+     },
+     "rest_angle_deg": {
+      "source": "[derived: where the unheld level settles, moment_at_neutral / k]",
+      "unit": "deg",
+      "value": -0.00409
+     }
+    },
+    "scale": 0.75,
+    "side": {
+     "k_nm_per_deg": {
+      "source": "[derived: central difference of the holding moment at neutral, step 1e-3 deg]",
+      "unit": "N m/deg",
+      "value": 377.314
+     },
+     "k_nm_per_deg_e_0_7": {
+      "source": "[derived: the same at 0.7 x the rope modulus]",
+      "unit": "N m/deg",
+      "value": 264.097
+     },
+     "k_nm_per_deg_e_1_3": {
+      "source": "[derived: the same at 1.3 x the rope modulus]",
+      "unit": "N m/deg",
+      "value": 490.531
+     },
+     "moment_at_neutral_nm": {
+      "source": "[derived: the holding moment at the layout's neutral; the preloads' levers do not balance]",
+      "unit": "N m",
+      "value": -0.016
+     },
+     "rest_angle_deg": {
+      "source": "[derived: where the unheld level settles, moment_at_neutral / k]",
+      "unit": "deg",
+      "value": 4e-05
+     }
+    }
+   },
+   {
+    "forward_back": {
+     "k_nm_per_deg": {
+      "source": "[derived: central difference of the holding moment at neutral, step 1e-3 deg]",
+      "unit": "N m/deg",
+      "value": 1281.342
+     },
+     "k_nm_per_deg_e_0_7": {
+      "source": "[derived: the same at 0.7 x the rope modulus]",
+      "unit": "N m/deg",
+      "value": 896.91
+     },
+     "k_nm_per_deg_e_1_3": {
+      "source": "[derived: the same at 1.3 x the rope modulus]",
+      "unit": "N m/deg",
+      "value": 1665.774
+     },
+     "moment_at_neutral_nm": {
+      "source": "[derived: the holding moment at the layout's neutral; the preloads' levers do not balance]",
+      "unit": "N m",
+      "value": 6.995
+     },
+     "rest_angle_deg": {
+      "source": "[derived: where the unheld level settles, moment_at_neutral / k]",
+      "unit": "deg",
+      "value": -0.00546
+     }
+    },
+    "scale": 1.0,
+    "side": {
+     "k_nm_per_deg": {
+      "source": "[derived: central difference of the holding moment at neutral, step 1e-3 deg]",
+      "unit": "N m/deg",
+      "value": 377.289
+     },
+     "k_nm_per_deg_e_0_7": {
+      "source": "[derived: the same at 0.7 x the rope modulus]",
+      "unit": "N m/deg",
+      "value": 264.072
+     },
+     "k_nm_per_deg_e_1_3": {
+      "source": "[derived: the same at 1.3 x the rope modulus]",
+      "unit": "N m/deg",
+      "value": 490.505
+     },
+     "moment_at_neutral_nm": {
+      "source": "[derived: the holding moment at the layout's neutral; the preloads' levers do not balance]",
+      "unit": "N m",
+      "value": -0.022
+     },
+     "rest_angle_deg": {
+      "source": "[derived: where the unheld level settles, moment_at_neutral / k]",
+      "unit": "deg",
+      "value": 6e-05
+     }
+    }
+   },
+   {
+    "forward_back": {
+     "k_nm_per_deg": {
+      "source": "[derived: central difference of the holding moment at neutral, step 1e-3 deg]",
+      "unit": "N m/deg",
+      "value": 1281.318
+     },
+     "k_nm_per_deg_e_0_7": {
+      "source": "[derived: the same at 0.7 x the rope modulus]",
+      "unit": "N m/deg",
+      "value": 896.886
+     },
+     "k_nm_per_deg_e_1_3": {
+      "source": "[derived: the same at 1.3 x the rope modulus]",
+      "unit": "N m/deg",
+      "value": 1665.75
+     },
+     "moment_at_neutral_nm": {
+      "source": "[derived: the holding moment at the layout's neutral; the preloads' levers do not balance]",
+      "unit": "N m",
+      "value": 8.744
+     },
+     "rest_angle_deg": {
+      "source": "[derived: where the unheld level settles, moment_at_neutral / k]",
+      "unit": "deg",
+      "value": -0.00682
+     }
+    },
+    "scale": 1.25,
+    "side": {
+     "k_nm_per_deg": {
+      "source": "[derived: central difference of the holding moment at neutral, step 1e-3 deg]",
+      "unit": "N m/deg",
+      "value": 377.263
+     },
+     "k_nm_per_deg_e_0_7": {
+      "source": "[derived: the same at 0.7 x the rope modulus]",
+      "unit": "N m/deg",
+      "value": 264.046
+     },
+     "k_nm_per_deg_e_1_3": {
+      "source": "[derived: the same at 1.3 x the rope modulus]",
+      "unit": "N m/deg",
+      "value": 490.48
+     },
+     "moment_at_neutral_nm": {
+      "source": "[derived: the holding moment at the layout's neutral; the preloads' levers do not balance]",
+      "unit": "N m",
+      "value": -0.027
+     },
+     "rest_angle_deg": {
+      "source": "[derived: where the unheld level settles, moment_at_neutral / k]",
+      "unit": "deg",
+      "value": 7e-05
+     }
+    }
+   }
+  ]
+ },
+ "tendons": {
+  "k_n_per_mm": {
+   "back_L": {
+    "source": "[derived: ea_n / seat_to_seat_mm]",
+    "unit": "N/mm",
+    "value": 12741.58
+   },
+   "back_R": {
+    "source": "[derived: ea_n / seat_to_seat_mm]",
+    "unit": "N/mm",
+    "value": 12736.81
+   },
+   "front_L": {
+    "source": "[derived: ea_n / seat_to_seat_mm]",
+    "unit": "N/mm",
+    "value": 8348.32
+   },
+   "front_R": {
+    "source": "[derived: ea_n / seat_to_seat_mm]",
+    "unit": "N/mm",
+    "value": 8404.63
+   },
+   "side_L": {
+    "source": "[derived: ea_n / seat_to_seat_mm]",
+    "unit": "N/mm",
+    "value": 9418.79
+   },
+   "side_R": {
+    "source": "[derived: ea_n / seat_to_seat_mm]",
+    "unit": "N/mm",
+    "value": 9416.89
+   }
+  },
+  "model": "frictionless tubes: the rope stretches seat to seat, k = EA / L; linear elastic rope, rigid seats, swages, bushes and bone",
+  "preload_1_0": {
+   "back_L": {
+    "source": "[derived: experiments/dg-007-spine-column-r3/package/data/detail.json#/headline/new_rule_j6/preload/back / 2, a pair total (adr-0056 D4)]",
+    "unit": "N",
+    "value": 470.4705
+   },
+   "back_R": {
+    "source": "[derived: experiments/dg-007-spine-column-r3/package/data/detail.json#/headline/new_rule_j6/preload/back / 2, a pair total (adr-0056 D4)]",
+    "unit": "N",
+    "value": 470.4705
+   },
+   "front_L": {
+    "source": "[derived: experiments/dg-007-spine-column-r3/package/data/detail.json#/headline/new_rule_j6/preload/front / 2, a pair total (adr-0056 D4)]",
+    "unit": "N",
+    "value": 700.0
+   },
+   "front_R": {
+    "source": "[derived: experiments/dg-007-spine-column-r3/package/data/detail.json#/headline/new_rule_j6/preload/front / 2, a pair total (adr-0056 D4)]",
+    "unit": "N",
+    "value": 700.0
+   },
+   "side_L": {
+    "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/headline/new_rule_j6/preload/side",
+    "unit": "N",
+    "value": 300.0
+   },
+   "side_R": {
+    "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/headline/new_rule_j6/preload/side",
+    "unit": "N",
+    "value": 300.0
+   }
+  },
+  "rope": {
+   "d_mm": {
+    "source": "data/spine_bench/l45_layout.json#/tendons/rope_d",
+    "unit": "mm",
+    "value": 4.0
+   },
+   "e_gpa": {
+    "source": "experiments/dg-007-spine-column-r3/package/r2/package/data/targets.json#/cable/steel_7x19/e_rope_gpa (round 2: s3i.co.uk 7x19 table and wire-rope technical page (sources topic 3), a reseller page at fetch-summary, not EN 12385 or a maker sheet: tagged unsourced per the brief)",
+    "unit": "GPa",
+    "value": 47.5
+   },
+   "e_tag": "unsourced",
+   "ea_n": {
+    "source": "[derived: e_gpa x pi d^2 / 4, nominal area]",
+    "unit": "N",
+    "value": 596902.6
+   },
+   "modulus_factors": [
+    0.7,
+    1.0,
+    1.3
+   ]
+  },
+  "seat_to_seat_mm": {
+   "back_L": {
+    "source": "[derived: |top - a| + |a - b| + |b - bottom| from the layout's mouths]",
+    "unit": "mm",
+    "value": 46.8468
+   },
+   "back_R": {
+    "source": "[derived: |top - a| + |a - b| + |b - bottom| from the layout's mouths]",
+    "unit": "mm",
+    "value": 46.8644
+   },
+   "front_L": {
+    "source": "[derived: |top - a| + |a - b| + |b - bottom| from the layout's mouths]",
+    "unit": "mm",
+    "value": 71.4997
+   },
+   "front_R": {
+    "source": "[derived: |top - a| + |a - b| + |b - bottom| from the layout's mouths]",
+    "unit": "mm",
+    "value": 71.0207
+   },
+   "side_L": {
+    "source": "[derived: |top - a| + |a - b| + |b - bottom| from the layout's mouths]",
+    "unit": "mm",
+    "value": 63.3736
+   },
+   "side_R": {
+    "source": "[derived: |top - a| + |a - b| + |b - bottom| from the layout's mouths]",
+    "unit": "mm",
+    "value": 63.3864
+   }
+  }
+ }
+}
