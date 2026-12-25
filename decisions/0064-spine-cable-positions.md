@@ -6,7 +6,7 @@ links: [adr-0056]
 ---
 ## Context
 
-adr-0056 (accepted; on branch `claude/spine-pivot-cad`, not yet on `main`) fixes the L4/5 bench article. Its D2 draws the six tendons where spine round 3 (dg-007, memo 124) put them: back pair 9 mm either side of the mid-line on a 48.80 mm lever, front pair on 27.82 mm, one each side on 31.30 mm. D2 also records that the L4 bosses stand 11.7 to 17.7 mm outside the bone against a 10 mm allowance, and builds them as drawn.
+adr-0056 (accepted) fixes the L4/5 bench article. Its D2 draws the six tendons where spine round 3 (dg-007, memo 124) put them: back pair 9 mm either side of the mid-line on a 48.80 mm lever, front pair on 27.82 mm, one each side on 31.30 mm. D2 also records that the L4 bosses stand 11.7 to 17.7 mm outside the bone against a 10 mm allowance, and builds them as drawn.
 
 dg-013-spine-construction (memo 144, `experiments/dg-013-spine-construction/report.md`) measured that reach over the whole column (18.5 mm at worst, at L2) and found that slimming the boss alone leaves 17.0 mm. The tendons have to move toward the pivot. It also found that the back pair at 9 mm is what makes the spinous stop pads overlap the back bosses at eight of nine levels.
 
@@ -46,11 +46,11 @@ Each figure is good to about 1 mm: the search used a 1.0 mm cap on the change in
 
 - adr-0056 D4's back preload follows the levers. The standing balance on the new levers gives 846.7 N for the back pair (423.4 N a tendon; adr-0056 has 940.9 and 470.5) with the front pair and each side unchanged at 1400 N and 300 N [derived: dg-013 `colsolve.solve`]. The squeeze becomes 2847 N (adr-0056: 2941 N), 3.2 % lower. Phase A runs on the centre tie and is not affected by tendon positions; it can stay at 2941 N, which is inside D6 B1's +/-5 % of either figure. Phase B's B1 set point is 2847 N +/-5 %, with 423.4 N on each back tendon. That is the project coordinator's pick of 2026-12-23, not yet Joe's own word; it is his to confirm when he sets this record.
 - adr-0056's D5 (b) predictions (its Amendments table: stiffness, first slack, holding moment at neutral) were computed on the old levers and are stale for phase B. The spine pivot CAD brief computes them again from this record's L4/5 row before any phase B test counts. Stiffness scales with lever squared: forward-back about 0.67 and side about 0.88 of the old figure at L4/5 [derived: dg-013 `frontier.json`, kept].
-- The `Freyja L45 Bench` layout and the build pack on `claude/spine-pivot-cad` draw the old positions. No phase B cable part, bush seat or tendon tube is cut from them.
+- The `Freyja L45 Bench` layout and the build pack (`data/spine_bench/`) draw the old positions. No phase B cable part, bush seat or tendon tube is cut from them.
 - Column cable factor at worst 4.37 against the bar of 4.0 (round 3: 4.63). Bosses beyond the 10 mm line take 0.001 l. Nearest boss to the back skin 12.9 mm (bar 5 mm).
 - Rated torque at the forward-back shaft rises from 253 to 294 N m with the pulleys kept large, and the front cable pulls about 18 % harder (memo 147). Cables are a service part and the bench counts bends (Joe, memo 147).
 - Not solved by this record, on any layout: three cable mouths lack room for the flare, the flare's bell (up to 4.7 mm) is in no reach figure, four M3 clamp screws do not fit on the plate faces from T9 to L2, and the head nod check of round 3 fails.
-- adr-0056 gets an Amendments line pointing here. That line is added on the branch that holds adr-0056, since the file is not on `main`.
+- adr-0056 carries an Amendments line pointing here (2026-12-25). It takes effect when Joe accepts this record.
 - Harmonia's spine allowance in `bodyplan/` is not changed by this record: the 0.001 l is below what its bookkeeping resolves.
 
 ## Rejected options, and why each one died

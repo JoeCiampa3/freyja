@@ -60,11 +60,11 @@ What was done with them, on this branch:
 - `docs/levers.md`: four open levers and two pulled rows from this run.
 
 Three corrections to what this memo said above:
-- **adr-0056 is not on `main`.** It is accepted, but lives only on `claude/spine-pivot-cad` (15 commits ahead of `main`, no pull request). So its Amendments line pointing to adr-0064 cannot be added here; it goes on that branch. Until that branch merges, adr-0064's link to adr-0056 points at a file `main` does not hold.
+- **adr-0056 reached `main` only on 2026-12-25** (pull request 184). When Joe answered it was accepted but lived on `claude/spine-pivot-cad`, which this memo had not said. It now carries an Amendments line pointing to adr-0064, which takes effect when Joe accepts adr-0064.
 - **The back preload moves with the levers**, which this memo did not say. Standing balance on the new levers: 846.7 N for the back pair (940.9 in adr-0056 D4), front and side unchanged, squeeze 2847 N against 2941 N (-3.2 %). Phase A is still unchanged. Phase B's set point is a question for Joe (below).
 - **Finding 6 no longer describes the drive.** Its +43 to 58 % on the front cable assumed the pelvis sectors shrink with the L5/S1 levers. With the pulleys kept large, memo 147 has the front cable's pull at +18 % (+32 % only at worst friction).
 
-Also stale now: adr-0056's predictions table (stiffness, first slack, holding moment) and the `Freyja L45 Bench` layout and build pack on `claude/spine-pivot-cad`, all on the old positions. The spine pivot CAD brief recomputes and redraws them before any phase B part is cut.
+Also stale now: adr-0056's predictions table (stiffness, first slack, holding moment) and the `Freyja L45 Bench` layout and build pack (`data/spine_bench/`), all on the old positions. The spine pivot CAD brief recomputes and redraws them before any phase B part is cut.
 
 Phase B's squeeze set point: adr-0064 carries 2847 N (the new levers' standing balance) in place of adr-0056's 2941 N. The project coordinator picked it on 2026-12-23; Joe confirms it when he sets the record. The record was first written as 0059 and renumbered, because 0059 to 0063 are reserved for Brisingamen.
 

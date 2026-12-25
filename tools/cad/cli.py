@@ -9,8 +9,12 @@
     status                                 one line per binding: revision, document version, drift, timeline, work status (from the sidecar and thread/graph.json)
     workbench [--check]                    regenerate cad/workbench/params.json and PARAMS.md from workbench.yaml (every point checked against the model);
                                            --check writes nothing and exits 1 when they are stale. Needs no Fusion: the Freyja Workbench add-in applies the file
+    bench [--dry-run]                      build the L4/5 bench layout (data/spine_bench/l45_layout.json) into a new, unsaved Fusion document for Joe to save
+                                           as "Freyja L45 Bench" (spine pivot CAD brief 1, T2); writes the bench-frame bone meshes first. --dry-run builds
+                                           the plan and the meshes and talks to no Fusion
 
-Fusion must be running with its MCP server (port FUSION_MCP_PORT, default 27182) and the bound document active. Nothing here saves a document.
+Fusion must be running with its MCP server (port FUSION_MCP_PORT, default 27182) and the bound document active (`bench` opens its own new one). Nothing
+here saves a document.
 """
 from __future__ import annotations
 
@@ -21,6 +25,7 @@ from pathlib import Path
 
 from . import binding as cb
 from . import ops, transport
+from . import spine_bench as sb
 from . import workbench as wb
 
 REPO = Path(__file__).resolve().parents[2]
@@ -43,6 +48,7 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--by", default=None)
     sub.add_parser("status", parents=[common])
     sub.add_parser("workbench", parents=[common]).add_argument("--check", action="store_true", help="write nothing; exit 1 when the generated files are stale")
+    sub.add_parser("bench", parents=[common]).add_argument("--dry-run", action="store_true", help="the plan and the meshes only; no Fusion")
     return p
 
 
@@ -148,8 +154,36 @@ def cmd_workbench(args, ctx, say) -> int:
     return 0
 
 
+def bench_build(root, scratch=False, session=None) -> dict:
+    """Write the meshes, open a new document in Fusion and build the plan into it, unsaved. Returns the builder's summary."""
+    plan = sb.plan(root)
+    meshes = sb.write_meshes(root)
+    plan["mesh_paths"] = [(Path(root) / p).resolve().as_posix() for p, _ in meshes]
+    s = session or transport.Session().open()
+    opened = transport.call("new_document", {}, session=s, module="spine_bench_builder")
+    out = transport.call("build", {"plan": plan, "scratch": scratch}, session=s, module="spine_bench_builder")
+    out["opened"] = opened["name"]
+    return out
+
+
+def cmd_bench(args, ctx, say) -> int:
+    if args.dry_run:
+        plan = sb.plan(ctx.root)
+        meshes = sb.write_meshes(ctx.root)
+        say(f"bench: {len(plan['parameters'])} parameters, {len(plan['sketches'])} sketches, "
+            f"{sum(len(s['points']) for s in plan['sketches'])} points; meshes " + ", ".join(p for p, _ in meshes) + f" (lumbar sha256:{meshes[0][1]})")
+        return 0
+    out = bench_build(ctx.root)
+    say(f"bench: built {out['parameters']} parameters, {out['sketches']} sketches, {out['points']} points, {out['dimensions']} dimensions, "
+        f"{len(out['meshes'])} meshes into {out['document']!r} (unsaved); worst point {out['worst_point_error_mm']:.2g} mm; unhealthy features {out['unhealthy']}")
+    for pr in out["problems"]:
+        say(f"  - {pr}")
+    say("bench: save it yourself as 'Freyja L45 Bench' (cad/spine_bench/README.md); nothing here saves it")
+    return 1 if out["problems"] or out["unhealthy"] else 0
+
+
 COMMANDS = {"validate": cmd_validate, "push": cmd_push, "pull": cmd_pull, "drift": cmd_drift, "stamp": cmd_stamp, "status": cmd_status,
-            "workbench": cmd_workbench}
+            "workbench": cmd_workbench, "bench": cmd_bench}
 
 if __name__ == "__main__":
     sys.exit(main())
