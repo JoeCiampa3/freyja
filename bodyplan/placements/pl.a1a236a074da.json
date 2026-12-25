@@ -1,0 +1,818 @@
+{
+ "binding": [
+  {
+   "a": "hip2-motor + hip2-mount",
+   "asks_slack": true,
+   "b": "leg-turn-in-bone",
+   "margin_mm": -14.67,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip2-motor + hip2-mount",
+   "asks_slack": true,
+   "b": "hip-ball",
+   "margin_mm": -14.67,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip2-motor + hip2-mount",
+   "asks_slack": false,
+   "b": "bone line",
+   "margin_mm": -14.65,
+   "rule": "held"
+  },
+  {
+   "a": "leg-turn-in-bone",
+   "asks_slack": true,
+   "b": "knee-drive + knee-drive-screw",
+   "margin_mm": -14.65,
+   "rule": "part to part"
+  },
+  {
+   "a": "knee-drive + knee-drive-screw",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -14.65,
+   "rule": "end planes"
+  },
+  {
+   "a": "knee-drive + knee-drive-screw",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -14.65,
+   "rule": "planes and zones"
+  }
+ ],
+ "converged": true,
+ "estimates": [],
+ "fixed": [
+  {
+   "centre_mm": [
+    43.6,
+    0.0,
+    -358.4
+   ],
+   "part": "knee-fall-zone",
+   "rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape": {
+    "half": [
+     7.8,
+     40.0,
+     40.0
+    ],
+    "type": "box"
+   }
+  },
+  {
+   "centre_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "part": "hip-ball",
+   "rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape": {
+    "length": 0.0,
+    "radius": 65.0,
+    "type": "capsule"
+   }
+  },
+  {
+   "centre_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "part": "hip joint ball",
+   "rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape": {
+    "length": 0.0,
+    "radius": 45.0,
+    "type": "capsule"
+   }
+  }
+ ],
+ "generated_by": "fy bodyplan place (tools/placement/runs.py)",
+ "held": [
+  {
+   "gap_mm": 29.65,
+   "holder": "bone line",
+   "part": "hip2-motor + hip2-mount",
+   "reach_mm": 15,
+   "side": null
+  },
+  {
+   "gap_mm": -8.65,
+   "holder": "femur",
+   "part": "hip-boards 1",
+   "reach_mm": 25,
+   "side": null
+  },
+  {
+   "gap_mm": -7.65,
+   "holder": "femur",
+   "part": "hip-boards 2",
+   "reach_mm": 25,
+   "side": null
+  },
+  {
+   "gap_mm": 6.82,
+   "holder": "bone line",
+   "part": "knee-drive + knee-drive-screw",
+   "reach_mm": 15,
+   "side": null
+  },
+  {
+   "gap_mm": 19.46,
+   "holder": "femur",
+   "part": "knee-board",
+   "reach_mm": 25,
+   "side": null
+  }
+ ],
+ "id": "pl.a1a236a074da",
+ "inputs": {
+  "envelope": "b6236086cb62",
+  "ledger": "thigh_R",
+  "regions": {
+   "beside the bone": {
+    "avoid": [
+     {
+      "at": [
+       0.0,
+       0.0,
+       -231.7
+      ],
+      "diameter": 34,
+      "length": 333.4,
+      "name": "femur",
+      "type": "cylinder"
+     }
+    ],
+    "base": "any",
+    "hold": [
+     {
+      "at": [
+       0.0,
+       0.0,
+       -199.2
+      ],
+      "diameter": 34,
+      "length": 398.4,
+      "name": "femur",
+      "type": "cylinder"
+     }
+    ],
+    "reach_mm": 25
+   },
+   "in line with the bone": {
+    "base": "any",
+    "casing_mm": 4,
+    "hold": [
+     {
+      "at": [
+       0.0,
+       0.0,
+       -231.7
+      ],
+      "length": 333.4,
+      "name": "bone line",
+      "radius": 0.001,
+      "type": "capsule"
+     }
+    ],
+    "reach_mm": 15
+   },
+   "round the bone": {
+    "base": "any"
+   }
+  },
+  "shell_mm": 5.0
+ },
+ "margins": [
+  {
+   "a": "hip2-motor + hip2-mount",
+   "asks_slack": true,
+   "b": "leg-turn-in-bone",
+   "margin_mm": -14.67,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip2-motor + hip2-mount",
+   "asks_slack": true,
+   "b": "hip-ball",
+   "margin_mm": -14.67,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip2-motor + hip2-mount",
+   "asks_slack": false,
+   "b": "bone line",
+   "margin_mm": -14.65,
+   "rule": "held"
+  },
+  {
+   "a": "leg-turn-in-bone",
+   "asks_slack": true,
+   "b": "knee-drive + knee-drive-screw",
+   "margin_mm": -14.65,
+   "rule": "part to part"
+  },
+  {
+   "a": "knee-drive + knee-drive-screw",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -14.65,
+   "rule": "end planes"
+  },
+  {
+   "a": "knee-drive + knee-drive-screw",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -14.65,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "hip-boards 1",
+   "asks_slack": true,
+   "b": "femur",
+   "margin_mm": -13.65,
+   "rule": "bone"
+  },
+  {
+   "a": "hip-boards 1",
+   "asks_slack": true,
+   "b": "knee-fall-zone",
+   "margin_mm": -12.79,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip-boards 2",
+   "asks_slack": true,
+   "b": "femur",
+   "margin_mm": -12.65,
+   "rule": "bone"
+  },
+  {
+   "a": "hip-boards 2",
+   "asks_slack": true,
+   "b": "knee-drive + knee-drive-screw",
+   "margin_mm": -12.28,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip-boards 2",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -10.34,
+   "rule": "skin"
+  },
+  {
+   "a": "hip2-motor + hip2-mount",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -10.01,
+   "rule": "skin"
+  },
+  {
+   "a": "hip-boards 1",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -8.73,
+   "rule": "skin"
+  },
+  {
+   "a": "hip-boards 1",
+   "asks_slack": true,
+   "b": "knee-drive + knee-drive-screw",
+   "margin_mm": -6.51,
+   "rule": "part to part"
+  },
+  {
+   "a": "knee-board",
+   "asks_slack": true,
+   "b": "hip-ball",
+   "margin_mm": -3.92,
+   "rule": "part to part"
+  },
+  {
+   "a": "knee-drive + knee-drive-screw",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -1.12,
+   "rule": "skin"
+  },
+  {
+   "a": "knee-board",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": 0.73,
+   "rule": "skin"
+  },
+  {
+   "a": "hip-boards 1",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": 1.75,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "hip-boards 1",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": 1.75,
+   "rule": "end planes"
+  },
+  {
+   "a": "hip-boards 2",
+   "asks_slack": true,
+   "b": "knee-fall-zone",
+   "margin_mm": 1.92,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip2-motor + hip2-mount",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": 1.94,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "hip-boards 2",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": 3.66,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "leg-turn-in-bone",
+   "asks_slack": true,
+   "b": "knee-board",
+   "margin_mm": 3.96,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip2-motor + hip2-mount",
+   "asks_slack": true,
+   "b": "knee-board",
+   "margin_mm": 4.75,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip2-motor + hip2-mount",
+   "asks_slack": true,
+   "b": "hip joint ball",
+   "margin_mm": 5.33,
+   "rule": "part to part"
+  },
+  {
+   "a": "knee-board",
+   "asks_slack": false,
+   "b": "femur",
+   "margin_mm": 5.54,
+   "rule": "held"
+  },
+  {
+   "a": "knee-drive + knee-drive-screw",
+   "asks_slack": false,
+   "b": "bone line",
+   "margin_mm": 8.18,
+   "rule": "held"
+  },
+  {
+   "a": "hip-boards 1",
+   "asks_slack": true,
+   "b": "hip-boards 2",
+   "margin_mm": 9.81,
+   "rule": "part to part"
+  }
+ ],
+ "not_placed": [
+  {
+   "tenant": "hip2-motor",
+   "what": "its ropes to the hip"
+  },
+  {
+   "tenant": "leg-turn-in-bone",
+   "what": "its housing in the bone and its cables"
+  },
+  {
+   "tenant": "hip-boards",
+   "what": "their cables"
+  },
+  {
+   "tenant": "knee-drive-screw",
+   "what": "the crank and its rod"
+  },
+  {
+   "tenant": "knee-board",
+   "what": "its cables"
+  }
+ ],
+ "outcome": "no fit found",
+ "parts": [
+  {
+   "axis": [
+    0.1949,
+    -0.0612,
+    -0.9789
+   ],
+   "centre_mm": [
+    28.23,
+    -9.07,
+    -76.64
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": false,
+   "part": "hip2-motor + hip2-mount",
+   "region": "in line with the bone",
+   "rpy_deg": [
+    174.539,
+    10.46,
+    134.803
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "diameter": 115.5,
+     "length": 51.5,
+     "type": "cylinder"
+    },
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      43.55
+     ],
+     "diameter": 30,
+     "length": 31.6,
+     "type": "cylinder"
+    },
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      63.85
+     ],
+     "diameter": 42,
+     "length": 9,
+     "type": "cylinder"
+    }
+   ],
+   "tenant": "hip2-motor"
+  },
+  {
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "centre_mm": [
+    0.0,
+    0.0,
+    -176.17
+   ],
+   "clearance_mm": 5,
+   "mirrored": false,
+   "part": "leg-turn-in-bone",
+   "region": "round the bone",
+   "rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape_names": {
+    "leg-turn-in-bone": "bearings above"
+   },
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "diameter": 90,
+     "length": 76,
+     "type": "cylinder"
+    },
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      56.0
+     ],
+     "diameter": 55,
+     "length": 34,
+     "type": "cylinder"
+    }
+   ],
+   "tenant": "leg-turn-in-bone"
+  },
+  {
+   "axis": [
+    0.6139,
+    0.7259,
+    -0.31
+   ],
+   "centre_mm": [
+    9.52,
+    28.9,
+    -356.96
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": false,
+   "part": "hip-boards 1",
+   "region": "beside the bone",
+   "rpy_deg": [
+    -133.169,
+    -63.053,
+    -0.32
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "half": [
+      32,
+      25.5,
+      8.75
+     ],
+     "type": "box"
+    }
+   ],
+   "tenant": "hip-boards"
+  },
+  {
+   "axis": [
+    0.9003,
+    -0.0719,
+    -0.4292
+   ],
+   "centre_mm": [
+    26.04,
+    -14.96,
+    -298.39
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": false,
+   "part": "hip-boards 2",
+   "region": "beside the bone",
+   "rpy_deg": [
+    120.026,
+    -30.928,
+    68.887
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "half": [
+      32,
+      25.5,
+      8.75
+     ],
+     "type": "box"
+    }
+   ],
+   "tenant": "hip-boards"
+  },
+  {
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "centre_mm": [
+    -6.79,
+    0.6,
+    -236.27
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": false,
+   "part": "knee-drive + knee-drive-screw",
+   "region": "in line with the bone",
+   "rpy_deg": [
+    -179.999,
+    -0.0,
+    -19.788
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "diameter": 99.0,
+     "length": 63.5,
+     "type": "cylinder"
+    },
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      102.25
+     ],
+     "diameter": 28,
+     "length": 149,
+     "type": "cylinder"
+    }
+   ],
+   "tenant": "knee-drive"
+  },
+  {
+   "axis": [
+    -0.6008,
+    0.7749,
+    -0.1963
+   ],
+   "centre_mm": [
+    -39.28,
+    36.49,
+    -78.18
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": false,
+   "part": "knee-board",
+   "region": "beside the bone",
+   "rpy_deg": [
+    113.389,
+    60.37,
+    -121.612
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "half": [
+      32,
+      25.5,
+      8.75
+     ],
+     "type": "box"
+    }
+   ],
+   "tenant": "knee-board"
+  }
+ ],
+ "proofs": [],
+ "room_alone": [
+  {
+   "best_mm": 5.4,
+   "part": "hip2-motor + hip2-mount"
+  },
+  {
+   "best_mm": 10.64,
+   "part": "leg-turn-in-bone"
+  },
+  {
+   "best_mm": 10.89,
+   "part": "hip-boards 1"
+  },
+  {
+   "best_mm": 10.89,
+   "part": "hip-boards 2"
+  },
+  {
+   "best_mm": 8.59,
+   "part": "knee-drive + knee-drive-screw"
+  },
+  {
+   "best_mm": 10.89,
+   "part": "knee-board"
+  }
+ ],
+ "sampled_slack_mm": -14.65,
+ "schema": "placement-run/1",
+ "seeds": [
+  -14.67,
+  -14.68
+ ],
+ "segment": "seg.thigh",
+ "settings": {
+  "coarse_mm": 12.0,
+  "elite": 8,
+  "fine_mm": 4.0,
+  "lps": 60,
+  "more": 60,
+  "push": 60,
+  "refine": 6,
+  "rethrow": 12,
+  "starts": 32,
+  "throws": 24,
+  "tries": 48
+ },
+ "slack_mm": -14.67,
+ "solver": "3",
+ "spread": {
+  "segment": {
+   "left_l": 2.528,
+   "need_l": 0.09,
+   "ok": true
+  }
+ },
+ "starts_used": 32,
+ "tenants": [
+  {
+   "count": 1,
+   "id": "shell-skin",
+   "role": "wall"
+  },
+  {
+   "count": 1,
+   "id": "harness",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "knee-fall-zone",
+   "role": "reserve"
+  },
+  {
+   "count": 1,
+   "id": "sensors",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "bone",
+   "role": "wall"
+  },
+  {
+   "count": 1,
+   "id": "hip-ball",
+   "role": "fixed"
+  },
+  {
+   "count": 1,
+   "id": "knee-bearings",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "hip2-motor",
+   "role": "near"
+  },
+  {
+   "count": 1,
+   "id": "hip2-mount",
+   "role": "attached"
+  },
+  {
+   "count": 1,
+   "id": "leg-turn-in-bone",
+   "role": "posed"
+  },
+  {
+   "count": 2,
+   "id": "hip-boards",
+   "role": "float"
+  },
+  {
+   "count": 1,
+   "id": "knee-drive",
+   "role": "near"
+  },
+  {
+   "count": 1,
+   "id": "knee-drive-screw",
+   "role": "attached"
+  },
+  {
+   "count": 1,
+   "id": "knee-board",
+   "role": "float"
+  }
+ ],
+ "variant": null
+}

@@ -144,9 +144,9 @@ def test_g1_the_seed_validates():
 
 def test_g2_the_body_plans_and_their_bands(bare_seed, fresh):
     """Memo 110: 12 trunk plans x 3 shoulder x 2 hip x 2 knee x 2 ankle splits (elbow and neck have one each) = 288, retired by Joe (memo 148). The
-    mounted parts: 6 spine x 3 battery x 2 neck x 2 ankle x 2 elbow = 144. The 24 that joined the bare chest to the mounted legs went with that chest."""
+    mounted parts: 6 spine x 3 battery x 2 neck x 2 ankle x 2 elbow = 144, twice since memo 158b gave the hip a second mounted split. The 24 that joined the bare chest to the mounted legs went with that chest."""
     assert bare_seed["counts"] == {"plans": 288, "clear": 0, "tight": 88, "over": 200, "blocked": 0}   # memo 115 (was 24 / 104 / 160 after memo 109c)
-    assert fresh["counts"] == {"plans": 144, "clear": 0, "tight": 0, "over": 144, "blocked": 0}
+    assert fresh["counts"] == {"plans": 288, "clear": 0, "tight": 0, "over": 288, "blocked": 0}
     assert fresh["scope"] == bare_seed["scope"] == SCOPE
 
 
