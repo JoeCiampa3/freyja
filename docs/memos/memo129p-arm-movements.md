@@ -120,3 +120,23 @@ Largest over the five movements, standing, 1 kg in the hand:
 ## 8. Tests
 
 `tests/test_proto_arms.py`: 38 passed. `fy test` on the tool: 1244 passed, 2 failed (the font cases), 3 skipped in 63 files, 3988 tests in 214 files reused, 289.5 s. On its correction: 756 passed, the same 2 failed, 2 skipped in 38 files, 4477 reused, 180.3 s. On the results: 792 passed, the same 2 failed, 2 skipped in 41 files, 4444 reused, 161.2 s. The controller, the model and the gates did not change, so no gate was run again.
+
+## 9. Joe's answers, 2026-12-26
+
+1. **Arm speed: 222 degrees per second empty, 180 with 1 kg.** Logged in `docs/levers.md` as given up, with Joe's condition: reopen it if the lower speed does not meaningfully change the class of motor for the shoulder.
+2. **Elbow design torque: 8.5 N m, up from 6.3.** Yes.
+3. **Learning (Part B, with PyTorch): yes**, with one question first: can these loads be put on the shoulder axes she is really driven on?
+
+**They can, without a new model.** At every instant the shoulder passes on one turning moment and turns at one speed. Which three axes carry them is only a choice of coordinates. I took four runs, computed that moment and that speed from the model's axes, and split them over the axes chosen in adr-0025 D2 (`data/shoulder/axis_search.json`, second basin). The power is the same on both sets of axes to 2e-14 W of up to 33 W, and the arm's direction to 1e-15.
+
+| run (largest value, torque held 20 ms) | speed on pitch / roll / yaw, deg/s | torque on pitch / roll / yaw, N m |
+|---|---|---|
+| lift to the side, 1 kg, 180, standing | 84 / 162 / 42 | 4.1 / 11.0 / 0.2 |
+| the same, walking | 85 / 164 / 48 | 6.0 / 16.5 / 0.3 |
+| wave, 1 kg, 180, walking | 220 / 137 / 215 | 8.9 / 16.4 / 6.9 |
+| overhead, empty, 222, standing | 319 / 164 / 251 | 2.4 / 3.1 / 0.2 |
+
+- **222 at the arm is not 222 at the motor.** Reaching overhead at 222 turns the pitch axis at 319. Near the line where the chosen axes coincide it can reach 2.28 times the arm's speed (adr-0025 D2). These four runs stay at least 36 degrees away from that line.
+- The wave's named speed is that of its fastest joint. The upper arm itself turns at 219 there, not 180.
+- A new model is needed later for one thing only: the weight and the spinning parts of the real motors in their real places.
+- The full set, and the shoulder's drive map at 222, go to a thread of their own.
