@@ -31,6 +31,7 @@ CONVENTIONS.md, so it works from any directory.
     fy proto loads [--dev]               the load table of the official gate results, sim/benchmarks/PROTO_LOADS.md (sim/scripts/protoloads.py)
     fy proto bodies [--only a,b | --without a,b] [--scale S] [--jobs N]   100 bodies with wrong masses, motors, delays, floors and sensors
                                          (sim/scripts/protobodies.py); report only
+    fy proto learn [--fit]               practice walks and the fit of the learned changes to a fast step (sim/scripts/protolearn.py)
     fy proto selfmeasure [the same options | --none]   the same bodies after each has measured its tilt error and leg motors standing
                                          (sim/scripts/protoselfmeasure.py); report only
     fy proto arms [--walking] [--moves a,b] [--speeds a,b] [--kg 0,1] [--replays DIR] [--dev]   arm movements at several speeds: shoulder and
@@ -245,6 +246,9 @@ def run_proto(root: Path, args: list):
     if args[:1] == ["bodies"]:
         import protobodies
         return protobodies.main(args[1:])
+    if args[:1] == ["learn"]:
+        import protolearn
+        return protolearn.main(args[1:])
     if args[:1] == ["selfmeasure"]:
         import protoselfmeasure
         return protoselfmeasure.main(args[1:])
