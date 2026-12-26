@@ -85,6 +85,13 @@
     "counted": 0,
     "held_out_seed": "095fa727",
     "passed": 1
+   },
+   {
+    "attempt": 13,
+    "commit": "42ccbce8c3abd7230b38603be16ad9a16a4879d8",
+    "counted": 0,
+    "held_out_seed": "42ccbce8",
+    "passed": 1
    }
   ],
   "max": 5
@@ -7561,7 +7568,7 @@
   "passed": 1,
   "timestep_s": 0.000125
  },
- "held_out_seed": "095fa727",
+ "held_out_seed": "42ccbce8",
  "inputs": {
   "controllers": {
    "sim/controllers/pd_hold.py": "19f11364205a3486",
@@ -7572,7 +7579,7 @@
   },
   "harness": {
    "sim/scripts/leanpose.py": "e7c02ba733449509",
-   "sim/scripts/proto.py": "78be23528a2407fb",
+   "sim/scripts/proto.py": "0683d2f337b77947",
    "sim/scripts/protogate.py": "655309d341723ce8",
    "sim/scripts/protoresult.py": "a43fe4157520b910",
    "sim/scripts/simrun.py": "c0e4129d8d379c06"
@@ -7795,5 +7802,5 @@
  },
  "passed": 1,
  "schema": "proto-result/1",
- "wall_s_per_simulated_s": 1.07051
+ "wall_s_per_simulated_s": 0.8509697
 }

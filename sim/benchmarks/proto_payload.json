@@ -43,6 +43,13 @@
     "counted": 0,
     "held_out_seed": "095fa727",
     "passed": 1
+   },
+   {
+    "attempt": 7,
+    "commit": "42ccbce8c3abd7230b38603be16ad9a16a4879d8",
+    "counted": 0,
+    "held_out_seed": "42ccbce8",
+    "passed": 1
    }
   ],
   "max": 5
@@ -1424,22 +1431,23 @@
   "passed": 1,
   "timestep_s": 0.000125
  },
- "held_out_seed": "095fa727",
+ "held_out_seed": "42ccbce8",
  "inputs": {
   "controllers": {
-   "sim/controllers/wbc.py": "d5df807d9b4466b7",
+   "sim/controllers/wbc.py": "f8e7c3a2d1d1dd71",
    "sim/controllers/wbc_balance.py": "02a7a481abc82b95",
+   "sim/controllers/wbc_learn.py": "00e34a38eb7b1f01",
    "sim/controllers/wbc_model.py": "5e53520e4e024cc8",
    "sim/controllers/wbc_qp.py": "9ea40a72022e2cde",
-   "sim/controllers/wbc_step.py": "7916965855afa2b7",
-   "sim/controllers/wbc_walk.py": "ccfa766986a38803"
+   "sim/controllers/wbc_step.py": "339d4d52ae818335",
+   "sim/controllers/wbc_walk.py": "fbf1e748db483351"
   },
   "gates": {
    "sim/scenarios/proto/gates.yaml": "ae0687efb0722c94"
   },
   "harness": {
    "sim/scripts/leanpose.py": "e7c02ba733449509",
-   "sim/scripts/proto.py": "78be23528a2407fb",
+   "sim/scripts/proto.py": "0683d2f337b77947",
    "sim/scripts/protogate.py": "655309d341723ce8",
    "sim/scripts/protoresult.py": "a43fe4157520b910",
    "sim/scripts/simrun.py": "c0e4129d8d379c06"
@@ -1453,8 +1461,9 @@
    "sim/models/freyja.xml": "a13a1de34867fef2"
   },
   "scenarios": {
+   "sim/scenarios/proto/learned.yaml": "c608edd6dac947ed",
    "sim/scenarios/proto/options.yaml": "802c94615273931f",
-   "sim/scenarios/proto/payload.yaml": "db62d9992ecf3fdc"
+   "sim/scenarios/proto/payload.yaml": "ad0146ca42dc7251"
   }
  },
  "joint_loads": {
@@ -1662,5 +1671,5 @@
  },
  "passed": 1,
  "schema": "proto-result/1",
- "wall_s_per_simulated_s": 3.616532
+ "wall_s_per_simulated_s": 3.229612
 }
