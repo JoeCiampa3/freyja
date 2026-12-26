@@ -48,7 +48,7 @@ No software or firmware torque cap is credited at any point, before or after sel
 
 - 2026-12-26. The demands D1 multiplies move; the rule does not.
   - **Elbow.** Its stand-in becomes 8.5 N·m (was S3's 6.34), by adr-0008's Amendment of the same date (Joe): ceiling 34.0 N·m, was 25.4. D2's stand-in rule takes the characterization's rows, which hold a still body; the design torque replaces them until the elbow drive map exists.
-  - **Shoulder.** By D2's addresses, after the shoulder drive map was rebuilt at 221.8 deg/s with the simulated arm movements (adr-0025 Amendments, 2026-12-26): pitch 13.09 → 52.4 N·m (was 15.99 → 64.0), roll 16.54 → 66.2 (was 18.30 → 73.2), yaw 7.86 → 31.4 (was 6.02 → 24.1).
+  - **Shoulder.** By D2's addresses, after the shoulder drive map was rebuilt at 221.8 deg/s with the simulated arm movements (adr-0025 Amendments, 2026-12-26): pitch 13.09 → 52.4 N·m (was 15.99 → 64.0), roll 16.66 → 66.6 (was 18.30 → 73.2), yaw 7.86 → 31.4 (was 6.02 → 24.1).
     - Pitch and roll are at the motor's side of the cable. They fell because the slower empty arm lets the placed motors gear down further, not because the joints need less.
     - If the speed cut is reversed, all three are read again.
   - Cause: memo 161 and Joe, 2026-12-26.

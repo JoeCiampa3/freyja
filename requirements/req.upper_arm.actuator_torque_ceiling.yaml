@@ -14,11 +14,11 @@ source:
   - {record: adr-0053, clause: D2, note: "peak, not RMS; the drive map's ports, read by address"}
   - {record: adr-0053, clause: D5, note: "over the ceiling: redesign flag; no software cap credited"}
   - {record: adr-0019, clause: D1, note: "D1(a): the actuator-peak case this stands in for"}
-  - {address: "data/drives/jnt.shoulder.json#/ports", note: "pitch 13.09, roll 16.54, yaw 7.86 N m peak demand (memo 161)"}
+  - {address: "data/drives/jnt.shoulder.json#/ports", note: "pitch 13.09, roll 16.66, yaw 7.86 N m peak demand (memo 161)"}
   - {record: adr-0008, clause: D7, note: "elbow: 8.5 N m, its Amendments 2026-12-26 (Joe); S3's 6.34 before, interim"}
 rationale: >-
   Lets the structure be sized, and the actuators chosen against a known structural budget, before selection. 4 covers the median catalog
-  actuator that just passes adr-0009 (peak/rated median 3.0 times its 1.25 factor, adr-0053 D3). Ceilings today: pitch 52.4, roll 66.2,
+  actuator that just passes adr-0009 (peak/rated median 3.0 times its 1.25 factor, adr-0053 D3). Ceilings today: pitch 52.4, roll 66.6,
   yaw 31.4 and elbow 34.0 N m.
 verified_by: []
 open:
