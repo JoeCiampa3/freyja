@@ -53,7 +53,8 @@ MOVES = {"reach": {"pose": {"shoulder_fe": 70.0, "shoulder_ier": 5.0, "elbow": 3
                   "swing": {"shoulder_ier": 20.0, "elbow": -14.0}}}
 WAVES = 4
 START_S, HOLD_S, REST_S = 2.0, 1.0, 1.5       # she stands, moves, holds the pose, brings the arm back, stands
-WALK_START_S = 8.0                            # walking: the ramp to 0.5 m/s ends at 4 s
+WALK_START_S = 8.0                            # walking: the ramp to 0.5 m/s ends at 4 s; seed n starts n thirds of a stride later,
+WALK_SHIFT_S = 0.5                            # so that the seeds move the arm at different points of the step (a stride takes 1.5 s)
 ACC_WINDOW_S = 0.01                           # the acceleration is the speed's change over this long
 GRID_S = 0.0005
 
@@ -123,7 +124,7 @@ def _peak(x) -> float:
 def measure(trace, wanted: Wanted) -> dict:
     """Per arm joint what it did from the movement's start to REST_S after its end, and what the movement did to her."""
     t, dt = trace["t"], float(trace["t"][1] - trace["t"][0])
-    m = t >= wanted.at_s
+    m = (t >= wanted.at_s) & (t <= wanted.stop_s)       # a walk goes on after it, and its stop swings the arms too
     if m.sum() < 3:
         return {}
     w = max(1, round(ACC_WINDOW_S / dt))
@@ -148,7 +149,7 @@ def hand_speed(trace, wanted: Wanted, model, every_s=0.005) -> float:
     """The peak speed of the hand's centre of mass against her thorax, m/s, from the arm's measured joint angles."""
     import mujoco as mj
     data, step = mj.MjData(model), max(1, round(every_s / float(trace["t"][1] - trace["t"][0])))
-    rows = np.flatnonzero(trace["t"] >= wanted.at_s)[::step]
+    rows = np.flatnonzero((trace["t"] >= wanted.at_s) & (trace["t"] <= wanted.stop_s))[::step]
     if len(rows) < 2:
         return 0.0
     at = [model.jnt_qposadr[mj.mj_name2id(model, mj.mjtObj.mjOBJ_JOINT, n)] for n in wanted.names]
@@ -174,7 +175,7 @@ def run_one(move: str, speed: float, kg: float, seed: int = 0, *, walking=False,
     driver = proto.make_driver(proto.simrun.load_controller(scn["controller"]), su, p, float(scn.get("delay_s", 0.0)))
     if kg:
         proto.load_hands(su.derived.model, [SIDE], kg)          # after the controller got its copy of the model: she is not told
-    wanted = Wanted(move, speed, dict(zip(su.derived.names, su.derived.full_qpos)), at_s=WALK_START_S if walking else START_S,
+    wanted = Wanted(move, speed, dict(zip(su.derived.names, su.derived.full_qpos)), at_s=WALK_START_S + WALK_SHIFT_S * (int(seed) % 3) if walking else START_S,
                     kp=float(p["posture_kp"]), kd=float(p["posture_kd"]), lead=lead)
     command = None
     if walking:

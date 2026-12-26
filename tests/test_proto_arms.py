@@ -72,10 +72,11 @@ def test_the_lead_gives_the_spring_and_damper_the_movements_acceleration():
 
 def test_measure_reads_the_trace():
     w = pa.Wanted("reach", 222.0, HANGING)
-    t = np.arange(0.0, w.stop_s, 0.00025)
+    t = np.arange(0.0, w.stop_s + 1.0, 0.00025)
     q = np.array([np.interp(t, w.t, w.q[:, j]) for j in range(4)]).T
     qd = np.array([np.interp(t, w.t, w.qd[:, j]) for j in range(4)]).T
     trace = {"t": t, "joints": list(w.names), "q": q, "qd": qd, "tau": np.full_like(q, -3.0), "com_xy": np.c_[0.001 * t, 0.0 * t], "trunk_pitch": 0.0 * t}
+    trace["tau"][t > w.stop_s] = 99.0                       # the walk's own stop, after the movement, is not the movement's
     got = pa.measure(trace, w)
     fe = got["joints"]["shoulder_fe"]
     assert fe["torque_peak_nm"] == fe["torque_held_20ms_nm"] == fe["torque_holding_nm"] == pytest.approx(3.0)
@@ -83,7 +84,7 @@ def test_measure_reads_the_trace():
     assert fe["acceleration_peak_deg_s2"] == pytest.approx(math.degrees(np.abs(w.qdd[:, 0]).max()), rel=0.01)      # over 10 ms
     assert fe["power_braking_peak_w"] == pytest.approx(3.0 * qd[:, 0].max()) and fe["power_peak_w"] == pytest.approx(3.0 * -qd[:, 0].min())
     assert fe["off_the_movement_deg"] < 1e-6
-    assert got["com_travel_mm"] == pytest.approx([t[-1] - w.at_s, 0.0], abs=0.01)
+    assert got["com_travel_mm"] == pytest.approx([w.stop_s - w.at_s, 0.0], abs=0.01)
 
 
 def test_worst_takes_the_largest_over_the_seeds_and_counts_the_clean_runs():
