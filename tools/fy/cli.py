@@ -29,6 +29,10 @@ CONVENTIONS.md, so it works from any directory.
                                          status, record <milestone> <case-id> [--seed K] [--view side|front] [--out DIR], numerics
     fy proto lumbar [--jobs N] [--record free|rigid]   experiment E4: the lumbosacral joint rigid against free at 1.4 m/s
     fy proto loads [--dev]               the load table of the official gate results, sim/benchmarks/PROTO_LOADS.md (sim/scripts/protoloads.py)
+    fy proto bodies [--only a,b | --without a,b] [--scale S] [--jobs N]   100 bodies with wrong masses, motors, delays, floors and sensors
+                                         (sim/scripts/protobodies.py); report only
+    fy proto selfmeasure [the same options | --none]   the same bodies after each has measured its tilt error and leg motors standing
+                                         (sim/scripts/protoselfmeasure.py); report only
     fy runs list|show|compare|digest|envelope   read run records; digest and envelope write sim/runs/*.md
     fy roadmap validate|build|show|frontier|refs|open|fixture|notify|serve|install-hooks   the roadmap graph (tools/roadmap); serve starts the
                                          app below at its roadmap page
@@ -236,6 +240,12 @@ def run_proto(root: Path, args: list):
     if args[:1] == ["loads"]:
         import protoloads
         return protoloads.main(args[1:])
+    if args[:1] == ["bodies"]:
+        import protobodies
+        return protobodies.main(args[1:])
+    if args[:1] == ["selfmeasure"]:
+        import protoselfmeasure
+        return protoselfmeasure.main(args[1:])
     import protogate
     return protogate.main(args)
 
