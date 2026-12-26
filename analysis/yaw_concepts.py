@@ -9,7 +9,7 @@ Requirement (brief, Group B; adr-0009 D4's task factors as a screen, labelled a 
   rms        = the pooled RMS of axis 3's torque over the row's trials, from the kept samples (/samples/torque, /samples/s; each trial weighted by its duration,
                /D3/kinematics T_s, as demand.json's own /D3/rms_Nm), and the largest single-trial RMS beside it, as information (adr-0046 D2).
 Rows: every row the inputs file names (rows/<name>: a speed and a payload), each read from demand.json at its own speed, never interpolated. Which rows
-judge a pass is the inputs file's `basis` (arm speed source brief, Amendment 1: 180 deg/s with 1 kg and 331.8 deg/s unloaded); each of its
+judge a pass is the inputs file's `basis` (180 deg/s with 1 kg and, since adr-0025 Amendments 2026-12-26, 221.8 deg/s unloaded); each of its
 `information_bases` (memo 82's 180 / 540) is a second verdict reported beside it, deciding nothing.
 
 Sensitivities (arm speed source brief, T6), each its own block, neither changing a basis verdict:
@@ -82,7 +82,7 @@ SEGMENTS = ("upper_arm_right", "forearm_right", "hand_right")
 PROVISIONAL = "provisional (adr-0046 D3)"             # a frameless kit's thermal row: the design's mounting is not the vendor's
 SOURCE_NEEDED_48V = "source_needed: CubeMars has not stated 48 V operation"
 
-ROW_NAMES = ("basis_loaded", "basis_unloaded", "info_unloaded_540", "info_loaded_360", "info_unloaded_221p8")   # the inputs file's rows, in the order they are built (the JSON sorts its keys)
+ROW_NAMES = ("basis_loaded", "basis_unloaded", "info_unloaded_540", "info_loaded_360", "info_unloaded_331p8")   # the inputs file's rows, in the order they are built (the JSON sorts its keys)
 INFO_BASES = ("memo82_180_540",)
 INPUT_KEYS = ([f"rows/{n}" for n in ROW_NAMES] + ["basis"] + [f"information_bases/{n}" for n in INFO_BASES]
               + ["factors/peak", "factors/thermal", "fractions", "ratios", "eta_default/strain_wave", "eta_default/planetary", "boxes/diameter_from",
@@ -818,7 +818,7 @@ def build(root: Path = ROOT) -> dict:
                   "fit": "each part's diameter at most the box's D; motor length + reducer length + the inputs file's allowance at most the box's length (the shoulder "
                          "rerun brief, T1); the fraction rule is retired and its results are the `fraction_rule` block",
                   "basis": "a concept passes when every row passes at every row of the inputs file's basis (arm speed source brief, Amendment 1: 180 deg/s with "
-                           "1 kg and 331.8 deg/s unloaded); every other row, and each information basis (memo 82's 180 / 540), is information only",
+                           "1 kg; 221.8 deg/s unloaded since adr-0025 Amendments, 2026-12-26); every other row, and each information basis (memo 82's 180 / 540), is information only",
                   "elbow_left": "data/shoulder/yaw_elbow_room.json's row at the first start station at or below the concept's (or its box's) lower end; its largest-volume cylinder"},
     }
 

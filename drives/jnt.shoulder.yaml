@@ -10,7 +10,8 @@ hinges: [shoulder_fe, shoulder_aa, shoulder_ier]
 note: >-
   Demand enters at the gimbal's output (adr-0035 D4): data/shoulder/demand.json's D3 trials are on the gimbal axes already. The model's own hinges are
   singular at 90 deg of abduction (their middle axis turns by 90 deg), which the abduction strokes pass, so hinge-side samples of these trials are not
-  computed; the gimbal element's admission test (G3) reproduces the demand from hinge-axis states at rest and in rate.
+  computed; the gimbal element's admission test (G3) reproduces the demand from hinge-axis states at rest and in rate. The simulated arm movements
+  (runs_loaded, runs_unloaded) enter at the model's hinges and the gimbal element turns them; they stay 3 deg or more from that line.
 cases:
   - id: loaded
     recurrence: recurring
@@ -35,7 +36,23 @@ cases:
       speed: data/shoulder/inputs/packaging.yaml#/speed_rows/unloaded/value/0
       payload: data/shoulder/inputs/packaging.yaml#/speed_rows/unloaded/value/1
       u1: data/shoulder/axis_search.json#/basins/1/u1
-    selection_note: the unloaded basis row, 331.8 deg/s with no payload [sourced floor, adr-0025 Amendments 2026-12-02 (second entry)]
+    selection_note: the unloaded basis row, 221.8 deg/s with no payload [Joe, adr-0025 Amendments 2026-12-26 (1); 331.8 before]
+  - id: runs_loaded
+    recurrence: recurring
+    recurrence_source: ["[design, Joe 2026-12-26] as the design strokes: everyday arm motion, standing and walking"]
+    entry: hinges
+    trials:
+      adapter: trials/1
+      source: data/shoulder/arm_runs/loaded.json
+    selection_note: the controller's five arm movements at 180 deg/s with 1 kg, standing and walking at 0.5 m/s (analysis/shoulder_arm_runs.py, memo 161)
+  - id: runs_unloaded
+    recurrence: recurring
+    recurrence_source: ["[design, Joe 2026-12-26] as the design strokes: everyday arm motion, standing and walking"]
+    entry: hinges
+    trials:
+      adapter: trials/1
+      source: data/shoulder/arm_runs/unloaded.json
+    selection_note: the same movements at 222 deg/s with an empty hand
 coupling:
   id: gimbal
   type: gimbal

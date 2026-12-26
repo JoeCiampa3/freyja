@@ -270,7 +270,7 @@ def test_ga3_the_allowance_is_the_inputs_files_and_the_fraction_rule_stays_as_an
     assert len(fr["concepts"]) == 204 and not fr["passing"]                     # 195 before memo 96c: the baseline boxes are about 3 mm longer on the k 1.054395 arm; 237 there, 228 at k 1.052736 (memo 106); 204 at k 1.051120 (memo 113b)
     k = next(c for c in fr["concepts"] if c["box_D_mm"] == 32.0 and c["motor"] == "parker-k032100-7y" and c["reducer"] == "maxon-gp-32-hp" and c["ratio"] == 79
              and c["fraction"] == 0.5)
-    assert (k["worst_u"], k["worst_row"], k["at"], k["length_mm"]) == (1.2517, "reducer_speed", "basis_unloaded", 102.6)
+    assert (k["worst_u"], k["worst_row"], k["at"], k["length_mm"]) == (1.1285, "motor_peak", "basis_loaded", 102.6)   # 1.2517 on reducer_speed at basis_unloaded while that row was 331.8 (before memo 161)
     root = _copy(tmp_path)
     a = yc.build(root)
     _edit_inputs(root, lambda doc: doc["fit"]["allowance"].__setitem__("value", 12))
@@ -450,9 +450,9 @@ def _pk_row(tables, key, e_id):
     return next(r for r in tables[key] if r["id"] == e_id)
 
 
-def test_gb1_the_basis_rows_are_180_with_1_kg_and_331p8_unloaded_with_the_old_rows_as_information():
+def test_gb1_the_basis_rows_are_180_with_1_kg_and_221p8_unloaded_with_the_old_rows_as_information():
     out = committed_packaging()
-    assert out["speed_rows"] == {"loaded": [180.0, "design"], "unloaded": [331.8, "none"]}
+    assert out["speed_rows"] == {"loaded": [180.0, "design"], "unloaded": [221.8, "none"]}
     assert sorted(tuple(p) for p in out["information_rows"]["pairs"]) == [(360.0, 540.0), (360.0, 720.0)]
     doc = yaml.safe_load((ROOT / sp.INPUTS).read_text(encoding="utf-8"))["speed_rows"]
     for k in ("loaded", "unloaded"):
@@ -467,24 +467,26 @@ def legacy_root(tmp_path_factory):
     return root
 
 
-def test_gb1_the_committed_screen_at_180_331p8_reproduces_memo_84s_scratch_table(legacy_root):
-    """The committed file's 180 / 331.8 column, entry by entry, at memo 84's printed precision; a frameless row on memo 84's rule (G-B2 checks
-    that the rule moves nothing else)."""
+def test_gb1_the_committed_screen_at_221p8_asks_no_more_than_memo_84s_331p8_column(legacy_root):
+    """The committed file's 180 / 221.8 rows (adr-0025 Amendments, 2026-12-26), entry by entry: the slower empty arm never raises a utilisation; a
+    frameless row on memo 84's rule (G-B2 checks that the rule moves nothing else)."""
     tables = committed_packaging()["screen"]
     rules = sp.rules_of(ROOT)
     legacy = sp.build_screen(legacy_root)["tables"]
-    for key, ids, _, want in MEMO84:
+    for key, ids, _, before in MEMO84:
         for e_id in ids:
             row = _pk_row(tables, key, e_id)
             got = _pk_row(legacy, key, e_id)["worst_u"] if sp.is_gearless(row, rules) else row["worst_u"]
-            assert round(got, 4) == want, (key, e_id, got, want)
+            assert got <= before + 5e-5, (key, e_id, got, before)
 
 
-def test_gb1_the_180_540_column_is_memo_84s_too(legacy_root):
+@pytest.mark.parametrize("speed, column", [(540.0, 2), (331.8, 3)])
+def test_gb1_memo_84s_scratch_table_reproduces_at_both_of_its_empty_arm_speeds(legacy_root, speed, column):
     ctx = sp.Context(legacy_root)                           # memo 84's rule; the geared rows do not read it (G-B2)
     geo = sp.bowden_fixed(legacy_root, ctx.dem)             # the exact capstan radius and bends: the table keys print them to 2 decimals
-    rows = {"loaded": (180.0, "design"), "unloaded": (540.0, "none")}
-    for key, ids, want, _ in MEMO84:
+    rows = {"loaded": (180.0, "design"), "unloaded": (speed, "none")}
+    for entry in MEMO84:
+        key, ids, want = entry[0], entry[1], entry[column]
         parts = key.split("|")
         a, opt = int(parts[0]), parts[1]
         kw = {} if opt != "bowden" else {"r_cap": geo["r_cap_max_mm"], "mu": float(parts[3].split("=")[1]), "bend": geo["bend_fixed_deg"][a]}

@@ -55,12 +55,13 @@ def test_the_chain_is_the_briefs(fresh):
     assert {p: v["element"] for p, v in fresh["ports"].items()} == {"pitch": "pitch_bowden", "roll": "roll_bowden", "yaw": "yaw_direct"}
 
 
-def test_the_cases_are_the_two_basis_rows_entering_at_the_gimbal(fresh):
-    c = fresh["cases"]
-    assert set(c) == {"loaded", "unloaded"}
-    assert fresh["checks"]["adapter"]["loaded"]["speed_deg_s"] == 180.0 and fresh["checks"]["adapter"]["loaded"]["payload"] == "design"
-    assert fresh["checks"]["adapter"]["unloaded"]["speed_deg_s"] == 331.8 and fresh["checks"]["adapter"]["unloaded"]["payload"] == "none"
-    assert all(v["entry"] == "coupling" and v["n_trials"] == 94 for v in c.values())
+def test_the_cases_are_the_two_basis_rows_and_the_simulated_arm_movements_at_the_same_speeds(fresh):
+    c, a = fresh["cases"], fresh["checks"]["adapter"]
+    assert set(c) == {"loaded", "unloaded", "runs_loaded", "runs_unloaded"}
+    assert a["loaded"]["speed_deg_s"] == 180.0 and a["loaded"]["payload"] == "design"
+    assert a["unloaded"]["speed_deg_s"] == 221.8 and a["unloaded"]["payload"] == "none"                 # 331.8 before adr-0025 Amendments, 2026-12-26
+    assert all(c[k]["entry"] == "coupling" and c[k]["n_trials"] == 94 for k in ("loaded", "unloaded"))
+    assert all(c[k]["entry"] == "hinges" and c[k]["n_trials"] == 35 for k in ("runs_loaded", "runs_unloaded"))      # memo 161
 
 
 def test_g1_on_every_shoulder_sample(fresh):
@@ -74,7 +75,7 @@ def test_no_sample_where_the_gimbal_is_singular(fresh):
 
 def test_g6_the_roll_preload_keeps_both_sides_taut(fresh):
     p = fresh["checks"]["preload/roll_pair"]
-    assert p["pass"] and p["least_slack_margin_N"] >= 0 and p["recurring_cases"] == ["loaded", "unloaded"]
+    assert p["pass"] and p["least_slack_margin_N"] >= 0 and sorted(p["recurring_cases"]) == ["loaded", "runs_loaded", "runs_unloaded", "unloaded"]
     assert p["preload_N"] >= p["required_N"]
 
 
