@@ -263,3 +263,9 @@ The worst is up to about 1.35 × F_cap. A yield force above the cap breaks the i
   - **(3) Pitch and roll at 180 / 331.8, report only:** every top-three pitch entry passes (7 of 9 failed at 180 / 540), and roll's pass at lower utilisation. The packaging rerun at the sourced basis is the shoulder rerun brief's Group B.
   - **(4)** Memo 84's gate table is accepted.
   - Cause: memo 84 and Joe, 2026-12-03.
+- 2026-12-26. D4(e), after memo 129p (the controller's arm movements) and memo 161; Joe's ruling on the speed row.
+  - **(1) The unloaded basis row becomes 221.8 deg/s** (was 331.8). It is Valevicius 2019's mean of per-trial peaks without the 2 SD (R1; the 2026-12-02 second entry, (1)), so about half of the participants peak faster in that task. The loaded row stays 180 deg/s with 1 kg. 331.8 deg/s becomes information. Joe: reopen the cut if it does not meaningfully change the class of the shoulder's motors.
+  - **(2) The simulated arm movements join the strokes as demand.** `data/shoulder/arm_runs/loaded.json` and `unloaded.json` hold the controller's five movements, standing and at 0.5 m/s, at both basis rows. The drive map takes them at the model's hinges and carries them to D2's axes by the gimbal element: a change of coordinates, with no change to the model.
+  - **(3) Walking loads exceed the strokes'.** With 1 kg, pitch / roll / yaw see 10.8 / 17.4 / 7.9 N·m walking against 10.3 / 15.6 / 6.0 in the strokes.
+  - **(4) Report only.** `data/shoulder/motor_class.json` holds which motor passes on each axis at both speeds, with the condition of (1).
+  - Cause: memo 129p, memo 161 and Joe, 2026-12-26.
