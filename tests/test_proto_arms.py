@@ -18,6 +18,7 @@ sys.path.insert(0, str(REPO / "sim" / "scripts"))
 
 import proto  # noqa: E402
 import protoarms as pa  # noqa: E402
+import protoresult as pr  # noqa: E402
 
 HANGING = {f"{j}_right": 0.0 for j in pa.JOINTS}
 
@@ -111,3 +112,18 @@ def test_she_brings_her_hand_to_her_face_and_stays_standing(tmp_path):
 
 def test_less_than_the_whole_set_is_not_written_as_the_result(capsys):
     assert pa.main(["--moves", "reach"]) == 2 and pa.main(["--moves", "juggle", "--dev"]) == 2
+
+
+def test_fy_proto_arms_is_wired_and_touches_no_gate_input():
+    assert '"arms"' in (REPO / "tools" / "fy" / "cli.py").read_text(encoding="utf-8")
+    mine = "sim/scripts/protoarms.py"
+    gate_inputs = {p for m in ("stand", "walk-0p5") for ps in pr.input_files(m, ["wbc"], REPO, proto.load_scenario(m)).values() for p in ps}
+    assert mine not in gate_inputs and all(mine in pa.inputs(w)["harness"] for w in (False, True))
+
+
+@pytest.mark.parametrize("path", sorted((REPO / "sim" / "benchmarks").glob("proto_arms*.json")), ids=lambda p: p.stem)
+def test_a_committed_result_is_the_whole_set_and_its_worst_is_its_runs(path):
+    r = json.loads(path.read_text(encoding="utf-8"))
+    assert (r["schema"], r["complete"], r["dev"], r["lead"]) == (pa.SCHEMA, 1, 0, 1)
+    assert len(r["runs"]) == 3 * len(pa.MOVES) * len(pa.SPEEDS) * len(pa.LOADS)
+    assert json.loads(json.dumps(pa.worst(r["runs"]))) == r["worst"]
