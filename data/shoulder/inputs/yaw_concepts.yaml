@@ -10,11 +10,11 @@ side: right
 # a pass is `basis`, not code (arm speed source brief, T6 and G-B2); `information_bases` are other row sets reported beside it, deciding nothing.
 rows:
   basis_loaded: {value: {omega_deg_s: 180, payload: design}, unit: null, source: [{record: adr-0025, clause: D4(e)}, "adr-0025 Amendments, 2026-12-02 (1): the loaded row is 180 deg/s with 1 kg [design]; the arm speed source brief's Amendment 1 keeps it the loaded basis"]}
-  basis_unloaded: {value: {omega_deg_s: 331.8, payload: none}, unit: null, source: [{record: adr-0025, clause: D4(e)}, "adr-0025 Amendments, 2026-12-02 (second entry) (1): the unloaded basis is 331.8 deg/s [sourced floor: R2, data/shoulder/sources/valevicius2019.yaml#/rows/132 and 133]; the arm speed source brief's Amendment 1, decision 6"]}
+  basis_unloaded: {value: {omega_deg_s: 221.8, payload: none}, unit: null, source: [{record: adr-0025, clause: D4(e)}, "adr-0025 Amendments, 2026-12-26 (1): the unloaded basis is 221.8 deg/s [Joe; R1, data/shoulder/sources/valevicius2019.yaml#/rows/132], in place of 331.8"]}
   info_unloaded_540: {value: {omega_deg_s: 540, payload: none}, unit: null, source: ["the arm speed source brief's Amendment 1: 540 deg/s unloaded, the old basis and the expressive row, information only (adr-0025 Amendments, 2026-12-02 (second entry) (1))"]}
   info_loaded_360: {value: {omega_deg_s: 360, payload: design}, unit: null, source: ["the arm speed source brief's Amendment 1: 360 deg/s with 1 kg, the old loaded row, information only"]}
-  info_unloaded_221p8: {value: {omega_deg_s: 221.8, payload: none}, unit: null, source: ["the arm speed source brief's Amendment 1: R1 = 221.8 deg/s unloaded (data/shoulder/sources/valevicius2019.yaml#/rows/132), information only (adr-0025 Amendments, 2026-12-02 (second entry) (2))"]}
-basis: {value: [basis_loaded, basis_unloaded], unit: null, source: ["the arm speed source brief's Amendment 1, decision 6: every pass and fail is judged at 180 deg/s with 1 kg and 331.8 deg/s unloaded"]}
+  info_unloaded_331p8: {value: {omega_deg_s: 331.8, payload: none}, unit: null, source: ["R2 = 331.8 deg/s unloaded (data/shoulder/sources/valevicius2019.yaml#/rows/132 and 133), the unloaded basis from 2026-12-02 to 2026-12-26, information only (adr-0025 Amendments, 2026-12-26 (1))"]}
+basis: {value: [basis_loaded, basis_unloaded], unit: null, source: ["the arm speed source brief's Amendment 1, decision 6: every pass and fail is judged at the two basis rows, 180 deg/s with 1 kg and, since adr-0025 Amendments, 2026-12-26 (1), 221.8 deg/s unloaded"]}
 information_bases:
   memo82_180_540: {value: [basis_loaded, info_unloaded_540], unit: null, source: ["the arm speed source brief's Amendment 1, T6: the yaw screen's rows at memo 82's basis (180 / 540) stay in the output as the information block"]}
 
@@ -41,7 +41,7 @@ boxes:
 
 elbow_demand:
   static: {value: 5.00, unit: N m, source: [{record: adr-0008, clause: D7}], note: "static, design payload; information beside what a concept leaves the elbow"}
-  s3: {value: 6.33, unit: N m, source: [{record: adr-0008, clause: D7}], note: "swing S3, 1.0 kg at gesture speed, with static (D7's table rounds it to 6.3; the brief gives 6.33)"}
+  s3: {value: 6.33, unit: N m, source: [{record: adr-0008, clause: D7}], note: "swing S3, 1.0 kg at gesture speed, with static (D7's table rounds it to 6.3; the brief gives 6.33); the elbow's design torque is 8.5 since adr-0008 Amendments, 2026-12-26"}
   speed: {value: 2.95, unit: rad/s, source: [{record: adr-0008, clause: D7}]}
 
 shaft:
