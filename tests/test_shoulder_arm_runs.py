@@ -96,6 +96,26 @@ def test_the_trial_rule_moves_only_the_repeated_peak_rows():
     assert b["u"] < a["u"] and b["u"] >= a["u"] / smc.PEAKS_TRIAL - 1e-3
 
 
+def test_the_slow_down_holds_every_motor_axis_and_leaves_the_other_strokes_alone():
+    """adr-0025 Amendments, 2026-12-26 (5): a stroke that would turn pitch or twist faster than SLOW times its arm speed is run slower, whole."""
+    ctx = sp.Context(REPO)
+    for speed, payload in ((221.8, "none"), (180.0, "design")):
+        full, slow = ctx.case(speed, payload), smc.slowed(ctx, speed, payload)
+        k = slow["slowed_to"]
+        assert np.degrees(np.abs(slow["qdot"]).max()) <= smc.SLOW * speed * (1 + 1e-9)
+        assert (k < 1).sum() == 12 and k.min() == pytest.approx(0.772, abs=2e-3)
+        assert {(ctx.dem.trials[i]["family"], ctx.dem.trials[i]["start_deg"] >= 65) for i, x in zip(full["trials"], k) if x < 1} == {("abduction", True)}
+        kept = k == 1
+        assert np.abs(slow["tau"][kept] - full["tau"][kept]).max() < 2e-3 and (slow["qdot"][kept] == full["qdot"][kept]).all()
+        assert (np.abs(slow["tau"]).max((0, 2)) <= np.abs(full["tau"]).max((0, 2)) + 2e-3).all()
+
+
+def test_no_simulated_movement_at_the_design_speeds_reaches_the_slow_down(element):
+    for name in ("loaded", "unloaded"):
+        c = smc.run_case(element, name)
+        assert np.degrees(np.abs(c["qdot"]).max()) < smc.SLOW * sar.CASES[name]["speed_deg_s"]
+
+
 def test_the_committed_class_table_is_the_scripts():
     d = json.loads((REPO / smc.OUT).read_text(encoding="utf-8"))
     assert d["inputs"] == f"sha256:{smc.inputs_hash()}"

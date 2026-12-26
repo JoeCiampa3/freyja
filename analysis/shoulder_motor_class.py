@@ -10,6 +10,9 @@ Rules: `today` is adr-0009's (a peak that repeats is held to the rated torque); 
 rule, a lever nobody has pulled (docs/levers.md). `payload_half` keeps today's rule with 0.5 kg in place of 1 kg in the design strokes (the runs were
 made with 1 kg, so it is reported without them).
 
+`slow_down` is today's rule with the strokes held to the slow-down of adr-0025 (Amendments, 2026-12-26 (5); Joe): no motor axis turns faster than SLOW times
+the row's arm speed. The simulated movements stay under it at 180 and 221.8 deg/s, so they enter as they are.
+
 Yaw sits in the upper arm and has its own screen (data/shoulder/yaw_concepts.json, analysis/yaw_concepts.py). `yaw` gives its best concept at each speed on
 the design strokes, and the same concept with its peak rows raised to the runs' largest yaw torque where that is larger (those rows are proportional to it).
 
@@ -18,7 +21,7 @@ The drive: an open cable, ratio from the rope's least drum on the motor's radius
 whole path's efficiency, assumed (no path has been measured). `rotor` adds the motor's own spinning parts, J (gear x cable ratio)^2 x the joint's
 acceleration (adr-0009 D3), which the packaging screen leaves out.
 
-No arguments: writes data/shoulder/motor_class.json (generated, tracked, banner keys, no timestamp). --figures DIR: draws memo 161's two pictures from that
+No arguments: writes data/shoulder/motor_class.json (generated, tracked, banner keys, no timestamp). --figures DIR: draws memo 161's three pictures from that
 file and runs no screen.
 """
 from __future__ import annotations
@@ -45,6 +48,7 @@ ROPE_R_MM = 12.5                         # the least wheel radius of the 2.5 mm 
 PATH_ETA = (0.95, 0.90, 0.80, 0.70)      # assumed; memo 156's four
 SPEEDS = (331.8, 221.8)
 RUN_CASES = {331.8: ("loaded", "unloaded_332"), 221.8: ("loaded", "unloaded")}
+SLOW = 1.75                              # no motor axis turns faster than this many times the row's arm speed (adr-0025 Amendments, 2026-12-26 (5); Joe)
 PEAKS_TRIAL = 1.6                        # memo 157
 SHOWN = ("cubemars-ake60-8-kv80", "cubemars-ake80-8-kv30", "cubemars-ak10-9-v3-kv60", "cubemars-ake90-8-kv35")
 
@@ -81,6 +85,19 @@ def hull(c, axis, inertia=0.0):
     if inertia:
         tau = tau + inertia * np.gradient(qd, c["s"], axis=1) / np.asarray(c["durations_s"])[:, None]
     return sp.Hull(tau, qd, c["s"], c["durations_s"])
+
+
+def slowed(ctx, speed, payload) -> dict:
+    """The strokes of one row with the slow-down: a stroke whose pitch or twist axis would pass SLOW times the arm speed is run slower as a whole, by just
+    enough. The rule itself need only slow the arm inside the zone, so this is slower than it has to be there and never faster. A stroke's torque is a part
+    that does not depend on speed plus one that goes with speed squared: both come from the 360 and 540 deg/s rows and are checked on this row."""
+    c, lo, hi = ctx.case(speed, payload), ctx.case(360.0, payload), ctx.case(540.0, payload)
+    b = (hi["tau"] - lo["tau"]) / (540.0**2 - 360.0**2)
+    a = lo["tau"] - b * 360.0**2
+    if np.abs(a + b * speed**2 - c["tau"]).max() > 2e-3:                     # the file prints 1e-4 N m; the fit multiplies that by at most a few
+        raise ValueError(f"the strokes at {speed} deg/s are not a constant plus a square of the speed")
+    k = np.minimum(1.0, SLOW * speed / np.degrees(np.abs(c["qdot"]).max((1, 2))))
+    return {**c, "tau": a + b * (speed * k[:, None, None]) ** 2, "qdot": c["qdot"] * k[:, None, None], "durations_s": c["durations_s"] / k, "slowed_to": k}
 
 
 def ratios(e, axis, reach=REACH):
@@ -122,16 +139,18 @@ def build() -> dict:
     demand = json.loads((ROOT / sp.DEMAND).read_text(encoding="utf-8"))
     static = {p: {a: float(demand["D4"][str(a)]["static_Nm"][p]) for a in (1, 2)} for p in ("design", "nominal")}
 
-    def cases(speed, payload, with_runs):
-        c = {"loaded": ctx.case(180.0, payload), "unloaded": ctx.case(speed, "none")}
+    def cases(speed, payload, with_runs, slow=False):
+        get = (lambda w, p: slowed(ctx, w, p)) if slow else ctx.case
+        c = {"loaded": get(180.0, payload), "unloaded": get(speed, "none")}
         return c | ({f"runs_{n}": runs[n] for n in RUN_CASES[speed]} if with_runs else {})
     variants = {"design_strokes": ("today", "design", False, False), "with_runs": ("today", "design", True, False), "with_runs_rotor": ("today", "design", True, True),
-                "peaks_1p6": ("peaks", "design", True, False), "peaks_1p6_rotor": ("peaks", "design", True, True), "payload_half": ("today", "nominal", False, False), "one_stage": ("today", "design", True, False)}
+                "peaks_1p6": ("peaks", "design", True, False), "peaks_1p6_rotor": ("peaks", "design", True, True), "payload_half": ("today", "nominal", False, False), "one_stage": ("today", "design", True, False),
+                "slow_down": ("today", "design", True, False), "slow_down_rotor": ("today", "design", True, True)}
     out = {}
     for axis in (1, 2):
         for speed in SPEEDS:
             for v, (rule, payload, wr, rotor) in variants.items():
-                cs = cases(speed, payload, wr)
+                cs = cases(speed, payload, wr, v.startswith("slow_down"))
                 for eta in PATH_ETA:
                     res = {e["id"]: screen(ctx, e, axis, cs, static[payload][axis], eta, rule, rotor, 1.0 if v == "one_stage" else REACH) for e in units if not rotor or e["id"] in SHOWN}
                     ok = sorted((e["od_mm"], e["length_mm"], e["id"]) for e in units if e["id"] in res and res[e["id"]]["u"] is not None and res[e["id"]]["u"] <= 1.0)
@@ -210,8 +229,8 @@ def figures(out_dir: Path) -> None:
 
     fig, ax = plt.subplots(figsize=(9, 4.4), dpi=200)
     for i, (mid, size, name) in enumerate(PLOTTED):
-        for speed, colour, dy in ((331.8, ORANGE, 0.17), (221.8, BLUE, -0.17)):
-            lo, hi = (100 * d["screens"][f"pitch|{speed:g}|with_runs|{eta}"]["motors"][mid]["u"] for eta in ("0.90", "0.80"))
+        for speed, variant, colour, dy in ((331.8, "with_runs", ORANGE, 0.25), (221.8, "with_runs", BLUE, 0.0), (221.8, "slow_down", AQUA, -0.25)):
+            lo, hi = (100 * d["screens"][f"pitch|{speed:g}|{variant}|{eta}"]["motors"][mid]["u"] for eta in ("0.90", "0.80"))
             ax.plot([lo, hi], [-i + dy] * 2, color=colour, lw=9, solid_capstyle="butt", zorder=3)
             side = (hi + 3, "left") if hi > 100 else (lo - 3, "right")          # never across the limit line
             ax.text(side[0], -i + dy, f"{lo:.0f} to {hi:.0f} %", ha=side[1], va="center", fontsize=10, color=INK)
@@ -223,7 +242,7 @@ def figures(out_dir: Path) -> None:
     ax.xaxis.set_major_formatter(lambda v, _: f"{v:.0f} %")
     ax.grid(axis="x", color=GRID, lw=0.8)
     frame(ax)
-    for colour, label in ((ORANGE, "332 deg/s empty arm"), (BLUE, "222 deg/s empty arm")):
+    for colour, label in ((ORANGE, "332 deg/s empty arm"), (BLUE, "222 deg/s empty arm"), (AQUA, "222 with the slow-down")):
         ax.plot([], [], color=colour, lw=7, solid_capstyle="round", label=label)
     ax.legend(loc="lower right", frameon=False, fontsize=10.5)
     ax.set_title("Pitch motor load as a share of its rating", loc="left", fontsize=13, pad=22)
@@ -255,8 +274,58 @@ def figures(out_dir: Path) -> None:
     plt.close(fig)
 
 
+def slow_map(out_dir: Path) -> None:
+    """Where the slow-down can act: how many times faster than the arm a motor axis can turn, over the directions the right upper arm can point in, with the
+    simulated movements (standing, empty) drawn on it. 1 / sin(angle to axis 1), adr-0025 D2(b)."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.lines import Line2D
+    plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 11, "text.color": INK})
+    u1 = np.array(json.loads((ROOT / "data/shoulder/axis_search.json").read_text(encoding="utf-8"))["basins"][1]["u1"], float)
+    u1 /= np.linalg.norm(u1)
+    az, el = np.meshgrid(np.radians(np.linspace(0, 360, 721)), np.linspace(0, 180, 361))         # az 0 = front, 90 = the arm's own side
+    e = np.radians(el)
+    d = np.stack([np.sin(e) * np.cos(az), -np.sin(e) * np.sin(az), -np.cos(e)], -1)
+    gain = 1.0 / np.maximum(np.sqrt(np.maximum(1.0 - (d @ u1) ** 2, 0.0)), 1e-3)
+    fig, ax = plt.subplots(figsize=(8.4, 7.2), dpi=200, subplot_kw={"projection": "polar"})
+    ax.set_theta_zero_location("N")
+    ax.set_theta_direction(-1)
+    ax.contourf(az, el, gain, levels=[SLOW, 1e9], colors=["#fbd3bd"])
+    ax.contour(az, el, gain, levels=[SLOW], colors=[ORANGE], linewidths=1.6)
+    gim = gimbal_element()
+    doc = json.loads((ROOT / RUNS / "unloaded.json").read_text(encoding="utf-8"))
+    kin = {k["id"]: k for k in doc["kinematics"]}
+    names = {"reach": "", "side": "side lift", "face": "reach, hand to face", "overhead": "overhead", "wave": "wave"}
+    for t in doc["trials"]:
+        move, _, how = t["label"].partition(", ")
+        if how != "standing":
+            continue
+        k = kin[t["kin"]]
+        st = gim.map(np.array(k["theta"]), np.array(k["omega"]), np.array(t["tau"]))
+        v = -gim.gimbal_axes(st.theta)[:, :, 2]                                      # axis 3 points up the humerus
+        a, r = np.unwrap(np.arctan2(-v[:, 1], v[:, 0])), np.degrees(np.arccos(np.clip(-v[:, 2], -1, 1)))
+        ax.plot(a, r, color=BLUE, lw=2.4, zorder=4)
+        i = int(np.argmax(r))
+        ax.annotate(names[move], (a[i], r[i]), xytext=(-4, 9) if move == "side" else (7, 5), textcoords="offset points", fontsize=10, zorder=5)
+    ax.set_ylim(0, 180)
+    ax.set_yticks([45, 90, 135], ["45\u00b0", "90\u00b0", "135\u00b0"], color=MUTED, fontsize=9)
+    ax.set_rlabel_position(200)
+    ax.set_xticks(np.radians([0, 90, 180, 270]), ["forward", "out to\nthe side", "back", "across\nthe body"])
+    ax.tick_params(axis="x", pad=16)
+    ax.grid(color=GRID, lw=0.8)
+    ax.spines["polar"].set_color(GRID)
+    ax.legend(handles=[Line2D([], [], color="#fbd3bd", lw=9, label="the slow-down can act here"), Line2D([], [], color=BLUE, lw=2.4, label="simulated movements")],
+              loc="lower center", bbox_to_anchor=(0.5, -0.17), ncol=2, frameon=False)
+    ax.set_title("Where the right upper arm points: hanging at the centre, straight up at the rim", fontsize=12, pad=16)
+    fig.tight_layout()
+    fig.savefig(out_dir / "slow-down-map.png", facecolor="white", metadata={"Software": None})
+    plt.close(fig)
+
+
 def main() -> int:
     if sys.argv[1:2] == ["--figures"]:
+        slow_map(Path(sys.argv[2]))
         figures(Path(sys.argv[2]))
         return 0
     doc = build()

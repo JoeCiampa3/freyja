@@ -5,7 +5,7 @@
   "yaw"
  ],
  "generated_by": "analysis/shoulder_motor_class.py",
- "inputs": "sha256:8cf96563f9fd",
+ "inputs": "sha256:1ec82e41af11",
  "motors": {
   "cubemars-ak10-9-v2-kv60": {
    "length_mm": 61.7,
@@ -932,6 +932,238 @@
    },
    "smallest": "cubemars-ake60-8-kv80"
   },
+  "pitch|221.8|slow_down_rotor|0.70": {
+   "motors": {
+    "cubemars-ak10-9-v3-kv60": {
+     "ratio": 2.26,
+     "row": "envelope",
+     "u": 0.464,
+     "volts": 48
+    },
+    "cubemars-ake60-8-kv80": {
+     "ratio": 3.46,
+     "row": "envelope",
+     "u": 1.094,
+     "volts": 24
+    },
+    "cubemars-ake80-8-kv30": {
+     "ratio": 2.19,
+     "row": "speed",
+     "u": 0.726,
+     "volts": 48
+    },
+    "cubemars-ake90-8-kv35": {
+     "ratio": 1.03,
+     "row": "envelope",
+     "u": 0.328,
+     "volts": 48
+    }
+   },
+   "smallest": null
+  },
+  "pitch|221.8|slow_down_rotor|0.80": {
+   "motors": {
+    "cubemars-ak10-9-v3-kv60": {
+     "ratio": 2.11,
+     "row": "envelope",
+     "u": 0.434,
+     "volts": 48
+    },
+    "cubemars-ake60-8-kv80": {
+     "ratio": 3.46,
+     "row": "envelope",
+     "u": 0.957,
+     "volts": 24
+    },
+    "cubemars-ake80-8-kv30": {
+     "ratio": 2.04,
+     "row": "speed",
+     "u": 0.676,
+     "volts": 48
+    },
+    "cubemars-ake90-8-kv35": {
+     "ratio": 0.98,
+     "row": "speed",
+     "u": 0.303,
+     "volts": 48
+    }
+   },
+   "smallest": null
+  },
+  "pitch|221.8|slow_down_rotor|0.90": {
+   "motors": {
+    "cubemars-ak10-9-v3-kv60": {
+     "ratio": 2.01,
+     "row": "speed",
+     "u": 0.405,
+     "volts": 48
+    },
+    "cubemars-ake60-8-kv80": {
+     "ratio": 3.31,
+     "row": "speed",
+     "u": 0.893,
+     "volts": 24
+    },
+    "cubemars-ake80-8-kv30": {
+     "ratio": 1.94,
+     "row": "speed",
+     "u": 0.643,
+     "volts": 48
+    },
+    "cubemars-ake90-8-kv35": {
+     "ratio": 0.93,
+     "row": "speed",
+     "u": 0.287,
+     "volts": 48
+    }
+   },
+   "smallest": null
+  },
+  "pitch|221.8|slow_down_rotor|0.95": {
+   "motors": {
+    "cubemars-ak10-9-v3-kv60": {
+     "ratio": 1.96,
+     "row": "speed",
+     "u": 0.395,
+     "volts": 48
+    },
+    "cubemars-ake60-8-kv80": {
+     "ratio": 3.21,
+     "row": "speed",
+     "u": 0.866,
+     "volts": 24
+    },
+    "cubemars-ake80-8-kv30": {
+     "ratio": 1.84,
+     "row": "envelope",
+     "u": 0.626,
+     "volts": 48
+    },
+    "cubemars-ake90-8-kv35": {
+     "ratio": 0.88,
+     "row": "envelope",
+     "u": 0.282,
+     "volts": 48
+    }
+   },
+   "smallest": null
+  },
+  "pitch|221.8|slow_down|0.70": {
+   "motors": {
+    "cubemars-ak10-9-v3-kv60": {
+     "ratio": 2.25,
+     "row": "envelope",
+     "u": 0.454,
+     "volts": 48
+    },
+    "cubemars-ake60-8-kv80": {
+     "ratio": 3.5,
+     "row": "envelope",
+     "u": 1.049,
+     "volts": 24
+    },
+    "cubemars-ake80-8-kv30": {
+     "ratio": 2.15,
+     "row": "envelope",
+     "u": 0.713,
+     "volts": 48
+    },
+    "cubemars-ake90-8-kv35": {
+     "ratio": 1.04,
+     "row": "speed",
+     "u": 0.321,
+     "volts": 48
+    }
+   },
+   "smallest": "cubemars-ak60-39-v3-kv80"
+  },
+  "pitch|221.8|slow_down|0.80": {
+   "motors": {
+    "cubemars-ak10-9-v3-kv60": {
+     "ratio": 2.11,
+     "row": "speed",
+     "u": 0.426,
+     "volts": 48
+    },
+    "cubemars-ake60-8-kv80": {
+     "ratio": 3.45,
+     "row": "envelope",
+     "u": 0.931,
+     "volts": 24
+    },
+    "cubemars-ake80-8-kv30": {
+     "ratio": 2.01,
+     "row": "envelope",
+     "u": 0.667,
+     "volts": 48
+    },
+    "cubemars-ake90-8-kv35": {
+     "ratio": 0.97,
+     "row": "envelope",
+     "u": 0.3,
+     "volts": 48
+    }
+   },
+   "smallest": "cubemars-ake60-8-kv80"
+  },
+  "pitch|221.8|slow_down|0.90": {
+   "motors": {
+    "cubemars-ak10-9-v3-kv60": {
+     "ratio": 1.99,
+     "row": "speed",
+     "u": 0.401,
+     "volts": 48
+    },
+    "cubemars-ake60-8-kv80": {
+     "ratio": 3.25,
+     "row": "envelope",
+     "u": 0.878,
+     "volts": 24
+    },
+    "cubemars-ake80-8-kv30": {
+     "ratio": 1.9,
+     "row": "speed",
+     "u": 0.629,
+     "volts": 48
+    },
+    "cubemars-ake90-8-kv35": {
+     "ratio": 0.92,
+     "row": "speed",
+     "u": 0.284,
+     "volts": 48
+    }
+   },
+   "smallest": "cubemars-ake60-8-kv80"
+  },
+  "pitch|221.8|slow_down|0.95": {
+   "motors": {
+    "cubemars-ak10-9-v3-kv60": {
+     "ratio": 1.93,
+     "row": "envelope",
+     "u": 0.391,
+     "volts": 48
+    },
+    "cubemars-ake60-8-kv80": {
+     "ratio": 3.17,
+     "row": "speed",
+     "u": 0.855,
+     "volts": 24
+    },
+    "cubemars-ake80-8-kv30": {
+     "ratio": 1.85,
+     "row": "speed",
+     "u": 0.613,
+     "volts": 48
+    },
+    "cubemars-ake90-8-kv35": {
+     "ratio": 0.89,
+     "row": "envelope",
+     "u": 0.276,
+     "volts": 48
+    }
+   },
+   "smallest": "cubemars-ake60-8-kv80"
+  },
   "pitch|221.8|with_runs_rotor|0.70": {
    "motors": {
     "cubemars-ak10-9-v3-kv60": {
@@ -1743,6 +1975,238 @@
     }
    },
    "smallest": "cubemars-ak60-6-v1.1-kv140"
+  },
+  "pitch|331.8|slow_down_rotor|0.70": {
+   "motors": {
+    "cubemars-ak10-9-v3-kv60": {
+     "ratio": 1.96,
+     "row": "speed",
+     "u": 0.591,
+     "volts": 48
+    },
+    "cubemars-ake60-8-kv80": {
+     "ratio": 2.31,
+     "row": "envelope",
+     "u": 1.712,
+     "volts": 24
+    },
+    "cubemars-ake80-8-kv30": {
+     "ratio": 1.89,
+     "row": "speed",
+     "u": 0.937,
+     "volts": 48
+    },
+    "cubemars-ake90-8-kv35": {
+     "ratio": 0.88,
+     "row": "speed",
+     "u": 0.407,
+     "volts": 48
+    }
+   },
+   "smallest": null
+  },
+  "pitch|331.8|slow_down_rotor|0.80": {
+   "motors": {
+    "cubemars-ak10-9-v3-kv60": {
+     "ratio": 1.81,
+     "row": "speed",
+     "u": 0.546,
+     "volts": 48
+    },
+    "cubemars-ake60-8-kv80": {
+     "ratio": 2.31,
+     "row": "envelope",
+     "u": 1.498,
+     "volts": 24
+    },
+    "cubemars-ake80-8-kv30": {
+     "ratio": 1.74,
+     "row": "speed",
+     "u": 0.862,
+     "volts": 48
+    },
+    "cubemars-ake90-8-kv35": {
+     "ratio": 0.83,
+     "row": "speed",
+     "u": 0.384,
+     "volts": 48
+    }
+   },
+   "smallest": null
+  },
+  "pitch|331.8|slow_down_rotor|0.90": {
+   "motors": {
+    "cubemars-ak10-9-v3-kv60": {
+     "ratio": 1.71,
+     "row": "speed",
+     "u": 0.516,
+     "volts": 48
+    },
+    "cubemars-ake60-8-kv80": {
+     "ratio": 2.31,
+     "row": "envelope",
+     "u": 1.331,
+     "volts": 24
+    },
+    "cubemars-ake80-8-kv30": {
+     "ratio": 1.64,
+     "row": "speed",
+     "u": 0.813,
+     "volts": 48
+    },
+    "cubemars-ake90-8-kv35": {
+     "ratio": 0.78,
+     "row": "speed",
+     "u": 0.361,
+     "volts": 48
+    }
+   },
+   "smallest": null
+  },
+  "pitch|331.8|slow_down_rotor|0.95": {
+   "motors": {
+    "cubemars-ak10-9-v3-kv60": {
+     "ratio": 1.66,
+     "row": "envelope",
+     "u": 0.512,
+     "volts": 48
+    },
+    "cubemars-ake60-8-kv80": {
+     "ratio": 2.31,
+     "row": "envelope",
+     "u": 1.318,
+     "volts": 24
+    },
+    "cubemars-ake80-8-kv30": {
+     "ratio": 1.59,
+     "row": "envelope",
+     "u": 0.807,
+     "volts": 48
+    },
+    "cubemars-ake90-8-kv35": {
+     "ratio": 0.73,
+     "row": "envelope",
+     "u": 0.356,
+     "volts": 48
+    }
+   },
+   "smallest": null
+  },
+  "pitch|331.8|slow_down|0.70": {
+   "motors": {
+    "cubemars-ak10-9-v3-kv60": {
+     "ratio": 1.84,
+     "row": "envelope",
+     "u": 0.556,
+     "volts": 48
+    },
+    "cubemars-ake60-8-kv80": {
+     "ratio": 2.32,
+     "row": "envelope",
+     "u": 1.582,
+     "volts": 24
+    },
+    "cubemars-ake80-8-kv30": {
+     "ratio": 1.76,
+     "row": "speed",
+     "u": 0.872,
+     "volts": 48
+    },
+    "cubemars-ake90-8-kv35": {
+     "ratio": 0.85,
+     "row": "speed",
+     "u": 0.393,
+     "volts": 48
+    }
+   },
+   "smallest": "cubemars-ak60-39-v3-kv80"
+  },
+  "pitch|331.8|slow_down|0.80": {
+   "motors": {
+    "cubemars-ak10-9-v3-kv60": {
+     "ratio": 1.72,
+     "row": "envelope",
+     "u": 0.521,
+     "volts": 48
+    },
+    "cubemars-ake60-8-kv80": {
+     "ratio": 2.32,
+     "row": "envelope",
+     "u": 1.384,
+     "volts": 24
+    },
+    "cubemars-ake80-8-kv30": {
+     "ratio": 1.65,
+     "row": "speed",
+     "u": 0.818,
+     "volts": 48
+    },
+    "cubemars-ake90-8-kv35": {
+     "ratio": 0.79,
+     "row": "envelope",
+     "u": 0.369,
+     "volts": 48
+    }
+   },
+   "smallest": "cubemars-ak60-39-v3-kv80"
+  },
+  "pitch|331.8|slow_down|0.90": {
+   "motors": {
+    "cubemars-ak10-9-v3-kv60": {
+     "ratio": 1.62,
+     "row": "envelope",
+     "u": 0.491,
+     "volts": 48
+    },
+    "cubemars-ake60-8-kv80": {
+     "ratio": 2.32,
+     "row": "envelope",
+     "u": 1.23,
+     "volts": 24
+    },
+    "cubemars-ake80-8-kv30": {
+     "ratio": 1.55,
+     "row": "envelope",
+     "u": 0.769,
+     "volts": 48
+    },
+    "cubemars-ake90-8-kv35": {
+     "ratio": 0.75,
+     "row": "speed",
+     "u": 0.347,
+     "volts": 48
+    }
+   },
+   "smallest": "cubemars-ak60-39-v3-kv80"
+  },
+  "pitch|331.8|slow_down|0.95": {
+   "motors": {
+    "cubemars-ak10-9-v3-kv60": {
+     "ratio": 1.58,
+     "row": "envelope",
+     "u": 0.477,
+     "volts": 48
+    },
+    "cubemars-ake60-8-kv80": {
+     "ratio": 2.32,
+     "row": "envelope",
+     "u": 1.165,
+     "volts": 24
+    },
+    "cubemars-ake80-8-kv30": {
+     "ratio": 1.51,
+     "row": "envelope",
+     "u": 0.748,
+     "volts": 48
+    },
+    "cubemars-ake90-8-kv35": {
+     "ratio": 0.73,
+     "row": "speed",
+     "u": 0.338,
+     "volts": 48
+    }
+   },
+   "smallest": "cubemars-ak60-39-v3-kv80"
   },
   "pitch|331.8|with_runs_rotor|0.70": {
    "motors": {
@@ -2556,6 +3020,238 @@
    },
    "smallest": "cubemars-ake60-8-kv80"
   },
+  "roll|221.8|slow_down_rotor|0.70": {
+   "motors": {
+    "cubemars-ak10-9-v3-kv60": {
+     "ratio": 3.51,
+     "row": "envelope",
+     "u": 0.486,
+     "volts": 48
+    },
+    "cubemars-ake60-8-kv80": {
+     "ratio": 3.51,
+     "row": "envelope",
+     "u": 1.747,
+     "volts": 24
+    },
+    "cubemars-ake80-8-kv30": {
+     "ratio": 3.49,
+     "row": "envelope",
+     "u": 0.733,
+     "volts": 48
+    },
+    "cubemars-ake90-8-kv35": {
+     "ratio": 1.83,
+     "row": "speed",
+     "u": 0.309,
+     "volts": 48
+    }
+   },
+   "smallest": null
+  },
+  "roll|221.8|slow_down_rotor|0.80": {
+   "motors": {
+    "cubemars-ak10-9-v3-kv60": {
+     "ratio": 3.51,
+     "row": "envelope",
+     "u": 0.426,
+     "volts": 48
+    },
+    "cubemars-ake60-8-kv80": {
+     "ratio": 3.51,
+     "row": "envelope",
+     "u": 1.529,
+     "volts": 24
+    },
+    "cubemars-ake80-8-kv30": {
+     "ratio": 3.49,
+     "row": "envelope",
+     "u": 0.641,
+     "volts": 48
+    },
+    "cubemars-ake90-8-kv35": {
+     "ratio": 1.68,
+     "row": "envelope",
+     "u": 0.29,
+     "volts": 48
+    }
+   },
+   "smallest": null
+  },
+  "roll|221.8|slow_down_rotor|0.90": {
+   "motors": {
+    "cubemars-ak10-9-v3-kv60": {
+     "ratio": 3.46,
+     "row": "envelope",
+     "u": 0.384,
+     "volts": 48
+    },
+    "cubemars-ake60-8-kv80": {
+     "ratio": 3.51,
+     "row": "envelope",
+     "u": 1.359,
+     "volts": 24
+    },
+    "cubemars-ake80-8-kv30": {
+     "ratio": 3.29,
+     "row": "envelope",
+     "u": 0.605,
+     "volts": 48
+    },
+    "cubemars-ake90-8-kv35": {
+     "ratio": 1.58,
+     "row": "envelope",
+     "u": 0.274,
+     "volts": 48
+    }
+   },
+   "smallest": null
+  },
+  "roll|221.8|slow_down_rotor|0.95": {
+   "motors": {
+    "cubemars-ak10-9-v3-kv60": {
+     "ratio": 3.36,
+     "row": "envelope",
+     "u": 0.374,
+     "volts": 48
+    },
+    "cubemars-ake60-8-kv80": {
+     "ratio": 3.51,
+     "row": "envelope",
+     "u": 1.287,
+     "volts": 24
+    },
+    "cubemars-ake80-8-kv30": {
+     "ratio": 3.24,
+     "row": "speed",
+     "u": 0.589,
+     "volts": 48
+    },
+    "cubemars-ake90-8-kv35": {
+     "ratio": 1.58,
+     "row": "speed",
+     "u": 0.267,
+     "volts": 48
+    }
+   },
+   "smallest": null
+  },
+  "roll|221.8|slow_down|0.70": {
+   "motors": {
+    "cubemars-ak10-9-v3-kv60": {
+     "ratio": 3.52,
+     "row": "envelope",
+     "u": 0.485,
+     "volts": 48
+    },
+    "cubemars-ake60-8-kv80": {
+     "ratio": 3.51,
+     "row": "envelope",
+     "u": 1.747,
+     "volts": 24
+    },
+    "cubemars-ake80-8-kv30": {
+     "ratio": 3.52,
+     "row": "envelope",
+     "u": 0.727,
+     "volts": 48
+    },
+    "cubemars-ake90-8-kv35": {
+     "ratio": 1.82,
+     "row": "speed",
+     "u": 0.308,
+     "volts": 48
+    }
+   },
+   "smallest": "cubemars-ak60-39-v3-kv80"
+  },
+  "roll|221.8|slow_down|0.80": {
+   "motors": {
+    "cubemars-ak10-9-v3-kv60": {
+     "ratio": 3.52,
+     "row": "envelope",
+     "u": 0.424,
+     "volts": 48
+    },
+    "cubemars-ake60-8-kv80": {
+     "ratio": 3.51,
+     "row": "envelope",
+     "u": 1.529,
+     "volts": 24
+    },
+    "cubemars-ake80-8-kv30": {
+     "ratio": 3.51,
+     "row": "envelope",
+     "u": 0.638,
+     "volts": 48
+    },
+    "cubemars-ake90-8-kv35": {
+     "ratio": 1.7,
+     "row": "speed",
+     "u": 0.287,
+     "volts": 48
+    }
+   },
+   "smallest": "cubemars-ak60-39-v3-kv80"
+  },
+  "roll|221.8|slow_down|0.90": {
+   "motors": {
+    "cubemars-ak10-9-v3-kv60": {
+     "ratio": 3.46,
+     "row": "envelope",
+     "u": 0.384,
+     "volts": 48
+    },
+    "cubemars-ake60-8-kv80": {
+     "ratio": 3.51,
+     "row": "envelope",
+     "u": 1.359,
+     "volts": 24
+    },
+    "cubemars-ake80-8-kv30": {
+     "ratio": 3.31,
+     "row": "envelope",
+     "u": 0.601,
+     "volts": 48
+    },
+    "cubemars-ake90-8-kv35": {
+     "ratio": 1.6,
+     "row": "envelope",
+     "u": 0.271,
+     "volts": 48
+    }
+   },
+   "smallest": "cubemars-ak60-39-v3-kv80"
+  },
+  "roll|221.8|slow_down|0.95": {
+   "motors": {
+    "cubemars-ak10-9-v3-kv60": {
+     "ratio": 3.37,
+     "row": "envelope",
+     "u": 0.373,
+     "volts": 48
+    },
+    "cubemars-ake60-8-kv80": {
+     "ratio": 3.51,
+     "row": "envelope",
+     "u": 1.288,
+     "volts": 24
+    },
+    "cubemars-ake80-8-kv30": {
+     "ratio": 3.22,
+     "row": "envelope",
+     "u": 0.586,
+     "volts": 48
+    },
+    "cubemars-ake90-8-kv35": {
+     "ratio": 1.56,
+     "row": "speed",
+     "u": 0.264,
+     "volts": 48
+    }
+   },
+   "smallest": "cubemars-ak60-39-v3-kv80"
+  },
   "roll|221.8|with_runs_rotor|0.70": {
    "motors": {
     "cubemars-ak10-9-v3-kv60": {
@@ -3368,6 +4064,238 @@
    },
    "smallest": "cubemars-ake60-8-kv80"
   },
+  "roll|331.8|slow_down_rotor|0.70": {
+   "motors": {
+    "cubemars-ak10-9-v3-kv60": {
+     "ratio": 3.31,
+     "row": "speed",
+     "u": 0.517,
+     "volts": 48
+    },
+    "cubemars-ake60-8-kv80": {
+     "ratio": 3.51,
+     "row": "envelope",
+     "u": 1.747,
+     "volts": 24
+    },
+    "cubemars-ake80-8-kv30": {
+     "ratio": 3.14,
+     "row": "envelope",
+     "u": 0.815,
+     "volts": 48
+    },
+    "cubemars-ake90-8-kv35": {
+     "ratio": 1.53,
+     "row": "speed",
+     "u": 0.365,
+     "volts": 48
+    }
+   },
+   "smallest": null
+  },
+  "roll|331.8|slow_down_rotor|0.80": {
+   "motors": {
+    "cubemars-ak10-9-v3-kv60": {
+     "ratio": 3.11,
+     "row": "speed",
+     "u": 0.486,
+     "volts": 48
+    },
+    "cubemars-ake60-8-kv80": {
+     "ratio": 3.51,
+     "row": "envelope",
+     "u": 1.529,
+     "volts": 24
+    },
+    "cubemars-ake80-8-kv30": {
+     "ratio": 2.94,
+     "row": "envelope",
+     "u": 0.762,
+     "volts": 48
+    },
+    "cubemars-ake90-8-kv35": {
+     "ratio": 1.43,
+     "row": "speed",
+     "u": 0.341,
+     "volts": 48
+    }
+   },
+   "smallest": null
+  },
+  "roll|331.8|slow_down_rotor|0.90": {
+   "motors": {
+    "cubemars-ak10-9-v3-kv60": {
+     "ratio": 2.91,
+     "row": "envelope",
+     "u": 0.456,
+     "volts": 48
+    },
+    "cubemars-ake60-8-kv80": {
+     "ratio": 3.51,
+     "row": "envelope",
+     "u": 1.359,
+     "volts": 24
+    },
+    "cubemars-ake80-8-kv30": {
+     "ratio": 2.79,
+     "row": "speed",
+     "u": 0.715,
+     "volts": 48
+    },
+    "cubemars-ake90-8-kv35": {
+     "ratio": 1.33,
+     "row": "envelope",
+     "u": 0.326,
+     "volts": 48
+    }
+   },
+   "smallest": null
+  },
+  "roll|331.8|slow_down_rotor|0.95": {
+   "motors": {
+    "cubemars-ak10-9-v3-kv60": {
+     "ratio": 2.86,
+     "row": "speed",
+     "u": 0.446,
+     "volts": 48
+    },
+    "cubemars-ake60-8-kv80": {
+     "ratio": 3.51,
+     "row": "envelope",
+     "u": 1.287,
+     "volts": 24
+    },
+    "cubemars-ake80-8-kv30": {
+     "ratio": 2.69,
+     "row": "envelope",
+     "u": 0.701,
+     "volts": 48
+    },
+    "cubemars-ake90-8-kv35": {
+     "ratio": 1.33,
+     "row": "speed",
+     "u": 0.317,
+     "volts": 48
+    }
+   },
+   "smallest": null
+  },
+  "roll|331.8|slow_down|0.70": {
+   "motors": {
+    "cubemars-ak10-9-v3-kv60": {
+     "ratio": 3.31,
+     "row": "speed",
+     "u": 0.517,
+     "volts": 48
+    },
+    "cubemars-ake60-8-kv80": {
+     "ratio": 3.51,
+     "row": "envelope",
+     "u": 1.747,
+     "volts": 24
+    },
+    "cubemars-ake80-8-kv30": {
+     "ratio": 3.16,
+     "row": "speed",
+     "u": 0.81,
+     "volts": 48
+    },
+    "cubemars-ake90-8-kv35": {
+     "ratio": 1.53,
+     "row": "speed",
+     "u": 0.365,
+     "volts": 48
+    }
+   },
+   "smallest": "cubemars-ak60-39-v3-kv80"
+  },
+  "roll|331.8|slow_down|0.80": {
+   "motors": {
+    "cubemars-ak10-9-v3-kv60": {
+     "ratio": 3.09,
+     "row": "envelope",
+     "u": 0.484,
+     "volts": 48
+    },
+    "cubemars-ake60-8-kv80": {
+     "ratio": 3.51,
+     "row": "envelope",
+     "u": 1.529,
+     "volts": 24
+    },
+    "cubemars-ake80-8-kv30": {
+     "ratio": 2.96,
+     "row": "speed",
+     "u": 0.759,
+     "volts": 48
+    },
+    "cubemars-ake90-8-kv35": {
+     "ratio": 1.43,
+     "row": "speed",
+     "u": 0.341,
+     "volts": 48
+    }
+   },
+   "smallest": "cubemars-ak60-39-v3-kv80"
+  },
+  "roll|331.8|slow_down|0.90": {
+   "motors": {
+    "cubemars-ak10-9-v3-kv60": {
+     "ratio": 2.92,
+     "row": "speed",
+     "u": 0.456,
+     "volts": 48
+    },
+    "cubemars-ake60-8-kv80": {
+     "ratio": 3.51,
+     "row": "envelope",
+     "u": 1.359,
+     "volts": 24
+    },
+    "cubemars-ake80-8-kv30": {
+     "ratio": 2.79,
+     "row": "speed",
+     "u": 0.715,
+     "volts": 48
+    },
+    "cubemars-ake90-8-kv35": {
+     "ratio": 1.35,
+     "row": "speed",
+     "u": 0.322,
+     "volts": 48
+    }
+   },
+   "smallest": "cubemars-ak60-39-v3-kv80"
+  },
+  "roll|331.8|slow_down|0.95": {
+   "motors": {
+    "cubemars-ak10-9-v3-kv60": {
+     "ratio": 2.84,
+     "row": "speed",
+     "u": 0.443,
+     "volts": 48
+    },
+    "cubemars-ake60-8-kv80": {
+     "ratio": 3.51,
+     "row": "envelope",
+     "u": 1.288,
+     "volts": 24
+    },
+    "cubemars-ake80-8-kv30": {
+     "ratio": 2.71,
+     "row": "envelope",
+     "u": 0.696,
+     "volts": 48
+    },
+    "cubemars-ake90-8-kv35": {
+     "ratio": 1.31,
+     "row": "envelope",
+     "u": 0.313,
+     "volts": 48
+    }
+   },
+   "smallest": "cubemars-ak60-39-v3-kv80"
+  },
   "roll|331.8|with_runs_rotor|0.70": {
    "motors": {
     "cubemars-ak10-9-v3-kv60": {
@@ -3630,6 +4558,18 @@
    "payload": "design",
    "rotor": true,
    "rule": "peaks",
+   "with_runs": true
+  },
+  "slow_down": {
+   "payload": "design",
+   "rotor": false,
+   "rule": "today",
+   "with_runs": true
+  },
+  "slow_down_rotor": {
+   "payload": "design",
+   "rotor": true,
+   "rule": "today",
    "with_runs": true
   },
   "with_runs": {
