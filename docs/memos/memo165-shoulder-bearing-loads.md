@@ -18,9 +18,10 @@ The base is the commit that records the loads. The test count is from the `fy te
 | Twist | 63 N | 79 N | **19.1 N m** | 16.6 (down the arm) | 7.9 N m |
 
 - **Whatever axes we choose,** no bearing at the shoulder centre sees more than 82 N or 19.9 N m from the simulated arm. That number survives a change of layout.
-- **Candidates.** Pitch and roll: a 25 x 41 x 8 mm crossed roller ring (THK RB2508, 50 g). Twist, inside the upper arm: a 20 x 36 x 8 mm ring (RB2008, 40 g).
+- **Bearing pick, changed after Joe read this: two ordinary 6805 ball bearings per axis,** 25 mm bore x 37 mm outside x 7 mm wide each, 20 mm apart, 27 mm long in all. They carry 2.1, 2.7 and 3.1 times the load on pitch, roll and twist. See finding 9.
+- **The smallest single rings that are strong enough** (bore x outside x width): 25 x 41 x 8 mm on pitch and roll (THK RB2508, 50 g), 20 x 36 x 8 mm on twist (RB2008, 40 g).
 - **Falls are not covered.** The fall cap is 20 kN and these rings are rated 3 to 4 kN. A separate stop has to take falls, as records 0025 and 0037 already say, and it has not been designed.
-- **Decision for Joe:** may the simulated loads go into the repo as a generated file beside the other shoulder data? Recommended: yes. The cable pull and everything resting on it stay out.
+- **Decided by Joe, 27 December:** the simulated loads go into the repo as a generated file beside the other shoulder data. The cable pull and everything resting on it stay out.
 - **What would change the conclusion:** bigger or smaller cable wheels, a stumble or faster walk that beats these loads, or axes that do not cross at one point.
 
 ![What loads the bearing](memo165-assets/what-loads-the-bearing.png)
@@ -78,6 +79,16 @@ At 60 mm from the centre RB2508 gives 1.84 on pitch and 1.97 on roll, and RB2008
 
 **8. Thin rings come loose, thicker ones can be preloaded.** THK's RAU rings are listed with 0 to 15 um of clearance and no preload. For the 20 mm size that is roughly 0.7 mm of play at the hand (estimate). The RB rings can be ordered preloaded.
 
+**9. Price and machining turn the pick from one ring to a plain pair.** The rings are bare: they need a stiff housing and a clamp flange, and the fit affects how the rollers load up, which Joe doubts their shop can hold. Joe also rules out second-hand bearings, because of counterfeits and used parts sold as new. Prices seen on 27 December 2026:
+
+| Per axis | Price new | Why |
+|---|---|---|
+| Two NSK 6805 | about 66 USD (33 each) | the pick: common size, preload set by a nut or shims; costs 27 mm of length |
+| THK RB2508 ring | 262 USD at a US dealer | strong enough, needs an accurate housing |
+| Matched NSK 7904C pair | 302 to 983 USD | stronger, preload ground in, too dear new |
+
+Two such pairs on crossing axes need about 106 mm, more than the rings' 84, so this pick makes room harder. Neither fits 58 mm. The layout has to solve that.
+
 ## Where the loads live and how they go stale
 
 - **Where:** `data/shoulder/joint_loads.json`, beside the other shoulder data, not in the upper-arm characterization file. That file describes one segment, whatever drives it. These loads change with the drive axes.
@@ -109,14 +120,12 @@ At 60 mm from the centre RB2508 gives 1.84 on pitch and 1.97 on roll, and RB2008
 ## My mistakes
 
 - I wrote the tests after the scripts, not first.
+- My first message to Joe gave the ring sizes without saying which number was the bore, and Joe read the bores as outside diameters. I then recommended the 7904 pair on surplus prices.
 - My first force capture sampled every fourth step and was redone at every step. The forces were also stored transposed at first; both were fixed before any number here.
-
-## Question for Joe
-
-- May the loads file and its two scripts go into the repo through a pull request? Recommended: yes.
 
 ## Sources
 
 - THK Cross-Roller Ring catalogue: https://rmkmechatronik.de/wp-content/uploads/2024/12/THK-Cross-Roller-Ring-Catalog.pdf
 - Kaydon Reali-Slim: http://www.kaydonbearings.com/RealiSlim_open_bearings_KAA_typeX.htm
 - NSK 7904C: https://www.nsk.com/engineering/7904c-sp-acbb-st-c.html ; 6805 from the bearing inputs of pull request 103 (NSK brochure).
+- Prices: 6805 https://rodavictoriausa.com/producto/6805-zz-nsk-6805zz-single-row-deep-groove-bearing-skf-koyo-61805-2z/ ; RB2508 https://rodavictoriausa.com/producto/thk-crossed-roller-bearings-rb2508-uuc0/ ; 7904C https://www.qualitybearingsonline.com/7904CTRDULP3NSK-Precision-Angular-Contact20x37x9mm/ and https://www.motion.com/products/sku/00115608
