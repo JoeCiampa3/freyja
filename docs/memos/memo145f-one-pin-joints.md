@@ -11,7 +11,7 @@ STATE: not run. Side branch (`claude/project-thread-n36n2e`), no pull request. S
 - **Partway down it fails without springs:** the low joints go to their stops first and the outline is 56 mm off.
 - **Springs at the five forward-back joints help everything.** At 110 N m each in a full bow: partway 33 mm outline and 4 mm shape, forward-back 137 N m, so one AKH70-48 at 2:1 (148 rated) on published ratings and today's 1.5 rule.
 - **Cable life is still short.** Pins alone give about 1.25 times for the back cables and 2.1 to 2.3 for the side ones. With the springs, about 4 times for the back. The target needs 10 to 100 times.
-- **The springs are not placed.** They store 8 to 17 J each, 55 J in all, roughly 0.7 kg of spring steel.
+- **The springs are not placed** (now placed in memo 145g). They store 8 to 17 J each, 55 J in all, roughly 0.7 kg of spring steel.
 - Recommendation: check whether those springs fit before drawing anything. If they do not, the forward-back motors stay at two.
 
 ![Pins](memo145-assets/pin-joints.png)
