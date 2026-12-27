@@ -28,7 +28,16 @@ STATE: not run. Side branch (`claude/project-thread-n36n2e`), no pull request. S
 - Place found (workbench frame, mm, right side): lower pivot ring round the motor (74.9, 958.3, 49.4), upper eye (87.0, 1232.7, 38.5). Length 199 to 293, bow stroke 63.
 - Assumed: motor 80 x 30 housed, 45 mm radius with its pivot ring; screw 16 x 4, 8900 N dynamic rating, 0.90 efficiency; column 25 mm radius; 2 mm to bone, 5 mm under skin for the motor in every pose, 53.3 mm clear at each hip joint.
 - Leaning back and to the side at once with a load held to one side is 1232 N: inside the motor's peak (1.31 of 2.4 N m), above what it can hold (1.09 of 0.8 with 1.25). Corners are check-only under record 0049.
+- Catching a stumble: the controller's highest lower-back load, about 216 N m, needs up to 1.57 of the motor's 2.4 N m peak, 2.35 with the 1.5 factor (worst of -10 to 25 deg of bend). It passes with almost nothing over. Speed in a stumble was not checked.
+- Drive size, motors and screws only, without housings, drivers or brackets: about 1.3 kg and 0.5 l hinged, 4.2 kg and 1.6 l for three AKH70-48.
 - Tie rods carry about 1.4 kN at a 25 mm offset.
+
+## Other ideas looked at
+
+- One joint instead of two: misses the nine-pivot curve by about 20 mm at best (L3/4) and 40 mm or more elsewhere.
+- Passive vertebrae between and around the two joints, only to shape the back under the skin: compatible with this design, carry no load, not drawn.
+- A spring for the bow: not needed for motor size here. It would cut heat in long bows.
+- A brake on each motor shaft would lock the back for walking or standing with the power off. A ball screw alone does not hold itself. Not sized.
 
 ## Not settled
 
