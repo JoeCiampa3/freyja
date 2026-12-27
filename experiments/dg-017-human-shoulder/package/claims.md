@@ -45,7 +45,7 @@ turning wheels at that crossing, the ropes' twist over 64 degrees of hinge, roll
 C15: It needs a third motor. Over 400 strokes between any of the 799 required directions the hinge asks for up to 24.1 N m, 206 deg/s and 39 W, more than either other axis (roll 18.3 N m, pitch 11.2). Pitch and roll hold what they hold
 on today's fixed joint, within 0.3 N m. `gimbal_loads.py`.
 C16: Three AKE80-8 motors carry those strokes within rated torque and speed (at most 91 % on roll and 86 % on pitch; the hinge 65 and 76 %) with ropes at 2:1, 2:1 and 3.3:1, on assumed rope path efficiencies of 0.80 to 0.92. `drive_check.py`.
-C17: No way was found to carry both motors on the moving part without a dent of 46 mm or more in the ribs. One 69 mm flat motor alone, turned about 80 degrees off its axis so that its rope needs turning wheels, needs 25 mm (against 18.6 for the
+C17: No way was found to carry both motors on the moving part without a dent of 46 mm or more in the ribs. One 69 mm flat motor alone, turned 62 degrees off the pitch axis so that its rope needs turning wheels, needs 25 mm (against 18.6 for the
 layout without it); lined up, 46. A long thin drive laid like a muscle needs 34 mm or more (the referee's best on the earlier layout; 40 in six runs here); its size is an estimate. Best of 1 to 3 seeds each. `motors.py`, `muscles.py`.
 C18: The three AKE80-8 and the hinge's rope wheel fit inside one side of an otherwise EMPTY rib cage, within 0.4 mm; five of eight seeds find it, on a rib and spine map that now covers 330 mm under the shoulder. What else has to live there
 and the ropes from motor to hinge are not in the test. `cage_motors.py BBB 1` to `8`, `build_cage.py`.
