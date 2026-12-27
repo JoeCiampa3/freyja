@@ -1,0 +1,812 @@
+{
+ "today": {
+  "group": {
+   "arm hanging": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "walking, arm back": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "walking, arm forward": [
+    -2.8,
+    -4.0,
+    -5.5
+   ],
+   "reaching forward": [
+    3.7,
+    -20.0,
+    -41.1
+   ],
+   "hand to face": [
+    -0.4,
+    -13.8,
+    -25.3
+   ],
+   "out to the side": [
+    32.2,
+    -35.3,
+    -56.4
+   ],
+   "overhead": [
+    32.4,
+    -51.8,
+    -79.9
+   ]
+  },
+  "subject": {
+   "arm hanging": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "walking, arm back": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "walking, arm forward": [
+    -1.5,
+    0.3,
+    1.8
+   ],
+   "reaching forward": [
+    -7.8,
+    6.8,
+    -22.3
+   ],
+   "hand to face": [
+    -4.9,
+    3.6,
+    -5.6
+   ],
+   "out to the side": [
+    20.6,
+    -8.6,
+    -37.6
+   ],
+   "overhead": [
+    7.6,
+    -5.7,
+    -58.6
+   ]
+  }
+ },
+ "offsets": [
+  {
+   "kind": "pitch-roll",
+   "mm": -20,
+   "group": {
+    "arm hanging": 0.0,
+    "walking, arm back": 6.4,
+    "walking, arm forward": 9.2,
+    "reaching forward": 40.7,
+    "hand to face": 31.0,
+    "out to the side": 81.0,
+    "overhead": 89.0
+   },
+   "subject": {
+    "arm hanging": 0.0,
+    "walking, arm back": 6.4,
+    "walking, arm forward": 5.9,
+    "reaching forward": 21.2,
+    "hand to face": 18.2,
+    "out to the side": 50.8,
+    "overhead": 47.1
+   },
+   "moved_by_offset": {
+    "arm hanging": 0.0,
+    "walking, arm back": 6.4,
+    "walking, arm forward": 6.7,
+    "reaching forward": 32.7,
+    "hand to face": 25.1,
+    "out to the side": 19.2,
+    "overhead": 37.5
+   }
+  },
+  {
+   "kind": "pitch-roll",
+   "mm": -15,
+   "group": {
+    "arm hanging": 0.0,
+    "walking, arm back": 4.8,
+    "walking, arm forward": 8.3,
+    "reaching forward": 39.6,
+    "hand to face": 28.4,
+    "out to the side": 78.8,
+    "overhead": 90.6
+   },
+   "subject": {
+    "arm hanging": 0.0,
+    "walking, arm back": 4.8,
+    "walking, arm forward": 4.4,
+    "reaching forward": 17.0,
+    "hand to face": 12.2,
+    "out to the side": 48.4,
+    "overhead": 47.8
+   },
+   "moved_by_offset": {
+    "arm hanging": 0.0,
+    "walking, arm back": 4.8,
+    "walking, arm forward": 5.0,
+    "reaching forward": 24.6,
+    "hand to face": 18.8,
+    "out to the side": 14.4,
+    "overhead": 28.1
+   }
+  },
+  {
+   "kind": "pitch-roll",
+   "mm": -10,
+   "group": {
+    "arm hanging": 0.0,
+    "walking, arm back": 3.2,
+    "walking, arm forward": 7.6,
+    "reaching forward": 40.1,
+    "hand to face": 27.2,
+    "out to the side": 76.9,
+    "overhead": 93.1
+   },
+   "subject": {
+    "arm hanging": 0.0,
+    "walking, arm back": 3.2,
+    "walking, arm forward": 3.0,
+    "reaching forward": 16.1,
+    "hand to face": 6.5,
+    "out to the side": 46.4,
+    "overhead": 50.2
+   },
+   "moved_by_offset": {
+    "arm hanging": 0.0,
+    "walking, arm back": 3.2,
+    "walking, arm forward": 3.4,
+    "reaching forward": 16.4,
+    "hand to face": 12.6,
+    "out to the side": 9.6,
+    "overhead": 18.8
+   }
+  },
+  {
+   "kind": "pitch-roll",
+   "mm": -5,
+   "group": {
+    "arm hanging": 0.0,
+    "walking, arm back": 1.6,
+    "walking, arm forward": 7.3,
+    "reaching forward": 42.3,
+    "hand to face": 27.3,
+    "out to the side": 75.3,
+    "overhead": 96.5
+   },
+   "subject": {
+    "arm hanging": 0.0,
+    "walking, arm back": 1.6,
+    "walking, arm forward": 2.1,
+    "reaching forward": 19.1,
+    "hand to face": 4.0,
+    "out to the side": 44.8,
+    "overhead": 54.2
+   },
+   "moved_by_offset": {
+    "arm hanging": 0.0,
+    "walking, arm back": 1.6,
+    "walking, arm forward": 1.7,
+    "reaching forward": 8.2,
+    "hand to face": 6.3,
+    "out to the side": 4.8,
+    "overhead": 9.4
+   }
+  },
+  {
+   "kind": "pitch-roll",
+   "mm": 5,
+   "group": {
+    "arm hanging": 0.0,
+    "walking, arm back": 1.6,
+    "walking, arm forward": 7.8,
+    "reaching forward": 50.5,
+    "hand to face": 31.6,
+    "out to the side": 72.8,
+    "overhead": 105.4
+   },
+   "subject": {
+    "arm hanging": 0.0,
+    "walking, arm back": 1.6,
+    "walking, arm forward": 3.5,
+    "reaching forward": 31.3,
+    "hand to face": 14.1,
+    "out to the side": 43.1,
+    "overhead": 65.5
+   },
+   "moved_by_offset": {
+    "arm hanging": 0.0,
+    "walking, arm back": 1.6,
+    "walking, arm forward": 1.7,
+    "reaching forward": 8.2,
+    "hand to face": 6.3,
+    "out to the side": 4.8,
+    "overhead": 9.4
+   }
+  },
+  {
+   "kind": "pitch-roll",
+   "mm": 10,
+   "group": {
+    "arm hanging": 0.0,
+    "walking, arm back": 3.2,
+    "walking, arm forward": 8.5,
+    "reaching forward": 56.0,
+    "hand to face": 35.2,
+    "out to the side": 72.1,
+    "overhead": 110.8
+   },
+   "subject": {
+    "arm hanging": 0.0,
+    "walking, arm back": 3.2,
+    "walking, arm forward": 5.0,
+    "reaching forward": 38.5,
+    "hand to face": 20.2,
+    "out to the side": 43.0,
+    "overhead": 72.4
+   },
+   "moved_by_offset": {
+    "arm hanging": 0.0,
+    "walking, arm back": 3.2,
+    "walking, arm forward": 3.4,
+    "reaching forward": 16.4,
+    "hand to face": 12.6,
+    "out to the side": 9.6,
+    "overhead": 18.8
+   }
+  },
+  {
+   "kind": "pitch-roll",
+   "mm": 15,
+   "group": {
+    "arm hanging": 0.0,
+    "walking, arm back": 4.8,
+    "walking, arm forward": 9.5,
+    "reaching forward": 62.0,
+    "hand to face": 39.5,
+    "out to the side": 71.6,
+    "overhead": 116.6
+   },
+   "subject": {
+    "arm hanging": 0.0,
+    "walking, arm back": 4.8,
+    "walking, arm forward": 6.5,
+    "reaching forward": 46.1,
+    "hand to face": 26.4,
+    "out to the side": 43.5,
+    "overhead": 79.7
+   },
+   "moved_by_offset": {
+    "arm hanging": 0.0,
+    "walking, arm back": 4.8,
+    "walking, arm forward": 5.0,
+    "reaching forward": 24.6,
+    "hand to face": 18.8,
+    "out to the side": 14.4,
+    "overhead": 28.1
+   }
+  },
+  {
+   "kind": "pitch-roll",
+   "mm": 20,
+   "group": {
+    "arm hanging": 0.0,
+    "walking, arm back": 6.4,
+    "walking, arm forward": 10.6,
+    "reaching forward": 68.5,
+    "hand to face": 44.3,
+    "out to the side": 71.5,
+    "overhead": 123.0
+   },
+   "subject": {
+    "arm hanging": 0.0,
+    "walking, arm back": 6.4,
+    "walking, arm forward": 8.1,
+    "reaching forward": 53.9,
+    "hand to face": 32.6,
+    "out to the side": 44.5,
+    "overhead": 87.5
+   },
+   "moved_by_offset": {
+    "arm hanging": 0.0,
+    "walking, arm back": 6.4,
+    "walking, arm forward": 6.7,
+    "reaching forward": 32.7,
+    "hand to face": 25.1,
+    "out to the side": 19.2,
+    "overhead": 37.5
+   }
+  },
+  {
+   "kind": "roll-twist",
+   "mm": -20,
+   "group": {
+    "arm hanging": 0.0,
+    "walking, arm back": 6.1,
+    "walking, arm forward": 10.1,
+    "reaching forward": 34.4,
+    "hand to face": 24.5,
+    "out to the side": 56.2,
+    "overhead": 92.7
+   },
+   "subject": {
+    "arm hanging": 0.0,
+    "walking, arm back": 6.1,
+    "walking, arm forward": 3.9,
+    "reaching forward": 12.2,
+    "hand to face": 8.8,
+    "out to the side": 30.5,
+    "overhead": 55.2
+   },
+   "moved_by_offset": {
+    "arm hanging": 0.0,
+    "walking, arm back": 6.1,
+    "walking, arm forward": 5.6,
+    "reaching forward": 17.9,
+    "hand to face": 15.8,
+    "out to the side": 21.0,
+    "overhead": 9.4
+   }
+  },
+  {
+   "kind": "roll-twist",
+   "mm": -15,
+   "group": {
+    "arm hanging": 0.0,
+    "walking, arm back": 4.6,
+    "walking, arm forward": 9.2,
+    "reaching forward": 36.8,
+    "hand to face": 24.7,
+    "out to the side": 60.4,
+    "overhead": 94.6
+   },
+   "subject": {
+    "arm hanging": 0.0,
+    "walking, arm back": 4.6,
+    "walking, arm forward": 2.6,
+    "reaching forward": 14.2,
+    "hand to face": 5.3,
+    "out to the side": 33.1,
+    "overhead": 56.1
+   },
+   "moved_by_offset": {
+    "arm hanging": 0.0,
+    "walking, arm back": 4.6,
+    "walking, arm forward": 4.2,
+    "reaching forward": 13.4,
+    "hand to face": 11.9,
+    "out to the side": 15.8,
+    "overhead": 7.0
+   }
+  },
+  {
+   "kind": "roll-twist",
+   "mm": -10,
+   "group": {
+    "arm hanging": 0.0,
+    "walking, arm back": 3.0,
+    "walking, arm forward": 8.4,
+    "reaching forward": 39.6,
+    "hand to face": 25.5,
+    "out to the side": 64.8,
+    "overhead": 96.6
+   },
+   "subject": {
+    "arm hanging": 0.0,
+    "walking, arm back": 3.0,
+    "walking, arm forward": 1.5,
+    "reaching forward": 17.2,
+    "hand to face": 3.2,
+    "out to the side": 36.2,
+    "overhead": 57.1
+   },
+   "moved_by_offset": {
+    "arm hanging": 0.0,
+    "walking, arm back": 3.0,
+    "walking, arm forward": 2.8,
+    "reaching forward": 8.9,
+    "hand to face": 7.9,
+    "out to the side": 10.5,
+    "overhead": 4.7
+   }
+  },
+  {
+   "kind": "roll-twist",
+   "mm": -5,
+   "group": {
+    "arm hanging": 0.0,
+    "walking, arm back": 1.5,
+    "walking, arm forward": 7.8,
+    "reaching forward": 42.6,
+    "hand to face": 26.9,
+    "out to the side": 69.3,
+    "overhead": 98.6
+   },
+   "subject": {
+    "arm hanging": 0.0,
+    "walking, arm back": 1.5,
+    "walking, arm forward": 1.4,
+    "reaching forward": 20.7,
+    "hand to face": 4.9,
+    "out to the side": 39.8,
+    "overhead": 58.2
+   },
+   "moved_by_offset": {
+    "arm hanging": 0.0,
+    "walking, arm back": 1.5,
+    "walking, arm forward": 1.4,
+    "reaching forward": 4.5,
+    "hand to face": 4.0,
+    "out to the side": 5.3,
+    "overhead": 2.3
+   }
+  },
+  {
+   "kind": "roll-twist",
+   "mm": 5,
+   "group": {
+    "arm hanging": 0.0,
+    "walking, arm back": 1.5,
+    "walking, arm forward": 7.2,
+    "reaching forward": 49.3,
+    "hand to face": 31.1,
+    "out to the side": 78.6,
+    "overhead": 102.6
+   },
+   "subject": {
+    "arm hanging": 0.0,
+    "walking, arm back": 1.5,
+    "walking, arm forward": 3.6,
+    "reaching forward": 28.6,
+    "hand to face": 12.0,
+    "out to the side": 47.9,
+    "overhead": 60.6
+   },
+   "moved_by_offset": {
+    "arm hanging": 0.0,
+    "walking, arm back": 1.5,
+    "walking, arm forward": 1.4,
+    "reaching forward": 4.5,
+    "hand to face": 4.0,
+    "out to the side": 5.3,
+    "overhead": 2.3
+   }
+  },
+  {
+   "kind": "roll-twist",
+   "mm": 10,
+   "group": {
+    "arm hanging": 0.0,
+    "walking, arm back": 3.0,
+    "walking, arm forward": 7.3,
+    "reaching forward": 53.0,
+    "hand to face": 33.7,
+    "out to the side": 83.4,
+    "overhead": 104.6
+   },
+   "subject": {
+    "arm hanging": 0.0,
+    "walking, arm back": 3.0,
+    "walking, arm forward": 4.9,
+    "reaching forward": 32.8,
+    "hand to face": 15.9,
+    "out to the side": 52.3,
+    "overhead": 61.9
+   },
+   "moved_by_offset": {
+    "arm hanging": 0.0,
+    "walking, arm back": 3.0,
+    "walking, arm forward": 2.8,
+    "reaching forward": 8.9,
+    "hand to face": 7.9,
+    "out to the side": 10.5,
+    "overhead": 4.7
+   }
+  },
+  {
+   "kind": "roll-twist",
+   "mm": 15,
+   "group": {
+    "arm hanging": 0.0,
+    "walking, arm back": 4.6,
+    "walking, arm forward": 7.7,
+    "reaching forward": 56.7,
+    "hand to face": 36.5,
+    "out to the side": 88.2,
+    "overhead": 106.7
+   },
+   "subject": {
+    "arm hanging": 0.0,
+    "walking, arm back": 4.6,
+    "walking, arm forward": 6.3,
+    "reaching forward": 37.0,
+    "hand to face": 19.8,
+    "out to the side": 56.8,
+    "overhead": 63.3
+   },
+   "moved_by_offset": {
+    "arm hanging": 0.0,
+    "walking, arm back": 4.6,
+    "walking, arm forward": 4.2,
+    "reaching forward": 13.4,
+    "hand to face": 11.9,
+    "out to the side": 15.8,
+    "overhead": 7.0
+   }
+  },
+  {
+   "kind": "roll-twist",
+   "mm": 20,
+   "group": {
+    "arm hanging": 0.0,
+    "walking, arm back": 6.1,
+    "walking, arm forward": 8.3,
+    "reaching forward": 60.5,
+    "hand to face": 39.6,
+    "out to the side": 93.0,
+    "overhead": 108.7
+   },
+   "subject": {
+    "arm hanging": 0.0,
+    "walking, arm back": 6.1,
+    "walking, arm forward": 7.7,
+    "reaching forward": 41.2,
+    "hand to face": 23.7,
+    "out to the side": 61.4,
+    "overhead": 64.7
+   },
+   "moved_by_offset": {
+    "arm hanging": 0.0,
+    "walking, arm back": 6.1,
+    "walking, arm forward": 5.6,
+    "reaching forward": 17.9,
+    "hand to face": 15.8,
+    "out to the side": 21.0,
+    "overhead": 9.4
+   }
+  }
+ ],
+ "best": {
+  "mean_today_mm": {
+   "group": 41.2,
+   "subject": 22.8
+  },
+  "5": {
+   "pitch_axis_mm": [
+    -1.9,
+    4.1,
+    2.2
+   ],
+   "roll_axis_mm": [
+    1.9,
+    2.4,
+    4.0
+   ],
+   "axes_apart_mm": -2.0,
+   "mean_mm": {
+    "group": 35.8,
+    "subject": 19.9
+   },
+   "group": {
+    "arm hanging": 0.0,
+    "walking, arm back": 2.0,
+    "walking, arm forward": 5.9,
+    "reaching forward": 37.6,
+    "hand to face": 22.9,
+    "out to the side": 66.5,
+    "overhead": 90.6
+   },
+   "subject": {
+    "arm hanging": 0.0,
+    "walking, arm back": 2.0,
+    "walking, arm forward": 2.7,
+    "reaching forward": 20.6,
+    "hand to face": 7.2,
+    "out to the side": 36.0,
+    "overhead": 51.4
+   }
+  },
+  "10": {
+   "pitch_axis_mm": [
+    -3.9,
+    8.2,
+    4.3
+   ],
+   "roll_axis_mm": [
+    3.5,
+    4.6,
+    8.2
+   ],
+   "axes_apart_mm": -4.0,
+   "mean_mm": {
+    "group": 30.6,
+    "subject": 18.4
+   },
+   "group": {
+    "arm hanging": 0.0,
+    "walking, arm back": 4.0,
+    "walking, arm forward": 4.7,
+    "reaching forward": 29.3,
+    "hand to face": 17.2,
+    "out to the side": 59.7,
+    "overhead": 80.6
+   },
+   "subject": {
+    "arm hanging": 0.0,
+    "walking, arm back": 4.0,
+    "walking, arm forward": 4.1,
+    "reaching forward": 19.7,
+    "hand to face": 10.8,
+    "out to the side": 28.8,
+    "overhead": 44.0
+   }
+  },
+  "15": {
+   "pitch_axis_mm": [
+    -6.0,
+    12.2,
+    6.3
+   ],
+   "roll_axis_mm": [
+    5.0,
+    6.6,
+    12.5
+   ],
+   "axes_apart_mm": -6.0,
+   "mean_mm": {
+    "group": 26.0,
+    "subject": 18.0
+   },
+   "group": {
+    "arm hanging": 0.0,
+    "walking, arm back": 6.1,
+    "walking, arm forward": 4.0,
+    "reaching forward": 21.3,
+    "hand to face": 12.2,
+    "out to the side": 53.4,
+    "overhead": 70.6
+   },
+   "subject": {
+    "arm hanging": 0.0,
+    "walking, arm back": 6.1,
+    "walking, arm forward": 5.9,
+    "reaching forward": 22.2,
+    "hand to face": 16.2,
+    "out to the side": 22.4,
+    "overhead": 38.1
+   }
+  },
+  "20": {
+   "pitch_axis_mm": [
+    -7.4,
+    15.4,
+    8.0
+   ],
+   "roll_axis_mm": [
+    6.6,
+    8.6,
+    16.8
+   ],
+   "axes_apart_mm": -8.5,
+   "mean_mm": {
+    "group": 23.0,
+    "subject": 18.4
+   },
+   "group": {
+    "arm hanging": 0.0,
+    "walking, arm back": 7.9,
+    "walking, arm forward": 4.1,
+    "reaching forward": 15.0,
+    "hand to face": 9.4,
+    "out to the side": 48.1,
+    "overhead": 62.8
+   },
+   "subject": {
+    "arm hanging": 0.0,
+    "walking, arm back": 7.9,
+    "walking, arm forward": 7.3,
+    "reaching forward": 25.7,
+    "hand to face": 20.7,
+    "out to the side": 17.6,
+    "overhead": 34.9
+   }
+  },
+  "30": {
+   "pitch_axis_mm": [
+    -5.7,
+    15.7,
+    9.3
+   ],
+   "roll_axis_mm": [
+    11.1,
+    14.5,
+    23.8
+   ],
+   "axes_apart_mm": -16.9,
+   "mean_mm": {
+    "group": 21.8,
+    "subject": 17.5
+   },
+   "group": {
+    "arm hanging": 0.0,
+    "walking, arm back": 9.4,
+    "walking, arm forward": 5.6,
+    "reaching forward": 13.0,
+    "hand to face": 10.5,
+    "out to the side": 41.0,
+    "overhead": 64.1
+   },
+   "subject": {
+    "arm hanging": 0.0,
+    "walking, arm back": 9.4,
+    "walking, arm forward": 7.5,
+    "reaching forward": 23.5,
+    "hand to face": 20.4,
+    "out to the side": 11.7,
+    "overhead": 36.7
+   }
+  },
+  "45": {
+   "pitch_axis_mm": [
+    -5.2,
+    15.7,
+    9.6
+   ],
+   "roll_axis_mm": [
+    12.2,
+    15.9,
+    24.9
+   ],
+   "axes_apart_mm": -18.4,
+   "mean_mm": {
+    "group": 21.7,
+    "subject": 17.5
+   },
+   "group": {
+    "arm hanging": 0.0,
+    "walking, arm back": 9.7,
+    "walking, arm forward": 6.0,
+    "reaching forward": 12.9,
+    "hand to face": 10.9,
+    "out to the side": 39.6,
+    "overhead": 64.8
+   },
+   "subject": {
+    "arm hanging": 0.0,
+    "walking, arm back": 9.7,
+    "walking, arm forward": 7.5,
+    "reaching forward": 23.1,
+    "hand to face": 20.4,
+    "out to the side": 11.4,
+    "overhead": 37.6
+   }
+  }
+ },
+ "nearer": {
+  "group": {
+   "arm hanging": 0,
+   "walking, arm back": 0,
+   "walking, arm forward": 3,
+   "reaching forward": 8,
+   "hand to face": 7,
+   "out to the side": 8,
+   "overhead": 8
+  },
+  "subject": {
+   "arm hanging": 0,
+   "walking, arm back": 0,
+   "walking, arm forward": 3,
+   "reaching forward": 8,
+   "hand to face": 5,
+   "out to the side": 7,
+   "overhead": 8
+  }
+ }
+}
