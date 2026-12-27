@@ -25,7 +25,7 @@ STATE: not run. Side branch (`claude/project-thread-n36n2e`), no pull request. S
 | 80 | 107 | 161 | 8.0 | 42 | 40 |
 | 110 | 82 | 137 | 6.2 | 72 | 55 |
 
-- Bearing: two HK1010 (10 x 14 x 10 mm) per pin, static rating 5.51 kN (JTEKT product page). Load 2.0 kN each at the 4.04 kN peak plus about 1.0 kN from the off-axis moment (estimate), 4.5 kN with the 1.5 factor.
+- Bearing: two HK1010 (10 x 14 x 10 mm) per pin, static rating 5.51 kN (JTEKT product page). Load 2.0 kN each at the 4.04 kN peak plus about 1.0 kN from the off-axis moment (estimate), 4.5 kN with the 1.5 factor. Corrected in memo 145g: the sideways pins see up to 5.4 kN, or 7.5 kN with springs.
 - Clearance at the settled cable places, mm, least of side cable, front cable and height: T9/10 0.7, T10/11 0.7, T11/12 0.7, T12/L1 2.0, L1/2 1.4, L2/3 3.9, L3/4 4.6, L4/5 4.6, L5/S1 5.8. Assumes a 9 mm ear radius, 5 mm plates and 1 mm gaps. Not drawn as parts.
 - Forward range used, deg: 16.7, 7.9, 8.3, 12.9, 9.1. With today's split of the range the full bow is 70 mm off, so the top joint's 17 deg is what fixes the look. Side lean: 14 mm outline, 9 mm shape.
 - Moving the upper back cables in, so cable distance follows the load, fixes the sharing only with a load in the hands.
