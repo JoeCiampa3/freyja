@@ -57,10 +57,10 @@ def _under(robot, q, rng=None):
 def test_the_routine_visits_every_place_at_both_depths_and_bows_last():
     todo, (up, deep) = sm.plan(), sm.CROUCH_DEG
     p = sm.places(todo)
-    assert sorted(todo) == sorted([(d, to) for d in (up, deep) for to in (*sm.PLACES.values(), sm.BOW)] + [(up, to) for to in sm.BOWS])
-    assert todo[0] == (deep, sm.PLACES["middle"]) and todo[-2 - len(sm.BOWS):] == [(up, sm.BOW), *((up, to) for to in sm.BOWS), (deep, sm.BOW)]
+    assert sorted(todo) == sorted([(d, to) for d in (up, deep) for to in sm.PLACES.values()] + [(up, to) for to in (sm.BOW, *sm.BOWS)])
+    assert todo[0] == (deep, sm.PLACES["middle"]) and todo[-1 - len(sm.BOWS):] == [(up, to) for to in (sm.BOW, *sm.BOWS)]
     assert p[0] == (0.0, *sm.LOOK_S, up, sm.PLACES["middle"]) and [x[3:] for x in p[1:]] == todo
-    assert all(b[0] == a[2] and a[0] < a[1] < a[2] for a, b in zip(p, p[1:])) and 35.0 < p[-1][2] < 50.0
+    assert all(b[0] == a[2] and a[0] < a[1] < a[2] for a, b in zip(p, p[1:])) and 30.0 < p[-1][2] < 50.0
 
 
 def test_a_step_ends_a_round_and_the_next_goes_on_after_the_place_that_caused_it(monkeypatch):
@@ -307,6 +307,23 @@ def test_a_committed_set_names_what_every_body_measured(path):
     r = json.loads(path.read_text(encoding="utf-8"))
     assert r["count"] == pb.COUNT and all(b["measured"]["rounds"] and len(b["measured"]["tilt_deg"]) == 2 for b in r["bodies"])
     assert set(r["share_errors"]) == set(sm.LEGS)
+
+
+@pytest.mark.parametrize("place, trimmed", [((3.0, (0.0, 0.0, 0.0)), False), ((35.0, (0.0, 0.055, 0.0)), False), ((3.0, sm.BOWS[0]), True)])
+def test_her_weight_is_trimmed_against_drift_in_the_bows_only(place, trimmed):
+    """Trimmed in the deep crouch too, practice body 1005 fell in the third place."""
+    su = proto.setup(SCN, 0, gates=GATES, options=OPTIONS)
+    module = proto.simrun.load_controller(SCN["controller"], None)
+    routine = sm.Routine(module, [place])
+    proto.make_driver(routine, su, SCN["params"])
+    half = np.array([0.0, 0.0, 0.5 * su.derived.model.body_mass.sum() * 9.81])
+    o = {"qpos": su.data.qpos.copy(), "qvel": su.data.qvel.copy(), "foot_force": {s: half.copy() for s in proto.SIDES}, "command": (0.0, 0.0, 0.0),
+         "cells": {s: np.full(4, half[2] / 4) for s in proto.SIDES}}
+    routine.act({**o, "t": 0.0})
+    routine.home = routine.home + 0.05                      # she stands 5 cm beside where she wants to be
+    for k in range(5):
+        routine.act({**o, "t": routine.places[1][0] + 0.002 * k})
+    assert (np.linalg.norm(routine.trim) > 1e-4) == trimmed
 
 
 def test_once_a_foot_has_moved_she_straightens_up_and_is_left_where_she_stands():

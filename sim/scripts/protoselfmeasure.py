@@ -53,7 +53,7 @@ CELL_GAIN = 0.01                       # each load cell's reading is off by up t
 CROUCH_DEG = (3.0, 35.0)               # the depths; the first is how she stands in every task
 # where her weight goes (m: forward, left of where she stands) and how far the trunk bows forward (deg); the bow is what loads the hips
 PLACES = {"middle": (0.0, 0.0, 0.0), "left": (0.0, 0.055, 0.0), "right": (0.0, -0.055, 0.0), "front": (0.04, 0.0, 0.0), "back": (-0.03, 0.0, 0.0)}
-BOW = (0.0, 0.0, 5.0)                  # 10 deg made body 6 step in the deep crouch even with every error known
+BOW = (0.0, 0.0, 5.0)
 # upright only, her weight held 2 cm back: standing asks 5 N m of a forward hip, these about 17, the fast walk 138. At 15 deg three of four
 # weak practice bodies had to step
 BOWS = [(-0.02, 0.0, 10.0), (-0.02, 0.04, 10.0), (-0.02, -0.04, 10.0)]
@@ -61,7 +61,8 @@ BOW_RATE_DEG_S, CROUCH_RATE_DEG_S = 5.0, 15.0
 LOOK_S = (1.0, 2.5)                    # the first stand is measured between these: a weak body is soon forced to step
 MOVE_S, HOLD_S = 1.4, 0.6              # then per place the least time to get there, and the time measured in
 # her balance law has no memory: with masses and motors that differ from what she believes, a bow of 10 deg carried her weight 3 to 7 cm
-# forward of where she wanted it, over the toes, and she had to step. The place aimed at is moved against what is left, at this rate
+# forward of where she wanted it, over the toes, and she had to step. The place aimed at is moved against what is left, at this rate, in
+# the bows only: in the deep crouch practice body 1005 fell of it
 TRIM_PER_S = 2.0
 MAX_ROUNDS = 4                         # the look and up to three routines
 # one-sigma sizes of what is not known beforehand: shares around 1, a constant offset per joint, the forces the cells do not feel, the fit
@@ -77,9 +78,10 @@ PRIORS = {"share": 0.1, "offset_nm": 0.3, "side_n": 40.0, "twist_nm": 5.0, "bala
 
 def plan() -> list:
     """[(knee deg, (forward m, left m, bow deg))], every place of the routine in order: the deep crouch first, because it loads the knees,
-    then upright, the bows upright and, last because it is the hardest, the bow in the deep crouch."""
+    then upright, last the bows. No bow in the deep crouch: five of six weak bodies stepped or fell in it, and leaving it out moved no share
+    by more than 0.002."""
     up, deep = CROUCH_DEG
-    return [(d, x) for d in (deep, up) for x in PLACES.values()] + [(up, x) for x in (BOW, *BOWS)] + [(deep, BOW)]
+    return [(d, x) for d in (deep, up) for x in PLACES.values()] + [(up, x) for x in (BOW, *BOWS)]
 
 
 def places(todo) -> list:
