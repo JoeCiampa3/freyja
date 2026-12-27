@@ -1,6 +1,6 @@
 # Memo 145d: cable spine against a two-hinge spine
 
-STATE: not run. Side branch (`claude/project-thread-n36n2e`), no pull request. Sizing calculation only, not refereed.
+STATE: not run. Side branch (`claude/project-thread-n36n2e`), no pull request. Sizing calculation only, not refereed. **Corrected by memo 145e: the 8 mm, the tie rods, the room and the weights.**
 
 ## Decision summary
 
