@@ -12,11 +12,22 @@ from scipy.spatial.transform import Rotation as Ro
 from cone import blade, cap, angles, PKG, ROOT, SJC, rot, h, human, direction
 from paths import targets, GRID, POSES
 import girdle_loads as gl
-from load import load
+from scipy.ndimage import map_coordinates
 SRC = ("group", "subject"); TG = {s: targets(s, GRID) for s in SRC}; W = np.array([1.0 if e <= 108 else 0.5 for e, _ in GRID]); W /= W.sum()
-QB = Ro.from_matrix(np.array([blade(e, p) for e, p in GRID])).as_quat(); ROOM = load()["room"]; G = ROOM.G
-WALL, SKIN, SPINE = G.f["wall"] - 2.0, G.f["thorax"], G.f["spine"]                # mm outside the ribs with 2 mm gap; mm under the shell; mm from the spine
+QB = Ro.from_matrix(np.array([blade(e, p) for e, p in GRID])).as_quat(); Z = dict(np.load(PKG / "data/room.npz"))
+WALL, SKIN, SPINE = Z["wall"].astype(np.float32) / 4 - 2.0, Z["skin"].astype(np.float32) / 4, Z["spine"].astype(np.float32) / 4                # mm outside the ribs with 2 mm gap; mm under the shell; mm from the spine
 MOTORS = {"AKE80-8": (87.0, 32.0), "AKE60-8": (69.0, 25.0), "AK10-9": (98.0, 61.7)}
+
+
+def sample(f, P):
+    return map_coordinates(f, ((P - Z["origin"]) / float(Z["h"])).T, order=1, mode="constant", cval=-120.0)
+
+
+def cylinder(w, r, L, step):
+    a = np.cross(w, [0.0, 0.0, 1.0]) if abs(w[2]) < 0.999 else np.array([1.0, 0, 0]); a /= np.linalg.norm(a); b = np.cross(w, a); out = []; ss = np.linspace(-L / 2, L / 2, max(2, int(np.ceil(L / step)) + 1))
+    for q in np.unique(np.r_[r, np.arange(0, r, 2 * step)]):
+        th = np.linspace(0, 2 * np.pi, max(1, int(np.ceil(2 * np.pi * q / step))), endpoint=False); g = q * (np.cos(th)[:, None] * a + np.sin(th)[:, None] * b); out += [s * w + g for s in (ss if q == r else ss[[0, -1]])]
+    return np.vstack(out)
 
 
 def dec(x):
@@ -35,9 +46,9 @@ def off_blade(ax, t):
 
 def disc(ax, c, od, L, step=6.0):
     """Least rib dent (mm) for a motor centred anywhere on the hinge line within 60 mm of c, with how far it then passes the skin's shell."""
-    P0 = ROOM.s.cylinder_points(np.zeros(3), ax, od / 2 + 3, L + 6, step=step); best = (1e9,)
+    P0 = cylinder(ax, od / 2 + 3, L + 6, step); best = (1e9,)
     for s in np.arange(-60, 61, 4.0):
-        P = c + s * ax + P0; d = max(0.0, -float(np.minimum(G.sample(WALL, P), G.sample(SPINE, P)).min())); k = max(0.0, -float(G.sample(SKIN, P).min()))
+        P = c + s * ax + P0; d = max(0.0, -float(np.minimum(sample(WALL, P), sample(SPINE, P)).min())); k = max(0.0, -float(sample(SKIN, P).min()))
         if d + 6 * k < best[0]:
             best = (d + 6 * k, d, k, s)
     return best

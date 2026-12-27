@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 from scipy.optimize import minimize, differential_evolution
 HERE = Path(__file__).resolve().parent; PKG = HERE.parent; ROOT = HERE.parents[3]
-sys.path[:0] = [str(ROOT / "experiments/memo166-shoulder-shape")]
+sys.path[:0] = [str(PKG / "vendor")]
 from motion import AX, Human, POSES, direction, human, robot, SJC, NOTCH  # noqa: E402
 P25 = next(np.array(r["node_mm"]) for r in json.loads((ROOT / "data/shoulder/room.json").read_text())["m4"]["rows"] if r["c_mm"] == 25.0)
 h = Human(); GRID = [(e, p) for e in range(0, 151, 15) for p in (0, 30, 60, 90)]
@@ -41,7 +41,7 @@ def main():
     f = lambda a: sum(hinge_err(np.array([np.sin(a[0]) * np.cos(a[1]), np.sin(a[0]) * np.sin(a[1]), np.cos(a[0])]), TG[s])[0].mean() for s in TG)   # noqa: E731
     a = differential_evolution(f, [(0, np.pi), (0, np.pi)], seed=0).x; ax1 = np.array([np.sin(a[0]) * np.cos(a[1]), np.sin(a[0]) * np.sin(a[1]), np.cos(a[0])])
     out["one_hinge_axis"] = ax1.round(3).tolist()
-    m166 = json.loads((ROOT / "experiments/memo166-shoulder-shape/data/mech-7-1-0.json").read_text()); c1, c2 = np.array(m166["pitch_axis_mm"]), np.array(m166["roll_axis_mm"])
+    m166 = json.loads((PKG / "vendor/data/mech-7-1-0.json").read_text()); c1, c2 = np.array(m166["pitch_axis_mm"]), np.array(m166["roll_axis_mm"])
     for s in TG:
         T = targets(s, pp); H = T - SJC
         rows = {"fixed (today)": np.linalg.norm(H, axis=1), "memo 166 layout": np.array([np.linalg.norm(robot(direction(e, p), c1, c2) - x) for (e, p), x in zip(pp, H)])}

@@ -11,7 +11,7 @@ import json, sys, time
 from pathlib import Path
 import numpy as np
 from scipy import ndimage
-from scipy.optimize import differential_evolution
+from scipy.optimize import differential_evolution, minimize
 from scipy.spatial import cKDTree
 import rhythm
 from rhythm import PKG, SJC, rot, AXIS, POINT, angle
@@ -115,7 +115,7 @@ class Fit:
         m = self.miss(g, c1, c2); marg = float(np.degrees(np.arccos(np.clip(np.abs(self.Qfull @ g.u).max(), 0, 1))))
         if not full:
             route = min(40.0, max(0.0, 2 - s0, s0 - 24)) if self.disc else 0.0                    # with ropes through the hinge, that crossing must fall between the skin and the ribs (2 to 24 mm along the line)
-            return route + bulge.max() + 100 * lost.mean() + self.mw * sum(float(self.w @ m[s]) for s in m) / 2 + 0.3 * dent.max() + 4.0 * max(0.0, 26 - marg)
+            return route + bulge.max() + 400 * lost.mean() + self.mw * sum(float(self.w @ m[s]) for s in m) / 2 + 0.3 * dent.max() + 4.0 * max(0.0, 26 - marg)
         pp = [(a, b_) for _, a, b_ in POSES]; ep = np.array(pp, float); B = np.array([rot(self.axis, np.radians(x)) for x in (angle(ep[:, 0], ep[:, 1], self.k) - angle(0, 0, self.k)) * self.moving]); X = self.top(g, c1, c2, B, np.einsum("nji,nj->ni", B, np.array([direction(*x) for x in pp])), self.p0)[0] - self.p0
         return {"hinge_line_meets_pitch_wheel_plane_at_mm": round(s0, 1), "skin_out_worst_mm": round(float(bulge.max()), 1), "skin_out_hanging_mm": round(float(bulge[0]), 1), "skin_out_median_mm": round(float(np.median(bulge)), 1), "skin_static_worst_mm": round(float(static.max()), 1), "worst_direction": self.D[idx][bulge.argmax()].round(2).tolist(),
                 "worst_point_from_centre_mm": (worst[int(bulge.argmax())] - SJC).round(0).tolist(), "directions": len(idx), "directions_lost_pct": round(100 * float(lost.mean()), 1), "lost": self.D[idx][lost].round(2).tolist(), "rib_dent_worst_mm": round(float(dent.max()), 1), "rib_dent_hanging_mm": round(float(dent[0]), 1),
@@ -127,7 +127,8 @@ class Fit:
 def main(a):
     moving, ax, limit, travel, disc, seed = a[0] == "hinge", a[1], float(a[2]), float(a[3]), a[4], int(a[5]); disc = None if disc == "none" else tuple(float(x) for x in disc.split("x"))
     mw = float(a[6]) if len(a) > 6 else 1.5; f = Fit(moving, disc=disc, motion_weight=mw, true=float(a[7]) if len(a) > 7 else 0.0); L = limit; B = [(-L, L), (-L, L), (-L, L), (-60, 60), (-45, 45)] + ([(0, np.pi), (-np.pi, np.pi)] if ax == "free" else []); t = time.time()
-    r = differential_evolution(lambda v: f.evaluate(v, every=5), B, seed=seed, maxiter=45, popsize=8 if ax == "u1" else 7, tol=1e-4, polish=False)
+    r = differential_evolution(lambda v: f.evaluate(v, every=5), B, seed=seed, maxiter=40, popsize=8 if ax == "u1" else 7, tol=1e-4, polish=False)
+    r = minimize(f.evaluate, r.x, method="Nelder-Mead", options={"maxiter": 260, "initial_simplex": r.x + np.vstack([np.zeros(len(B)), np.diag([1.5, 1.5, 1.5, 1.5, 1.5, 0.05, 0.05][:len(B)])]) * (1 if L > 1 else np.array([0, 0, 0, 1, 1, 1, 1][:len(B)]))})     # the wide search tests every fifth direction; this tests all of them
     out = {"case": a, "score": round(float(r.fun), 2), "seconds": round(time.time() - t)} | f.evaluate(r.x, full=True); p = PKG / "data/fit"; p.mkdir(exist_ok=True); (p / ("-".join(a) + ".json")).write_text(json.dumps(out, indent=1))
     print({k: v for k, v in out.items() if k not in ("v", "bulge_each", "lost", "seconds", "poses_mm")}, "\n   ", {s: list(v.values()) for s, v in out["poses_mm"].items()}, flush=True)
 

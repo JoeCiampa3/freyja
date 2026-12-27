@@ -7,11 +7,10 @@ half angle is that need. The directions are the project's own required set (anal
   blade      the recorded man's shoulder blade, turn and all (recordings.json, raising forward and sideways, empty hand; held past the last angle recorded)
   free N     the carrier may turn up to N degrees about any axis: a lower bound, the best any mechanism of that reach could do.
 Writes data/cone.json."""
-import json, sys
+import json
 import numpy as np
 from scipy.optimize import minimize
 from paths import PKG, ROOT, P25, SJC, h, human, direction, rot
-sys.path[:0] = [str(ROOT / p) for p in ("experiments/memo164-shoulder-roll", "experiments/dg-016-shoulder-rework/package/scripts", "analysis", "tools")]
 REC = json.loads((PKG / "data/recordings.json").read_text())["rec"]
 
 
@@ -65,9 +64,7 @@ def cap(D):
 
 
 def main():
-    from p1_numbers import required_dirs
-    from frame import thin
-    D = thin(required_dirs(), 4.0); e, p = angles(D); print(len(D), "directions; elevation", e.min().round(), e.max().round())
+    D = np.load(PKG / "data/room.npz")["dirs"]; e, p = angles(D); print(len(D), "directions; elevation", e.min().round(), e.max().round())
     T = {"fixed": [np.eye(3)] * len(D), "strut": [strut_turn(a, b) for a, b in zip(e, p)], "blade": [blade(a, b) for a, b in zip(e, p)]}
     out = {"directions": len(D), "blade_turn_at_150_deg": {k: round(float(np.degrees(np.linalg.norm(CUR[k][-1]))), 1) for k in ("ABD", "FLX")}, "recorded_top_deg": {k: round(CUR[k + "_top"], 0) for k in ("ABD", "FLX")}, "cones": {}}
     for q, sel in (("all required", np.ones(len(D), bool)), ("up to 120 deg", e <= 120), ("up to 108 deg, in front of the frontal plane", (e <= 108) & (p > -25)), ("daily, up to 108 deg", e <= 108)):

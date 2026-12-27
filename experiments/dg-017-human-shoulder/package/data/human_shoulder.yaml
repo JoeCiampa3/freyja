@@ -1,0 +1,40 @@
+# dg-017: numbers for the human shoulder, and for moving one like it at Freyja's size. For any later session; nothing here is a Freyja requirement.
+# read: how the number was read. `fetch-summary` = from a web page's summary, the paper itself was not opened (its host is blocked here): check it before a design leans on it.
+#       `processed` = computed in this package from data I hold; the script is named. `estimate` = mine, with the reason.
+schema: human-shoulder/1
+bones_and_joints:
+  - {what: collarbone length, value: "135 to 149 mm women, 150 to 161 mm men", source: "several anthropometric studies found by search", read: fetch-summary}
+  - {what: breastbone joint to shoulder centre, value: "157 mm mean, 153 to 164 over 18 recordings", note: "one man. It hardly changes: the shoulder's centre rides on a sphere round the breastbone joint", source: "Belli et al. 2023, github.com/ComputationalBiomechanicsLab/rmr-solver, CC BY 4.0", read: "processed, joint_centre.py"}
+  - {what: ball radius, value: "24 +- 2.1 mm (19 to 28)", source: "Iannotti et al. 1992", read: fetch-summary}
+  - {what: socket, value: "39 x 29 mm, radius about 2.3 mm larger than the ball's; women 31.7 x 22.6 mm", source: "Iannotti et al. 1992; PMC7394810", read: fetch-summary}
+  - {what: socket depth with its rim, value: "4.8 mm up and down, 2.2 mm front to back", source: "University of Washington shoulder pages (Matsen)", read: fetch-summary}
+  - {what: how far the ball slides on the socket, value: "6.0 mm front to back, 2.5 mm up and down", source: "PMC3403937, 5 men", read: fetch-summary}
+  - {what: joint friction, value: "0.1 to 0.2, implants", source: "Bergmann et al. 2011, 6 patients", read: fetch-summary}
+range_deg:
+  - {what: breastbone joint, value: "up 45, down 10, forward 15 to 30, back 15 to 30, about its own axis 40 to 50", source: "Physiopedia", read: fetch-summary}
+  - {what: ball joint alone, value: "raises 85 to 102; passive 90 is normal, over 105 is loose", source: "Ludewig 2009; PMC4171591; Gagey 2001", read: fetch-summary}
+  - {what: raising the arm, value: "collarbone swings back 16, up 6, rolls back 31; blade turns up 39 and tips back 21", source: "Ludewig et al. 2009, PMC2657311, 12 people, bone pins", read: fetch-summary}
+  - {what: blade turn at 150 deg of arm raise, value: "about 61, forward and sideways", source: "Belli et al. 2023, one man", read: "processed, cone.py"}
+  - {what: shoulder centre from hanging to overhead, value: "65 to 70 mm up; joint line up 22 to 25 deg, back 3 to 15", source: "Belli et al. 2023, one man", read: "processed, extract_recordings.py"}
+  - {what: shrug, value: "about 20 deg, 50 to 56 mm up", source: "Belli et al. 2023, one man", read: "processed, extract_recordings.py"}
+  - {what: does load change it, value: "2 to 4 deg of blade turn between 50 and 125 % of one lift", note: "2 kg in the hand changed the recorded man's pattern hardly at all. People do not go to neutral under load", source: "PMC10953777, 50 people; Belli et al. 2023", read: "fetch-summary; processed"}
+speed_deg_s:
+  - {what: "arm, daily tasks", value: "30 to 120", source: "Amasay and Karduna 2009", read: fetch-summary}
+  - {what: shoulder centre about the breastbone joint, value: "15 to 31 up, 10 to 26 back, at an arm rate of 80 to 108; shrug 40 to 54", source: "Belli et al. 2023, one man", read: "processed, extract_recordings.py"}
+strength_and_load:
+  - {what: "shoulder girdle push, one side, women", value: "up 423 N, forward 392, down 338, back 324", note: "derived: the paper sums both sides and gives men over women; about 70 N m upward at a 166 mm lever", source: "Garner and Shim 2008, 9 women, 10 men", read: fetch-summary}
+  - {what: force in the ball joint, value: "up to 238 % of body weight; 2 kg to head height 98 %; 10 kg hanging 12 %; 10 kg to the belt 92 %", source: "Bergmann 2011; Westerhoff 2009", read: fetch-summary}
+  - {what: how muscle pull holds the ball in, value: "50 N of squeeze resists 32 N sideways, 100 N resists 56 N; suction 68 to 225 N", source: "University of Washington (Matsen); arXiv 2310.18283", read: fetch-summary}
+  - {what: muscle levers, value: "front deltoid 35 to 36 mm, middle deltoid 27 to 33, supraspinatus 28, infraspinatus 24, subscapularis 21, lats 37, teres major 48 to 52, pectoral 21 to 44", source: "PMC6284439, largest values", read: fetch-summary}
+  - {what: usual cause of a broken collarbone, value: a direct fall on the shoulder, note: "a human does not survive a side fall by design either", source: American Academy of Family Physicians, read: fetch-summary}
+at_freyjas_size:                       # girdle_loads.py and gimbal_loads.py: her masses (3.6 kg of arm and payload with 1 kg), 222 deg/s empty, 180 with 1 kg, 90 degree and longer strokes, straight elbow
+  - {what: "collarbone at the breastbone, moving with the arm, empty", value: "26 N m lifting, 10 swinging, 64 and 58 deg/s, 15 W", read: "processed, 1 kg riding on it"}
+  - {what: "the same with 1 kg", value: "31 N m lifting, 10 swinging, 52 and 48 deg/s, 17 W", read: "processed"}
+  - {what: "the same with 1 kg at half speed", value: "19 N m, 26 deg/s, 8 W", read: "processed"}
+  - {what: "held in neutral while the arm works, 1 kg", value: "20 N m to hold and no power: a brake or a screw that cannot be driven backwards", read: "processed"}
+  - {what: "arm hanging still", value: "6 N m empty, 8 with 1 kg", read: "processed"}
+robots:
+  - {what: ball and socket arm with seven muscles, value: "4 kg payload; ball leaves the socket at about 400 N; reaches 46 % of a human's flexion", source: "arXiv 2310.18283", read: fetch-summary}
+  - {what: KIT arm with one collarbone joint, value: "+-82 deg, 176 N m, 79 deg/s, 5 kg; two-arm workspace 4.2 to 6.6 m3", source: "KIT ARMAR dual arm papers", read: fetch-summary}
+  - {what: Harmony exoskeleton girdle, value: "two joints; 50 deg up, 5 down, 20 forward, 45 back", source: "Kim and Deshpande 2017", read: fetch-summary}
+  - {what: Kengoro, value: "open ball joint, six muscles on the blade and seven on the joint; dislocates without the deep ones", source: "University of Tokyo JSK papers", read: fetch-summary}
