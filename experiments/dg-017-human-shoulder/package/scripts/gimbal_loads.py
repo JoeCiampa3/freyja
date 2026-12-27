@@ -1,6 +1,6 @@
 """dg-017, stage 3: what the pitch and roll motors must turn and hold, on today's fixed joint and on the turning carrier, in one harness.
 
-Strokes of 80 to 100 and of 100 to 175 degrees between any two of the 799 required directions, 200 of each (great circles, minimum jerk, the arm's own peak rate 222 deg/s empty, 180 with 1 kg), straight elbow; plus every required direction held
+Strokes of 40 to 80, 80 to 100 and 100 to 175 degrees between any two of the 799 required directions, 200 of each (great circles, minimum jerk, the arm's own peak rate 222 deg/s empty, 180 with 1 kg), straight elbow; plus every required direction held
 with 1 kg. Torque is the arm's moment about each gimbal axis at the shoulder, gravity and inertia, with the carrier moving by rhythm.py's rule; speed is the gimbal axis's own rate.
 Also what the hinge itself then needs. `limit` holds no gimbal axis above 1.75 times the arm's rate, as Joe chose 2026-12-26 (the stroke is stretched). Writes data/gimbal_loads.json."""
 import json, sys
@@ -11,9 +11,12 @@ from fit import Gimbal, D0, PKG, SJC, AXIS, POINT, rot, angle, K, U1, thin, Z
 N = 121
 
 
-def pairs(n=200, seed=0):
+SPANS = ((80, 100), (100, 175), (40, 80))
+
+
+def pairs(n=200, seed=0, spans=SPANS):
     D = Z["dirs"]; r = np.random.default_rng(seed); out = []
-    for lo, hi in ((80, 100), (100, 175)):
+    for lo, hi in spans:
         m = len(out) + n
         while len(out) < m:
             i, j = r.integers(0, len(D), 2)
@@ -49,8 +52,8 @@ def run(D, T, g, moving, S, ride=3.0):
 
 
 def table(g, moving):
-    out = {}; P = pairs()
-    for lab, pay, sp in (("empty, 222 deg/s", 0, 222.0), ("1 kg, 180 deg/s", 1.0, 180.0)):
+    out = {}
+    for lab, pay, sp, P in (("empty, 222 deg/s", 0, 222.0, pairs(spans=SPANS[:2])), ("1 kg, 180 deg/s", 1.0, 180.0, pairs(spans=SPANS[:2])), ("short strokes, empty", 0, 222.0, pairs(spans=SPANS[2:])), ("short strokes, 1 kg", 1.0, 180.0, pairs(spans=SPANS[2:]))):
         S = gl.segments(pay); rows = {k: [] for k in ("pitch", "roll", "hinge", "hinge_side_moment")}
         for a, b in P:
             D, T = stroke(a, b, sp); r = run(D, T, g, moving, S); f = max(1.0, max(r[k][1].max() for k in ("pitch", "roll")) / (1.75 * sp)); r = run(D, T * f, g, moving, S) if f > 1 else r

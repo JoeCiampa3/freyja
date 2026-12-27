@@ -15,6 +15,8 @@ Sources are in `data/human_shoulder.yaml`.
 
 ## What to copy, ranked by the motion each part buys
 
+The rank is by the 12-person path. On the one recorded man the two-hinge collarbone wins (1 / 7 / 7 against 13 / 15 / 14), so ranks 1 and 2 are close; the blade hinge does it with one drive instead of two.
+
 Millimetres off a human's shoulder centre, 12-person path, reaching / to the side / overhead, best angle in every pose (`paths.py`, `hinge.py`).
 
 | Part | Off a human with it | Drives it adds | Rank |

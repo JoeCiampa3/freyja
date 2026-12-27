@@ -1,4 +1,4 @@
-# dg-017-human-shoulder: claims (round 2)
+# dg-017-human-shoulder: claims (round 3)
 
 How to run: `python <script>.py <args>` in `package/scripts/`, from the repository's `requirements.txt`. Inputs: `package/data/`, `package/vendor/` (code and data copied from memos 164 and 166), and three
 tracked repository files, `data/shoulder/room.json`, `data/shoulder/axis_search.json`, `sim/models/freyja.xml`. `build_room.py`, `build_cage.py`, `extract_recordings.py`, `render_body.py` and `ball_moving.py` need more (named in each) and
@@ -23,7 +23,7 @@ today. One tilted hinge there gives 23, 31, 36 and 11, 16, 11. Best angle in eve
 C6: One hinge behind the ribs does better on the 12-person path: axis (0.73, 0.68, -0.08), passing 84 mm from the shoulder's centre through the point (-58, 61, -2), gives 9, 16 and 6 mm (12 people) and 13, 15 and 14 mm (one man) with
 the best angle in every pose. The search was free to put the hinge anywhere within 110 mm; two of three seeds end there. `hinge.py 110`.
 C7: Driven by one fixed rule of where the arm points (three fitted numbers, fitted on the same two paths it is scored on), the same hinge gives 17, 25 and 17 mm, and 19, 23 and 40 mm. The rule has no jump over the 799 required
-directions: at most 1.06 degrees of hinge per degree of arm. (Round 1's rule jumped with the arm straight up.) `rhythm.py`.
+directions: at most 1.14 degrees of hinge per degree of arm (the referee's figure; 1.06 between neighbours 4 to 9 degrees apart). (Round 1's rule jumped with the arm straight up.) `rhythm.py`.
 C8: Turning the arm's base as the recorded man's shoulder blade turns narrows the cone the arm must swing through from 96 to 82 degrees either side; a two-hinge collarbone only to 94. The required set includes the arm behind the body, where
 neither source has data and the base is left still. `cone.py`.
 
@@ -42,18 +42,19 @@ C14: The hinge's 40 mm tube touches none of the parts that ride round it, and it
 turning wheels at that crossing, the ropes' twist over 64 degrees of hinge, roll's whole path and the hinge's bearings are NOT designed. `check_hinge.py`.
 ## Its costs
 
-C15: It needs a third motor. Over 400 strokes between any of the 799 required directions the hinge asks for up to 24.1 N m, 206 deg/s and 39 W, more than either other axis (roll 18.3 N m, pitch 11.2). Pitch and roll hold what they hold
-on today's fixed joint, within 0.3 N m. `gimbal_loads.py`.
-C16: Three AKE80-8 motors carry those strokes within rated torque and speed (at most 91 % on roll and 86 % on pitch; the hinge 65 and 76 %) with ropes at 2:1, 2:1 and 3.3:1, on assumed rope path efficiencies of 0.80 to 0.92. `drive_check.py`.
-C17: No way was found to carry both motors on the moving part without a dent of 46 mm or more in the ribs. One 69 mm flat motor alone, turned 62 degrees off the pitch axis so that its rope needs turning wheels, needs 25 mm (against 18.6 for the
-layout without it); lined up, 46. A long thin drive laid like a muscle needs 34 mm or more (the referee's best on the earlier layout; 40 in six runs here); its size is an estimate. Best of 1 to 3 seeds each. `motors.py`, `muscles.py`.
+C15: It needs a third motor. Over 400 strokes of 80 to 175 degrees between any of the 799 required directions the hinge asks for up to 24 N m, 206 deg/s and 39 W: more torque and power than the other two axes, less speed (roll 18 N m and
+236 deg/s, pitch 11 and 389). Memo 166's layout and today's joint, in the same harness, ask 14 N m of pitch and 16 of roll. Holding 1 kg takes the same on pitch and roll as today, within 0.3 N m. `gimbal_loads.py`.
+C16: Three AKE80-8 motors carry strokes of 80 degrees and more within rated torque and speed (at most 91 % on roll in this sample, 96 % in the referee's; the hinge 65 and 76 %) with ropes at 2:1, 2:1 and 3.3:1, on assumed rope path
+efficiencies of 0.80 to 0.92 and without rotor inertia. In 40 to 80 degree strokes at the same peak speed roll reaches 116 % of rated and under half of its peak rating; today's joint does the same (117 %). `drive_check.py`.
+C17: No place was found on the moving part for motors that can carry the loads. One AKE80-8 needs the ribs in by 46 mm (best of four seeds), and two did not go in without 75 mm or an overlap. The 69 mm AKE60-8 goes in with 25 mm (one) or 40 mm
+(two, the referee's seed), but its 5 N m rating is under what either axis asks at 2:1. A long thin drive laid like a muscle, its size an estimate, needs 34 mm or more. These are the best a random search found, not floors. `motors.py ... 80`, `muscles.py`.
 C18: The three AKE80-8 and the hinge's rope wheel fit inside one side of an otherwise EMPTY rib cage, within 0.4 mm; five of eight seeds find it, on a rib and spine map that now covers 330 mm under the shoulder. What else has to live there
 and the ropes from motor to hinge are not in the test. `cage_motors.py BBB 1` to `8`, `build_cage.py`.
-C19: A side fall is worse than with a fixed joint: 45 mm of travel needs the ribs in by 59 mm against 38 (memo 166b's slimmer fixed layout: 31). No stop is designed for either. `check_fit.py`.
-C20: With the hinge locked in neutral the arm still reaches every required direction up to 94 degrees of raise within the wheels' travel, and 89 % of all of them, but in the worst of these the arm comes within 4 degrees of the pitch axis,
-where it cannot be steered quickly. `check_fit.py`, `hinge_locked`.
-C21: If her joint really sits 25 mm further in (C2), a hinge layout searched again for that is nearer to a human than the fixed one: 26, 48, 41 mm against 58, 67, 113 (12 people). Its skin (5.8 mm, 8.3 like for like) is then no better than the
-fixed one's 7.4, and it loses 0.6 % of directions. `fit.py ... 1 1.5 25`, `check_all.py`.
+C19: A side fall is worse than with a fixed joint: 45 mm of travel needs the ribs in by 59 mm against 37 (memo 166b's slimmer fixed layout: 31). No stop is designed for either. `check_fit.py`.
+C20: With the hinge locked in neutral the arm still reaches every required direction up to 94 degrees of raise within the wheels' travel, and about nine tenths of all of them (89 % thinned, 92 % on all 799 by the referee), but in the worst of
+these the arm comes within 4 degrees of the pitch axis, where it cannot be steered quickly. `check_fit.py`, `hinge_locked`.
+C21: If her joint really sits 25 mm further in (C2), a hinge layout searched again for that stays nearer to a human than the fixed one: 22 to 26, 43 to 48 and 34 to 41 mm against 58, 67 to 70 and 113 (12 people, three seeds each, two of them the
+referee's). It pays in skin: 8 to 13 mm like for like against about 7, and it loses 0.5 % of directions in two seeds. `fit.py ... 1 1.5 25`, `check_all.py`.
 ## The ball and socket
 
 C22: A cable-driven ball and socket does not come near passing when its socket rides on the same hinge: at 2000 N of rope it holds 23 to 85 % of poses over six runs, against 25 to 83 % over the same six with a fixed socket. The kill line was 95 %.
