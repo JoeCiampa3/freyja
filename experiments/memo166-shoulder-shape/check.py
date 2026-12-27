@@ -43,7 +43,7 @@ def run(D):
     q = AX.q_of(D)
     for i, dd in enumerate(D):
         R1, R = AX.Rp(q[0][i]), AX.R(q[0][i], q[1][i]); top = robot_fast(R1, R, c1, c2); o2 = c1 + R1 @ (c2 - c1); a2 = R1 @ A2
-        roll = cyl(X, o2, a2, Q[2] - Q[1], Q[2] + Q[1], Q[0])
+        roll = np.logical_or.reduce([cyl(X, o2, a2, lo, hi, r) for lo, hi, r in L.get("roll_steps") or [(Q[2] - Q[1], Q[2] + Q[1], Q[0])]])
         arm = capsule(X, o2 + 0.3 * (top - o2), top, NECK) | capsule(X, top, top + NECK_TO * dd, NECK) | cyl(X, top, dd, NECK_TO, 130, CORE)
         out["arm_overlap_ml"].append(float(((FIX | CAR) & arm).sum() * H ** 3 / 1000)); out["roll_in_pitch_ml"].append(float((FIX & roll).sum() * H ** 3 / 1000))
         flesh = s.sd_arm((X - top) @ R + s.sjc) - s.t > 0; parts = FIX | CAR | roll
