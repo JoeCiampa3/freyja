@@ -2,6 +2,8 @@ STATE: base 5645613 (memo 164's branch) | light study asked by Joe, no pull requ
 
 # Memo 166: a shoulder that keeps her shape
 
+**Corrected by [memo 166b](memo166b-slimmer-shoulder.md):** the pictures here hang the arm from the model's joint, 42 mm too far forward, and the drive is now slimmer.
+
 ![Her skin over the drive found](memo166-assets/over-the-drive.jpg)
 
 ![Her arm against a human's in four poses](memo166-assets/poses.jpg)
