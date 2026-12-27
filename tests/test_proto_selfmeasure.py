@@ -58,7 +58,7 @@ def test_the_routine_visits_every_place_at_both_depths_and_bows_last():
     todo, (up, deep) = sm.plan(), sm.CROUCH_DEG
     p = sm.places(todo)
     assert sorted(todo) == sorted([(d, to) for d in (up, deep) for to in (*sm.PLACES.values(), sm.BOW)] + [(up, to) for to in sm.BOWS])
-    assert todo[0] == (deep, sm.PLACES["middle"]) and todo[-6:] == [(up, sm.BOW), *((up, to) for to in sm.BOWS), (deep, sm.BOW)]
+    assert todo[0] == (deep, sm.PLACES["middle"]) and todo[-2 - len(sm.BOWS):] == [(up, sm.BOW), *((up, to) for to in sm.BOWS), (deep, sm.BOW)]
     assert p[0] == (0.0, *sm.LOOK_S, up, sm.PLACES["middle"]) and [x[3:] for x in p[1:]] == todo
     assert all(b[0] == a[2] and a[0] < a[1] < a[2] for a, b in zip(p, p[1:])) and 35.0 < p[-1][2] < 50.0
 
@@ -123,14 +123,15 @@ def test_a_tilted_sensor_is_found_from_the_level_floor_and_her_weight(robot):
     assert np.hypot(*np.degrees(sm.solve(r, [(0, q, moved, _asked(r, q, moved, {}, still), still)])[0])) < 0.5
 
 
-def _poses(r, q0, rng, share, count=40):
-    """Made-up places: level soles, both feet standing, uneven loads. -> solve's rows"""
+def _poses(r, q0, rng, share, count=40, bend=lambda k, q: q):
+    """Made-up places: level soles, both feet standing, uneven loads; `bend` changes a posture before its
+    soles are levelled. -> solve's rows"""
     hinges = [int(r.m.jnt_qposadr[r.m.dof_jntid[d]]) for d in r.act_dofs]
     rows = []
     for k in range(count):
         q = q0.copy()
         q[hinges] += rng.uniform(-0.12, 0.12, len(hinges))
-        q = _level(r, q)
+        q = _level(r, bend(k, q))
         cells, acc = _under(r, q, rng), rng.normal(0.0, 0.05, r.nv)
         assert cells.sum(axis=1).min() > 50.0                                    # both feet stand
         # _under puts her weight under her centre of mass at rest; what speeds her up acts beside it, as _known has it
@@ -168,6 +169,43 @@ def test_a_joint_sensor_that_is_off_does_not_pass_for_a_weak_hip(robot):
         rows.append((k, q, *rest))
     got = sm.solve(r, rows)[1]
     assert max(abs(got[n] - share[n]) for n in got if n.startswith(("hip_fe", "knee"))) < 0.02
+
+
+def _worst(got, share, *joints):
+    return max(abs(got[n] - share[n]) for n in got if n.startswith(joints))
+
+
+def _adr(r, name):
+    return int(r.m.jnt_qposadr[r.m.dof_jntid[r.act_dofs[r.actuated.index(name)]]])
+
+
+def test_a_straight_knee_on_its_stop_does_not_pass_for_a_weak_hip(robot):
+    """Practice body 1005 bowed with her left knee straight: its end stop held 0.7 N m that the knee's motor did not, and the left hip came
+    out 11 % weaker than it is. Here the stop holds 3 N m in every other place."""
+    r, q0 = robot
+    rng = np.random.default_rng(11)
+    share, knee, col = _shares(r, rng), _adr(r, "knee_left"), r.actuated.index("knee_left")
+    low = float(r.m.jnt_range[r.m.dof_jntid[r.act_dofs[col]]][0])
+
+    def bend(k, q):
+        q[knee] = low if k % 2 else max(q[knee], low + 0.05)
+        return q
+    rows = _poses(r, q0, rng, share, bend=bend)
+    for k, _, _, u, _ in rows:
+        u[col] -= 3.0 * (k % 2)
+    assert _worst(sm.solve(r, rows)[1], share, "hip_fe", "knee") < 0.02
+
+
+def test_a_reading_taken_in_a_jolt_is_left_out(robot):
+    """A foot that settles off a bump showed 146 N more than she weighs in one reading."""
+    r, q0 = robot
+    rng = np.random.default_rng(17)
+    share = _shares(r, rng)
+    rows = _poses(r, q0, rng, share, count=20)
+    want = sm.solve(r, rows)[1]
+    k, q, cells, u, acc = rows[3]
+    got = sm.solve(r, [*rows, (k, q, cells + 146.0 / 8, u, acc)])[1]
+    assert got == want
 
 
 def _spy(torque=5.0):
@@ -286,7 +324,8 @@ def test_once_a_foot_has_moved_she_straightens_up_and_is_left_where_she_stands()
     for k in range(20):
         routine.act({**o, "t": hold + 0.002 * k})
     bow, rows, sideways = routine.bow, len(routine.log), c.ref["com"][:2] - routine.home
-    assert bow > 0.3 and rows == 20 and np.linalg.norm(sideways) == pytest.approx(0.04)
+    # she has not moved, so the place aimed at runs ahead of the 4 cm by what is missing, at TRIM_PER_S
+    assert bow == pytest.approx(20 * 0.002 * sm.BOW_RATE_DEG_S) and rows == 20 and np.linalg.norm(sideways) == pytest.approx(0.04 * (1 + sm.TRIM_PER_S * 20 * 0.002), rel=0.02)
     c.stepper.steps = 1
     routine.act({**o, "t": hold + 0.05})
     assert routine.bow < bow and len(routine.log) == rows and np.linalg.norm(c.ref["com"][:2] - routine.home - sideways) > 0.02
