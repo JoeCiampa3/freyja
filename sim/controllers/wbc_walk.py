@@ -428,6 +428,10 @@ class Walker:
         a, b = float(self.p.get("walk_roll_min_mps", 0.0)), float(self.p.get("walk_roll_full_mps", 0.0))
         return min(max(((self.v if v is None else v) - a) / max(b - a, 1e-9), 0.0), 1.0)
 
+    def settled(self) -> bool:
+        """Whether she walks at a speed, past her first two steps and before the closing one: the steps the learned changes are for."""
+        return self.active and self.v > 0.0 and not self.closing and self.steps_taken >= 2
+
     def by_speed(self, slow, fast=None, default=None) -> float:
         """A parameter that changes with speed as roll_share does: from the value of `slow` to that of `fast` (slow + "_fast" when
         not given); the slow one at every speed when the parameter set has no fast one, and default when it has neither."""
@@ -595,7 +599,11 @@ class Walker:
         last step was slower than it lengthens the planned steps (boost, a share, held to -0.1 .. walk_boost_max)."""
         f, n = self._axes(xi)
         x = float(np.dot(np.asarray(xi, dtype=float)[:2], f))
-        g = float(self.p.get("walk_miss_gain", 0.0))
+        # one landing at 1.4 m/s says little about the next (on a floor with bumps they scatter by more than they miss): from
+        # walk_roll_full_mps on she learns at walk_miss_gain_fast, except while she slows down, when what she learned at speed must go
+        g = self.by_speed("walk_miss_gain", default=0.0)
+        if self.slowing() or self.stopping():
+            g = float(self.p.get("walk_miss_gain", 0.0))
         if g > 0.0 and self.td_raw is not None:
             cap = float(self.p["walk_miss_max_m"])
             self.miss = min(max(self.miss + g * (x - float(np.dot(self.td_raw, f)) - self.miss), -cap), cap)
@@ -690,6 +698,8 @@ class Walker:
             # apart it cut the outer foot's steps for lack of width
             m = 0.5 * (self.heading_at(r0) + (self.spot_yaw(T_rem) if self.spin else self.heading_at(nxt)))
             stance_R2 = np.array([[math.cos(m), -math.sin(m)], [math.sin(m), math.cos(m)]])
+        if stepper.state == "swing" and not self.closing:
+            spot = spot + float(stepper.change[0]) * f + float(stepper.change[1]) * out     # the learned changes (wbc_learn)
         local = stance_R2.T @ (spot - r0)
         spot = r0 + stance_R2 @ self.clip_reach(local, stepper.swing, self.reach_p)
         self.last.update({"xi_td": xi_td, "xi_td_plan": xi_td_plan, "landing": spot})

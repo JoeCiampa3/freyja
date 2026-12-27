@@ -144,19 +144,20 @@
  },
  "inputs": {
   "controllers": {
-   "sim/controllers/wbc.py": "d5df807d9b4466b7",
+   "sim/controllers/wbc.py": "f8e7c3a2d1d1dd71",
    "sim/controllers/wbc_balance.py": "02a7a481abc82b95",
+   "sim/controllers/wbc_learn.py": "00e34a38eb7b1f01",
    "sim/controllers/wbc_model.py": "5e53520e4e024cc8",
    "sim/controllers/wbc_qp.py": "9ea40a72022e2cde",
-   "sim/controllers/wbc_step.py": "7916965855afa2b7",
-   "sim/controllers/wbc_walk.py": "ccfa766986a38803"
+   "sim/controllers/wbc_step.py": "339d4d52ae818335",
+   "sim/controllers/wbc_walk.py": "fbf1e748db483351"
   },
   "gates": {
    "sim/scenarios/proto/gates.yaml": "ae0687efb0722c94"
   },
   "harness": {
    "sim/scripts/leanpose.py": "e7c02ba733449509",
-   "sim/scripts/proto.py": "78be23528a2407fb",
+   "sim/scripts/proto.py": "0683d2f337b77947",
    "sim/scripts/protogate.py": "655309d341723ce8",
    "sim/scripts/protoresult.py": "a43fe4157520b910",
    "sim/scripts/protoscore.py": "0735e58ebaa46ad2",
@@ -177,8 +178,9 @@
    "sim/benchmarks/walk_static_knee.json": "b7105003908249fc"
   },
   "scenarios": {
+   "sim/scenarios/proto/learned.yaml": "c608edd6dac947ed",
    "sim/scenarios/proto/options.yaml": "802c94615273931f",
-   "sim/scenarios/proto/walk-0p5.yaml": "9c9ec0dcecc08e0a"
+   "sim/scenarios/proto/walk-0p5.yaml": "c7dd11d7bbc94c48"
   }
  },
  "milestone": "walk-0p5",

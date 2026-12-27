@@ -110,7 +110,20 @@ def load_scenario(name: str, proto_dir=None) -> dict:
         raise ProtoError(f"{path.name}: names no controller")
     if not s.get("pose"):
         raise ProtoError(f"{path.name}: needs a pose block")
-    return s
+    return take_over(s, path.name)
+
+
+def take_over(scenario: dict, name: str, root=None) -> dict:
+    """The scenario with the `params` of the files it names in params.param_file (repo-relative; protoresult.param_files hashes them)
+    added to its own. A parameter that both set is an error: neither may win unseen."""
+    named = (scenario.get("params") or {}).get("param_file") or []
+    for f in [named] if isinstance(named, str) else named:
+        more = _yaml(Path(root or REPO) / f).get("params") or {}
+        twice = sorted(set(more) & set(scenario["params"]))
+        if twice:
+            raise ProtoError(f"{name}: {', '.join(twice)} set here and in {f}")
+        scenario = {**scenario, "params": {**scenario["params"], **more}}
+    return scenario
 
 
 def check_model(model_path, gates) -> str:

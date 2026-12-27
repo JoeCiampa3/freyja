@@ -69,6 +69,7 @@ wbc_balance = _helper("wbc_balance")
 wbc_qp = _helper("wbc_qp")
 wbc_step = _helper("wbc_step")
 wbc_walk = _helper("wbc_walk")
+wbc_learn = _helper("wbc_learn")
 SIDES = wbc_model.SIDES
 LEG = ("hip_fe", "hip_aa", "hip_ier", "knee", "ankle_pdflex", "ankle_ie")
 ANKLE = ("ankle_pdflex", "ankle_ie")
@@ -141,6 +142,9 @@ class Controller:
         # M3 pass 1: the walk's planner (wbc_walk.py); it starts only on a forward speed command
         self.walker = wbc_walk.Walker(self.p_walk, self.rate_hz, wbc_step.clip_reach)
         self.stepper.planner = self.walker
+        # the learned changes to a walking step (wbc_learn), only with walk_learned
+        self.policy = wbc_learn.StepPolicy(self.p_walk["walk_learned"]) if self.p_walk.get("walk_learned") else None
+        self.stepper.tune = self._step_changes if self.policy is not None else None
         self._sagittal_leg = np.array([_base(n) in ("hip_fe", "knee", "ankle_pdflex") for n in r.hinge_names])
         self.leg = {s: np.array([_base(n) in LEG and n.endswith("_" + s) for n in r.actuated]) for s in SIDES}
         self.ankle = {s: np.array([_base(n) in ANKLE and n.endswith("_" + s) for n in r.actuated]) for s in SIDES}
@@ -903,6 +907,17 @@ class Controller:
         top, step = math.radians(float(self.p["arm_lean_max_deg"])), math.radians(float(self.p["arm_lean_rate_deg_per_s"])) * dt
         self.lean += min(max(min(max(want, -top), top) - self.lean, -step), step)
 
+    def _step_changes(self, side):
+        """What the learned policy changes on the step whose foot (side) lifts now."""
+        r, wk = self.robot, self.walker
+        xi, vcom, floor_z = self._sensed
+        f, n = wk._axes(xi)
+        b = r.body["pelvis"]
+        state = wbc_learn.step_state(xi=xi, xi_ref=wk.last["xi_ref"], vcom=vcom, speed=wk.v, forward=f, outward=wbc_walk.LEFT_SIGN[side] * n,
+                                     late_s=self.stepper.last_late, miss_m=wk.miss, hip_height_m=float(r.body_pos(b)[2]) - floor_z,
+                                     pelvis_R=r.body_rot(b), pelvis_rate=r.qvel[3:6])
+        return self.policy.changes(state, wk.v)
+
     def _trail_cap(self, vcom):
         """The most load of the rear foot in a walking double support, N, or None: she pushes off less when she is too fast. The cap
         falls from walk_trail_free_bw of her weight (more than the plan ever asks) at walk_trail_fast_from over the speed asked for
@@ -1062,6 +1077,7 @@ class Controller:
         # walking step's landing (wbc_walk.Walker.landing); with a zero command nothing is computed
         st.spin = (wbc_balance.angular_momentum_shift(r.angular_momentum(), r.mass, com[2] - ref["floor_z"], w)
                    if st.walking() else None)
+        self._sensed = (xi, vcom, float(ref["floor_z"]))
         st.update(t, xi, w, feet, fz_st, ref["floor_z"], margin, com_speed=float(np.linalg.norm(vcom[:2])), com_xy=com[:2])
         if st.state == "swing":
             if self.toe[st.swing]:

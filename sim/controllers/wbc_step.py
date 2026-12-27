@@ -375,6 +375,9 @@ class Stepper:
         self.traj = None
         self.T_swing = float(p.get("step_swing_s", 0.0))   # the current swing's planned duration (swing_duration)
         self.late = 0.0                # M4: how late the walk's landings have come, s (_learn_late)
+        self.last_late = 0.0           # how late the walk's last landing came, s
+        self.tune = None               # the learned changes (wbc_learn): tune(side) -> (ahead m, outward m, swing share), asked at each lift-off ...
+        self.change = np.zeros(3)      # ... and what it said for the swing under way
         self.t_phase = 0.0             # when the current phase began (a swing: its clock, held while the toe's tip holds)
         self.t_lift = 0.0              # the current swing's lift-off
         self.t_unload = -math.inf      # the current (or last) unload's start
@@ -655,6 +658,9 @@ class Stepper:
     def begin_swing(self, t, side, start, target_xy, floor_z):
         """Lift the foot: a swing from its sole centre `start` (3,) to target_xy at floor_z minus step_touchdown_depth_m."""
         p = self.p
+        self.change = np.zeros(3)
+        if self.tune is not None and self.walking() and self.planner.settled():
+            self.change = np.asarray(self.tune(side), dtype=float)
         end = np.array([target_xy[0], target_xy[1], float(floor_z) - float(p["step_touchdown_depth_m"])])
         self.T_swing = self._swing_time(np.linalg.norm(end[:2] - np.asarray(start, dtype=float)[:2]))
         self.traj = SwingTrajectory(np.asarray(start, dtype=float), end, duration_s=self._traj_time(),
@@ -699,7 +705,7 @@ class Stepper:
     def _swing_time(self, distance_m) -> float:
         """swing_duration, and while walking at least the walk's single support (M3 pass 1)."""
         T = swing_duration(distance_m, self.p)
-        return max(T, float(self.planner.swing_s())) if self.walking() else T
+        return max(T, float(self.planner.swing_s())) * (1.0 + float(self.change[2])) if self.walking() else T
 
     def _traj_time(self) -> float:
         """The foot path's duration: the swing's, less how late the walk's last landings came (_learn_late)."""
@@ -709,9 +715,10 @@ class Stepper:
         """M4: at a walking step's touchdown, walk_late_gain of its lateness against the planned swing is taken off the next foot
         paths (held to -0.06 .. 0.08 s). The foot trails its path down and met the floor 20 to 50 ms late at 0.9 m/s and faster,
         and the capture point runs from the stance foot by a seventh in 40 ms."""
+        self.last_late = float(t) - self.t_phase - self.T_swing
         g = float(self.p.get("walk_late_gain", 0.0))
         if g > 0.0:
-            self.late = min(max(self.late + g * (float(t) - self.t_phase - self.T_swing), -0.06), 0.08)
+            self.late = min(max(self.late + g * self.last_late, -0.06), 0.08)
 
     def touchdown(self, t):
         if self.walking():

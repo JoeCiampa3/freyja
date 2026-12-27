@@ -107,6 +107,7 @@
         "cadence",
         "fall",
         "final_heading",
+        "flight",
         "foot_slip",
         "foot_yaw_slip",
         "joint_range",
@@ -116,7 +117,7 @@
         "trunk_pitch_swing"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 7.216,
+       "ended_at_s": 9.927,
        "mean_speed_mps": null,
        "outcome": "fell"
       }
@@ -310,20 +311,14 @@
        "broken_rules": [
         "cadence",
         "fall",
-        "final_heading",
-        "flight",
-        "foot_slip",
-        "foot_yaw_slip",
-        "joint_range",
-        "leg_self_contact",
+        "lateral_deviation",
         "loaded_foot_roll",
         "mean_speed",
-        "scuff",
-        "trunk_pitch_swing"
+        "scuff"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 9.051,
-       "mean_speed_mps": null,
+       "ended_at_s": 27.871,
+       "mean_speed_mps": 1.2691,
        "outcome": "fell"
       }
      ]
@@ -517,26 +512,19 @@
      ]
     },
     "walk-1p4": {
-     "handled": 0,
+     "handled": 1,
      "runs": [
       {
        "broken_rules": [
         "cadence",
-        "fall",
-        "final_heading",
-        "flight",
-        "foot_slip",
-        "foot_yaw_slip",
-        "joint_range",
-        "loaded_foot_roll",
+        "lateral_deviation",
         "mean_speed",
-        "scuff",
-        "trunk_pitch_swing"
+        "scuff"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 9.954,
-       "mean_speed_mps": null,
-       "outcome": "fell"
+       "ended_at_s": null,
+       "mean_speed_mps": 1.3155,
+       "outcome": "completed"
       }
      ]
     }
@@ -730,15 +718,18 @@
      "runs": [
       {
        "broken_rules": [
+        "cadence",
         "fall",
+        "final_heading",
         "foot_slip",
         "joint_range",
         "leg_self_contact",
         "mean_speed",
-        "scuff"
+        "scuff",
+        "trunk_pitch_swing"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 6.754,
+       "ended_at_s": 7.174,
        "mean_speed_mps": null,
        "outcome": "fell"
       }
@@ -926,25 +917,19 @@
      ]
     },
     "walk-1p4": {
-     "handled": 0,
+     "handled": 1,
      "runs": [
       {
        "broken_rules": [
         "cadence",
-        "fall",
-        "final_heading",
-        "foot_slip",
-        "foot_yaw_slip",
         "joint_range",
         "loaded_foot_roll",
-        "mean_speed",
-        "scuff",
-        "trunk_pitch_swing"
+        "scuff"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 8.114,
-       "mean_speed_mps": null,
-       "outcome": "fell"
+       "ended_at_s": null,
+       "mean_speed_mps": 1.3447,
+       "outcome": "completed"
       }
      ]
     }
@@ -1130,24 +1115,18 @@
      ]
     },
     "walk-1p4": {
-     "handled": 0,
+     "handled": 1,
      "runs": [
       {
        "broken_rules": [
         "cadence",
-        "fall",
-        "final_heading",
-        "foot_slip",
-        "foot_yaw_slip",
-        "joint_range",
-        "mean_speed",
-        "scuff",
-        "trunk_pitch_swing"
+        "lateral_deviation",
+        "scuff"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 13.242,
-       "mean_speed_mps": null,
-       "outcome": "fell"
+       "ended_at_s": null,
+       "mean_speed_mps": 1.3349,
+       "outcome": "completed"
       }
      ]
     }
@@ -1348,19 +1327,20 @@
       {
        "broken_rules": [
         "cadence",
+        "diverged",
         "fall",
-        "final_heading",
+        "flight",
         "foot_slip",
-        "foot_yaw_slip",
         "joint_range",
+        "lateral_deviation",
         "mean_speed",
         "scuff",
         "trunk_pitch_swing"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 8.957,
+       "ended_at_s": 10.697,
        "mean_speed_mps": null,
-       "outcome": "fell"
+       "outcome": "diverged"
       }
      ]
     }
@@ -1560,26 +1540,18 @@
      ]
     },
     "walk-1p4": {
-     "handled": 0,
+     "handled": 1,
      "runs": [
       {
        "broken_rules": [
         "cadence",
-        "fall",
-        "flight",
-        "foot_slip",
-        "foot_yaw_slip",
-        "joint_range",
-        "lateral_deviation",
-        "loaded_foot_roll",
         "mean_speed",
-        "scuff",
-        "trunk_pitch_swing"
+        "scuff"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 16.457,
-       "mean_speed_mps": null,
-       "outcome": "fell"
+       "ended_at_s": null,
+       "mean_speed_mps": 1.3238,
+       "outcome": "completed"
       }
      ]
     }
@@ -1769,12 +1741,11 @@
        "broken_rules": [
         "cadence",
         "joint_range",
-        "mean_speed",
         "scuff"
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3251,
+       "mean_speed_mps": 1.3325,
        "outcome": "completed"
       }
      ]
@@ -1966,22 +1937,18 @@
      ]
     },
     "walk-1p4": {
-     "handled": 0,
+     "handled": 1,
      "runs": [
       {
        "broken_rules": [
         "cadence",
-        "diverged",
-        "final_heading",
-        "foot_slip",
         "mean_speed",
-        "scuff",
-        "trunk_pitch_swing"
+        "scuff"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 10.358,
-       "mean_speed_mps": null,
-       "outcome": "diverged"
+       "ended_at_s": null,
+       "mean_speed_mps": 1.3068,
+       "outcome": "completed"
       }
      ]
     }
@@ -2192,22 +2159,19 @@
      ]
     },
     "walk-1p4": {
-     "handled": 0,
+     "handled": 1,
      "runs": [
       {
        "broken_rules": [
         "cadence",
-        "fall",
         "joint_range",
-        "leg_self_contact",
         "mean_speed",
-        "scuff",
-        "trunk_pitch_swing"
+        "scuff"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 9.975,
-       "mean_speed_mps": null,
-       "outcome": "fell"
+       "ended_at_s": null,
+       "mean_speed_mps": 1.3158,
+       "outcome": "completed"
       }
      ]
     }
@@ -2391,24 +2355,19 @@
      ]
     },
     "walk-1p4": {
-     "handled": 0,
+     "handled": 1,
      "runs": [
       {
        "broken_rules": [
         "cadence",
-        "fall",
-        "final_heading",
-        "foot_slip",
-        "joint_range",
-        "loaded_foot_roll",
         "mean_speed",
         "scuff",
         "trunk_pitch_swing"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 15.343,
-       "mean_speed_mps": null,
-       "outcome": "fell"
+       "ended_at_s": null,
+       "mean_speed_mps": 1.3152,
+       "outcome": "completed"
       }
      ]
     }
@@ -2604,25 +2563,23 @@
      ]
     },
     "walk-1p4": {
-     "handled": 0,
+     "handled": 1,
      "runs": [
       {
        "broken_rules": [
         "cadence",
-        "fall",
         "flight",
         "foot_slip",
         "foot_yaw_slip",
-        "joint_range",
+        "lateral_deviation",
         "loaded_foot_roll",
-        "mean_speed",
         "scuff",
-        "trunk_pitch_swing"
+        "torque_sanity"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 19.653,
-       "mean_speed_mps": null,
-       "outcome": "fell"
+       "ended_at_s": null,
+       "mean_speed_mps": 1.3335,
+       "outcome": "completed"
       }
      ]
     }
@@ -2806,26 +2763,17 @@
      ]
     },
     "walk-1p4": {
-     "handled": 0,
+     "handled": 1,
      "runs": [
       {
        "broken_rules": [
         "cadence",
-        "fall",
-        "final_heading",
-        "flight",
-        "foot_slip",
-        "foot_yaw_slip",
-        "joint_range",
-        "lateral_deviation",
-        "leg_self_contact",
-        "loaded_foot_roll",
         "scuff"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 26.78,
-       "mean_speed_mps": 1.3314,
-       "outcome": "fell"
+       "ended_at_s": null,
+       "mean_speed_mps": 1.3301,
+       "outcome": "completed"
       }
      ]
     }
@@ -3021,13 +2969,12 @@
       {
        "broken_rules": [
         "cadence",
-        "leg_self_contact",
         "loaded_foot_roll",
         "scuff"
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3349,
+       "mean_speed_mps": 1.3366,
        "outcome": "completed"
       }
      ]
@@ -3222,26 +3169,18 @@
      ]
     },
     "walk-1p4": {
-     "handled": 0,
+     "handled": 1,
      "runs": [
       {
        "broken_rules": [
         "cadence",
-        "fall",
-        "final_heading",
-        "flight",
-        "foot_slip",
-        "foot_yaw_slip",
-        "joint_range",
-        "loaded_foot_roll",
         "mean_speed",
-        "scuff",
-        "trunk_pitch_swing"
+        "scuff"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 7.665,
-       "mean_speed_mps": null,
-       "outcome": "fell"
+       "ended_at_s": null,
+       "mean_speed_mps": 1.3285,
+       "outcome": "completed"
       }
      ]
     }
@@ -3432,26 +3371,19 @@
      ]
     },
     "walk-1p4": {
-     "handled": 0,
+     "handled": 1,
      "runs": [
       {
        "broken_rules": [
         "cadence",
-        "fall",
-        "final_heading",
-        "flight",
-        "foot_slip",
-        "foot_yaw_slip",
         "joint_range",
-        "loaded_foot_roll",
         "mean_speed",
-        "scuff",
-        "trunk_pitch_swing"
+        "scuff"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 9.528,
-       "mean_speed_mps": null,
-       "outcome": "fell"
+       "ended_at_s": null,
+       "mean_speed_mps": 1.3279,
+       "outcome": "completed"
       }
      ]
     }
@@ -3635,25 +3567,18 @@
      ]
     },
     "walk-1p4": {
-     "handled": 0,
+     "handled": 1,
      "runs": [
       {
        "broken_rules": [
         "cadence",
-        "fall",
-        "final_heading",
-        "foot_slip",
-        "foot_yaw_slip",
-        "joint_range",
-        "loaded_foot_roll",
-        "mean_speed",
-        "scuff",
-        "trunk_pitch_swing"
+        "flight",
+        "scuff"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 9.155,
-       "mean_speed_mps": null,
-       "outcome": "fell"
+       "ended_at_s": null,
+       "mean_speed_mps": 1.3438,
+       "outcome": "completed"
       }
      ]
     }
@@ -3858,17 +3783,19 @@
        "broken_rules": [
         "cadence",
         "fall",
-        "final_heading",
         "flight",
         "foot_slip",
+        "foot_yaw_slip",
         "joint_range",
+        "lateral_deviation",
+        "loaded_foot_roll",
         "mean_speed",
         "scuff",
         "trunk_pitch_swing"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 12.114,
-       "mean_speed_mps": null,
+       "ended_at_s": 24.622,
+       "mean_speed_mps": 1.2983,
        "outcome": "fell"
       }
      ]
@@ -4064,16 +3991,18 @@
         "cadence",
         "fall",
         "final_heading",
+        "flight",
         "foot_slip",
         "foot_yaw_slip",
         "joint_range",
+        "leg_self_contact",
+        "loaded_foot_roll",
         "mean_speed",
-        "scuff",
-        "trunk_pitch_swing"
+        "scuff"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 13.254,
-       "mean_speed_mps": null,
+       "ended_at_s": 23.165,
+       "mean_speed_mps": 1.3136,
        "outcome": "fell"
       }
      ]
@@ -4258,26 +4187,18 @@
      ]
     },
     "walk-1p4": {
-     "handled": 0,
+     "handled": 1,
      "runs": [
       {
        "broken_rules": [
         "cadence",
-        "diverged",
-        "final_heading",
-        "flight",
-        "foot_slip",
-        "foot_yaw_slip",
-        "joint_range",
-        "lateral_deviation",
         "mean_speed",
-        "scuff",
-        "trunk_pitch_swing"
+        "scuff"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 20.192,
-       "mean_speed_mps": 1.4934,
-       "outcome": "diverged"
+       "ended_at_s": null,
+       "mean_speed_mps": 1.3239,
+       "outcome": "completed"
       }
      ]
     }
@@ -4481,27 +4402,19 @@
      ]
     },
     "walk-1p4": {
-     "handled": 0,
+     "handled": 1,
      "runs": [
       {
        "broken_rules": [
         "cadence",
-        "fall",
-        "final_heading",
-        "flight",
-        "foot_slip",
-        "foot_yaw_slip",
-        "joint_range",
-        "leg_self_contact",
         "loaded_foot_roll",
         "mean_speed",
-        "scuff",
-        "trunk_pitch_swing"
+        "scuff"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 9.472,
-       "mean_speed_mps": null,
-       "outcome": "fell"
+       "ended_at_s": null,
+       "mean_speed_mps": 1.3261,
+       "outcome": "completed"
       }
      ]
     }
@@ -4703,11 +4616,12 @@
       {
        "broken_rules": [
         "cadence",
+        "joint_range",
         "scuff"
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3408,
+       "mean_speed_mps": 1.3421,
        "outcome": "completed"
       }
      ]
@@ -4903,7 +4817,7 @@
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.2967,
+       "mean_speed_mps": 1.3104,
        "outcome": "completed"
       }
      ]
@@ -5105,24 +5019,18 @@
      ]
     },
     "walk-1p4": {
-     "handled": 0,
+     "handled": 1,
      "runs": [
       {
        "broken_rules": [
         "cadence",
-        "fall",
-        "final_heading",
-        "flight",
-        "foot_slip",
-        "joint_range",
         "mean_speed",
-        "scuff",
-        "trunk_pitch_swing"
+        "scuff"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 15.379,
-       "mean_speed_mps": null,
-       "outcome": "fell"
+       "ended_at_s": null,
+       "mean_speed_mps": 1.3001,
+       "outcome": "completed"
       }
      ]
     }
@@ -5306,26 +5214,17 @@
      ]
     },
     "walk-1p4": {
-     "handled": 0,
+     "handled": 1,
      "runs": [
       {
        "broken_rules": [
         "cadence",
-        "fall",
-        "final_heading",
-        "flight",
-        "foot_slip",
-        "foot_yaw_slip",
-        "joint_range",
-        "loaded_foot_roll",
-        "mean_speed",
-        "scuff",
-        "trunk_pitch_swing"
+        "scuff"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 9.889,
-       "mean_speed_mps": null,
-       "outcome": "fell"
+       "ended_at_s": null,
+       "mean_speed_mps": 1.3527,
+       "outcome": "completed"
       }
      ]
     }
@@ -5517,7 +5416,7 @@
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3273,
+       "mean_speed_mps": 1.325,
        "outcome": "completed"
       }
      ]
@@ -5702,25 +5601,20 @@
      ]
     },
     "walk-1p4": {
-     "handled": 0,
+     "handled": 1,
      "runs": [
       {
        "broken_rules": [
         "cadence",
-        "fall",
-        "final_heading",
         "flight",
-        "foot_slip",
         "joint_range",
-        "lateral_deviation",
         "mean_speed",
-        "scuff",
-        "trunk_pitch_swing"
+        "scuff"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 14.478,
-       "mean_speed_mps": null,
-       "outcome": "fell"
+       "ended_at_s": null,
+       "mean_speed_mps": 1.3176,
+       "outcome": "completed"
       }
      ]
     }
@@ -5908,24 +5802,17 @@
      ]
     },
     "walk-1p4": {
-     "handled": 0,
+     "handled": 1,
      "runs": [
       {
        "broken_rules": [
         "cadence",
-        "fall",
-        "final_heading",
-        "foot_slip",
-        "joint_range",
-        "loaded_foot_roll",
-        "mean_speed",
-        "scuff",
-        "trunk_pitch_swing"
+        "scuff"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 13.28,
-       "mean_speed_mps": null,
-       "outcome": "fell"
+       "ended_at_s": null,
+       "mean_speed_mps": 1.3412,
+       "outcome": "completed"
       }
      ]
     }
@@ -6111,26 +5998,23 @@
      ]
     },
     "walk-1p4": {
-     "handled": 0,
+     "handled": 1,
      "runs": [
       {
        "broken_rules": [
         "cadence",
-        "fall",
-        "final_heading",
-        "flight",
         "foot_slip",
-        "foot_yaw_slip",
         "joint_range",
+        "lateral_deviation",
         "loaded_foot_roll",
         "mean_speed",
         "scuff",
         "trunk_pitch_swing"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 13.609,
-       "mean_speed_mps": null,
-       "outcome": "fell"
+       "ended_at_s": null,
+       "mean_speed_mps": 1.3206,
+       "outcome": "completed"
       }
      ]
     }
@@ -6327,17 +6211,21 @@
      "runs": [
       {
        "broken_rules": [
+        "cadence",
         "fall",
         "final_heading",
+        "flight",
         "foot_slip",
         "foot_yaw_slip",
         "joint_range",
         "leg_self_contact",
+        "loaded_foot_roll",
         "mean_speed",
-        "scuff"
+        "scuff",
+        "trunk_pitch_swing"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 6.741,
+       "ended_at_s": 7.811,
        "mean_speed_mps": null,
        "outcome": "fell"
       }
@@ -6525,24 +6413,19 @@
      ]
     },
     "walk-1p4": {
-     "handled": 0,
+     "handled": 1,
      "runs": [
       {
        "broken_rules": [
         "cadence",
-        "fall",
-        "final_heading",
-        "foot_slip",
-        "foot_yaw_slip",
-        "joint_range",
+        "loaded_foot_roll",
         "mean_speed",
-        "scuff",
-        "trunk_pitch_swing"
+        "scuff"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 15.495,
-       "mean_speed_mps": null,
-       "outcome": "fell"
+       "ended_at_s": null,
+       "mean_speed_mps": 1.3091,
+       "outcome": "completed"
       }
      ]
     }
@@ -6731,12 +6614,13 @@
       {
        "broken_rules": [
         "cadence",
+        "loaded_foot_roll",
         "mean_speed",
         "scuff"
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.2762,
+       "mean_speed_mps": 1.2802,
        "outcome": "completed"
       }
      ]
@@ -6933,12 +6817,13 @@
       {
        "broken_rules": [
         "cadence",
+        "joint_range",
         "mean_speed",
         "scuff"
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.285,
+       "mean_speed_mps": 1.2897,
        "outcome": "completed"
       }
      ]
@@ -7125,27 +7010,19 @@
      ]
     },
     "walk-1p4": {
-     "handled": 0,
+     "handled": 1,
      "runs": [
       {
        "broken_rules": [
         "cadence",
-        "fall",
-        "final_heading",
-        "flight",
-        "foot_slip",
-        "foot_yaw_slip",
-        "joint_range",
-        "leg_self_contact",
-        "loaded_foot_roll",
+        "lateral_deviation",
         "mean_speed",
-        "scuff",
-        "trunk_pitch_swing"
+        "scuff"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 19.093,
-       "mean_speed_mps": null,
-       "outcome": "fell"
+       "ended_at_s": null,
+       "mean_speed_mps": 1.3164,
+       "outcome": "completed"
       }
      ]
     }
@@ -7351,18 +7228,21 @@
      "runs": [
       {
        "broken_rules": [
+        "cadence",
         "fall",
         "final_heading",
         "flight",
         "foot_slip",
         "foot_yaw_slip",
         "joint_range",
+        "leg_self_contact",
         "loaded_foot_roll",
         "mean_speed",
-        "scuff"
+        "scuff",
+        "trunk_pitch_swing"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 6.779,
+       "ended_at_s": 7.138,
        "mean_speed_mps": null,
        "outcome": "fell"
       }
@@ -7548,21 +7428,18 @@
      ]
     },
     "walk-1p4": {
-     "handled": 0,
+     "handled": 1,
      "runs": [
       {
        "broken_rules": [
         "cadence",
-        "fall",
-        "final_heading",
         "mean_speed",
-        "scuff",
-        "trunk_pitch_swing"
+        "scuff"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 22.271,
-       "mean_speed_mps": null,
-       "outcome": "fell"
+       "ended_at_s": null,
+       "mean_speed_mps": 1.3025,
+       "outcome": "completed"
       }
      ]
     }
@@ -7746,25 +7623,18 @@
      ]
     },
     "walk-1p4": {
-     "handled": 0,
+     "handled": 1,
      "runs": [
       {
        "broken_rules": [
         "cadence",
-        "fall",
-        "final_heading",
-        "flight",
-        "foot_slip",
-        "foot_yaw_slip",
-        "joint_range",
         "mean_speed",
-        "scuff",
-        "trunk_pitch_swing"
+        "scuff"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 9.041,
-       "mean_speed_mps": null,
-       "outcome": "fell"
+       "ended_at_s": null,
+       "mean_speed_mps": 1.31,
+       "outcome": "completed"
       }
      ]
     }
@@ -7954,26 +7824,19 @@
      ]
     },
     "walk-1p4": {
-     "handled": 0,
+     "handled": 1,
      "runs": [
       {
        "broken_rules": [
         "cadence",
-        "fall",
-        "final_heading",
         "flight",
-        "foot_slip",
-        "foot_yaw_slip",
-        "joint_range",
-        "loaded_foot_roll",
         "mean_speed",
-        "scuff",
-        "trunk_pitch_swing"
+        "scuff"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 9.801,
-       "mean_speed_mps": null,
-       "outcome": "fell"
+       "ended_at_s": null,
+       "mean_speed_mps": 1.3187,
+       "outcome": "completed"
       }
      ]
     }
@@ -8165,21 +8028,21 @@
      ]
     },
     "walk-1p4": {
-     "handled": 0,
+     "handled": 1,
      "runs": [
       {
        "broken_rules": [
         "cadence",
-        "fall",
-        "final_heading",
-        "foot_slip",
+        "flight",
+        "lateral_deviation",
         "mean_speed",
+        "scuff",
         "trunk_pitch_swing"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 7.027,
-       "mean_speed_mps": null,
-       "outcome": "fell"
+       "ended_at_s": null,
+       "mean_speed_mps": 1.3299,
+       "outcome": "completed"
       }
      ]
     }
@@ -8390,18 +8253,18 @@
        "broken_rules": [
         "cadence",
         "fall",
-        "final_heading",
         "flight",
         "foot_slip",
         "foot_yaw_slip",
         "joint_range",
+        "leg_self_contact",
         "loaded_foot_roll",
         "mean_speed",
         "scuff",
         "trunk_pitch_swing"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 7.115,
+       "ended_at_s": 8.614,
        "mean_speed_mps": null,
        "outcome": "fell"
       }
@@ -8608,20 +8471,13 @@
        "broken_rules": [
         "cadence",
         "fall",
-        "final_heading",
-        "flight",
-        "foot_slip",
-        "foot_yaw_slip",
-        "joint_range",
-        "leg_self_contact",
-        "loaded_foot_roll",
+        "lateral_deviation",
         "mean_speed",
-        "scuff",
-        "trunk_pitch_swing"
+        "scuff"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 12.358,
-       "mean_speed_mps": null,
+       "ended_at_s": 27.428,
+       "mean_speed_mps": 1.3162,
        "outcome": "fell"
       }
      ]
@@ -8825,26 +8681,17 @@
      ]
     },
     "walk-1p4": {
-     "handled": 0,
+     "handled": 1,
      "runs": [
       {
        "broken_rules": [
         "cadence",
-        "fall",
-        "final_heading",
-        "flight",
-        "foot_slip",
-        "foot_yaw_slip",
-        "joint_range",
-        "lateral_deviation",
-        "leg_self_contact",
-        "loaded_foot_roll",
         "scuff"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 26.537,
-       "mean_speed_mps": 1.336,
-       "outcome": "fell"
+       "ended_at_s": null,
+       "mean_speed_mps": 1.3363,
+       "outcome": "completed"
       }
      ]
     }
@@ -9030,24 +8877,17 @@
      ]
     },
     "walk-1p4": {
-     "handled": 0,
+     "handled": 1,
      "runs": [
       {
        "broken_rules": [
         "cadence",
-        "fall",
-        "final_heading",
-        "foot_slip",
-        "foot_yaw_slip",
-        "joint_range",
-        "mean_speed",
-        "scuff",
-        "trunk_pitch_swing"
+        "scuff"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 11.399,
-       "mean_speed_mps": null,
-       "outcome": "fell"
+       "ended_at_s": null,
+       "mean_speed_mps": 1.3533,
+       "outcome": "completed"
       }
      ]
     }
@@ -9240,7 +9080,7 @@
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.34,
+       "mean_speed_mps": 1.3338,
        "outcome": "completed"
       }
      ]
@@ -9425,25 +9265,18 @@
      ]
     },
     "walk-1p4": {
-     "handled": 0,
+     "handled": 1,
      "runs": [
       {
        "broken_rules": [
         "cadence",
-        "fall",
-        "final_heading",
-        "foot_slip",
-        "foot_yaw_slip",
-        "joint_range",
-        "loaded_foot_roll",
         "mean_speed",
-        "scuff",
-        "trunk_pitch_swing"
+        "scuff"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 12.702,
-       "mean_speed_mps": null,
-       "outcome": "fell"
+       "ended_at_s": null,
+       "mean_speed_mps": 1.3279,
+       "outcome": "completed"
       }
      ]
     }
@@ -9659,25 +9492,20 @@
      ]
     },
     "walk-1p4": {
-     "handled": 0,
+     "handled": 1,
      "runs": [
       {
        "broken_rules": [
         "cadence",
-        "fall",
-        "final_heading",
-        "foot_slip",
-        "foot_yaw_slip",
-        "joint_range",
+        "flight",
         "lateral_deviation",
         "mean_speed",
-        "scuff",
-        "trunk_pitch_swing"
+        "scuff"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 10.906,
-       "mean_speed_mps": null,
-       "outcome": "fell"
+       "ended_at_s": null,
+       "mean_speed_mps": 1.3205,
+       "outcome": "completed"
       }
      ]
     }
@@ -9890,20 +9718,20 @@
       {
        "broken_rules": [
         "cadence",
+        "diverged",
         "fall",
         "final_heading",
         "flight",
         "foot_slip",
-        "foot_yaw_slip",
         "joint_range",
+        "lateral_deviation",
         "mean_speed",
-        "scuff",
         "trunk_pitch_swing"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 7.181,
+       "ended_at_s": 9.245,
        "mean_speed_mps": null,
-       "outcome": "fell"
+       "outcome": "diverged"
       }
      ]
     }
@@ -10103,17 +9931,18 @@
        "broken_rules": [
         "cadence",
         "fall",
-        "final_heading",
         "flight",
         "foot_slip",
+        "foot_yaw_slip",
         "joint_range",
+        "lateral_deviation",
         "loaded_foot_roll",
         "mean_speed",
         "scuff",
         "trunk_pitch_swing"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 6.977,
+       "ended_at_s": 8.619,
        "mean_speed_mps": null,
        "outcome": "fell"
       }
@@ -10313,13 +10142,17 @@
         "cadence",
         "fall",
         "final_heading",
+        "flight",
+        "foot_slip",
+        "foot_yaw_slip",
         "joint_range",
+        "loaded_foot_roll",
         "mean_speed",
         "scuff",
         "trunk_pitch_swing"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 7.716,
+       "ended_at_s": 19.761,
        "mean_speed_mps": null,
        "outcome": "fell"
       }
@@ -10510,24 +10343,19 @@
      ]
     },
     "walk-1p4": {
-     "handled": 0,
+     "handled": 1,
      "runs": [
       {
        "broken_rules": [
         "cadence",
-        "fall",
-        "final_heading",
-        "foot_slip",
-        "joint_range",
-        "leg_self_contact",
+        "lateral_deviation",
         "mean_speed",
-        "scuff",
-        "trunk_pitch_swing"
+        "scuff"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 7.223,
-       "mean_speed_mps": null,
-       "outcome": "fell"
+       "ended_at_s": null,
+       "mean_speed_mps": 1.3066,
+       "outcome": "completed"
       }
      ]
     }
@@ -10732,7 +10560,7 @@
         "trunk_pitch_swing"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 7.695,
+       "ended_at_s": 17.942,
        "mean_speed_mps": null,
        "outcome": "fell"
       }
@@ -10920,23 +10748,19 @@
      ]
     },
     "walk-1p4": {
-     "handled": 0,
+     "handled": 1,
      "runs": [
       {
        "broken_rules": [
         "cadence",
-        "fall",
-        "foot_slip",
-        "foot_yaw_slip",
         "joint_range",
         "mean_speed",
-        "scuff",
-        "trunk_pitch_swing"
+        "scuff"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 9.019,
-       "mean_speed_mps": null,
-       "outcome": "fell"
+       "ended_at_s": null,
+       "mean_speed_mps": 1.3268,
+       "outcome": "completed"
       }
      ]
     }
@@ -11137,12 +10961,13 @@
         "foot_yaw_slip",
         "joint_range",
         "leg_self_contact",
+        "loaded_foot_roll",
         "mean_speed",
         "scuff",
         "trunk_pitch_swing"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 7.681,
+       "ended_at_s": 13.24,
        "mean_speed_mps": null,
        "outcome": "fell"
       }
@@ -11569,25 +11394,19 @@
      ]
     },
     "walk-1p4": {
-     "handled": 0,
+     "handled": 1,
      "runs": [
       {
        "broken_rules": [
         "cadence",
-        "fall",
-        "final_heading",
         "flight",
-        "foot_slip",
-        "foot_yaw_slip",
-        "joint_range",
         "mean_speed",
-        "scuff",
-        "trunk_pitch_swing"
+        "scuff"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 17.458,
-       "mean_speed_mps": null,
-       "outcome": "fell"
+       "ended_at_s": null,
+       "mean_speed_mps": 1.3249,
+       "outcome": "completed"
       }
      ]
     }
@@ -11799,7 +11618,6 @@
         "cadence",
         "fall",
         "final_heading",
-        "flight",
         "foot_slip",
         "foot_yaw_slip",
         "joint_range",
@@ -11808,7 +11626,7 @@
         "trunk_pitch_swing"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 7.645,
+       "ended_at_s": 10.919,
        "mean_speed_mps": null,
        "outcome": "fell"
       }
@@ -12002,24 +11820,17 @@
      ]
     },
     "walk-1p4": {
-     "handled": 0,
+     "handled": 1,
      "runs": [
       {
        "broken_rules": [
         "cadence",
-        "fall",
-        "final_heading",
-        "foot_slip",
-        "foot_yaw_slip",
-        "joint_range",
-        "mean_speed",
-        "scuff",
-        "trunk_pitch_swing"
+        "scuff"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 10.167,
-       "mean_speed_mps": null,
-       "outcome": "fell"
+       "ended_at_s": null,
+       "mean_speed_mps": 1.337,
+       "outcome": "completed"
       }
      ]
     }
@@ -12208,13 +12019,12 @@
       {
        "broken_rules": [
         "cadence",
-        "flight",
         "joint_range",
         "scuff"
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3528,
+       "mean_speed_mps": 1.3448,
        "outcome": "completed"
       }
      ]
@@ -12407,15 +12217,17 @@
        "broken_rules": [
         "cadence",
         "fall",
+        "final_heading",
         "foot_slip",
         "foot_yaw_slip",
         "joint_range",
+        "loaded_foot_roll",
         "mean_speed",
         "scuff",
         "trunk_pitch_swing"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 7.202,
+       "ended_at_s": 17.822,
        "mean_speed_mps": null,
        "outcome": "fell"
       }
@@ -12601,25 +12413,16 @@
      ]
     },
     "walk-1p4": {
-     "handled": 0,
+     "handled": 1,
      "runs": [
       {
        "broken_rules": [
-        "fall",
-        "final_heading",
-        "flight",
-        "foot_slip",
-        "joint_range",
-        "lateral_deviation",
-        "leg_self_contact",
-        "loaded_foot_roll",
-        "mean_speed",
-        "scuff"
+        "mean_speed"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 26.599,
-       "mean_speed_mps": 1.2884,
-       "outcome": "fell"
+       "ended_at_s": null,
+       "mean_speed_mps": 1.3001,
+       "outcome": "completed"
       }
      ]
     }
@@ -12812,7 +12615,7 @@
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3473,
+       "mean_speed_mps": 1.3487,
        "outcome": "completed"
       }
      ]
@@ -12999,27 +12802,17 @@
      ]
     },
     "walk-1p4": {
-     "handled": 0,
+     "handled": 1,
      "runs": [
       {
        "broken_rules": [
         "cadence",
-        "diverged",
-        "final_heading",
-        "flight",
-        "foot_slip",
-        "foot_yaw_slip",
-        "joint_range",
-        "leg_self_contact",
-        "loaded_foot_roll",
-        "mean_speed",
-        "scuff",
-        "trunk_pitch_swing"
+        "scuff"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 12.555,
-       "mean_speed_mps": null,
-       "outcome": "diverged"
+       "ended_at_s": null,
+       "mean_speed_mps": 1.3388,
+       "outcome": "completed"
       }
      ]
     }
@@ -13208,11 +13001,12 @@
       {
        "broken_rules": [
         "cadence",
+        "mean_speed",
         "scuff"
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3334,
+       "mean_speed_mps": 1.3288,
        "outcome": "completed"
       }
      ]
@@ -13421,14 +13215,14 @@
         "foot_slip",
         "foot_yaw_slip",
         "joint_range",
+        "lateral_deviation",
+        "leg_self_contact",
         "loaded_foot_roll",
-        "mean_speed",
-        "scuff",
-        "trunk_pitch_swing"
+        "scuff"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 8.186,
-       "mean_speed_mps": null,
+       "ended_at_s": 25.829,
+       "mean_speed_mps": 1.3356,
        "outcome": "fell"
       }
      ]
@@ -13623,7 +13417,7 @@
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3158,
+       "mean_speed_mps": 1.3169,
        "outcome": "completed"
       }
      ]
@@ -13817,7 +13611,7 @@
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3356,
+       "mean_speed_mps": 1.3339,
        "outcome": "completed"
       }
      ]
@@ -14008,23 +13802,19 @@
      ]
     },
     "walk-1p4": {
-     "handled": 0,
+     "handled": 1,
      "runs": [
       {
        "broken_rules": [
         "cadence",
-        "fall",
-        "final_heading",
         "flight",
-        "lateral_deviation",
         "mean_speed",
-        "scuff",
-        "trunk_pitch_swing"
+        "scuff"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 16.09,
-       "mean_speed_mps": null,
-       "outcome": "fell"
+       "ended_at_s": null,
+       "mean_speed_mps": 1.3054,
+       "outcome": "completed"
       }
      ]
     }
@@ -14226,7 +14016,7 @@
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3093,
+       "mean_speed_mps": 1.3102,
        "outcome": "completed"
       }
      ]
@@ -14411,25 +14201,17 @@
      ]
     },
     "walk-1p4": {
-     "handled": 0,
+     "handled": 1,
      "runs": [
       {
        "broken_rules": [
         "cadence",
-        "fall",
-        "flight",
-        "foot_slip",
-        "foot_yaw_slip",
-        "joint_range",
-        "loaded_foot_roll",
-        "mean_speed",
-        "scuff",
-        "trunk_pitch_swing"
+        "scuff"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 17.912,
-       "mean_speed_mps": null,
-       "outcome": "fell"
+       "ended_at_s": null,
+       "mean_speed_mps": 1.3354,
+       "outcome": "completed"
       }
      ]
     }
@@ -14613,26 +14395,19 @@
      ]
     },
     "walk-1p4": {
-     "handled": 0,
+     "handled": 1,
      "runs": [
       {
        "broken_rules": [
         "cadence",
-        "fall",
-        "flight",
-        "foot_slip",
-        "foot_yaw_slip",
         "joint_range",
-        "lateral_deviation",
-        "leg_self_contact",
-        "loaded_foot_roll",
         "mean_speed",
         "scuff"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 26.055,
-       "mean_speed_mps": 1.3043,
-       "outcome": "fell"
+       "ended_at_s": null,
+       "mean_speed_mps": 1.3154,
+       "outcome": "completed"
       }
      ]
     }
@@ -14826,24 +14601,18 @@
      ]
     },
     "walk-1p4": {
-     "handled": 0,
+     "handled": 1,
      "runs": [
       {
        "broken_rules": [
         "cadence",
-        "fall",
-        "final_heading",
-        "foot_slip",
-        "foot_yaw_slip",
-        "joint_range",
-        "mean_speed",
-        "scuff",
-        "trunk_pitch_swing"
+        "lateral_deviation",
+        "scuff"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 9.975,
-       "mean_speed_mps": null,
-       "outcome": "fell"
+       "ended_at_s": null,
+       "mean_speed_mps": 1.3322,
+       "outcome": "completed"
       }
      ]
     }
@@ -15027,25 +14796,18 @@
      ]
     },
     "walk-1p4": {
-     "handled": 0,
+     "handled": 1,
      "runs": [
       {
        "broken_rules": [
         "cadence",
-        "fall",
-        "final_heading",
-        "foot_slip",
-        "foot_yaw_slip",
-        "joint_range",
-        "loaded_foot_roll",
         "mean_speed",
-        "scuff",
-        "trunk_pitch_swing"
+        "scuff"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 11.341,
-       "mean_speed_mps": null,
-       "outcome": "fell"
+       "ended_at_s": null,
+       "mean_speed_mps": 1.3207,
+       "outcome": "completed"
       }
      ]
     }
@@ -15231,25 +14993,18 @@
      ]
     },
     "walk-1p4": {
-     "handled": 0,
+     "handled": 1,
      "runs": [
       {
        "broken_rules": [
         "cadence",
-        "fall",
-        "final_heading",
-        "flight",
-        "foot_slip",
-        "foot_yaw_slip",
-        "joint_range",
         "mean_speed",
-        "scuff",
-        "trunk_pitch_swing"
+        "scuff"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 9.568,
-       "mean_speed_mps": null,
-       "outcome": "fell"
+       "ended_at_s": null,
+       "mean_speed_mps": 1.3193,
+       "outcome": "completed"
       }
      ]
     }
@@ -15441,24 +15196,17 @@
      ]
     },
     "walk-1p4": {
-     "handled": 0,
+     "handled": 1,
      "runs": [
       {
        "broken_rules": [
         "cadence",
-        "fall",
-        "final_heading",
-        "flight",
-        "foot_slip",
-        "joint_range",
-        "mean_speed",
-        "scuff",
-        "trunk_pitch_swing"
+        "scuff"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 12.053,
-       "mean_speed_mps": null,
-       "outcome": "fell"
+       "ended_at_s": null,
+       "mean_speed_mps": 1.3358,
+       "outcome": "completed"
       }
      ]
     }
@@ -15642,26 +15390,18 @@
      ]
     },
     "walk-1p4": {
-     "handled": 0,
+     "handled": 1,
      "runs": [
       {
        "broken_rules": [
         "cadence",
-        "fall",
-        "final_heading",
-        "flight",
-        "foot_slip",
-        "foot_yaw_slip",
-        "joint_range",
-        "loaded_foot_roll",
         "mean_speed",
-        "scuff",
-        "trunk_pitch_swing"
+        "scuff"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 17.488,
-       "mean_speed_mps": null,
-       "outcome": "fell"
+       "ended_at_s": null,
+       "mean_speed_mps": 1.3218,
+       "outcome": "completed"
       }
      ]
     }
@@ -15845,25 +15585,18 @@
      ]
     },
     "walk-1p4": {
-     "handled": 0,
+     "handled": 1,
      "runs": [
       {
        "broken_rules": [
         "cadence",
-        "fall",
-        "final_heading",
-        "foot_slip",
-        "joint_range",
-        "lateral_deviation",
-        "leg_self_contact",
-        "loaded_foot_roll",
         "mean_speed",
         "scuff"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 27.586,
-       "mean_speed_mps": 1.3029,
-       "outcome": "fell"
+       "ended_at_s": null,
+       "mean_speed_mps": 1.3095,
+       "outcome": "completed"
       }
      ]
     }
@@ -16047,24 +15780,17 @@
      ]
     },
     "walk-1p4": {
-     "handled": 0,
+     "handled": 1,
      "runs": [
       {
        "broken_rules": [
         "cadence",
-        "fall",
-        "final_heading",
-        "flight",
-        "foot_slip",
-        "joint_range",
-        "mean_speed",
-        "scuff",
-        "trunk_pitch_swing"
+        "scuff"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 7.052,
-       "mean_speed_mps": null,
-       "outcome": "fell"
+       "ended_at_s": null,
+       "mean_speed_mps": 1.3402,
+       "outcome": "completed"
       }
      ]
     }
@@ -16257,7 +15983,7 @@
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3341,
+       "mean_speed_mps": 1.3357,
        "outcome": "completed"
       }
      ]
@@ -16672,26 +16398,18 @@
      ]
     },
     "walk-1p4": {
-     "handled": 0,
+     "handled": 1,
      "runs": [
       {
        "broken_rules": [
         "cadence",
-        "fall",
-        "final_heading",
-        "flight",
-        "foot_slip",
-        "foot_yaw_slip",
-        "joint_range",
-        "loaded_foot_roll",
         "mean_speed",
-        "scuff",
-        "trunk_pitch_swing"
+        "scuff"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 10.242,
-       "mean_speed_mps": null,
-       "outcome": "fell"
+       "ended_at_s": null,
+       "mean_speed_mps": 1.3136,
+       "outcome": "completed"
       }
      ]
     }
@@ -16877,26 +16595,19 @@
      ]
     },
     "walk-1p4": {
-     "handled": 0,
+     "handled": 1,
      "runs": [
       {
        "broken_rules": [
         "cadence",
-        "fall",
-        "final_heading",
         "flight",
-        "foot_slip",
-        "foot_yaw_slip",
-        "joint_range",
-        "loaded_foot_roll",
         "mean_speed",
-        "scuff",
-        "trunk_pitch_swing"
+        "scuff"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 10.931,
-       "mean_speed_mps": null,
-       "outcome": "fell"
+       "ended_at_s": null,
+       "mean_speed_mps": 1.3141,
+       "outcome": "completed"
       }
      ]
     }
@@ -17091,26 +16802,18 @@
      ]
     },
     "walk-1p4": {
-     "handled": 0,
+     "handled": 1,
      "runs": [
       {
        "broken_rules": [
         "cadence",
-        "fall",
-        "final_heading",
-        "flight",
-        "foot_slip",
-        "foot_yaw_slip",
-        "joint_range",
-        "lateral_deviation",
-        "loaded_foot_roll",
         "mean_speed",
         "scuff"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 26.299,
-       "mean_speed_mps": 1.3029,
-       "outcome": "fell"
+       "ended_at_s": null,
+       "mean_speed_mps": 1.2997,
+       "outcome": "completed"
       }
      ]
     }
@@ -17302,24 +17005,20 @@
      ]
     },
     "walk-1p4": {
-     "handled": 0,
+     "handled": 1,
      "runs": [
       {
        "broken_rules": [
         "cadence",
-        "fall",
-        "final_heading",
-        "foot_slip",
-        "foot_yaw_slip",
-        "joint_range",
+        "lateral_deviation",
+        "loaded_foot_roll",
         "mean_speed",
-        "scuff",
-        "trunk_pitch_swing"
+        "scuff"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 11.85,
-       "mean_speed_mps": null,
-       "outcome": "fell"
+       "ended_at_s": null,
+       "mean_speed_mps": 1.3177,
+       "outcome": "completed"
       }
      ]
     }
@@ -17512,7 +17211,7 @@
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3367,
+       "mean_speed_mps": 1.3333,
        "outcome": "completed"
       }
      ]
@@ -17697,24 +17396,17 @@
      ]
     },
     "walk-1p4": {
-     "handled": 0,
+     "handled": 1,
      "runs": [
       {
        "broken_rules": [
         "cadence",
-        "fall",
-        "final_heading",
-        "foot_slip",
-        "joint_range",
-        "loaded_foot_roll",
-        "mean_speed",
-        "scuff",
-        "trunk_pitch_swing"
+        "scuff"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 12.101,
-       "mean_speed_mps": null,
-       "outcome": "fell"
+       "ended_at_s": null,
+       "mean_speed_mps": 1.3342,
+       "outcome": "completed"
       }
      ]
     }
@@ -17900,25 +17592,17 @@
      ]
     },
     "walk-1p4": {
-     "handled": 0,
+     "handled": 1,
      "runs": [
       {
        "broken_rules": [
         "cadence",
-        "fall",
-        "final_heading",
-        "foot_slip",
-        "foot_yaw_slip",
-        "joint_range",
-        "lateral_deviation",
-        "loaded_foot_roll",
-        "mean_speed",
         "scuff"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 25.501,
-       "mean_speed_mps": 1.3192,
-       "outcome": "fell"
+       "ended_at_s": null,
+       "mean_speed_mps": 1.3306,
+       "outcome": "completed"
       }
      ]
     }
@@ -18126,15 +17810,19 @@
         "cadence",
         "fall",
         "final_heading",
+        "flight",
         "foot_slip",
+        "foot_yaw_slip",
         "joint_range",
+        "lateral_deviation",
+        "leg_self_contact",
         "loaded_foot_roll",
         "mean_speed",
         "scuff",
         "trunk_pitch_swing"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 7.155,
+       "ended_at_s": 13.168,
        "mean_speed_mps": null,
        "outcome": "fell"
       }
@@ -18345,7 +18033,7 @@
         "trunk_pitch_swing"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 10.835,
+       "ended_at_s": 19.723,
        "mean_speed_mps": null,
        "outcome": "fell"
       }
@@ -18542,18 +18230,18 @@
       {
        "broken_rules": [
         "cadence",
-        "fall",
-        "foot_slip",
-        "foot_yaw_slip",
+        "diverged",
+        "final_heading",
+        "flight",
         "joint_range",
         "mean_speed",
         "scuff",
         "trunk_pitch_swing"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 7.158,
+       "ended_at_s": 7.439,
        "mean_speed_mps": null,
-       "outcome": "fell"
+       "outcome": "diverged"
       }
      ]
     }
@@ -18752,7 +18440,7 @@
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3373,
+       "mean_speed_mps": 1.3374,
        "outcome": "completed"
       }
      ]
@@ -18947,26 +18635,20 @@
      ]
     },
     "walk-1p4": {
-     "handled": 0,
+     "handled": 1,
      "runs": [
       {
        "broken_rules": [
         "cadence",
-        "fall",
-        "final_heading",
         "flight",
-        "foot_slip",
-        "joint_range",
         "lateral_deviation",
-        "leg_self_contact",
-        "loaded_foot_roll",
         "mean_speed",
         "scuff"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 26.062,
-       "mean_speed_mps": 1.2874,
-       "outcome": "fell"
+       "ended_at_s": null,
+       "mean_speed_mps": 1.2952,
+       "outcome": "completed"
       }
      ]
     }
@@ -19152,23 +18834,17 @@
      ]
     },
     "walk-1p4": {
-     "handled": 0,
+     "handled": 1,
      "runs": [
       {
        "broken_rules": [
         "cadence",
-        "fall",
-        "final_heading",
-        "foot_slip",
-        "joint_range",
-        "mean_speed",
-        "scuff",
-        "trunk_pitch_swing"
+        "scuff"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 9.114,
-       "mean_speed_mps": null,
-       "outcome": "fell"
+       "ended_at_s": null,
+       "mean_speed_mps": 1.3369,
+       "outcome": "completed"
       }
      ]
     }
@@ -19352,24 +19028,19 @@
      ]
     },
     "walk-1p4": {
-     "handled": 0,
+     "handled": 1,
      "runs": [
       {
        "broken_rules": [
         "cadence",
-        "fall",
         "flight",
-        "foot_slip",
-        "foot_yaw_slip",
         "joint_range",
-        "mean_speed",
-        "scuff",
-        "trunk_pitch_swing"
+        "scuff"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 12.392,
-       "mean_speed_mps": null,
-       "outcome": "fell"
+       "ended_at_s": null,
+       "mean_speed_mps": 1.3438,
+       "outcome": "completed"
       }
      ]
     }
@@ -19576,25 +19247,20 @@
      ]
     },
     "walk-1p4": {
-     "handled": 0,
+     "handled": 1,
      "runs": [
       {
        "broken_rules": [
         "cadence",
-        "fall",
-        "final_heading",
-        "foot_slip",
-        "foot_yaw_slip",
-        "joint_range",
-        "loaded_foot_roll",
+        "flight",
         "mean_speed",
         "scuff",
         "trunk_pitch_swing"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 8.563,
-       "mean_speed_mps": null,
-       "outcome": "fell"
+       "ended_at_s": null,
+       "mean_speed_mps": 1.2973,
+       "outcome": "completed"
       }
      ]
     }
@@ -19804,18 +19470,20 @@
        "broken_rules": [
         "cadence",
         "fall",
+        "final_heading",
         "flight",
         "foot_slip",
         "foot_yaw_slip",
         "joint_range",
         "lateral_deviation",
+        "leg_self_contact",
         "loaded_foot_roll",
         "mean_speed",
         "scuff",
         "trunk_pitch_swing"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 7.731,
+       "ended_at_s": 16.592,
        "mean_speed_mps": null,
        "outcome": "fell"
       }
@@ -20026,18 +19694,16 @@
         "cadence",
         "fall",
         "final_heading",
-        "flight",
         "foot_slip",
-        "foot_yaw_slip",
         "joint_range",
+        "lateral_deviation",
         "loaded_foot_roll",
         "mean_speed",
-        "scuff",
-        "trunk_pitch_swing"
+        "scuff"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 13.448,
-       "mean_speed_mps": null,
+       "ended_at_s": 26.436,
+       "mean_speed_mps": 1.3176,
        "outcome": "fell"
       }
      ]
@@ -20246,13 +19912,11 @@
         "joint_range",
         "leg_self_contact",
         "loaded_foot_roll",
-        "mean_speed",
-        "scuff",
-        "trunk_pitch_swing"
+        "scuff"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 9.565,
-       "mean_speed_mps": null,
+       "ended_at_s": 23.437,
+       "mean_speed_mps": 1.3483,
        "outcome": "fell"
       }
      ]
@@ -20442,24 +20106,18 @@
      ]
     },
     "walk-1p4": {
-     "handled": 0,
+     "handled": 1,
      "runs": [
       {
        "broken_rules": [
         "cadence",
-        "fall",
-        "final_heading",
-        "foot_slip",
-        "foot_yaw_slip",
-        "joint_range",
         "mean_speed",
-        "scuff",
-        "trunk_pitch_swing"
+        "scuff"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 13.12,
-       "mean_speed_mps": null,
-       "outcome": "fell"
+       "ended_at_s": null,
+       "mean_speed_mps": 1.3149,
+       "outcome": "completed"
       }
      ]
     }
@@ -20651,13 +20309,12 @@
        "broken_rules": [
         "cadence",
         "joint_range",
-        "lateral_deviation",
         "mean_speed",
         "scuff"
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3029,
+       "mean_speed_mps": 1.3149,
        "outcome": "completed"
       }
      ]
@@ -20761,24 +20418,25 @@
   "circle": 82,
   "shoves": 98,
   "walk-0p5": 88,
-  "walk-1p4": 18
+  "walk-1p4": 74
  },
- "handled_all_tasks": 15,
+ "handled_all_tasks": 61,
  "inputs": {
   "controllers": {
-   "sim/controllers/wbc.py": "d5df807d9b4466b7",
+   "sim/controllers/wbc.py": "f8e7c3a2d1d1dd71",
    "sim/controllers/wbc_balance.py": "02a7a481abc82b95",
+   "sim/controllers/wbc_learn.py": "00e34a38eb7b1f01",
    "sim/controllers/wbc_model.py": "5e53520e4e024cc8",
    "sim/controllers/wbc_qp.py": "9ea40a72022e2cde",
-   "sim/controllers/wbc_step.py": "7916965855afa2b7",
-   "sim/controllers/wbc_walk.py": "ccfa766986a38803"
+   "sim/controllers/wbc_step.py": "339d4d52ae818335",
+   "sim/controllers/wbc_walk.py": "fbf1e748db483351"
   },
   "gates": {
    "sim/scenarios/proto/gates.yaml": "ae0687efb0722c94"
   },
   "harness": {
    "sim/scripts/leanpose.py": "e7c02ba733449509",
-   "sim/scripts/proto.py": "78be23528a2407fb",
+   "sim/scripts/proto.py": "0683d2f337b77947",
    "sim/scripts/protobodies.py": "3d4d6cc3301338d5",
    "sim/scripts/protoexperiment.py": "dfc72a080c002c8a",
    "sim/scripts/protogate.py": "655309d341723ce8",
@@ -20795,11 +20453,12 @@
    "sim/models/freyja.xml": "a13a1de34867fef2"
   },
   "scenarios": {
+   "sim/scenarios/proto/learned.yaml": "c608edd6dac947ed",
    "sim/scenarios/proto/options.yaml": "802c94615273931f",
-   "sim/scenarios/proto/stand.yaml": "8d9c428e99119499",
-   "sim/scenarios/proto/turn.yaml": "a68c37c1bf78dc9a",
-   "sim/scenarios/proto/walk-0p5.yaml": "9c9ec0dcecc08e0a",
-   "sim/scenarios/proto/walk-1p4.yaml": "9137afa2c8c8074d"
+   "sim/scenarios/proto/stand.yaml": "0d6eab8341a4f562",
+   "sim/scenarios/proto/turn.yaml": "20672365cd48e353",
+   "sim/scenarios/proto/walk-0p5.yaml": "c7dd11d7bbc94c48",
+   "sim/scenarios/proto/walk-1p4.yaml": "4a21b60be2bfc6b9"
   }
  },
  "kinds": [
