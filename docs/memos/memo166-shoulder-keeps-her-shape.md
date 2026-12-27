@@ -6,7 +6,7 @@ STATE: base 5645613 (memo 164's branch) | light study asked by Joe, no pull requ
 
 ![Her arm against a human's in four poses](memo166-assets/poses.jpg)
 
-## Summary
+## Decision summary
 
 **One layout passes the looks tests I could run, on paper.** It is a pitch and roll drive with cables and wheels inside, and it moves her arm more like a human's than today's design in the raised poses. It does not yet leave the ribs room for a fall onto her side, and that is what would most likely stop it.
 
