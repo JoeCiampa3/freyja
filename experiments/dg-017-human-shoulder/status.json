@@ -2,16 +2,111 @@
  "schema": "agent-status/1",
  "goal": "dg-017-human-shoulder",
  "title": "What a shoulder needs to work like a human's, and whether one can be built into her",
- "phase": "p3-review",
+ "phase": "j2-awaiting-joe",
  "placement": "cloud",
  "models": {
   "daedalus": "opus",
   "athena": "sonnet"
  },
- "approaches": [],
- "findings": [],
- "questions": [],
- "rounds": 0,
- "clock": {},
+ "approaches": [
+  {
+   "id": "A1",
+   "title": "One hinge behind the ribs, carrying pitch and roll",
+   "idea": "One turning part where the shoulder blade sits moves the whole shoulder as the arm rises.",
+   "state": "promising",
+   "why": "Cuts by two thirds or more the distance from a human's shoulder on the 12-person data and needs 2 mm of extra skin, but its side fall is worse, its ropes, bearings and motors are not placed, so the ticket's bar is not met.",
+   "athena": "upheld",
+   "links": [
+    "experiments/dg-017-human-shoulder/package/claims.md"
+   ]
+  },
+  {
+   "id": "A2",
+   "title": "The hinge's motors riding on it",
+   "idea": "Flat motors or long thin drives on the moving part, like muscles.",
+   "state": "disproven",
+   "why": "The motor that can carry the load dents the ribs by 46 mm, 55 with room for a side fall.",
+   "athena": "weakened",
+   "links": [
+    "experiments/dg-017-human-shoulder/package/claims.md"
+   ]
+  },
+  {
+   "id": "A3",
+   "title": "A ball and socket on cables with a moving socket",
+   "idea": "dg-016's ball and socket, its socket riding the hinge.",
+   "state": "disproven",
+   "why": "Holds 85 % of arm poses at best at 2000 N of rope, against 83 % with a fixed socket; 95 % was the line.",
+   "athena": "untested",
+   "links": [
+    "experiments/dg-017-human-shoulder/package/claims.md"
+   ]
+  },
+  {
+   "id": "A4",
+   "title": "A moving collarbone at the breastbone",
+   "idea": "One or two motorised hinges at the breastbone.",
+   "state": "disproven",
+   "why": "Two hinges need two more motors and do not narrow the cone the arm swings through; one hinge follows a human less well than the hinge behind the ribs.",
+   "athena": "upheld",
+   "links": [
+    "experiments/dg-017-human-shoulder/package/claims.md"
+   ]
+  }
+ ],
+ "findings": [
+  {
+   "text": "One hinge behind the ribs brings the arm's top end to 12, 25 and 15 mm off a human's (12 people), against 46, 74 and 101 today, with 2.1 mm of extra skin and every arm direction kept.",
+   "verdict": "upheld",
+   "links": [
+    "experiments/dg-017-human-shoulder/package/data/check_all.json"
+   ]
+  },
+  {
+   "text": "Moving a collarbone the human way takes up to 31 N m, 64 deg/s and 17 W; holding it in neutral with 1 kg takes 20 N m and no power with a brake.",
+   "verdict": "upheld",
+   "links": [
+    "experiments/dg-017-human-shoulder/package/data/girdle_loads.json"
+   ]
+  },
+  {
+   "text": "Her shoulder joint sits 6.7 mm outside her own sculpt's shoulder tip, where a human's sits inside it.",
+   "verdict": "upheld",
+   "links": [
+    "experiments/dg-017-human-shoulder/package/data/joint_centre.json"
+   ]
+  },
+  {
+   "text": "A side fall with 45 mm of travel needs the ribs in by 59 mm with the hinge, against 37 with a fixed joint.",
+   "verdict": "upheld",
+   "links": [
+    "experiments/dg-017-human-shoulder/package/data/check/hinge-free-10-0-40x52x26-2.json"
+   ]
+  }
+ ],
+ "questions": [
+  "Find out whether her shoulder joint sits 2 to 3 cm too far out before either layout is detailed? Recommend yes, first.",
+  "Study the hinge's side fall and where its motors live next, with memo 166b's layout as the fallback? Recommend yes.",
+  "Accept shoulder motors inside the ribs if they take half of today's room? Recommend yes for the study only."
+ ],
+ "rounds": 3,
+ "clock": {
+  "p1-explore": {
+   "minutes": 25,
+   "turns": 40
+  },
+  "p2-execute": {
+   "minutes": 35,
+   "turns": 45
+  },
+  "p3-review": {
+   "minutes": 110,
+   "turns": 30
+  },
+  "p4-report": {
+   "minutes": 15,
+   "turns": 8
+  }
+ },
  "updated_commit": "ddae9045219c"
 }

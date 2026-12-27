@@ -1,0 +1,2799 @@
+{
+  "schema": "agent-manifest/1",
+  "goal": "dg-017-human-shoulder",
+  "round": 3,
+  "commit": "10f1f6c81a13dc5571b605ced9701b96cf5b011b",
+  "scratch": "../freyja-athena-dg-017-human-shoulder-r3",
+  "planted": false,
+  "goal_files": [
+    {
+      "path": "experiments/dg-017-human-shoulder/package/claims.md",
+      "sha256": "646450683affbe6d9455ab5fbbd8cff34361d23ac51a1a186a1b6951983e992f"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/ball/drum-6-fixed-1.json",
+      "sha256": "9f9df5daaae0258b833d0a58a65cc3b2f25ef42f8b1277e8ab9123e9bf8e9a48"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/ball/drum-6-fixed-2.json",
+      "sha256": "4ded0e7e79e71d76913f3fb559246f2024333d89144ef57293c9c8735bf76864"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/ball/drum-6-hinge-1.json",
+      "sha256": "f6e32e0146ff3000ecd5445e61cc161849d7bfe3b2cbcaee19dffde90d04d082"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/ball/drum-6-hinge-2.json",
+      "sha256": "92cb2ea82dce972b5b272679a1e6ad75eff94e3036da4900b273f0cae1e80be3"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/ball/drum_psi0-6-fixed-1.json",
+      "sha256": "33ac6761027de71b0e07ee05c0e9584d3a36bf48f7f47c4f8764aa2b00e40451"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/ball/drum_psi0-6-fixed-2.json",
+      "sha256": "e38e2578313c832acddb6b95ca89f1d941ef414dd5b7a13c634464ba14f2462a"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/ball/drum_psi0-6-hinge-1.json",
+      "sha256": "2ad5cb7e1f20bb496a3d70b6c1cf9c0ea78aa7a057d886a55063f93984b2f8a4"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/ball/drum_psi0-6-hinge-2.json",
+      "sha256": "05a124c730d9cc69d04592e987bc716252150db49b6287dd516756ac4971c4a1"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/ball/drum_psi0-8-fixed-1.json",
+      "sha256": "0ad042003822ea2bdbe73a31d712743b524ca4be96428ea54a4eeff4221357a8"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/ball/drum_psi0-8-hinge-1.json",
+      "sha256": "43a0f262ddd82b69de402ebfa98d9dbc0165efd7f9df3ec6067deae2ccfa68a9"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/ball/strict_psi0-6-fixed-1.json",
+      "sha256": "e866e24c4c998c8fd35ea6fb7cfeb03da3168a05c345a9a62beb7b673d839a65"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/ball/strict_psi0-6-hinge-1.json",
+      "sha256": "ff8a876850b04792b88656c4d33a340621bfdf7fe60aa7be9bb01701008b79a8"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/cage.npz",
+      "sha256": "13d1d78df290b5d930665f49a293a1eeef4a5bd5379324f4f742b77b23fe11ea"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/cage/BBB-1.json",
+      "sha256": "e62ca68047ee80b22f5293c34658b6c4b1ade7c9ee89f7cfd870281d166feeb8"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/cage/BBB-2.json",
+      "sha256": "024af0d0fce9e9db29cf92d8b856aac496e64253d536efa938c8260c50c4b55e"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/cage/BBB-3.json",
+      "sha256": "548190d93217fd54be73560ce7b23e557f7a784d4d88d5e87e68e34d646f5b3f"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/cage/BBB-4.json",
+      "sha256": "2cf4492d60ce5a6cd0f40862872e0625c793f7bf1829b3a5412e29ea1d54361a"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/cage/BBB-5.json",
+      "sha256": "4840aa4c1ce8caef4d8c84bc55d9ceef507949339df4b7a1e0ec92619df30291"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/cage/BBB-6.json",
+      "sha256": "2da6ec29fa4b30a4e6d218ab3260c419af9221d9bdf3a6b2f70f5a1a955eeab7"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/cage/BBB-7.json",
+      "sha256": "3d99bf3418a0eddbf78ae6ff71195c7934622da33b6bc2390d53a3f966f7c0c2"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/cage/BBB-8.json",
+      "sha256": "ab38d3de268eba6e45d78da73459dec936816bf31a3518557515d7572a238ba3"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/check/fixed-u1-25-0-none-1.json",
+      "sha256": "0f511f66743781bbe4f493aa9cd5296aac3d9f1f64ebd62a890fd9dffa33ff1f"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/check/hinge-free-10-0-40x52x26-1.json",
+      "sha256": "7f493f63b2244c602b5f143de275b4ee0d9862f35215f71f2675183e4729a86b"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/check/hinge-free-10-0-40x52x26-2.json",
+      "sha256": "a55528653b105a09fd6fa417da1de5013da3d5f0a9a75dae3b3aa42b60df6049"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/check_all.json",
+      "sha256": "e8b81d44818f879072b5a3807ecbb1a9c636906521def3cc02b81262a6189695"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/check_hinge.json",
+      "sha256": "dec05bccf026da946ac44240e68e28591aff95258f394a26517b1ad4eab79f01"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/cone.json",
+      "sha256": "c3b587501ccd47dc8cc7f1c6dc9cf50e47a407c1116f4765620b5f0e0e96fe6c"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/drive_check.json",
+      "sha256": "1fe2c92149e9703846beaf1809f487a26acbe01527e9701fe6a424cf566e1cec"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/fit/fixed-free-25-0-none-1-0.json",
+      "sha256": "fe320c812d048e77e86cb3f8895a219df51e86bc3ae9cd09d7dbca81d4ee6304"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/fit/fixed-free-25-0-none-1.json",
+      "sha256": "962f94e8973df8825a4bb3d7272705fe4db1de5ba00a47d195a49ae7037b07a5"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/fit/fixed-free-45-0-none-1-0.json",
+      "sha256": "34c814b6c972d99e387e15b0669e945388769ddf04dada1f14cdecac79d741b2"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/fit/fixed-free-60-0-none-2-0.json",
+      "sha256": "7137d29fe0e295e68ed58ef664df6c3380105104e2b9420c81a957ebcb99a242"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/fit/fixed-free-60-0-none-3-0.json",
+      "sha256": "6116952774443cf1e8ced1ea39d84e9918915e6e1e7bb4f1e9ce9d6b7b3319ca"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/fit/fixed-u1-25-0-none-1.json",
+      "sha256": "6c5c54224b00521ab2ca92b003159f69ded0c444649e49805c3cb17d802a08b8"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/fit/fixed-u1-30-0-none-1-1.5-25.json",
+      "sha256": "624a630fa2caa8f04d47759e6333ea28e3573f5141e3eea3c699de10c64f92ad"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/fit/hinge-free-10-0-40x52x26-1.json",
+      "sha256": "56f95bcb68b17219b82286e85adcc1dee10251bf471a03cfe722176d5139b2ee"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/fit/hinge-free-10-0-40x52x26-2.json",
+      "sha256": "8ee52e81bf185a97cb3b0983b92469e520fb185e7a9ff8fa2ab126fa6fe79dc1"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/fit/hinge-free-10-0-40x52x26-3.json",
+      "sha256": "faf3e257b3884cbc729e92e3934672e124dc1388fd816ba9a12796d0959c374e"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/fit/hinge-free-10-0-40x52x26-4.json",
+      "sha256": "43d2437ec1f4969717f8c1167013d4d978b48c3b18561f08dd6ca6c4b2c4795a"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/fit/hinge-free-10-0-none-1.json",
+      "sha256": "f895025f44cc3f534078cd318d2f257498b79258482fcb6a84a82e2bf846baeb"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/fit/hinge-free-30-0-40x52x26-1-1.5-25.json",
+      "sha256": "1c76a44819dfffc0190d7b7ceb28f1fa80fda2684a58be60433463d9d19a8753"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/gimbal_loads.json",
+      "sha256": "ebf29a41991aec4b53bf477d1259cfeaa15c719a6a8a0a2a509e5fcd661012ef"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/girdle_loads.json",
+      "sha256": "4894828bb8e09ab27b6fdce2243f4903b2242411ee0e9e2c11d27b06102f6aef"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/hinge-110.json",
+      "sha256": "a3bdc8f85f038e2748f632b1ee913dfaf68f4f1d14360cc8d06c7e10bd38bdd2"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/human_shoulder.yaml",
+      "sha256": "c25cca1674b0b8a7dd44ca584bf40bda8727f88bc9b6df63491c845f2a908aa5"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/joint_centre.json",
+      "sha256": "ea84a2f556f581034beed1e421ea5996e2105318df3ffac96c00341671566219"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/motors/hinge-free-10-0-40x52x26-2-B-0-1-80.json",
+      "sha256": "3648ba44c0d6ca8b04751728572dedf354187be61e651a9d7524279326d7379d"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/motors/hinge-free-10-0-40x52x26-2-B-0-2-80.json",
+      "sha256": "40ee1cbed6360dfdd3a0c941b1875bafdd712aca1714a0eefaae52da55cd0077"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/motors/hinge-free-10-0-40x52x26-2-B-0-3-80.json",
+      "sha256": "48568f9f156adfece03f0a4e8985c7ea8529d5d559bade1b1f046d3412c38fb5"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/motors/hinge-free-10-0-40x52x26-2-B-0-4-80.json",
+      "sha256": "ddc7dbb5eba5ba3fbd96aeb806ed8dde2cf062a48540ee74c65650340fcadfc3"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/motors/hinge-free-10-0-40x52x26-2-BB-0-1-80.json",
+      "sha256": "26a72ea3a0ff5dc8b77ef492a6443a36af8a4834b5c31d45dad6e05824aa138c"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/motors/hinge-free-10-0-40x52x26-2-BB-0-2-80.json",
+      "sha256": "c8fc3865a312c9da10f81db1bdd78a77a465ecd287f49eb9ec7c2f90e02235c6"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/motors/hinge-free-10-0-40x52x26-2-BB-0-3-80.json",
+      "sha256": "4253e230d771617e1385a3ac59f2db5b9768ce21c033190904a805aaa97c92a4"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/motors/hinge-free-10-0-40x52x26-2-BB-0-4-80.json",
+      "sha256": "f008e367ce3606c4e6c4326abd56d62b3f7bc1fb811622a69ffde71d8a14fb1d"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/motors/hinge-free-10-0-40x52x26-2-S-0-1-80.json",
+      "sha256": "2fad6406bcaac95f185552ac53ffb12c7c4799b44b1f6d401dd488e47be691e6"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/motors/hinge-free-10-0-40x52x26-2-S-0-1.json",
+      "sha256": "6e07c4f80b2f2c4f8645c9fb3f0e212b2f4303bf291a51bc6ad882cde1000c12"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/motors/hinge-free-10-0-40x52x26-2-S-0-2-80.json",
+      "sha256": "13153bb68499d96b1f014d328adf8a9334c88501dce3f128af69cc518f492e77"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/motors/hinge-free-10-0-40x52x26-2-S-0-2.json",
+      "sha256": "0a2de273cd3aa2f80af8916f15f75fa8a8ee6017a52baf46d940602cdbdda923"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/motors/hinge-free-10-0-40x52x26-2-S-0-3-80.json",
+      "sha256": "da09293c4873f49b7cfb7a84afc0a2bc5d228d1f08b0fbcf32f1b287c8e4a883"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/motors/hinge-free-10-0-40x52x26-2-SS-0-1-80.json",
+      "sha256": "d895d0a6a1192ff5baf01fa9dbc86510632461a5c15ed166be8a8275ce3f1994"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/muscles/hinge-free-10-0-40x52x26-2-P-0-1.json",
+      "sha256": "9b56f249d966b6bda001e0b3947b1c8ffde3c6754d726b2986dc44b63801b57c"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/muscles/hinge-free-10-0-40x52x26-2-P-0-2.json",
+      "sha256": "858db47298d4e1ed6115838dbb1f475f8a9b2a03f3ecbc8f37a1219165ad0c8f"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/muscles/hinge-free-10-0-40x52x26-2-P-0-3.json",
+      "sha256": "f71a2f7aa5aab228ac551621b967f657faa3bdfac3798a6aa2d007275472e047"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/muscles/hinge-free-10-0-40x52x26-2-PR-0-1.json",
+      "sha256": "02d12919de240812c62a38fda2185774c08121e0aa46653b62d573f94b06b0fe"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/muscles/hinge-free-10-0-40x52x26-2-PR-0-2.json",
+      "sha256": "b82d55cef455eea28c26e0e37a1a5bbe2d0a0e065d1068e29acd31b471c8d14d"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/muscles/hinge-free-10-0-40x52x26-2-R-0-1.json",
+      "sha256": "6bca6f9b95683f62bb9a117b04a02c8f307cbbc7c4d61d37bf16207b336630e4"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/muscles/hinge-free-10-0-40x52x26-2-R-0-2.json",
+      "sha256": "c43cbdde5f8eb391e373c627450eaf8c7ad7174eb647ff2b6e5b3fa89229d4de"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/muscles/hinge-free-10-0-40x52x26-2-R-0-3.json",
+      "sha256": "03f6d292fc657558499ffb9a1441566a15f6b090e7e7158caa588fcb3ed8b522"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/paths.json",
+      "sha256": "f26eea6c2de86effa837c7d6729c1e54432d316f36e439d8c4af3aae9ebe83da"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/recordings.json",
+      "sha256": "56240ac9daaec01f26fddd3596efc82a59bec0b14035d008871a4ef7f57e6943"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/rhythm.json",
+      "sha256": "f54787d7a6bb5a001a49e5378ed0ac6e667754248f5fd22719846ce7f34bbdb3"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/room.npz",
+      "sha256": "24bd9b558d323886f17c872cb387e7ee71b4996bcaace96432017056f05f98e4"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/data/u1.json",
+      "sha256": "2086e7f55b47bd27bb06d69bbf9e5a531b98154a56f6e21e7483bb3f7d4f59c0"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/figures/mechanism.png",
+      "sha256": "a8b068311d121adc847aa6aaf0644b0b1d54d0ca52069c0699248ad1181b22c9"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/figures/over-the-drive.jpg",
+      "sha256": "2f12d237c82524741f56ecf9133b29cc087f64cf18daeb32d4c9c59945f903d1"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/figures/poses.jpg",
+      "sha256": "7cec32d3eeb6394095e6dad8d239e233fb419e0034dfd2cd6794f3103c5dbac3"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/requirements.md",
+      "sha256": "81186b33dbf92e5403680d5091d0761ce91c2487592a7fb4722ab9d16a4f1603"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/scripts/ball_moving.py",
+      "sha256": "f2272b44196fe0ffe290e1e07241a555a05f71ac774470cc2b3725bddf3ad206"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/scripts/build_cage.py",
+      "sha256": "2c3fe1244a96dab3bd636084e804ea70aad21666ede4331e20e8d7334a0ee3fa"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/scripts/build_room.py",
+      "sha256": "875bf5cdb70388d2bf0d0a8eeb1929084d50344da59c864466665e65af62ddd9"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/scripts/cage_motors.py",
+      "sha256": "f4aab3a00c981109d496eb10906c20d9b5500199e6ca1e4419343eb8b56a9a4a"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/scripts/check_all.py",
+      "sha256": "30cf154380e889753a0066c81efbe2c38cd80a1ecd1164b9cd5235059d910472"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/scripts/check_fit.py",
+      "sha256": "400547445b98e12e3ab2cb25fa39e775eeea94d535c8d828d4173ee1c6065b95"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/scripts/check_hinge.py",
+      "sha256": "1bd51adf6c5d114d34cbdc418aae6308797afb47ae2b2a31b184f33e7b5e5e25"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/scripts/cone.py",
+      "sha256": "15068bcf28abfcd1fef5c246b4abdfa4a8b4b1cb53ff11f7a4552820dc543ca5"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/scripts/drive_check.py",
+      "sha256": "217d9769d505b221023a3febdee80e76fecabb8865f1f72a70f619879aff6190"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/scripts/extract_recordings.py",
+      "sha256": "8334cb53ad56bc5e154cf39b06d82fd71172e0b054489e68f3e791b1962d10af"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/scripts/figs.py",
+      "sha256": "912510884e633d5db91945cbee3c11ddcd905082aae5fce4a7160c298f20eb00"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/scripts/fit.py",
+      "sha256": "3e46fdb8ae9f53ebad37f3c3fb04676a0e5b4a36a02f798b1fd636a5eeda5ca1"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/scripts/gimbal_loads.py",
+      "sha256": "b816e0c6869ba74c04ba8c20939471a6e192898c2159e499fe5069630712eb38"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/scripts/girdle_loads.py",
+      "sha256": "ccf880fbdf90636832777c7e32e90b4e02c6a68040f3e19c5f99257e77978986"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/scripts/hinge.py",
+      "sha256": "7358f88e701563df3c8c69e641a4ed807d89572f1fffbf671670df78ebd7b3b4"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/scripts/joint_centre.py",
+      "sha256": "81115615e0ff2c624bf1062a866a524660371bc8540a0799b1d75ef842028a46"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/scripts/motors.py",
+      "sha256": "71503cc9ca359a52ec99ad937710e3f15f2a0f366c547509f91b22f7e5e18609"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/scripts/muscles.py",
+      "sha256": "ccf4b946b3a8d80bc7fabc1520819fa2db889f316b5d292fcaadbc093f0575e4"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/scripts/paths.py",
+      "sha256": "fd1942159e1cdeb8db447d30d9a3278e07541364d848e7fc488806d700ac465b"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/scripts/render_body.py",
+      "sha256": "7a7e7ec186532474d1bc01482fa4d75ee3284b0c2edb60cc226427a87dc4837f"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/scripts/rhythm.py",
+      "sha256": "867d508e14b674321519e22e70d0e9d0eef0834926673f249cb20afe84225285"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/vendor/data/mech-7-1-0.json",
+      "sha256": "0a7a245cc7c2875019326c2140955901d4625414561981b7b3873ccfb95c7a90"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/vendor/data/subject_paths.json",
+      "sha256": "eaa085dced1452ff0a34b26a32a4e1ff679740ecc0f8950859c48842b4411997"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/vendor/frame.py",
+      "sha256": "deeac1a776d08fae78d5f73a64cb7d92d9c75a17f416875ae156c9a3cad8453b"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/package/vendor/motion.py",
+      "sha256": "77d7228dca2fc93ad745918d22f9aad24a1f81e70b97330d2e99493754c6bcea"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/proposal.md",
+      "sha256": "22ed0379079d7c05798f6f2424892f29194683cfcc3c81c4265cbf0964471446"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/reviews/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/reviews/review-1.md",
+      "sha256": "2816b976a34d32de54fb9ba1acd3f2354294ba0934a49d7f14e035843f6bf033"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/reviews/review-2.md",
+      "sha256": "651be3c6fd4cb1d2f7298416952d809d073b0d4d4849cc23a3ccb7c70f51ac27"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/tests/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "included": [
+    {
+      "path": "data/shoulder/room.json",
+      "sha256": "b9ef502caf745eb50a98bdea255ee388aa458a8e283fbc160c5c06b6b05b19ff"
+    },
+    {
+      "path": "data/shoulder/axis_search.json",
+      "sha256": "e88910c3f0bc412a4cec483e7dbb0be8fd3439c105c465cd3e6b6d9adde5f4f1"
+    },
+    {
+      "path": "sim/models/freyja.xml",
+      "sha256": "a13a1de34867fef209dec896ae162000996b4e13863e41de69474d159b1c0cee"
+    }
+  ],
+  "excluded": [
+    {
+      "path": "docs/agents/athena.md",
+      "rule": "the other roles' charters and notes on the loop"
+    },
+    {
+      "path": "docs/agents/daedalus.md",
+      "rule": "the other roles' charters and notes on the loop"
+    },
+    {
+      "path": "docs/agents/heimdall-prompt.md",
+      "rule": "the other roles' charters and notes on the loop"
+    },
+    {
+      "path": "docs/agents/heimdall.md",
+      "rule": "the other roles' charters and notes on the loop"
+    },
+    {
+      "path": "docs/agents/hephaestus.md",
+      "rule": "the other roles' charters and notes on the loop"
+    },
+    {
+      "path": "docs/briefs/architecture/agent-team-brief1.md",
+      "rule": "describes the referee loop and its planted flaw"
+    },
+    {
+      "path": "docs/briefs/architecture/agent-team-brief2.md",
+      "rule": "describes the referee loop and its planted flaw"
+    },
+    {
+      "path": "docs/memos/memo98-agent-team-part-a.md",
+      "rule": "reports on the referee loop"
+    },
+    {
+      "path": "docs/memos/memo98b-agent-team-part-b.md",
+      "rule": "reports on the referee loop"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/ideas.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/inputs/0049-spine-load-basis.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/inputs/meshes/.gitignore",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/inputs/spine-design-doc.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/inputs/spine_articulation.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/inputs/spine_gait.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/ledger.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/memos/.gitkeep",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/package/claims.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/package/data/audit.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/package/data/candidates.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/package/data/levels.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/package/data/tables.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/package/data/targets.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/package/figures/levels.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/package/scripts/audit.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/package/scripts/candidates.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/package/scripts/levels.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/package/scripts/spinelib.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/package/sources/anatomy-prior-art.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/package/sources/materials-hardware.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/package/spine-design-spec.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/proposal.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/report.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/responses/.gitkeep",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/responses/response-1.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/responses/response-2.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/responses/response-3.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/reviews/.gitkeep",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/reviews/manifest-1.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/reviews/manifest-2.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/reviews/manifest-3.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/reviews/prompt-1.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/reviews/prompt-2.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/reviews/prompt-3.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/reviews/review-1.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/reviews/review-2.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/reviews/review-3.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/status.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/tests/.gitkeep",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/tests/test_levels.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/tests/test_mechanics.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/ideas.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/inputs/0049-spine-load-basis.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/inputs/joe-review-of-round-1.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/inputs/spine_articulation.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/inputs/spine_gait.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/ledger.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/memos/.gitkeep",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/claims.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/comparison.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/data/carryover.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/data/carryover.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/data/column.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/data/column_tables.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/data/dynamics.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/data/dynamics_tables.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/data/fullres_check.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/data/leadcheck.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/data/leadcheck_tables.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/data/levels.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/data/levels_note.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/data/parts.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/data/parts_tables.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/data/retention.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/data/reversal.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/data/ringfit.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/data/ringfit_tables.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/data/sheaf.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/data/sheaf_tables.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/data/targets.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/data/twist.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/data/twist_tables.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/figures/levels.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/pc-prompt-signed-gait.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/rig-plan.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/scripts/carryover.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/scripts/column.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/scripts/compare_r1.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/scripts/dynamics.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/scripts/fullres_check.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/scripts/leadcheck.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/scripts/levels.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/scripts/p1_explore.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/scripts/parts.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/scripts/retention.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/scripts/reversal.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/scripts/ringfit.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/scripts/sheaf.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/scripts/spinelib.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/scripts/twist.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/sources/anatomy-dynamics.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/sources/hardware.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/sources/materials.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/sources/twist-hardware.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/spine-design-spec.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/proposal.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/report.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/responses/.gitkeep",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/responses/response-1.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/responses/response-2.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/responses/response-3.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/reviews/.gitkeep",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/reviews/manifest-1.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/reviews/manifest-2.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/reviews/manifest-3.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/reviews/prompt-1.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/reviews/prompt-2.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/reviews/prompt-3.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/reviews/review-1.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/reviews/review-2.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/reviews/review-3.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/status.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/tests/.gitkeep",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/tests/test_carryover.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/tests/test_column.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/tests/test_dynamics.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/tests/test_leadcheck.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/tests/test_levels.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/tests/test_parts.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/tests/test_retention.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/tests/test_ringfit.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/tests/test_sheaf.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/tests/test_twist.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/ideas.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/inputs/.gitignore",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/inputs/literature/beyer-2017.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/inputs/literature/crosbie-1997.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/inputs/literature/fujimori-2012.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/inputs/literature/fujimori-2014.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/inputs/literature/index.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/inputs/literature/liebsch-2019.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/inputs/literature/pearcy-1984.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/inputs/literature/white-panjabi-1990.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/inputs/literature/widmer-2019.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/ledger.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/memos/.gitkeep",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/README.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/bom.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/claims.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/comparison.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/bearing_catalogue.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/bom.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/detail.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/detail_tables.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/lead_column.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/materials.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/p1_explore.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/rom.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/rom_sources.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/spring_catalogue.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/spring_fit2.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/spring_fit2_tables.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/spring_fit3.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/spring_fit3_tables.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/spring_model_check.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/spring_room.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/spring_room_tables.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/spring_set.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/springs.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/springs_tables.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/tolerances.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/twist_choice.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/twist_design.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/twist_design_provisional.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/twist_design_tables.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/twist_fit.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/figures/detail_L1-2.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/figures/detail_L4-5.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/figures/detail_T10-11.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/figures/spring_fit2_L1-2.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/figures/spring_fit2_L4-5.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/figures/spring_fit2_T10-11.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/figures/spring_fit2_column.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/figures/spring_fit3_L4-5.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/figures/spring_fit3_T10-11.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/figures/spring_fit3_column.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/figures/spring_fit3_shape.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/figures/spring_model_default.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/figures/spring_model_loaded.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/figures/spring_model_overlay.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/figures/spring_room_L1-2.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/figures/spring_room_L4-5.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/figures/spring_room_T10-11.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/figures/springs_angles.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/figures/springs_share.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/figures/springs_trade.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/figures/twist_axis_side.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/figures/twist_axis_top.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/r2/MANIFEST.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/r2/README.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/r2/inputs/spine_articulation.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/r2/package/claims.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/r2/package/data/column.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/r2/package/data/dynamics.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/r2/package/data/leadcheck.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/r2/package/data/levels.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/r2/package/data/parts.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/r2/package/data/reversal.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/r2/package/data/targets.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/r2/package/data/twist.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/r2/package/scripts/column.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/r2/package/scripts/leadcheck.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/r2/package/scripts/levels.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/r2/package/scripts/ringfit.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/r2/package/scripts/spinelib.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/rom-table.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/bom.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/build_spring_model.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/detail.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/detail_figs.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/detail_fit.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/detail_geom.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/detail_parts.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/detail_route.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/detail_tables_md.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/lead_column.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/materials.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/meshlib.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/p1_explore.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/r2_manifest.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/r2path.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/rom.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/shoot_spring_model.js",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/spring_fit2.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/spring_fit3.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/spring_room.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/springlib.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/springs.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/twist_design.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/twist_fit.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/sources/bearings.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/sources/materials.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/sources/raw/fetch-extracts.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/sources/shop-capability.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/sources/springs.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/spine-design-spec.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/spring-model.html",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/test-plan.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/twist-fit/README.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/twist-fit/axis-derivation.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/twist-fit/comparison_levels.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/twist-fit/fit-tables.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/twist-fit/recommended.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/twist-fit/t7-8_overview.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/twist-fit/t8-9_B1-6805x2-s45_a-side.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/twist-fit/t8-9_B1-6805x2-s45_b-back.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/twist-fit/t8-9_B1-6805x2-s45_c-top.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/twist-fit/t8-9_B1-6805x2-s45_d-3q.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/twist-fit/t8-9_e-twist-back.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/twist-fit/t8-9_overview.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/twist-fit/t9-10_overview.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/proposal.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/report.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/responses/.gitkeep",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/responses/response-1.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/responses/response-2.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/reviews/.gitkeep",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/reviews/manifest-1.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/reviews/manifest-2.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/reviews/prompt-1.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/reviews/prompt-2.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/reviews/review-1.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/reviews/review-2.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/status.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/tests/.gitkeep",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/tests/test_bom.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/tests/test_claims.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/tests/test_detail.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/tests/test_lead_column.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/tests/test_materials.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/tests/test_r2_vendor.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/tests/test_rom.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/tests/test_spec_cites.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/tests/test_spring_fit2.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/tests/test_spring_fit3.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/tests/test_spring_model.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/tests/test_spring_room.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/tests/test_springs.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/tests/test_twist_design.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/tests/test_twist_fit.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/ideas.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/ledger.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/memos/.gitkeep",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/0027-sensor-set.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/claims.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/data/failure_model.yaml",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/data/results/bus_load.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/data/results/contact_force.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/data/results/controller_reads.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/data/results/failures.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/data/results/kin_error.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/data/results/score.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/data/results/sensitivity.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/data/results/totals.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/data/sensors/_SCHEMA.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/data/sensors/addendum.yaml",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/data/sensors/drivers.yaml",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/data/sensors/encoders.yaml",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/data/sensors/foot.yaml",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/data/sensors/imu.yaml",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/data/sensors/reference-robots.yaml",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/data/sets.yaml",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/figures/summary.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/inputs/controller/SOURCE.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/inputs/controller/gates.yaml",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/inputs/controller/options.yaml",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/inputs/controller/proto.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/inputs/controller/stand.yaml",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/inputs/controller/step.yaml",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/inputs/controller/walk-0p5.yaml",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/inputs/controller/wbc.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/inputs/controller/wbc_balance.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/inputs/controller/wbc_model.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/inputs/controller/wbc_step.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/inputs/controller/wbc_walk.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/scripts/bus_load.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/scripts/contact_force.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/scripts/controller_reads.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/scripts/deliverables.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/scripts/failures.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/scripts/figure.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/scripts/kin_error.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/scripts/run_all.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/scripts/score.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/scripts/sensitivity.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/scripts/sensorlib.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/scripts/totals.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/sensor-allowances.yaml",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/package/sensor-list.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/proposal.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/report.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/responses/.gitkeep",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/responses/response-1.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/responses/response-2.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/reviews/.gitkeep",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/reviews/manifest-1.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/reviews/manifest-2.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/reviews/manifest-3.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/reviews/prompt-1.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/reviews/prompt-2.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/reviews/prompt-3.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/reviews/review-1.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/reviews/review-2.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/reviews/review-3.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/status.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-010-sensor-set/tests/.gitkeep",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-014-shoulder-adduction-map/ideas.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-014-shoulder-adduction-map/ledger.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-014-shoulder-adduction-map/memos/.gitkeep",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-014-shoulder-adduction-map/package/0043-shoulder-adduction.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-014-shoulder-adduction-map/package/claims.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-014-shoulder-adduction-map/package/data/adduction_map.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-014-shoulder-adduction-map/package/data/contact_map.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-014-shoulder-adduction-map/package/data/contact_map_grid.npz",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-014-shoulder-adduction-map/package/data/fine/contact_map.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-014-shoulder-adduction-map/package/data/fine/contact_map_grid.npz",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-014-shoulder-adduction-map/package/data/finer/contact_map.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-014-shoulder-adduction-map/package/data/finer/contact_map_grid.npz",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-014-shoulder-adduction-map/package/data/keepout120/contact_map.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-014-shoulder-adduction-map/package/data/keepout120/contact_map_grid.npz",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-014-shoulder-adduction-map/package/data/keepout145/contact_map.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-014-shoulder-adduction-map/package/data/keepout145/contact_map_grid.npz",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-014-shoulder-adduction-map/package/data/keepout195/contact_map.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-014-shoulder-adduction-map/package/data/keepout195/contact_map_grid.npz",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-014-shoulder-adduction-map/package/data/sources.yaml",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-014-shoulder-adduction-map/package/data/spacing2/contact_map.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-014-shoulder-adduction-map/package/data/spacing2/contact_map_grid.npz",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-014-shoulder-adduction-map/package/data/treatments.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-014-shoulder-adduction-map/package/figures/adduction_map.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-014-shoulder-adduction-map/package/figures/contact_map.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-014-shoulder-adduction-map/package/figures/poses.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-014-shoulder-adduction-map/package/scripts/adduction_map.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-014-shoulder-adduction-map/package/scripts/contact_map.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-014-shoulder-adduction-map/package/scripts/treatments.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-014-shoulder-adduction-map/package/sources.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-014-shoulder-adduction-map/proposal.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-014-shoulder-adduction-map/report.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-014-shoulder-adduction-map/responses/.gitkeep",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-014-shoulder-adduction-map/responses/response-1.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-014-shoulder-adduction-map/responses/response-2.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-014-shoulder-adduction-map/responses/response-3.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-014-shoulder-adduction-map/reviews/.gitkeep",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-014-shoulder-adduction-map/reviews/manifest-1.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-014-shoulder-adduction-map/reviews/manifest-2.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-014-shoulder-adduction-map/reviews/manifest-3.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-014-shoulder-adduction-map/reviews/prompt-1.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-014-shoulder-adduction-map/reviews/prompt-2.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-014-shoulder-adduction-map/reviews/prompt-3.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-014-shoulder-adduction-map/reviews/review-1.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-014-shoulder-adduction-map/reviews/review-2.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-014-shoulder-adduction-map/reviews/review-3.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-014-shoulder-adduction-map/status.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-014-shoulder-adduction-map/tests/.gitkeep",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-014-shoulder-adduction-map/tests/test_adduction_map.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-014-shoulder-adduction-map/tests/test_contact_map.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-016-shoulder-rework/ideas.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-016-shoulder-rework/ledger.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-016-shoulder-rework/memos/.gitkeep",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-016-shoulder-rework/memos/RESUME.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-016-shoulder-rework/package/ball_socket.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-016-shoulder-rework/package/claims.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-016-shoulder-rework/package/data/ball_socket.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-016-shoulder-rework/package/data/closures.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-016-shoulder-rework/package/data/layout.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-016-shoulder-rework/package/data/p1_numbers.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-016-shoulder-rework/package/data/published_shoulders.yaml",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-016-shoulder-rework/package/data/refined_fits.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-016-shoulder-rework/package/data/scorecard.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-016-shoulder-rework/package/data/sections.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-016-shoulder-rework/package/data/smaller_pitch.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-016-shoulder-rework/package/figures/ball_socket.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-016-shoulder-rework/package/figures/layout.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-016-shoulder-rework/package/figures/sections.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-016-shoulder-rework/package/published_shoulders.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-016-shoulder-rework/package/scripts/ball_socket.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-016-shoulder-rework/package/scripts/closures.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-016-shoulder-rework/package/scripts/fig_layout.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-016-shoulder-rework/package/scripts/fig_sections.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-016-shoulder-rework/package/scripts/geom.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-016-shoulder-rework/package/scripts/layout.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-016-shoulder-rework/package/scripts/p1_numbers.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-016-shoulder-rework/package/scripts/refined_fits.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-016-shoulder-rework/package/scripts/scorecard.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-016-shoulder-rework/package/scripts/smaller_pitch.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-016-shoulder-rework/proposal.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-016-shoulder-rework/report.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-016-shoulder-rework/responses/.gitkeep",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-016-shoulder-rework/responses/response-1.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-016-shoulder-rework/responses/response-2.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-016-shoulder-rework/responses/response-3.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-016-shoulder-rework/reviews/.gitkeep",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-016-shoulder-rework/reviews/manifest-1.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-016-shoulder-rework/reviews/manifest-2.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-016-shoulder-rework/reviews/manifest-3.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-016-shoulder-rework/reviews/prompt-1.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-016-shoulder-rework/reviews/prompt-2.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-016-shoulder-rework/reviews/prompt-3.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-016-shoulder-rework/reviews/review-1.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-016-shoulder-rework/reviews/review-2.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-016-shoulder-rework/reviews/review-3.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-016-shoulder-rework/status.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-016-shoulder-rework/tests/.gitkeep",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/ideas.md",
+      "rule": "Daedalus's idea backlog"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/ledger.md",
+      "rule": "Daedalus's attempt log"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/memos/.gitkeep",
+      "rule": "Daedalus's memos"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/responses/.gitkeep",
+      "rule": "Daedalus's answers to earlier reviews"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/responses/response-1.md",
+      "rule": "Daedalus's answers to earlier reviews"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/responses/response-2.md",
+      "rule": "Daedalus's answers to earlier reviews"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/reviews/manifest-1.json",
+      "rule": "the loop's own records"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/reviews/manifest-2.json",
+      "rule": "the loop's own records"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/reviews/prompt-1.md",
+      "rule": "the loop's own records"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/reviews/prompt-2.md",
+      "rule": "the loop's own records"
+    },
+    {
+      "path": "experiments/dg-017-human-shoulder/status.json",
+      "rule": "Daedalus's own summary of the goal"
+    },
+    {
+      "path": "experiments/memo156-shoulder-pitch/data/fall_paths.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo156-shoulder-pitch/data/loads.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo156-shoulder-pitch/data/places/fixed-B-60-1.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo156-shoulder-pitch/data/places/fixed-B-60-2.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo156-shoulder-pitch/data/places/fixed-B-60.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo156-shoulder-pitch/data/places/fixed-BB-60-1.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo156-shoulder-pitch/data/places/fixed-BB-60-2.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo156-shoulder-pitch/data/places/fixed-BB-60.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo156-shoulder-pitch/data/places/fixed-S-60.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo156-shoulder-pitch/data/places/fixed-SS-60-1.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo156-shoulder-pitch/data/places/fixed-SS-60-2.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo156-shoulder-pitch/data/places/fixed-SS-60-3.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo156-shoulder-pitch/data/places/fixed-SS-60.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo156-shoulder-pitch/data/places/fixed-SSB-60-1.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo156-shoulder-pitch/data/places/fixed-SSB-60.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo156-shoulder-pitch/data/places/ride-B-45.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo156-shoulder-pitch/data/places/ride-B-60.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo156-shoulder-pitch/data/places/ride-S-45.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo156-shoulder-pitch/data/places/ride-SS-45.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo156-shoulder-pitch/data/places/ride-SS-60.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo156-shoulder-pitch/data/roll_inside.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo156-shoulder-pitch/data/spine_check.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo156-shoulder-pitch/fall_paths.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo156-shoulder-pitch/fig.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo156-shoulder-pitch/loads.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo156-shoulder-pitch/places.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo156-shoulder-pitch/roll_inside.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo156-shoulder-pitch/spine_check.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo164-shoulder-roll/cables.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo164-shoulder-roll/check.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo164-shoulder-roll/data/cables.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo164-shoulder-roll/data/check-pitch.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo164-shoulder-roll/data/check-rider.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo164-shoulder-roll/data/loads.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo164-shoulder-roll/data/pitch.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo164-shoulder-roll/data/rider-AKE80-8-any-0.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo164-shoulder-roll/data/rider-AKE80-8-any-1.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo164-shoulder-roll/data/rider-AKE80-8-par-0.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo164-shoulder-roll/data/rider-AKE80-8-par-1.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo164-shoulder-roll/data/rider-AKE80-8-real-0.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo164-shoulder-roll/data/rider-AKE80-8-real-1.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo164-shoulder-roll/data/rider-AKE80-8-real-2.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo164-shoulder-roll/data/wear.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo164-shoulder-roll/fig_inside.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo164-shoulder-roll/fig_outside.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo164-shoulder-roll/frame.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo164-shoulder-roll/load.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo164-shoulder-roll/loads.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo164-shoulder-roll/rider.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo164-shoulder-roll/scan_pitch.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo164-shoulder-roll/wear.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo166-shoulder-shape/check.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo166-shoulder-shape/data/check-mech-2-1-0.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo166-shoulder-shape/data/check-mech-2-1-1.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo166-shoulder-shape/data/check-mech-6-1-2.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo166-shoulder-shape/data/check-mech-7-1-0.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo166-shoulder-shape/data/check-slim-0-25-0-1.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo166-shoulder-shape/data/drawn-skin.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo166-shoulder-shape/data/mech-0-0-0.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo166-shoulder-shape/data/mech-0-1-0-0-0.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo166-shoulder-shape/data/mech-0-1-0.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo166-shoulder-shape/data/mech-1-0-0.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo166-shoulder-shape/data/mech-1-1-0.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo166-shoulder-shape/data/mech-2-0-0.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo166-shoulder-shape/data/mech-2-1-0-0-0.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo166-shoulder-shape/data/mech-2-1-0-10-0.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo166-shoulder-shape/data/mech-2-1-0-15-0.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo166-shoulder-shape/data/mech-2-1-0-25-45.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo166-shoulder-shape/data/mech-2-1-0.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo166-shoulder-shape/data/mech-2-1-1-0-0.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo166-shoulder-shape/data/mech-2-1-1.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo166-shoulder-shape/data/mech-2-1-2.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo166-shoulder-shape/data/mech-2-1-3.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo166-shoulder-shape/data/mech-3-0-0.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo166-shoulder-shape/data/mech-3-1-0-0-0.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo166-shoulder-shape/data/mech-3-1-0.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo166-shoulder-shape/data/mech-3-1-1.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo166-shoulder-shape/data/mech-4-0-0.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo166-shoulder-shape/data/mech-4-1-0.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo166-shoulder-shape/data/mech-5-0-0.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo166-shoulder-shape/data/mech-5-1-0.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo166-shoulder-shape/data/mech-6-1-0.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo166-shoulder-shape/data/mech-6-1-1.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo166-shoulder-shape/data/mech-6-1-2.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo166-shoulder-shape/data/mech-6-1-3.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo166-shoulder-shape/data/mech-7-1-0.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo166-shoulder-shape/data/mech-7-1-1.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo166-shoulder-shape/data/mech-7-1-2.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo166-shoulder-shape/data/mech-7-1-3.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo166-shoulder-shape/data/motion.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo166-shoulder-shape/data/slim-0-25-0-1.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo166-shoulder-shape/data/slim-0-25-0.4-0.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo166-shoulder-shape/data/slim-0-25-0.4-1.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo166-shoulder-shape/data/slim-0-35-0.4-1.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo166-shoulder-shape/data/slim-1-25-0-1.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo166-shoulder-shape/data/slim-2-25-0-1.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo166-shoulder-shape/data/subject_paths.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo166-shoulder-shape/drawn_skin.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo166-shoulder-shape/figs.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo166-shoulder-shape/figs_b.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo166-shoulder-shape/figure.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo166-shoulder-shape/fold.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo166-shoulder-shape/free.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo166-shoulder-shape/mech.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo166-shoulder-shape/motion.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo166-shoulder-shape/posed.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo166-shoulder-shape/render.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo166-shoulder-shape/render_out.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo166-shoulder-shape/slim.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/memo166-shoulder-shape/subject_paths.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "tests/agents_toy_grid.py",
+      "rule": "the toy goal's independent check"
+    },
+    {
+      "path": "tests/test_agents.py",
+      "rule": "the loop's own tests"
+    },
+    {
+      "path": "tools/agents/__init__.py",
+      "rule": "the loop's own tooling (it names the plant mechanism)"
+    },
+    {
+      "path": "tools/agents/cli.py",
+      "rule": "the loop's own tooling (it names the plant mechanism)"
+    },
+    {
+      "path": "tools/agents/layout.py",
+      "rule": "the loop's own tooling (it names the plant mechanism)"
+    },
+    {
+      "path": "tools/agents/package.py",
+      "rule": "the loop's own tooling (it names the plant mechanism)"
+    },
+    {
+      "path": "tools/agents/plants/dg-000-toy.yaml",
+      "rule": "a planted flaw"
+    },
+    {
+      "path": "tools/agents/status.py",
+      "rule": "the loop's own tooling (it names the plant mechanism)"
+    },
+    {
+      "path": "tools/agents/ticket.py",
+      "rule": "the loop's own tooling (it names the plant mechanism)"
+    },
+    {
+      "path": "tools/agents/verdicts.py",
+      "rule": "the loop's own tooling (it names the plant mechanism)"
+    },
+    {
+      "path": "tools/agents/wait-idle.ps1",
+      "rule": "the loop's own tooling (it names the plant mechanism)"
+    }
+  ],
+  "tree": {
+    "files": 2820,
+    "paths_sha256": "edd21b54e4cbe11a271be27c834f1fa77e0a598f99dcf2aa6247ce19d7257d73"
+  },
+  "forbidden_found": []
+}

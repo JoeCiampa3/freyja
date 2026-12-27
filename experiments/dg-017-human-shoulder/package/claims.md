@@ -14,7 +14,7 @@ model that read the recordings, so this is one man's geometry and not a law; the
 C2: Freyja's shoulder joint is 192.5 mm from her midline, 6.7 mm outside her own sculpt's shoulder tip (memo 38, one picked point) and about 2 mm outside an average woman's tip at her height (recalled ANSUR II
 number, unchecked). A human's joint sits inside the tip. The body mesh's own rig has it at 158.9. So it looks too far out; how far is not settled. `joint_centre.py`.
 C3: Moving a collarbone and the joint on it the way a human does takes, over the seven strokes run, up to 26 N m, 64 deg/s and 15 W empty (222 deg/s arm), and 31 N m, 52 deg/s and 17 W with 1 kg (180 deg/s arm), with 1 kg
-of parts riding on it. The referee's wider set of strokes gave 5 to 10 % more (33 N m, 68 deg/s, 19 W). Held in neutral with 1 kg in the hand it must hold 20 N m; the work done is nil, and with a brake so is the power. `girdle_loads.py`, `worst`.
+of parts riding on it. The referee's wider set of strokes gave 5 to 10 % more (33 N m, 68 deg/s, 20 W). Held in neutral with 1 kg in the hand it must hold 20 N m; the work done is nil, and with a brake so is the power. `girdle_loads.py`, `worst`.
 C4: `data/human_shoulder.yaml` tags every outside number used here with its source and how it was read; those marked `fetch-summary` or `recalled` were not checked in the paper itself.
 ## What a human-like shoulder needs
 
@@ -43,11 +43,13 @@ turning wheels at that crossing, the ropes' twist over 64 degrees of hinge, roll
 ## Its costs
 
 C15: It needs a third motor. Over 400 strokes of 80 to 175 degrees between any of the 799 required directions the hinge asks for up to 24 N m, 206 deg/s and 39 W: more torque and power than the other two axes, less speed (roll 18 N m and
-236 deg/s, pitch 11 and 389). Memo 166's layout and today's joint, in the same harness, ask 14 N m of pitch and 16 of roll. Holding 1 kg takes the same on pitch and roll as today, within 0.3 N m. `gimbal_loads.py`.
+236 deg/s, pitch 11 and 389). The harness puts both axes
+through the shoulder's centre; the referee's run with their real places and more strokes gives 24 to 25 N m on the hinge, 18 to 19 on roll and 12 to 14 on pitch, against 15 and 17 for the fixed layout. `gimbal_loads.py`.
 C16: Three AKE80-8 motors carry strokes of 80 degrees and more within rated torque and speed (at most 91 % on roll in this sample, 96 % in the referee's; the hinge 65 and 76 %) with ropes at 2:1, 2:1 and 3.3:1, on assumed rope path
 efficiencies of 0.80 to 0.92 and without rotor inertia. In 40 to 80 degree strokes at the same peak speed roll reaches 116 % of rated and under half of its peak rating; today's joint does the same (117 %). `drive_check.py`.
 C17: No place was found on the moving part for motors that can carry the loads. One AKE80-8 needs the ribs in by 46 mm (best of four seeds), and two did not go in without 75 mm or an overlap. The 69 mm AKE60-8 goes in with 25 mm (one) or 40 mm
-(two, the referee's seed), but its 5 N m rating is under what either axis asks at 2:1. A long thin drive laid like a muscle, its size an estimate, needs 34 mm or more. These are the best a random search found, not floors. `motors.py ... 80`, `muscles.py`.
+(two, the referee's seed), but its 5 N m rating is under what either axis asks at 2:1. A long thin drive laid like a muscle, its size an estimate, needs 34 mm or more. All of this is without room for a side fall:
+with 45 mm of travel the referee gets 39 mm for one AKE60-8 and 55 for one AKE80-8. These are the best a random search found, not floors. `motors.py ... 80`, `muscles.py`.
 C18: The three AKE80-8 and the hinge's rope wheel fit inside one side of an otherwise EMPTY rib cage, within 0.4 mm; five of eight seeds find it, on a rib and spine map that now covers 330 mm under the shoulder. What else has to live there
 and the ropes from motor to hinge are not in the test. `cage_motors.py BBB 1` to `8`, `build_cage.py`.
 C19: A side fall is worse than with a fixed joint: 45 mm of travel needs the ribs in by 59 mm against 37 (memo 166b's slimmer fixed layout: 31). No stop is designed for either. `check_fit.py`.
