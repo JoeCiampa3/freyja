@@ -38,7 +38,7 @@ def origins():
 skin.joint_points, skin.body_origins = points, origins
 NAMES = [n for n, _ in origins()]; C = dict(origins())["upper_arm_right"]; JT, JA = NAMES.index("thorax"), NAMES.index("upper_arm_right")
 LEAN = rot(np.array([0, 1.0, 0]), np.radians(3.57))                                           # figure's chest -> fits' chest frame
-POSES = {"hanging": (0, 0, 0, 5), "walking": (25, 80, 0, 15), "reach": (90, 80, 10, 8), "face": (60, 70, 20, 130), "side": (90, 10, 80, 8), "overhead": (150, 45, 85, 8), "table": (45, 70, 5, 70)}
+POSES = {"sculpt": (37.44, 8.71, 2, 8), "hanging": (0, 0, 0, 5), "walking": (25, 80, 0, 15), "reach": (90, 80, 10, 8), "face": (60, 70, 20, 130), "side": (90, 10, 80, 8), "overhead": (150, 45, 85, 8), "table": (45, 70, 5, 70)}
 
 
 def solids(b, d):

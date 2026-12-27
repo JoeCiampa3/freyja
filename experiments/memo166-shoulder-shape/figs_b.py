@@ -33,3 +33,4 @@ if __name__ == "__main__":
     p = ["side", "overhead", "reach", "face"]
     grid(["Out to the side", "Overhead", "Reaching forward", "Hand to face"], ["Sculpt", "Over the drive", "Sculpt", "Over the drive"], lambda i, j: f"{('base', 'slim')[j % 2]}-{p[i]}-{(0, 0, 1, 1)[j] if i != 2 else (1, 1, 2, 2)[j]}", "slim-raised.jpg", (17, 17.6),
          "Skin pushed out only where a part would show, with 5 mm to cover it. The pinch at the overhead shoulder is in the drawing on both sides.")
+    grid(["Sculpt", "Over the drive"], ["Front", "Three-quarter", "Side", "Back"], lambda i, j: f"{k[i]}-sculpt-{j}", "slim-sculpt-pose.jpg", (17, 9.2), "Her right arm where you sculpted it, about 37 degrees out, so the skin is not bent. The drive is on her right side only.")
