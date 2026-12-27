@@ -1,37 +1,37 @@
 {
- "a": 0.6511,
- "b": -0.3076,
- "lag_deg": 26.06,
+ "a": 0.6944,
+ "b": -0.4007,
+ "lag_deg": 25.84,
  "mean_miss_mm": 15.5,
  "poses": {
   "group": {
    "arm hanging": 0.0,
    "walking, arm back": 0.0,
    "walking, arm forward": 7.2,
-   "reaching forward": 13.9,
-   "hand to face": 11.7,
-   "out to the side": 27.6,
-   "overhead": 16.6
+   "reaching forward": 16.8,
+   "hand to face": 12.6,
+   "out to the side": 25.2,
+   "overhead": 17.0
   },
   "subject": {
    "arm hanging": 0.0,
    "walking, arm back": 0.0,
    "walking, arm forward": 2.5,
-   "reaching forward": 22.1,
-   "hand to face": 17.1,
-   "out to the side": 20.4,
-   "overhead": 40.2
+   "reaching forward": 19.2,
+   "hand to face": 15.9,
+   "out to the side": 22.5,
+   "overhead": 39.8
   }
  },
  "hinge_deg": {
   "arm hanging": -0.0,
   "walking, arm back": -0.0,
   "walking, arm forward": -0.0,
-  "reaching forward": -24.0,
-  "hand to face": -14.0,
-  "out to the side": -39.0,
-  "overhead": -62.0
+  "reaching forward": -22.0,
+  "hand to face": -13.0,
+  "out to the side": -42.0,
+  "overhead": -61.0
  },
- "hinge_deg_per_arm_deg_max": 0.65,
+ "hinge_deg_per_arm_deg_max": 0.83,
  "at_rest_offset_mm": 0.0
 }

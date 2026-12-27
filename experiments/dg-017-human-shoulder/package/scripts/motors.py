@@ -3,7 +3,7 @@
 Riding motors (pitch, roll) hang on the carrier, axis within `tilt` degrees of the pitch axis, their drum level with the wheel to 25 mm, centre 45 to 130 mm from the pitch axis. They must keep clear of both
 wheels, the hinge's hub, each other and the arm in every required direction, stay under the skin at rest (the chest's or the joint ball's, 5 mm shell), out of the breast and rib cover
 zones, and off the spine and the midline. The cost is the rib dent over the carrier's whole turn, plus three times the skin they push out. Allowances are memo 152's (3 mm round, 3 mm each end).
-The hinge's own motor sits on the hinge line inside the rib cage, or anywhere on it. Usage: motors.py <fit name> <SS|SB|BB> <travel mm> <seed>; writes data/motors/<args>.json."""
+The hinge's own motor sits on the hinge line inside the rib cage, or anywhere on it. Usage: motors.py <fit name> <S|SS|SB|BB> <travel mm> <seed> [tilt allowed, deg: also lets it slide 60 mm along the axis and come to 30 mm from it; its rope then needs turning wheels]; writes data/motors/<args>.json."""
 import json, sys
 import numpy as np
 from scipy.optimize import differential_evolution
@@ -62,7 +62,7 @@ class Place:
 
 
 def main(a):
-    P = Place(a[0], a[1], float(a[2])); n = len(a[1]); r = differential_evolution(P.cost, [(45, 130), (-np.pi, np.pi), (-25, 25), (-0.7, 0.7), (-0.7, 0.7)] * n, seed=int(a[3]), maxiter=90 if n == 1 else 60, popsize=8, polish=False, tol=1e-4)
+    free = len(a) > 4; P = Place(a[0], a[1], float(a[2]), tilt=float(a[4]) if free else 20.0); sl, r0 = (60, 30) if free else (25, 45); n = len(a[1]); r = differential_evolution(P.cost, [(r0, 130), (-np.pi, np.pi), (-sl, sl), (-0.7, 0.7), (-0.7, 0.7)] * n, seed=int(a[3]), maxiter=90 if n == 1 else 60, popsize=8, polish=False, tol=1e-4)
     dent, out, clash, M = P.cost(r.x, True); res = {"case": a, "motors": [SIZE[k][2] for k in a[1]], "rib_dent_mm": round(dent, 1), "skin_out_mm": round(out, 1), "overlap_mm": round(max(0, clash), 1), "centres_from_shoulder_mm": [(c - SJC).round(1).tolist() for c, _ in M], "axes": [w.round(3).tolist() for _, w in M], "from_pitch_axis_mm": [round(float(r.x[5 * i]), 0) for i in range(n)], "tilt_deg": [round(float(np.degrees(np.arccos(w @ P.g.u))), 0) for _, w in M]}
     p = PKG / "data/motors"; p.mkdir(exist_ok=True); (p / ("-".join(a) + ".json")).write_text(json.dumps(res, indent=1)); print(res, flush=True)
 

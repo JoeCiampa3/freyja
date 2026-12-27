@@ -13,3 +13,6 @@
 | Motors inside the ribs, 86 mm hinge wheel | 26 mm over | 2 min | no: 60 mm wheel, deeper |
 | Motors inside the ribs, 60 mm hinge wheel | 0.4 mm over in an empty cage | 6 min | yes, as a costed option |
 | Ball and socket on the carrier | 69 to 81 %, against 73 to 83 % fixed | 15 min | no |
+| Hinge rule with a jump straight up | up to 346 deg/s of hinge | found by Athena | no: smoothed, now 206 |
+| Flat motor turned off its axis on the carrier | ribs in 25 mm (one), 46 (two) | 5 min | as an option for one motor |
+| Fixed base, axes free to move 60 mm | 6.0 mm of skin | 4 min | comparison only |

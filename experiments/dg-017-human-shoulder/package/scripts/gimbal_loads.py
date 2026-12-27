@@ -1,6 +1,6 @@
 """dg-017, stage 3: what the pitch and roll motors must turn and hold, on today's fixed joint and on the turning carrier, in one harness.
 
-90 degree strokes between required directions (great circles, minimum jerk, the arm's own peak rate 222 deg/s empty, 180 with 1 kg), straight elbow; plus every required direction held
+Strokes of 80 to 100 and of 100 to 175 degrees between any two of the 799 required directions, 200 of each (great circles, minimum jerk, the arm's own peak rate 222 deg/s empty, 180 with 1 kg), straight elbow; plus every required direction held
 with 1 kg. Torque is the arm's moment about each gimbal axis at the shoulder, gravity and inertia, with the carrier moving by rhythm.py's rule; speed is the gimbal axis's own rate.
 Also what the hinge itself then needs. `limit` holds no gimbal axis above 1.75 times the arm's rate, as Joe chose 2026-12-26 (the stroke is stretched). Writes data/gimbal_loads.json."""
 import json, sys
@@ -11,12 +11,14 @@ from fit import Gimbal, D0, PKG, SJC, AXIS, POINT, rot, angle, K, U1, thin, Z
 N = 121
 
 
-def pairs(n=90, seed=0):
-    D = thin(Z["dirs"], 15.0); r = np.random.default_rng(seed); out = []
-    while len(out) < n:
-        i, j = r.integers(0, len(D), 2)
-        if 80 < np.degrees(np.arccos(np.clip(D[i] @ D[j], -1, 1))) < 100:
-            out.append((D[i], D[j]))
+def pairs(n=200, seed=0):
+    D = Z["dirs"]; r = np.random.default_rng(seed); out = []
+    for lo, hi in ((80, 100), (100, 175)):
+        m = len(out) + n
+        while len(out) < m:
+            i, j = r.integers(0, len(D), 2)
+            if lo < np.degrees(np.arccos(np.clip(D[i] @ D[j], -1, 1))) < hi:
+                out.append((D[i], D[j]))
     return out
 
 

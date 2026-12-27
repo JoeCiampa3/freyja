@@ -1,6 +1,7 @@
 """dg-017, stage 3: the rule that turns the blade hinge with the arm, simple enough to run on a robot, and what it costs against the best angle in every pose.
 
 angle = -(a + b w) x f(elevation), w = plane / 90 (0 out to the side, 1 forward), f = max(0, elevation - lag) up to 150 degrees, fading to nothing as the arm goes behind the body.
+Straight up the plane of the arm means nothing, so between 90 and 170 degrees of elevation w goes over to 0.5 and the fade to 1: the rule is then one value at the top and has no jump there (Athena, round 1).
 a, b and the lag are fitted to both human sources over the grid of paths.py. Writes data/rhythm.json."""
 import json
 import numpy as np
@@ -12,7 +13,7 @@ SRC = ("group", "subject"); W = np.array([1.0 if e <= 108 else 0.5 for e, _ in G
 
 
 def angle(e, p, k):
-    e, p = np.asarray(e, float), np.asarray(p, float); w = np.clip(p, 0, 90) / 90; fade = np.clip(1 + np.minimum(p, 0) / 60, 0, 1); x = np.minimum(e, 150) - k[2]
+    e, p = np.asarray(e, float), np.asarray(p, float); w = np.clip(p, 0, 90) / 90; fade = np.clip(1 + np.minimum(p, 0) / 60, 0, 1); s = np.clip((e - 90) / 80, 0, 1); s = s * s * (3 - 2 * s); w, fade = w + s * (0.5 - w), fade + s * (1 - fade); x = np.minimum(e, 150) - k[2]
     return -(k[0] + k[1] * w) * fade * np.logaddexp(0, x / 5) * 5                                   # degrees; the soft corner keeps the hinge's speed smooth
 
 

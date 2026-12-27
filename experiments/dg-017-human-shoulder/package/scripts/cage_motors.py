@@ -7,8 +7,14 @@ import json, sys
 import numpy as np
 from scipy.optimize import differential_evolution
 from motors import SIZE, cyl, frame, inside
-from fit import samp, PKG, SJC, AXIS, POINT, ring
+from scipy import ndimage
+from fit import PKG, SJC, AXIS, POINT, ring
+Z = dict(np.load(PKG / "data/cage.npz")); F = {k: Z[k].astype(np.float32) / 4 for k in ("wall", "spine")}; O, HH = Z["origin"], float(Z["h"]); TOP = O + HH * (np.array(F["wall"].shape) - 1)
 WHEEL = (31.5, 8.0, 80.0)                                        # the hinge's 60 mm rope wheel with its clearance: radius, half width, where on the hinge line (the least depth at which it clears the ribs)
+
+
+def samp(f, P):
+    return ndimage.map_coordinates(F[f], ((P - O) / HH).T, order=1, mode="nearest")
 
 
 def cost(v, kinds, pts, full=False):
@@ -16,6 +22,7 @@ def cost(v, kinds, pts, full=False):
     for i, k in enumerate(kinds):
         x = v[5 * i:5 * i + 5]; c = end + x[:3]; w = np.array([np.sin(x[3]) * np.cos(x[4]), np.sin(x[3]) * np.sin(x[4]), np.cos(x[3])]); P = c + pts[i] @ frame(w).T; r, h = SIZE[k][0] / 2 + 3, SIZE[k][1] / 2 + 3
         bad += max(0.0, 10 + float(samp("wall", P).max())) + max(0, 2 - float(samp("spine", P).min())) + max(0, 5 + float(P[:, 1].max())) + max(0, np.linalg.norm(x[:3]) - 170) + inside(W, c, w, r, h) + inside(P, end, AXIS, *WHEEL[:2]) + inside(P, POINT + 55 * AXIS, AXIS, 21.0, 30.0)
+        bad += float(np.maximum(0, np.maximum(O - P, P - TOP)).max())                                  # past the edge of the rib field nothing is known, so nothing may go there
         for cj, wj, rj, hj, Pj in M:
             bad += inside(P, cj, wj, rj, hj) + inside(Pj, c, w, r, h)
         M.append((c, w, r, h, P))

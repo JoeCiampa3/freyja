@@ -1,34 +1,35 @@
 {
  "case": [
-  "fixed-u1-25-0-none-1",
+  "hinge-free-10-0-40x52x26-2",
   "S",
   "0",
-  "1"
+  "2",
+  "80"
  ],
  "motors": [
   "AKE60-8"
  ],
- "rib_dent_mm": 26.2,
+ "rib_dent_mm": 25.4,
  "skin_out_mm": 0,
- "overlap_mm": 0.5,
+ "overlap_mm": 0.4,
  "centres_from_shoulder_mm": [
   [
-   -23.8,
-   73.6,
-   -20.1
+   -4.2,
+   56.0,
+   28.4
   ]
  ],
  "axes": [
   [
-   -0.488,
-   -0.719,
-   0.495
+   0.225,
+   0.173,
+   0.959
   ]
  ],
  "from_pitch_axis_mm": [
-  64.0
+  47.0
  ],
  "tilt_deg": [
-  15.0
+  62.0
  ]
 }

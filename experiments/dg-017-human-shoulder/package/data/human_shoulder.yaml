@@ -10,6 +10,9 @@ bones_and_joints:
   - {what: socket depth with its rim, value: "4.8 mm up and down, 2.2 mm front to back", source: "University of Washington shoulder pages (Matsen)", read: fetch-summary}
   - {what: how far the ball slides on the socket, value: "6.0 mm front to back, 2.5 mm up and down", source: "PMC3403937, 5 men", read: fetch-summary}
   - {what: joint friction, value: "0.1 to 0.2, implants", source: "Bergmann et al. 2011, 6 patients", read: fetch-summary}
+  - {what: "half of women's shoulder width, tip to tip, at 170 cm", value: "about 191 mm", note: "365 mm at 1626 mm of height, scaled", source: "ANSUR II, 2012, women", read: "recalled, not checked against the report (ADA611869)"}
+  - {what: Freyja's joint against her own sculpt, value: "192.3 mm from the midline; the sculpt's shoulder tip is at 185.8", note: "the ball of a human's joint sits inside the tip, not outside it", source: "memo 38; the tip is one picked point", read: repository}
+  - {what: "shoulder centre against arm raise, average", value: "the 12-person path used everywhere in this package", source: "Zhang et al. 2020, Sensors 20:3713, PMC7374450, 12 men, averaged over 16 planes; copied from memo 166, which adds one man's difference between forward and sideways", read: "memo 166"}
 range_deg:
   - {what: breastbone joint, value: "up 45, down 10, forward 15 to 30, back 15 to 30, about its own axis 40 to 50", source: "Physiopedia", read: fetch-summary}
   - {what: ball joint alone, value: "raises 85 to 102; passive 90 is normal, over 105 is loose", source: "Ludewig 2009; PMC4171591; Gagey 2001", read: fetch-summary}
@@ -33,6 +36,9 @@ at_freyjas_size:                       # girdle_loads.py and gimbal_loads.py: he
   - {what: "the same with 1 kg at half speed", value: "19 N m, 26 deg/s, 8 W", read: "processed"}
   - {what: "held in neutral while the arm works, 1 kg", value: "20 N m to hold and no power: a brake or a screw that cannot be driven backwards", read: "processed"}
   - {what: "arm hanging still", value: "6 N m empty, 8 with 1 kg", read: "processed"}
+parts_used:
+  - {what: "AKE80-8 motor", value: "87 x 32 mm, 570 g, 12 N m and 150 rpm rated, 30 N m peak, 195 rpm without load", source: "catalog/actuators/cubemars-ake80-8-kv30.md", read: repository}
+  - {what: "rope path efficiency", value: "0.95 at the drum, 0.97 a turning wheel", source: "estimate, no path measured", read: estimate}
 robots:
   - {what: ball and socket arm with seven muscles, value: "4 kg payload; ball leaves the socket at about 400 N; reaches 46 % of a human's flexion", source: "arXiv 2310.18283", read: fetch-summary}
   - {what: KIT arm with one collarbone joint, value: "+-82 deg, 176 N m, 79 deg/s, 5 kg; two-arm workspace 4.2 to 6.6 m3", source: "KIT ARMAR dual arm papers", read: fetch-summary}

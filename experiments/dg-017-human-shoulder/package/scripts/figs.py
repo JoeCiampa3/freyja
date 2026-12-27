@@ -39,7 +39,7 @@ def poses():
 
 
 def wear():
-    sheet([("Her sculpt", "bare"), ("Over the hinge\nlayout", "blade"), ("Over memo 166b's\nlayout", "slim")], ["Front", "Three-quarter", "Side", "Back"], "wear", (15, 11.8), "over-the-drive.jpg", "Skin pushed out only where a part would show through, with 5 mm to cover it. Arms hanging from the sculpt's own joint; the drive is on her right side only. Motors, arm structure and rib changes are not in it.")
+    sheet([("Her sculpt", "bare"), ("Over the hinge\nlayout", "blade"), ("Over memo 166b's\nlayout", "slim")], ["Front", "Three-quarter", "Side", "Back"], "wear", (15, 11.8), "over-the-drive.jpg", "Skin pushed out only where a part would show through (5 mm of cover), on her right side.\nArms hanging from the sculpt's own joint. Motors, arm structure and rib changes are not in it.")
 
 
 def mechanism():
