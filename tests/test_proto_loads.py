@@ -36,7 +36,7 @@ def test_the_table_takes_the_larger_side_and_marks_a_peak_at_the_limit_it_had_th
     assert not got["hip_fe"]["stand"]["capped"]                              # standing keeps the joint's full limit
     assert "neck_fe" not in got and set(got) == set(protoloads.ORDER)
     assert protoloads.limit(PARAMS["walk-1p4"], "hip_fe", "walk-1p4") == PARAMS["walk-1p4"]["walk_torque_max_fast_nm"]["hip_fe"] > cap
-    assert protoloads.limit(PARAMS["turn"], "elbow", "turn") == pytest.approx(13 * 0.98)
+    assert protoloads.limit(PARAMS["turn"], "elbow", "turn") == pytest.approx(8.5 * 0.98)
     text = protoloads.render(got, {t: (1, 3) for t, _ in protoloads.TASKS})
     assert f"45.0 ({cap:.1f}*)" in text and text.count("| hip_fe |") == 4
 
