@@ -1,0 +1,662 @@
+{
+ "strokes": {
+  "empty, 222 deg/s, collarbone following": {
+   "raise forward to level": {
+    "seconds": 0.76,
+    "te": 13.66,
+    "tr": 4.52,
+    "tx": 11.04,
+    "F": 54.79,
+    "speed_e_deg_s": 38.0,
+    "speed_r_deg_s": 20.0,
+    "power_W": 6.7,
+    "power_absorbed_W": 3.0
+   },
+   "raise forward overhead": {
+    "seconds": 1.27,
+    "te": 11.11,
+    "tr": 3.53,
+    "tx": 9.59,
+    "F": 46.62,
+    "speed_e_deg_s": 64.0,
+    "speed_r_deg_s": 41.0,
+    "power_W": 9.1,
+    "power_absorbed_W": 1.7
+   },
+   "raise sideways to level": {
+    "seconds": 0.76,
+    "te": 25.85,
+    "tr": 10.17,
+    "tx": 4.26,
+    "F": 76.18,
+    "speed_e_deg_s": 54.0,
+    "speed_r_deg_s": 57.0,
+    "power_W": 12.8,
+    "power_absorbed_W": 2.0
+   },
+   "raise sideways overhead": {
+    "seconds": 1.27,
+    "te": 17.43,
+    "tr": 3.91,
+    "tx": 3.97,
+    "F": 46.81,
+    "speed_e_deg_s": 60.0,
+    "speed_r_deg_s": 58.0,
+    "power_W": 14.9,
+    "power_absorbed_W": 1.3
+   },
+   "sweep level, side to front": {
+    "seconds": 0.76,
+    "te": 12.29,
+    "tr": 5.99,
+    "tx": 6.96,
+    "F": 28.46,
+    "speed_e_deg_s": 19.0,
+    "speed_r_deg_s": 39.0,
+    "power_W": 0.2,
+    "power_absorbed_W": 4.6
+   },
+   "lower from overhead, forward": {
+    "seconds": 1.27,
+    "te": 11.11,
+    "tr": 3.53,
+    "tx": 9.59,
+    "F": 46.62,
+    "speed_e_deg_s": 64.0,
+    "speed_r_deg_s": 41.0,
+    "power_W": 1.7,
+    "power_absorbed_W": 9.1
+   },
+   "lower from overhead, sideways": {
+    "seconds": 1.27,
+    "te": 17.43,
+    "tr": 3.91,
+    "tx": 3.97,
+    "F": 46.81,
+    "speed_e_deg_s": 60.0,
+    "speed_r_deg_s": 58.0,
+    "power_W": 1.3,
+    "power_absorbed_W": 14.9
+   }
+  },
+  "1 kg, 180 deg/s, collarbone following": {
+   "raise forward to level": {
+    "seconds": 0.94,
+    "te": 14.77,
+    "tr": 4.48,
+    "tx": 16.57,
+    "F": 63.14,
+    "speed_e_deg_s": 31.0,
+    "speed_r_deg_s": 17.0,
+    "power_W": 5.9,
+    "power_absorbed_W": 2.8
+   },
+   "raise forward overhead": {
+    "seconds": 1.56,
+    "te": 12.66,
+    "tr": 3.59,
+    "tx": 15.24,
+    "F": 56.81,
+    "speed_e_deg_s": 52.0,
+    "speed_r_deg_s": 33.0,
+    "power_W": 8.3,
+    "power_absorbed_W": 1.8
+   },
+   "raise sideways to level": {
+    "seconds": 0.94,
+    "te": 30.79,
+    "tr": 9.59,
+    "tx": 7.13,
+    "F": 83.04,
+    "speed_e_deg_s": 44.0,
+    "speed_r_deg_s": 46.0,
+    "power_W": 14.5,
+    "power_absorbed_W": 2.2
+   },
+   "raise sideways overhead": {
+    "seconds": 1.56,
+    "te": 23.76,
+    "tr": 3.65,
+    "tx": 7.04,
+    "F": 56.18,
+    "speed_e_deg_s": 48.0,
+    "speed_r_deg_s": 48.0,
+    "power_W": 17.2,
+    "power_absorbed_W": 1.4
+   },
+   "sweep level, side to front": {
+    "seconds": 0.94,
+    "te": 19.22,
+    "tr": 8.32,
+    "tx": 12.79,
+    "F": 38.29,
+    "speed_e_deg_s": 15.0,
+    "speed_r_deg_s": 32.0,
+    "power_W": 0.0,
+    "power_absorbed_W": 5.0
+   },
+   "lower from overhead, forward": {
+    "seconds": 1.56,
+    "te": 12.66,
+    "tr": 3.59,
+    "tx": 15.24,
+    "F": 56.81,
+    "speed_e_deg_s": 52.0,
+    "speed_r_deg_s": 33.0,
+    "power_W": 1.8,
+    "power_absorbed_W": 8.3
+   },
+   "lower from overhead, sideways": {
+    "seconds": 1.56,
+    "te": 23.76,
+    "tr": 3.65,
+    "tx": 7.04,
+    "F": 56.18,
+    "speed_e_deg_s": 48.0,
+    "speed_r_deg_s": 48.0,
+    "power_W": 1.4,
+    "power_absorbed_W": 17.2
+   }
+  },
+  "1 kg, 90 deg/s, collarbone following": {
+   "raise forward to level": {
+    "seconds": 1.87,
+    "te": 9.45,
+    "tr": 1.12,
+    "tx": 11.96,
+    "F": 42.23,
+    "speed_e_deg_s": 15.0,
+    "speed_r_deg_s": 8.0,
+    "power_W": 2.2,
+    "power_absorbed_W": 1.1
+   },
+   "raise forward overhead": {
+    "seconds": 3.12,
+    "te": 8.92,
+    "tr": 0.9,
+    "tx": 12.46,
+    "F": 40.67,
+    "speed_e_deg_s": 26.0,
+    "speed_r_deg_s": 17.0,
+    "power_W": 3.7,
+    "power_absorbed_W": 0.8
+   },
+   "raise sideways to level": {
+    "seconds": 1.87,
+    "te": 18.4,
+    "tr": 2.4,
+    "tx": 7.23,
+    "F": 46.44,
+    "speed_e_deg_s": 22.0,
+    "speed_r_deg_s": 23.0,
+    "power_W": 6.4,
+    "power_absorbed_W": 0.7
+   },
+   "raise sideways overhead": {
+    "seconds": 3.12,
+    "te": 19.05,
+    "tr": 0.91,
+    "tx": 7.3,
+    "F": 40.3,
+    "speed_e_deg_s": 24.0,
+    "speed_r_deg_s": 23.0,
+    "power_W": 7.7,
+    "power_absorbed_W": 0.5
+   },
+   "sweep level, side to front": {
+    "seconds": 1.87,
+    "te": 19.22,
+    "tr": 2.08,
+    "tx": 12.19,
+    "F": 35.62,
+    "speed_e_deg_s": 7.0,
+    "speed_r_deg_s": 15.0,
+    "power_W": 0.0,
+    "power_absorbed_W": 1.8
+   },
+   "lower from overhead, forward": {
+    "seconds": 3.12,
+    "te": 8.92,
+    "tr": 0.9,
+    "tx": 12.46,
+    "F": 40.67,
+    "speed_e_deg_s": 26.0,
+    "speed_r_deg_s": 17.0,
+    "power_W": 0.8,
+    "power_absorbed_W": 3.7
+   },
+   "lower from overhead, sideways": {
+    "seconds": 3.12,
+    "te": 19.05,
+    "tr": 0.91,
+    "tx": 7.3,
+    "F": 40.3,
+    "speed_e_deg_s": 24.0,
+    "speed_r_deg_s": 23.0,
+    "power_W": 0.5,
+    "power_absorbed_W": 7.7
+   }
+  },
+  "empty, 222 deg/s, collarbone held in neutral": {
+   "raise forward to level": {
+    "seconds": 0.76,
+    "te": 7.54,
+    "tr": 1.77,
+    "tx": 6.15,
+    "F": 35.35,
+    "speed_e_deg_s": 0.0,
+    "speed_r_deg_s": 0.0,
+    "power_W": 0.0,
+    "power_absorbed_W": -0.0
+   },
+   "raise forward overhead": {
+    "seconds": 1.27,
+    "te": 7.24,
+    "tr": 1.7,
+    "tx": 6.05,
+    "F": 33.87,
+    "speed_e_deg_s": 0.0,
+    "speed_r_deg_s": 0.0,
+    "power_W": 0.0,
+    "power_absorbed_W": -0.0
+   },
+   "raise sideways to level": {
+    "seconds": 0.76,
+    "te": 12.51,
+    "tr": 0.67,
+    "tx": 2.21,
+    "F": 35.34,
+    "speed_e_deg_s": 0.0,
+    "speed_r_deg_s": 0.0,
+    "power_W": 0.0,
+    "power_absorbed_W": -0.0
+   },
+   "raise sideways overhead": {
+    "seconds": 1.27,
+    "te": 12.8,
+    "tr": 0.65,
+    "tx": 2.18,
+    "F": 33.83,
+    "speed_e_deg_s": 0.0,
+    "speed_r_deg_s": 0.0,
+    "power_W": 0.0,
+    "power_absorbed_W": -0.0
+   },
+   "sweep level, side to front": {
+    "seconds": 0.76,
+    "te": 12.4,
+    "tr": 5.55,
+    "tx": 7.17,
+    "F": 27.82,
+    "speed_e_deg_s": 0.0,
+    "speed_r_deg_s": 0.0,
+    "power_W": 0.0,
+    "power_absorbed_W": -0.0
+   },
+   "lower from overhead, forward": {
+    "seconds": 1.27,
+    "te": 7.24,
+    "tr": 1.7,
+    "tx": 6.05,
+    "F": 33.87,
+    "speed_e_deg_s": 0.0,
+    "speed_r_deg_s": 0.0,
+    "power_W": 0.0,
+    "power_absorbed_W": -0.0
+   },
+   "lower from overhead, sideways": {
+    "seconds": 1.27,
+    "te": 12.8,
+    "tr": 0.65,
+    "tx": 2.18,
+    "F": 33.83,
+    "speed_e_deg_s": 0.0,
+    "speed_r_deg_s": 0.0,
+    "power_W": 0.0,
+    "power_absorbed_W": -0.0
+   }
+  },
+  "1 kg, 180 deg/s, collarbone held in neutral": {
+   "raise forward to level": {
+    "seconds": 0.94,
+    "te": 9.46,
+    "tr": 2.17,
+    "tx": 11.54,
+    "F": 47.41,
+    "speed_e_deg_s": 0.0,
+    "speed_r_deg_s": 0.0,
+    "power_W": 0.0,
+    "power_absorbed_W": -0.0
+   },
+   "raise forward overhead": {
+    "seconds": 1.56,
+    "te": 9.06,
+    "tr": 2.09,
+    "tx": 11.31,
+    "F": 45.54,
+    "speed_e_deg_s": 0.0,
+    "speed_r_deg_s": 0.0,
+    "power_W": 0.0,
+    "power_absorbed_W": -0.0
+   },
+   "raise sideways to level": {
+    "seconds": 0.94,
+    "te": 18.69,
+    "tr": 0.79,
+    "tx": 4.33,
+    "F": 47.41,
+    "speed_e_deg_s": 0.0,
+    "speed_r_deg_s": 0.0,
+    "power_W": 0.0,
+    "power_absorbed_W": -0.0
+   },
+   "raise sideways overhead": {
+    "seconds": 1.56,
+    "te": 19.33,
+    "tr": 0.77,
+    "tx": 4.25,
+    "F": 45.51,
+    "speed_e_deg_s": 0.0,
+    "speed_r_deg_s": 0.0,
+    "power_W": 0.0,
+    "power_absorbed_W": -0.0
+   },
+   "sweep level, side to front": {
+    "seconds": 0.94,
+    "te": 19.55,
+    "tr": 7.89,
+    "tx": 13.08,
+    "F": 37.73,
+    "speed_e_deg_s": 0.0,
+    "speed_r_deg_s": 0.0,
+    "power_W": 0.0,
+    "power_absorbed_W": -0.0
+   },
+   "lower from overhead, forward": {
+    "seconds": 1.56,
+    "te": 9.06,
+    "tr": 2.09,
+    "tx": 11.31,
+    "F": 45.54,
+    "speed_e_deg_s": 0.0,
+    "speed_r_deg_s": 0.0,
+    "power_W": 0.0,
+    "power_absorbed_W": -0.0
+   },
+   "lower from overhead, sideways": {
+    "seconds": 1.56,
+    "te": 19.33,
+    "tr": 0.77,
+    "tx": 4.25,
+    "F": 45.51,
+    "speed_e_deg_s": 0.0,
+    "speed_r_deg_s": 0.0,
+    "power_W": 0.0,
+    "power_absorbed_W": -0.0
+   }
+  },
+  "1 kg, 90 deg/s, collarbone held in neutral": {
+   "raise forward to level": {
+    "seconds": 1.87,
+    "te": 7.99,
+    "tr": 0.54,
+    "tx": 11.68,
+    "F": 38.34,
+    "speed_e_deg_s": 0.0,
+    "speed_r_deg_s": 0.0,
+    "power_W": 0.0,
+    "power_absorbed_W": -0.0
+   },
+   "raise forward overhead": {
+    "seconds": 3.12,
+    "te": 7.85,
+    "tr": 0.52,
+    "tx": 11.52,
+    "F": 37.86,
+    "speed_e_deg_s": 0.0,
+    "speed_r_deg_s": 0.0,
+    "power_W": 0.0,
+    "power_absorbed_W": -0.0
+   },
+   "raise sideways to level": {
+    "seconds": 1.87,
+    "te": 18.87,
+    "tr": 0.2,
+    "tx": 4.39,
+    "F": 38.34,
+    "speed_e_deg_s": 0.0,
+    "speed_r_deg_s": 0.0,
+    "power_W": 0.0,
+    "power_absorbed_W": -0.0
+   },
+   "raise sideways overhead": {
+    "seconds": 3.12,
+    "te": 18.63,
+    "tr": 0.19,
+    "tx": 4.32,
+    "F": 37.85,
+    "speed_e_deg_s": 0.0,
+    "speed_r_deg_s": 0.0,
+    "power_W": 0.0,
+    "power_absorbed_W": -0.0
+   },
+   "sweep level, side to front": {
+    "seconds": 1.87,
+    "te": 19.55,
+    "tr": 1.97,
+    "tx": 12.06,
+    "F": 35.49,
+    "speed_e_deg_s": 0.0,
+    "speed_r_deg_s": 0.0,
+    "power_W": 0.0,
+    "power_absorbed_W": -0.0
+   },
+   "lower from overhead, forward": {
+    "seconds": 3.12,
+    "te": 7.85,
+    "tr": 0.52,
+    "tx": 11.52,
+    "F": 37.86,
+    "speed_e_deg_s": 0.0,
+    "speed_r_deg_s": 0.0,
+    "power_W": 0.0,
+    "power_absorbed_W": -0.0
+   },
+   "lower from overhead, sideways": {
+    "seconds": 3.12,
+    "te": 18.63,
+    "tr": 0.19,
+    "tx": 4.32,
+    "F": 37.85,
+    "speed_e_deg_s": 0.0,
+    "speed_r_deg_s": 0.0,
+    "power_W": 0.0,
+    "power_absorbed_W": -0.0
+   }
+  }
+ },
+ "hold": {
+  "0 kg, following, 0 kg riding": {
+   "te": 10.17,
+   "te_hanging": 4.37,
+   "tr": 0.0,
+   "tx": 6.45,
+   "worst_pose": [
+    90,
+    0
+   ]
+  },
+  "0 kg, following, 1 kg riding": {
+   "te": 11.9,
+   "te_hanging": 6.06,
+   "tr": 0.0,
+   "tx": 6.45,
+   "worst_pose": [
+    80,
+    0
+   ]
+  },
+  "0 kg, following, 2 kg riding": {
+   "te": 13.62,
+   "te_hanging": 7.74,
+   "tr": 0.0,
+   "tx": 6.45,
+   "worst_pose": [
+    80,
+    0
+   ]
+  },
+  "0 kg, neutral, 0 kg riding": {
+   "te": 10.72,
+   "te_hanging": 4.37,
+   "tr": 0.0,
+   "tx": 6.27,
+   "worst_pose": [
+    90,
+    0
+   ]
+  },
+  "0 kg, neutral, 1 kg riding": {
+   "te": 12.4,
+   "te_hanging": 6.06,
+   "tr": 0.0,
+   "tx": 6.27,
+   "worst_pose": [
+    90,
+    0
+   ]
+  },
+  "0 kg, neutral, 2 kg riding": {
+   "te": 14.09,
+   "te_hanging": 7.74,
+   "tr": 0.0,
+   "tx": 6.27,
+   "worst_pose": [
+    90,
+    0
+   ]
+  },
+  "1 kg, following, 0 kg riding": {
+   "te": 16.75,
+   "te_hanging": 6.08,
+   "tr": 0.0,
+   "tx": 12.06,
+   "worst_pose": [
+    80,
+    0
+   ]
+  },
+  "1 kg, following, 1 kg riding": {
+   "te": 18.47,
+   "te_hanging": 7.76,
+   "tr": 0.0,
+   "tx": 12.06,
+   "worst_pose": [
+    80,
+    0
+   ]
+  },
+  "1 kg, following, 2 kg riding": {
+   "te": 20.2,
+   "te_hanging": 9.45,
+   "tr": 0.0,
+   "tx": 12.06,
+   "worst_pose": [
+    80,
+    0
+   ]
+  },
+  "1 kg, neutral, 0 kg riding": {
+   "te": 17.87,
+   "te_hanging": 6.08,
+   "tr": 0.0,
+   "tx": 11.73,
+   "worst_pose": [
+    90,
+    0
+   ]
+  },
+  "1 kg, neutral, 1 kg riding": {
+   "te": 19.55,
+   "te_hanging": 7.76,
+   "tr": 0.0,
+   "tx": 11.73,
+   "worst_pose": [
+    90,
+    0
+   ]
+  },
+  "1 kg, neutral, 2 kg riding": {
+   "te": 21.24,
+   "te_hanging": 9.45,
+   "tr": 0.0,
+   "tx": 11.73,
+   "worst_pose": [
+    90,
+    0
+   ]
+  }
+ },
+ "worst": {
+  "empty, 222 deg/s, collarbone following": {
+   "te": 25.85,
+   "tr": 10.17,
+   "tx": 11.04,
+   "F": 76.18,
+   "speed_e_deg_s": 64.0,
+   "speed_r_deg_s": 58.0,
+   "power_W": 14.9,
+   "power_absorbed_W": 14.9
+  },
+  "1 kg, 180 deg/s, collarbone following": {
+   "te": 30.79,
+   "tr": 9.59,
+   "tx": 16.57,
+   "F": 83.04,
+   "speed_e_deg_s": 52.0,
+   "speed_r_deg_s": 48.0,
+   "power_W": 17.2,
+   "power_absorbed_W": 17.2
+  },
+  "1 kg, 90 deg/s, collarbone following": {
+   "te": 19.22,
+   "tr": 2.4,
+   "tx": 12.46,
+   "F": 46.44,
+   "speed_e_deg_s": 26.0,
+   "speed_r_deg_s": 23.0,
+   "power_W": 7.7,
+   "power_absorbed_W": 7.7
+  },
+  "empty, 222 deg/s, collarbone held in neutral": {
+   "te": 12.8,
+   "tr": 5.55,
+   "tx": 7.17,
+   "F": 35.35,
+   "speed_e_deg_s": 0.0,
+   "speed_r_deg_s": 0.0,
+   "power_W": 0.0,
+   "power_absorbed_W": -0.0
+  },
+  "1 kg, 180 deg/s, collarbone held in neutral": {
+   "te": 19.55,
+   "tr": 7.89,
+   "tx": 13.08,
+   "F": 47.41,
+   "speed_e_deg_s": 0.0,
+   "speed_r_deg_s": 0.0,
+   "power_W": 0.0,
+   "power_absorbed_W": -0.0
+  },
+  "1 kg, 90 deg/s, collarbone held in neutral": {
+   "te": 19.55,
+   "tr": 1.97,
+   "tx": 12.06,
+   "F": 38.34,
+   "speed_e_deg_s": 0.0,
+   "speed_r_deg_s": 0.0,
+   "power_W": 0.0,
+   "power_absorbed_W": -0.0
+  }
+ }
+}
