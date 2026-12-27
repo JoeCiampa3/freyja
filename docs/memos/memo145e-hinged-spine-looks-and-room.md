@@ -10,7 +10,7 @@ STATE: not run. Side branch (`claude/project-thread-n36n2e`), no pull request. S
 - **Room: nearly a tie.** Standing still the screws and all their parts take 0.8 l, two AKH70-48 with cranks 1.3 l, the cable drives on file 2.2 l. With swept room: 2.5, 2.6 and 2.2 l.
 - **Weight:** about 2.8 kg, 4.0 kg and 5.7 kg.
 - **The rods that should make both hinges bend together do not work as sketched.** Two ball-ended rods left the sharing up to 25 deg off in a rough search. Memo 145d assumed they worked.
-- Recommendation: stop this version. Look next at cable-driven joints on needle bearings. Without pivot friction the same sums give 246 N m forward-back (295 now) and 108 side (219 now), with the 1.5 factor. Not checked for room.
+- Recommendation: stop this version. Look next at cable-driven joints on needle bearings. Without pivot friction the same sums give about 246 N m forward-back (295 now) and 145 side (219 now), with the 1.5 factor; cable-guide friction stays in. Not checked for room.
 
 ![Backs](memo145-assets/back-shapes.png)
 
