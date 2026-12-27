@@ -1,0 +1,112 @@
+{
+ "roll_rms_Nm": {
+  "empty, 222 deg/s": 3.233543034,
+  "1 kg, 180 deg/s": 5.658537206
+ },
+ "rows": [
+  {
+   "rope_mm": 1.5,
+   "wheel_radius_mm": 23.0,
+   "ropes_each_way": 2,
+   "load": "empty, 222 deg/s",
+   "pull_per_rope_N": 224,
+   "share_of_break": 0.099,
+   "bends": 39751,
+   "bends_in_the_path_per_movement": 3,
+   "days_at_200_movements": 66,
+   "peak_pull_per_rope_N": 378,
+   "times_under_break_at_peak": 6.0
+  },
+  {
+   "rope_mm": 1.5,
+   "wheel_radius_mm": 23.0,
+   "ropes_each_way": 2,
+   "load": "1 kg, 180 deg/s",
+   "pull_per_rope_N": 251,
+   "share_of_break": 0.111,
+   "bends": 30109,
+   "bends_in_the_path_per_movement": 3,
+   "days_at_200_movements": 50,
+   "peak_pull_per_rope_N": 378,
+   "times_under_break_at_peak": 6.0
+  },
+  {
+   "rope_mm": 1.5,
+   "wheel_radius_mm": 15.0,
+   "ropes_each_way": 2,
+   "load": "empty, 222 deg/s",
+   "pull_per_rope_N": 344,
+   "share_of_break": 0.152,
+   "bends": 13654,
+   "bends_in_the_path_per_movement": 3,
+   "days_at_200_movements": 23,
+   "peak_pull_per_rope_N": 580,
+   "times_under_break_at_peak": 3.9
+  },
+  {
+   "rope_mm": 1.5,
+   "wheel_radius_mm": 15.0,
+   "ropes_each_way": 2,
+   "load": "1 kg, 180 deg/s",
+   "pull_per_rope_N": 384,
+   "share_of_break": 0.17,
+   "bends": 10342,
+   "bends_in_the_path_per_movement": 3,
+   "days_at_200_movements": 17,
+   "peak_pull_per_rope_N": 580,
+   "times_under_break_at_peak": 3.9
+  },
+  {
+   "rope_mm": 1.5,
+   "wheel_radius_mm": 15.0,
+   "ropes_each_way": 4,
+   "load": "empty, 222 deg/s",
+   "pull_per_rope_N": 172,
+   "share_of_break": 0.076,
+   "bends": 77237,
+   "bends_in_the_path_per_movement": 3,
+   "days_at_200_movements": 129,
+   "peak_pull_per_rope_N": 290,
+   "times_under_break_at_peak": 7.8
+  },
+  {
+   "rope_mm": 1.5,
+   "wheel_radius_mm": 15.0,
+   "ropes_each_way": 4,
+   "load": "1 kg, 180 deg/s",
+   "pull_per_rope_N": 192,
+   "share_of_break": 0.085,
+   "bends": 58504,
+   "bends_in_the_path_per_movement": 3,
+   "days_at_200_movements": 98,
+   "peak_pull_per_rope_N": 290,
+   "times_under_break_at_peak": 7.8
+  },
+  {
+   "rope_mm": 1.0,
+   "wheel_radius_mm": 11.0,
+   "ropes_each_way": 4,
+   "load": "empty, 222 deg/s",
+   "pull_per_rope_N": 234,
+   "share_of_break": 0.123,
+   "bends": 23356,
+   "bends_in_the_path_per_movement": 3,
+   "days_at_200_movements": 39,
+   "peak_pull_per_rope_N": 395,
+   "times_under_break_at_peak": 4.8
+  },
+  {
+   "rope_mm": 1.0,
+   "wheel_radius_mm": 11.0,
+   "ropes_each_way": 4,
+   "load": "1 kg, 180 deg/s",
+   "pull_per_rope_N": 262,
+   "share_of_break": 0.137,
+   "bends": 17691,
+   "bends_in_the_path_per_movement": 3,
+   "days_at_200_movements": 29,
+   "peak_pull_per_rope_N": 395,
+   "times_under_break_at_peak": 4.8
+  }
+ ]
+}

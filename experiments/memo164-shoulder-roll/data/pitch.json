@@ -1,0 +1,106 @@
+{
+ "wheel_radius_under_skin_in_every_pose_mm": {
+  "-20": 20.0,
+  "-15": 24.0,
+  "-10": 27.0,
+  "-5": 28.0,
+  "0": 28.0,
+  "5": 28.0,
+  "10": 27.0,
+  "15": 24.0,
+  "20": 20.0
+ },
+ "motor": [
+  {
+   "mode": "ride",
+   "travel_mm": 0.0,
+   "fits": true,
+   "least_dent": {
+    "limits_margin_mm": 0.0,
+    "dent_mm": 18.6,
+    "wheel_plane_mm": 12.0,
+    "side": -1.0,
+    "centre_distance_mm": 68.0,
+    "azimuth_deg": 231.0,
+    "room_margin_mm": 0.0,
+    "line_margin_mm": 2.9
+   },
+   "nearest_miss": {
+    "limits_margin_mm": 0.0,
+    "dent_mm": 18.6,
+    "wheel_plane_mm": 12.0,
+    "side": -1.0,
+    "centre_distance_mm": 68.0,
+    "azimuth_deg": 231.0,
+    "room_margin_mm": 0.0,
+    "line_margin_mm": 2.9
+   }
+  },
+  {
+   "mode": "ride",
+   "travel_mm": 45.0,
+   "fits": true,
+   "least_dent": {
+    "limits_margin_mm": 0.4,
+    "dent_mm": 29.9,
+    "wheel_plane_mm": 12.0,
+    "side": -1.0,
+    "centre_distance_mm": 72.0,
+    "azimuth_deg": 234.0,
+    "room_margin_mm": 0.4,
+    "line_margin_mm": 4.2
+   },
+   "nearest_miss": {
+    "limits_margin_mm": 0.4,
+    "dent_mm": 29.9,
+    "wheel_plane_mm": 12.0,
+    "side": -1.0,
+    "centre_distance_mm": 72.0,
+    "azimuth_deg": 234.0,
+    "room_margin_mm": 0.4,
+    "line_margin_mm": 4.2
+   }
+  },
+  {
+   "mode": "ride",
+   "travel_mm": 60.0,
+   "fits": true,
+   "least_dent": {
+    "limits_margin_mm": 0.0,
+    "dent_mm": 35.2,
+    "wheel_plane_mm": 12.0,
+    "side": -1.0,
+    "centre_distance_mm": 68.0,
+    "azimuth_deg": 231.0,
+    "room_margin_mm": 0.0,
+    "line_margin_mm": 2.9
+   },
+   "nearest_miss": {
+    "limits_margin_mm": 0.0,
+    "dent_mm": 35.2,
+    "wheel_plane_mm": 12.0,
+    "side": -1.0,
+    "centre_distance_mm": 68.0,
+    "azimuth_deg": 231.0,
+    "room_margin_mm": 0.0,
+    "line_margin_mm": 2.9
+   }
+  },
+  {
+   "mode": "fixed",
+   "travel_mm": 60.0,
+   "fits": false,
+   "least_dent": null,
+   "nearest_miss": {
+    "limits_margin_mm": -3.0,
+    "dent_mm": 33.5,
+    "wheel_plane_mm": -20.0,
+    "side": -1.0,
+    "centre_distance_mm": 108.0,
+    "azimuth_deg": 252.0,
+    "room_margin_mm": -3.0,
+    "line_margin_mm": 8.0
+   }
+  }
+ ]
+}
