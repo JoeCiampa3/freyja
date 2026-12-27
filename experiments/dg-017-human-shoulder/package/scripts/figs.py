@@ -10,7 +10,7 @@ from scipy.spatial import ConvexHull
 import fit
 from fit import Fit, PKG, SJC, AXIS, POINT, samp, rot, angle, ring, F as FIELD, O, HH, WHEEL_R, WHEEL_H, NECK, CORE, NECK_TO
 from paths import direction
-OUT = Path(tempfile.gettempdir()) / "dg017"; A = PKG / "figures"; INK, GREY = "#22252a", "#6b7078"; NAME = "hinge-free-10-0-40x52x26-2"
+POSED = ["reach", "face", "side", "overhead"]; OUT = Path(tempfile.gettempdir()) / "dg017"; A = PKG / "figures"; INK, GREY = "#22252a", "#6b7078"; NAME = "hinge-free-10-0-40x52x26-2"
 plt.rcParams.update({"font.size": 12, "text.color": INK, "axes.labelcolor": INK, "xtick.color": GREY, "ytick.color": GREY, "axes.edgecolor": "#c9ccd1"}); L = json.loads((PKG / f"data/fit/{NAME}.json").read_text()); P0 = json.loads((PKG / "data/paths.json").read_text())["rows"]
 
 
@@ -18,7 +18,7 @@ def sheet(rows, cols, kind, size, path, foot, sub=None):
     f, ax = plt.subplots(len(rows), len(cols), figsize=size, squeeze=False)
     for i, (r, k) in enumerate(rows):
         for j, c in enumerate(cols):
-            a = ax[i, j]; a.imshow(np.asarray(Image.open(OUT / f"{kind}-{k}-{j}.png"))); a.set_xticks([]); a.set_yticks([]); [s.set_visible(False) for s in a.spines.values()]
+            a = ax[i, j]; a.imshow(np.asarray(Image.open(OUT / (f"pose-{k}-{POSED[j]}-0.png" if kind == "pose" else f"wear-{k}-hanging-{j}.png")))); a.set_xticks([]); a.set_yticks([]); [s.set_visible(False) for s in a.spines.values()]
             if i == 0:
                 a.set_title(c, fontsize=14, weight="bold")
             if j == 0:
@@ -35,11 +35,11 @@ def poses():
         if k == "human":
             return "where a human's arm would be"
         v = [(P0[s]["fixed (today)"][n[j]] if k == "today" else L["poses_mm"][s][n[j]]) for s in ("group", "subject")]; return f"{min(v):.0f} to {max(v):.0f} mm off"
-    sheet([("Human", "human"), ("Freyja today", "today"), ("One hinge\nbehind the ribs", "blade")], ["Reaching forward", "Hand to face", "Arm out to the side", "Overhead"], "pose", (17, 14.3), "poses.jpg", "Blue: a human's shoulder and elbow (12-person average). Orange: hers. The two numbers use two sets of human data. Creases at the raised shoulder come from the drawing.", sub)
+    sheet([("Human", "human"), ("Freyja today", "today"), ("One hinge\nbehind the ribs", "blade")], ["Reaching forward", "Hand to face", "Arm out to the side", "Overhead"], "pose", (17, 13.4), "poses.jpg", "Blue: a human's shoulder and elbow (12-person average). Orange: hers. The two numbers use two sets of human data. Creases at the raised shoulder come from the drawing.", sub)
 
 
 def wear():
-    sheet([("Her sculpt", "bare"), ("Over the hinge\nlayout", "blade"), ("Over memo 166's\nkind of layout", "m166")], ["Front", "Three-quarter", "Side", "Back"], "wear", (15, 11.8), "over-the-drive.jpg", "Skin pushed out only where a part would show through, with 5 mm to cover it. Arms hanging. Motors, arm structure and rib changes are not in it.")
+    sheet([("Her sculpt", "bare"), ("Over the hinge\nlayout", "blade"), ("Over memo 166b's\nlayout", "slim")], ["Front", "Three-quarter", "Side", "Back"], "wear", (15, 11.8), "over-the-drive.jpg", "Skin pushed out only where a part would show through, with 5 mm to cover it. Arms hanging from the sculpt's own joint; the drive is on her right side only. Motors, arm structure and rib changes are not in it.")
 
 
 def mechanism():

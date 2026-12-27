@@ -30,7 +30,8 @@ neither source has data and the base is left still. `cone.py`.
 
 C9: On that hinge, with rhythm.py's rule, memo 166's own pitch and roll parts fit with the skin out 2.3 mm at worst and 2.2 with the arm hanging, no arm direction lost of the 72 tested, 36 degrees or more between arm and pitch axis, and
 the arm's top end 10, 29 and 16 mm (12 people) and 25, 19 and 42 mm (one man) off a human's. The same search with a fixed base and today's pitch axis gives 8.2 mm of skin, 26 degrees, and 33, 47, 80 and 17, 22, 40 mm.
-`fit.py hinge free 10 0 40x52x26 2`, `fit.py fixed u1 25 0 none 1`.
+Both use memo 166's
+full-length 48 mm wheels; memo 166b's stepped ones bring the fixed base to 6.3 mm and were not tried on the hinge. `fit.py hinge free 10 0 40x52x26 2`, `fit.py fixed u1 25 0 none 1`.
 C10: Three seeds of the hinge layout give 2.3 to 4.6 mm of skin at worst and a 12 to 19 mm rib dent. `data/fit/hinge-free-10-*`.
 C11: The gain in skin comes from the moving base, not from a freer pitch axis: with a fixed base, a free axis and no charge for motion the best found is 8.3 mm. `fit.py fixed free 25 0 none 1 0`.
 C12: A second method (2 mm lattice, distance transform) gives 2.8 mm of skin at worst, no overlap of the arm with the parts and an 18.4 mm rib dent. `check_fit.py`.
@@ -44,8 +45,10 @@ C15: It needs a third motor: the hinge asks for up to 24 N m, 205 deg/s and 40 W
 C16: Three AKE80-8 motors carry it within their rated torque and speed (at most 83 % and 86 %) with ropes at 2:1, 2:1 and 3.3:1, on assumed rope path efficiencies of 0.84 to 0.92. `drive_check.py`.
 C17: No motor found a place on the moving part: a 69 mm flat one needs the ribs in by 48 mm (three seeds), a long thin drive laid like a muscle 42 mm or more. The thin drive's size is an estimate. `motors.py`, `muscles.py`.
 C18: The three AKE80-8 and the hinge's rope wheel fit inside one side of an otherwise EMPTY rib cage, within 0.4 mm; two of four seeds find it. What else has to live there is not in the test. `cage_motors.py BBB 2`.
-C19: A side fall is worse than with a fixed joint: 45 mm of travel needs the ribs in by 57 mm against 38. No stop is designed for either. `check_fit.py`.
-C20: With the hinge locked in neutral the arm still reaches every required direction up to 89 degrees of raise within the wheels' travel, and 87 % of all of them. `check_fit.py`, `hinge_locked`.
+C19: A side fall is worse than with a fixed joint: 45 mm of travel needs the ribs in by 57 mm against 38 (memo 166b's
+slimmer fixed layout: 31). No stop is designed for either. `check_fit.py`.
+C20: With the hinge locked in neutral the arm still reaches every required direction up to 89 degrees of raise within the wheels' travel, and 87 % of all of them,
+but in the worst of these the arm comes within 3 degrees of the pitch axis, where it cannot be steered quickly. `check_fit.py`, `hinge_locked`.
 C21: If her joint really sits 25 mm further in (C2), the hinge layout is still nearer to a human than the fixed one: 13, 37, 19 mm against 58, 67, 113 (12 people), and its skin goes to 7.7 mm. `fit.py ... 1 1.5 25`.
 
 ## The ball and socket
