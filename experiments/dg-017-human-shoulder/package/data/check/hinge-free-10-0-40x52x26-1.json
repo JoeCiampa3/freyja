@@ -1,0 +1,33 @@
+{
+ "directions": 42,
+ "skin_out_static_mm": [
+  2.0,
+  4.5
+ ],
+ "skin_out_mm": [
+  2.0,
+  4.5
+ ],
+ "arm_overlap_ml_worst": 0.0,
+ "arm_overlap_directions": 0,
+ "roll_wheel_in_pitch_wheel_ml_worst": 0.0,
+ "rib_dent_mm": 15.4,
+ "rib_dent_for_side_fall_travel_mm": {
+  "0": 16.3,
+  "30": 45.2,
+  "45": 56.8,
+  "60": 64.2
+ },
+ "hinge_locked": {
+  "directions_lost_to_parts_pct": 0.0,
+  "directions_within_the_same_wheel_travel_pct": 90.0,
+  "least_angle_deg": 4.5,
+  "skin_out_worst_mm": 4.7,
+  "highest_elevation_all_directions_within_travel_deg": 96.0
+ },
+ "wheel_travel_deg": {
+  "pitch": 205,
+  "roll": 94,
+  "hinge": 81
+ }
+}

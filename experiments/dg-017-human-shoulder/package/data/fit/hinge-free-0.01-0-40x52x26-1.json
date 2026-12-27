@@ -1,0 +1,185 @@
+{
+ "case": [
+  "hinge",
+  "free",
+  "0.01",
+  "0",
+  "40x52x26",
+  "1"
+ ],
+ "score": 37.07,
+ "seconds": 34,
+ "hinge_line_meets_pitch_wheel_plane_at_mm": 3.6,
+ "skin_out_worst_mm": 2.8,
+ "skin_out_hanging_mm": 1.6,
+ "skin_out_median_mm": 1.6,
+ "skin_static_worst_mm": 6.5,
+ "worst_direction": [
+  -0.75,
+  -0.35,
+  -0.56
+ ],
+ "worst_point_from_centre_mm": [
+  -10.0,
+  20.0,
+  -25.0
+ ],
+ "directions": 72,
+ "directions_lost_pct": 5.6,
+ "lost": [
+  [
+   0.25,
+   0.07,
+   -0.97
+  ],
+  [
+   0.5,
+   0.13,
+   -0.86
+  ],
+  [
+   0.68,
+   0.18,
+   -0.71
+  ],
+  [
+   0.84,
+   0.23,
+   -0.48
+  ]
+ ],
+ "rib_dent_worst_mm": 18.4,
+ "rib_dent_hanging_mm": 18.4,
+ "into_no_hardware_zone_mm": 0.0,
+ "parts_overlap_mm": 0.0,
+ "pitch_axis": [
+  0.05,
+  0.889,
+  -0.455
+ ],
+ "roll_axis": [
+  -0.998,
+  0.056,
+  0.0
+ ],
+ "pitch_point_mm": [
+  -0.0,
+  -0.0,
+  0.0
+ ],
+ "roll_point_mm": [
+  -0.0,
+  -0.0,
+  0.0
+ ],
+ "pitch_wheel_slide_mm": 55.0,
+ "roll_wheel_slide_mm": -0.0,
+ "least_angle_arm_to_pitch_axis_deg": 28.1,
+ "mean_miss_mm": {
+  "group": 15.2,
+  "subject": 15.8
+ },
+ "poses_mm": {
+  "group": {
+   "arm hanging": 0.0,
+   "walking, arm back": 0.0,
+   "walking, arm forward": 7.2,
+   "reaching forward": 14.0,
+   "hand to face": 11.8,
+   "out to the side": 27.7,
+   "overhead": 16.8
+  },
+  "subject": {
+   "arm hanging": 0.0,
+   "walking, arm back": 0.0,
+   "walking, arm forward": 2.5,
+   "reaching forward": 22.0,
+   "hand to face": 17.1,
+   "out to the side": 20.3,
+   "overhead": 40.0
+  }
+ },
+ "v": [
+  -0.0035081977534153143,
+  -0.0059068546328375805,
+  0.0044323229190810776,
+  55.02603350977341,
+  -0.007072455800790078,
+  2.0433982506646617,
+  1.515056397920876
+ ],
+ "bulge_each": [
+  1.6,
+  2.3,
+  2.2,
+  2.7,
+  2.3,
+  1.6,
+  1.6,
+  2.8,
+  1.9,
+  1.6,
+  1.6,
+  1.6,
+  2.6,
+  1.6,
+  2.7,
+  1.6,
+  1.6,
+  1.6,
+  1.6,
+  1.6,
+  1.6,
+  1.5,
+  1.6,
+  1.6,
+  1.6,
+  1.6,
+  1.6,
+  1.2,
+  1.6,
+  1.6,
+  1.6,
+  1.6,
+  1.6,
+  1.6,
+  1.6,
+  1.0,
+  1.6,
+  1.6,
+  1.2,
+  2.4,
+  1.6,
+  1.4,
+  1.6,
+  1.6,
+  1.1,
+  1.4,
+  1.6,
+  2.0,
+  1.6,
+  1.6,
+  1.6,
+  1.6,
+  1.6,
+  0.9,
+  1.6,
+  1.6,
+  1.0,
+  1.6,
+  1.6,
+  1.6,
+  1.6,
+  1.6,
+  1.6,
+  1.6,
+  1.6,
+  1.6,
+  1.6,
+  1.6,
+  1.6,
+  1.6,
+  1.6,
+  1.6
+ ]
+}

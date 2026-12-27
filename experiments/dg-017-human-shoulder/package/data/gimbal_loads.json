@@ -1,0 +1,200 @@
+{
+ "today (u1, fixed)": {
+  "empty, 222 deg/s": {
+   "pitch": {
+    "torque_Nm": 8.2,
+    "speed_deg_s": 388.5,
+    "torque_rms_Nm": 5.1,
+    "power_W": 23.2
+   },
+   "roll": {
+    "torque_Nm": 9.6,
+    "speed_deg_s": 221.9,
+    "torque_rms_Nm": 6.5,
+    "power_W": 24.4
+   },
+   "hinge": {
+    "torque_Nm": 15.7,
+    "speed_deg_s": 0.0,
+    "torque_rms_Nm": 10.6,
+    "power_W": 0.0
+   },
+   "hinge_side_moment": {
+    "torque_Nm": 9.4,
+    "speed_deg_s": 0.0,
+    "torque_rms_Nm": 6.1,
+    "power_W": 0.0
+   },
+   "strokes_slowed_pct": 3
+  },
+  "1 kg, 180 deg/s": {
+   "pitch": {
+    "torque_Nm": 13.9,
+    "speed_deg_s": 315.0,
+    "torque_rms_Nm": 8.9,
+    "power_W": 32.9
+   },
+   "roll": {
+    "torque_Nm": 16.5,
+    "speed_deg_s": 179.9,
+    "torque_rms_Nm": 11.9,
+    "power_W": 34.6
+   },
+   "hinge": {
+    "torque_Nm": 24.3,
+    "speed_deg_s": 0.0,
+    "torque_rms_Nm": 16.4,
+    "power_W": 0.0
+   },
+   "hinge_side_moment": {
+    "torque_Nm": 16.0,
+    "speed_deg_s": 0.0,
+    "torque_rms_Nm": 10.8,
+    "power_W": 0.0
+   },
+   "strokes_slowed_pct": 3
+  },
+  "hold 1 kg, every direction": {
+   "pitch": 8.7,
+   "roll": 12.1,
+   "hinge": 17.4,
+   "hinge_side_moment": 12.0
+  }
+ },
+ "hinge-free-10-0-40x52x26-3": {
+  "empty, 222 deg/s": {
+   "pitch": {
+    "torque_Nm": 8.2,
+    "speed_deg_s": 388.5,
+    "torque_rms_Nm": 4.3,
+    "power_W": 19.2
+   },
+   "roll": {
+    "torque_Nm": 10.2,
+    "speed_deg_s": 219.6,
+    "torque_rms_Nm": 7.3,
+    "power_W": 29.0
+   },
+   "hinge": {
+    "torque_Nm": 16.0,
+    "speed_deg_s": 204.8,
+    "torque_rms_Nm": 10.1,
+    "power_W": 32.4
+   },
+   "hinge_side_moment": {
+    "torque_Nm": 11.2,
+    "speed_deg_s": 0.0,
+    "torque_rms_Nm": 6.6,
+    "power_W": 0.0
+   },
+   "strokes_slowed_pct": 2
+  },
+  "1 kg, 180 deg/s": {
+   "pitch": {
+    "torque_Nm": 12.7,
+    "speed_deg_s": 315.0,
+    "torque_rms_Nm": 7.6,
+    "power_W": 26.6
+   },
+   "roll": {
+    "torque_Nm": 17.2,
+    "speed_deg_s": 178.0,
+    "torque_rms_Nm": 12.9,
+    "power_W": 37.9
+   },
+   "hinge": {
+    "torque_Nm": 24.2,
+    "speed_deg_s": 166.0,
+    "torque_rms_Nm": 15.8,
+    "power_W": 39.5
+   },
+   "hinge_side_moment": {
+    "torque_Nm": 17.8,
+    "speed_deg_s": 0.0,
+    "torque_rms_Nm": 11.1,
+    "power_W": 0.0
+   },
+   "strokes_slowed_pct": 2
+  },
+  "hold 1 kg, every direction": {
+   "pitch": 9.2,
+   "roll": 12.0,
+   "hinge": 16.7,
+   "hinge_side_moment": 12.0
+  },
+  "hold 1 kg, hinge locked in neutral": {
+   "pitch": 9.6,
+   "roll": 12.0,
+   "hinge": 17.4,
+   "hinge_side_moment": 12.0
+  }
+ },
+ "hinge-free-10-0-40x52x26-1": {
+  "empty, 222 deg/s": {
+   "pitch": {
+    "torque_Nm": 8.1,
+    "speed_deg_s": 388.5,
+    "torque_rms_Nm": 4.3,
+    "power_W": 19.4
+   },
+   "roll": {
+    "torque_Nm": 10.3,
+    "speed_deg_s": 219.8,
+    "torque_rms_Nm": 7.3,
+    "power_W": 29.4
+   },
+   "hinge": {
+    "torque_Nm": 16.0,
+    "speed_deg_s": 204.8,
+    "torque_rms_Nm": 10.1,
+    "power_W": 32.4
+   },
+   "hinge_side_moment": {
+    "torque_Nm": 11.2,
+    "speed_deg_s": 0.0,
+    "torque_rms_Nm": 6.6,
+    "power_W": 0.0
+   },
+   "strokes_slowed_pct": 2
+  },
+  "1 kg, 180 deg/s": {
+   "pitch": {
+    "torque_Nm": 12.6,
+    "speed_deg_s": 315.0,
+    "torque_rms_Nm": 7.6,
+    "power_W": 26.9
+   },
+   "roll": {
+    "torque_Nm": 17.2,
+    "speed_deg_s": 178.2,
+    "torque_rms_Nm": 12.9,
+    "power_W": 38.3
+   },
+   "hinge": {
+    "torque_Nm": 24.2,
+    "speed_deg_s": 166.0,
+    "torque_rms_Nm": 15.8,
+    "power_W": 39.5
+   },
+   "hinge_side_moment": {
+    "torque_Nm": 17.8,
+    "speed_deg_s": 0.0,
+    "torque_rms_Nm": 11.1,
+    "power_W": 0.0
+   },
+   "strokes_slowed_pct": 2
+  },
+  "hold 1 kg, every direction": {
+   "pitch": 9.1,
+   "roll": 12.0,
+   "hinge": 16.7,
+   "hinge_side_moment": 12.0
+  },
+  "hold 1 kg, hinge locked in neutral": {
+   "pitch": 9.6,
+   "roll": 12.1,
+   "hinge": 17.4,
+   "hinge_side_moment": 12.0
+  }
+ }
+}
