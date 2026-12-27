@@ -1,0 +1,237 @@
+# Survey of published robot shoulder drives, run 2026-12-23.
+# basis: read = the figure or sentence appeared in the WebFetch output for the cited page. WebFetch returns
+#   a small model's extraction of the page, not the raw text: check the page before quoting a number.
+# basis: fetch-summary = search snippet, abstract paraphrase or secondary summary only.
+# basis: memory = not verified in this survey.
+# "not published" = not found in what was read; it does not prove the maker never published it.
+# year marked (memory) was not checked against the fetched text.
+rows:
+  - robot: iCub
+    maker_or_lab: IIT / RobotCub
+    year: "2009 (memory)"
+    shoulder_dof: 3
+    actuator_location: three motors in the upper-torso aluminium frame
+    transmission: "harmonic drives (100:1) and a coupled cable differential; 1.5 mm steel cables, idler pulleys crossing at 90 deg, pulley ratio 40/65"
+    range_of_motion: "pitch -95 to +10, roll 0 to +160, yaw -37 to +80 deg"
+    torque_or_payload: "motor groups 40 N.m (joint 1, direct) and 20 N.m (two coaxial pulleys); arm payload/weight 0.45"
+    notes: "Paper calls the shoulder complex: moving one joint needs all three motors; no encoder on yaw; pitch sensor wire through a hollow motor shaft."
+    url: https://www.robotcub.org/misc/papers/09_Parmiggiani_etal.pdf
+    also: https://vislab.isr.tecnico.ulisboa.pt/wp-content/uploads/2012/12/ijhrpaper_rev2.pdf
+    basis: read
+  - robot: WAM
+    maker_or_lab: Barrett Technology
+    year: "not checked"
+    shoulder_dof: "3 (memory)"
+    actuator_location: "in the base (memory); datasheet does not say"
+    transmission: "cabled differential, gearless (datasheet)"
+    range_of_motion: not published in the datasheet read
+    torque_or_payload: not published in the datasheet read
+    notes: "Only the cable differential is verified here."
+    url: https://web.barrett.com/support/WAM_Documentation/WAM_Datasheet.pdf
+    basis: read
+  - robot: LIMS (tension-amplifying arm)
+    maker_or_lab: Y.-J. Kim, KoreaTech
+    year: 2017
+    shoulder_dof: 3
+    actuator_location: "shoulder part; four elbow and wrist motors mounted there too (IROS-era precursor paper)"
+    transmission: "capstan drives in hollow joints at the shoulder; tension-amplifying cable mechanisms"
+    range_of_motion: shoulder not published in what was read
+    torque_or_payload: "shoulder table: peak 71.9 N.m, continuous 16.6 N.m, ratio 119.6:1"
+    notes: "Routing of distal tendons through the shoulder axes is not described in the text returned. TRO 2017 abstract read only as a paraphrase."
+    url: https://www.cs.cmu.edu/~cga/c/0749.pdf
+    also: https://api.openalex.org/works/doi:10.1109%2FTRO.2017.2732354
+    basis: read
+  - robot: SAQIEL
+    maker_or_lab: "arXiv 2403.01803 (University of Tokyo, lab from memory)"
+    year: 2024
+    shoulder_dof: 3
+    actuator_location: all 10 motors on the root link (none moving)
+    transmission: "direct wire drive (no gearbox), four wires for the shoulder with passive 3D wire aligners; wires do not pass through the shoulder joint"
+    range_of_motion: "roll +-55, pitch +-55, yaw +-90 deg"
+    torque_or_payload: "3.7 kg payload test (elbow motion); wire tension max 490 N; joint torques not published"
+    notes: "Friction and efficiency not measured (listed as future work)."
+    url: https://arxiv.org/html/2403.01803v1
+    basis: read
+  - robot: Berkeley Blue
+    maker_or_lab: UC Berkeley
+    year: 2019
+    shoulder_dof: 3
+    actuator_location: "base motor on the base plate, the two differential motors in the shoulder shell"
+    transmission: "quasi-direct drive; GT3 15 mm timing belts, 7.125:1 single stage, into 2-DoF geared differentials"
+    range_of_motion: not published in text read
+    torque_or_payload: "about 20 N.m continuous, about 35 N.m burst at 23 percent duty; 2 kg payload"
+    notes: "Backdrive torque 0.89 N.m per belt stage; differential hysteresis 2.6 N.m worst case; thermal limit; belt skipping."
+    url: https://ar5iv.labs.arxiv.org/html/1904.03815
+    basis: read
+  - robot: D3-Arm
+    maker_or_lab: "arXiv 2502.12963"
+    year: 2025
+    shoulder_dof: "joints 1 and 2 (paper does not name a shoulder)"
+    actuator_location: all six motors at the base
+    transmission: "1 mm steel cable; joint-1 cable aligner keeps downstream cables on the joint-1 axis; rolling-pair joints at 2 and 3"
+    range_of_motion: "J1 +-60, J2 +-130 deg"
+    torque_or_payload: "2.0 kg at end effector; motor 13 N.m nominal; cable max tension 900 N, pretension 120 N"
+    notes: "Heavier loads pulled the cable out of its termination. No twist angle or efficiency figure."
+    url: https://arxiv.org/html/2502.12963v1
+    basis: read
+  - robot: Decoupled tendon-driven humanoid arm
+    maker_or_lab: "PMC12937844"
+    year: "not checked"
+    shoulder_dof: 2
+    actuator_location: all actuators in a unit at the arm base
+    transmission: "tendons; multi-tendon decoupling module with pulleys around a central tendon axis at the shoulder"
+    range_of_motion: not in text read
+    torque_or_payload: "torque not published in text read; joint stiffness 52.5 to 101.9 N.m/rad at 50 to 150 N tension"
+    notes: "Only the first 100k characters were read. Cable twist not discussed in them."
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12937844/
+    basis: read
+  - robot: Low-cost 6-DoF cable arm
+    maker_or_lab: NTU Singapore / Schaeffler
+    year: 2024
+    shoulder_dof: "1 (base/shoulder axis)"
+    actuator_location: shoulder motor on the base; wrist and forearm motors on the upper arm
+    transmission: "shoulder motor direct at the axis; Dyneema cables for the wrist"
+    range_of_motion: not published in text read
+    torque_or_payload: not published in text read
+    notes: "Useful for friction: mu about 0.15, Dyneema on plastic."
+    url: https://dr.ntu.edu.sg/server/api/core/bitstreams/9772f704-17cf-4a91-a576-6f5968f30acd/content
+    basis: read
+  - robot: Reachy 2
+    maker_or_lab: Pollen Robotics
+    year: 2025
+    shoulder_dof: "2-DoF Orbita2D unit at the shoulder (third shoulder axis not checked)"
+    actuator_location: in the shoulder unit
+    transmission: "Orbita2D parallel mechanism, Maxon GPX32 35.03:1 then 1.9:1"
+    range_of_motion: "infinite on both axes of the actuator (installed arm range not published in text read)"
+    torque_or_payload: "12 N.m nominal, 16.5 N.m max; about 3 kg per arm; 120 W motors"
+    notes: "Orbita3D is not the shoulder unit."
+    url: https://docs.pollen-robotics.com/hardware-guide/specifications/motors-actuators/
+    also: https://pollen-robotics.com/wp-content/uploads/2025/02/Reachy2-Dual-arms-Datasheet.pdf
+    basis: read
+  - robot: Anthrob
+    maker_or_lab: TU Munich
+    year: 2013
+    shoulder_dof: "3 (ball joint)"
+    actuator_location: not stated in the paper text read
+    transmission: "9 tendon muscles (one biarticular), brushed DC gear motors, pulleys and eyelets"
+    range_of_motion: not published in text read
+    torque_or_payload: "holds 500 g in any posture; muscle unit 1.98 N.m nominal, 2000 N max tendon force"
+    notes: "Pectoral girdle omitted. Safety factor 1.5 for routing friction."
+    url: https://archive.air.in.tum.de/Main/Publications/Jaentsch2013.pdf
+    basis: read
+  - robot: ECCE1
+    maker_or_lab: ECCEROBOT consortium
+    year: 2010
+    shoulder_dof: "right: 3 hinges; left: scapula plus ball joint"
+    actuator_location: not stated in text read
+    transmission: "DC motors, Dyneema line in series with elastic shock cord; 5 muscles right, 5 scapula + 4 humerus left"
+    range_of_motion: not published in text read
+    torque_or_payload: not published in text read
+    notes: "Friction at joints and where tendons rub the body was the major problem; Teflon coating and better motors helped."
+    url: https://archive.air.in.tum.de/Main/Publications/marques2010.pdf
+    basis: read
+  - robot: Kengoro (shoulder complex)
+    maker_or_lab: University of Tokyo JSK
+    year: 2024
+    shoulder_dof: "scapula plus glenohumeral ball"
+    actuator_location: "rotator cuff module on the scapula; added trapezius motors between scapula and spine"
+    transmission: "tendon muscles: 6 scapular, 7 glenohumeral"
+    range_of_motion: not published in this paper
+    torque_or_payload: not published in this paper
+    notes: "A third-party paper puts Kengoro at about 50 percent of human flexion/extension range."
+    url: https://arxiv.org/html/2411.06320v1
+    basis: read
+  - robot: Kenshiro
+    maker_or_lab: University of Tokyo JSK
+    year: 2012
+    shoulder_dof: "not published in article"
+    actuator_location: not stated in article
+    transmission: "pulley-type muscle tendons; 12 muscles in the shoulders (article total, per side not stated)"
+    range_of_motion: "not published; a third-party paper puts rotation at about 10 percent of human"
+    torque_or_payload: not published in article
+    notes: "News article, not the primary paper."
+    url: https://spectrum.ieee.org/kenshiro-robot-gets-new-muscles-and-bones
+    basis: read
+  - robot: Bionic shoulder (biomimetic)
+    maker_or_lab: "arXiv 2310.18283 (also hosted by University of Salford)"
+    year: 2023
+    shoulder_dof: "3 (ball and socket with ligaments)"
+    actuator_location: "three rotator-cuff motors and pulleys inside the scapula; four other muscles are soft actuators"
+    transmission: "tendons; seven muscles; fishing-line ligaments"
+    range_of_motion: "as percent of human: flex/ext 46, ab/adduction 105, rotation 99"
+    torque_or_payload: "4 kg payload; opens a door handle needing over 1.5 N.m"
+    notes: "Final 20k characters of the page not read."
+    url: https://ar5iv.labs.arxiv.org/html/2310.18283
+    basis: read
+  - robot: David
+    maker_or_lab: DLR
+    year: "not checked"
+    shoulder_dof: "not clear: page text read says 4 DoF in the upper arm"
+    actuator_location: eight motors in upper arm and shoulder units
+    transmission: "floating spring joints (one positioning motor, one stiffness motor, one spring per joint); no shoulder tendons mentioned"
+    range_of_motion: not published in text read
+    torque_or_payload: "motors up to 1 kW peak each"
+    notes: ""
+    url: https://www.dlr.de/en/rm/research/robotic-systems/humanoids/david/mechatronics-of-david
+    basis: read
+  - robot: KIT Dual Arm (ARMAR family)
+    maker_or_lab: KIT
+    year: 2016
+    shoulder_dof: "1 clavicle + 3 spherical shoulder"
+    actuator_location: a self-contained rotary drive unit at each joint
+    transmission: "brushless motor + harmonic drive per joint; no linear actuators or tendons mentioned"
+    range_of_motion: "clavicle +-82; shoulder 2 -22 to +202; shoulder 1 and 3 unlimited (deg)"
+    torque_or_payload: "peak 176 N.m (clavicle, sho1, sho2), 100 N.m (sho3)"
+    notes: "Industrial-scale arm, not the ARMAR-6 humanoid. Shows an actuated clavicle."
+    url: https://h2t.iar.kit.edu/pdf/Rader2016.pdf
+    basis: read
+  - robot: G1
+    maker_or_lab: Unitree
+    year: "not checked"
+    shoulder_dof: 3
+    actuator_location: "not published in page read (serial hollow-shaft joint motors; at-joint placement is memory)"
+    transmission: "hollow-shaft rotary joint motors with internal wire routing"
+    range_of_motion: "pitch -177 to +153, roll -91 to +129 (left), yaw +-150 deg (converted from rad)"
+    torque_or_payload: "shoulder torque not published in page read"
+    notes: "Page is a third-party mirror of Unitree developer docs."
+    url: https://unidocs.2vzdtw8.duckdns.org/doc/home_en_G1_developer_about_G1.md
+    basis: read
+  - robot: NEO Gamma
+    maker_or_lab: 1X
+    year: "not checked"
+    shoulder_dof: not published in page read
+    actuator_location: not published in page read
+    transmission: "'1X Tendon Drive for joint actuation'; shoulder not specified"
+    range_of_motion: not published
+    torque_or_payload: not published in page read
+    notes: "Maker's marketing page."
+    url: https://www.1x.tech/discover/introducing-neo-gamma
+    basis: read
+questions:
+  B1_cable_pair_through_joint_axis:
+    answer: "Routing distal cables along or through a proximal joint axis: yes. A reported twist angle or twisted-cable life for it: not found."
+    detail: "D3-Arm keeps downstream cables on the joint-1 axis (J1 +-60 deg). PMC12937844 uses a central-tendon-axis module at the shoulder. Neither text read gives twist angle or life. Surgical-wrist and exoskeleton literature was only searched, not read."
+    urls: [https://arxiv.org/html/2502.12963v1, https://pmc.ncbi.nlm.nih.gov/articles/PMC12937844/]
+    basis: read
+  B2_shoulder_roll_by_linear_actuator:
+    answer: "Not found."
+    detail: "No published robot with ball-screw-and-cable or ball-screw-and-linkage shoulder roll was found, so no ROM. A secondary page says rotary units dominate shoulders and that linear units suit hinges with modest travel; it names no shoulder actuator for Optimus."
+    urls: [https://humanoid.guide/linear-vs-rotary-actuators-humanoid-joints/]
+    basis: fetch-summary
+  B3_tendon_ball_and_socket:
+    answer: "Partly: muscle counts yes, ROM, torque and motor location mostly not published in what was read."
+    detail: "Anthrob 9 muscles per shoulder, 500 g hold. ECCE1 9 on the anatomical side (5 scapula, 4 humerus), 5 on the hinge side. Kengoro 13 (6 scapular, 7 glenohumeral). Kenshiro 12 muscles 'in the shoulders'. Bionic shoulder 2310.18283: 7 muscles, 4 kg payload, rotator-cuff motors inside the scapula. Roboy: not read."
+    urls:
+      - https://archive.air.in.tum.de/Main/Publications/Jaentsch2013.pdf
+      - https://archive.air.in.tum.de/Main/Publications/marques2010.pdf
+      - https://arxiv.org/html/2411.06320v1
+      - https://spectrum.ieee.org/kenshiro-robot-gets-new-muscles-and-bones
+      - https://ar5iv.labs.arxiv.org/html/2310.18283
+    basis: read
+  C_efficiency:
+    answer: "No measured per-pulley efficiency for bearing-mounted pulleys found. Friction coefficients for sheaths and fixed sheaves found; timing belt rated above 95 percent."
+    detail: "UMN study, approximate capstan-fit mu: Bowden 7x7 wire rope 0.09 unlined steel sheath, 0.13 HDPE-lined; fixed sheaves 0.05 to 0.23. Derived here as exp(-mu*wrap), not measured: mu 0.09 gives 0.87 at 90 deg and 0.75 at 180 deg; mu 0.13 gives 0.82 and 0.66."
+    urls:
+      - https://conservancy.umn.edu/server/api/core/bitstreams/bd300eb1-efc8-4e89-9d95-e055f94b1aae/content
+      - https://ar5iv.labs.arxiv.org/html/1904.03815
+    basis: read

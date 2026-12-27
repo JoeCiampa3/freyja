@@ -1,0 +1,37 @@
+{
+ "case": "fixed-B-60-2",
+ "mode": "fixed",
+ "set": "B",
+ "travel_mm": 60.0,
+ "ball_alone_dent_mm": 9.429022789001465,
+ "best": {
+  "dent_mm": 46.6187744140625,
+  "limits_margin_mm": 0.055805742740631104,
+  "gap_between_motors_mm": null,
+  "dent_per_motor_mm": [
+   46.6187744140625
+  ],
+  "motors": [
+   {
+    "unit": "B",
+    "centre": [
+     75.45228731391217,
+     -69.24127556622312,
+     -120.2820960828228
+    ],
+    "axis": [
+     0.7877666638566484,
+     -0.5081029432770892,
+     0.34821700468145617
+    ],
+    "from_joint_mm": 142.87002398016168,
+    "angle_to_pitch_axis_deg": 79.23673924593017
+   }
+  ]
+ },
+ "seconds": 40,
+ "litres": {
+  "ball_alone_l": 0.010695999999999999,
+  "with_motors_l": 0.31968799999999997
+ }
+}

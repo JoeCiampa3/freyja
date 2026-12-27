@@ -1,0 +1,176 @@
+{
+ "collarbone": {
+  "direction_joint_to_sternum": [
+   0.214,
+   0.949,
+   0.23
+  ],
+  "side_force_kN": 30.0,
+  "forward_kN": 6.7498656475786705,
+  "up_kN": 7.281901236042275,
+  "sternum_pivot_x_mm": 54.76,
+  "spine_centre_x_mm": -19.0,
+  "lever_mm": 73.75999999999999,
+  "moment_about_the_vertical_Nm": 2212.7999999999997
+ },
+ "strut_as_the_only_link": {
+  "CFRP-size tube 30 x 2": {
+   "end_on_MPa_at_40kN": 227.36420441699335,
+   "sideways_bending_MPa": 1915.3991555860002
+  },
+  "tube 40 x 3": {
+   "end_on_MPa_at_40kN": 114.7062652914561,
+   "sideways_bending_MPa": 736.7838137501712
+  },
+  "tube 50 x 4": {
+   "end_on_MPa_at_40kN": 69.19780134430232,
+   "sideways_bending_MPa": 359.10153568168886
+  }
+ },
+ "arm_against_the_ribs_in_a_side_fall": [
+  {
+   "arm_out_deg": 0,
+   "first_rib_contact": {
+    "joint_travel_mm": 19.0,
+    "contact_below_the_joint_mm": 58.94881146474623
+   }
+  },
+  {
+   "arm_out_deg": 10,
+   "first_rib_contact": {
+    "joint_travel_mm": 31.0,
+    "contact_below_the_joint_mm": 59.04174837848069
+   }
+  },
+  {
+   "arm_out_deg": 20,
+   "first_rib_contact": {
+    "joint_travel_mm": 43.0,
+    "contact_below_the_joint_mm": 57.12367874977096
+   }
+  },
+  {
+   "arm_out_deg": 30,
+   "first_rib_contact": {
+    "joint_travel_mm": 58.0,
+    "contact_below_the_joint_mm": 56.4560599254832
+   }
+  },
+  {
+   "arm_out_deg": 45,
+   "first_rib_contact": null
+  }
+ ],
+ "cable_change_mm": {
+  "fixed-B-60-1 motor 1 (B, 87 mm)": {
+   "side_fall": -31.078082576906155,
+   "arm_falls_min": -32.195281755089184,
+   "arm_falls_max": 32.76838681752295
+  },
+  "fixed-B-60-2 motor 1 (B, 87 mm)": {
+   "side_fall": -44.60228617659433,
+   "arm_falls_min": -22.856287643313323,
+   "arm_falls_max": 23.984133601159044
+  },
+  "fixed-B-60 motor 1 (B, 87 mm)": {
+   "side_fall": -29.36014430973249,
+   "arm_falls_min": -33.38222469649867,
+   "arm_falls_max": 33.73685859836685
+  },
+  "fixed-BB-60-1 motor 1 (B, 87 mm)": {
+   "side_fall": -14.0056744579082,
+   "arm_falls_min": -40.9257151523428,
+   "arm_falls_max": 39.82499427227299
+  },
+  "fixed-BB-60-1 motor 2 (B, 87 mm)": {
+   "side_fall": -46.15499327986558,
+   "arm_falls_min": -22.8447678735929,
+   "arm_falls_max": 23.045018296487314
+  },
+  "fixed-BB-60-2 motor 1 (B, 87 mm)": {
+   "side_fall": -14.267596649630377,
+   "arm_falls_min": -40.801040365438524,
+   "arm_falls_max": 39.75726171357816
+  },
+  "fixed-BB-60-2 motor 2 (B, 87 mm)": {
+   "side_fall": -42.076799892541075,
+   "arm_falls_min": -26.847913943807555,
+   "arm_falls_max": 25.94941746450334
+  },
+  "fixed-S-60 motor 1 (S, 69 mm)": {
+   "side_fall": -33.26239366040005,
+   "arm_falls_min": -30.484101776040205,
+   "arm_falls_max": 32.04138016026967
+  },
+  "fixed-SS-60-1 motor 1 (S, 69 mm)": {
+   "side_fall": -25.124762014057637,
+   "arm_falls_min": -35.61976394502801,
+   "arm_falls_max": 35.8592886763567
+  },
+  "fixed-SS-60-1 motor 2 (S, 69 mm)": {
+   "side_fall": -42.71624190600407,
+   "arm_falls_min": -22.666885469844573,
+   "arm_falls_max": 26.182121114014933
+  },
+  "fixed-SS-60-2 motor 1 (S, 69 mm)": {
+   "side_fall": -25.117214799403285,
+   "arm_falls_min": -35.62187915663553,
+   "arm_falls_max": 35.86186999893964
+  },
+  "fixed-SS-60-2 motor 2 (S, 69 mm)": {
+   "side_fall": -40.53228237558599,
+   "arm_falls_min": -25.36583876306237,
+   "arm_falls_max": 27.72786364088907
+  },
+  "fixed-SS-60-3 motor 1 (S, 69 mm)": {
+   "side_fall": -43.936134196140145,
+   "arm_falls_min": -21.663914550033297,
+   "arm_falls_max": 25.338881934513196
+  },
+  "fixed-SS-60-3 motor 2 (S, 69 mm)": {
+   "side_fall": -22.777769885002414,
+   "arm_falls_min": -37.04448916108932,
+   "arm_falls_max": 36.78513600398857
+  },
+  "fixed-SS-60 motor 1 (S, 69 mm)": {
+   "side_fall": -41.897542377509936,
+   "arm_falls_min": -24.03127411657087,
+   "arm_falls_max": 26.87507529419078
+  },
+  "fixed-SS-60 motor 2 (S, 69 mm)": {
+   "side_fall": -25.125442848269785,
+   "arm_falls_min": -35.622183374423884,
+   "arm_falls_max": 35.85974010992436
+  },
+  "fixed-SSB-60-1 motor 1 (S, 69 mm)": {
+   "side_fall": -25.446840092165388,
+   "arm_falls_min": -35.54791153190442,
+   "arm_falls_max": 35.719427432170875
+  },
+  "fixed-SSB-60-1 motor 2 (S, 69 mm)": {
+   "side_fall": -43.79894095350497,
+   "arm_falls_min": -21.94063201463308,
+   "arm_falls_max": 25.38127042741634
+  },
+  "fixed-SSB-60-1 motor 3 (B, 87 mm)": {
+   "side_fall": -44.59228601495255,
+   "arm_falls_min": -22.927466265181465,
+   "arm_falls_max": 24.050062666528504
+  },
+  "fixed-SSB-60 motor 1 (S, 69 mm)": {
+   "side_fall": -38.01944358897126,
+   "arm_falls_min": -27.489750733371665,
+   "arm_falls_max": 29.38552645508895
+  },
+  "fixed-SSB-60 motor 2 (S, 69 mm)": {
+   "side_fall": -18.21654834695586,
+   "arm_falls_min": -39.081575857951506,
+   "arm_falls_max": 38.18078960828822
+  },
+  "fixed-SSB-60 motor 3 (B, 87 mm)": {
+   "side_fall": -30.01577884192642,
+   "arm_falls_min": -32.95672365120517,
+   "arm_falls_max": 33.36856473212676
+  }
+ }
+}

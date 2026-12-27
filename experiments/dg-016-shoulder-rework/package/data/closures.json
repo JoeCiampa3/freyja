@@ -1,0 +1,967 @@
+{
+ "baseline_pitch": {
+  "bound": {
+   "at_the_drive_files_ratio": {
+    "N": 1.761,
+    "pass": false,
+    "voltage_v": 48,
+    "worst_row": "envelope",
+    "worst_u": 1.111
+   },
+   "efficiency": 0.365,
+   "ratio_free": {
+    "N": 2.231,
+    "pass": true,
+    "voltage_v": 48,
+    "worst_row": "envelope",
+    "worst_u": 0.877
+   }
+  },
+  "drive_file_ratio": 1.761,
+  "nominal": {
+   "at_the_drive_files_ratio": {
+    "N": 1.761,
+    "pass": true,
+    "voltage_v": 48,
+    "worst_row": "speed",
+    "worst_u": 0.689
+   },
+   "efficiency": 0.589,
+   "ratio_free": {
+    "N": 1.761,
+    "pass": true,
+    "voltage_v": 48,
+    "worst_row": "speed",
+    "worst_u": 0.689
+   }
+  },
+  "ratio_range": [
+   0.59,
+   2.31
+  ]
+ },
+ "beside_the_fall_at_the_mesh_shoulder": {
+  "0": {
+   "axis": "u1",
+   "centre_mm": [
+    -25.9,
+    -100.5,
+    -39.6
+   ],
+   "margin_mm": -13.4
+  },
+  "15": {
+   "axis": "h4",
+   "centre_mm": [
+    -35.9,
+    -74.5,
+    -41.6
+   ],
+   "margin_mm": -4.3
+  },
+  "30": {
+   "axis": "h8",
+   "centre_mm": [
+    100.1,
+    -86.5,
+    -133.6
+   ],
+   "margin_mm": 1.2
+  }
+ },
+ "collarbone_screw": {
+  "allowed_length_mm": 77.5,
+  "by_pulley_radius": {
+   "12.5": {
+    "hold_on_a_brake": {
+     "shortest": {
+      "arm_sweep_margin_mm": -13.4,
+      "lead_mm": 2.0,
+      "length_mm": 90.4,
+      "motor": "cubemars-ro50-kv108-lite",
+      "nut_force_peak_N_factored": 1558.0,
+      "over_length_mm": 12.9,
+      "spine_margin_mm": 17.2,
+      "tube_od_mm": 65.7,
+      "worst_u": 0.751
+     },
+     "slimmest": {
+      "arm_sweep_margin_mm": -11.4,
+      "lead_mm": 2.0,
+      "length_mm": 102.9,
+      "motor": "cubemars-ri50-kv100",
+      "nut_force_peak_N_factored": 1558.0,
+      "over_length_mm": 25.4,
+      "spine_margin_mm": 7.8,
+      "tube_od_mm": 58.0,
+      "worst_u": 0.487
+     }
+    },
+    "motor_holds": {
+     "shortest": {
+      "arm_sweep_margin_mm": -15.5,
+      "lead_mm": 1.0,
+      "length_mm": 90.9,
+      "motor": "cubemars-ro60-kv115-lite",
+      "nut_force_peak_N_factored": 1558.0,
+      "over_length_mm": 13.4,
+      "spine_margin_mm": 15.1,
+      "tube_od_mm": 74.5,
+      "worst_u": 0.707
+     },
+     "slimmest": {
+      "arm_sweep_margin_mm": -11.4,
+      "lead_mm": 2.0,
+      "length_mm": 102.9,
+      "motor": "cubemars-ri50-kv100",
+      "nut_force_peak_N_factored": 1558.0,
+      "over_length_mm": 25.4,
+      "spine_margin_mm": 7.8,
+      "tube_od_mm": 58.0,
+      "worst_u": 0.818
+     }
+    }
+   },
+   "15": {
+    "hold_on_a_brake": {
+     "shortest": {
+      "arm_sweep_margin_mm": -13.4,
+      "lead_mm": 2.5,
+      "length_mm": 96.0,
+      "motor": "cubemars-ro50-kv108-lite",
+      "nut_force_peak_N_factored": 1299.0,
+      "over_length_mm": 18.5,
+      "spine_margin_mm": 12.0,
+      "tube_od_mm": 65.7,
+      "worst_u": 0.767
+     },
+     "slimmest": {
+      "arm_sweep_margin_mm": -11.4,
+      "lead_mm": 2.0,
+      "length_mm": 108.5,
+      "motor": "cubemars-ri50-kv100",
+      "nut_force_peak_N_factored": 1299.0,
+      "over_length_mm": 31.0,
+      "spine_margin_mm": 3.4,
+      "tube_od_mm": 58.0,
+      "worst_u": 0.584
+     }
+    },
+    "motor_holds": {
+     "shortest": {
+      "arm_sweep_margin_mm": -15.5,
+      "lead_mm": 1.0,
+      "length_mm": 96.5,
+      "motor": "cubemars-ro60-kv115-lite",
+      "nut_force_peak_N_factored": 1299.0,
+      "over_length_mm": 19.0,
+      "spine_margin_mm": 9.9,
+      "tube_od_mm": 74.5,
+      "worst_u": 0.849
+     },
+     "slimmest": {
+      "arm_sweep_margin_mm": -11.4,
+      "lead_mm": 2.0,
+      "length_mm": 108.5,
+      "motor": "cubemars-ri50-kv100",
+      "nut_force_peak_N_factored": 1299.0,
+      "over_length_mm": 31.0,
+      "spine_margin_mm": 3.4,
+      "tube_od_mm": 58.0,
+      "worst_u": 0.682
+     }
+    }
+   },
+   "17": {
+    "hold_on_a_brake": {
+     "shortest": {
+      "arm_sweep_margin_mm": -13.4,
+      "lead_mm": 2.5,
+      "length_mm": 100.5,
+      "motor": "cubemars-ro50-kv108-lite",
+      "nut_force_peak_N_factored": 1146.0,
+      "over_length_mm": 23.0,
+      "spine_margin_mm": 8.0,
+      "tube_od_mm": 65.7,
+      "worst_u": 0.852
+     },
+     "slimmest": {
+      "arm_sweep_margin_mm": -11.4,
+      "lead_mm": 2.0,
+      "length_mm": 113.0,
+      "motor": "cubemars-ri50-kv100",
+      "nut_force_peak_N_factored": 1146.0,
+      "over_length_mm": 35.5,
+      "spine_margin_mm": 0.1,
+      "tube_od_mm": 58.0,
+      "worst_u": 0.662
+     }
+    },
+    "motor_holds": {
+     "shortest": {
+      "arm_sweep_margin_mm": -15.5,
+      "lead_mm": 1.0,
+      "length_mm": 101.0,
+      "motor": "cubemars-ro60-kv115-lite",
+      "nut_force_peak_N_factored": 1146.0,
+      "over_length_mm": 23.5,
+      "spine_margin_mm": 5.7,
+      "tube_od_mm": 74.5,
+      "worst_u": 0.962
+     },
+     "slimmest": {
+      "arm_sweep_margin_mm": -11.4,
+      "lead_mm": 2.0,
+      "length_mm": 113.0,
+      "motor": "cubemars-ri50-kv100",
+      "nut_force_peak_N_factored": 1146.0,
+      "over_length_mm": 35.5,
+      "spine_margin_mm": 0.1,
+      "tube_od_mm": 58.0,
+      "worst_u": 0.662
+     }
+    }
+   },
+   "19": {
+    "hold_on_a_brake": {
+     "shortest": {
+      "arm_sweep_margin_mm": -13.4,
+      "lead_mm": 4.0,
+      "length_mm": 105.0,
+      "motor": "cubemars-ro50-kv108-lite",
+      "nut_force_peak_N_factored": 1025.0,
+      "over_length_mm": 27.5,
+      "spine_margin_mm": 4.0,
+      "tube_od_mm": 65.7,
+      "worst_u": 0.969
+     },
+     "slimmest": {
+      "arm_sweep_margin_mm": -11.4,
+      "lead_mm": 2.0,
+      "length_mm": 117.5,
+      "motor": "cubemars-ri50-kv100",
+      "nut_force_peak_N_factored": 1025.0,
+      "over_length_mm": 40.0,
+      "spine_margin_mm": -3.9,
+      "tube_od_mm": 58.0,
+      "worst_u": 0.74
+     }
+    },
+    "motor_holds": {
+     "shortest": {
+      "arm_sweep_margin_mm": -15.5,
+      "lead_mm": 2.0,
+      "length_mm": 105.5,
+      "motor": "cubemars-ro60-kv115-lite",
+      "nut_force_peak_N_factored": 1025.0,
+      "over_length_mm": 28.0,
+      "spine_margin_mm": 1.6,
+      "tube_od_mm": 74.5,
+      "worst_u": 0.538
+     },
+     "slimmest": {
+      "arm_sweep_margin_mm": -11.4,
+      "lead_mm": 2.0,
+      "length_mm": 117.5,
+      "motor": "cubemars-ri50-kv100",
+      "nut_force_peak_N_factored": 1025.0,
+      "over_length_mm": 40.0,
+      "spine_margin_mm": -3.9,
+      "tube_od_mm": 58.0,
+      "worst_u": 0.74
+     }
+    }
+   },
+   "22": {
+    "hold_on_a_brake": {
+     "shortest": {
+      "arm_sweep_margin_mm": -13.4,
+      "lead_mm": 4.0,
+      "length_mm": 111.7,
+      "motor": "cubemars-ro50-kv108-lite",
+      "nut_force_peak_N_factored": 885.0,
+      "over_length_mm": 34.2,
+      "spine_margin_mm": -1.4,
+      "tube_od_mm": 65.7,
+      "worst_u": 0.837
+     },
+     "slimmest": {
+      "arm_sweep_margin_mm": -11.4,
+      "lead_mm": 2.0,
+      "length_mm": 124.2,
+      "motor": "cubemars-ri50-kv100",
+      "nut_force_peak_N_factored": 885.0,
+      "over_length_mm": 46.7,
+      "spine_margin_mm": -9.8,
+      "tube_od_mm": 58.0,
+      "worst_u": 0.857
+     }
+    },
+    "motor_holds": {
+     "shortest": {
+      "arm_sweep_margin_mm": -15.5,
+      "lead_mm": 2.0,
+      "length_mm": 112.2,
+      "motor": "cubemars-ro60-kv115-lite",
+      "nut_force_peak_N_factored": 885.0,
+      "over_length_mm": 34.7,
+      "spine_margin_mm": -4.3,
+      "tube_od_mm": 74.5,
+      "worst_u": 0.622
+     },
+     "slimmest": {
+      "arm_sweep_margin_mm": -11.4,
+      "lead_mm": 2.0,
+      "length_mm": 124.2,
+      "motor": "cubemars-ri50-kv100",
+      "nut_force_peak_N_factored": 885.0,
+      "over_length_mm": 46.7,
+      "spine_margin_mm": -9.8,
+      "tube_od_mm": 58.0,
+      "worst_u": 0.857
+     }
+    }
+   }
+  },
+  "efficiency": 0.81
+ },
+ "crush_room_with_a_motor_in_line": {
+  "needed_mm": {
+   "cubemars-ake60-8-kv80": 85.0,
+   "cubemars-ake80-8-kv30": 92.0
+  },
+  "note": "along the member: the reserved stroke plus the motor's own thickness (bare, laid flat) against the room from the joint ball to the ribs",
+  "room_today_mm": 45.0,
+  "stroke_reserved_mm": 60.0
+ },
+ "efficiency": {
+  "pitch_two_stages": {
+   "0 kg, unloaded 221.8 deg/s": {
+    "0.70": {
+     "N": 2.46,
+     "pass": true,
+     "worst_u": 0.859
+    },
+    "0.75": {
+     "N": 2.37,
+     "pass": true,
+     "worst_u": 0.829
+    },
+    "0.80": {
+     "N": 2.3,
+     "pass": true,
+     "worst_u": 0.803
+    },
+    "0.85": {
+     "N": 2.23,
+     "pass": true,
+     "worst_u": 0.779
+    },
+    "0.90": {
+     "N": 2.17,
+     "pass": true,
+     "worst_u": 0.758
+    },
+    "0.95": {
+     "N": 2.11,
+     "pass": true,
+     "worst_u": 0.737
+    }
+   },
+   "0.5 kg, unloaded 221.8 deg/s": {
+    "0.70": {
+     "N": 2.67,
+     "pass": false,
+     "worst_u": 1.032
+    },
+    "0.75": {
+     "N": 2.67,
+     "pass": true,
+     "worst_u": 0.963
+    },
+    "0.80": {
+     "N": 2.63,
+     "pass": true,
+     "worst_u": 0.919
+    },
+    "0.85": {
+     "N": 2.55,
+     "pass": true,
+     "worst_u": 0.891
+    },
+    "0.90": {
+     "N": 2.47,
+     "pass": true,
+     "worst_u": 0.866
+    },
+    "0.95": {
+     "N": 2.41,
+     "pass": true,
+     "worst_u": 0.842
+    }
+   },
+   "1 kg, unloaded 180 deg/s": {
+    "0.70": {
+     "N": 3.14,
+     "pass": false,
+     "worst_u": 1.169
+    },
+    "0.75": {
+     "N": 3.14,
+     "pass": false,
+     "worst_u": 1.091
+    },
+    "0.80": {
+     "N": 3.14,
+     "pass": false,
+     "worst_u": 1.023
+    },
+    "0.85": {
+     "N": 3.14,
+     "pass": true,
+     "worst_u": 0.963
+    },
+    "0.90": {
+     "N": 3.14,
+     "pass": true,
+     "worst_u": 0.909
+    },
+    "0.95": {
+     "N": 3.09,
+     "pass": true,
+     "worst_u": 0.876
+    }
+   }
+  },
+  "roll_at_todays_demand": {
+   "0.70": {
+    "N": 4.372,
+    "pass": false,
+    "voltage_v": 24,
+    "worst_row": "envelope",
+    "worst_u": 1.273
+   },
+   "0.75": {
+    "N": 4.372,
+    "pass": false,
+    "voltage_v": 24,
+    "worst_row": "envelope",
+    "worst_u": 1.188
+   },
+   "0.80": {
+    "N": 4.372,
+    "pass": false,
+    "voltage_v": 24,
+    "worst_row": "envelope",
+    "worst_u": 1.114
+   },
+   "0.85": {
+    "N": 4.372,
+    "pass": false,
+    "voltage_v": 24,
+    "worst_row": "envelope",
+    "worst_u": 1.048
+   },
+   "0.90": {
+    "N": 4.372,
+    "pass": true,
+    "voltage_v": 24,
+    "worst_row": "envelope",
+    "worst_u": 0.99
+   },
+   "0.95": {
+    "N": 4.372,
+    "pass": true,
+    "voltage_v": 24,
+    "worst_row": "envelope",
+    "worst_u": 0.938
+   }
+  },
+  "roll_ratio_max": 4.86
+ },
+ "outside_the_ribs": {
+  "cubemars-ake60-8-kv80": {
+   "0": {
+    "ball_at_rest": {
+     "axis": "h6",
+     "axis_vector": [
+      -0.2307,
+      -0.8583,
+      0.4583
+     ],
+     "centre_mm": [
+      -3.9,
+      -130.5,
+      -53.6
+     ],
+     "fall_travel_mm": 8.0,
+     "from_sjc_mm": 69.7,
+     "margin_mm": 0.7,
+     "stops_on": "motor"
+    },
+    "clear_of_the_fall_reservation": {
+     "axis": "h9",
+     "axis_vector": [
+      -0.9041,
+      -0.3732,
+      0.2083
+     ],
+     "centre_mm": [
+      -43.9,
+      -104.5,
+      -65.6
+     ],
+     "fall_travel_mm": 45.0,
+     "from_sjc_mm": 107.7,
+     "lines_of_sight": {
+      "to_the_joint_centre": {
+       "clear": true,
+       "least_clear_mm": {
+        "arm_sweep": 17.2,
+        "skin_shell": 21.0
+       },
+       "length_mm": 107.7,
+       "share_inside_ribs": 0.0
+      },
+      "to_the_pole": {
+       "clear": false,
+       "least_clear_mm": {
+        "arm_sweep": 2.9,
+        "skin_shell": 21.0
+       },
+       "length_mm": 107.5,
+       "share_inside_ribs": 0.0
+      }
+     },
+     "margin_mm": -4.0,
+     "stops_on": "ribcage wall"
+    }
+   },
+   "15": {
+    "ball_at_rest": {
+     "axis": "h6",
+     "axis_vector": [
+      -0.2307,
+      -0.8583,
+      0.4583
+     ],
+     "centre_mm": [
+      -1.9,
+      -124.5,
+      -59.6
+     ],
+     "fall_travel_mm": 13.5,
+     "from_sjc_mm": 72.9,
+     "margin_mm": 6.9,
+     "stops_on": "motor"
+    },
+    "clear_of_the_fall_reservation": {
+     "axis": "h9",
+     "axis_vector": [
+      -0.9041,
+      -0.3732,
+      0.2083
+     ],
+     "centre_mm": [
+      -39.9,
+      -92.5,
+      -83.6
+     ],
+     "fall_travel_mm": 69.0,
+     "from_sjc_mm": 115.3,
+     "lines_of_sight": {
+      "to_the_joint_centre": {
+       "clear": true,
+       "least_clear_mm": {
+        "arm_sweep": 16.2,
+        "skin_shell": 30.1
+       },
+       "length_mm": 115.2,
+       "share_inside_ribs": 0.0
+      },
+      "to_the_pole": {
+       "clear": false,
+       "least_clear_mm": {
+        "arm_sweep": 2.9,
+        "skin_shell": 30.1
+       },
+       "length_mm": 109.6,
+       "share_inside_ribs": 0.0
+      }
+     },
+     "margin_mm": 0.1,
+     "stops_on": "ribcage wall"
+    }
+   },
+   "30": {
+    "ball_at_rest": {
+     "axis": "h11",
+     "axis_vector": [
+      0.299,
+      -0.9533,
+      0.0417
+     ],
+     "centre_mm": [
+      10.1,
+      -132.5,
+      -69.6
+     ],
+     "fall_travel_mm": 21.5,
+     "from_sjc_mm": 60.9,
+     "margin_mm": 13.7,
+     "stops_on": "motor"
+    },
+    "clear_of_the_fall_reservation": {
+     "axis": "h9",
+     "axis_vector": [
+      -0.9041,
+      -0.3732,
+      0.2083
+     ],
+     "centre_mm": [
+      -35.9,
+      -86.5,
+      -103.6
+     ],
+     "fall_travel_mm": null,
+     "from_sjc_mm": 121.3,
+     "lines_of_sight": {
+      "to_the_joint_centre": {
+       "clear": true,
+       "least_clear_mm": {
+        "arm_sweep": 14.7,
+        "skin_shell": 30.0
+       },
+       "length_mm": 121.3,
+       "share_inside_ribs": 0.2
+      },
+      "to_the_pole": {
+       "clear": false,
+       "least_clear_mm": {
+        "arm_sweep": 2.9,
+        "skin_shell": 28.0
+       },
+       "length_mm": 111.1,
+       "share_inside_ribs": 0.31
+      }
+     },
+     "margin_mm": 4.6,
+     "stops_on": null
+    }
+   },
+   "45": {
+    "ball_at_rest": {
+     "axis": "h6",
+     "axis_vector": [
+      -0.2307,
+      -0.8583,
+      0.4583
+     ],
+     "centre_mm": [
+      4.1,
+      -112.5,
+      -73.6
+     ],
+     "fall_travel_mm": 30.0,
+     "from_sjc_mm": 81.1,
+     "margin_mm": 20.4,
+     "stops_on": "motor"
+    },
+    "clear_of_the_fall_reservation": {
+     "axis": "h8",
+     "axis_vector": [
+      0.8985,
+      -0.3281,
+      0.2917
+     ],
+     "centre_mm": [
+      100.1,
+      -76.5,
+      -149.6
+     ],
+     "fall_travel_mm": null,
+     "from_sjc_mm": 159.8,
+     "lines_of_sight": {
+      "to_the_joint_centre": {
+       "clear": false,
+       "least_clear_mm": {
+        "arm_sweep": -1.3,
+        "skin_shell": 19.4
+       },
+       "length_mm": 159.8,
+       "share_inside_ribs": 0.34
+      },
+      "to_the_pole": {
+       "clear": false,
+       "least_clear_mm": {
+        "arm_sweep": -6.4,
+        "skin_shell": 14.9
+       },
+       "length_mm": 132.4,
+       "share_inside_ribs": 0.42
+      }
+     },
+     "margin_mm": 10.2,
+     "stops_on": null
+    }
+   }
+  },
+  "cubemars-ake80-8-kv30": {
+   "0": {
+    "ball_at_rest": {
+     "axis": "h6",
+     "axis_vector": [
+      -0.2307,
+      -0.8583,
+      0.4583
+     ],
+     "centre_mm": [
+      -1.9,
+      -130.5,
+      -59.6
+     ],
+     "fall_travel_mm": 0.0,
+     "from_sjc_mm": 67.3,
+     "margin_mm": -6.2,
+     "stops_on": "motor"
+    },
+    "clear_of_the_fall_reservation": {
+     "axis": "h9",
+     "axis_vector": [
+      -0.9041,
+      -0.3732,
+      0.2083
+     ],
+     "centre_mm": [
+      -35.9,
+      -102.5,
+      -65.6
+     ],
+     "fall_travel_mm": 45.0,
+     "from_sjc_mm": 105.1,
+     "lines_of_sight": {
+      "to_the_joint_centre": {
+       "clear": true,
+       "least_clear_mm": {
+        "arm_sweep": 19.0,
+        "skin_shell": 29.1
+       },
+       "length_mm": 105.1,
+       "share_inside_ribs": 0.0
+      },
+      "to_the_pole": {
+       "clear": false,
+       "least_clear_mm": {
+        "arm_sweep": 2.9,
+        "skin_shell": 29.1
+       },
+       "length_mm": 103.6,
+       "share_inside_ribs": 0.0
+      }
+     },
+     "margin_mm": -14.6,
+     "stops_on": "ribcage wall"
+    }
+   },
+   "15": {
+    "ball_at_rest": {
+     "axis": "h6",
+     "axis_vector": [
+      -0.2307,
+      -0.8583,
+      0.4583
+     ],
+     "centre_mm": [
+      2.1,
+      -124.5,
+      -63.6
+     ],
+     "fall_travel_mm": 6.5,
+     "from_sjc_mm": 71.0,
+     "margin_mm": 1.1,
+     "stops_on": "motor"
+    },
+    "clear_of_the_fall_reservation": {
+     "axis": "h9",
+     "axis_vector": [
+      -0.9041,
+      -0.3732,
+      0.2083
+     ],
+     "centre_mm": [
+      -35.9,
+      -84.5,
+      -83.6
+     ],
+     "fall_travel_mm": 69.0,
+     "from_sjc_mm": 120.5,
+     "lines_of_sight": {
+      "to_the_joint_centre": {
+       "clear": true,
+       "least_clear_mm": {
+        "arm_sweep": 17.9,
+        "skin_shell": 31.4
+       },
+       "length_mm": 120.4,
+       "share_inside_ribs": 0.2
+      },
+      "to_the_pole": {
+       "clear": false,
+       "least_clear_mm": {
+        "arm_sweep": 2.9,
+        "skin_shell": 30.3
+       },
+       "length_mm": 113.5,
+       "share_inside_ribs": 0.33
+      }
+     },
+     "margin_mm": -9.0,
+     "stops_on": "ribcage wall"
+    }
+   },
+   "30": {
+    "ball_at_rest": {
+     "axis": "h6",
+     "axis_vector": [
+      -0.2307,
+      -0.8583,
+      0.4583
+     ],
+     "centre_mm": [
+      4.1,
+      -118.5,
+      -69.6
+     ],
+     "fall_travel_mm": 16.0,
+     "from_sjc_mm": 75.6,
+     "margin_mm": 7.9,
+     "stops_on": "motor"
+    },
+    "clear_of_the_fall_reservation": {
+     "axis": "h9",
+     "axis_vector": [
+      -0.9041,
+      -0.3732,
+      0.2083
+     ],
+     "centre_mm": [
+      -31.9,
+      -86.5,
+      -111.6
+     ],
+     "fall_travel_mm": null,
+     "from_sjc_mm": 121.6,
+     "lines_of_sight": {
+      "to_the_joint_centre": {
+       "clear": true,
+       "least_clear_mm": {
+        "arm_sweep": 14.5,
+        "skin_shell": 29.2
+       },
+       "length_mm": 121.6,
+       "share_inside_ribs": 0.24
+      },
+      "to_the_pole": {
+       "clear": false,
+       "least_clear_mm": {
+        "arm_sweep": 2.9,
+        "skin_shell": 26.2
+       },
+       "length_mm": 109.5,
+       "share_inside_ribs": 0.34
+      }
+     },
+     "margin_mm": -2.0,
+     "stops_on": null
+    }
+   },
+   "45": {
+    "ball_at_rest": {
+     "axis": "h6",
+     "axis_vector": [
+      -0.2307,
+      -0.8583,
+      0.4583
+     ],
+     "centre_mm": [
+      8.1,
+      -110.5,
+      -77.6
+     ],
+     "fall_travel_mm": 31.0,
+     "from_sjc_mm": 82.5,
+     "margin_mm": 12.8,
+     "stops_on": "motor"
+    },
+    "clear_of_the_fall_reservation": {
+     "axis": "h8",
+     "axis_vector": [
+      0.8985,
+      -0.3281,
+      0.2917
+     ],
+     "centre_mm": [
+      94.1,
+      -76.5,
+      -141.6
+     ],
+     "fall_travel_mm": null,
+     "from_sjc_mm": 153.2,
+     "lines_of_sight": {
+      "to_the_joint_centre": {
+       "clear": false,
+       "least_clear_mm": {
+        "arm_sweep": 0.3,
+        "skin_shell": 22.8
+       },
+       "length_mm": 153.2,
+       "share_inside_ribs": 0.34
+      },
+      "to_the_pole": {
+       "clear": false,
+       "least_clear_mm": {
+        "arm_sweep": -5.5,
+        "skin_shell": 17.3
+       },
+       "length_mm": 126.3,
+       "share_inside_ribs": 0.42
+      }
+     },
+     "margin_mm": 4.1,
+     "stops_on": null
+    }
+   }
+  }
+ },
+ "upper_arm": {
+  "by_roll_pulley": {
+   "12.5 mm": {
+    "over_the_coaxial_room_with_the_elbow_mm": [
+     205.8,
+     235.8
+    ],
+    "over_the_coaxial_room_without_the_elbow_mm": 105.8,
+    "roll_unit_mm": 102.9,
+    "roll_yaw_bearing_mm": 206.9,
+    "with_the_elbow_mm": [
+     306.9,
+     336.9
+    ]
+   },
+   "22 mm": {
+    "over_the_coaxial_room_with_the_elbow_mm": [
+     227.1,
+     257.1
+    ],
+    "over_the_coaxial_room_without_the_elbow_mm": 127.1,
+    "roll_unit_mm": 124.2,
+    "roll_yaw_bearing_mm": 228.2,
+    "with_the_elbow_mm": [
+     328.2,
+     358.2
+    ]
+   }
+  },
+  "coaxial_room_mm": 101.1
+ }
+}
