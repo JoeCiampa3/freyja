@@ -1,0 +1,637 @@
+{
+ "rule": {
+  "mass_kg": 64.9,
+  "inertia_kgm2": 9.3,
+  "effective_mass_kg": 31.5,
+  "speed_m_s": 4.97,
+  "20 kN": {
+   "energy_J": 416,
+   "stroke_mm": 43.3
+  },
+  "40 kN": {
+   "energy_J": 401,
+   "stroke_mm": 20.9
+  }
+ },
+ "welded, 20 kN": {
+  "order": [
+   "hand",
+   "elbow",
+   "shoulder",
+   "foot edge"
+  ],
+  "speed_m_s": {
+   "hand": 2.78,
+   "elbow": 3.63,
+   "shoulder": 3.54,
+   "foot edge": 0.43
+  },
+  "energy_J": {
+   "hand": 83,
+   "elbow": 218,
+   "shoulder": 139
+  },
+  "energy_after_J": 151.0,
+  "energy_before_J": 608,
+  "crushed_mm": {
+   "foot edge": 0.9,
+   "hand": 29.8,
+   "elbow": 24.1,
+   "shoulder": 9.4
+  },
+  "finite": true
+ },
+ "stiff, 20 kN": {
+  "order": [
+   "hand",
+   "shoulder",
+   "elbow",
+   "hip",
+   "head"
+  ],
+  "speed_m_s": {
+   "hand": 2.84,
+   "shoulder": 4.69,
+   "elbow": 1.96,
+   "hip": 2.39,
+   "head": 2.68
+  },
+  "energy_J": {
+   "hip": 2,
+   "shoulder": 121,
+   "head": 9
+  },
+  "energy_after_J": 80.0,
+  "energy_before_J": 608,
+  "crushed_mm": {
+   "hip": 2.2,
+   "hand": 2.3,
+   "elbow": 1.4,
+   "shoulder": 8.4,
+   "head": 4.5
+  },
+  "finite": true
+ },
+ "held hard, 20 kN": {
+  "order": [
+   "hand",
+   "hip",
+   "elbow",
+   "shoulder",
+   "head",
+   "foot edge"
+  ],
+  "speed_m_s": {
+   "hand": 2.77,
+   "hip": 1.97,
+   "elbow": 1.71,
+   "shoulder": 2.54,
+   "head": 0.47,
+   "foot edge": 0.32
+  },
+  "energy_J": {
+   "hip": 33,
+   "hand": 5,
+   "elbow": 21,
+   "shoulder": 26
+  },
+  "energy_after_J": 106.0,
+  "energy_before_J": 608,
+  "crushed_mm": {
+   "foot edge": 0.4,
+   "hip": 3.8,
+   "hand": 3.7,
+   "elbow": 4.3,
+   "shoulder": 3.5,
+   "head": 1.4
+  },
+  "finite": true
+ },
+ "held, 20 kN": {
+  "order": [
+   "hand",
+   "hip",
+   "shoulder",
+   "head"
+  ],
+  "speed_m_s": {
+   "hand": 2.85,
+   "hip": 1.68,
+   "shoulder": 3.26,
+   "head": 2.31
+  },
+  "energy_J": {
+   "hip": 16,
+   "hand": 12,
+   "shoulder": 62,
+   "head": 31
+  },
+  "energy_after_J": -36.0,
+  "energy_before_J": 608,
+  "crushed_mm": {
+   "hip": 3.0,
+   "hand": 6.1,
+   "shoulder": 5.3,
+   "head": 8.4
+  },
+  "finite": true
+ },
+ "limp, 20 kN": {
+  "order": [
+   "hand",
+   "hip",
+   "foot edge",
+   "knee",
+   "elbow",
+   "shoulder",
+   "head"
+  ],
+  "speed_m_s": {
+   "hand": 3.61,
+   "hip": 3.67,
+   "foot edge": 0.11,
+   "knee": 0.2,
+   "elbow": 1.75,
+   "shoulder": 2.71,
+   "head": 3.2
+  },
+  "energy_J": {
+   "hip": 68,
+   "hand": 21,
+   "head": 10
+  },
+  "energy_after_J": -48.0,
+  "energy_before_J": 608,
+  "crushed_mm": {
+   "foot edge": 0.1,
+   "knee": 0.2,
+   "hip": 5.9,
+   "hand": 9.2,
+   "elbow": 0.9,
+   "shoulder": 1.9,
+   "head": 4.4
+  },
+  "finite": true
+ },
+ "welded, 20 kN, shoulder alone": {
+  "order": [
+   "shoulder",
+   "foot edge"
+  ],
+  "speed_m_s": {
+   "shoulder": 4.66,
+   "foot edge": 0.08
+  },
+  "energy_J": {
+   "shoulder": 428
+  },
+  "energy_after_J": 136.0,
+  "energy_before_J": 608,
+  "crushed_mm": {
+   "foot edge": 0.4,
+   "shoulder": 23.9
+  },
+  "finite": true
+ },
+ "stiff, 20 kN, shoulder alone": {
+  "order": [
+   "shoulder"
+  ],
+  "speed_m_s": {
+   "shoulder": 4.66
+  },
+  "energy_J": {
+   "shoulder": 117
+  },
+  "energy_after_J": -8.0,
+  "energy_before_J": 608,
+  "crushed_mm": {
+   "shoulder": 8.3
+  },
+  "finite": true
+ },
+ "held hard, 20 kN, shoulder alone": {
+  "order": [
+   "shoulder"
+  ],
+  "speed_m_s": {
+   "shoulder": 4.69
+  },
+  "energy_J": {
+   "shoulder": 152
+  },
+  "energy_after_J": -139.0,
+  "energy_before_J": 608,
+  "crushed_mm": {
+   "shoulder": 10.1
+  },
+  "finite": true
+ },
+ "held, 20 kN, shoulder alone": {
+  "order": [
+   "shoulder"
+  ],
+  "speed_m_s": {
+   "shoulder": 4.82
+  },
+  "energy_J": {
+   "shoulder": 109
+  },
+  "energy_after_J": -163.0,
+  "energy_before_J": 608,
+  "crushed_mm": {
+   "shoulder": 8.1
+  },
+  "finite": true
+ },
+ "limp, 20 kN, shoulder alone": {
+  "order": [
+   "shoulder"
+  ],
+  "speed_m_s": {
+   "shoulder": 4.68
+  },
+  "energy_J": {
+   "shoulder": 67
+  },
+  "energy_after_J": -118.0,
+  "energy_before_J": 608,
+  "crushed_mm": {
+   "shoulder": 6.0
+  },
+  "finite": true
+ },
+ "welded, 5 kN, shoulder alone": {
+  "order": [
+   "shoulder",
+   "foot edge"
+  ],
+  "speed_m_s": {
+   "shoulder": 4.66,
+   "foot edge": 0.03
+  },
+  "energy_J": {
+   "shoulder": 485
+  },
+  "energy_after_J": 84.0,
+  "energy_before_J": 608,
+  "crushed_mm": {
+   "foot edge": 0.3,
+   "shoulder": 99.5
+  },
+  "finite": true
+ },
+ "welded, 10 kN, shoulder alone": {
+  "order": [
+   "shoulder",
+   "foot edge"
+  ],
+  "speed_m_s": {
+   "shoulder": 4.66,
+   "foot edge": 0.03
+  },
+  "energy_J": {
+   "shoulder": 455
+  },
+  "energy_after_J": 114.0,
+  "energy_before_J": 608,
+  "crushed_mm": {
+   "foot edge": 0.2,
+   "shoulder": 47.9
+  },
+  "finite": true
+ },
+ "welded, 40 kN, shoulder alone": {
+  "order": [
+   "shoulder",
+   "foot edge"
+  ],
+  "speed_m_s": {
+   "shoulder": 4.66,
+   "foot edge": 0.1
+  },
+  "energy_J": {
+   "shoulder": 403
+  },
+  "energy_after_J": 164.0,
+  "energy_before_J": 608,
+  "crushed_mm": {
+   "foot edge": 0.3,
+   "shoulder": 12.6
+  },
+  "finite": true
+ },
+ "held hard, 5 kN, shoulder alone": {
+  "order": [
+   "shoulder"
+  ],
+  "speed_m_s": {
+   "shoulder": 4.69
+  },
+  "energy_J": {
+   "shoulder": 299
+  },
+  "energy_after_J": -169.0,
+  "energy_before_J": 608,
+  "crushed_mm": {
+   "shoulder": 62.2
+  },
+  "finite": true
+ },
+ "held hard, 10 kN, shoulder alone": {
+  "order": [
+   "shoulder"
+  ],
+  "speed_m_s": {
+   "shoulder": 4.69
+  },
+  "energy_J": {
+   "shoulder": 217
+  },
+  "energy_after_J": -152.0,
+  "energy_before_J": 608,
+  "crushed_mm": {
+   "shoulder": 24.1
+  },
+  "finite": true
+ },
+ "held hard, 40 kN, shoulder alone": {
+  "order": [
+   "shoulder"
+  ],
+  "speed_m_s": {
+   "shoulder": 4.69
+  },
+  "energy_J": {
+   "shoulder": 106
+  },
+  "energy_after_J": -143.0,
+  "energy_before_J": 608,
+  "crushed_mm": {
+   "shoulder": 5.2
+  },
+  "finite": true
+ },
+ "held, 5 kN, shoulder alone": {
+  "order": [
+   "shoulder"
+  ],
+  "speed_m_s": {
+   "shoulder": 4.82
+  },
+  "energy_J": {
+   "shoulder": 153
+  },
+  "energy_after_J": -166.0,
+  "energy_before_J": 608,
+  "crushed_mm": {
+   "shoulder": 33.1
+  },
+  "finite": true
+ },
+ "held, 10 kN, shoulder alone": {
+  "order": [
+   "shoulder"
+  ],
+  "speed_m_s": {
+   "shoulder": 4.82
+  },
+  "energy_J": {
+   "shoulder": 129
+  },
+  "energy_after_J": -160.0,
+  "energy_before_J": 608,
+  "crushed_mm": {
+   "shoulder": 15.5
+  },
+  "finite": true
+ },
+ "held, 40 kN, shoulder alone": {
+  "order": [
+   "shoulder"
+  ],
+  "speed_m_s": {
+   "shoulder": 4.82
+  },
+  "energy_J": {
+   "shoulder": 82
+  },
+  "energy_after_J": -164.0,
+  "energy_before_J": 608,
+  "crushed_mm": {
+   "shoulder": 4.6
+  },
+  "finite": true
+ },
+ "welded, 20 kN, hand and elbow out of the way": {
+  "order": [
+   "shoulder",
+   "foot edge"
+  ],
+  "speed_m_s": {
+   "shoulder": 4.66,
+   "foot edge": 0.08
+  },
+  "energy_J": {
+   "shoulder": 428
+  },
+  "energy_after_J": 136.0,
+  "energy_before_J": 608,
+  "crushed_mm": {
+   "foot edge": 0.4,
+   "shoulder": 23.9
+  },
+  "finite": true
+ },
+ "held hard, 20 kN, hand and elbow out of the way": {
+  "order": [
+   "hip",
+   "shoulder",
+   "head"
+  ],
+  "speed_m_s": {
+   "hip": 3.04,
+   "shoulder": 4.0,
+   "head": 0.24
+  },
+  "energy_J": {
+   "hip": 111,
+   "shoulder": 100
+  },
+  "energy_after_J": -47.0,
+  "energy_before_J": 608,
+  "crushed_mm": {
+   "hip": 7.8,
+   "shoulder": 7.3,
+   "head": 0.5
+  },
+  "finite": true
+ },
+ "held, 20 kN, hand and elbow out of the way": {
+  "order": [
+   "hip",
+   "shoulder",
+   "head"
+  ],
+  "speed_m_s": {
+   "hip": 3.04,
+   "shoulder": 4.42,
+   "head": 1.79
+  },
+  "energy_J": {
+   "hip": 96,
+   "shoulder": 87,
+   "head": 10
+  },
+  "energy_after_J": -55.0,
+  "energy_before_J": 608,
+  "crushed_mm": {
+   "hip": 7.1,
+   "shoulder": 6.7,
+   "head": 4.2
+  },
+  "finite": true
+ },
+ "held hard, 20 kN, turned -20 deg, shoulder alone": {
+  "order": [
+   "shoulder"
+  ],
+  "speed_m_s": {
+   "shoulder": 4.69
+  },
+  "energy_J": {
+   "shoulder": 115
+  },
+  "energy_after_J": -156.0,
+  "energy_before_J": 608,
+  "crushed_mm": {
+   "shoulder": 8.3
+  },
+  "finite": true
+ },
+ "held hard, 20 kN, turned -10 deg, shoulder alone": {
+  "order": [
+   "shoulder",
+   "foot edge"
+  ],
+  "speed_m_s": {
+   "shoulder": 4.64,
+   "foot edge": 0.14
+  },
+  "energy_J": {
+   "shoulder": 139
+  },
+  "energy_after_J": -84.0,
+  "energy_before_J": 608,
+  "crushed_mm": {
+   "foot edge": 0.3,
+   "shoulder": 9.5
+  },
+  "finite": true
+ },
+ "held hard, 20 kN, turned 10 deg, shoulder alone": {
+  "order": [
+   "shoulder"
+  ],
+  "speed_m_s": {
+   "shoulder": 4.78
+  },
+  "energy_J": {
+   "shoulder": 134
+  },
+  "energy_after_J": -144.0,
+  "energy_before_J": 608,
+  "crushed_mm": {
+   "shoulder": 9.2
+  },
+  "finite": true
+ },
+ "held hard, 20 kN, turned 20 deg, shoulder alone": {
+  "order": [
+   "shoulder"
+  ],
+  "speed_m_s": {
+   "shoulder": 4.8
+  },
+  "energy_J": {
+   "shoulder": 111
+  },
+  "energy_after_J": -144.0,
+  "energy_before_J": 609,
+  "crushed_mm": {
+   "shoulder": 8.1
+  },
+  "finite": true
+ },
+ "held, 20 kN, turned -20 deg, shoulder alone": {
+  "order": [
+   "shoulder"
+  ],
+  "speed_m_s": {
+   "shoulder": 4.74
+  },
+  "energy_J": {
+   "shoulder": 88
+  },
+  "energy_after_J": -161.0,
+  "energy_before_J": 608,
+  "crushed_mm": {
+   "shoulder": 7.1
+  },
+  "finite": true
+ },
+ "held, 20 kN, turned -10 deg, shoulder alone": {
+  "order": [
+   "shoulder",
+   "foot edge"
+  ],
+  "speed_m_s": {
+   "shoulder": 4.77,
+   "foot edge": 0.08
+  },
+  "energy_J": {
+   "shoulder": 99
+  },
+  "energy_after_J": -161.0,
+  "energy_before_J": 608,
+  "crushed_mm": {
+   "foot edge": 0.1,
+   "shoulder": 7.6
+  },
+  "finite": true
+ },
+ "held, 20 kN, turned 10 deg, shoulder alone": {
+  "order": [
+   "shoulder"
+  ],
+  "speed_m_s": {
+   "shoulder": 4.86
+  },
+  "energy_J": {
+   "shoulder": 106
+  },
+  "energy_after_J": -180.0,
+  "energy_before_J": 608,
+  "crushed_mm": {
+   "shoulder": 8.0
+  },
+  "finite": true
+ },
+ "held, 20 kN, turned 20 deg, shoulder alone": {
+  "order": [
+   "shoulder"
+  ],
+  "speed_m_s": {
+   "shoulder": 4.85
+  },
+  "energy_J": {
+   "shoulder": 91
+  },
+  "energy_after_J": -190.0,
+  "energy_before_J": 609,
+  "crushed_mm": {
+   "shoulder": 7.3
+  },
+  "finite": true
+ }
+}
