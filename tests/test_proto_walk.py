@@ -27,7 +27,7 @@ SHIPPED = proto.load_scenario("walk-0p5")
 # and holds this list to the scenario file; the short walk at the end of this file runs the parameters as they are shipped
 M4_CHANGED = {"walk_pushoff_from": 3, "walk_swing_knee_release_from": 0.35, "walk_swing_knee_release_share": 0.45, "walk_unload_s": 0.03,
               "walk_shift_min_s": 0.05, "walk_swing_fold_s": 0.4}
-M4_ADDED = ("walk_command_lag_s", "walk_slow_lag_s", "walk_reach_m", "walk_width_min_m", "walk_touchdown_from_swing", "walk_force_lean_w",
+M4_ADDED = ("param_file", "arm_limits", "walk_learned", "walk_miss_gain_fast", "walk_command_lag_s", "walk_slow_lag_s", "walk_reach_m", "walk_width_min_m", "walk_touchdown_from_swing", "walk_force_lean_w",
             "walk_miss_gain", "walk_miss_max_m", "walk_miss_start_m", "walk_side_gain", "walk_side_max_m", "walk_line_gain", "walk_late_gain",
             "walk_boost_gain", "walk_boost_aim", "walk_boost_aim_fast", "walk_boost_max", "walk_boost_max_fast", "walk_carry_gain_per_s",
             "walk_roll_from", "walk_roll_to", "walk_roll_min_mps", "walk_roll_full_mps", "walk_roll_ramp_s", "walk_tip_share_fast",
@@ -119,6 +119,7 @@ class _FakeStepper:
 
     def __init__(self, swing, rem):
         self.state, self.swing, self.rem, self.t_phase, self.t_lift = "swing", swing, rem, 0.0, 0.0
+        self.change = np.zeros(3)                   # the learned changes (tests/test_proto_learn.py)
 
     def stance(self):
         return "left" if self.swing == "right" else "right"

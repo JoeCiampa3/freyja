@@ -24,6 +24,7 @@ The trace (the harness fills it, one row per simulation step, n rows; SI units, 
     joints           list    hinge names, in column order
     q, qd, tau       (n, nj) joint angle, speed and the torque the controller applied
     joint_range      dict    name -> (lower, upper), limited joints only
+    hand_kg          dict    "right" and "left" -> the weight added at that hand, kg; absent when none is
     feet             dict    "right" and "left", each:
         fz           (n,)    normal force of the floor on the foot and toe boxes together
         cop_sole     (n, 2)  centre of pressure in the sole frame (x forward, y to the robot's left); nan when fz is 0
@@ -186,6 +187,61 @@ def torque_sanity(trace, limits_nm) -> dict:
     name, i = where
     return finding("torque_sanity", worst <= 1.0, worst, 1.0, "of limit", None if i is None else trace["t"][i],
                    "" if name is None else f"{name} {abs(float(trace['tau'][i, trace['joints'].index(name)])):.1f} N m of {limits_nm[base_name(name)]}")
+
+
+def _about(axis, angle) -> np.ndarray:
+    """(n, 3, 3): rotations by angle (n,) about a unit axis."""
+    x, y, z = axis
+    K = np.array([[0.0, -z, y], [z, 0.0, -x], [-y, x, 0.0]])
+    return np.eye(3) + np.sin(angle)[:, None, None] * K + (1.0 - np.cos(angle))[:, None, None] * (K @ K)
+
+
+# the model's shoulder hinges, each about its axis in the frame the ones before it left (sim/models/freyja.xml); left: the mirror image
+SHOULDER_HINGES = {"shoulder_fe": (0.0, -1.0, 0.0), "shoulder_aa": (1.0, 0.0, 0.0), "shoulder_ier": (0.0, 0.0, 1.0)}
+MOTOR_AXES = ("pitch", "roll", "yaw")
+
+
+def arm_limits(trace, spec) -> list:
+    """What the arm is designed for, at every step (gates.yaml common.arm_limits), each value the largest share of its limit either arm
+    used. arm_speed: the upper arm's angular speed in the thorax, and the elbow's. arm_axis_speed and arm_axis_torque: the shoulder's
+    three motor axes, record 0025's gimbal: axis 1 fixed in the thorax, axis 2 square to it and the humerus, axis 3 along the humerus.
+    With H the hinges' axes and A the motors' (columns) the humerus turns at H qd = A v, and tau = H^T m gives A^T m. The speed limit
+    goes from the empty hand's to the loaded one's with trace["hand_kg"] (0 to 1 kg; absent: empty)."""
+    t, joints = trace["t"], list(trace["joints"])
+    u1 = np.asarray(spec["axis_1_right"], dtype=float)
+    v = spec["speed_deg_per_s"]
+    torque = np.array([float(spec["axis_torque_nm"][a]) for a in MOTOR_AXES])
+    worst = {m: (0.0, None, "") for m in ("arm_speed", "arm_axis_speed", "arm_axis_torque")}
+
+    def note(metric, values, limit, name, unit):
+        i = int(np.argmax(values))
+        if values[i] / limit > worst[metric][0]:
+            worst[metric] = (float(values[i] / limit), t[i], f"{name} {values[i]:.1f} {unit} of {limit:.1f}")
+    for side, sign in (("right", 1.0), ("left", -1.0)):
+        cols = [joints.index(f"{n}_{side}") for n in SHOULDER_HINGES]
+        kg = min(1.0, max(0.0, float((trace.get("hand_kg") or {}).get(side, 0.0))))
+        top = float(v["empty"]) + (float(v["loaded"]) - float(v["empty"])) * kg
+        # a turn's axis mirrors as -M_y does: x and z change sign
+        e = [np.array(a) * (1.0, 1.0, 1.0) if side == "right" else np.array(a) * (-1.0, 1.0, -1.0) for a in SHOULDER_HINGES.values()]
+        q, qd, tau = (np.asarray(trace[k], dtype=float)[:, cols] for k in ("q", "qd", "tau"))
+        R1 = _about(e[0], q[:, 0])
+        R2 = R1 @ _about(e[1], q[:, 1])
+        H = np.stack([np.tile(e[0], (len(t), 1)), R1 @ e[1], R2 @ e[2]], axis=2)
+        long = (R2 @ _about(e[2], q[:, 2]))[:, :, 2]
+        a1 = np.tile(u1 * (sign, 1.0, sign), (len(t), 1))
+        a2 = np.cross(a1, long)
+        a2 /= np.maximum(np.linalg.norm(a2, axis=1), 1e-9)[:, None]
+        A = np.stack([a1, a2, long], axis=2)
+        w = np.einsum("nij,nj->ni", H, qd)
+        speed = np.degrees(np.abs(np.einsum("nij,nj->ni", np.linalg.pinv(A), w)))
+        m = np.einsum("nij,nj->ni", np.linalg.pinv(np.swapaxes(H, 1, 2)), tau)
+        given = np.abs(np.einsum("nji,nj->ni", A, m))
+        note("arm_speed", np.degrees(np.linalg.norm(w, axis=1)), top, f"upper_arm_{side}", "deg/s")
+        note("arm_speed", np.degrees(np.abs(trace["qd"][:, joints.index(f"elbow_{side}")])), top, f"elbow_{side}", "deg/s")
+        for j, axis in enumerate(MOTOR_AXES):
+            note("arm_axis_speed", speed[:, j], float(spec["axis_speed_ratio"]) * top, f"{axis}_{side}", "deg/s")
+            note("arm_axis_torque", given[:, j], torque[j], f"{axis}_{side}", "N m")
+    return [finding(m, x <= 1.0, x, 1.0, "of limit", at, detail) for m, (x, at, detail) in worst.items()]
 
 
 def passive_untouched(trace, passive) -> dict:
@@ -611,6 +667,8 @@ def apply_rules(trace, gates: dict, rules: list) -> list:
                     joint_range(trace, j["range_overshoot_deg"])]
         elif rule == "torque_sanity":
             out.append(torque_sanity(trace, c["torque_sanity_nm"]))
+        elif rule == "arm_limits":
+            out += arm_limits(trace, c["arm_limits"])
         elif rule == "leg_self_contact":
             out += [leg_self_contact(trace), arm_body_contact(trace)]
         elif rule == "standing_rules":

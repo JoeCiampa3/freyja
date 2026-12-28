@@ -14,14 +14,14 @@ source:
   - {record: adr-0053, clause: D2, note: "peak, not RMS; the drive map's ports, read by address"}
   - {record: adr-0053, clause: D5, note: "over the ceiling: redesign flag; no software cap credited"}
   - {record: adr-0019, clause: D1, note: "D1(a): the actuator-peak case this stands in for"}
-  - {address: "data/drives/jnt.shoulder.json#/ports", note: "pitch 15.99, roll 18.30, yaw 6.02 N m peak demand"}
-  - {address: "data/characterization/upper_arm.json#/load_cases/inertial", note: "elbow: S3 6.34 N m about the flexion axis, interim"}
+  - {address: "data/drives/jnt.shoulder.json#/ports", note: "pitch 13.09, roll 16.66, yaw 7.86 N m peak demand (memo 161)"}
+  - {record: adr-0008, clause: D7, note: "elbow: 8.5 N m, its Amendments 2026-12-26 (Joe); S3's 6.34 before, interim"}
 rationale: >-
   Lets the structure be sized, and the actuators chosen against a known structural budget, before selection. 4 covers the median catalog
-  actuator that just passes adr-0009 (peak/rated median 3.0 times its 1.25 factor, adr-0053 D3). Ceilings today: pitch 64.0, roll 73.2,
-  yaw 24.1 and elbow 25.4 N m.
+  actuator that just passes adr-0009 (peak/rated median 3.0 times its 1.25 factor, adr-0053 D3). Ceilings today: pitch 52.4, roll 66.6,
+  yaw 31.4 and elbow 34.0 N m.
 verified_by: []
 open:
-  - {quantity: "the elbow's peak demand from its own drive map (the characterization's S3 row stands in)", waits_on: "rm.v1-elbow-actuator-map"}
+  - {quantity: "the elbow's peak demand from its own drive map (adr-0008's design torque of 8.5 N m stands in)", waits_on: "rm.v1-elbow-actuator-map"}
   - {quantity: "each actuator's T_pk, checked against its ceiling (adr-0053 D5)", waits_on: "rm.v1-elbow-actuator-selected and rm.v1-shoulder-actuators-selected"}
 status: active

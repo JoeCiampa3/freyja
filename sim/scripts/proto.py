@@ -110,7 +110,20 @@ def load_scenario(name: str, proto_dir=None) -> dict:
         raise ProtoError(f"{path.name}: names no controller")
     if not s.get("pose"):
         raise ProtoError(f"{path.name}: needs a pose block")
-    return s
+    return take_over(s, path.name)
+
+
+def take_over(scenario: dict, name: str, root=None) -> dict:
+    """The scenario with the `params` of the files it names in params.param_file (repo-relative; protoresult.param_files hashes them)
+    added to its own. A parameter that both set is an error: neither may win unseen."""
+    named = (scenario.get("params") or {}).get("param_file") or []
+    for f in [named] if isinstance(named, str) else named:
+        more = _yaml(Path(root or REPO) / f).get("params") or {}
+        twice = sorted(set(more) & set(scenario["params"]))
+        if twice:
+            raise ProtoError(f"{name}: {', '.join(twice)} set here and in {f}")
+        scenario = {**scenario, "params": {**scenario["params"], **more}}
+    return scenario
 
 
 def check_model(model_path, gates) -> str:
@@ -1080,6 +1093,8 @@ def run_case(case: dict, seed: int, scenario: dict, *, gates=None, options=None,
         arms = ArmCommand(case["arms"], dict(zip(su.derived.names, su.derived.full_qpos)))
     sim = simulate(su, driver, duration_s=float(case.get("duration_s") or 0.0), shove=shove, command=command, arms=arms, fall=gates["common"]["fall"],
                    on_row=on_row, keep_qpos_every=keep_qpos_every)
+    if case.get("arms"):
+        sim.trace["hand_kg"] = {side: float(case["arms"]["kg"]) for side in case["arms"]["loaded_hands"]}
     findings, report = case_findings(sim.trace, case, gates, sim.outcome, sim.section_from_m)
     ver = str(getattr(module, "VERSION", ""))
     return {"trace": sim.trace, "findings": findings, "report": report, "passed": all(f["ok"] for f in findings), "outcome": sim.outcome,

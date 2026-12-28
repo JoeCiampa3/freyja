@@ -1,0 +1,14 @@
+# What the arms may do: Joe's design limits (records 0025 Amendments 2026-12-26 (1) and (5), 0008, 0053), read by the controller
+# (sim/controllers/wbc_arms.py) through params.param_file. tests/test_proto_arm_limits.py holds the values to the records and to
+# gates.yaml common.arm_limits, which judges them. Without this file in param_file she moves her arms as she did up to memo 129q.
+# The elbow's torque ceiling, 8.5 N m, stands with the other joints' in each scenario's torque_limit_nm.
+params:
+  arm_limits:
+    speed_empty_deg_per_s: 221.8     # the arm in the thorax, and the elbow, with an empty hand
+    speed_loaded_deg_per_s: 180.0    # ... with 1 kg in the hand; in between by the weight she feels
+    axis_speed_ratio: 1.75           # no shoulder motor axis faster than this many times the arm's limit
+    axis_torque_nm: {pitch: 13.09, roll: 16.66, yaw: 7.86}      # data/drives/jnt.shoulder.json, the largest over its cases
+    axis_1_right: [-0.43808826883, -0.57087652628, 0.694390855683]    # record 0025 D2: data/shoulder/axis_search.json, basin 1
+    use: 0.98                        # she aims at this share of each limit, as torque_limit_use does for the torques
+    horizon_s: 0.02                  # she may close in on a speed limit this fast. BY TRIAL, one value tried
+    acc_max: 200.0                   # rad/s2, the hardest she brakes an arm that is already too fast. BY TRIAL, one value tried

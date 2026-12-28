@@ -35,36 +35,40 @@
  "generated_by": "fy proto shovemap",
  "inputs": {
   "controllers": {
-   "sim/controllers/wbc.py": "d5df807d9b4466b7",
+   "sim/controllers/wbc.py": "75597b1ad128fe92",
+   "sim/controllers/wbc_arms.py": "eb0d64fd6c142a43",
    "sim/controllers/wbc_balance.py": "02a7a481abc82b95",
+   "sim/controllers/wbc_learn.py": "00e34a38eb7b1f01",
    "sim/controllers/wbc_model.py": "5e53520e4e024cc8",
-   "sim/controllers/wbc_qp.py": "9ea40a72022e2cde",
-   "sim/controllers/wbc_step.py": "7916965855afa2b7",
-   "sim/controllers/wbc_walk.py": "ccfa766986a38803"
+   "sim/controllers/wbc_qp.py": "5ab7c70ab338db51",
+   "sim/controllers/wbc_step.py": "58ce6faee99a953a",
+   "sim/controllers/wbc_walk.py": "fbf1e748db483351"
   },
   "gates": {
-   "sim/scenarios/proto/gates.yaml": "ae0687efb0722c94"
+   "sim/scenarios/proto/gates.yaml": "8e5defeeba00460d"
   },
   "harness": {
    "sim/scripts/leanpose.py": "e7c02ba733449509",
-   "sim/scripts/proto.py": "78be23528a2407fb",
+   "sim/scripts/proto.py": "ed5f3e5c1645e666",
    "sim/scripts/protogate.py": "655309d341723ce8",
    "sim/scripts/protoresult.py": "a43fe4157520b910",
    "sim/scripts/protoshovemap.py": "72f09e3c2443dc90",
    "sim/scripts/simrun.py": "c0e4129d8d379c06"
   },
   "metrics": {
-   "sim/scripts/protometrics.py": "2564e02118afe2a6",
-   "sim/scripts/protoplants.py": "d4e8b67bf0782800"
+   "sim/scripts/protometrics.py": "949ad31b9ea90839",
+   "sim/scripts/protoplants.py": "99a0506474c06b83"
   },
   "model": {
    "params/snapshot.csv": "08f442c49af1f9c0",
    "sim/models/freyja.xml": "a13a1de34867fef2"
   },
   "scenarios": {
+   "sim/scenarios/proto/arm_limits.yaml": "959e2a55fb0557a7",
+   "sim/scenarios/proto/learned.yaml": "c608edd6dac947ed",
    "sim/scenarios/proto/options.yaml": "802c94615273931f",
-   "sim/scenarios/proto/stand.yaml": "8d9c428e99119499",
-   "sim/scenarios/proto/step.yaml": "97ce17b125b79418"
+   "sim/scenarios/proto/stand.yaml": "2638bc370a3f87d0",
+   "sim/scenarios/proto/step.yaml": "0acfc29762a6db8d"
   }
  },
  "on_the_spot": {
@@ -817,11 +821,11 @@
     ],
     [
      0.546875,
-     0
+     1
     ]
    ],
-   "failed_mps": 0.546875,
-   "survived_mps": 0.53125
+   "failed_mps": 0.5625,
+   "survived_mps": 0.546875
   },
   "202.5": {
    "capped": 0,
@@ -848,15 +852,15 @@
     ],
     [
      0.53125,
-     1
+     0
     ],
     [
-     0.546875,
-     0
+     0.515625,
+     1
     ]
    ],
-   "failed_mps": 0.546875,
-   "survived_mps": 0.53125
+   "failed_mps": 0.53125,
+   "survived_mps": 0.515625
   },
   "22.5": {
    "capped": 0,
@@ -887,11 +891,11 @@
     ],
     [
      0.703125,
-     1
+     0
     ]
    ],
-   "failed_mps": 0.71875,
-   "survived_mps": 0.703125
+   "failed_mps": 0.703125,
+   "survived_mps": 0.6875
   },
   "225": {
    "capped": 0,
@@ -922,11 +926,11 @@
     ],
     [
      0.390625,
-     1
+     0
     ]
    ],
-   "failed_mps": 0.40625,
-   "survived_mps": 0.390625
+   "failed_mps": 0.390625,
+   "survived_mps": 0.375
   },
   "247.5": {
    "capped": 0,

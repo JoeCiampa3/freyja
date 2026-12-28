@@ -65,8 +65,8 @@ def test_gb1_the_committed_rows_follow_the_closed_form():
 
 # ---- demand ------------------------------------------------------------------------------------------------------------------------------------
 
-ROWS = {"basis_loaded": (180, "design"), "basis_unloaded": (331.8, "none"), "info_unloaded_540": (540, "none"), "info_loaded_360": (360, "design"),
-        "info_unloaded_221p8": (221.8, "none")}
+ROWS = {"basis_loaded": (180, "design"), "basis_unloaded": (221.8, "none"), "info_unloaded_540": (540, "none"), "info_loaded_360": (360, "design"),
+        "info_unloaded_331p8": (331.8, "none")}
 
 
 def test_the_demand_rows_equal_their_addresses_and_each_row_is_a_maximum_over_its_own_trials():

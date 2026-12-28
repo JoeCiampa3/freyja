@@ -11,7 +11,7 @@ The screen (adr-0009 D4, task class, used as a screen). Per candidate, per rated
   life            unrated: no entry gives a life rating, so the row does not close (adr-0009 D6).
 The boundary is the line through (0, no_load_speed) and (rated_torque, rated_speed), clipped at the row's torque limit [design, the brief: built from
 cited points]; in the braking quadrants (tau omega < 0) it is the limit up to no_load_speed (adr-0009 D4). A row passes at u <= 1.
-Cases: the inputs file's loaded row (180 deg/s, 1 kg) and unloaded row (331.8 deg/s, no payload) since the shoulder rerun brief's T4 (360 / 720 before),
+Cases: the inputs file's loaded row (180 deg/s, 1 kg) and unloaded row (221.8 deg/s, no payload, since adr-0025 Amendments 2026-12-26; 331.8 before),
 every trial of each, from data/shoulder/demand.json's samples; its information pairs (360 / 540, 360 / 720) are screened the same way and decide nothing.
 
 Transmissions. Power flows from the actuator in a motoring sample and from the joint in a braking one (adr-0009 D2(c)); the static hold is taken as
