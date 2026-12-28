@@ -1,0 +1,366 @@
+{
+ "today": {
+  "pitch_axis": [
+   -0.438,
+   -0.571,
+   0.694
+  ],
+  "least_angle_to_any_direction_deg": 26.0,
+  "design": {
+   "hinge": 0.0,
+   "pitch": 2.266,
+   "roll": 0.899,
+   "twist": 2.037
+  },
+  "any_worst": {
+   "hinge": 0.0,
+   "pitch": 3.335,
+   "roll": 1.0,
+   "twist": 3.208
+  },
+  "any_95th": {
+   "hinge": 0.0,
+   "pitch": 1.613,
+   "roll": 0.984,
+   "twist": 1.292
+  }
+ },
+ "memo 167c's axes, hinge by rule": {
+  "pitch_axis": [
+   0.138,
+   -0.759,
+   0.636
+  ],
+  "least_angle_to_any_direction_deg": 26.0,
+  "design": {
+   "hinge": 0.798,
+   "pitch": 1.62,
+   "roll": 0.847,
+   "twist": 1.394
+  },
+  "any_worst": {
+   "hinge": 1.073,
+   "pitch": 1.789,
+   "roll": 0.963,
+   "twist": 2.25
+  },
+  "any_95th": {
+   "hinge": 0.762,
+   "pitch": 1.149,
+   "roll": 0.765,
+   "twist": 0.789
+  }
+ },
+ "memo 167c's axes, hinge geared to roll": {
+  "pitch_axis": [
+   0.138,
+   -0.759,
+   0.636
+  ],
+  "least_angle_to_any_direction_deg": 22.4,
+  "design": {
+   "hinge": 0.392,
+   "pitch": 1.768,
+   "roll": 0.743,
+   "twist": 1.651
+  },
+  "any_worst": {
+   "hinge": 0.512,
+   "pitch": 1.395,
+   "roll": 0.972,
+   "twist": 1.312
+  },
+  "any_95th": {
+   "hinge": 0.387,
+   "pitch": 1.139,
+   "roll": 0.734,
+   "twist": 0.688
+  }
+ },
+ "today's axes, hinge by rule": {
+  "pitch_axis": [
+   -0.438,
+   -0.571,
+   0.694
+  ],
+  "least_angle_to_any_direction_deg": 22.9,
+  "design": {
+   "hinge": 0.798,
+   "pitch": 1.527,
+   "roll": 0.729,
+   "twist": 1.416
+  },
+  "any_worst": {
+   "hinge": 1.073,
+   "pitch": 2.02,
+   "roll": 1.221,
+   "twist": 2.73
+  },
+  "any_95th": {
+   "hinge": 0.762,
+   "pitch": 1.337,
+   "roll": 0.966,
+   "twist": 1.314
+  }
+ },
+ "none, least twist, chosen on design": {
+  "pitch_axis": [
+   0.52,
+   -0.498,
+   0.694
+  ],
+  "least_angle_to_any_direction_deg": 26.0,
+  "design": {
+   "hinge": 0.0,
+   "pitch": 1.888,
+   "roll": 0.867,
+   "twist": 1.613
+  },
+  "any_worst": {
+   "hinge": 0.0,
+   "pitch": 21.535,
+   "roll": 1.0,
+   "twist": 21.512
+  },
+  "any_95th": {
+   "hinge": 0.0,
+   "pitch": 2.077,
+   "roll": 0.969,
+   "twist": 1.855
+  }
+ },
+ "none, least twist, chosen on both": {
+  "pitch_axis": [
+   0.328,
+   -0.33,
+   0.885
+  ],
+  "least_angle_to_any_direction_deg": 19.3,
+  "design": {
+   "hinge": 0.0,
+   "pitch": 2.947,
+   "roll": 0.945,
+   "twist": 2.781
+  },
+  "any_worst": {
+   "hinge": 0.0,
+   "pitch": 2.924,
+   "roll": 1.0,
+   "twist": 2.769
+  },
+  "any_95th": {
+   "hinge": 0.0,
+   "pitch": 1.58,
+   "roll": 0.951,
+   "twist": 1.414
+  }
+ },
+ "none, least worst of pitch and twist, chosen on design": {
+  "pitch_axis": [
+   0.523,
+   -0.496,
+   0.694
+  ],
+  "least_angle_to_any_direction_deg": 26.0,
+  "design": {
+   "hinge": 0.0,
+   "pitch": 1.877,
+   "roll": 0.868,
+   "twist": 1.625
+  },
+  "any_worst": {
+   "hinge": 0.0,
+   "pitch": 21.056,
+   "roll": 1.0,
+   "twist": 21.033
+  },
+  "any_95th": {
+   "hinge": 0.0,
+   "pitch": 2.074,
+   "roll": 0.97,
+   "twist": 1.852
+  }
+ },
+ "none, least worst of pitch and twist, chosen on both": {
+  "pitch_axis": [
+   -0.387,
+   -0.504,
+   0.772
+  ],
+  "least_angle_to_any_direction_deg": 22.8,
+  "design": {
+   "hinge": 0.0,
+   "pitch": 2.495,
+   "roll": 0.922,
+   "twist": 2.299
+  },
+  "any_worst": {
+   "hinge": 0.0,
+   "pitch": 2.5,
+   "roll": 1.0,
+   "twist": 2.352
+  },
+  "any_95th": {
+   "hinge": 0.0,
+   "pitch": 1.682,
+   "roll": 0.986,
+   "twist": 1.389
+  }
+ },
+ "rule, least twist, chosen on design": {
+  "pitch_axis": [
+   -0.251,
+   -0.75,
+   0.612
+  ],
+  "least_angle_to_any_direction_deg": 27.9,
+  "design": {
+   "hinge": 0.798,
+   "pitch": 1.497,
+   "roll": 0.716,
+   "twist": 0.885
+  },
+  "any_worst": {
+   "hinge": 1.073,
+   "pitch": 2.574,
+   "roll": 1.157,
+   "twist": 3.3
+  },
+  "any_95th": {
+   "hinge": 0.762,
+   "pitch": 1.15,
+   "roll": 0.883,
+   "twist": 1.005
+  }
+ },
+ "rule, least twist, chosen on both": {
+  "pitch_axis": [
+   0.306,
+   -0.52,
+   0.797
+  ],
+  "least_angle_to_any_direction_deg": 26.0,
+  "design": {
+   "hinge": 0.798,
+   "pitch": 1.873,
+   "roll": 1.073,
+   "twist": 1.597
+  },
+  "any_worst": {
+   "hinge": 1.073,
+   "pitch": 1.661,
+   "roll": 0.986,
+   "twist": 1.595
+  },
+  "any_95th": {
+   "hinge": 0.762,
+   "pitch": 1.186,
+   "roll": 0.761,
+   "twist": 0.767
+  }
+ },
+ "rule, least worst of pitch and twist, chosen on design": {
+  "pitch_axis": [
+   -0.035,
+   -0.718,
+   0.695
+  ],
+  "least_angle_to_any_direction_deg": 36.7,
+  "design": {
+   "hinge": 0.798,
+   "pitch": 1.401,
+   "roll": 0.719,
+   "twist": 0.999
+  },
+  "any_worst": {
+   "hinge": 1.073,
+   "pitch": 1.913,
+   "roll": 1.039,
+   "twist": 2.475
+  },
+  "any_95th": {
+   "hinge": 0.762,
+   "pitch": 1.2,
+   "roll": 0.837,
+   "twist": 0.89
+  }
+ },
+ "rule, least worst of pitch and twist, chosen on both": {
+  "pitch_axis": [
+   0.255,
+   -0.575,
+   0.777
+  ],
+  "least_angle_to_any_direction_deg": 26.0,
+  "design": {
+   "hinge": 0.798,
+   "pitch": 1.715,
+   "roll": 1.03,
+   "twist": 1.402
+  },
+  "any_worst": {
+   "hinge": 1.073,
+   "pitch": 1.533,
+   "roll": 0.985,
+   "twist": 1.718
+  },
+  "any_95th": {
+   "hinge": 0.762,
+   "pitch": 1.172,
+   "roll": 0.776,
+   "twist": 0.751
+  }
+ },
+ "geared, least twist, chosen on design": {
+  "pitch_axis": [
+   -0.252,
+   -0.686,
+   0.683
+  ],
+  "least_angle_to_any_direction_deg": 26.0,
+  "design": {
+   "hinge": 0.392,
+   "pitch": 1.476,
+   "roll": 0.744,
+   "twist": 1.036
+  },
+  "any_worst": {
+   "hinge": 0.528,
+   "pitch": 1.662,
+   "roll": 1.002,
+   "twist": 1.377
+  },
+  "any_95th": {
+   "hinge": 0.42,
+   "pitch": 1.285,
+   "roll": 0.798,
+   "twist": 0.817
+  }
+ },
+ "geared, least worst of pitch and twist, chosen on design": {
+  "pitch_axis": [
+   -0.247,
+   -0.718,
+   0.651
+  ],
+  "least_angle_to_any_direction_deg": 26.0,
+  "design": {
+   "hinge": 0.392,
+   "pitch": 1.415,
+   "roll": 0.744,
+   "twist": 1.123
+  },
+  "any_worst": {
+   "hinge": 0.53,
+   "pitch": 1.758,
+   "roll": 1.005,
+   "twist": 1.502
+  },
+  "any_95th": {
+   "hinge": 0.419,
+   "pitch": 1.267,
+   "roll": 0.794,
+   "twist": 0.784
+  }
+ }
+}

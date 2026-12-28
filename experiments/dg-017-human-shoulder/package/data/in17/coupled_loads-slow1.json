@@ -1,0 +1,43 @@
+{
+ "spring_relief_at_hinge_Nm": 7.0,
+ "empty, 222 deg/s": {
+  "pitch_Nm": 7.1,
+  "roll_Nm": 8.5,
+  "hinge_Nm": 15.6,
+  "roll+hinge_Nm": 16.3,
+  "roll+hinge_rms_Nm": 10.4,
+  "with spring_Nm": 12.7,
+  "with spring_rms_Nm": 7.9,
+  "roll_deg_s": 212.5,
+  "pitch_deg_s": 388.5
+ },
+ "1 kg, 180 deg/s": {
+  "pitch_Nm": 11.9,
+  "roll_Nm": 14.9,
+  "hinge_Nm": 24.0,
+  "roll+hinge_Nm": 26.5,
+  "roll+hinge_rms_Nm": 17.3,
+  "with spring_Nm": 22.9,
+  "with spring_rms_Nm": 14.4,
+  "roll_deg_s": 172.3,
+  "pitch_deg_s": 315.0
+ },
+ "short strokes, 1 kg": {
+  "pitch_Nm": 19.0,
+  "roll_Nm": 24.3,
+  "hinge_Nm": 28.6,
+  "roll+hinge_Nm": 33.5,
+  "roll+hinge_rms_Nm": 20.8,
+  "with spring_Nm": 29.8,
+  "with spring_rms_Nm": 17.9,
+  "roll_deg_s": 194.8,
+  "pitch_deg_s": 315.0
+ },
+ "hold 1 kg": {
+  "pitch": 7.8,
+  "roll": 12.1,
+  "hinge": 16.9,
+  "roll+hinge": 18.1,
+  "with spring": 15.7
+ }
+}

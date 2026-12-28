@@ -1,0 +1,173 @@
+{
+ "case": [
+  "hinge",
+  "geared",
+  0.527
+ ],
+ "hinge_line_meets_pitch_wheel_plane_at_mm": 45.7,
+ "skin_out_worst_mm": 2.6,
+ "skin_out_hanging_mm": 0.0,
+ "skin_out_median_mm": 0.0,
+ "skin_static_worst_mm": 14.3,
+ "worst_direction": [
+  0.0,
+  -0.38,
+  0.92
+ ],
+ "worst_point_from_centre_mm": [
+  9.0,
+  54.0,
+  94.0
+ ],
+ "directions": 72,
+ "directions_lost_pct": 0.0,
+ "lost": [],
+ "rib_dent_worst_mm": 38.5,
+ "rib_dent_hanging_mm": 35.5,
+ "into_no_hardware_zone_mm": 2.1,
+ "parts_overlap_mm": 0.0,
+ "pitch_axis": [
+  -0.252,
+  -0.686,
+  0.683
+ ],
+ "roll_axis": [
+  0.939,
+  -0.345,
+  0.0
+ ],
+ "pitch_point_mm": [
+  6.4,
+  17.4,
+  10.7
+ ],
+ "roll_point_mm": [
+  4.3,
+  11.6,
+  4.1
+ ],
+ "pitch_wheel_slide_mm": -55.0,
+ "roll_wheel_slide_mm": 3.3,
+ "least_angle_arm_to_pitch_axis_deg": 26.0,
+ "mean_miss_mm": {
+  "group": 17.6,
+  "subject": 20.1
+ },
+ "poses_mm": {
+  "group": {
+   "arm hanging": 0.0,
+   "walking, arm back": 13.4,
+   "walking, arm forward": 10.3,
+   "reaching forward": 20.1,
+   "hand to face": 18.6,
+   "out to the side": 28.9,
+   "overhead": 28.8
+  },
+  "subject": {
+   "arm hanging": 0.0,
+   "walking, arm back": 13.4,
+   "walking, arm forward": 6.3,
+   "reaching forward": 26.9,
+   "hand to face": 23.5,
+   "out to the side": 25.7,
+   "overhead": 31.3
+  }
+ },
+ "v": [
+  -11.413413165779183,
+  -6.274023306390681,
+  9.030472592650497,
+  -55.00114123074769,
+  3.293831008196123,
+  0.8192095267416086,
+  -1.9228406411103138
+ ],
+ "bulge_each": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  2.2,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  1.6,
+  0.1,
+  2.5,
+  0.0,
+  0.3,
+  0.0,
+  0.0,
+  0.0,
+  2.1,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  2.6,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  2.3,
+  0.0,
+  0.0,
+  0.0,
+  0.3,
+  0.0,
+  0.0,
+  2.4,
+  0.0,
+  0.0,
+  0.0,
+  0.7,
+  0.0,
+  1.7,
+  0.0,
+  0.0
+ ],
+ "hinge_deg": {
+  "arm hanging": 0.0,
+  "walking, arm back": -4.0,
+  "walking, arm forward": 1.0,
+  "reaching forward": -15.0,
+  "hand to face": -9.0,
+  "out to the side": -32.0,
+  "overhead": -41.0
+ },
+ "hinge_range_deg": [
+  -56,
+  4
+ ],
+ "not_solved_deg": 0.0
+}
