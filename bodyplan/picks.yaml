@@ -48,6 +48,18 @@ picks:
       - "The small resistors are wanted to fill gaps round the spine motors."
       - "The plate maker's burst chart, still unread, does not cover a fall's 540 J."
       - "A motor drive that brakes into its own motor is chosen. Then no resistor is needed."
+  - id: pick.small-converter-board
+    status: picked
+    title: The computer's 24 V comes from a small bare converter board
+    rule: {segment: seg.abdomen, tenants: ["dcdc-board"], present: true}
+    why: "The enclosed converter is the whole reason the belly's electronics do not fit: it is 10.8 mm short by itself. The board takes 0.09 l where the box takes 0.66 l, and leaves 18.3 mm to spare (memo 171). A smaller board would still be welcome, since it could go in the chest or pelvis, but the computer can pull about 330 W for an instant (memo 169), which the smaller 190 W part cannot give (Joe, 2026-12-28). The fallback is a separate battery pack for the computer alone, about 8 cells, 0.38 l and 0.7 kg (memo 169); it is not in Harmonia yet, so it has not been placed."
+    agreed: "Joe, 2026-12-28, on memo 169: \"go ahead with the smaller converter and keep the cells as a backup\""
+    source: "memo 169 (light study, not refereed); memo 171 put it here"
+    reopen:
+      - "The real board, with its capacitors, over-voltage cut-off and heat plate, comes out larger than the 70 x 50 x 25 mm estimated."
+      - "Her frame has no metal near it to take the 4 to 13 W it sheds."
+      - "The over-voltage cut-off that protects the computer cannot be made to work reliably. Then the separate pack is the safer choice."
+      - "The computer moves out of her body, or turns out to run from the 48 V battery directly."
 assumptions:
   - id: assume.bow-1p5-s
     status: picked
@@ -64,8 +76,6 @@ assumptions:
       - "The pivot test measures less friction than we assume, so one small motor would do the bow in 1 s."
       - "The next pelvis study drops the screw drive, or finds room for two motors. Then the slower bow buys nothing."
 studying:
-  - title: The computer's 24 V supply
-    standing: "Not decided. Joe is torn between a small bare converter board and a separate battery pack for the computer (2026-12-28, on memo 169). Until then today's enclosed converter stays, with the bare board beside it as an option. The separate pack is not in Harmonia yet."
   - title: Shoulder pitch motor at the shoulder
     standing: "A direction, not a pick. Joe wants it kept alive, and ideally the roll motor out of the ribs as well; it is about 2 mm short and leaves little of the fall travel (memo 152). With the ribs allowed to move in, memo 156 has two small motors behind the shoulder that keep the 60 mm fall travel but need a 35 mm dent in the ribs, or one with a 6 mm dent and a slower arm. Joe has not decided."
   - title: Hip forward-back motor in the thigh

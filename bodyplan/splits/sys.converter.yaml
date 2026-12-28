@@ -1,5 +1,5 @@
-# The 48 V to 24 V converter (memo 169). Not decided: Joe is weighing the bare board against a separate pack for the computer (2026-12-28), so
-# both stand and neither is a working pick.
+# The 48 V to 24 V converter (memo 169). The bare board is a working pick (Joe, 2026-12-28; bodyplan/picks.yaml). The fallback he keeps, a
+# separate pack for the computer, is not written here yet.
 schema: split-set/1
 subject: sys.converter
 summary: What makes the computer's 24 V from the main battery.
@@ -13,7 +13,7 @@ splits:
         - {id: dcdc, name: "Converter 48 V to 24 V, 200 W (RSD-200C-24)", primitive: {type: box, half: [95.5, 43.05, 19.95]}, mass_kg: 0.6, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe): 191 x 86.1 x 39.9 mm"}
   - id: sp.converter.bare-board
     status: proposed
-    summary: "Option: a bare 500 W converter part on a small board of our own with a heat plate, in the belly on metal."
+    summary: "A bare 500 W converter part on a small board of our own with a heat plate, in the belly on metal."
     source: "memo 169"
     hosts:
       seg.abdomen:

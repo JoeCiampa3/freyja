@@ -157,7 +157,7 @@ def test_the_route_serves_the_picks_as_they_stand_and_the_slot_map():
     """Memo 158: the picks are read from their file, not from the build, so undoing one needs no rebuild to show."""
     d = harmoniaview.board_doc(REPO)[1]
     pk = d["picks"]
-    assert pk["on"] == 3 and pk["problems"] == [] and [p["plans"] for p in pk["picks"]] == [384, 576, 576] and len(pk["match"]) == 96 and pk["total"] == 1152
+    assert pk["on"] == 4 and pk["problems"] == [] and [p["plans"] for p in pk["picks"]] == [384, 576, 576, 576] and len(pk["match"]) == 48 and pk["total"] == 1152
     assert set(pk["match"]) == set.intersection(*(set(p["ids"]) for p in pk["picks"]))
     assert [a["id"] for a in pk["assumptions"]] == ["assume.bow-1p5-s"]
     seg = d["slots"]["segments"]["seg.pelvis"]
@@ -170,7 +170,7 @@ def test_the_board_shows_only_the_plans_with_the_picks_and_a_segments_motors(tmp
     data = {"ids": {p["id"]: p["ids"] for p in d["picks"]["picks"]}, "match": d["picks"]["match"], "rows": len(d["slots"]["segments"]["seg.pelvis"])}
     script = r"""
     await go("#/home"); """ + CLEAR_PREFS + r""" await go("#/harmonia");
-    const [A, B, C] = ["pick.side-bend-out-of-pelvis", "pick.leg-turn-in-the-thigh-bone", "pick.flat-brake-resistor"];
+    const [A, B, C, E] = ["pick.side-bend-out-of-pelvis", "pick.leg-turn-in-the-thigh-bone", "pick.flat-brake-resistor", "pick.small-converter-board"];
     const box = (id) => $(".sec-harmonia .hpickw input[data-switch='" + id + "']");
     const shown = () => $$(".sec-harmonia table.hgrid tbody tr").map((r) => r.dataset.plan);
     const says = (t) => $(".sec-harmonia .hcontrols").textContent.includes(t);
@@ -182,7 +182,9 @@ def test_the_board_shows_only_the_plans_with_the_picks_and_a_segments_motors(tmp
     click(box(A));
     check("both: only the plans that carry both", box(A).checked && box(B).checked && shown().length === 10 && shown().every((p) => D.ids[A].includes(p) && D.ids[B].includes(p)) && says("of 192 (of 1152)"), shown());
     click(box(C));
-    check("all three: only the plans that carry them all", shown().length === 10 && shown().every((p) => D.match.includes(p)) && says("of 96 (of 1152)"), shown());
+    click(box(E));
+    check("all four: only the plans that carry them all", shown().length === 10 && shown().every((p) => D.match.includes(p)) && says("of 48 (of 1152)"), shown());
+    click(box(E));
     click(box(C));
     click(box(B));
     check("the other alone", box(A).checked && !box(B).checked && shown().every((p) => D.ids[A].includes(p)) && says("of 384 (of 1152)"), shown());

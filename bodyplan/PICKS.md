@@ -3,7 +3,7 @@
 
 Choices we work with for now. They let a search look only at the body plans that carry them. **No pick is a decision, and none removes a plan.**
 
-**3 picks on. 96 of 1152 body plans carry them all.**
+**4 picks on. 48 of 1152 body plans carry them all.**
 
 The best plan with the picks is bp.39af901d5bb2, -39.7 mm at the thorax. The best of all plans is bp.79c60aa5263a, -20.0 mm at the pelvis. Below zero is how far a plan is short of fitting.
 
@@ -60,6 +60,19 @@ To undo a pick, set its `status` to `open` in `bodyplan/picks.yaml` and run `pyt
 - **Matches:** 576 of 1152 plans (at least one of `brake-plate` in the abdomen)
 - **From:** memo 168 (light study, not refereed); memo 171 put it here
 
+### The computer's 24 V comes from a small bare converter board
+
+- **Why:** The enclosed converter is the whole reason the belly's electronics do not fit: it is 10.8 mm short by itself. The board takes 0.09 l where the box takes 0.66 l, and leaves 18.3 mm to spare (memo 171). A smaller board would still be welcome, since it could go in the chest or pelvis, but the computer can pull about 330 W for an instant (memo 169), which the smaller 190 W part cannot give (Joe, 2026-12-28). The fallback is a separate battery pack for the computer alone, about 8 cells, 0.38 l and 0.7 kg (memo 169); it is not in Harmonia yet, so it has not been placed.
+- **Agreed:** Joe, 2026-12-28, on memo 169: "go ahead with the smaller converter and keep the cells as a backup"
+- **What would reopen it:**
+  - The real board, with its capacitors, over-voltage cut-off and heat plate, comes out larger than the 70 x 50 x 25 mm estimated.
+  - Her frame has no metal near it to take the 4 to 13 W it sheds.
+  - The over-voltage cut-off that protects the computer cannot be made to work reliably. Then the separate pack is the safer choice.
+  - The computer moves out of her body, or turns out to run from the 48 V battery directly.
+- **By itself:** abdomen +18.8 mm with it, -10.8 without
+- **Matches:** 576 of 1152 plans (at least one of `dcdc-board` in the abdomen)
+- **From:** memo 169 (light study, not refereed); memo 171 put it here
+
 ## Working assumptions
 
 Numbers the next study may use in place of the recorded ones. They sort no body plans, and no load, record or run has changed for them. Undo one the same way.
@@ -79,7 +92,6 @@ Numbers the next study may use in place of the recorded ones. They sort no body 
 
 ## Under study, not picks
 
-- **The computer's 24 V supply.** Not decided. Joe is torn between a small bare converter board and a separate battery pack for the computer (2026-12-28, on memo 169). Until then today's enclosed converter stays, with the bare board beside it as an option. The separate pack is not in Harmonia yet.
 - **Shoulder pitch motor at the shoulder.** A direction, not a pick. Joe wants it kept alive, and ideally the roll motor out of the ribs as well; it is about 2 mm short and leaves little of the fall travel (memo 152). With the ribs allowed to move in, memo 156 has two small motors behind the shoulder that keep the 60 mm fall travel but need a 35 mm dent in the ribs, or one with a 6 mm dent and a slower arm. Joe has not decided.
 - **Hip forward-back motor in the thigh.** Not a pick. Joe doubts it leaves room for the other hip motors and the knee. Memo 151 placed only that motor, with about 10 mm to spare; memo 148 has two hip motors and the knee in the thigh 20.5 mm short.
 
@@ -95,5 +107,5 @@ Numbers the next study may use in place of the recorded ones. They sort no body 
 | bp.52c636d25f7b | -39.7 | thorax | pelvis, shank, thigh, thorax, upper arm | 787 |
 | bp.a8aafea7a90d | -39.7 | thorax | pelvis, shank, thigh, thorax, upper arm | 789 |
 | bp.0c26fdd1305d | -39.7 | thorax | pelvis, shank, thigh, thorax, upper arm | 791 |
-| bp.e2aa7b7ce7ea | -39.7 | thorax | abdomen, pelvis, shank, thigh, thorax, upper arm | 801 |
-| bp.a9ab8b054764 | -39.7 | thorax | abdomen, pelvis, shank, thigh, thorax, upper arm | 803 |
+| bp.808e0b64ae2e | -39.8 | thorax | pelvis, shank, thigh, thorax, upper arm | 833 |
+| bp.bf7e5469592e | -39.8 | thorax | pelvis, shank, thigh, thorax, upper arm | 835 |

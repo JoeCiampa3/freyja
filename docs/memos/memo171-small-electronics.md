@@ -1,22 +1,22 @@
-# Memo 171: the flat brake resistor and the split switch box are in Harmonia
+# Memo 171: the flat brake resistor, the split switch box and the small converter board are in Harmonia
 
 STATE: base 52d2819ac507 | brief architecture sha256:1b95d98f2eda, ariadne sha256:97e5b717332b, hephaestus sha256:71878a3cc6ea | snapshot sha256:08f442c49af1 | tests 5196/5286 | dirty no
 
-**Review: light.** Reading time about four minutes. One decision is still open, and it is the one you are already weighing: the computer's 24 V supply.
+**Review: light.** Reading time about four minutes. Nothing left to decide: you chose the small converter board on 2026-12-28, after the first version of this memo.
 
 ## Decision summary
 
-- **Both changes you agreed to are in.** The flat brake resistor is a third working pick, which you can switch off like the others. The eight small resistors stay beside it as the fallback. The split switch box replaces the old box everywhere.
-- **The belly gets easier, but does not fit yet.** With only the power electronics in it, it is 10.8 mm short. It was 13.1.
-- **What is left of that is the 24 V converter alone.** The box converter misses by the same 10.8 mm in an empty belly, so nothing else we shrink can help while it is there.
-- **With the small converter board, the belly fits with 18.3 mm to spare.** With two battery packs beside it, it is 2.9 mm short. The board is in Harmonia as an option, not as a choice.
+- **All three changes you agreed to are in.** The flat brake resistor and the small converter board are the third and fourth working picks, which you can switch off like the others. The eight small resistors stay as the fallback for the flat one. The split switch box replaces the old box everywhere.
+- **The belly gets easier, and with the small board its electronics fit.** With only the power electronics in it, it was 13.1 mm short and now has 18.3 mm to spare. With two battery packs beside them it is 2.9 mm short.
+- **The converter was the part that decided it.** With the old box converter the belly stays 10.8 mm short, and that box misses by the same amount in an empty belly.
+- **Your backup, a battery pack for the computer alone, is written down but not placed.** It is not in Harmonia yet, so I can't say whether it fits.
 - **The switch box pieces find room in the gaps.** The pelvis pieces fit in all 12 pelvis layouts, and the chest pieces in 11 of 12. In the belly the battery switches fit in all 16 layouts that have packs.
 - **The pieces do end up close together,** as you hoped: 63 to 98 mm apart at most in the pelvis, 98 to 205 mm in the chest.
 - **No whole body plan fits yet.** The pelvis and the chest are still too full of motors, and these parts were never the reason there.
 
-| How far the belly is from fitting | Before | Now, box converter | With the small board |
+| How far the belly is from fitting | Before | With the old box converter | **Now, small board** |
 |---|---|---|---|
-| Power electronics only | -13.1 mm | **-10.8** | **+18.3** |
+| Power electronics only | -13.1 mm | -10.8 | **+18.3** |
 | + 2 battery packs | -17.3 | -13.3 | -2.9 |
 | + 4 battery packs | -24.9 | -14.5 | -11.6 |
 | + front-back spine motor | -21.3 | -18.2 | -15.5 |
@@ -27,9 +27,7 @@ Minus is short, plus is room to spare. Differences under about 3 mm mean nothing
 
 ![The belly before and after](memo171-assets/belly.png)
 
-**For you to decide:** the 24 V supply. I recommend the small board from the room's point of view, since it is the only change left that makes the belly fit. A separate pack for the computer is not in Harmonia, so I can't compare it yet.
-
-**What would change this.** Real board drawings that come out larger than my estimates, or a chest and pelvis whose big parts no longer overlap. Then the gaps are smaller than they look today.
+**What would change this.** Real board drawings, the converter's first of all, that come out larger than my estimates, or a chest and pelvis whose big parts no longer overlap. Then the gaps are smaller than they look today.
 
 ## Where the small pieces went
 
