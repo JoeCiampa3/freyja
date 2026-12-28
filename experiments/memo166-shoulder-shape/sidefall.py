@@ -10,7 +10,7 @@ import json
 import numpy as np
 
 from free_parts import HERE, P, c1, pts, s  # noqa: F401  sets the import path
-from free_parts import b, d as room
+from free_parts import IN, b, d as room
 from mech import A2, AX, U
 
 GAP, E_J, ETA, CORE_R = 2.0, 540.0, 0.6, 22.0
@@ -103,4 +103,4 @@ if __name__ == "__main__":
         out["sweep"].append({"travel": t, "straight_ml": round(a.sum() * ml, 1), "turning_ml": round(e.sum() * ml, 1), "arm_ml": round(c.sum() * ml, 1), "straight_and_arm_ml": round((a | c).sum() * ml, 1), "turning_and_arm_ml": round((e | c).sum() * ml, 1)})
         print(t, out["by_part_straight_mm"][t], out["sweep"][-1], flush=True)
     out["second_way"] = {f"{T} mm, turning {m}": second(T, m) for T, m in ((0, 0), (45, 0), (45, 28))}; print(out["second_way"])
-    (HERE / "data/sidefall.json").write_text(json.dumps(out, indent=1) + "\n")
+    (HERE / f"data/sidefall{f'-in{IN:g}' if IN else ''}.json").write_text(json.dumps(out, indent=1) + "\n")

@@ -14,10 +14,22 @@ from scipy.spatial import cKDTree
 
 from envelope import skin
 from figure import bodymod, film, geom, lm
+from joint import IN
 from motion import AX, HERE, Human, human, robot, rot
 from render_out import OUT
 
-_pts, _org = skin.joint_points, skin.body_origins
+_raw, _org = skin.joint_points, skin.body_origins
+
+
+def _pts():
+    """The sculpt's joints, with the shoulders further in when JOINT_IN_MM asks for it (memo 166d). Workbench frame: z is to her right."""
+    p = _raw()
+    if IN:
+        for k, side in (("mesh", -1), ("mesh_l", 1)):
+            p["sjc"][k] = p["sjc"][k] + np.array([0, 0, side * IN])
+    return p
+
+
 _T = skin.rest_maps(_pts(), shoulder_ramp=False)["thorax"]
 DELTA = {s: _T.apply(skin.to_model_m(_pts()["sjc"][m]))[0] - skin.to_model_m(_pts()["sjc"][z])[0] for s, m, z in (("right", "mesh", "zp"), ("left", "mesh_l", "zp_l"))}
 ARM = ("upper_arm_", "forearm_", "hand_")

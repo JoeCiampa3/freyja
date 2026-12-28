@@ -5,9 +5,10 @@ import numpy as np
 from scipy.spatial import cKDTree
 
 import posed as p
+from joint import IN
 from render_out import OUT
 
-FILE = OUT / "fold.npz"
+FILE = OUT / (f"fold-in{IN:g}.npz" if IN else "fold.npz")          # counted from the joint, wherever it is
 if __name__ == "__main__":
     B = p.bodymod.load({}, shoulders=False); F = p.geom.triangles(B.F); full = (((B.V - p.C) * 1000) @ p.LEAN.T)[F]
     ax = [np.arange(-45, 116, 5.0), np.arange(-45, 101, 5.0), np.arange(-100, 66, 5.0)]; X = np.stack(np.meshgrid(*ax, indexing="ij"), -1).reshape(-1, 3)

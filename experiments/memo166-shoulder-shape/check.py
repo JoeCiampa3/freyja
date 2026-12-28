@@ -12,10 +12,11 @@ from scipy.ndimage import distance_transform_edt
 
 from mech import AX, CORE, HERE, NECK, NECK_TO, robot_fast
 from frame import thin
+from joint import place
 from load import load
 
 U, A2, N = AX.u1, AX.a2, AX.n
-L = json.loads(Path(sys.argv[1]).read_text()); d = load(); s = d["room"].s
+L = json.loads(Path(sys.argv[1]).read_text()); d = load(); s = place(d["room"].s)
 c1, c2 = np.array(L["pitch_axis_mm"]), np.array(L["roll_axis_mm"]); fixed, carried, Q = L["fixed"], L["carried"], L["roll_part"]
 H = 1.5; g = np.arange(-120, 120.1, H); X = np.stack(np.meshgrid(g, g, g, indexing="ij"), -1).reshape(-1, 3); sh = (len(g),) * 3
 KEEP = np.linalg.norm(X, axis=1) < 118; X = X[KEEP]; W = s.sjc + X

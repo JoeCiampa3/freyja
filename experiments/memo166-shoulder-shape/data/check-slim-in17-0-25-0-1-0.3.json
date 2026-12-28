@@ -1,0 +1,84 @@
+{
+ "layout": "slim-in17-0-25-0-1-0.3.json",
+ "lattice": {
+  "directions": 48,
+  "skin_ball_fixed": {
+   "hanging": 0.0,
+   "worst": 1.5,
+   "95th": 0.0
+  },
+  "skin_ball_with_arm": {
+   "hanging": 0.0,
+   "worst": 1.5,
+   "95th": 0.0
+  },
+  "arm_overlap_ml": {
+   "hanging": 0.0,
+   "worst": 0.0,
+   "95th": 0.0
+  },
+  "roll_in_pitch_ml": {
+   "hanging": 0.0,
+   "worst": 0.0,
+   "95th": 0.0
+  }
+ },
+ "rib_dent_for_side_fall_travel_mm": {
+  "0": 23.2,
+  "30": 34.5,
+  "45": 39.0,
+  "60": 41.2
+ },
+ "pitch_motor": {
+  "skin_out_up_to_0": {
+   "skin_out_mm": 0.0,
+   "rib_dent_mm": 37.2,
+   "rib_dent_45_travel_mm": 57.0,
+   "from_wheel_mm": 72,
+   "side": 1,
+   "centre_from_joint_mm": [
+    -35.0,
+    70.0,
+    -17.0
+   ]
+  },
+  "skin_out_up_to_5": {
+   "skin_out_mm": 3.5,
+   "rib_dent_mm": 35.0,
+   "rib_dent_45_travel_mm": 54.8,
+   "from_wheel_mm": 84,
+   "side": 1,
+   "centre_from_joint_mm": [
+    -46.0,
+    75.0,
+    -19.0
+   ]
+  },
+  "skin_out_up_to_10": {
+   "skin_out_mm": 6.6,
+   "rib_dent_mm": 33.8,
+   "rib_dent_45_travel_mm": 56.6,
+   "from_wheel_mm": 90,
+   "side": 1,
+   "centre_from_joint_mm": [
+    -51.0,
+    78.0,
+    -20.0
+   ]
+  }
+ },
+ "torque": {
+  "arm_plus_1kg_kg": 3.6,
+  "com_mm": 342,
+  "peak_hold_pitch_roll_Nm": {
+   "today": [
+    8.66,
+    12.05
+   ],
+   "this layout": [
+    9.11,
+    12.61
+   ]
+  }
+ }
+}
