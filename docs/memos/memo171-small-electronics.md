@@ -1,6 +1,6 @@
 # Memo 171: the flat brake resistor and the split switch box are in Harmonia
 
-STATE: @@STATE@@
+STATE: base 52d2819ac507 | brief architecture sha256:1b95d98f2eda, ariadne sha256:97e5b717332b, hephaestus sha256:71878a3cc6ea | snapshot sha256:08f442c49af1 | tests 5196/5286 | dirty no
 
 **Review: light.** Reading time about four minutes. One decision is still open, and it is the one you are already weighing: the computer's 24 V supply.
 
@@ -34,6 +34,8 @@ Minus is short, plus is room to spare. Differences under about 3 mm mean nothing
 ## Where the small pieces went
 
 ![The small pieces in the pelvis](memo171-assets/pelvis.png)
+
+![The small pieces in the chest](memo171-assets/chest.png)
 
 | Piece | How many | Where | Size each, mm |
 |---|---|---|---|
