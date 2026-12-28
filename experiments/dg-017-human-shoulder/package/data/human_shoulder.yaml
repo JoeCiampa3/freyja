@@ -46,3 +46,11 @@ robots:
   - {what: KIT arm with one collarbone joint, value: "+-82 deg, 176 N m, 79 deg/s, 5 kg; two-arm workspace 4.2 to 6.6 m3", source: "KIT ARMAR dual arm papers", read: fetch-summary}
   - {what: Harmony exoskeleton girdle, value: "two joints; 50 deg up, 5 down, 20 forward, 45 back", source: "Kim and Deshpande 2017", read: fetch-summary}
   - {what: Kengoro, value: "open ball joint, six muscles on the blade and seven on the joint; dislocates without the deep ones", source: "University of Tokyo JSK papers", read: fetch-summary}
+joint_place_across_the_body:   # memo 167b
+  - {what: "women, socket face to the outer edge of the arm bone", value: "50.56 mm (SD 3.14), n 351; men 57.56", source: "MRI study of 800 patients, pmc.ncbi.nlm.nih.gov/articles/PMC9600260", read: fetch-summary}
+  - {what: "women, arm-bone head centre to its outer edge", value: "24.17 mm (SD 2.01), n 351; men 27.77", source: "same", read: fetch-summary}
+  - {what: "acromion index, women (socket to shoulder tip over socket to arm bone's edge)", value: "0.67 (SD 0.10), n 59", source: "Folia Morphologica 81(4):991-997, doi 10.5603/FM.a2021.0087", read: fetch-summary}
+  - {what: "shoulder tip outside the joint centre, women", value: "7.5 mm (SD 5.1 from the index alone)", source: "0.67 x 50.56 - (50.56 - 24.17)", read: processed, note: "in the plane of the X-ray, turned about 35 deg from straight on; the average of different women"}
+  - {what: "shoulder tip outside the joint centre, one recorded man, arm down", value: "14.8 mm (tip 171.1, joint 156.3)", source: "acromion_marker.py", read: processed}
+  - {what: "bone-to-bone shoulder width, women", value: "365 mm median at 1626 mm (US Army 2012); 360 SD 19 (US 19 to 65)", source: "ergoassessment.cam/ansur-2-data-explorer; personal.cityu.edu.hk/meachan/online%20anthropometry/chapter2/Ch2-18.htm", read: fetch-summary}
+  - {what: "Dumas's female table puts the joint straight below the shoulder tip", value: "both 181 mm from the midline; men both 209", source: "tables 7 and 8 of par.nsf.gov/servlets/purl/10519008", read: fetch-summary}

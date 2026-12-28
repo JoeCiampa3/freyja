@@ -1,0 +1,61 @@
+{
+ "today_mm": 192.5,
+ "tip_outside_centre_xray_mm": [
+  7.5,
+  5.1
+ ],
+ "average_womans_half_width_mm": [
+  190.8,
+  9.9
+ ],
+ "routes_mm": {
+  "xray, from her own tip": 178.3,
+  "xray, from an average woman's tip": 183.3,
+  "recorded man's ratio, from her own tip": 169.7,
+  "recorded man's ratio, from an average woman's tip": 174.3,
+  "fitted male skeleton (memo 108)": 165.3,
+  "her mesh's own rig, arms 43 deg out": 158.9
+ },
+ "best_mm": 176.4,
+ "low_high_of_all_mm": [
+  158.9,
+  183.3
+ ],
+ "source_table": {
+  "women_acromion_and_joint_lateral_mm": [
+   181,
+   181
+  ],
+  "men": [
+   209,
+   209
+  ],
+  "note": "Dumas, as printed in a comparison paper: the joint is put straight below the shoulder tip"
+ },
+ "room": {
+  "0": {
+   "from_midline_mm": 192.5,
+   "to_nearest_chest_skin_mm": 31.4,
+   "to_ribs_mm": 69.1,
+   "wall_raw": 69.1
+  },
+  "10": {
+   "from_midline_mm": 182.5,
+   "to_nearest_chest_skin_mm": 37.1,
+   "to_ribs_mm": 59.8,
+   "wall_raw": 59.8
+  },
+  "17": {
+   "from_midline_mm": 175.5,
+   "to_nearest_chest_skin_mm": 41.3,
+   "to_ribs_mm": 52.9,
+   "wall_raw": 52.9
+  },
+  "25": {
+   "from_midline_mm": 167.5,
+   "to_nearest_chest_skin_mm": 44.5,
+   "to_ribs_mm": 45.0,
+   "wall_raw": 45.0
+  }
+ }
+}
