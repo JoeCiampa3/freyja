@@ -1,6 +1,6 @@
 """
-Self-measuring, the stage before any learning (approved by Joe on 2026-12-25): she stands, finds how far her tilt sensor is off and how
-strong each leg motor really is, and corrects for both. Then the bodies of protobodies.py run again. `fy proto selfmeasure`. Report
+Self-measuring, the stage before any learning (approved by Joe on 2026-12-25): she stands, finds how far her tilt and leg sensors are off,
+how strong each leg motor really is and what her segments weigh, and corrects for all of it (sensors and weights since memo 129s). Then the bodies of protobodies.py run again. `fy proto selfmeasure`. Report
 only, never a gate.
 
 The routine (Routine), once per body and before any task, on the level floor she starts on. A first look: she stands and crouches once.
@@ -12,19 +12,22 @@ whole foot force, but not where it acts. Each cell has a gain error of its own (
 
 Two things follow from that, solved for together (solve), because the errors of one pass for the other:
 
-  - The tilt sensor. The floor is level, so both soles are; her leg angles then give the pelvis's tilt. And at rest her centre of mass is
-    over the centre of pressure.
+  - The tilt sensor. The floor is level, so both soles nearly are; her leg angles then give the pelvis's tilt. Nearly: a sole sinks in a
+    little under its heavier edge, up to 0.7 deg, in proportion to what its cells carry there (memo 129s), and how much is solved for too.
+    And at rest her centre of mass is over the centre of pressure.
   - The motors. Each leg joint's real torque follows from what the floor pushes up with and from the leg's own weight:
         share_j x asked_j + offset_j = (M a + h - J^T f)_j        for every joint j at every place
     A forward hip carries little in standing, so she bows up to 10 deg to load it.
 
 The joint sensors, the masses, the load cells' gains and the sideways forces the cells do not feel are all a little unknown too, so they
-are unknowns of the same least squares, with PRIORS for how large each may be. Only the tilt and the shares are corrected. Hip twist
-carries almost nothing in standing, so it stays near its prior. The lower back and the arms are not measured and stay as they are.
+are unknowns of the same least squares, with PRIORS for how large each may be. Hip twist carries almost nothing in standing, so it stays
+near its prior. The lower back and the arms are not measured and stay as they are.
 
-What is corrected (Corrected, between the controller and her body): the tilt reading is turned back, and each leg joint is asked for
-1 / share as much. That is right for a motor that gives a constant share of what it is asked for and still has the torque to give more.
-The controller, its model and its limits stay as they are.
+What is corrected (Measured, between the controller and her body): the tilt and leg readings are turned back; each leg joint is asked for
+1 / share as much, which is right for a motor that gives a constant share of what it is asked for and still has the torque to give more;
+and the controller starts with a model of her that weighs what was measured. No one mass or leg sensor is known well, but together they
+put her centre of mass within 0.3 mm of where it is; without them it was 2 to 3 mm off sideways even with the true tilt (memo 129s).
+During the measuring itself only tilt and shares are corrected. The controller and its limits stay as they are.
 
     fy proto selfmeasure [--only a,b | --without a,b] [--scale S] [--bodies 0-99] [--tasks a,b] [--jobs N] [--dev]
     fy proto selfmeasure --record TASK --body N [--view side|front] [--out DIR]
@@ -36,11 +39,13 @@ kept in .fy-cache/proto/bodies/ under the hash of the inputs. No timestamps or a
 from __future__ import annotations
 
 import argparse
+import copy
 import json
 import math
 import sys
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
+from typing import NamedTuple
 
 import numpy as np
 
@@ -73,7 +78,19 @@ STOP_NM = 100.0                           # a joint that rests on its end stop (
 PRIORS = {"share": 0.1, "offset_nm": 0.3, "side_n": 40.0, "twist_nm": 5.0, "balance_n": 1.0, "torque_nm": 0.1, "cell_gain": CELL_GAIN / 2,
           # how far off the tilt, a joint sensor and a segment's mass may be; then how exactly the floor is level under a sole,
           # her weight is known and her centre of mass is over the centre of pressure
-          "tilt_deg": 0.4, "joint_deg": 0.15, "mass": 0.12, "level_deg": 0.05, "weight": 0.0005, "centre_m": 0.001}
+          "tilt_deg": 0.4, "joint_deg": 0.15, "mass": 0.12, "level_deg": 0.05, "weight": 0.0005, "centre_m": 0.001,
+          # how far a sole tips per N that its outer cells carry more than the inner ones and its front cells more than the back ones, and
+          # per N on the whole foot (its neutral point is not the middle). Measured on 19 practice bodies: 0.0034, 0.0018 and 0.0002
+          "tip_side_deg_n": 0.005, "tip_ahead_deg_n": 0.003, "tip_load_deg_n": 0.0003}
+
+
+class Found(NamedTuple):
+    """What the routine finds: the tilt sensor's error (rad about the pelvis's x and y axes), {leg joint: the share of the torque asked for
+    that it gives}, {leg joint: its sensor's error, rad}, {segment: how much heavier it is than her model says, relative}."""
+    tilt: np.ndarray
+    shares: dict
+    sensors: dict
+    masses: dict
 
 
 def plan() -> list:
@@ -265,11 +282,11 @@ def _known(robot, x, q, cells, acc, legs, dof) -> tuple:
     return np.concatenate((tau[dof], *(robot.sole_frame(s)[1][:2, 2] for s in proto.SIDES), com[:2] - cop)), f, push
 
 
-def solve(robot, rows) -> tuple:
-    """(the tilt sensor's error, rad about the pelvis's x and y axes; {leg joint: the share of the torque asked for that it gives}).
+def solve(robot, rows) -> Found:
+    """`robot` is her own model as it was built, not one that weighs what was measured.
 
     One least-squares problem for everything the routine can be wrong about, each unknown with its PRIORS size: the shares, an offset per
-    joint, the load cells' gains, the tilt, the leg sensors, the segments' masses, and per place each foot's two sideways forces and twist.
+    joint, the load cells' gains, the tilt, the leg sensors, the segments' masses, how far a sole tips under its load, and per place each foot's two sideways forces and twist.
     Solved one after the other (posture first, then strength; memo 129o) a leg sensor 0.1 deg off passed for a hip 2 % weak: a foot's
     320 N then act 1.5 mm beside where they seem to. Linearised at the answer so far, ITERATIONS times.
     A straight knee rests on its end stop, which carries part of its torque unseen: 0.7 N m there passed for a hip 11 % weak."""
@@ -289,13 +306,13 @@ def solve(robot, rows) -> tuple:
         by_place.setdefault(n, []).append(r)
     held = [tuple(np.mean([r[i] for r in x], axis=0) for i in range(4)) for x in by_place.values()]
     n = len(names)
-    sizes = {"share": n, "offset": n, "cell": 8, "sensor": 2 + n, "mass": len(heavy)}
+    sizes = {"share": n, "offset": n, "cell": 8, "sensor": 2 + n, "mass": len(heavy), "tip": 3}
     at, k = {}, 0
     for name, count in sizes.items():
         at[name] = slice(k, k + count)
         k += count
     prior = np.concatenate(([P["share"]] * n, [P["offset_nm"]] * n, [P["cell_gain"]] * 8, np.radians([P["tilt_deg"]] * 2 + [P["joint_deg"]] * n),
-                            [P["mass"]] * len(heavy)))
+                            [P["mass"]] * len(heavy), np.radians([P["tip_ahead_deg_n"], P["tip_side_deg_n"], P["tip_load_deg_n"]])))
     size = k + 6 * len(held)
     level = np.array([math.radians(P["level_deg"])] * 4 + [P["centre_m"]] * 2)
     x = np.zeros(2 + n)
@@ -322,8 +339,11 @@ def solve(robot, rows) -> tuple:
                     E[:, at["cell"].start + 4 * j + g] = cells[j][g] * robot.jac_point(robot.foot[s], c + R @ np.array([a1, a2, 0.0]))[0][2][dof]
             on_stop = (q[legs] < low + near) | (q[legs] > high - near)
             add(E, r0[:n] - slope[:n] @ x, np.where(on_stop, STOP_NM, P["torque_nm"]))
-            S = np.zeros((6, size))                                                  # the soles are level, her centre of mass over the floor's push
+            S = np.zeros((6, size))                                                  # the soles tip only under their load, her centre of mass is over the floor's push
             S[:, at["sensor"]] = slope[n:]
+            for j, s in enumerate(proto.SIDES):
+                R, (br, fr, fl, bl) = robot.sole_frame(s)[1][:2], cells[j]
+                S[2 * j:2 * j + 2, at["tip"]] = -np.column_stack(((fr + fl - br - bl) * R[:, 0], (fl + bl - br - fr) * R[:, 1], cells[j].sum() * R[:, 0]))
             S[4:, at["mass"]] = ((robot.d.xipos[heavy, :2] - robot.com()[:2]) * mass[:, None] / mass.sum()).T
             add(S, slope[n:] @ x - r0[n:], level)
             F = np.zeros((2, size))                                                  # the feet alone push her sideways
@@ -339,36 +359,51 @@ def solve(robot, rows) -> tuple:
         add(np.eye(k, size), np.concatenate((np.ones(n), np.zeros(k - n))), prior)
         found = np.linalg.lstsq(np.vstack(A), np.concatenate(b), rcond=None)[0]
         x = found[at["sensor"]]
-    return x[:2], dict(zip(names, (float(v) for v in found[at["share"]])))
+    named = lambda keys, values: dict(zip(keys, (float(v) for v in values)))  # noqa: E731
+    return Found(x[:2], named(names, found[at["share"]]), named(names, x[2:]), named([m.body(b).name for b in heavy], found[at["mass"]]))
 
 
 class Corrected:
-    """The controller `module`, already reset for `model`, handed the tilt turned back by what was measured, its leg torques divided by
-    the measured shares."""
+    """The controller `module`, already reset for `model`, handed the tilt and the leg sensors turned back by what was measured, its leg
+    torques divided by the measured shares."""
     CONTRACT = proto.CONTRACT
 
-    def __init__(self, module, model, actuated, tilt, shares: dict):
+    def __init__(self, module, model, actuated, tilt, shares: dict, sensors: dict | None = None):
         self.module, self.VERSION = module, module.VERSION
-        self.back = pb.Sensors(None, model, {}, tilt_quat(-np.asarray(tilt, dtype=float)))
+        self.back = pb.Sensors(None, model, {int(model.joint(n).qposadr[0]): -v for n, v in (sensors or {}).items()}, tilt_quat(-np.asarray(tilt, dtype=float)))
         self.gain = np.array([1.0 / shares.get(n, 1.0) for n in actuated])
 
     def act(self, obs):
         return np.asarray(self.module.act(self.back.read(obs)), dtype=float) * self.gain
 
 
+def reweigh(module, model, masses: dict) -> None:
+    """Start the controller `module` again, with a copy of `model` whose segments weigh what was measured. What she believes, not what she is."""
+    import mujoco as mj
+    model = copy.deepcopy(model)
+    for name, d in masses.items():
+        b = model.body(name).id
+        model.body_mass[b] *= 1.0 + d
+        model.body_inertia[b] *= 1.0 + d
+    mj.mj_setConst(model, mj.MjData(model))
+    module.reset(model, module.controller().p_stand)
+
+
 class Measured(pb.Body):
     """One body with its measured correction switched on: a Body for everything that takes one (runs and recordings)."""
 
-    def __init__(self, number, kinds, scale, tilt, shares):
+    def __init__(self, number, kinds, scale, found: Found):
         super().__init__(number, tuple(kinds), float(scale))
-        self.tilt, self.shares = tilt, shares
+        self.found = found
 
     @property
     def name(self) -> str:
         return super().name + "-self-measured"
 
     def __call__(self, su, driver):
-        driver.module = Corrected(driver.module, su.derived.model, su.actuated, self.tilt, self.shares)
+        if self.found.masses:                       # before the body gets its own masses: her model is still the one everybody has
+            reweigh(driver.module, su.derived.model, self.found.masses)
+        driver.module = Corrected(driver.module, su.derived.model, su.actuated, self.found.tilt, self.found.shares, self.found.sensors)
         return super().__call__(su, driver)
 
 
@@ -391,28 +426,32 @@ def look(number: int, kinds, scale, tilt, shares, todo, gates, options) -> tuple
 
 
 def measure(number: int, kinds=pb.KINDS, scale=1.0, gates=None, options=None) -> dict:
-    """The whole routine on one body. -> {body, rounds, missed, tilt (rad about the pelvis's x and y), shares}. Everything measured in any
+    """The whole routine on one body. -> {body, rounds, missed, and Found's fields}. Everything measured in any
     round counts in the answer; `missed` counts the places of plan() that never were."""
     gates, options = gates or proto.load_gates(), options or proto.load_options()
-    tilt, shares, rounds, rows, todo, missed = np.zeros(2), {}, [], [], plan(), 0
+    found, rounds, rows, todo, missed = Found(np.zeros(2), {}, {}, {}), [], [], plan(), 0
     for k in range(MAX_ROUNDS):
-        did, new, robot = look(number, kinds, scale, tilt, shares, todo if k else todo[:1], gates, options)
+        did, new, robot = look(number, kinds, scale, found.tilt, found.shares, todo if k else todo[:1], gates, options)
         rounds.append(did)
         rows += [((k, r[0]), *r[1:]) for r in new]
         if rows:
-            tilt, shares = solve(robot, rows)
+            found = solve(robot, rows)
         if k:                                          # the first place not reached is the one she had to step at: it is left out
             left = [x for i, x in enumerate(todo, 1) if i not in {r[0] for r in new}]
             missed, todo = missed + len(left[:1]), left[1:]
             if not todo:
                 break
-    return {"body": int(number), "rounds": rounds, "missed": missed + len(todo), "tilt": [float(x) for x in tilt], "shares": shares}
+    return {"body": int(number), "rounds": rounds, "missed": missed + len(todo), **found._asdict(), "tilt": [float(x) for x in found.tilt]}
+
+
+def answer(measured: dict) -> Found:
+    return Found(*(measured[k] for k in Found._fields))
 
 
 def run_one(found: dict, case: dict, kinds=pb.KINDS, scale=1.0, gates=None, options=None) -> dict:
     """pb.run_one with the correction `found` (measure's answer) switched on."""
     number = found["body"]
-    body = Measured(number, kinds, scale, found["tilt"], found["shares"])
+    body = Measured(number, kinds, scale, answer(found))
     scenario = body.scenario(proto.load_scenario(case["milestone"]))
     with pb.judged():
         r = proto.run_case(case, number, scenario, gates=gates, options=options, experiment=body.hook())
@@ -488,7 +527,9 @@ def build_result(found: dict, rows: list, kinds, scale, bodies, tasks, hashed, d
     res["generated_by"] = f"fy proto selfmeasure ({res['set']})"
     for b in res["bodies"]:
         f = found[b["body"]]
-        b["measured"] = {"missed": f["missed"], "tilt_deg": [round(math.degrees(x), 4) for x in f["tilt"]], "shares": {k: round(v, 4) for k, v in f["shares"].items()}, "rounds": f["rounds"]}
+        b["measured"] = {"missed": f["missed"], "tilt_deg": [round(math.degrees(x), 4) for x in f["tilt"]], "shares": {k: round(v, 4) for k, v in f["shares"].items()},
+                         "sensors_deg": {k: round(math.degrees(v), 4) for k, v in f["sensors"].items()}, "masses": {k: round(v, 4) for k, v in f["masses"].items()},
+                         "rounds": f["rounds"]}
     res["share_errors"] = share_errors(found, {b["body"]: b["wrong"] for b in res["bodies"]})
     res["bodies_that_fell_measuring"] = sum(any(r["outcome"] != "completed" for r in f["rounds"]) for f in found.values())
     return res
@@ -523,7 +564,7 @@ def main(argv=None) -> int:
             case = pb.task_cases(a.record, a.body, gates)[0]
             with pb.judged():
                 r = protorecord.record(case["milestone"], case["id"], a.body, view=a.view, out_dir=out, replay_dir=out, gates=gates,
-                                       variant=Measured(a.body, kinds, a.scale, f["tilt"], f["shares"]))
+                                       variant=Measured(a.body, kinds, a.scale, answer(f)))
             say(f"body {a.body}, {a.record}: {r['outcome']}")
             return 0
         bodies, tasks = pb._numbers(a.bodies), [t for t in pb.TASKS if t in a.tasks.split(",")]
