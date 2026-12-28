@@ -23,7 +23,7 @@ Three tests fail in this run. Two are the known font tests of the workbench's to
 | mean speed of those that stay up in the fast walk | 1.33 m/s | 1.33 m/s |
 | how wrong she is about her balance point, middle of 200 bodies | 0.3 mm | 2.7 mm |
 | tilt error, middle of 200 bodies | 0.09° | 0.12° |
-| time the controller needs for one answer, fast walk (a real robot allows 2 ms) | 8 ms | not measured |
+| time the controller needs for one answer in the fast walk, on one core of the cloud machine (a real robot allows 2 ms) | 8 ms | not measured |
 
 - **Decisions for you.**
   1. **Merge this?** I recommend yes. Of 700 runs on the known bodies three got worse (bodies 34, 39 and 77 in the fast walk) and 41 got better. No controller file changed.
