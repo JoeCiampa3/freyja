@@ -37,7 +37,7 @@ def _configs(stored: dict, doc: dict) -> None:
 def _picks(root, doc: dict) -> dict:
     """Memo 158: the working picks as bodyplan/picks.yaml has them now, so undoing one shows at the next reload, and the plans that carry them."""
     v = bp_picks.view(root, doc)
-    return {"file": bp_picks.FILE, "page": bp_picks.OUT_MD, "picks": [{k: p[k] for k in ("id", "status", "title", "why", "agreed", "reopen", "plans")} for p in v["picks"]],
+    return {"file": bp_picks.FILE, "page": bp_picks.OUT_MD, "picks": [{k: p[k] for k in ("id", "status", "title", "why", "agreed", "reopen", "plans", "ids")} for p in v["picks"]],
             **{k: v[k] for k in ("on", "match", "total", "assumptions", "studying", "problems")}}
 
 
