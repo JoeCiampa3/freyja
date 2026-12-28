@@ -12,6 +12,7 @@ supports:
   sys.compute: [sp.compute.carrier-chest]
   sys.battery: [sp.battery.six-packs-6-0, sp.battery.six-packs-4-2, sp.battery.six-packs-2-4]
   sys.spine: [sp.spine.belly-4to1, sp.spine.belly-5p65to1, sp.spine.pelvis-4to1, sp.spine.pelvis-5p65to1, sp.spine.split-4to1, sp.spine.split-5p65to1]
+  sys.switchgear: [sp.switchgear.pieces]
 restates: [harness, comms-imu]
 tenants:
   - {id: harness, name: "Harness", volume_l: 0.309, mass_kg: 0.414, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe)", zone: inside-cage}

@@ -1,0 +1,201 @@
+{
+ "generated_by": "fy bodyplan place (tools/placement/gaps.py)",
+ "id": "gp.bbe48df864e8",
+ "missing": [],
+ "of": 7,
+ "parts": [
+  {
+   "against": "small-pack 2",
+   "centre_mm": [
+    -74.76,
+    32.11,
+    -123.39
+   ],
+   "margin_mm": 0.39,
+   "part": "string-switch",
+   "region": "in the ribs",
+   "rpy_deg": [
+    -153.089,
+    77.833,
+    -132.71
+   ],
+   "shape": {
+    "half": [
+     22.5,
+     12.5,
+     6
+    ],
+    "type": "box"
+   },
+   "tenant": "string-switch"
+  },
+  {
+   "centre_mm": [
+    -72.11,
+    -39.34,
+    -120.24
+   ],
+   "margin_mm": 3.9,
+   "part": "bus-capacitor 1",
+   "region": "in the ribs",
+   "rpy_deg": [
+    73.586,
+    81.726,
+    -57.345
+   ],
+   "shape": {
+    "half": [
+     14,
+     8.5,
+     8.5
+    ],
+    "type": "box"
+   },
+   "tenant": "bus-capacitor"
+  },
+  {
+   "centre_mm": [
+    -42.77,
+    -47.06,
+    -101.86
+   ],
+   "margin_mm": 1.21,
+   "part": "bus-capacitor 2",
+   "region": "in the ribs",
+   "rpy_deg": [
+    -13.618,
+    -17.929,
+    -164.511
+   ],
+   "shape": {
+    "half": [
+     14,
+     8.5,
+     8.5
+    ],
+    "type": "box"
+   },
+   "tenant": "bus-capacitor"
+  },
+  {
+   "centre_mm": [
+    -83.06,
+    -18.11,
+    -112.17
+   ],
+   "margin_mm": 0.01,
+   "part": "stop-board",
+   "region": "in the ribs",
+   "rpy_deg": [
+    32.864,
+    -82.728,
+    56.355
+   ],
+   "shape": {
+    "half": [
+     20,
+     12.5,
+     5
+    ],
+    "type": "box"
+   },
+   "tenant": "stop-board"
+  },
+  {
+   "centre_mm": [
+    -76.7,
+    -29.4,
+    -147.8
+   ],
+   "margin_mm": 1.41,
+   "part": "limb-fuse 1",
+   "region": "in the ribs",
+   "rpy_deg": [
+    103.271,
+    -11.712,
+    144.437
+   ],
+   "shape": {
+    "half": [
+     14,
+     7,
+     4.5
+    ],
+    "type": "box"
+   },
+   "tenant": "limb-fuse"
+  },
+  {
+   "centre_mm": [
+    -69.62,
+    -50.9,
+    -92.14
+   ],
+   "margin_mm": 0.1,
+   "part": "limb-fuse 2",
+   "region": "in the ribs",
+   "rpy_deg": [
+    73.397,
+    7.712,
+    -78.919
+   ],
+   "shape": {
+    "half": [
+     14,
+     7,
+     4.5
+    ],
+    "type": "box"
+   },
+   "tenant": "limb-fuse"
+  },
+  {
+   "centre_mm": [
+    -85.35,
+    -53.56,
+    -169.11
+   ],
+   "margin_mm": 0.43,
+   "part": "limb-fuse 3",
+   "region": "in the ribs",
+   "rpy_deg": [
+    64.555,
+    -73.908,
+    101.873
+   ],
+   "shape": {
+    "half": [
+     14,
+     7,
+     4.5
+    ],
+    "type": "box"
+   },
+   "tenant": "limb-fuse"
+  }
+ ],
+ "placed": 7,
+ "room_left": {
+  "inside-cage": {
+   "left_l": 1.773,
+   "need_l": 0.386,
+   "ok": true
+  },
+  "segment": {
+   "left_l": 3.226,
+   "need_l": 0.08,
+   "ok": true
+  }
+ },
+ "run": "pl.9b7322edb168",
+ "run_slack_mm": -39.75,
+ "schema": "gap-run/1",
+ "segment": "seg.thorax",
+ "span_mm": 97.7,
+ "tight": {
+  "fatter_mm": 8.0,
+  "missing": [],
+  "placed": 7
+ },
+ "version": "1"
+}

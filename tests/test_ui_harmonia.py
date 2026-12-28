@@ -157,8 +157,8 @@ def test_the_route_serves_the_picks_as_they_stand_and_the_slot_map():
     """Memo 158: the picks are read from their file, not from the build, so undoing one needs no rebuild to show."""
     d = harmoniaview.board_doc(REPO)[1]
     pk = d["picks"]
-    assert pk["on"] == 2 and pk["problems"] == [] and [p["plans"] for p in pk["picks"]] == [96, 144] and len(pk["match"]) == 48 and pk["total"] == 288
-    assert set(pk["match"]) == set(pk["picks"][0]["ids"]) & set(pk["picks"][1]["ids"])
+    assert pk["on"] == 3 and pk["problems"] == [] and [p["plans"] for p in pk["picks"]] == [384, 576, 576] and len(pk["match"]) == 96 and pk["total"] == 1152
+    assert set(pk["match"]) == set.intersection(*(set(p["ids"]) for p in pk["picks"]))
     assert [a["id"] for a in pk["assumptions"]] == ["assume.bow-1p5-s"]
     seg = d["slots"]["segments"]["seg.pelvis"]
     assert {r["motor"] for r in seg} == set(d["slots"]["motors"]) and all(set(r["ways"]) <= set(d["slots"]["directions"]) for r in seg)
@@ -170,27 +170,30 @@ def test_the_board_shows_only_the_plans_with_the_picks_and_a_segments_motors(tmp
     data = {"ids": {p["id"]: p["ids"] for p in d["picks"]["picks"]}, "match": d["picks"]["match"], "rows": len(d["slots"]["segments"]["seg.pelvis"])}
     script = r"""
     await go("#/home"); """ + CLEAR_PREFS + r""" await go("#/harmonia");
-    const [A, B] = ["pick.side-bend-out-of-pelvis", "pick.leg-turn-in-the-thigh-bone"];
+    const [A, B, C] = ["pick.side-bend-out-of-pelvis", "pick.leg-turn-in-the-thigh-bone", "pick.flat-brake-resistor"];
     const box = (id) => $(".sec-harmonia .hpickw input[data-switch='" + id + "']");
     const shown = () => $$(".sec-harmonia table.hgrid tbody tr").map((r) => r.dataset.plan);
     const says = (t) => $(".sec-harmonia .hcontrols").textContent.includes(t);
-    check("the picks are off at first", box(A) && box(B) && !box(A).checked && !box(B).checked && says("of 288"));
+    check("the picks are off at first", box(A) && box(B) && !box(A).checked && !box(B).checked && says("of 1152"));
     check("the fold lists the pick and what reopens it", $(".sec-harmonia .hpicks li[data-pick='pick.side-bend-out-of-pelvis']") && /reopen/.test($(".sec-harmonia .hpicks").textContent));
     check("and the slower bow apart from it", /1\.5 s, not 1 s/.test(($(".sec-harmonia .hpicks li[data-assume='assume.bow-1p5-s']") || {}).textContent));
     click(box(B));
-    check("one alone", box(B).checked && !box(A).checked && shown().length === 10 && shown().every((p) => D.ids[B].includes(p)) && says("of 144 (of 288)"), shown());
+    check("one alone", box(B).checked && !box(A).checked && shown().length === 10 && shown().every((p) => D.ids[B].includes(p)) && says("of 576 (of 1152)"), shown());
     click(box(A));
-    check("both: only the plans that carry both", box(A).checked && box(B).checked && shown().length === 10 && shown().every((p) => D.match.includes(p)) && says("of 48 (of 288)"), shown());
+    check("both: only the plans that carry both", box(A).checked && box(B).checked && shown().length === 10 && shown().every((p) => D.ids[A].includes(p) && D.ids[B].includes(p)) && says("of 192 (of 1152)"), shown());
+    click(box(C));
+    check("all three: only the plans that carry them all", shown().length === 10 && shown().every((p) => D.match.includes(p)) && says("of 96 (of 1152)"), shown());
+    click(box(C));
     click(box(B));
-    check("the other alone", box(A).checked && !box(B).checked && shown().every((p) => D.ids[A].includes(p)) && says("of 96 (of 288)"), shown());
+    check("the other alone", box(A).checked && !box(B).checked && shown().every((p) => D.ids[A].includes(p)) && says("of 384 (of 1152)"), shown());
     click(box(A));
-    check("and every plan comes back", says("of 288 body plans"));
+    check("and every plan comes back", says("of 1152 body plans"));
     click($(".sec-harmonia svg.hfig g.hsegshape[data-seg='seg.pelvis']"));
     check("the pelvis lists its motors", $$(".sec-harmonia .hslots tr[data-motor]").length === D.rows, $$(".sec-harmonia .hslots tr").length);
     """
     out = app_page(tmp_path, app_for(REPO), ["/api/ui/index", "/api/ui/harmonia"], script, data=data, size=(2560, 1440))
     assert out["fails"] == [], out["fails"][:8]
-    assert out["checks"] == 9
+    assert out["checks"] == 10
 
 
 def test_a_board_that_does_not_parse_is_a_500(tmp_path):
@@ -206,7 +209,7 @@ def test_the_route_on_the_real_repo_serves_the_committed_board_fresh():
     assert r.status == 200
     d = json.loads(r.body)
     assert d["built"] and d["stale"] is False, "bodyplan/derived/level0.json is stale: run python tools/fy bodyplan build"
-    assert d["level0"]["counts"]["plans"] == 288
+    assert d["level0"]["counts"]["plans"] == 1152
 
 
 def test_the_harmonia_view_imports_neither_mujoco_nor_adsk():

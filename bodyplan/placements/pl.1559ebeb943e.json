@@ -1,0 +1,502 @@
+{
+ "binding": [
+  {
+   "a": "small-pack 2",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -15.94,
+   "rule": "skin"
+  },
+  {
+   "a": "small-pack 2",
+   "asks_slack": true,
+   "b": "spine_l3",
+   "margin_mm": -15.87,
+   "rule": "spine"
+  }
+ ],
+ "converged": true,
+ "estimates": [
+  "small-pack"
+ ],
+ "fixed": [],
+ "generated_by": "fy bodyplan place (tools/placement/runs.py)",
+ "held": [
+  {
+   "gap_mm": -14.39,
+   "holder": "upper rim",
+   "part": "small-pack 1",
+   "reach_mm": 25,
+   "side": null
+  },
+  {
+   "gap_mm": -2.42,
+   "holder": "upper rim",
+   "part": "small-pack 2",
+   "reach_mm": 25,
+   "side": null
+  },
+  {
+   "gap_mm": -8.89,
+   "holder": "lower rim",
+   "part": "dcdc",
+   "reach_mm": 25,
+   "side": null
+  }
+ ],
+ "id": "pl.1559ebeb943e",
+ "inputs": {
+  "envelope": "1fc6d23c4c8f",
+  "ledger": "abdomen",
+  "regions": {
+   "on the chest": {
+    "base": "any",
+    "hold": [
+     "upper rim"
+    ],
+    "planes": [
+     [
+      0.6697,
+      0.0,
+      -0.7427,
+      105.12
+     ],
+     [
+      -0.1849,
+      0.0,
+      -0.9828,
+      128.45
+     ],
+     [
+      0.0,
+      -0.3092,
+      -0.951,
+      124.79
+     ],
+     [
+      0.0,
+      0.3092,
+      -0.951,
+      124.79
+     ]
+    ],
+    "reach_mm": 25
+   },
+   "on the pelvis": {
+    "base": "any",
+    "hold": [
+     "lower rim"
+    ],
+    "planes": [
+     [
+      0.6697,
+      0.0,
+      0.7427,
+      17.87
+     ],
+     [
+      -0.1849,
+      0.0,
+      0.9828,
+      4.53
+     ],
+     [
+      -0.0082,
+      -0.3091,
+      0.951,
+      4.23
+     ],
+     [
+      -0.0082,
+      0.3091,
+      0.951,
+      4.23
+     ]
+    ],
+    "reach_mm": 25
+   }
+  },
+  "shell_mm": 5.0,
+  "spine": "572cd53582d7"
+ },
+ "margins": [
+  {
+   "a": "small-pack 2",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -15.94,
+   "rule": "skin"
+  },
+  {
+   "a": "small-pack 2",
+   "asks_slack": true,
+   "b": "spine_l3",
+   "margin_mm": -15.87,
+   "rule": "spine"
+  },
+  {
+   "a": "dcdc",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -15.11,
+   "rule": "skin"
+  },
+  {
+   "a": "dcdc",
+   "asks_slack": true,
+   "b": "spine_l5",
+   "margin_mm": -14.79,
+   "rule": "spine"
+  },
+  {
+   "a": "small-pack 2",
+   "asks_slack": true,
+   "b": "spine_l2",
+   "margin_mm": -14.73,
+   "rule": "spine"
+  },
+  {
+   "a": "small-pack 1",
+   "asks_slack": true,
+   "b": "small-pack 2",
+   "margin_mm": -14.42,
+   "rule": "part to part"
+  },
+  {
+   "a": "small-pack 1",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -14.39,
+   "rule": "end planes"
+  },
+  {
+   "a": "small-pack 1",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -14.39,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "small-pack 1",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -12.11,
+   "rule": "skin"
+  },
+  {
+   "a": "dcdc",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -11.35,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "dcdc",
+   "asks_slack": true,
+   "b": "spine_l4",
+   "margin_mm": -11.2,
+   "rule": "spine"
+  },
+  {
+   "a": "small-pack 1",
+   "asks_slack": true,
+   "b": "spine_l5",
+   "margin_mm": -10.65,
+   "rule": "spine"
+  },
+  {
+   "a": "dcdc",
+   "asks_slack": true,
+   "b": "spine_l3",
+   "margin_mm": -10.13,
+   "rule": "spine"
+  },
+  {
+   "a": "dcdc",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -8.89,
+   "rule": "end planes"
+  },
+  {
+   "a": "small-pack 2",
+   "asks_slack": true,
+   "b": "dcdc",
+   "margin_mm": -7.81,
+   "rule": "part to part"
+  },
+  {
+   "a": "small-pack 1",
+   "asks_slack": true,
+   "b": "spine_l4",
+   "margin_mm": -6.9,
+   "rule": "spine"
+  },
+  {
+   "a": "small-pack 1",
+   "asks_slack": true,
+   "b": "spine_l3",
+   "margin_mm": -2.71,
+   "rule": "spine"
+  },
+  {
+   "a": "small-pack 1",
+   "asks_slack": true,
+   "b": "dcdc",
+   "margin_mm": -2.5,
+   "rule": "part to part"
+  },
+  {
+   "a": "small-pack 2",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -2.47,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "small-pack 2",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -2.42,
+   "rule": "end planes"
+  },
+  {
+   "a": "small-pack 2",
+   "asks_slack": true,
+   "b": "spine_l4",
+   "margin_mm": -2.14,
+   "rule": "spine"
+  },
+  {
+   "a": "small-pack 1",
+   "asks_slack": true,
+   "b": "spine_l2",
+   "margin_mm": 5.31,
+   "rule": "spine"
+  }
+ ],
+ "not_placed": [
+  {
+   "tenant": "small-pack",
+   "what": "its cables"
+  },
+  {
+   "tenant": "dcdc",
+   "what": "its cables"
+  }
+ ],
+ "outcome": "no fit found",
+ "parts": [
+  {
+   "axis": [
+    -0.8783,
+    -0.3785,
+    0.2922
+   ],
+   "centre_mm": [
+    8.99,
+    -69.69,
+    -46.55
+   ],
+   "clearance_mm": 0.0,
+   "mirrored": false,
+   "part": "small-pack 1",
+   "region": "on the chest",
+   "rpy_deg": [
+    26.053,
+    -71.021,
+    -4.022
+   ],
+   "shape_names": {
+    "small-pack": "4 on 3"
+   },
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "half": [
+      47.6,
+      23.6,
+      43
+     ],
+     "type": "box"
+    }
+   ],
+   "tenant": "small-pack"
+  },
+  {
+   "axis": [
+    0.9998,
+    0.0144,
+    -0.0137
+   ],
+   "centre_mm": [
+    57.4,
+    1.38,
+    -23.23
+   ],
+   "clearance_mm": 0.0,
+   "mirrored": false,
+   "part": "small-pack 2",
+   "region": "on the chest",
+   "rpy_deg": [
+    90.787,
+    1.775,
+    90.847
+   ],
+   "shape_names": {
+    "small-pack": "4 on 3"
+   },
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "half": [
+      47.6,
+      23.6,
+      43
+     ],
+     "type": "box"
+    }
+   ],
+   "tenant": "small-pack"
+  },
+  {
+   "axis": [
+    0.8676,
+    0.4816,
+    -0.1237
+   ],
+   "centre_mm": [
+    31.33,
+    23.01,
+    -89.43
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": false,
+   "part": "dcdc",
+   "region": "on the pelvis",
+   "rpy_deg": [
+    -97.107,
+    0.876,
+    -61.077
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "half": [
+      95.5,
+      43.05,
+      19.95
+     ],
+     "type": "box"
+    }
+   ],
+   "tenant": "dcdc"
+  }
+ ],
+ "proofs": [],
+ "room_alone": [
+  {
+   "best_mm": -1.36,
+   "part": "small-pack 1"
+  },
+  {
+   "best_mm": -1.36,
+   "part": "small-pack 2"
+  },
+  {
+   "best_mm": -10.83,
+   "part": "dcdc"
+  }
+ ],
+ "sampled_slack_mm": -15.82,
+ "schema": "placement-run/1",
+ "seeds": [
+  -15.94,
+  -16.01
+ ],
+ "segment": "seg.abdomen",
+ "settings": {
+  "coarse_mm": 12.0,
+  "elite": 8,
+  "fine_mm": 4.0,
+  "lps": 60,
+  "more": 60,
+  "push": 60,
+  "refine": 6,
+  "rethrow": 12,
+  "starts": 32,
+  "throws": 24,
+  "tries": 48
+ },
+ "slack_mm": -15.94,
+ "solver": "3",
+ "spread": {
+  "segment": {
+   "left_l": 1.567,
+   "need_l": 0.558,
+   "ok": true
+  }
+ },
+ "starts_used": 8,
+ "tenants": [
+  {
+   "count": 1,
+   "id": "waist-link",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "lower-ribs",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "shell-skin",
+   "role": "wall"
+  },
+  {
+   "count": 1,
+   "id": "harness",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "sensors",
+   "role": "spread"
+  },
+  {
+   "count": 2,
+   "id": "small-pack",
+   "role": "float"
+  },
+  {
+   "count": 1,
+   "id": "dcdc",
+   "role": "float"
+  },
+  {
+   "count": 1,
+   "id": "spine-column-lumbar",
+   "role": "wall"
+  },
+  {
+   "count": 1,
+   "id": "switch-wiring",
+   "role": "spread"
+  }
+ ],
+ "variant": null
+}

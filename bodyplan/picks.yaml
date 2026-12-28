@@ -36,6 +36,18 @@ picks:
       - "The joint's bearing, crossed roller or not, turns out to need more length or width than the 55 x 34 mm pair placed here."
       - "The thigh still does not fit once the side-swing motor's drum and bearing are shortened."
       - "A way is found to turn the leg from the pelvis."
+  - id: pick.flat-brake-resistor
+    status: picked
+    title: The brake resistor is three flat plates
+    rule: {segment: seg.abdomen, tenants: ["brake-plate"], present: true}
+    why: "The battery takes most braking energy back, so the resistor only sees short bursts. Three thin steel plates and a small switch board do it in 0.05 l where the box took 0.19 l (memo 168). The eight small resistors stay as the fallback, sp.brake.small-resistors."
+    agreed: "Joe, 2026-12-28, on memo 168: \"seems like an easy win, lets go with the flat for simplicity and keep the separate resistors as an easy fallback\""
+    source: "memo 168 (light study, not refereed); memo 171 put it here"
+    reopen:
+      - "Her frame turns out to have no flat metal of about 50 x 36 mm for each plate. Then, in Joe's words, the flat one loses a lot of its value."
+      - "The small resistors are wanted to fill gaps round the spine motors."
+      - "The plate maker's burst chart, still unread, does not cover a fall's 540 J."
+      - "A motor drive that brakes into its own motor is chosen. Then no resistor is needed."
 assumptions:
   - id: assume.bow-1p5-s
     status: picked
@@ -52,6 +64,8 @@ assumptions:
       - "The pivot test measures less friction than we assume, so one small motor would do the bow in 1 s."
       - "The next pelvis study drops the screw drive, or finds room for two motors. Then the slower bow buys nothing."
 studying:
+  - title: The computer's 24 V supply
+    standing: "Not decided. Joe is torn between a small bare converter board and a separate battery pack for the computer (2026-12-28, on memo 169). Until then today's enclosed converter stays, with the bare board beside it as an option. The separate pack is not in Harmonia yet."
   - title: Shoulder pitch motor at the shoulder
     standing: "A direction, not a pick. Joe wants it kept alive, and ideally the roll motor out of the ribs as well; it is about 2 mm short and leaves little of the fall travel (memo 152). With the ribs allowed to move in, memo 156 has two small motors behind the shoulder that keep the 60 mm fall travel but need a 35 mm dent in the ribs, or one with a 6 mm dent and a slower arm. Joe has not decided."
   - title: Hip forward-back motor in the thigh

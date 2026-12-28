@@ -1,0 +1,226 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gap-run-1",
+  "title": "gap-run/1: bodyplan/gaps/gp.<12 hex>.json, the small parts put into the gaps of one placement run (memo 171)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "generated_by",
+    "id",
+    "version",
+    "run",
+    "segment",
+    "run_slack_mm",
+    "of",
+    "placed",
+    "parts",
+    "missing",
+    "span_mm",
+    "tight",
+    "room_left"
+  ],
+  "properties": {
+    "schema": {
+      "const": "gap-run/1"
+    },
+    "generated_by": {
+      "type": "string",
+      "minLength": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^gp\\.[0-9a-f]{12}$"
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "run": {
+      "type": "string",
+      "pattern": "^pl\\.[0-9a-f]{12}$",
+      "description": "the placement whose parts stand still"
+    },
+    "segment": {
+      "type": "string",
+      "minLength": 1
+    },
+    "run_slack_mm": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "of": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "placed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "parts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "part",
+          "tenant",
+          "shape",
+          "region",
+          "centre_mm",
+          "rpy_deg",
+          "margin_mm"
+        ],
+        "properties": {
+          "part": {
+            "type": "string",
+            "minLength": 1
+          },
+          "tenant": {
+            "type": "string",
+            "minLength": 1
+          },
+          "shape": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "half"
+            ],
+            "properties": {
+              "type": {
+                "const": "box"
+              },
+              "half": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 3,
+                "maxItems": 3
+              }
+            }
+          },
+          "region": {
+            "type": "string",
+            "minLength": 1
+          },
+          "centre_mm": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "rpy_deg": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "margin_mm": {
+            "type": "number",
+            "description": "to everything it must clear, its clearance already taken off, at fine samples"
+          },
+          "against": {
+            "type": "string",
+            "minLength": 1,
+            "description": "the placed part it stands beside"
+          }
+        }
+      }
+    },
+    "missing": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "tenant",
+          "count"
+        ],
+        "properties": {
+          "tenant": {
+            "type": "string",
+            "minLength": 1
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    },
+    "span_mm": {
+      "type": "number",
+      "description": "between the centres of the two small parts furthest apart"
+    },
+    "tight": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fatter_mm",
+        "placed",
+        "missing"
+      ],
+      "properties": {
+        "fatter_mm": {
+          "type": "number"
+        },
+        "placed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "missing": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "tenant",
+              "count"
+            ],
+            "properties": {
+              "tenant": {
+                "type": "string",
+                "minLength": 1
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "room_left": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "left_l",
+          "need_l",
+          "ok"
+        ],
+        "properties": {
+          "left_l": {
+            "type": "number"
+          },
+          "need_l": {
+            "type": "number"
+          },
+          "ok": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  }
+}

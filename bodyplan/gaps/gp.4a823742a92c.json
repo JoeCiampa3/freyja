@@ -1,0 +1,396 @@
+{
+ "generated_by": "fy bodyplan place (tools/placement/gaps.py)",
+ "id": "gp.4a823742a92c",
+ "missing": [],
+ "of": 15,
+ "parts": [
+  {
+   "centre_mm": [
+    20.07,
+    56.56,
+    -19.43
+   ],
+   "margin_mm": 4.54,
+   "part": "bus-capacitor 1",
+   "region": "near a bone",
+   "rpy_deg": [
+    179.807,
+    -21.583,
+    97.256
+   ],
+   "shape": {
+    "half": [
+     14,
+     8.5,
+     8.5
+    ],
+    "type": "box"
+   },
+   "tenant": "bus-capacitor"
+  },
+  {
+   "centre_mm": [
+    9.87,
+    120.32,
+    -36.11
+   ],
+   "margin_mm": 3.99,
+   "part": "bus-capacitor 2",
+   "region": "near a bone",
+   "rpy_deg": [
+    -159.265,
+    3.902,
+    130.126
+   ],
+   "shape": {
+    "half": [
+     14,
+     8.5,
+     8.5
+    ],
+    "type": "box"
+   },
+   "tenant": "bus-capacitor"
+  },
+  {
+   "centre_mm": [
+    48.08,
+    41.14,
+    -44.13
+   ],
+   "margin_mm": -0.14,
+   "part": "brake-switch",
+   "region": "near a bone",
+   "rpy_deg": [
+    -129.69,
+    -60.901,
+    4.843
+   ],
+   "shape": {
+    "half": [
+     22.5,
+     17.5,
+     6
+    ],
+    "type": "box"
+   },
+   "tenant": "brake-switch"
+  },
+  {
+   "centre_mm": [
+    39.55,
+    109.96,
+    -46.5
+   ],
+   "margin_mm": 0.38,
+   "part": "service-plug",
+   "region": "near a bone",
+   "rpy_deg": [
+    -57.16,
+    -20.155,
+    -113.26
+   ],
+   "shape": {
+    "half": [
+     24.5,
+     10.5,
+     5
+    ],
+    "type": "box"
+   },
+   "tenant": "service-plug"
+  },
+  {
+   "centre_mm": [
+    14.88,
+    54.18,
+    -41.86
+   ],
+   "margin_mm": 1.57,
+   "part": "limb-fuse 1",
+   "region": "near a bone",
+   "rpy_deg": [
+    173.042,
+    27.9,
+    -114.571
+   ],
+   "shape": {
+    "half": [
+     14,
+     7,
+     4.5
+    ],
+    "type": "box"
+   },
+   "tenant": "limb-fuse"
+  },
+  {
+   "centre_mm": [
+    60.44,
+    50.32,
+    -76.65
+   ],
+   "margin_mm": 3.05,
+   "part": "limb-fuse 2",
+   "region": "near a bone",
+   "rpy_deg": [
+    164.052,
+    -66.893,
+    -35.02
+   ],
+   "shape": {
+    "half": [
+     14,
+     7,
+     4.5
+    ],
+    "type": "box"
+   },
+   "tenant": "limb-fuse"
+  },
+  {
+   "centre_mm": [
+    51.07,
+    36.1,
+    -84.12
+   ],
+   "margin_mm": -0.2,
+   "part": "limb-fuse 3",
+   "region": "near a bone",
+   "rpy_deg": [
+    89.306,
+    26.544,
+    153.553
+   ],
+   "shape": {
+    "half": [
+     14,
+     7,
+     4.5
+    ],
+    "type": "box"
+   },
+   "tenant": "limb-fuse"
+  },
+  {
+   "centre_mm": [
+    17.93,
+    84.66,
+    -31.72
+   ],
+   "margin_mm": 0.98,
+   "part": "brake-resistor-small 1",
+   "region": "near a bone",
+   "rpy_deg": [
+    -86.368,
+    19.947,
+    -47.312
+   ],
+   "shape": {
+    "half": [
+     15,
+     9,
+     4
+    ],
+    "type": "box"
+   },
+   "tenant": "brake-resistor-small"
+  },
+  {
+   "centre_mm": [
+    -18.26,
+    128.65,
+    -24.45
+   ],
+   "margin_mm": 1.82,
+   "part": "brake-resistor-small 2",
+   "region": "near a bone",
+   "rpy_deg": [
+    89.969,
+    79.517,
+    147.554
+   ],
+   "shape": {
+    "half": [
+     15,
+     9,
+     4
+    ],
+    "type": "box"
+   },
+   "tenant": "brake-resistor-small"
+  },
+  {
+   "centre_mm": [
+    32.07,
+    129.17,
+    -56.57
+   ],
+   "margin_mm": 0.15,
+   "part": "brake-resistor-small 3",
+   "region": "near a bone",
+   "rpy_deg": [
+    66.438,
+    47.266,
+    56.741
+   ],
+   "shape": {
+    "half": [
+     15,
+     9,
+     4
+    ],
+    "type": "box"
+   },
+   "tenant": "brake-resistor-small"
+  },
+  {
+   "centre_mm": [
+    49.04,
+    126.85,
+    -83.7
+   ],
+   "margin_mm": 0.65,
+   "part": "brake-resistor-small 4",
+   "region": "near a bone",
+   "rpy_deg": [
+    75.907,
+    -11.615,
+    -53.08
+   ],
+   "shape": {
+    "half": [
+     15,
+     9,
+     4
+    ],
+    "type": "box"
+   },
+   "tenant": "brake-resistor-small"
+  },
+  {
+   "centre_mm": [
+    -61.82,
+    112.87,
+    -72.76
+   ],
+   "margin_mm": 0.76,
+   "part": "brake-resistor-small 5",
+   "region": "near a bone",
+   "rpy_deg": [
+    1.941,
+    31.799,
+    114.492
+   ],
+   "shape": {
+    "half": [
+     15,
+     9,
+     4
+    ],
+    "type": "box"
+   },
+   "tenant": "brake-resistor-small"
+  },
+  {
+   "centre_mm": [
+    -17.65,
+    132.67,
+    -49.63
+   ],
+   "margin_mm": 0.44,
+   "part": "brake-resistor-small 6",
+   "region": "near a bone",
+   "rpy_deg": [
+    168.734,
+    0.997,
+    -142.866
+   ],
+   "shape": {
+    "half": [
+     15,
+     9,
+     4
+    ],
+    "type": "box"
+   },
+   "tenant": "brake-resistor-small"
+  },
+  {
+   "centre_mm": [
+    -76.56,
+    85.13,
+    -90.03
+   ],
+   "margin_mm": 1.03,
+   "part": "brake-resistor-small 7",
+   "region": "near a bone",
+   "rpy_deg": [
+    10.609,
+    -4.306,
+    88.377
+   ],
+   "shape": {
+    "half": [
+     15,
+     9,
+     4
+    ],
+    "type": "box"
+   },
+   "tenant": "brake-resistor-small"
+  },
+  {
+   "centre_mm": [
+    -88.81,
+    10.89,
+    -17.93
+   ],
+   "margin_mm": 1.93,
+   "part": "brake-resistor-small 8",
+   "region": "near a bone",
+   "rpy_deg": [
+    -81.901,
+    31.843,
+    135.382
+   ],
+   "shape": {
+    "half": [
+     15,
+     9,
+     4
+    ],
+    "type": "box"
+   },
+   "tenant": "brake-resistor-small"
+  }
+ ],
+ "placed": 15,
+ "room_left": {
+  "segment": {
+   "left_l": 1.577,
+   "need_l": 1.038,
+   "ok": true
+  }
+ },
+ "run": "pl.8b9329cd5c8f",
+ "run_slack_mm": -16.11,
+ "schema": "gap-run/1",
+ "segment": "seg.pelvis",
+ "span_mm": 191.8,
+ "tight": {
+  "fatter_mm": 8.0,
+  "missing": [
+   {
+    "count": 1,
+    "tenant": "brake-switch"
+   },
+   {
+    "count": 2,
+    "tenant": "brake-resistor-small"
+   }
+  ],
+  "placed": 12
+ },
+ "version": "1"
+}
