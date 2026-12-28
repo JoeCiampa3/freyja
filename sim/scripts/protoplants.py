@@ -21,7 +21,8 @@ import protometrics as pm
 DT = 0.002
 WEIGHT_N = 640.0
 SOLE = (-0.062, 0.128, -0.05, 0.05)   # a sole rectangle in its own frame, the size of the model's foot box
-JOINTS = ["hip_fe_right", "knee_right", "knee_left", "ankle_ie_left", "lsj_ax", "shoulder_fe_left", "elbow_right", "tj_fe", "wrist_left", "toe_right"]
+JOINTS = ["hip_fe_right", "knee_right", "knee_left", "ankle_ie_left", "lsj_ax", "shoulder_fe_left", "elbow_right", "tj_fe", "wrist_left", "toe_right",
+          "shoulder_aa_left", "shoulder_ier_left", "elbow_left", "shoulder_fe_right", "shoulder_aa_right", "shoulder_ier_right"]
 RANGES = {"knee_right": (math.radians(-1.6), math.radians(141.9)), "hip_fe_right": (math.radians(-31.0), math.radians(133.8))}
 OVER, UNDER = 1.2, 0.8
 
@@ -109,6 +110,11 @@ def _ev_rules(*rules):
     return lambda tr, g: pm.apply_rules(tr, g, list(rules))
 
 
+def _one(metric):
+    """Of the arm rule's three findings only this one: a hinge fast enough for a motor axis is too fast for the arm as well."""
+    return lambda tr, g: [f for f in pm.arm_limits(tr, g["common"]["arm_limits"]) if f["metric"] == metric]
+
+
 def _p_fall_low(tr, g, k):
     tr["pelvis_z"][_span(tr, 3.0, 99)] = tr["pelvis_z0"] * g["common"]["fall"]["pelvis_height_fraction"] * (2.0 - k)   # below the line for k > 1
 
@@ -128,6 +134,20 @@ def _p_torque(tr, g, k):
 
 def _p_torque_trunk(tr, g, k):
     tr["tau"][_span(tr, 3.0, 3.002), _col(tr, "lsj_ax")] = g["common"]["torque_sanity_nm"]["lsj_ax"] * k
+
+
+def _p_arm_speed(tr, g, k):
+    tr["qd"][_span(tr, 3.0, 3.002), _col(tr, "elbow_left")] = -math.radians(g["common"]["arm_limits"]["speed_deg_per_s"]["empty"]) * k
+
+
+def _p_arm_axis(column, metric, unit):
+    """One hinge moved or loaded so that the motor axis nearest its limit is at k times it: the finding of a unit value gives the size."""
+    def plant(tr, g, k):
+        row = _span(tr, 3.0, 3.002)
+        tr[column][row, _col(tr, "shoulder_aa_right")] = unit
+        share = next(f for f in pm.arm_limits(tr, g["common"]["arm_limits"]) if f["metric"] == metric)["value"]
+        tr[column][row, _col(tr, "shoulder_aa_right")] = unit * k / share
+    return plant
 
 
 def _p_passive(tr, g, k):
@@ -487,6 +507,9 @@ PLANTS = [
     ("fall: a hand on the floor", "fall", _stand, _ev_rules("fall"), _p_fall_floor),
     ("torque: ankle roll over its ceiling for one step", "torque_sanity", _stand, _ev_rules("torque_sanity"), _p_torque),
     ("torque: lumbosacral twist over its ceiling", "torque_sanity", _stand, _ev_rules("torque_sanity"), _p_torque_trunk),
+    ("arm: the elbow over the arm's design speed for one step", "arm_speed", _stand, _ev_rules("arm_limits"), _p_arm_speed),
+    ("arm: a shoulder motor axis over its speed", "arm_axis_speed", _stand, _one("arm_axis_speed"), _p_arm_axis("qd", "arm_axis_speed", 1.0)),
+    ("arm: a shoulder motor axis over its torque", "arm_axis_torque", _stand, _ev_rules("arm_limits"), _p_arm_axis("tau", "arm_axis_torque", 1.0)),
     ("passive joint: torque on a toe", "passive_untouched", _stand, _ev_rules("joints"), _p_passive),
     ("locked joint: thoracic flexion moves", "locked_joints", _stand, _ev_rules("joints"), _p_locked),
     ("locked joint: a wrist moves from a non-zero start", "locked_joints", _stand, _ev_rules("joints"), _p_locked_wrist),

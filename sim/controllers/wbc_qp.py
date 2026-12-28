@@ -14,7 +14,8 @@ floor on each contact point (the inset corners of each foot's sole). Cost: weigh
     where the controller says so (a toe on its flexion limit, which the limit holds), a given acceleration with the torque free;
   - bounds on each actuated joint's acceleration (qdd_bounds), which the controller sets to keep the joints inside their ranges;
   - per foot, its total normal force between foot_min_load (M2: a support foot keeps a minimum share of her weight) and
-    foot_max_load (M2: an unloading foot's load falls linearly to zero); the minimum wins where they cross.
+    foot_max_load (M2: an unloading foot's load falls linearly to zero); the minimum wins where they cross;
+  - n_extra rows lo <= acc qdd + tau torque <= hi, given anew at every solve (the arms' limits, wbc_arms); none without them.
 
 A point that is not in support has its force fixed at zero, and the returned forces of such points are set to exactly zero (the
 solver's answer is zero to its tolerance only). Each point's normal-force ceiling can be scaled (fz_max_scale): a swing foot
@@ -33,7 +34,7 @@ ROOT_DOFS = 6
 
 class WholeBodyQP:
     def __init__(self, nv, n_points, n_feet, act_dofs, tau_max, *, mu, fz_min, fz_max, force_scale, reg_qdd, reg_f, osqp_settings,
-                 passive_dofs=()):
+                 passive_dofs=(), n_extra=0):
         import osqp
         from scipy import sparse
         self.nv, self.np_, self.nfeet = int(nv), int(n_points), int(n_feet)
@@ -58,6 +59,8 @@ class WholeBodyQP:
         r += len(self.act)
         self.rows["load"] = (r, r + self.nfeet)
         r += self.nfeet
+        self.rows["extra"] = (r, r + int(n_extra))
+        r += int(n_extra)
         self.nc = r
         # the constant part of A: the friction rows
         self.A = np.zeros((self.nc, self.nx))
@@ -96,7 +99,7 @@ class WholeBodyQP:
         return rows, cols
 
     def solve(self, M, h, Jc, tasks, foot_eq, support, fz_max_scale=None, qdd_bounds=None, foot_min_load=None,
-              foot_max_load=None, fz_min_scale=None, passive_acc=None, mu_scale=None, reg_t=None, lean=None) -> dict:
+              foot_max_load=None, fz_min_scale=None, passive_acc=None, mu_scale=None, reg_t=None, lean=None, extra=None) -> dict:
         """M (nv, nv), h (nv): the dynamics. Jc (3 n_points, nv): the contact points' translation Jacobians, point i in rows 3i:3i+3.
         tasks: [(J (k, nv), b (k,), w)]. foot_eq: [(J (6, nv), b (6,))] per foot, None for a foot not held. support: (n_points,)
         bool. fz_max_scale: (n_points,) shares of fz_max (default 1); below 1 the per-point minimum fz_min falls with it too (an
@@ -111,7 +114,8 @@ class WholeBodyQP:
         each point's two tangential (scaled) forces (default none; M2 session 3 pass 9, kept in pass 10: a light foot is asked for
         little friction). lean: per foot None or (weight, slope (2,)): the cost weight x |the foot's tangential force - slope x its
         normal force|^2, scaled forces summed over its points (M4: the floor's push along the leg, whichever way the points share
-        it). -> {"qdd", "f" (n_points, 3), "tau" (nv,), "status"}."""
+        it). extra: {"acc" (n_extra, nv), "tau" (n_extra, nv), "lo", "hi"}, the extra rows (default: none holds).
+        -> {"qdd", "f" (n_points, 3), "tau" (nv,), "status"}."""
         scale = np.ones(self.np_) if fz_max_scale is None else np.asarray(fz_max_scale, dtype=float)
         mins = None if fz_min_scale is None else np.asarray(fz_min_scale, dtype=float)
         nv, fs = self.nv, self.fs
@@ -199,6 +203,15 @@ class WholeBodyQP:
         r0, r1 = self.rows["load"]
         l[r0:r1] = (np.zeros(self.nfeet) if foot_min_load is None else np.asarray(foot_min_load, dtype=float)) / fs
         u[r0:r1] = np.inf if foot_max_load is None else np.maximum(np.asarray(foot_max_load, dtype=float) / fs, l[r0:r1])
+        r0, r1 = self.rows["extra"]
+        if r1 > r0:
+            if extra is None:
+                l[r0:r1], u[r0:r1] = -np.inf, np.inf
+            else:
+                A[r0:r1, :nv] = extra["acc"] + extra["tau"] @ M
+                A[r0:r1, nv:] = -extra["tau"] @ JcT
+                shift = extra["tau"] @ h
+                l[r0:r1], u[r0:r1] = extra["lo"] - shift, extra["hi"] - shift
         self.solver.update(q=g, l=l, u=u, Px=H[self._Pij], Ax=A[self._Aij])
         res = self.solver.solve(raise_error=False)
         status = str(res.info.status)

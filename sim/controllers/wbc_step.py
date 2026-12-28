@@ -544,11 +544,13 @@ class Stepper:
             two = {stance: feet[stance], swing: (np.array([*(c + R2 @ loc), 0.0]), R, half)}
             return hull_depth(xi_target, self.hull_of(feet_points(two, SIDES, margin_m)))
 
+        first, out = float(local[1]), 1.0 if swing == "left" else -1.0
         d, n = depth(local)
         for _ in range(8):
             if d >= need - 1e-9:
                 break
             trial = local + (need - d) * (R2.T @ n)
+            trial[1] = out * max(out * trial[1], out * first)          # never closer to the stance foot than it began
             d2, n2 = depth(trial)
             if d2 - d < 0.25 * (need - d):           # the nearest edge is (mostly) the stance foot's own: moving this foot does not help
                 break

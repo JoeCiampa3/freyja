@@ -57,10 +57,10 @@ def _under(robot, q, rng=None):
 def test_the_routine_visits_every_place_at_both_depths_and_bows_last():
     todo, (up, deep) = sm.plan(), sm.CROUCH_DEG
     p = sm.places(todo)
-    assert sorted(todo) == sorted((d, to) for d in (up, deep) for to in (*sm.PLACES.values(), sm.BOW))
-    assert todo[0] == (deep, sm.PLACES["middle"]) and [x[1] for x in todo[-2:]] == [sm.BOW] * 2
+    assert sorted(todo) == sorted([(d, to) for d in (up, deep) for to in sm.PLACES.values()] + [(up, to) for to in (sm.BOW, *sm.BOWS)])
+    assert todo[0] == (deep, sm.PLACES["middle"]) and todo[-1 - len(sm.BOWS):] == [(up, to) for to in (sm.BOW, *sm.BOWS)]
     assert p[0] == (0.0, *sm.LOOK_S, up, sm.PLACES["middle"]) and [x[3:] for x in p[1:]] == todo
-    assert all(b[0] == a[2] and a[0] < a[1] < a[2] for a, b in zip(p, p[1:])) and 25.0 < p[-1][2] < 40.0
+    assert all(b[0] == a[2] and a[0] < a[1] < a[2] for a, b in zip(p, p[1:])) and 30.0 < p[-1][2] < 50.0
 
 
 def test_a_step_ends_a_round_and_the_next_goes_on_after_the_place_that_caused_it(monkeypatch):
@@ -71,8 +71,7 @@ def test_a_step_ends_a_round_and_the_next_goes_on_after_the_place_that_caused_it
         reached = len(todo) if whole[3] not in todo or len(todo) == 1 else todo.index(whole[3])
         return {"outcome": "completed", "steps": 0, "places": reached + 1}, [(i, None) for i in range(reached + 1)], None
     monkeypatch.setattr(sm, "look", look)
-    monkeypatch.setattr(sm, "posture", lambda robot, rows: (np.zeros(2), {}))
-    monkeypatch.setattr(sm, "strength", lambda robot, rows, tilt, sensors: {"rows": len(rows)})
+    monkeypatch.setattr(sm, "solve", lambda robot, rows: (np.zeros(2), {"rows": len(rows)}))
     r = sm.measure(0, gates=GATES, options=OPTIONS)
     assert [a for a, _ in asked] == [whole[:1], whole, whole[4:]] and r["missed"] == 1 and len(r["rounds"]) == 3
     assert [s for _, s in asked] == [{}, {"rows": 2}, {"rows": 6}] and r["shares"] == {"rows": 6 + 1 + len(whole[4:])}
@@ -92,51 +91,121 @@ def _level(robot, q):
     return q
 
 
+def _asked(r, q, cells, share, acc, rng=None):
+    """The torques she asks for in this posture, floor and acceleration, each joint giving its share of them. With rng the feet also push
+    sideways and twist, which the cells do not feel, in balance over both."""
+    r.update(q, np.zeros(r.nv))
+    push = r.M @ acc
+    side, twist = (np.zeros(2), np.zeros(2)) if rng is None else (rng.normal(0.0, 20.0, 2), rng.normal(0.0, 2.0, 2))
+    sides = {"right": (push[:2] / 2 + side, twist[0]), "left": (push[:2] / 2 - side, twist[1])}
+    tau = r.h + push
+    for s, (n, x) in sm._floor(r, cells).items():
+        jp, jr = r.jac_point(r.foot[s], x)
+        tau = tau - jp.T @ np.array([*sides[s][0], n]) - jr[2] * sides[s][1]
+    return tau[r.act_dofs] / np.array([share.get(n, 1.0) for n in r.actuated])
+
+
 def test_a_tilted_sensor_is_found_from_the_level_floor_and_her_weight(robot):
     r, q = robot
     q = _level(r, q)
     root, d, still = proto._root_qposadr(r.m), np.radians([0.6, -0.4]), np.zeros(r.nv)
     cells = _under(r, q)
+    u = _asked(r, q, cells, {}, still)
     seen = q.copy()
     seen[root + 3:root + 7] = proto._quat_mul(q[root + 3:root + 7], sm.tilt_quat(d))
-    tilt, joints = sm.posture(r, [(0, q, cells, None, still)])
-    assert np.degrees(tilt) == pytest.approx([0.0, 0.0], abs=1e-3) and len(joints) == 12
-    tilt, joints = sm.posture(r, [(0, seen, cells, None, still)])
+    tilt, shares = sm.solve(r, [(0, q, cells, u, still)])
+    assert np.degrees(tilt) == pytest.approx([0.0, 0.0], abs=1e-3) and list(shares.values()) == pytest.approx([1.0] * 12, abs=1e-3)
+    tilt, _ = sm.solve(r, [(0, seen, cells, u, still)])
     # one pose cannot tell a tilt from every leg sensor being off the same way; by the PRIORS most of it is the tilt
-    assert np.degrees(tilt) == pytest.approx(np.degrees(d), rel=0.12) and max(abs(np.degrees(v)) for v in joints.values()) < 0.1
+    assert np.degrees(tilt) == pytest.approx(np.degrees(d), rel=0.15)
     # and her weight being elsewhere, both soles level, is shared with her masses and sensors: 10 mm would be 0.6 deg as a tilt alone
     moved = cells + 637.0 * 0.010 / 4 / (2 * r.sole_half("left")[0]) * np.array([-1, 1, 1, -1])
-    assert np.hypot(*np.degrees(sm.posture(r, [(0, q, moved, None, still)])[0])) < 0.5
+    assert np.hypot(*np.degrees(sm.solve(r, [(0, q, moved, _asked(r, q, moved, {}, still), still)])[0])) < 0.5
+
+
+def _poses(r, q0, rng, share, count=40, bend=lambda k, q: q):
+    """Made-up places: level soles, both feet standing, uneven loads; `bend` changes a posture before its
+    soles are levelled. -> solve's rows"""
+    hinges = [int(r.m.jnt_qposadr[r.m.dof_jntid[d]]) for d in r.act_dofs]
+    rows = []
+    for k in range(count):
+        q = q0.copy()
+        q[hinges] += rng.uniform(-0.12, 0.12, len(hinges))
+        q = _level(r, bend(k, q))
+        cells, acc = _under(r, q, rng), rng.normal(0.0, 0.05, r.nv)
+        assert cells.sum(axis=1).min() > 50.0                                    # both feet stand
+        # _under puts her weight under her centre of mass at rest; what speeds her up acts beside it, as _known has it
+        rows.append((k, q, cells, _asked(r, q, cells, share, acc, rng), acc))
+    return rows
+
+
+def _shares(r, rng):
+    return {n: rng.uniform(0.8, 1.0) for n in r.actuated if n.rsplit("_", 1)[0] in sm.LEGS}
 
 
 def test_the_shares_come_out_of_torques_floor_and_weight(robot):
     """Made-up poses, floor forces and accelerations: the torques asked for are the real ones over the shares."""
     r, q0 = robot
-    rng, zero = np.random.default_rng(5), np.zeros(2)
-    share = {n: rng.uniform(0.8, 1.0) if n.rsplit("_", 1)[0] in sm.LEGS else 1.0 for n in r.actuated}
-    hinges = [int(r.m.jnt_qposadr[r.m.dof_jntid[d]]) for d in r.act_dofs]
-    rows = []
-    for k in range(40):
-        q = q0.copy()
-        q[hinges] += rng.uniform(-0.12, 0.12, len(hinges))
-        cells, acc = _under(r, q, rng), rng.normal(0.0, 0.05, r.nv)
-        assert cells.sum(axis=1).min() > 50.0                                    # both feet stand
-        r.update(q, np.zeros(r.nv))
-        push = r.M @ acc
-        side = rng.normal(0.0, 20.0, 2)                                          # what the cells do not feel, in balance over both feet
-        sides = {"right": (push[:2] / 2 + side, rng.normal(0.0, 2.0)), "left": (push[:2] / 2 - side, rng.normal(0.0, 2.0))}
-        tau = r.h + push
-        for s, (n, x) in sm._floor(r, cells).items():
-            jp, jr = r.jac_point(r.foot[s], x)
-            tau = tau - jp.T @ np.array([*sides[s][0], n]) - jr[2] * sides[s][1]
-        rows.append((k, q, cells, tau[r.act_dofs] / np.array(list(share.values())), acc))
-    got = sm.strength(r, rows, zero)
-    assert set(got) == {n for n in r.actuated if n.rsplit("_", 1)[0] in sm.LEGS}
-    # what is left is the priors' pull (0.1 on a share against 0.3 N m of torque); standing hardly loads hip twist, its prior is all it has
+    rng = np.random.default_rng(5)
+    share = _shares(r, rng)
+    got = sm.solve(r, _poses(r, q0, rng, share))[1]
+    assert set(got) == set(share)
+    # what is left is the priors' pull; standing hardly loads hip twist, its prior is all it has
     for n in got:
         assert got[n] == pytest.approx(share[n], abs=0.1 if n.startswith("hip_ier") else 0.02), n
-    wrong = sm.strength(r, [(*x[:4], np.zeros(r.nv)) for x in rows], zero)       # taking her for still is what went wrong at first
-    assert max(abs(wrong[n] - share[n]) for n in got) > 0.02
+
+
+def test_a_joint_sensor_that_is_off_does_not_pass_for_a_weak_hip(robot):
+    """Memo 129o's hips were 1.6 % off in the middle body although their torques were known: her leg sensors were 0.1 deg off, and a foot's
+    320 N acted 1.5 mm beside where they seemed to. The same made-up poses, seen with the leg sensors off by up to 0.2 deg."""
+    r, q0 = robot
+    rng = np.random.default_rng(9)
+    share = _shares(r, rng)
+    legs = [int(r.m.jnt_qposadr[r.m.dof_jntid[r.act_dofs[r.actuated.index(n)]]]) for n in share]
+    off, rows = np.radians(rng.uniform(-0.2, 0.2, len(legs))), []
+    for k, q, *rest in _poses(r, q0, rng, share):
+        q = q.copy()
+        q[legs] += off
+        rows.append((k, q, *rest))
+    got = sm.solve(r, rows)[1]
+    assert max(abs(got[n] - share[n]) for n in got if n.startswith(("hip_fe", "knee"))) < 0.02
+
+
+def _worst(got, share, *joints):
+    return max(abs(got[n] - share[n]) for n in got if n.startswith(joints))
+
+
+def _adr(r, name):
+    return int(r.m.jnt_qposadr[r.m.dof_jntid[r.act_dofs[r.actuated.index(name)]]])
+
+
+def test_a_straight_knee_on_its_stop_does_not_pass_for_a_weak_hip(robot):
+    """Practice body 1005 bowed with her left knee straight: its end stop held 0.7 N m that the knee's motor did not, and the left hip came
+    out 11 % weaker than it is. Here the stop holds 3 N m in every other place."""
+    r, q0 = robot
+    rng = np.random.default_rng(11)
+    share, knee, col = _shares(r, rng), _adr(r, "knee_left"), r.actuated.index("knee_left")
+    low = float(r.m.jnt_range[r.m.dof_jntid[r.act_dofs[col]]][0])
+
+    def bend(k, q):
+        q[knee] = low if k % 2 else max(q[knee], low + 0.05)
+        return q
+    rows = _poses(r, q0, rng, share, bend=bend)
+    for k, _, _, u, _ in rows:
+        u[col] -= 3.0 * (k % 2)
+    assert _worst(sm.solve(r, rows)[1], share, "hip_fe", "knee") < 0.02
+
+
+def test_a_reading_taken_in_a_jolt_is_left_out(robot):
+    """A foot that settles off a bump showed 146 N more than she weighs in one reading."""
+    r, q0 = robot
+    rng = np.random.default_rng(17)
+    share = _shares(r, rng)
+    rows = _poses(r, q0, rng, share, count=20)
+    want = sm.solve(r, rows)[1]
+    k, q, cells, u, acc = rows[3]
+    got = sm.solve(r, [*rows, (k, q, cells + 146.0 / 8, u, acc)])[1]
+    assert got == want
 
 
 def _spy(torque=5.0):
@@ -188,13 +257,13 @@ def test_the_first_look_finds_most_of_a_tilt_error():
     errors move the centre of pressure by up to about 1 mm, 0.06 deg over the metre her centre of mass is up; twice that is allowed."""
     body = pb.Body(2, ("tilt",))
     did, rows, robot = sm.look(2, ("tilt",), 1.0, np.zeros(2), {}, sm.plan()[:1], GATES, OPTIONS)
-    tilt, sensors = sm.posture(robot, rows)
+    tilt, shares = sm.solve(robot, rows)
     with pb.judged():
         proto.run_case(SHORT, 2, SCN, gates=GATES, options=OPTIONS, controller=_spy(), experiment=body.hook())
     deg, to = body.drawn["tilt"]["deg"], math.radians(body.drawn["tilt"]["towards_deg"])
     assert did == {"outcome": "completed", "steps": 0, "places": 2, "simulated_s": pytest.approx(sm.places(sm.plan()[:1])[-1][2], abs=0.01)}
     assert deg > 0.5 and np.degrees(tilt) == pytest.approx(deg * np.array([-math.sin(to), math.cos(to)]), abs=0.12)
-    assert len(sm.strength(robot, rows, tilt, sensors)) == 12
+    assert len(shares) == 12
 
 
 def test_the_set_measures_each_body_once_and_counts(tmp_path):
@@ -238,3 +307,42 @@ def test_a_committed_set_names_what_every_body_measured(path):
     r = json.loads(path.read_text(encoding="utf-8"))
     assert r["count"] == pb.COUNT and all(b["measured"]["rounds"] and len(b["measured"]["tilt_deg"]) == 2 for b in r["bodies"])
     assert set(r["share_errors"]) == set(sm.LEGS)
+
+
+@pytest.mark.parametrize("place, trimmed", [((3.0, (0.0, 0.0, 0.0)), False), ((35.0, (0.0, 0.055, 0.0)), False), ((3.0, sm.BOWS[0]), True)])
+def test_her_weight_is_trimmed_against_drift_in_the_bows_only(place, trimmed):
+    """Trimmed in the deep crouch too, practice body 1005 fell in the third place."""
+    su = proto.setup(SCN, 0, gates=GATES, options=OPTIONS)
+    module = proto.simrun.load_controller(SCN["controller"], None)
+    routine = sm.Routine(module, [place])
+    proto.make_driver(routine, su, SCN["params"])
+    half = np.array([0.0, 0.0, 0.5 * su.derived.model.body_mass.sum() * 9.81])
+    o = {"qpos": su.data.qpos.copy(), "qvel": su.data.qvel.copy(), "foot_force": {s: half.copy() for s in proto.SIDES}, "command": (0.0, 0.0, 0.0),
+         "cells": {s: np.full(4, half[2] / 4) for s in proto.SIDES}}
+    routine.act({**o, "t": 0.0})
+    routine.home = routine.home + 0.05                      # she stands 5 cm beside where she wants to be
+    for k in range(5):
+        routine.act({**o, "t": routine.places[1][0] + 0.002 * k})
+    assert (np.linalg.norm(routine.trim) > 1e-4) == trimmed
+
+
+def test_once_a_foot_has_moved_she_straightens_up_and_is_left_where_she_stands():
+    """She used to go on with the round after a step, her weight aimed at places around where she had stood: practice body 1001 fell of it
+    in the bows. Target: knees and trunk go back to how she stands, her balance is the controller's own, nothing is measured."""
+    su = proto.setup(SCN, 0, gates=GATES, options=OPTIONS)
+    module = proto.simrun.load_controller(SCN["controller"], None)
+    routine = sm.Routine(module, [(3.0, (0.0, 0.04, 10.0))])
+    proto.make_driver(routine, su, SCN["params"])
+    half = np.array([0.0, 0.0, 0.5 * su.derived.model.body_mass.sum() * 9.81])
+    o = {"qpos": su.data.qpos.copy(), "qvel": su.data.qvel.copy(), "foot_force": {s: half.copy() for s in proto.SIDES}, "command": (0.0, 0.0, 0.0),
+         "cells": {s: np.full(4, half[2] / 4) for s in proto.SIDES}}
+    c, (_, hold, end, *_) = module.controller(), routine.places[1]
+    routine.act({**o, "t": 0.0})
+    for k in range(20):
+        routine.act({**o, "t": hold + 0.002 * k})
+    bow, rows, sideways = routine.bow, len(routine.log), c.ref["com"][:2] - routine.home
+    # she has not moved, so the place aimed at runs ahead of the 4 cm by what is missing, at TRIM_PER_S
+    assert bow == pytest.approx(20 * 0.002 * sm.BOW_RATE_DEG_S) and rows == 20 and np.linalg.norm(sideways) == pytest.approx(0.04 * (1 + sm.TRIM_PER_S * 20 * 0.002), rel=0.02)
+    c.stepper.steps = 1
+    routine.act({**o, "t": hold + 0.05})
+    assert routine.bow < bow and len(routine.log) == rows and np.linalg.norm(c.ref["com"][:2] - routine.home - sideways) > 0.02

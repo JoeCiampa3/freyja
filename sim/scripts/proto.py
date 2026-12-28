@@ -1093,6 +1093,8 @@ def run_case(case: dict, seed: int, scenario: dict, *, gates=None, options=None,
         arms = ArmCommand(case["arms"], dict(zip(su.derived.names, su.derived.full_qpos)))
     sim = simulate(su, driver, duration_s=float(case.get("duration_s") or 0.0), shove=shove, command=command, arms=arms, fall=gates["common"]["fall"],
                    on_row=on_row, keep_qpos_every=keep_qpos_every)
+    if case.get("arms"):
+        sim.trace["hand_kg"] = {side: float(case["arms"]["kg"]) for side in case["arms"]["loaded_hands"]}
     findings, report = case_findings(sim.trace, case, gates, sim.outcome, sim.section_from_m)
     ver = str(getattr(module, "VERSION", ""))
     return {"trace": sim.trace, "findings": findings, "report": report, "passed": all(f["ok"] for f in findings), "outcome": sim.outcome,
