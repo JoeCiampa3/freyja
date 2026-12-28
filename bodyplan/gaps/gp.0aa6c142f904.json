@@ -1,0 +1,171 @@
+{
+ "generated_by": "fy bodyplan place (tools/placement/gaps.py)",
+ "id": "gp.0aa6c142f904",
+ "missing": [],
+ "of": 6,
+ "parts": [
+  {
+   "centre_mm": [
+    50.63,
+    81.48,
+    -15.53
+   ],
+   "margin_mm": 6.32,
+   "part": "bus-capacitor 1",
+   "region": "near a bone",
+   "rpy_deg": [
+    179.231,
+    1.087,
+    -165.217
+   ],
+   "shape": {
+    "half": [
+     14,
+     8.5,
+     8.5
+    ],
+    "type": "box"
+   },
+   "tenant": "bus-capacitor"
+  },
+  {
+   "centre_mm": [
+    39.81,
+    110.23,
+    -20.8
+   ],
+   "margin_mm": 3.51,
+   "part": "bus-capacitor 2",
+   "region": "near a bone",
+   "rpy_deg": [
+    167.771,
+    -36.956,
+    -147.489
+   ],
+   "shape": {
+    "half": [
+     14,
+     8.5,
+     8.5
+    ],
+    "type": "box"
+   },
+   "tenant": "bus-capacitor"
+  },
+  {
+   "centre_mm": [
+    55.9,
+    56.7,
+    -26.94
+   ],
+   "margin_mm": 0.27,
+   "part": "service-plug",
+   "region": "near a bone",
+   "rpy_deg": [
+    159.415,
+    21.705,
+    69.871
+   ],
+   "shape": {
+    "half": [
+     24.5,
+     10.5,
+     5
+    ],
+    "type": "box"
+   },
+   "tenant": "service-plug"
+  },
+  {
+   "centre_mm": [
+    50.91,
+    114.07,
+    -51.22
+   ],
+   "margin_mm": 2.05,
+   "part": "limb-fuse 1",
+   "region": "near a bone",
+   "rpy_deg": [
+    -151.57,
+    -51.339,
+    11.503
+   ],
+   "shape": {
+    "half": [
+     14,
+     7,
+     4.5
+    ],
+    "type": "box"
+   },
+   "tenant": "limb-fuse"
+  },
+  {
+   "centre_mm": [
+    14.9,
+    98.77,
+    -12.02
+   ],
+   "margin_mm": 1.83,
+   "part": "limb-fuse 2",
+   "region": "near a bone",
+   "rpy_deg": [
+    11.453,
+    3.234,
+    114.302
+   ],
+   "shape": {
+    "half": [
+     14,
+     7,
+     4.5
+    ],
+    "type": "box"
+   },
+   "tenant": "limb-fuse"
+  },
+  {
+   "centre_mm": [
+    12.7,
+    128.77,
+    -15.37
+   ],
+   "margin_mm": 2.88,
+   "part": "limb-fuse 3",
+   "region": "near a bone",
+   "rpy_deg": [
+    113.974,
+    19.858,
+    12.963
+   ],
+   "shape": {
+    "half": [
+     14,
+     7,
+     4.5
+    ],
+    "type": "box"
+   },
+   "tenant": "limb-fuse"
+  }
+ ],
+ "placed": 6,
+ "room_left": {
+  "segment": {
+   "left_l": 1.303,
+   "need_l": 1.038,
+   "ok": true
+  }
+ },
+ "run": "pl.394cce879a52",
+ "run_slack_mm": -26.73,
+ "schema": "gap-run/1",
+ "segment": "seg.pelvis",
+ "span_mm": 84.8,
+ "tight": {
+  "fatter_mm": 8.0,
+  "missing": [],
+  "placed": 6
+ },
+ "version": "1"
+}

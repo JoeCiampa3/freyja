@@ -73,7 +73,7 @@ def _ledger(root, name) -> dict:
 
 def key(content, rules: dict, inputs: dict, settings, variant: dict | None) -> str:
     """pl.<12 hex>: the content, its rules, what the run reads, the search's settings and the solver's version."""
-    doc = {"segment": content.segment, "tenants": [{k: v for k, v in t.items() if k != "name"} for t in content.tenants], "inputs": inputs,
+    doc = {"segment": content.segment, "tenants": [{k: v for k, v in t.items() if k != "name"} for t in content.placed], "inputs": inputs,
            "keep_out": (rules.get("keep_out") or {}).get(content.segment), "settings": settings.as_dict(), "seeds": list(SEEDS), "solver": solve.VERSION if content.mounted else BARE_SOLVER, "variant": variant}
     if content.mounted:
         doc["alone_mm"] = ALONE_MM
@@ -162,7 +162,7 @@ def run(root, content, rules: dict, sp=None, settings=None, variant=None, seeds=
     problem, notes = rl.build(content, rules, sp, variant)
     doc = {"schema": SCHEMA, "generated_by": "fy bodyplan place (tools/placement/runs.py)", "id": key(content, rules, inputs, st, variant), "segment": content.segment,
            "inputs": inputs, "solver": solve.VERSION if content.mounted else BARE_SOLVER, "settings": st.as_dict(), "variant": variant, "not_placed": notes["not_placed"], "estimates": sorted(set(notes["estimates"])),
-           "tenants": [{"id": t["id"], "count": t["count"], "role": t["rule"]["role"]} for t in content.tenants]}
+           "tenants": [{"id": t["id"], "count": t["count"], "role": t["rule"]["role"]} for t in content.placed]}
     if not problem.movers:
         doc.update({"outcome": "fits", "slack_mm": None, "seeds": [], "converged": True, "parts": [], "fixed": [], "margins": [], "binding": [], "proofs": [], "room_alone": [],
                     "spread": verify.spread(problem, [], notes["spread"])})
@@ -236,7 +236,7 @@ def variants_of(content, doc: dict) -> list:
     """The variants a leading content is asked: each proposed shape alone and each guess 20 % smaller or left out, and where it does not fit, each part left
     out. A mounted content is asked brief 3's questions: each part left out, the battery and computer outside, each new rule off."""
     out = []
-    for t in content.tenants if not content.mounted else ():
+    for t in content.placed if not content.mounted else ():
         r = t["rule"]
         names = [s["name"] for s in (t.get("shapes") or r.get("shapes") or r.get("options") or [])]
         if len(names) > 1:
@@ -244,7 +244,7 @@ def variants_of(content, doc: dict) -> list:
         if t.get("shapes"):
             out += [{"scale": [t["id"], SCALE]}, {"without": t["id"]}]
     if doc["outcome"] != "fits":
-        out += [{"without": t["id"]} for t in content.tenants if t["rule"]["role"] in ("reserve", "fixed", *rl.PLACED, *(("attached",) if content.mounted else ())) and (content.mounted or not t.get("shapes"))]
+        out += [{"without": t["id"]} for t in content.placed if t["rule"]["role"] in ("reserve", "fixed", *rl.PLACED, *(("attached",) if content.mounted else ())) and (content.mounted or not t.get("shapes"))]
         away = [t["id"] for t in content.tenants if t["id"] in OFF_BODY]
         out += [{"without": away}] if len(away) > 1 else []
         specs = doc["inputs"].get("regions") or {}
@@ -337,10 +337,14 @@ def place_cli(root, segment=None, board=False, probe=0, levers=0, only_picks=Fal
                 jobs = [(i, PROBE, v) for n, (i, d) in enumerate(done) if d["parts"] and (n < (probe or levers) or d["id"] in lead) for v in (variants_of if probe else levers_of)(cs[i], d)]
             else:
                 jobs = [(i, full, None) for i in idx]
-            jobs = [(i, dict(st.__dict__), v) for i, st, v in jobs if not _have(root, cs[i], rules, read[cs[i].mounted], st, v).is_file()]
+            jobs = {f.stem: (i, dict(st.__dict__), v) for i, st, v in reversed(jobs) if not (f := _have(root, cs[i], rules, read[cs[i].mounted], st, v)).is_file()}
+            jobs = sorted(jobs.values(), key=lambda j: j[0])                    # contents that differ only in their gap parts share a run
             print(f"{seg}: {len(jobs)} to run", flush=True)
             for line in parallel.ordered_map(_one, jobs, _init, (str(root), seg)):
                 print(line, flush=True)
+        if not (probe or levers):
+            from . import gaps
+            gaps.place(root, cs, rules, keep, segment)
     from bodyplan import picks
 
     from . import board as bo

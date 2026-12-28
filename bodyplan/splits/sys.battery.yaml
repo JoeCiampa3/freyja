@@ -27,6 +27,7 @@ splits:
     hosts:
       seg.thorax:
         - {id: small-pack, name: "Small battery pack, 6 or 7 cells with its own walls and BMS share", volume_l: 0.3867, count: 6, mass_kg: 0.58, confidence: estimate, source: "39 P50B cells (21.55 x 70.15 mm, 71 g) as three 13-cell strings, each in two packs of 6 and 7; every pack sized for 7: 1 mm webs, 3 mm walls, 5 mm at the cell ends, a sixth of the 130 x 65 x 15 mm BMS (0.021 l); mass 18 % over the cells, plus the BMS share (estimate)", zone: inside-cage}
+        - {id: string-switch, name: "Battery string switch with its fuse", primitive: {type: box, half: [22.5, 12.5, 6]}, count: 3, clearance_mm: 3, mass_kg: 0.03, confidence: estimate, source: "memo 170: one electronic switch and one fuse a string of two packs, 45 x 25 x 12 mm round real chips (TPS4811) and an 11 x 10 mm fuse (Littelfuse 881); the board is not designed; mass an estimate (memo 171)", zone: inside-cage}
   - id: sp.battery.six-packs-4-2
     status: proposed
     summary: "Six small packs: 4 in the chest and 2 in the belly."
@@ -34,8 +35,10 @@ splits:
     hosts:
       seg.thorax:
         - {id: small-pack, name: "Small battery pack, 6 or 7 cells with its own walls and BMS share", volume_l: 0.3867, count: 4, mass_kg: 0.58, confidence: estimate, source: "39 P50B cells (21.55 x 70.15 mm, 71 g) as three 13-cell strings, each in two packs of 6 and 7; every pack sized for 7: 1 mm webs, 3 mm walls, 5 mm at the cell ends, a sixth of the 130 x 65 x 15 mm BMS (0.021 l); mass 18 % over the cells, plus the BMS share (estimate)", zone: inside-cage}
+        - {id: string-switch, name: "Battery string switch with its fuse", primitive: {type: box, half: [22.5, 12.5, 6]}, count: 2, clearance_mm: 3, mass_kg: 0.03, confidence: estimate, source: "memo 170: one electronic switch and one fuse a string of two packs, 45 x 25 x 12 mm round real chips (TPS4811) and an 11 x 10 mm fuse (Littelfuse 881); the board is not designed; mass an estimate (memo 171)", zone: inside-cage}
       seg.abdomen:
         - {id: small-pack, name: "Small battery pack, 6 or 7 cells with its own walls and BMS share", volume_l: 0.3867, count: 2, mass_kg: 0.58, confidence: estimate, source: "39 P50B cells (21.55 x 70.15 mm, 71 g) as three 13-cell strings, each in two packs of 6 and 7; every pack sized for 7: 1 mm webs, 3 mm walls, 5 mm at the cell ends, a sixth of the 130 x 65 x 15 mm BMS (0.021 l); mass 18 % over the cells, plus the BMS share (estimate)"}
+        - {id: string-switch, name: "Battery string switch with its fuse", primitive: {type: box, half: [22.5, 12.5, 6]}, count: 1, clearance_mm: 3, mass_kg: 0.03, confidence: estimate, source: "memo 170: one electronic switch and one fuse a string of two packs, 45 x 25 x 12 mm round real chips (TPS4811) and an 11 x 10 mm fuse (Littelfuse 881); the board is not designed; mass an estimate (memo 171)"}
   - id: sp.battery.six-packs-2-4
     status: proposed
     summary: "Six small packs: 2 in the chest and 4 in the belly."
@@ -43,5 +46,7 @@ splits:
     hosts:
       seg.thorax:
         - {id: small-pack, name: "Small battery pack, 6 or 7 cells with its own walls and BMS share", volume_l: 0.3867, count: 2, mass_kg: 0.58, confidence: estimate, source: "39 P50B cells (21.55 x 70.15 mm, 71 g) as three 13-cell strings, each in two packs of 6 and 7; every pack sized for 7: 1 mm webs, 3 mm walls, 5 mm at the cell ends, a sixth of the 130 x 65 x 15 mm BMS (0.021 l); mass 18 % over the cells, plus the BMS share (estimate)", zone: inside-cage}
+        - {id: string-switch, name: "Battery string switch with its fuse", primitive: {type: box, half: [22.5, 12.5, 6]}, count: 1, clearance_mm: 3, mass_kg: 0.03, confidence: estimate, source: "memo 170: one electronic switch and one fuse a string of two packs, 45 x 25 x 12 mm round real chips (TPS4811) and an 11 x 10 mm fuse (Littelfuse 881); the board is not designed; mass an estimate (memo 171)", zone: inside-cage}
       seg.abdomen:
         - {id: small-pack, name: "Small battery pack, 6 or 7 cells with its own walls and BMS share", volume_l: 0.3867, count: 4, mass_kg: 0.58, confidence: estimate, source: "39 P50B cells (21.55 x 70.15 mm, 71 g) as three 13-cell strings, each in two packs of 6 and 7; every pack sized for 7: 1 mm webs, 3 mm walls, 5 mm at the cell ends, a sixth of the 130 x 65 x 15 mm BMS (0.021 l); mass 18 % over the cells, plus the BMS share (estimate)"}
+        - {id: string-switch, name: "Battery string switch with its fuse", primitive: {type: box, half: [22.5, 12.5, 6]}, count: 2, clearance_mm: 3, mass_kg: 0.03, confidence: estimate, source: "memo 170: one electronic switch and one fuse a string of two packs, 45 x 25 x 12 mm round real chips (TPS4811) and an 11 x 10 mm fuse (Littelfuse 881); the board is not designed; mass an estimate (memo 171)"}

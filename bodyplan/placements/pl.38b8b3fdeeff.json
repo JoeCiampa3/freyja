@@ -1,0 +1,961 @@
+{
+ "binding": [
+  {
+   "a": "small-pack 1",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -2.92,
+   "rule": "skin"
+  },
+  {
+   "a": "small-pack 1",
+   "asks_slack": true,
+   "b": "spine_l3",
+   "margin_mm": -2.92,
+   "rule": "spine"
+  },
+  {
+   "a": "small-pack 2",
+   "asks_slack": true,
+   "b": "spine_l5",
+   "margin_mm": -2.9,
+   "rule": "spine"
+  },
+  {
+   "a": "small-pack 1",
+   "asks_slack": true,
+   "b": "brake-plate 2",
+   "margin_mm": -2.9,
+   "rule": "part to part"
+  },
+  {
+   "a": "small-pack 2",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -2.9,
+   "rule": "skin"
+  },
+  {
+   "a": "small-pack 2",
+   "asks_slack": true,
+   "b": "spine_l3",
+   "margin_mm": -2.9,
+   "rule": "spine"
+  },
+  {
+   "a": "brake-switch",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -2.9,
+   "rule": "skin"
+  },
+  {
+   "a": "brake-plate 3",
+   "asks_slack": true,
+   "b": "dcdc-board",
+   "margin_mm": -2.89,
+   "rule": "part to part"
+  },
+  {
+   "a": "small-pack 2",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -2.89,
+   "rule": "end planes"
+  },
+  {
+   "a": "small-pack 2",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -2.89,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "small-pack 2",
+   "asks_slack": true,
+   "b": "brake-switch",
+   "margin_mm": -2.89,
+   "rule": "part to part"
+  },
+  {
+   "a": "small-pack 1",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -2.89,
+   "rule": "end planes"
+  },
+  {
+   "a": "small-pack 1",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -2.89,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "brake-plate 2",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -2.89,
+   "rule": "skin"
+  },
+  {
+   "a": "brake-plate 1",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -2.89,
+   "rule": "skin"
+  },
+  {
+   "a": "brake-plate 3",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -2.89,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "brake-plate 3",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -2.89,
+   "rule": "end planes"
+  },
+  {
+   "a": "dcdc-board",
+   "asks_slack": true,
+   "b": "spine_l3",
+   "margin_mm": -2.87,
+   "rule": "spine"
+  },
+  {
+   "a": "small-pack 1",
+   "asks_slack": true,
+   "b": "spine_l5",
+   "margin_mm": -2.79,
+   "rule": "spine"
+  },
+  {
+   "a": "small-pack 2",
+   "asks_slack": true,
+   "b": "brake-plate 1",
+   "margin_mm": -2.76,
+   "rule": "part to part"
+  },
+  {
+   "a": "brake-plate 3",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -2.62,
+   "rule": "skin"
+  }
+ ],
+ "converged": true,
+ "estimates": [
+  "small-pack"
+ ],
+ "fixed": [],
+ "generated_by": "fy bodyplan place (tools/placement/runs.py)",
+ "held": [
+  {
+   "gap_mm": -2.89,
+   "holder": "lower rim",
+   "part": "small-pack 1",
+   "reach_mm": 25,
+   "side": null
+  },
+  {
+   "gap_mm": -2.89,
+   "holder": "lower rim",
+   "part": "small-pack 2",
+   "reach_mm": 25,
+   "side": null
+  },
+  {
+   "gap_mm": 21.03,
+   "holder": "lower rim",
+   "part": "brake-plate 1",
+   "reach_mm": 25,
+   "side": null
+  },
+  {
+   "gap_mm": 6.24,
+   "holder": "lower rim",
+   "part": "brake-plate 2",
+   "reach_mm": 25,
+   "side": null
+  },
+  {
+   "gap_mm": -2.89,
+   "holder": "upper rim",
+   "part": "brake-plate 3",
+   "reach_mm": 25,
+   "side": null
+  },
+  {
+   "gap_mm": 2.62,
+   "holder": "lower rim",
+   "part": "brake-switch",
+   "reach_mm": 25,
+   "side": null
+  },
+  {
+   "gap_mm": -2.24,
+   "holder": "upper rim",
+   "part": "dcdc-board",
+   "reach_mm": 25,
+   "side": null
+  }
+ ],
+ "id": "pl.38b8b3fdeeff",
+ "inputs": {
+  "envelope": "1fc6d23c4c8f",
+  "ledger": "abdomen",
+  "regions": {
+   "on the chest": {
+    "base": "any",
+    "hold": [
+     "upper rim"
+    ],
+    "planes": [
+     [
+      0.6697,
+      0.0,
+      -0.7427,
+      105.12
+     ],
+     [
+      -0.1849,
+      0.0,
+      -0.9828,
+      128.45
+     ],
+     [
+      0.0,
+      -0.3092,
+      -0.951,
+      124.79
+     ],
+     [
+      0.0,
+      0.3092,
+      -0.951,
+      124.79
+     ]
+    ],
+    "reach_mm": 25
+   },
+   "on the pelvis": {
+    "base": "any",
+    "hold": [
+     "lower rim"
+    ],
+    "planes": [
+     [
+      0.6697,
+      0.0,
+      0.7427,
+      17.87
+     ],
+     [
+      -0.1849,
+      0.0,
+      0.9828,
+      4.53
+     ],
+     [
+      -0.0082,
+      -0.3091,
+      0.951,
+      4.23
+     ],
+     [
+      -0.0082,
+      0.3091,
+      0.951,
+      4.23
+     ]
+    ],
+    "reach_mm": 25
+   }
+  },
+  "shell_mm": 5.0,
+  "spine": "572cd53582d7"
+ },
+ "margins": [
+  {
+   "a": "small-pack 1",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -2.92,
+   "rule": "skin"
+  },
+  {
+   "a": "small-pack 1",
+   "asks_slack": true,
+   "b": "spine_l3",
+   "margin_mm": -2.92,
+   "rule": "spine"
+  },
+  {
+   "a": "small-pack 2",
+   "asks_slack": true,
+   "b": "spine_l5",
+   "margin_mm": -2.9,
+   "rule": "spine"
+  },
+  {
+   "a": "small-pack 1",
+   "asks_slack": true,
+   "b": "brake-plate 2",
+   "margin_mm": -2.9,
+   "rule": "part to part"
+  },
+  {
+   "a": "small-pack 2",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -2.9,
+   "rule": "skin"
+  },
+  {
+   "a": "small-pack 2",
+   "asks_slack": true,
+   "b": "spine_l3",
+   "margin_mm": -2.9,
+   "rule": "spine"
+  },
+  {
+   "a": "brake-switch",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -2.9,
+   "rule": "skin"
+  },
+  {
+   "a": "brake-plate 3",
+   "asks_slack": true,
+   "b": "dcdc-board",
+   "margin_mm": -2.89,
+   "rule": "part to part"
+  },
+  {
+   "a": "small-pack 2",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -2.89,
+   "rule": "end planes"
+  },
+  {
+   "a": "small-pack 2",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -2.89,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "small-pack 2",
+   "asks_slack": true,
+   "b": "brake-switch",
+   "margin_mm": -2.89,
+   "rule": "part to part"
+  },
+  {
+   "a": "small-pack 1",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -2.89,
+   "rule": "end planes"
+  },
+  {
+   "a": "small-pack 1",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -2.89,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "brake-plate 2",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -2.89,
+   "rule": "skin"
+  },
+  {
+   "a": "brake-plate 1",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -2.89,
+   "rule": "skin"
+  },
+  {
+   "a": "brake-plate 3",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -2.89,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "brake-plate 3",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -2.89,
+   "rule": "end planes"
+  },
+  {
+   "a": "dcdc-board",
+   "asks_slack": true,
+   "b": "spine_l3",
+   "margin_mm": -2.87,
+   "rule": "spine"
+  },
+  {
+   "a": "small-pack 1",
+   "asks_slack": true,
+   "b": "spine_l5",
+   "margin_mm": -2.79,
+   "rule": "spine"
+  },
+  {
+   "a": "small-pack 2",
+   "asks_slack": true,
+   "b": "brake-plate 1",
+   "margin_mm": -2.76,
+   "rule": "part to part"
+  },
+  {
+   "a": "brake-plate 3",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -2.62,
+   "rule": "skin"
+  },
+  {
+   "a": "dcdc-board",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -2.24,
+   "rule": "end planes"
+  },
+  {
+   "a": "dcdc-board",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -2.24,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "dcdc-board",
+   "asks_slack": true,
+   "b": "spine_l2",
+   "margin_mm": -2.16,
+   "rule": "spine"
+  },
+  {
+   "a": "small-pack 1",
+   "asks_slack": true,
+   "b": "dcdc-board",
+   "margin_mm": -1.56,
+   "rule": "part to part"
+  },
+  {
+   "a": "small-pack 1",
+   "asks_slack": true,
+   "b": "brake-plate 3",
+   "margin_mm": -1.19,
+   "rule": "part to part"
+  },
+  {
+   "a": "small-pack 1",
+   "asks_slack": true,
+   "b": "spine_l4",
+   "margin_mm": -0.88,
+   "rule": "spine"
+  },
+  {
+   "a": "small-pack 1",
+   "asks_slack": true,
+   "b": "brake-plate 1",
+   "margin_mm": -0.62,
+   "rule": "part to part"
+  },
+  {
+   "a": "small-pack 2",
+   "asks_slack": true,
+   "b": "spine_l4",
+   "margin_mm": -0.57,
+   "rule": "spine"
+  },
+  {
+   "a": "small-pack 2",
+   "asks_slack": true,
+   "b": "dcdc-board",
+   "margin_mm": 1.04,
+   "rule": "part to part"
+  },
+  {
+   "a": "brake-switch",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": 2.62,
+   "rule": "end planes"
+  },
+  {
+   "a": "brake-switch",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": 2.62,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "brake-plate 1",
+   "asks_slack": false,
+   "b": "lower rim",
+   "margin_mm": 3.97,
+   "rule": "held"
+  },
+  {
+   "a": "dcdc-board",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": 5.17,
+   "rule": "skin"
+  },
+  {
+   "a": "small-pack 1",
+   "asks_slack": true,
+   "b": "small-pack 2",
+   "margin_mm": 5.46,
+   "rule": "part to part"
+  },
+  {
+   "a": "brake-plate 2",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": 6.24,
+   "rule": "end planes"
+  },
+  {
+   "a": "brake-plate 2",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": 6.24,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "brake-plate 1",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": 7.23,
+   "rule": "planes and zones"
+  }
+ ],
+ "not_placed": [
+  {
+   "tenant": "small-pack",
+   "what": "its cables"
+  },
+  {
+   "tenant": "brake-plate",
+   "what": "its cables and the flat metal it lies on"
+  },
+  {
+   "tenant": "brake-switch",
+   "what": "its cables"
+  },
+  {
+   "tenant": "dcdc-board",
+   "what": "its cables and the metal it is cooled by"
+  }
+ ],
+ "outcome": "no fit found",
+ "parts": [
+  {
+   "axis": [
+    0.1599,
+    0.1685,
+    0.9727
+   ],
+   "centre_mm": [
+    28.71,
+    -53.4,
+    -76.71
+   ],
+   "clearance_mm": 0.0,
+   "mirrored": false,
+   "part": "small-pack 1",
+   "region": "on the pelvis",
+   "rpy_deg": [
+    1.345,
+    13.364,
+    52.297
+   ],
+   "shape_names": {
+    "small-pack": "4 on 3"
+   },
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "half": [
+      47.6,
+      23.6,
+      43
+     ],
+     "type": "box"
+    }
+   ],
+   "tenant": "small-pack"
+  },
+  {
+   "axis": [
+    -0.1744,
+    0.1376,
+    -0.975
+   ],
+   "centre_mm": [
+    23.72,
+    59.09,
+    -77.58
+   ],
+   "clearance_mm": 0.0,
+   "mirrored": false,
+   "part": "small-pack 2",
+   "region": "on the pelvis",
+   "rpy_deg": [
+    180.0,
+    12.836,
+    -38.28
+   ],
+   "shape_names": {
+    "small-pack": "4 on 3"
+   },
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "half": [
+      47.6,
+      23.6,
+      43
+     ],
+     "type": "box"
+    }
+   ],
+   "tenant": "small-pack"
+  },
+  {
+   "axis": [
+    -0.6211,
+    -0.6956,
+    -0.3611
+   ],
+   "centre_mm": [
+    74.28,
+    -2.34,
+    -81.52
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": false,
+   "part": "brake-plate 1",
+   "region": "on the pelvis",
+   "rpy_deg": [
+    112.31,
+    17.972,
+    -34.548
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "half": [
+      25,
+      18,
+      3
+     ],
+     "type": "box"
+    }
+   ],
+   "tenant": "brake-plate"
+  },
+  {
+   "axis": [
+    -0.0109,
+    -0.9842,
+    -0.1767
+   ],
+   "centre_mm": [
+    -21.49,
+    -102.55,
+    -90.27
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": false,
+   "part": "brake-plate 2",
+   "region": "on the pelvis",
+   "rpy_deg": [
+    109.977,
+    -58.86,
+    -17.918
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "half": [
+      25,
+      18,
+      3
+     ],
+     "type": "box"
+    }
+   ],
+   "tenant": "brake-plate"
+  },
+  {
+   "axis": [
+    -0.9145,
+    0.341,
+    -0.2177
+   ],
+   "centre_mm": [
+    80.61,
+    -34.43,
+    -23.49
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": false,
+   "part": "brake-plate 3",
+   "region": "on the chest",
+   "rpy_deg": [
+    160.271,
+    -76.629,
+    179.784
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "half": [
+      25,
+      18,
+      3
+     ],
+     "type": "box"
+    }
+   ],
+   "tenant": "brake-plate"
+  },
+  {
+   "axis": [
+    -0.5818,
+    -0.582,
+    -0.5682
+   ],
+   "centre_mm": [
+    46.49,
+    100.29,
+    -100.26
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": false,
+   "part": "brake-switch",
+   "region": "on the pelvis",
+   "rpy_deg": [
+    127.323,
+    -20.424,
+    -59.89
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "half": [
+      22.5,
+      17.5,
+      6
+     ],
+     "type": "box"
+    }
+   ],
+   "tenant": "brake-switch"
+  },
+  {
+   "axis": [
+    -0.0295,
+    -0.243,
+    -0.9696
+   ],
+   "centre_mm": [
+    47.07,
+    -28.59,
+    -19.79
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": false,
+   "part": "dcdc-board",
+   "region": "on the chest",
+   "rpy_deg": [
+    -176.085,
+    -13.63,
+    -113.102
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "half": [
+      35,
+      25,
+      12.5
+     ],
+     "type": "box"
+    }
+   ],
+   "tenant": "dcdc-board"
+  }
+ ],
+ "proofs": [],
+ "room_alone": [
+  {
+   "best_mm": -1.36,
+   "part": "small-pack 1"
+  },
+  {
+   "best_mm": -1.36,
+   "part": "small-pack 2"
+  },
+  {
+   "best_mm": 30.03,
+   "part": "brake-plate 1"
+  },
+  {
+   "best_mm": 30.03,
+   "part": "brake-plate 2"
+  },
+  {
+   "best_mm": 30.03,
+   "part": "brake-plate 3"
+  },
+  {
+   "best_mm": 27.9,
+   "part": "brake-switch"
+  },
+  {
+   "best_mm": 18.8,
+   "part": "dcdc-board"
+  }
+ ],
+ "sampled_slack_mm": -2.9,
+ "schema": "placement-run/1",
+ "seeds": [
+  -3.01,
+  -2.92
+ ],
+ "segment": "seg.abdomen",
+ "settings": {
+  "coarse_mm": 12.0,
+  "elite": 8,
+  "fine_mm": 4.0,
+  "lps": 60,
+  "more": 60,
+  "push": 60,
+  "refine": 6,
+  "rethrow": 12,
+  "starts": 32,
+  "throws": 24,
+  "tries": 48
+ },
+ "slack_mm": -2.92,
+ "solver": "3",
+ "spread": {
+  "segment": {
+   "left_l": 1.926,
+   "need_l": 0.558,
+   "ok": true
+  }
+ },
+ "starts_used": 32,
+ "tenants": [
+  {
+   "count": 1,
+   "id": "waist-link",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "lower-ribs",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "shell-skin",
+   "role": "wall"
+  },
+  {
+   "count": 1,
+   "id": "harness",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "sensors",
+   "role": "spread"
+  },
+  {
+   "count": 2,
+   "id": "small-pack",
+   "role": "float"
+  },
+  {
+   "count": 3,
+   "id": "brake-plate",
+   "role": "float"
+  },
+  {
+   "count": 1,
+   "id": "brake-switch",
+   "role": "float"
+  },
+  {
+   "count": 1,
+   "id": "dcdc-board",
+   "role": "float"
+  },
+  {
+   "count": 1,
+   "id": "spine-column-lumbar",
+   "role": "wall"
+  },
+  {
+   "count": 1,
+   "id": "switch-wiring",
+   "role": "spread"
+  }
+ ],
+ "variant": null
+}

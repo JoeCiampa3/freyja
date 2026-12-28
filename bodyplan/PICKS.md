@@ -3,13 +3,13 @@
 
 Choices we work with for now. They let a search look only at the body plans that carry them. **No pick is a decision, and none removes a plan.**
 
-**2 picks on. 48 of 288 body plans carry them all.**
+**4 picks on. 48 of 1152 body plans carry them all.**
 
-The best plan with the picks is bp.228c0adc198e, -39.7 mm at the thorax. The best of all plans is bp.d7e8ae827145, -21.3 mm at the pelvis. Below zero is how far a plan is short of fitting.
+The best plan with the picks is bp.39af901d5bb2, -39.7 mm at the thorax. The best of all plans is bp.79c60aa5263a, -20.0 mm at the pelvis. Below zero is how far a plan is short of fitting.
 
 | Segment | Best with the picks, mm | Best of the other plans, mm |
 |---|---|---|
-| abdomen | -13.1 | -13.1 |
+| abdomen | +18.3 | +18.8 |
 | pelvis | -16.1 | -16.1 |
 | shank | -5.4 | -5.4 |
 | thigh | -14.7 | -14.7 |
@@ -31,7 +31,7 @@ To undo a pick, set its `status` to `open` in `bodyplan/picks.yaml` and run `pyt
   - The room kept free at each hip joint shrinks a lot. It is a 53.3 mm ball now, and memo 153 asks for 55 to 60 mm.
   - A drive screw with a 2 mm lead and a published load rating is found. With one, memo 151 has the side-bend drive only 2.8 mm short alone.
 - **By itself:** pelvis -16.1 mm with it, -20.0 without; thorax -39.7 mm with it, -15.2 without
-- **Matches:** 96 of 288 plans (none of `spine-side-*` in the pelvis)
+- **Matches:** 384 of 1152 plans (none of `spine-side-*` in the pelvis)
 - **From:** memo 151 (branch claude/project-thread-6o2ic2, not merged)
 
 ### The leg is turned by a geared motor in line with the thigh bone
@@ -44,8 +44,34 @@ To undo a pick, set its `status` to `open` in `bodyplan/picks.yaml` and run `pyt
   - The thigh still does not fit once the side-swing motor's drum and bearing are shortened.
   - A way is found to turn the leg from the pelvis.
 - **By itself:** thigh -14.7 mm with it, -20.5 without
-- **Matches:** 144 of 288 plans (at least one of `leg-turn-in-bone*` in the thigh)
+- **Matches:** 576 of 1152 plans (at least one of `leg-turn-in-bone*` in the thigh)
 - **From:** memo 159 (light study, not refereed, not in the repo)
+
+### The brake resistor is three flat plates
+
+- **Why:** The battery takes most braking energy back, so the resistor only sees short bursts. Three thin steel plates and a small switch board do it in 0.05 l where the box took 0.19 l (memo 168). The eight small resistors stay as the fallback, sp.brake.small-resistors.
+- **Agreed:** Joe, 2026-12-28, on memo 168: "seems like an easy win, lets go with the flat for simplicity and keep the separate resistors as an easy fallback"
+- **What would reopen it:**
+  - Her frame turns out to have no flat metal of about 50 x 36 mm for each plate. Then, in Joe's words, the flat one loses a lot of its value.
+  - The small resistors are wanted to fill gaps round the spine motors.
+  - The plate maker's burst chart, still unread, does not cover a fall's 540 J.
+  - A motor drive that brakes into its own motor is chosen. Then no resistor is needed.
+- **By itself:** abdomen +18.3 mm with it, +18.8 without
+- **Matches:** 576 of 1152 plans (at least one of `brake-plate` in the abdomen)
+- **From:** memo 168 (light study, not refereed); memo 171 put it here
+
+### The computer's 24 V comes from a small bare converter board
+
+- **Why:** The enclosed converter is the whole reason the belly's electronics do not fit: it is 10.8 mm short by itself. The board takes 0.09 l where the box takes 0.66 l, and leaves 18.3 mm to spare (memo 171). A smaller board would still be welcome, since it could go in the chest or pelvis, but the computer can pull about 330 W for an instant (memo 169), which the smaller 190 W part cannot give (Joe, 2026-12-28). The fallback is a separate battery pack for the computer alone, about 8 cells, 0.38 l and 0.7 kg (memo 169); it is not in Harmonia yet, so it has not been placed.
+- **Agreed:** Joe, 2026-12-28, on memo 169: "go ahead with the smaller converter and keep the cells as a backup"
+- **What would reopen it:**
+  - The real board, with its capacitors, over-voltage cut-off and heat plate, comes out larger than the 70 x 50 x 25 mm estimated.
+  - Her frame has no metal near it to take the 4 to 13 W it sheds.
+  - The over-voltage cut-off that protects the computer cannot be made to work reliably. Then the separate pack is the safer choice.
+  - The computer moves out of her body, or turns out to run from the 48 V battery directly.
+- **By itself:** abdomen +18.8 mm with it, -10.8 without
+- **Matches:** 576 of 1152 plans (at least one of `dcdc-board` in the abdomen)
+- **From:** memo 169 (light study, not refereed); memo 171 put it here
 
 ## Working assumptions
 
@@ -73,13 +99,13 @@ Numbers the next study may use in place of the recorded ones. They sort no body 
 
 | Body plan | Slack, mm | Worst segment | Segments that do not fit | Rank among all |
 |---|---|---|---|---|
-| bp.228c0adc198e | -39.7 | thorax | abdomen, pelvis, shank, thigh, thorax, upper arm | 193 |
-| bp.efdab98f32dc | -39.7 | thorax | abdomen, pelvis, shank, thigh, thorax, upper arm | 195 |
-| bp.3c6507ae18da | -39.7 | thorax | abdomen, pelvis, shank, thigh, thorax, upper arm | 197 |
-| bp.6fc56432d760 | -39.7 | thorax | abdomen, pelvis, shank, thigh, thorax, upper arm | 199 |
-| bp.dfbf9723eb4e | -39.7 | thorax | abdomen, pelvis, shank, thigh, thorax, upper arm | 201 |
-| bp.05227c03e217 | -39.7 | thorax | abdomen, pelvis, shank, thigh, thorax, upper arm | 203 |
-| bp.85199d21f125 | -39.7 | thorax | abdomen, pelvis, shank, thigh, thorax, upper arm | 205 |
-| bp.7554e211d30f | -39.7 | thorax | abdomen, pelvis, shank, thigh, thorax, upper arm | 207 |
-| bp.1cfc16fab4b2 | -39.8 | thorax | abdomen, pelvis, shank, thigh, thorax, upper arm | 209 |
-| bp.aa912ee12154 | -39.8 | thorax | abdomen, pelvis, shank, thigh, thorax, upper arm | 211 |
+| bp.39af901d5bb2 | -39.7 | thorax | pelvis, shank, thigh, thorax, upper arm | 769 |
+| bp.ee569282b907 | -39.7 | thorax | pelvis, shank, thigh, thorax, upper arm | 771 |
+| bp.c1362f3d40f0 | -39.7 | thorax | pelvis, shank, thigh, thorax, upper arm | 773 |
+| bp.e64f9ed542d3 | -39.7 | thorax | pelvis, shank, thigh, thorax, upper arm | 775 |
+| bp.d12c159bee3d | -39.7 | thorax | pelvis, shank, thigh, thorax, upper arm | 785 |
+| bp.52c636d25f7b | -39.7 | thorax | pelvis, shank, thigh, thorax, upper arm | 787 |
+| bp.a8aafea7a90d | -39.7 | thorax | pelvis, shank, thigh, thorax, upper arm | 789 |
+| bp.0c26fdd1305d | -39.7 | thorax | pelvis, shank, thigh, thorax, upper arm | 791 |
+| bp.808e0b64ae2e | -39.8 | thorax | pelvis, shank, thigh, thorax, upper arm | 833 |
+| bp.bf7e5469592e | -39.8 | thorax | pelvis, shank, thigh, thorax, upper arm | 835 |

@@ -1,0 +1,22 @@
+# The brake resistor (memo 168). Joe, 2026-12-28: the flat one for simplicity, the separate resistors kept as the fallback, which could win if
+# her frame has no flat metal big enough. The flat one is a working pick (picks.yaml); the 66 x 48 x 60 mm box both replace is gone.
+schema: split-set/1
+subject: sys.brake
+summary: What burns the braking energy the battery cannot take, and where.
+splits:
+  - id: sp.brake.flat-plates
+    status: proposed
+    summary: "Three flat steel plate resistors and their switch board, in the belly on metal of the pelvis or chest rim."
+    source: "memo 168; Joe, 2026-12-28"
+    hosts:
+      seg.abdomen:
+        - {id: brake-plate, name: "Flat brake resistor, 3.3 ohm on steel (TT Electronics WDBR1)", primitive: {type: box, half: [25, 18, 3]}, count: 3, mass_kg: 0.02, confidence: estimate, source: "memo 168: 49.3 x 35.9 x 0.9 mm and 12.6 g bare, 6 mm with wires and a thermal pad; it must lie on flat metal, which nothing here checks"}
+        - {id: brake-switch, name: "Switch board of the brake resistors", primitive: {type: box, half: [22.5, 17.5, 6]}, mass_kg: 0.03, confidence: estimate, source: "memo 168: 45 x 35 x 12 mm, an estimate, not designed; mass an estimate (memo 171)"}
+  - id: sp.brake.small-resistors
+    status: proposed
+    summary: "Fallback: eight small resistors and the switch board in the gaps round the pelvis's motors."
+    source: "memo 168's fallback; Joe, 2026-12-28 (\"spaces left around parts like the spine motors\")"
+    hosts:
+      seg.pelvis:
+        - {id: brake-resistor-small, name: "Small brake resistor, 100 W in a TO-247 package (Vishay LTO100)", primitive: {type: box, half: [15, 9, 4]}, count: 8, clearance_mm: 3, mass_kg: 0.006, confidence: estimate, source: "memo 168; Vishay 50081: TO-247, at most 4 g, 52 J in 0.1 s each; 30 x 18 x 8 mm with bent leads, wire ends and a thermal pad is an estimate (memo 171)"}
+        - {id: brake-switch, name: "Switch board of the brake resistors", primitive: {type: box, half: [22.5, 17.5, 6]}, clearance_mm: 3, mass_kg: 0.03, confidence: estimate, source: "memo 168: 45 x 35 x 12 mm, an estimate, not designed; mass an estimate (memo 171)"}

@@ -16,6 +16,9 @@
 #   attached  rigid with the tenant `to`: `shape`, or one of `shapes` (`rest_l`: litres a shape leaves out, found as gap room), on the end of its axis; the pair is one body and keeps the clearance of `to`
 #   posed     its place is given and `options` say which way round it stands; it may slide along `line`
 #   float     anywhere allowed
+#   gap       a small part put in the room the placed parts leave (memo 171, tools/placement/gaps.py): it never moves them and is in no run's key.
+#             `beside`: against one of that tenant's parts, at most `within_mm` from it, each on a part of its own, in place of the region's holders;
+#             `skin_mm`: its nearest corner at most this far under the skin's inside, for a hatch
 # `regions` names where the part may be (below); `tool_mm`: clear air in front of its mounting plate for a hex key; a piece marked `grip` is the
 # face that must be held; `pieces` of an attached part are in its motor's own frame, whose z axis points out of the motor's output.
 # `either_way`: the part may point either way along its `tilt` axis.
@@ -85,9 +88,6 @@ shapes:
   small-pack:                                                    # 7 cells: a row, or 4 nested on 3
     - {name: row, type: box, half: [81.45, 13.8, 43]}
     - {name: 4 on 3, type: box, half: [47.6, 23.6, 43]}
-  switchgear:
-    - {name: brick, type: box, half: [62, 45, 25.6]}
-    - {name: long, type: box, half: [95, 30, 25.1]}
   ankle-boards:                                                  # one board a kit, side by side or stacked
     - {name: stack of 3, for_l: 0.1714, type: box, half: [32, 25.5, 26.25]}
     - {name: row of 3, for_l: 0.1714, type: box, half: [96, 25.5, 8.75]}
@@ -199,6 +199,11 @@ segments:
     computer: {role: float, regions: [in the ribs], not_placed: its cables}
     computer-cooling: {role: float, regions: [in the ribs], not_placed: its heat path to the computer and its air path}
     small-pack: {role: float, regions: [in the ribs], not_placed: its cables}
+    # memo 171: the switch box in pieces
+    string-switch: {role: gap, regions: [in the ribs], beside: small-pack, within_mm: 10, not_placed: its cables}
+    stop-board: {role: gap, regions: [in the ribs], not_placed: its cables}
+    limb-fuse: {role: gap, regions: [in the ribs], not_placed: its cables}
+    bus-capacitor: {role: gap, regions: [in the ribs], not_placed: its cables}
     spine-side-top:
       role: posed
       point: [-40.2, 0.0, -190.0]
@@ -332,9 +337,13 @@ segments:
     battery-pack: {role: float}
     # memo 148
     sensors: {role: spread}
-    switchgear: {role: float, regions: [on the pelvis, on the chest], not_placed: its cables}
     dcdc: {role: float, regions: [on the pelvis, on the chest], not_placed: its cables}
-    brake-resistor: {role: float, regions: [on the pelvis, on the chest], not_placed: its cables and what it heats}
+    # memo 171: the power electronics in small pieces
+    dcdc-board: {role: float, regions: [on the pelvis, on the chest], not_placed: its cables and the metal it is cooled by}
+    brake-plate: {role: float, regions: [on the pelvis, on the chest], not_placed: its cables and the flat metal it lies on}
+    brake-switch: {role: float, regions: [on the pelvis, on the chest], not_placed: its cables}
+    string-switch: {role: gap, regions: [on the pelvis, on the chest], beside: small-pack, within_mm: 10, not_placed: its cables}
+    switch-wiring: {role: spread}
     small-pack: {role: float, regions: [on the pelvis, on the chest], not_placed: its cables}
     spine-fe-motor:
       role: near
@@ -399,6 +408,12 @@ segments:
       source: "as hip-unit-1"
     hip1-mount: {role: attached, to: hip1-motor, pieces: [{type: cylinder, diameter: 113.5, length: 6, at: [0, 0, 24.75], grip: true}, {type: cylinder, diameter: 30, length: 35.3, at: [0, 0, 45.4]}, {type: cylinder, diameter: 42, length: 9, at: [0, 0, 67.55]}]}
     hip1-board: {role: float, mirror: true, regions: [near a bone], not_placed: its cables}
+    # memo 171: the switch box in pieces, and the fallback brake resistors
+    service-plug: {role: gap, regions: [near a bone], skin_mm: 10, not_placed: its cables and its hatch}
+    limb-fuse: {role: gap, regions: [near a bone], not_placed: its cables}
+    bus-capacitor: {role: gap, regions: [near a bone], not_placed: its cables}
+    brake-switch: {role: gap, regions: [near a bone], not_placed: its cables}
+    brake-resistor-small: {role: gap, regions: [near a bone], not_placed: its cables and the metal it is cooled by}
     s1-plate:
       role: fixed
       pieces:

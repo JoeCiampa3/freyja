@@ -36,6 +36,30 @@ picks:
       - "The joint's bearing, crossed roller or not, turns out to need more length or width than the 55 x 34 mm pair placed here."
       - "The thigh still does not fit once the side-swing motor's drum and bearing are shortened."
       - "A way is found to turn the leg from the pelvis."
+  - id: pick.flat-brake-resistor
+    status: picked
+    title: The brake resistor is three flat plates
+    rule: {segment: seg.abdomen, tenants: ["brake-plate"], present: true}
+    why: "The battery takes most braking energy back, so the resistor only sees short bursts. Three thin steel plates and a small switch board do it in 0.05 l where the box took 0.19 l (memo 168). The eight small resistors stay as the fallback, sp.brake.small-resistors."
+    agreed: "Joe, 2026-12-28, on memo 168: \"seems like an easy win, lets go with the flat for simplicity and keep the separate resistors as an easy fallback\""
+    source: "memo 168 (light study, not refereed); memo 171 put it here"
+    reopen:
+      - "Her frame turns out to have no flat metal of about 50 x 36 mm for each plate. Then, in Joe's words, the flat one loses a lot of its value."
+      - "The small resistors are wanted to fill gaps round the spine motors."
+      - "The plate maker's burst chart, still unread, does not cover a fall's 540 J."
+      - "A motor drive that brakes into its own motor is chosen. Then no resistor is needed."
+  - id: pick.small-converter-board
+    status: picked
+    title: The computer's 24 V comes from a small bare converter board
+    rule: {segment: seg.abdomen, tenants: ["dcdc-board"], present: true}
+    why: "The enclosed converter is the whole reason the belly's electronics do not fit: it is 10.8 mm short by itself. The board takes 0.09 l where the box takes 0.66 l, and leaves 18.3 mm to spare (memo 171). A smaller board would still be welcome, since it could go in the chest or pelvis, but the computer can pull about 330 W for an instant (memo 169), which the smaller 190 W part cannot give (Joe, 2026-12-28). The fallback is a separate battery pack for the computer alone, about 8 cells, 0.38 l and 0.7 kg (memo 169); it is not in Harmonia yet, so it has not been placed."
+    agreed: "Joe, 2026-12-28, on memo 169: \"go ahead with the smaller converter and keep the cells as a backup\""
+    source: "memo 169 (light study, not refereed); memo 171 put it here"
+    reopen:
+      - "The real board, with its capacitors, over-voltage cut-off and heat plate, comes out larger than the 70 x 50 x 25 mm estimated."
+      - "Her frame has no metal near it to take the 4 to 13 W it sheds."
+      - "The over-voltage cut-off that protects the computer cannot be made to work reliably. Then the separate pack is the safer choice."
+      - "The computer moves out of her body, or turns out to run from the 48 V battery directly."
 assumptions:
   - id: assume.bow-1p5-s
     status: picked

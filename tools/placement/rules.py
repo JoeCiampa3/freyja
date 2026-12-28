@@ -19,7 +19,7 @@ from . import solve
 
 RULES = "bodyplan/placement.yaml"
 SCHEMA = "placement-rules/1"
-ROLES = ("wall", "spread", "reserve", "fixed", "posed", "axis", "near", "attached", "float")
+ROLES = ("wall", "spread", "reserve", "fixed", "posed", "axis", "near", "attached", "float", "gap")
 PLACED = ("near", "float", "axis", "posed")      # the roles whose part the search moves or chooses
 RULES_OFF = ("held", "bend", "built-in")          # what a variant may switch off
 VOLUME_TOL = 0.02
@@ -49,6 +49,15 @@ class Content:
         """Its parts are placed by brief 3's rules (held, with mounts, in named regions). The others are memo 136's bare motors: they ask what they
         asked then, of the same spine column, so their runs stand."""
         return any("regions" in t["rule"] for t in self.tenants)
+
+    @property
+    def placed(self) -> list:
+        """The tenants the search answers for. The rest (role `gap`, memo 171) go into the room it leaves and are no part of its question or its key."""
+        return [t for t in self.tenants if t["rule"]["role"] != "gap"]
+
+    @property
+    def gaps(self) -> list:
+        return [t for t in self.tenants if t["rule"]["role"] == "gap"]
 
 
 def rule_for(rules: dict, segment: str, row: dict) -> dict:
@@ -151,7 +160,7 @@ def build(content: Content, rules: dict, space, variant: dict | None = None) -> 
     movers, choices, statics = [], [], []
     spread, missing, estimates = {}, [], []
     out = variant.get("without") or ()
-    rows = [t for t in content.tenants if t["id"] not in ((out,) if isinstance(out, str) else out)]
+    rows = [t for t in content.placed if t["id"] not in ((out,) if isinstance(out, str) else out)]
     for t in rows:
         r, shape = t["rule"], t["shape"]
         role = r["role"]
