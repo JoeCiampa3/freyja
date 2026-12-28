@@ -285,6 +285,9 @@ params:
     toe_tip_clear_m: 0.045
   reg_qdd: 1.0e-6
   reg_force: 1.0e-4                  # on forces scaled by body weight / 8
+  # the QP's solver: dual (wbc_dual, exact, warm started from the last answer's active limits) or osqp (what every run up to memo 129s
+  # used). osqp's eps_abs and eps_rel are for both how far a limit may be broken before the step counts as without a solution
+  qp_solver: dual
   osqp: {eps_abs: 1.0e-5, eps_rel: 1.0e-5, max_iter: 4000, polishing: false, verbose: false, warm_starting: true, adaptive_rho: true}
   # torque ceilings: gates.yaml common.torque_sanity_nm (the brief lets the controller know them), used to this share
   torque_limit_use: 0.98

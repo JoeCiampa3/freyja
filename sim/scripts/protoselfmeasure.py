@@ -5,7 +5,7 @@ only, never a gate.
 
 The routine (Routine), once per body and before any task, on the level floor she starts on. A first look: she stands and crouches once.
 Then, corrected by what the look found, she moves her weight slowly to the left, right, front and back in a deep crouch and upright, and
-bows her trunk (plan), about 42 s. If a weak body has to take a step, its measuring ends there; she straightens up, stands again and goes on, with what
+bows her trunk (plan), about 33 s. If a weak body has to take a step, its measuring ends there; she straightens up, stands again and goes on, with what
 is known by then, after the place that made her step (MAX_ROUNDS at most). It reads the joint sensors, the tilt sensor, the torques she
 asked for, and four vertical load cells under the corners of each sole. The load cells are NEW: the controller's own observation has the
 whole foot force, but not where it acts. Each cell has a gain error of its own (CELL_GAIN).

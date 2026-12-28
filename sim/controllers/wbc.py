@@ -66,6 +66,7 @@ def _helper(name):
 
 wbc_model = _helper("wbc_model")
 wbc_balance = _helper("wbc_balance")
+wbc_dual = _helper("wbc_dual")
 wbc_qp = _helper("wbc_qp")
 wbc_step = _helper("wbc_step")
 wbc_walk = _helper("wbc_walk")
@@ -86,23 +87,23 @@ def _base(name: str) -> str:
 
 def rotvec(R) -> np.ndarray:
     """The rotation vector of a rotation matrix (axis times angle)."""
-    c = max(-1.0, min(1.0, (np.trace(R) - 1.0) / 2.0))
-    a = math.acos(c)
-    v = np.array([R[2, 1] - R[1, 2], R[0, 2] - R[2, 0], R[1, 0] - R[0, 1]])
-    if a < 1e-9:
-        return 0.5 * v
-    return v * (a / (2.0 * math.sin(a)))
+    (r00, r01, r02), (r10, r11, r12), (r20, r21, r22) = np.asarray(R).tolist()
+    a = math.acos(max(-1.0, min(1.0, (r00 + r11 + r22 - 1.0) / 2.0)))
+    k = 0.5 if a < 1e-9 else a / (2.0 * math.sin(a))
+    return np.array([(r21 - r12) * k, (r02 - r20) * k, (r10 - r01) * k])
 
 
 def rotmat(v) -> np.ndarray:
     """The rotation matrix of a rotation vector (Rodrigues)."""
-    v = np.asarray(v, dtype=float)
-    a = float(np.linalg.norm(v))
+    x, y, z = np.asarray(v, dtype=float).tolist()
+    a = math.sqrt(x * x + y * y + z * z)
     if a < 1e-12:
         return np.eye(3)
-    k = v / a
-    K = np.array([[0.0, -k[2], k[1]], [k[2], 0.0, -k[0]], [-k[1], k[0], 0.0]])
-    return np.eye(3) + math.sin(a) * K + (1.0 - math.cos(a)) * (K @ K)
+    x, y, z = x / a, y / a, z / a
+    s, c = math.sin(a), 1.0 - math.cos(a)
+    return np.array([[1.0 - c * (y * y + z * z), c * x * y - s * z, c * x * z + s * y],
+                     [c * x * y + s * z, 1.0 - c * (x * x + z * z), c * y * z - s * x],
+                     [c * x * z - s * y, c * y * z + s * x, 1.0 - c * (x * x + y * y)]])
 
 
 def foot_level_acc(R, kp) -> np.ndarray:
@@ -124,6 +125,7 @@ class Controller:
         # which of the two is in use, changed only when she starts or stops walking
         self._walk_set = False
         self._extend = None
+        self._walk_torque = None                                  # _torque_ceiling's last answer, and what it was for
         self._low = None                                          # the swing foot's lowest point's path (_low_path)
         self.dt = float(p["dt"])
         self.rate_hz = float(p["rate_hz"])
@@ -141,7 +143,8 @@ class Controller:
         self.qp = wbc_qp.WholeBodyQP(r.nv, self.n_points, len(SIDES), r.act_dofs, self.tau_max, mu=p["friction_mu"], fz_min=p["fz_min_n"],
                                      fz_max=p["fz_max_n"], force_scale=r.mass * r.g / self.n_points, reg_qdd=p["reg_qdd"], reg_f=p["reg_force"],
                                      osqp_settings=dict(p.get("osqp", {})), passive_dofs=r.passive_dofs,
-                                     n_extra=self.arm_limits.n_rows if self.arm_limits is not None else 0)
+                                     n_extra=self.arm_limits.n_rows if self.arm_limits is not None else 0,
+                                     dual={"osqp": None, "dual": wbc_dual}[p.get("qp_solver", "osqp")])
         self.balance = wbc_balance.DCMBalance(p, r.g)
         self.stepper = wbc_step.Stepper(p, wbc_balance.convex_hull, wbc_balance.clip_to_polygon)
         # M3 pass 1: the walk's planner (wbc_walk.py); it starts only on a forward speed command
@@ -883,11 +886,13 @@ class Controller:
         if not slow:
             return self.tau_full
         fast, share = self.p.get("walk_torque_max_fast_nm") or slow, self.walker.roll_share()
-        walk = np.array([float(slow.get(_base(n), np.inf)) for n in self.robot.actuated])
-        top = np.array([float(fast.get(_base(n), slow.get(_base(n), np.inf))) for n in self.robot.actuated])
-        named = np.isfinite(walk)
-        walk[named] += (top[named] - walk[named]) * share
-        return np.minimum(self.tau_full, walk)
+        if self._walk_torque is None or self._walk_torque[0] is not slow or self._walk_torque[1] is not fast or self._walk_torque[2] != share:
+            walk = np.array([float(slow.get(_base(n), np.inf)) for n in self.robot.actuated])
+            top = np.array([float(fast.get(_base(n), slow.get(_base(n), np.inf))) for n in self.robot.actuated])
+            named = np.isfinite(walk)
+            walk[named] += (top[named] - walk[named]) * share
+            self._walk_torque = (slow, fast, share, np.minimum(self.tau_full, walk))
+        return self._walk_torque[3]
 
     def _arms_out_moment(self):
         """M6: the moment about her shoulders of the arms whose pose is commanded, with what she feels in the hands, N m, positive
@@ -1520,7 +1525,10 @@ class Controller:
         # posture of every hinge but the passive toes (their acceleration is the dynamics', zero torque, a hard row: a posture
         # target on it is met cheapest by letting the whole body fall) and the support knees (the knee task's). M2 session 2 tried
         # leaving the support legs out of it (it held the centre of mass back in a stagger): the backward diagonal shoves then fell
-        own = ~np.isin(r.hinge_dofs, r.passive_dofs) & ~np.isin(r.hinge_dofs, kdofs + sw_dofs)
+        own = np.ones(r.nv, dtype=bool)
+        own[r.passive_dofs] = False
+        own[kdofs + sw_dofs] = False
+        own = own[r.hinge_dofs]
         S = np.zeros((int(own.sum()), r.nv))
         S[np.arange(int(own.sum())), r.hinge_dofs[own]] = 1.0
         dq = ref["stance"]["dq"]
@@ -1550,8 +1558,7 @@ class Controller:
         self.planned = [*self.planned, np.array(res["qdd"], dtype=float)][-self.n_ahead:] if self.n_ahead else []    # as long as the delay
         tau = np.clip(res["tau"][r.act_dofs], -self.tau_max, self.tau_max)
         tau = tau * self._load_scale(fz, support, res["f"])
-        resid = {n: float(np.linalg.norm(J @ res["qdd"] - b)) for n, J, b, _ in tasks}   # the QP's task residuals
-        self.last = {"res": res, "balance": dict(self.balance.last), "com": com, "vcom": vcom, "xi": xi, "state": st.state, "resid": resid,
+        self.last = {"res": res, "balance": dict(self.balance.last), "com": com, "vcom": vcom, "xi": xi, "state": st.state, "tasks": tasks,
                      "support": support, "points": all_pts, "balance_hull": hull, "hip_ref": hip_ref, "hip_goal": z_goal,
                      "knee_target": knee_t, "toe_off": dict(self.toe), "foot_eq": list(foot_eq), "posture_dofs": r.hinge_dofs[own].tolist(),
                      "toe_state": dict(self.toe_state), "swing_rows": swing_rows,
@@ -1711,7 +1718,7 @@ class Controller:
         floor = ref["floor_z"]
 
         def both():
-            hull = (wbc_step.min_share_hull(feet, margin, st.share, st.hull_of) if st.share > 0.0
+            hull = (st.shared_hull(feet, margin) if st.share > 0.0
                     else st.hull_of(wbc_step.feet_points(feet, SIDES, margin)))
             a = bal(com, vcom, np.array([*(ref["aim"] + self.centre_i), 0.0]), hull, floor, xi_ref_vel=self.aim_vel)
             return a, dict(bal.last)

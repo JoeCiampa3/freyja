@@ -787,7 +787,7 @@ def test_the_knee_range_guard_is_a_guard_only_and_the_knees_are_held_near_straig
         lo = r.act_range[i, 0] + m
         assert math.isclose(dn[i], min(2.0 * (lo - q[i] - qd[i] * H) / H ** 2, float(P["joint_limit_acc_max"])), abs_tol=1e-9)
     # the start pose is straight (knee about 0); the knee task asks both knees toward stand_knee_deg (flexion, positive)
-    assert "knee" in ctrl.last["resid"] and "com_z" not in ctrl.last["resid"]
+    assert "knee" in ctrl.last["task_w"] and "com_z" not in ctrl.last["task_w"]
     for i in knee:
         assert q[i] < math.radians(KNEE_DEG) and ctrl.last["res"]["qdd"][r.act_dofs[i]] > 0.0
 
@@ -1525,12 +1525,12 @@ def test_there_is_no_centre_of_mass_height_task_and_the_knee_task_outranks_the_p
     su, mod = _setup()
     ctrl = mod.controller()
     mod.act(_obs(su, 0.0))
-    assert "com_z" not in ctrl.last["resid"] and "knee" in ctrl.last["resid"]
+    assert "com_z" not in ctrl.last["task_w"] and "knee" in ctrl.last["task_w"]
     c = ctrl.robot.sole_frame("right")[0]
     ctrl.stepper.enabled = False
     ctrl.stepper.begin_swing(0.002, "right", c, c[:2] + np.array([0.2, 0.0]), ctrl.ref["floor_z"])
     mod.act(_obs(su, 0.002, right=0.0, left=1.0))
-    assert "com_z" not in ctrl.last["resid"] and "knee" in ctrl.last["resid"]
+    assert "com_z" not in ctrl.last["task_w"] and "knee" in ctrl.last["task_w"]
 
 
 def test_the_toe_off_rule_rolls_a_trailing_foot_onto_its_ball_with_hysteresis():
@@ -1909,14 +1909,14 @@ def test_while_a_foot_swings_its_knee_is_a_joint_space_task_out_of_the_posture_t
     ctrl.stepper.begin_swing(t0, "right", c, c[:2] + np.array([0.25, -0.02]), ctrl.ref["floor_z"])
     dof = int(r.hinge_dofs[r.hinge_names.index("knee_right")])
     mod.act(_obs(su, t0 + 0.002, right=0.0, left=1.0))
-    assert "swing_knee" in ctrl.last["resid"] and dof not in ctrl.last["posture_dofs"]
+    assert "swing_knee" in ctrl.last["task_w"] and dof not in ctrl.last["posture_dofs"]
     assert ctrl.last["knee_target"]["right"] > float(su.data.qpos[r.hinge_qadr[r.hinge_names.index("knee_right")]]) - 1e-9
     T = ctrl.stepper.T_swing
     # pass 8: with the pre-swing off the knee task is released after the fold's hand-over (here at the fold's end: this frozen knee
     # never bends) and its blend; the intent is unchanged
     mod.act(_obs(su, t0 + float(P["swing_fold_s"]) + 0.002, right=0.0, left=1.0))
     mod.act(_obs(su, t0 + float(P["swing_knee_release_share"]) * T + 0.002, right=0.0, left=1.0))
-    assert "swing_knee" not in ctrl.last["resid"] and dof in ctrl.last["posture_dofs"]
+    assert "swing_knee" not in ctrl.last["task_w"] and dof in ctrl.last["posture_dofs"]
 
 
 # ------------------------------------------------------------------------------ M2 session 3 pass 8: the catch step's fold
@@ -2004,7 +2004,7 @@ def test_a_catch_steps_foot_task_gives_up_its_height_while_the_knee_folds_and_ta
     k0 = float(su.data.qpos[r.hinge_qadr[jk]])
     zh = float(P["swing_fold_z_hold_s"])
     mod.act(_obs(su, t0 + 0.002, right=0.0, left=1.0))
-    assert ctrl.last["swing_fold"] == 1.0 and "swing_knee" in ctrl.last["resid"]
+    assert ctrl.last["swing_fold"] == 1.0 and "swing_knee" in ctrl.last["task_w"]
     assert abs(ctrl.last["knee_target"]["right"] - m.swing_fold_knee(0.002, k0, P)[0]) < 1e-9
     g = ctrl.last["swing_row_scale"]                                  # fore-aft, sideways, vertical, then the three attitude rows
     assert np.allclose(g[[0, 1, 3, 4, 5]], 1.0) and abs(g[2] - (1.0 - 0.002 / zh)) < 1e-9
@@ -2020,7 +2020,7 @@ def test_a_catch_steps_foot_task_gives_up_its_height_while_the_knee_folds_and_ta
     mod.act({**_obs(su, th + 0.5 * float(P["swing_fold_blend_s"]), right=0.0, left=1.0), "qpos": q})
     assert 0.0 < ctrl.last["swing_fold"] < 1.0 and 0.0 < ctrl.last["swing_row_scale"][2] < 1.0
     mod.act({**_obs(su, th + float(P["swing_fold_blend_s"]) + 0.002, right=0.0, left=1.0), "qpos": q})
-    assert "swing_knee" not in ctrl.last["resid"] and np.allclose(ctrl.last["swing_row_scale"], 1.0)
+    assert "swing_knee" not in ctrl.last["task_w"] and np.allclose(ctrl.last["swing_row_scale"], 1.0)
 
 
 def test_the_forward_full_shove_lifts_the_foot_on_a_bent_knee_without_lifting_her():
@@ -2221,7 +2221,7 @@ def test_during_the_pre_swing_the_foot_rolls_on_its_ball_its_knee_follows_the_pr
     _, TR = r.toe_frame("right")
     _, jrt = r.jac_point(r.toe["right"], r.body_pos(r.toe["right"]))
     assert np.allclose(J6[5], TR[:, 1] @ jrt, atol=1e-12)            # the sixth row keeps the toe flat: the heel is free to rise
-    assert "swing_knee" in ctrl.last["resid"]                         # the knee follows the profile from the unload's start
+    assert "swing_knee" in ctrl.last["task_w"]                         # the knee follows the profile from the unload's start
     jk = r.hinge_names.index("knee_right")
     assert r.hinge_dofs[jk] not in ctrl.last["posture_dofs"]
     tc, _ = r.toe_frame("right")
