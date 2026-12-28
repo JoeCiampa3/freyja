@@ -20,9 +20,10 @@ import protometrics as pm  # noqa: E402
 import protoplants as pp  # noqa: E402
 
 GATES_FILE = REPO / "sim" / "scenarios" / "proto" / "gates.yaml"
-GATES_SHA256 = "ae0687efb0722c944669a976da9daa76f7990b7034dc0396771973a8d4b0c712"   # brief section 4.1: only Joe changes the file
+GATES_SHA256 = "8e5defeeba00460d2e97599494de9fa1eb82b6d3a7019d0de06dc71e01616702"   # brief section 4.1: only Joe changes the file
 # (10f795fef094... as dispatched; 489cd157612a... after Joe asked for stand.quiet.knee_flexion_max_deg, 2026-12-17;
-# ae0687efb072... after Joe's yes to walking_rules.contact_gap, 2026-12-24)
+# ae0687efb072... after Joe's yes to walking_rules.contact_gap, 2026-12-24; 8e5defeeba00... after Joe's yes to common.arm_limits
+# and the elbow's 8.5 N m, 2026-12-27)
 GATES = yaml.safe_load(GATES_FILE.read_text(encoding="utf-8"))
 
 
@@ -59,14 +60,14 @@ def test_every_metric_the_brief_lists_has_a_plant():
 
 def test_every_failing_metric_a_rule_set_can_return_has_a_plant():
     planted = {p[1] for p in pp.PLANTS}
-    for rules in (["fall", "joints", "torque_sanity", "leg_self_contact", "standing_rules"], ["walking_rules"]):
+    for rules in (["fall", "joints", "torque_sanity", "arm_limits", "leg_self_contact", "standing_rules"], ["walking_rules"]):
         for f in pm.apply_rules(pp.clean_walk(), GATES, rules):
             assert f["metric"] in planted or f["metric"] == "arm_body_contact", f["metric"]
 
 
 def test_the_clean_traces_pass_every_rule_of_their_gates():
-    stand = pm.apply_rules(pp.clean_stand(), GATES, ["fall", "joints", "torque_sanity", "leg_self_contact", "standing_rules"])
-    walk = pm.apply_rules(pp.clean_walk(), GATES, ["fall", "joints", "torque_sanity", "leg_self_contact", "walking_rules"])
+    stand = pm.apply_rules(pp.clean_stand(), GATES, ["fall", "joints", "torque_sanity", "arm_limits", "leg_self_contact", "standing_rules"])
+    walk = pm.apply_rules(pp.clean_walk(), GATES, ["fall", "joints", "torque_sanity", "arm_limits", "leg_self_contact", "walking_rules"])
     assert all(f["ok"] for f in stand + walk), [f for f in stand + walk if not f["ok"]]
 
 
@@ -88,7 +89,7 @@ def test_run_all_reports_every_plant_and_one_miss_spoils_it(monkeypatch):
     assert [p["name"] for p in r["plants"] if not p["caught"]] == ["flight: neither foot loaded"]
 
 
-METRIC_FUNCTIONS = ["fall", "torque_sanity", "passive_untouched", "locked_joints", "joint_range", "leg_self_contact", "cop_margin", "no_step",
+METRIC_FUNCTIONS = ["fall", "torque_sanity", "arm_limits", "passive_untouched", "locked_joints", "joint_range", "leg_self_contact", "cop_margin", "no_step",
                     "foot_slip", "foot_yaw_slip", "loaded_foot_roll", "scuff", "flight", "quiet_excursion", "push_recovery", "at_rest",
                     "step_count", "mean_speed", "lateral_deviation", "final_heading", "cadence", "trunk_pitch_swing", "knee_bend",
                     "circle_radius", "heading_change", "leg_length", "turn_time", "turn_drift", "final_position", "arm_pose"]
@@ -219,7 +220,7 @@ def test_base_name_strips_the_side_only():
 def test_torque_value_is_the_share_of_the_limit_and_names_the_joint():
     tr = pp.clean_stand(1.0)
     tr["tau"][10, tr["joints"].index("knee_right")] = -158.5     # half of the knee's 317
-    tr["tau"][20, tr["joints"].index("elbow_right")] = 9.75      # three quarters of the elbow's 13
+    tr["tau"][20, tr["joints"].index("elbow_right")] = 6.375     # three quarters of the elbow's 8.5
     f = pm.torque_sanity(tr, GATES["common"]["torque_sanity_nm"])
     assert f["ok"] and f["value"] == pytest.approx(0.75) and "elbow_right" in f["detail"] and f["at_s"] == pytest.approx(0.04)
 

@@ -42,6 +42,7 @@ REPO = proto.REPO
 SCHEMA = "proto-arms/1"
 SIDE = "right"
 JOINTS = proto.ARM_JOINTS
+ELBOW_NM = 13.0                        # the elbow's ceiling here (scenario()): gates.yaml's until 2026-12-27
 SPEEDS = (110.0, 180.0, 222.0, 332.0)
 LOADS = (0.0, 1.0)                     # kg at the hand's centre of mass (record 0008's design payload); she is not told
 # deg, the model's own signs; what is not named stays hanging. swing: the wave's amplitude about the pose
@@ -164,7 +165,11 @@ def hand_speed(trace, wanted: Wanted, model, every_s=0.005) -> float:
 
 
 def scenario(walking: bool) -> dict:
-    return proto.load_scenario("walk-0p5" if walking else "stand")
+    """The gate's scenario without the arm's design limits (memo 129r): this study asks what a movement needs, and those limits came
+    out of it. The elbow gets the 13 N m it had then."""
+    scn = proto.load_scenario("walk-0p5" if walking else "stand")
+    p = {k: v for k, v in scn["params"].items() if k != "arm_limits"}
+    return {**scn, "params": {**p, "torque_limit_nm": {**p["torque_limit_nm"], "elbow": ELBOW_NM}}}
 
 
 def run_one(move: str, speed: float, kg: float, seed: int = 0, *, walking=False, lead=True, replay=None) -> dict:
@@ -184,6 +189,7 @@ def run_one(move: str, speed: float, kg: float, seed: int = 0, *, walking=False,
         command = proto.Command(c, float(su.data.qpos[proto._root_qposadr(su.derived.model)]))
     sim = proto.simulate(su, driver, duration_s=round(wanted.stop_s, 2), command=command, arms=wanted, fall=gates["common"]["fall"],
                          keep_qpos_every=16 if replay else None)
+    gates["common"]["torque_sanity_nm"]["elbow"] = ELBOW_NM
     found = pm.apply_rules(sim.trace, gates, ["fall", "joints", "torque_sanity", "leg_self_contact"] + ([] if walking else ["standing_rules"]))
     if walking:                                  # from the end of the opening stand, as proto.walking_rules_from_s has it for the gates
         found += pm.apply_rules(proto.subtrace(sim.trace, float(c["stand_s"])), gates, ["walking_rules"])
@@ -263,7 +269,7 @@ def main(argv=None) -> int:
             keep(w, _job(w))
     ordered = [rows[w] for w in work]
     result = {"schema": SCHEMA, "generated_by": f"fy proto arms{' --walking' if a.walking else ''}{' --plain' if a.plain else ''}", "dev": int(a.dev), "complete": int(whole),
-              "walking": int(a.walking), "lead": int(not a.plain), "inputs": hashed, "limits_nm": {j: proto.load_gates()["common"]["torque_sanity_nm"][j] for j in JOINTS},
+              "walking": int(a.walking), "lead": int(not a.plain), "inputs": hashed, "limits_nm": {j: ELBOW_NM if j == "elbow" else proto.load_gates()["common"]["torque_sanity_nm"][j] for j in JOINTS},
               "movements": MOVES, "worst": worst(ordered), "runs": ordered}
     base = REPO / ".fy-cache" / "proto" if a.dev else REPO / "sim" / "benchmarks"
     path = pr.write(result, base / f"proto_arms{'-walking' if a.walking else ''}{'-plain' if a.plain else ''}.json")

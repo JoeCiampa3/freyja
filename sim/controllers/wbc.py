@@ -70,6 +70,7 @@ wbc_qp = _helper("wbc_qp")
 wbc_step = _helper("wbc_step")
 wbc_walk = _helper("wbc_walk")
 wbc_learn = _helper("wbc_learn")
+wbc_arms = _helper("wbc_arms")
 SIDES = wbc_model.SIDES
 LEG = ("hip_fe", "hip_aa", "hip_ier", "knee", "ankle_pdflex", "ankle_ie")
 ANKLE = ("ankle_pdflex", "ankle_ie")
@@ -130,13 +131,17 @@ class Controller:
         limits = p["torque_limit_nm"]
         scale = float(p.get("torque_limit_use", 1.0))
         self.tau_full = self.tau_max = np.array([float(limits[_base(n)]) * scale for n in r.actuated])
+        # how fast and how hard each arm may move (wbc_arms), only with arm_limits
+        self.arm_limits = wbc_arms.ArmLimits(p["arm_limits"], r) if p.get("arm_limits") else None
+        self.arm_freed = 0                                       # control steps solved without the arms' speed rows (_solve)
         self.inset = float(p["contact_inset_m"])
         self.front_inset = float(p.get("contact_front_inset_m", self.inset))
         self.single_inset = float(p.get("contact_single_inset_m", self.inset))
         self.n_points = 4 * len(SIDES)
         self.qp = wbc_qp.WholeBodyQP(r.nv, self.n_points, len(SIDES), r.act_dofs, self.tau_max, mu=p["friction_mu"], fz_min=p["fz_min_n"],
                                      fz_max=p["fz_max_n"], force_scale=r.mass * r.g / self.n_points, reg_qdd=p["reg_qdd"], reg_f=p["reg_force"],
-                                     osqp_settings=dict(p.get("osqp", {})), passive_dofs=r.passive_dofs)
+                                     osqp_settings=dict(p.get("osqp", {})), passive_dofs=r.passive_dofs,
+                                     n_extra=self.arm_limits.n_rows if self.arm_limits is not None else 0)
         self.balance = wbc_balance.DCMBalance(p, r.g)
         self.stepper = wbc_step.Stepper(p, wbc_balance.convex_hull, wbc_balance.clip_to_polygon)
         # M3 pass 1: the walk's planner (wbc_walk.py); it starts only on a forward speed command
@@ -1539,7 +1544,8 @@ class Controller:
         ts = time.perf_counter()
         res = self._solve(Jc, [(J, b, wt) for _, J, b, wt in tasks], foot_eq, sup_pts, fz_scale, self._range_bounds(self._landing_knee(t, push)),
                           min_load, max_load, fz_min_scale=fz_min_scale, passive_acc=self._passive_acc(),
-                          mu_scale=mu_scale, reg_t=self._friction_reg(), lean=self._leg_lines(all_pts))
+                          mu_scale=mu_scale, reg_t=self._friction_reg(), lean=self._leg_lines(all_pts),
+                          extra=self.arm_limits.rows(self.hand_kg) if self.arm_limits is not None else None)
         self.solve_s.append(time.perf_counter() - ts)
         self.planned = [*self.planned, np.array(res["qdd"], dtype=float)][-self.n_ahead:] if self.n_ahead else []    # as long as the delay
         tau = np.clip(res["tau"][r.act_dofs], -self.tau_max, self.tau_max)
@@ -1597,6 +1603,13 @@ class Controller:
             self.qp.solver_fail -= 1                      # one control step, one failure at most
             res = self.qp.solve(r.M, r.h, Jc, tasks, foot_eq, *args, **kw)
         self.qp_continued += int(more > 0 and res["ok"])
+        if not res["ok"] and kw.get("extra") is not None:
+            # an arm that is already too fast may not be brought back as hard as its speed rows ask within its torque: that step without them
+            e = kw["extra"]
+            kw["extra"] = {**e, "lo": np.where(e["speed"], -np.inf, e["lo"]), "hi": np.where(e["speed"], np.inf, e["hi"])}
+            self.qp.solver_fail -= 1                      # one control step, one failure at most
+            res = self.qp.solve(r.M, r.h, Jc, tasks, foot_eq, *args, **kw)
+            self.arm_freed += int(res["ok"])
         if res["ok"] or not any(self.toe.values()):
             return res
         freed = []
@@ -1798,7 +1811,7 @@ class Controller:
         s = np.array(self.solve_s) * 1e3 if self.solve_s else np.zeros(1)
         a = np.array(self.act_s) * 1e3 if self.act_s else np.zeros(1)
         return {"calls": self.calls, "qp_failures": self.qp.solver_fail, "qp_toe_freed": self.toe_freed, "qp_tip_held": self.tip_held,
-                "qp_continued": self.qp_continued, "qp_vars": self.qp.nx, "qp_constraints": self.qp.nc,
+                "qp_continued": self.qp_continued, "qp_arms_freed": self.arm_freed, "qp_vars": self.qp.nx, "qp_constraints": self.qp.nc,
                 "solve_ms_mean": float(s.mean()), "solve_ms_p99": float(np.percentile(s, 99)), "act_ms_mean": float(a.mean())}
 
 

@@ -210,7 +210,7 @@ params:
   walk_spin_share: 0.7
   # M4 (walking up to 1.4 m/s; memo 129j, wbc_walk.py items a to n). Values BY TRIAL on practice walks at 1.4 m/s unless said
   # otherwise
-  param_file: sim/scenarios/proto/learned.yaml   # what she learned on practice walks at 1.4 m/s (fy proto learn, memo 129q); without this
+  param_file: [sim/scenarios/proto/learned.yaml, sim/scenarios/proto/arm_limits.yaml]   # the arms' design limits, and what she learned on practice walks at 1.4 m/s (fy proto learn, memo 129q); without this
                                      # line she is the controller of memo 129p
   walk_command_lag_s: 1.0            # she walks this long behind the command, so the plan knows the speeds ahead
   walk_slow_lag_s: 1.0               # while the command falls her steps stay as quick as they were this long ago, and get shorter
@@ -288,4 +288,4 @@ params:
   # torque ceilings: gates.yaml common.torque_sanity_nm (the brief lets the controller know them), used to this share
   torque_limit_use: 0.98
   torque_limit_nm: {hip_fe: 277, hip_aa: 245, hip_ier: 114, knee: 317, ankle_pdflex: 363, ankle_ie: 225, lsj_fe: 285, lsj_lat: 131,
-                    lsj_ax: 34, shoulder_fe: 37, shoulder_aa: 37, shoulder_ier: 37, elbow: 13}
+                    lsj_ax: 34, shoulder_fe: 37, shoulder_aa: 37, shoulder_ier: 37, elbow: 8.5}

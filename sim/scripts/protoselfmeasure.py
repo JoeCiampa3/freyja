@@ -5,20 +5,22 @@ only, never a gate.
 
 The routine (Routine), once per body and before any task, on the level floor she starts on. A first look: she stands and crouches once.
 Then, corrected by what the look found, she moves her weight slowly to the left, right, front and back in a deep crouch and upright, and
-bows her trunk (plan), about 32 s. If a weak body has to take a step, its measuring ends there; she stands again and goes on, with what
+bows her trunk (plan), about 42 s. If a weak body has to take a step, its measuring ends there; she straightens up, stands again and goes on, with what
 is known by then, after the place that made her step (MAX_ROUNDS at most). It reads the joint sensors, the tilt sensor, the torques she
 asked for, and four vertical load cells under the corners of each sole. The load cells are NEW: the controller's own observation has the
 whole foot force, but not where it acts. Each cell has a gain error of its own (CELL_GAIN).
 
-  - The tilt sensor (posture). Two things tell her how she really stands. The floor is level, so both soles are; her leg angles then give
-    the pelvis's tilt. And at rest her centre of mass is over the centre of pressure. Each has errors of its own: the joint sensors, and
-    masses that differ from the model's. So the tilt, the leg sensors' errors and the masses are solved for together, least squares with
-    PRIORS for how large each may be. Only the tilt is corrected; the rest is what it could be mistaken for.
-  - The motors (strength). Each leg joint's real torque follows from what the floor pushes up with and from the leg's own weight. The
-    load cells do not feel sideways forces, so those are unknowns too, solved for with the shares: for every joint j and moment t
-        share_j x asked_j(t) + offset_j = (M a + h - J^T f)_j(t)
-    least squares over the whole routine, with PRIORS that keep what she cannot tell apart near "as told". Hip twist carries almost
-    nothing in standing, so it stays near its prior. The lower back and the arms are not measured and stay as they are.
+Two things follow from that, solved for together (solve), because the errors of one pass for the other:
+
+  - The tilt sensor. The floor is level, so both soles are; her leg angles then give the pelvis's tilt. And at rest her centre of mass is
+    over the centre of pressure.
+  - The motors. Each leg joint's real torque follows from what the floor pushes up with and from the leg's own weight:
+        share_j x asked_j + offset_j = (M a + h - J^T f)_j        for every joint j at every place
+    A forward hip carries little in standing, so she bows up to 10 deg to load it.
+
+The joint sensors, the masses, the load cells' gains and the sideways forces the cells do not feel are all a little unknown too, so they
+are unknowns of the same least squares, with PRIORS for how large each may be. Only the tilt and the shares are corrected. Hip twist
+carries almost nothing in standing, so it stays near its prior. The lower back and the arms are not measured and stay as they are.
 
 What is corrected (Corrected, between the controller and her body): the tilt reading is turned back, and each leg joint is asked for
 1 / share as much. That is right for a motor that gives a constant share of what it is asked for and still has the torque to give more.
@@ -51,23 +53,35 @@ CELL_GAIN = 0.01                       # each load cell's reading is off by up t
 CROUCH_DEG = (3.0, 35.0)               # the depths; the first is how she stands in every task
 # where her weight goes (m: forward, left of where she stands) and how far the trunk bows forward (deg); the bow is what loads the hips
 PLACES = {"middle": (0.0, 0.0, 0.0), "left": (0.0, 0.055, 0.0), "right": (0.0, -0.055, 0.0), "front": (0.04, 0.0, 0.0), "back": (-0.03, 0.0, 0.0)}
-BOW = (0.0, 0.0, 5.0)                  # 10 deg made body 6 step in the deep crouch even with every error known
-BOW_RATE_DEG_S, CROUCH_RATE_DEG_S = 10.0, 15.0
+BOW = (0.0, 0.0, 5.0)
+# upright only, her weight held 2 cm back: standing asks 5 N m of a forward hip, these about 17, the fast walk 138. At 15 deg three of four
+# weak practice bodies had to step
+BOWS = [(-0.02, 0.0, 10.0), (-0.02, 0.04, 10.0), (-0.02, -0.04, 10.0)]
+BOW_RATE_DEG_S, CROUCH_RATE_DEG_S = 5.0, 15.0
 LOOK_S = (1.0, 2.5)                    # the first stand is measured between these: a weak body is soon forced to step
 MOVE_S, HOLD_S = 1.4, 0.6              # then per place the least time to get there, and the time measured in
+# her balance law has no memory: with masses and motors that differ from what she believes, a bow of 10 deg carried her weight 3 to 7 cm
+# forward of where she wanted it, over the toes, and she had to step. The place aimed at is moved against what is left, at this rate, in
+# the bows only: in the deep crouch practice body 1005 fell of it
+TRIM_PER_S = 2.0
 MAX_ROUNDS = 4                         # the look and up to three routines
 # one-sigma sizes of what is not known beforehand: shares around 1, a constant offset per joint, the forces the cells do not feel, the fit
-PRIORS = {"share": 0.1, "offset_nm": 2.0, "side_n": 40.0, "twist_nm": 5.0, "balance_n": 1.0, "torque_nm": 0.3, "cell_gain": CELL_GAIN / 2,
-          # posture: how far off the tilt, a joint sensor and a segment's mass may be; then how exactly the floor is level under a sole,
+# (offset_nm and torque_nm were 2 and 0.3 while the sensors' and masses' errors had to pass through them; one value tried)
+ITERATIONS = 2
+STEADY_N = 3.0                            # a reading whose load cells add up to this much more or less than usual was taken in a jolt
+STOP_NM = 100.0                           # a joint that rests on its end stop (a straight knee): the stop carries any part of its torque
+PRIORS = {"share": 0.1, "offset_nm": 0.3, "side_n": 40.0, "twist_nm": 5.0, "balance_n": 1.0, "torque_nm": 0.1, "cell_gain": CELL_GAIN / 2,
+          # how far off the tilt, a joint sensor and a segment's mass may be; then how exactly the floor is level under a sole,
           # her weight is known and her centre of mass is over the centre of pressure
-          "tilt_deg": 0.4, "joint_deg": 0.15, "mass": 0.12, "level_deg": 0.05, "weight": CELL_GAIN / 4, "centre_m": 0.001}
+          "tilt_deg": 0.4, "joint_deg": 0.15, "mass": 0.12, "level_deg": 0.05, "weight": 0.0005, "centre_m": 0.001}
 
 
 def plan() -> list:
     """[(knee deg, (forward m, left m, bow deg))], every place of the routine in order: the deep crouch first, because it loads the knees,
-    then upright and, last because it is the hardest, the bow upright and in the deep crouch."""
+    then upright, last the bows. No bow in the deep crouch: five of six weak bodies stepped or fell in it, and leaving it out moved no share
+    by more than 0.002."""
     up, deep = CROUCH_DEG
-    return [(d, x) for d in (deep, up) for x in PLACES.values()] + [(up, BOW), (deep, BOW)]
+    return [(d, x) for d in (deep, up) for x in PLACES.values()] + [(up, x) for x in (BOW, *BOWS)]
 
 
 def places(todo) -> list:
@@ -165,11 +179,14 @@ class Routine:
                 c.p["stand_knee_deg"] = float(deg)
                 self.stances.append(c._stance_offsets(c.ref["q"]))
             self.bow, self.upright = 0.0, {b: R.copy() for b, R in c.ref["R"].items()}
-            self.home = c.ref["com"][:2].copy()
+            self.home, self.trim = c.ref["com"][:2].copy(), np.zeros(2)
             fwd = np.mean([c.robot.sole_frame(s)[1][:2, 0] for s in proto.SIDES], axis=0)
             self.fwd = fwd / np.linalg.norm(fwd)
         n = next((k for k, x in enumerate(self.places) if t < x[2]), len(self.places) - 1)
         start, hold, end, deg, (ahead, left, bow) = self.places[n]
+        moved = c.stepper.steps > 0 or c.stepper.state != "stand"
+        if moved:                                   # a foot has moved: the round is over, she straightens up where she now stands
+            deg, bow = CROUCH_DEG[0], 0.0
         if t >= start:
             step = CROUCH_RATE_DEG_S / c.rate_hz
             if abs(deg - self.knee) > 1e-9:
@@ -180,8 +197,12 @@ class Routine:
                 turn = self.module.rotmat(math.radians(self.bow) * np.array([-self.fwd[1], self.fwd[0], 0.0]))
                 for b, R in self.upright.items():
                     c.ref["R"][b] = turn @ R
-            c.ref["com"][:2] = self.home + ahead * self.fwd + left * np.array([-self.fwd[1], self.fwd[0]])
-        if hold <= t < end and c.stepper.steps == 0 and c.stepper.state == "stand":        # not once a foot has moved
+            if not moved:
+                want = self.home + ahead * self.fwd + left * np.array([-self.fwd[1], self.fwd[0]])
+                if bow:
+                    self.trim += TRIM_PER_S / c.rate_hz * (want - c.robot.com()[:2])
+                c.ref["com"][:2] = want + self.trim
+        if hold <= t < end and not moved:
             self.log.append((n, t, np.array(obs["qpos"], dtype=float), np.array([obs["cells"][s] for s in proto.SIDES]), u.copy(),
                              np.array(obs["qvel"], dtype=float)))
         return u
@@ -227,99 +248,98 @@ def _floor(robot, cells) -> dict:
     return at
 
 
-def posture(robot, rows) -> tuple:
-    """(the tilt sensor's error, rad about the pelvis's x and y axes; {qpos index: that leg sensor's error, rad}) from all the rows."""
-    m, root, P = robot.m, proto._root_qposadr(robot.m), PRIORS
-    legs = [int(m.jnt_qposadr[m.dof_jntid[d]]) for n, d in zip(robot.actuated, robot.act_dofs) if n.rsplit("_", 1)[0] in LEGS]
-    heavy = [b for b in range(1, m.nbody) if m.body_mass[b] > 0.0]
-    mass = np.array([m.body_mass[b] for b in heavy])
-    count = 2 + len(legs)
-    size = np.radians([P["tilt_deg"]] * 2 + [P["joint_deg"]] * len(legs))
-    level = math.radians(P["level_deg"])
-
-    def miss(x, q, cells, acc):
-        """How far the soles are from level and her centre of mass from the centre of pressure, in sigmas, were the sensors off by x."""
-        q = _turned(q, root, x[:2])
-        q[legs] -= x[2:]
-        robot.update(q, np.zeros(robot.nv))
-        f = _floor(robot, cells)
-        com, total = robot.com(), sum(n for n, _ in f.values())
-        height = com[2] - np.mean([p[2] for _, p in f.values()])
-        cop = sum(n * p for n, p in f.values())[:2] / total + height / 9.81 * (robot.jac_com() @ acc)[:2]
-        soles = [robot.sole_frame(s)[1][:2, 2] for s in proto.SIDES]
-        return np.concatenate((*(v / level for v in soles), (com[:2] - cop) / P["centre_m"])), com
-    by_place = {}
-    for n, q, cells, _, acc in rows:
-        by_place.setdefault(n, []).append((q, cells, acc))
-    held = [tuple(np.mean([r[i] for r in x], axis=0) for i in range(3)) for x in by_place.values()]
-    x = np.zeros(count)
-    for _ in range(2):
-        A, b = [], []
-        for q, cells, acc in held:
-            r0, com = miss(x, q, cells, acc)
-            dm = ((robot.d.xipos[heavy, :2] - com[:2]) * mass[:, None] / mass.sum()).T / P["centre_m"]            # of the masses' errors
-            J = np.column_stack([(miss(x + 1e-4 * e, q, cells, acc)[0] - r0) / 1e-4 for e in np.eye(count)])
-            A.append(np.hstack((J * size, np.vstack((np.zeros((4, len(mass))), dm)) * P["mass"])))
-            b.append(J @ x - r0)
-        weight = np.mean([cells.sum() for _, cells, _ in held]) / 9.81
-        A.append(np.concatenate((np.zeros(count), mass * P["mass"]))[None] / (P["weight"] * mass.sum()))
-        b.append([(weight - mass.sum()) / (P["weight"] * mass.sum())])
-        A.append(np.eye(count + len(mass)))
-        b.append(np.zeros(count + len(mass)))
-        x = np.linalg.lstsq(np.vstack(A), np.concatenate(b), rcond=None)[0][:count] * size
-    return x[:2], dict(zip(legs, x[2:]))
+def _known(robot, x, q, cells, acc, legs, dof) -> tuple:
+    """In the posture qpos `q` seen with the tilt sensor off by x[:2] and the leg sensors by x[2:] (rad): (each leg joint's torque without
+    the floor's sideways forces (N m), the soles' slope (rad, 4) and her centre of mass from the centre of pressure (m, 2); the floor;
+    what pushes her at that acceleration)."""
+    q = _turned(q, proto._root_qposadr(robot.m), x[:2])
+    q[legs] -= x[2:]
+    robot.update(q, np.zeros(robot.nv))
+    f, push = _floor(robot, cells), robot.M @ acc
+    tau = robot.h + push
+    for s, (n, at) in f.items():
+        tau = tau - n * robot.jac_point(robot.foot[s], at)[0][2]
+    com, total = robot.com(), sum(n for n, _ in f.values())
+    height = com[2] - np.mean([at[2] for _, at in f.values()])
+    cop = sum(n * at for n, at in f.values())[:2] / total + height / 9.81 * (robot.jac_com() @ acc)[:2]
+    return np.concatenate((tau[dof], *(robot.sole_frame(s)[1][:2, 2] for s in proto.SIDES), com[:2] - cop)), f, push
 
 
-def strength(robot, rows, tilt, sensors=None) -> dict:
-    """{leg joint: the share of the torque asked for that it gives}, in the posture that follows from posture()'s answer."""
-    off, by = np.array(list(sensors or {}), dtype=int), np.array(list((sensors or {}).values()))
-    root = proto._root_qposadr(robot.m)
+def solve(robot, rows) -> tuple:
+    """(the tilt sensor's error, rad about the pelvis's x and y axes; {leg joint: the share of the torque asked for that it gives}).
+
+    One least-squares problem for everything the routine can be wrong about, each unknown with its PRIORS size: the shares, an offset per
+    joint, the load cells' gains, the tilt, the leg sensors, the segments' masses, and per place each foot's two sideways forces and twist.
+    Solved one after the other (posture first, then strength; memo 129o) a leg sensor 0.1 deg off passed for a hip 2 % weak: a foot's
+    320 N then act 1.5 mm beside where they seem to. Linearised at the answer so far, ITERATIONS times.
+    A straight knee rests on its end stop, which carries part of its torque unseen: 0.7 N m there passed for a hip 11 % weak."""
+    m, P = robot.m, PRIORS
+    weighed = np.array([np.sum(r[2]) for r in rows])
+    rows = [r for r, w in zip(rows, weighed) if abs(w - np.median(weighed)) < STEADY_N]
     names = [n for n in robot.actuated if n.rsplit("_", 1)[0] in LEGS]
     col = [robot.actuated.index(n) for n in names]
     dof = robot.act_dofs[col]
-    n, m = len(names), len(rows)
-    P = PRIORS
-    A, b = [], []
+    legs = [int(m.jnt_qposadr[m.dof_jntid[d]]) for d in dof]
+    heavy = [b for b in range(1, m.nbody) if m.body_mass[b] > 0.0]
+    mass = np.array([m.body_mass[b] for b in heavy])
+    low, high = m.jnt_range[m.dof_jntid[dof]].T
+    near = math.radians(pb.JOINT_DEG)
+    by_place = {}
+    for n, *r in rows:
+        by_place.setdefault(n, []).append(r)
+    held = [tuple(np.mean([r[i] for r in x], axis=0) for i in range(4)) for x in by_place.values()]
+    n = len(names)
+    sizes = {"share": n, "offset": n, "cell": 8, "sensor": 2 + n, "mass": len(heavy)}
+    at, k = {}, 0
+    for name, count in sizes.items():
+        at[name] = slice(k, k + count)
+        k += count
+    prior = np.concatenate(([P["share"]] * n, [P["offset_nm"]] * n, [P["cell_gain"]] * 8, np.radians([P["tilt_deg"]] * 2 + [P["joint_deg"]] * n),
+                            [P["mass"]] * len(heavy)))
+    size = k + 6 * len(held)
+    level = np.array([math.radians(P["level_deg"])] * 4 + [P["centre_m"]] * 2)
+    x = np.zeros(2 + n)
+    for _ in range(ITERATIONS):
+        A, b = [], []
 
-    def add(rows_, rhs, sigma):
-        A.append(np.asarray(rows_) / sigma)
-        b.append(np.asarray(rhs) / sigma)
-    z = 2 * n + 8                                            # shares, offsets, the eight load cells' gain errors ...
-    size = z + 6 * m                                         # ... then per row each foot's two sideways forces and twist
-    for k, (_, q, cells, u, acc) in enumerate(rows):
-        q = _turned(q, root, tilt)
-        q[off] -= by
-        robot.update(q, np.zeros(robot.nv))
-        f = _floor(robot, cells)
-        push = robot.M @ acc
-        tau, B, C = robot.h + push, np.zeros((robot.nv, 6)), np.zeros((robot.nv, 8))
-        for i, s in enumerate(proto.SIDES):
-            N, x = f[s]
-            jp, jr = robot.jac_point(robot.foot[s], x)
-            tau -= N * jp[2]
-            B[:, 3 * i:3 * i + 3] = np.column_stack((jp[0], jp[1], jr[2]))
-            c, R = robot.sole_frame(s)
-            hx, hy = robot.sole_half(s)[:2]
-            for j, (a1, a2) in enumerate(((-hx, -hy), (hx, -hy), (hx, hy), (-hx, hy))):
-                C[:, 4 * i + j] = cells[i][j] * robot.jac_point(robot.foot[s], c + R @ np.array([a1, a2, 0.0]))[0][2]
-        at = slice(z + 6 * k, z + 6 * k + 6)
-        E = np.zeros((n, size))
-        E[np.arange(n), np.arange(n)] = u[col]
-        E[np.arange(n), n + np.arange(n)] = -1.0
-        E[:, 2 * n:z] = C[dof]
-        E[:, at] = B[dof]
-        add(E, tau[dof], P["torque_nm"])
-        F = np.zeros((2, size))
-        F[0, at], F[1, at] = [1, 0, 0, 1, 0, 0], [0, 1, 0, 0, 1, 0]       # the feet alone push her sideways
-        add(F, push[:2], P["balance_n"])
-        G = np.zeros((6, size))
-        G[:, at] = np.diag(1.0 / np.array([P["side_n"], P["side_n"], P["twist_nm"]] * 2))
-        add(G, np.zeros(6), 1.0)
-    add(np.eye(n, size), np.ones(n), P["share"])
-    add(np.eye(n, size, n), np.zeros(n), P["offset_nm"])
-    add(np.eye(8, size, 2 * n), np.zeros(8), P["cell_gain"])
-    x = np.linalg.lstsq(np.vstack(A), np.concatenate(b), rcond=None)[0]
-    return dict(zip(names, (float(v) for v in x[:n])))
+        def add(rows_, rhs, sigma):
+            A.append(np.asarray(rows_) / np.reshape(sigma, (-1, 1)))
+            b.append(np.asarray(rhs) / np.asarray(sigma))
+        for i, (q, cells, u, acc) in enumerate(held):
+            slope = np.column_stack([_known(robot, x + 1e-4 * e, q, cells, acc, legs, dof)[0] for e in np.eye(2 + n)])
+            r0, floor, push = _known(robot, x, q, cells, acc, legs, dof)           # last: the robot stands as x says from here on
+            slope = (slope - r0[:, None]) / 1e-4
+            feet = slice(k + 6 * i, k + 6 * i + 6)
+            E = np.zeros((n, size))                                                  # what each leg joint gives is what it needs
+            E[:, at["share"]], E[:, at["offset"]], E[:, at["sensor"]] = np.diag(u[col]), -np.eye(n), -slope[:n]
+            E[:, at["mass"]] = -9.81 * np.column_stack([robot.jac_point(c, robot.d.xipos[c])[0][2][dof] * w for c, w in zip(heavy, mass)])
+            for j, s in enumerate(proto.SIDES):
+                jp, jr = robot.jac_point(robot.foot[s], floor[s][1])
+                E[:, k + 6 * i + 3 * j:k + 6 * i + 3 * j + 3] = np.column_stack((jp[0], jp[1], jr[2]))[dof]
+                c, R = robot.sole_frame(s)
+                hx, hy = robot.sole_half(s)[:2]
+                for g, (a1, a2) in enumerate(((-hx, -hy), (hx, -hy), (hx, hy), (-hx, hy))):
+                    E[:, at["cell"].start + 4 * j + g] = cells[j][g] * robot.jac_point(robot.foot[s], c + R @ np.array([a1, a2, 0.0]))[0][2][dof]
+            on_stop = (q[legs] < low + near) | (q[legs] > high - near)
+            add(E, r0[:n] - slope[:n] @ x, np.where(on_stop, STOP_NM, P["torque_nm"]))
+            S = np.zeros((6, size))                                                  # the soles are level, her centre of mass over the floor's push
+            S[:, at["sensor"]] = slope[n:]
+            S[4:, at["mass"]] = ((robot.d.xipos[heavy, :2] - robot.com()[:2]) * mass[:, None] / mass.sum()).T
+            add(S, slope[n:] @ x - r0[n:], level)
+            F = np.zeros((2, size))                                                  # the feet alone push her sideways
+            F[0, feet], F[1, feet] = [1, 0, 0, 1, 0, 0], [0, 1, 0, 0, 1, 0]
+            add(F, push[:2], np.full(2, P["balance_n"]))
+            G = np.zeros((6, size))
+            G[:, feet] = np.eye(6)
+            add(G, np.zeros(6), np.array([P["side_n"], P["side_n"], P["twist_nm"]] * 2))
+        cells = np.mean([c for _, c, _, _ in held], axis=0).reshape(-1) / 9.81       # what the cells weigh is what her segments do
+        W = np.zeros((1, size))
+        W[0, at["mass"]], W[0, at["cell"]] = mass, -cells
+        add(W, [cells.sum() - mass.sum()], np.array([P["weight"] * mass.sum()]))
+        add(np.eye(k, size), np.concatenate((np.ones(n), np.zeros(k - n))), prior)
+        found = np.linalg.lstsq(np.vstack(A), np.concatenate(b), rcond=None)[0]
+        x = found[at["sensor"]]
+    return x[:2], dict(zip(names, (float(v) for v in found[at["share"]])))
 
 
 class Corrected:
@@ -380,8 +400,7 @@ def measure(number: int, kinds=pb.KINDS, scale=1.0, gates=None, options=None) ->
         rounds.append(did)
         rows += [((k, r[0]), *r[1:]) for r in new]
         if rows:
-            tilt, sensors = posture(robot, rows)
-            shares = strength(robot, rows, tilt, sensors)
+            tilt, shares = solve(robot, rows)
         if k:                                          # the first place not reached is the one she had to step at: it is left out
             left = [x for i, x in enumerate(todo, 1) if i not in {r[0] for r in new}]
             missed, todo = missed + len(left[:1]), left[1:]
