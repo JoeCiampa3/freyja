@@ -24,6 +24,18 @@ picks:
       - "The pivot test measures less friction than we assume, so a smaller side-bend motor would do."
       - "The room kept free at each hip joint shrinks a lot. It is a 53.3 mm ball now, and memo 153 asks for 55 to 60 mm."
       - "A drive screw with a 2 mm lead and a published load rating is found. With one, memo 151 has the side-bend drive only 2.8 mm short alone."
+  - id: pick.leg-turn-in-the-thigh-bone
+    status: picked
+    title: The leg is turned by a geared motor in line with the thigh bone
+    rule: {segment: seg.thigh, tenants: ["leg-turn-in-bone*"], present: true}
+    why: "It takes away the 90 mm wheel round the thigh bone, and leaves one motor beside the bone in place of two. No real motor has been shown to work there yet. The size placed, 90 x 76 mm, is one to aim at, from a seller's page for the ZeroErr eRob90I. The eRob90T that Joe found on the maker's site is 96 x 120.8 mm and 2.6 kg, much larger. For the joint Joe prefers a crossed roller bearing, separate from the motor's own bearings, and for the drive a planetary gear, or a flat motor such as the AKE90-8 driving the joint directly, over a strain wave gear."
+    agreed: "Joe, 2026-12-24, on memo 159 decision 1: \"fine as a togglable pick in harmonia, I havent seen proof this is feasible with an actual motor\""
+    source: "memo 159 (light study, not refereed, not in the repo)"
+    reopen:
+      - "No real motor and gear of about this size is found that turns the leg hard enough. Memo 159 asks for 24 N·m on a hard stride, 57 N·m on the worst one, and 41 rpm."
+      - "The joint's bearing, crossed roller or not, turns out to need more length or width than the 55 x 34 mm pair placed here."
+      - "The thigh still does not fit once the side-swing motor's drum and bearing are shortened."
+      - "A way is found to turn the leg from the pelvis."
 assumptions:
   - id: assume.bow-1p5-s
     status: picked

@@ -7,7 +7,7 @@ summary: "Torque box as litres; mounts within reach of where the fitted pelvis b
 source: "memo 148; memo 143"
 answers: null
 supports:
-  jnt.hip: [sp.hip.ake90-mounted]
+  jnt.hip: [sp.hip.ake90-mounted, sp.hip.ake90-geared-bone]
   sys.spine: [sp.spine.belly-4to1, sp.spine.belly-5p65to1, sp.spine.pelvis-4to1, sp.spine.pelvis-5p65to1, sp.spine.split-4to1, sp.spine.split-5p65to1]
 restates: [harness, comms-imu]
 tenants:

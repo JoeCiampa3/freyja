@@ -3,20 +3,20 @@
 
 Choices we work with for now. They let a search look only at the body plans that carry them. **No pick is a decision, and none removes a plan.**
 
-**1 pick on. 48 of 144 body plans carry it.**
+**2 picks on. 48 of 288 body plans carry them all.**
 
-The best plan with the picks is bp.4f36b1110c11, -39.7 mm at the thorax. The best of all plans is bp.46d52d4423da, -21.3 mm at the pelvis. Below zero is how far a plan is short of fitting.
+The best plan with the picks is bp.228c0adc198e, -39.7 mm at the thorax. The best of all plans is bp.d7e8ae827145, -21.3 mm at the pelvis. Below zero is how far a plan is short of fitting.
 
 | Segment | Best with the picks, mm | Best of the other plans, mm |
 |---|---|---|
 | abdomen | -13.1 | -13.1 |
-| pelvis | -16.1 | -20.0 |
+| pelvis | -16.1 | -16.1 |
 | shank | -5.4 | -5.4 |
-| thigh | -20.5 | -20.5 |
+| thigh | -14.7 | -14.7 |
 | thorax | -39.7 | -15.2 |
 | upper arm | -1.6 | -1.6 |
 
-To undo a pick, set its `status` to `open` in `bodyplan/picks.yaml` and run `python tools/fy bodyplan picks`. To search only the matching plans, run `python tools/fy bodyplan place --picks`. The app's Harmonia tab has a switch for the same.
+To undo a pick, set its `status` to `open` in `bodyplan/picks.yaml` and run `python tools/fy bodyplan picks`. To search only the matching plans, run `python tools/fy bodyplan place --picks`. The app's Harmonia tab has a switch for each pick.
 
 ## On
 
@@ -30,8 +30,22 @@ To undo a pick, set its `status` to `open` in `bodyplan/picks.yaml` and run `pyt
   - The pivot test measures less friction than we assume, so a smaller side-bend motor would do.
   - The room kept free at each hip joint shrinks a lot. It is a 53.3 mm ball now, and memo 153 asks for 55 to 60 mm.
   - A drive screw with a 2 mm lead and a published load rating is found. With one, memo 151 has the side-bend drive only 2.8 mm short alone.
-- **Matches:** 48 of 144 plans (none of `spine-side-*` in the pelvis)
+- **By itself:** pelvis -16.1 mm with it, -20.0 without; thorax -39.7 mm with it, -15.2 without
+- **Matches:** 96 of 288 plans (none of `spine-side-*` in the pelvis)
 - **From:** memo 151 (branch claude/project-thread-6o2ic2, not merged)
+
+### The leg is turned by a geared motor in line with the thigh bone
+
+- **Why:** It takes away the 90 mm wheel round the thigh bone, and leaves one motor beside the bone in place of two. No real motor has been shown to work there yet. The size placed, 90 x 76 mm, is one to aim at, from a seller's page for the ZeroErr eRob90I. The eRob90T that Joe found on the maker's site is 96 x 120.8 mm and 2.6 kg, much larger. For the joint Joe prefers a crossed roller bearing, separate from the motor's own bearings, and for the drive a planetary gear, or a flat motor such as the AKE90-8 driving the joint directly, over a strain wave gear.
+- **Agreed:** Joe, 2026-12-24, on memo 159 decision 1: "fine as a togglable pick in harmonia, I havent seen proof this is feasible with an actual motor"
+- **What would reopen it:**
+  - No real motor and gear of about this size is found that turns the leg hard enough. Memo 159 asks for 24 N·m on a hard stride, 57 N·m on the worst one, and 41 rpm.
+  - The joint's bearing, crossed roller or not, turns out to need more length or width than the 55 x 34 mm pair placed here.
+  - The thigh still does not fit once the side-swing motor's drum and bearing are shortened.
+  - A way is found to turn the leg from the pelvis.
+- **By itself:** thigh -14.7 mm with it, -20.5 without
+- **Matches:** 144 of 288 plans (at least one of `leg-turn-in-bone*` in the thigh)
+- **From:** memo 159 (light study, not refereed, not in the repo)
 
 ## Working assumptions
 
@@ -59,13 +73,13 @@ Numbers the next study may use in place of the recorded ones. They sort no body 
 
 | Body plan | Slack, mm | Worst segment | Segments that do not fit | Rank among all |
 |---|---|---|---|---|
-| bp.4f36b1110c11 | -39.7 | thorax | abdomen, pelvis, shank, thigh, thorax, upper arm | 97 |
-| bp.8b606347b763 | -39.7 | thorax | abdomen, pelvis, shank, thigh, thorax, upper arm | 98 |
-| bp.9b449d7c862d | -39.7 | thorax | abdomen, pelvis, shank, thigh, thorax, upper arm | 99 |
-| bp.3426afb3c699 | -39.7 | thorax | abdomen, pelvis, shank, thigh, thorax, upper arm | 100 |
-| bp.352b267f3b29 | -39.7 | thorax | abdomen, pelvis, shank, thigh, thorax, upper arm | 101 |
-| bp.5256bddc889e | -39.7 | thorax | abdomen, pelvis, shank, thigh, thorax, upper arm | 102 |
-| bp.86485bd37596 | -39.7 | thorax | abdomen, pelvis, shank, thigh, thorax, upper arm | 103 |
-| bp.aa1ef2ee0831 | -39.7 | thorax | abdomen, pelvis, shank, thigh, thorax, upper arm | 104 |
-| bp.1f3a35df5ae9 | -39.8 | thorax | abdomen, pelvis, shank, thigh, thorax, upper arm | 105 |
-| bp.4fce9eea4fc7 | -39.8 | thorax | abdomen, pelvis, shank, thigh, thorax, upper arm | 106 |
+| bp.228c0adc198e | -39.7 | thorax | abdomen, pelvis, shank, thigh, thorax, upper arm | 193 |
+| bp.efdab98f32dc | -39.7 | thorax | abdomen, pelvis, shank, thigh, thorax, upper arm | 195 |
+| bp.3c6507ae18da | -39.7 | thorax | abdomen, pelvis, shank, thigh, thorax, upper arm | 197 |
+| bp.6fc56432d760 | -39.7 | thorax | abdomen, pelvis, shank, thigh, thorax, upper arm | 199 |
+| bp.dfbf9723eb4e | -39.7 | thorax | abdomen, pelvis, shank, thigh, thorax, upper arm | 201 |
+| bp.05227c03e217 | -39.7 | thorax | abdomen, pelvis, shank, thigh, thorax, upper arm | 203 |
+| bp.85199d21f125 | -39.7 | thorax | abdomen, pelvis, shank, thigh, thorax, upper arm | 205 |
+| bp.7554e211d30f | -39.7 | thorax | abdomen, pelvis, shank, thigh, thorax, upper arm | 207 |
+| bp.1cfc16fab4b2 | -39.8 | thorax | abdomen, pelvis, shank, thigh, thorax, upper arm | 209 |
+| bp.aa912ee12154 | -39.8 | thorax | abdomen, pelvis, shank, thigh, thorax, upper arm | 211 |

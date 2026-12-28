@@ -7,7 +7,7 @@ summary: "A 34 mm femur tube; motors beside it or in line with it."
 source: "memo 148; memo 143"
 answers: null
 supports:
-  jnt.hip: [sp.hip.ake90-mounted]
+  jnt.hip: [sp.hip.ake90-mounted, sp.hip.ake90-geared-bone]
   jnt.knee: [sp.knee.ri85-mounted]
 tenants:
   - {id: sensors, name: "Sensors (per side): 1 x Ring encoder on the joint (RLS AksIM-2, 29 mm ring)", volume_l: 0.003, mass_kg: 0.012, confidence: estimate, source: "data/sensors/sensor-list.md (memo 139, set R)"}

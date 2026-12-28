@@ -724,6 +724,24 @@ segments:
           pieces:
             - {type: cylinder, diameter: 90, length: 32, at: [0, 0, 0]}
             - {type: cylinder, diameter: 55, length: 34, at: [0, 0, 33]}
+    leg-turn-in-bone:                                            # memo 158b
+      role: posed
+      point: [0.0, 0.0, 0.0]
+      line: [0, 0, 1]
+      slide_mm: [-200, -110]                                     # keeps the order that can be built: side-swing motor above the turning joint, knee motor below it
+      regions: [round the bone]
+      clearance_mm: 5
+      not_placed: its housing in the bone and its cables
+      source: "memo 159: a 90 x 76 mm geared motor on the thigh's long axis with the bearing pair at either end. Lower than 200 mm the knee motor finds room above it, and higher than 110 mm the side-swing motor finds room below it"
+      options:
+        - name: bearings below
+          pieces:
+            - {type: cylinder, diameter: 90, length: 76, at: [0, 0, 0]}
+            - {type: cylinder, diameter: 55, length: 34, at: [0, 0, -56]}
+        - name: bearings above
+          pieces:
+            - {type: cylinder, diameter: 90, length: 76, at: [0, 0, 0]}
+            - {type: cylinder, diameter: 55, length: 34, at: [0, 0, 56]}
     rotation-motor:
       role: near
       z_mm: [-250, -115]
