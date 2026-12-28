@@ -18,7 +18,7 @@ STATE: base memo 167b | follow-up asked for by Joe 2026-12-28, no pull request |
 | Ribs in, standing | 30 mm | 24 mm |
 | Ribs in, 45 mm side fall, straight | 68 mm | 39 mm |
 | Same, with the drive turning | 33 mm, not buildable as drawn | 24 mm |
-| Motors a side, twist not counted | 2, inside the ribs | 2, inside the ribs |
+| Motors a side, twist not counted | 2, inside the ribs | 2, pitch inside the ribs, roll not placed |
 
 **Decision for Joe.** What comes next? I recommend the fall plan, before either layout: how she takes a side fall when the hanging arm is this close to the ribs. The answer could rule the hinge out or put it level. Until then, keep the fixed drive as the working layout.
 
