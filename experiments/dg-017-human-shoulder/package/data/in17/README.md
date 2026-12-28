@@ -1,0 +1,2 @@
+Memo 167c: results with the shoulder joint 17 mm further in (175.5 mm from the midline). `move_joint.py 17 <folder>` remakes the inputs left out here (room.npz, cage.npz, recordings.json, u1.json); copy these files into its data/ folder to rerun.
+`hinge-110.json` is the best-motion hinge moved from 73 to 84 mm off the joint. `fit-hinge-73/` holds the searches at 73 mm: with the hinge's own tube counted they give 30 to 37 mm of ribs or 31 mm of skin.

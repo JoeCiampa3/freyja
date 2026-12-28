@@ -6,7 +6,7 @@ Everything but the arm rides on the carrier, which turns by rhythm.py's rule (`h
 sit (up to `limit` mm from the arm's top end), and how far the wheels slide along them. Roll stays square to pitch and to the hanging arm.
 Skin: a point is covered 5 mm under the chest's skin, in the joint ball, 5 mm under the skin of the arm where the arm now is, or (hinge row) 5 mm under the chest's shoulder skin
 within 90 mm of the joint carried along with the carrier, as a human's is. `skin_static` leaves that last one out.
-Usage: fit.py <fixed|hinge> <u1|free> <limit mm> <travel mm> <hinge disc: none|dia x length> <seed> [weight of the motion miss, 1.5] [mm her true joint centre sits further in than the sheet's, 0]; writes data/fit/<args>.json."""
+Usage: fit.py <fixed|hinge> <u1|free> <limit mm> <travel mm> <hinge disc: none|dia x length> <seed> [weight of the motion miss, 1.5] [mm her true joint centre sits further in than the sheet's, 0] [how deep along the hinge line the ropes may cross into it, 24 mm] [fit to start from]; writes data/fit/<args>.json."""
 import json, sys, time
 from pathlib import Path
 import numpy as np
@@ -57,8 +57,8 @@ class Gimbal:
 
 
 class Fit:
-    def __init__(self, moving, deg=14.0, motion_weight=1.5, true=0.0, disc=None, axis=AXIS, point=POINT, k=K):
-        self.D = thin(Z["dirs"], deg); e = np.degrees(np.arccos(np.clip(-self.D[:, 2], -1, 1))); p = np.degrees(np.arctan2(self.D[:, 0], -self.D[:, 1])); self.moving, self.disc, self.mw, self.p0 = moving, disc, motion_weight, np.array([0.0, true, 0.0])
+    def __init__(self, moving, deg=14.0, motion_weight=1.5, true=0.0, disc=None, axis=AXIS, point=POINT, k=K, cross=24.0):
+        self.cross = cross; self.D = thin(Z["dirs"], deg); e = np.degrees(np.arccos(np.clip(-self.D[:, 2], -1, 1))); p = np.degrees(np.arctan2(self.D[:, 0], -self.D[:, 1])); self.moving, self.disc, self.mw, self.p0 = moving, disc, motion_weight, np.array([0.0, true, 0.0])
         self.axis, self.point = axis, point; self.t = (angle(e, p, k) - angle(0, 0, k)) * moving; self.B = np.array([rot(axis, np.radians(x)) for x in self.t]); self.Q = np.einsum("nji,nj->ni", self.B, self.D)
         self.full = np.array([rot(axis, np.radians(x)) for x in (angle(*self._ep(Z["dirs"]), k) - angle(0, 0, k)) * moving]); self.Qfull = np.einsum("nji,nj->ni", self.full, Z["dirs"])
         g = np.array(GRID, float); self.gB = np.array([rot(axis, np.radians(x)) for x in (angle(g[:, 0], g[:, 1], k) - angle(0, 0, k)) * moving]); self.gQ = np.einsum("nji,nj->ni", self.gB, np.array([direction(*x) for x in GRID]))
@@ -114,7 +114,7 @@ class Fit:
             bulge[j] = o.max(); worst[j] = Pw[o.argmax()] if full else None; dent[j] = max(0.0, 2.0 - float(np.minimum(samp("wall", Pw), samp("spine", Pw) + 2).min())); zone = max(zone, -float(samp("zones", Pw).min()))
         m = self.miss(g, c1, c2); marg = float(np.degrees(np.arccos(np.clip(np.abs(self.Qfull @ g.u).max(), 0, 1))))
         if not full:
-            route = min(40.0, max(0.0, 2 - s0, s0 - 24)) if self.disc else 0.0                    # with ropes through the hinge, that crossing must fall between the skin and the ribs (2 to 24 mm along the line)
+            route = min(40.0, max(0.0, 2 - s0, s0 - self.cross)) if self.disc else 0.0                    # with ropes through the hinge, that crossing must fall between the skin and the ribs (2 to 24 mm along the line)
             return route + bulge.max() + 400 * lost.mean() + self.mw * sum(float(self.w @ m[s]) for s in m) / 2 + 0.3 * dent.max() + 4.0 * max(0.0, 26 - marg)
         pp = [(a, b_) for _, a, b_ in POSES]; ep = np.array(pp, float); B = np.array([rot(self.axis, np.radians(x)) for x in (angle(ep[:, 0], ep[:, 1], self.k) - angle(0, 0, self.k)) * self.moving]); X = self.top(g, c1, c2, B, np.einsum("nji,nj->ni", B, np.array([direction(*x) for x in pp])), self.p0)[0] - self.p0
         return {"hinge_line_meets_pitch_wheel_plane_at_mm": round(s0, 1), "skin_out_worst_mm": round(float(bulge.max()), 1), "skin_out_hanging_mm": round(float(bulge[0]), 1), "skin_out_median_mm": round(float(np.median(bulge)), 1), "skin_static_worst_mm": round(float(static.max()), 1), "worst_direction": self.D[idx][bulge.argmax()].round(2).tolist(),
@@ -126,10 +126,10 @@ class Fit:
 
 def main(a):
     moving, ax, limit, travel, disc, seed = a[0] == "hinge", a[1], float(a[2]), float(a[3]), a[4], int(a[5]); disc = None if disc == "none" else tuple(float(x) for x in disc.split("x"))
-    mw = float(a[6]) if len(a) > 6 else 1.5; f = Fit(moving, disc=disc, motion_weight=mw, true=float(a[7]) if len(a) > 7 else 0.0); L = limit; B = [(-L, L), (-L, L), (-L, L), (-60, 60), (-45, 45)] + ([(0, np.pi), (-np.pi, np.pi)] if ax == "free" else []); t = time.time()
-    r = differential_evolution(lambda v: f.evaluate(v, every=5), B, seed=seed, maxiter=40, popsize=8 if ax == "u1" else 7, tol=1e-4, polish=False)
+    mw = float(a[6]) if len(a) > 6 else 1.5; f = Fit(moving, disc=disc, motion_weight=mw, true=float(a[7]) if len(a) > 7 else 0.0, cross=float(a[8]) if len(a) > 8 else 24.0); L = limit; x0 = np.array(json.loads((PKG / f"data/fit/{a[9]}.json").read_text())["v"]) if len(a) > 9 else None; B = [(-L, L), (-L, L), (-L, L), (-60, 60), (-45, 45)] + ([(0, np.pi), (-np.pi, np.pi)] if ax == "free" else []); t = time.time()
+    r = differential_evolution(lambda v: f.evaluate(v, every=5), B, seed=seed, maxiter=40, popsize=8 if ax == "u1" else 7, tol=1e-4, polish=False, x0=None if x0 is None else np.clip(x0, *np.array(B, float).T))
     r = minimize(f.evaluate, r.x, method="Nelder-Mead", options={"maxiter": 260, "initial_simplex": r.x + np.vstack([np.zeros(len(B)), np.diag([1.5, 1.5, 1.5, 1.5, 1.5, 0.05, 0.05][:len(B)])]) * (1 if L > 1 else np.array([0, 0, 0, 1, 1, 1, 1][:len(B)]))})     # the wide search tests every fifth direction; this tests all of them
-    out = {"case": a, "score": round(float(r.fun), 2), "seconds": round(time.time() - t)} | f.evaluate(r.x, full=True); p = PKG / "data/fit"; p.mkdir(exist_ok=True); (p / ("-".join(a) + ".json")).write_text(json.dumps(out, indent=1))
+    out = {"case": a, "score": round(float(r.fun), 2), "seconds": round(time.time() - t)} | f.evaluate(r.x, full=True); p = PKG / "data/fit"; p.mkdir(exist_ok=True); (p / ("-".join(a[:9]) + ".json")).write_text(json.dumps(out, indent=1))
     print({k: v for k, v in out.items() if k not in ("v", "bulge_each", "lost", "seconds", "poses_mm")}, "\n   ", {s: list(v.values()) for s, v in out["poses_mm"].items()}, flush=True)
 
 

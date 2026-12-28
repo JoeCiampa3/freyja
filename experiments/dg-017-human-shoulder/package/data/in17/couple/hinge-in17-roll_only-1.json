@@ -1,0 +1,58 @@
+{
+ "case": [
+  "hinge-in17",
+  "roll only",
+  "1"
+ ],
+ "x": [
+  0.0,
+  -1.055,
+  25.989
+ ],
+ "mean_miss_mm": {
+  "group": 13.3,
+  "subject": 17.1
+ },
+ "poses_mm": {
+  "group": {
+   "arm hanging": 0.0,
+   "walking, arm back": 4.5,
+   "walking, arm forward": 5.8,
+   "reaching forward": 11.5,
+   "hand to face": 12.1,
+   "out to the side": 26.7,
+   "overhead": 11.4
+  },
+  "subject": {
+   "arm hanging": 0.0,
+   "walking, arm back": 4.5,
+   "walking, arm forward": 3.1,
+   "reaching forward": 23.6,
+   "hand to face": 15.4,
+   "out to the side": 20.4,
+   "overhead": 45.3
+  }
+ },
+ "directions_not_reached_pct": 0.0,
+ "least_angle_to_pitch_axis_deg": 34.4,
+ "hold_1kg_Nm": {
+  "pitch": 8.5,
+  "roll": 12.1,
+  "hinge": 16.7,
+  "pitch motor, coupled": 8.5,
+  "roll motor, coupled": 28.5
+ },
+ "ratio_most": [
+  0.0,
+  1.05
+ ],
+ "hinge_deg": {
+  "arm hanging": 0.0,
+  "walking, arm back": 0.0,
+  "walking, arm forward": -0.0,
+  "reaching forward": -21.0,
+  "hand to face": -10.0,
+  "out to the side": -37.0,
+  "overhead": -60.0
+ }
+}

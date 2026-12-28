@@ -3,13 +3,15 @@
 The human's shoulder centre is taken from memo 166's two sources (12 people, Zhang 2020; one recorded person), already in Freyja's chest frame and size, so the
 numbers compare one to one with memo 166's 36, 53 and 77 mm. Mechanisms are compared with every motor at its best setting in each pose: what is left is what the
 mechanism cannot do. `strut` = a rigid collarbone turning about one point at the breastbone. Writes data/paths.json."""
-import json, sys
+import json, os, sys
 from pathlib import Path
 import numpy as np
 from scipy.optimize import minimize, differential_evolution
 HERE = Path(__file__).resolve().parent; PKG = HERE.parent; ROOT = HERE.parents[3]
 sys.path[:0] = [str(PKG / "vendor")]
 from motion import AX, Human, POSES, direction, human, robot, SJC, NOTCH  # noqa: E402
+if os.environ.get("DG017_JOINT_IN"):                                    # memo 167c: her joint this many mm further in; every script then reads and writes $DG017_VIEW, a folder move_joint.py makes
+    SJC = SJC + np.array([0, float(os.environ["DG017_JOINT_IN"]), 0]); PKG = Path(os.environ["DG017_VIEW"])
 P25 = next(np.array(r["node_mm"]) for r in json.loads((ROOT / "data/shoulder/room.json").read_text())["m4"]["rows"] if r["c_mm"] == 25.0)
 h = Human(); GRID = [(e, p) for e in range(0, 151, 15) for p in (0, 30, 60, 90)]
 
@@ -41,7 +43,7 @@ def main():
     f = lambda a: sum(hinge_err(np.array([np.sin(a[0]) * np.cos(a[1]), np.sin(a[0]) * np.sin(a[1]), np.cos(a[0])]), TG[s])[0].mean() for s in TG)   # noqa: E731
     a = differential_evolution(f, [(0, np.pi), (0, np.pi)], seed=0).x; ax1 = np.array([np.sin(a[0]) * np.cos(a[1]), np.sin(a[0]) * np.sin(a[1]), np.cos(a[0])])
     out["one_hinge_axis"] = ax1.round(3).tolist()
-    m166 = json.loads((PKG / "vendor/data/mech-7-1-0.json").read_text()); c1, c2 = np.array(m166["pitch_axis_mm"]), np.array(m166["roll_axis_mm"])
+    m166 = json.loads((HERE.parent / "vendor/data/mech-7-1-0.json").read_text()); c1, c2 = np.array(m166["pitch_axis_mm"]), np.array(m166["roll_axis_mm"])
     for s in TG:
         T = targets(s, pp); H = T - SJC
         rows = {"fixed (today)": np.linalg.norm(H, axis=1), "memo 166 layout": np.array([np.linalg.norm(robot(direction(e, p), c1, c2) - x) for (e, p), x in zip(pp, H)])}

@@ -10,7 +10,8 @@ from motors import SIZE, cyl, frame, inside
 from scipy import ndimage
 from fit import PKG, SJC, AXIS, POINT, ring
 Z = dict(np.load(PKG / "data/cage.npz")); F = {k: Z[k].astype(np.float32) / 4 for k in ("wall", "spine")}; O, HH = Z["origin"], float(Z["h"]); TOP = O + HH * (np.array(F["wall"].shape) - 1)
-WHEEL = (31.5, 8.0, 80.0)                                        # the hinge's 60 mm rope wheel with its clearance: radius, half width, where on the hinge line (the least depth at which it clears the ribs)
+import os
+WHEEL = (31.5, 8.0, float(os.environ.get('DG017_WHEEL_AT', 80.0)))                                        # the hinge's 60 mm rope wheel with its clearance: radius, half width, where on the hinge line (the least depth at which it clears the ribs)
 
 
 def samp(f, P):

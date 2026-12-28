@@ -1,0 +1,249 @@
+{
+ "axis": [
+  0.7268,
+  0.6804,
+  -0.0939
+ ],
+ "point_from_shoulder_centre_mm": [
+  -50.2,
+  53.4,
+  -1.5
+ ],
+ "distance_axis_to_centre_mm": 73.4,
+ "x": [
+  1.6648825882033151,
+  0.752473831338041,
+  -72.37648436852785,
+  -11.970157338212275
+ ],
+ "cost": 35.38,
+ "group": {
+  "mean_miss_mm": 7.7,
+  "worst_miss_mm": 17.2,
+  "angle_deg": [
+   -90.0,
+   0.0
+  ],
+  "off_the_blade_deg": 22.0,
+  "poses_mm": {
+   "arm hanging": 0.0,
+   "walking, arm back": 0.0,
+   "walking, arm forward": 4.3,
+   "reaching forward": 7.4,
+   "hand to face": 8.3,
+   "out to the side": 11.3,
+   "overhead": 10.7
+  },
+  "pose_angle_deg": {
+   "arm hanging": 0.0,
+   "walking, arm back": 0.0,
+   "walking, arm forward": -5.0,
+   "reaching forward": -37.0,
+   "hand to face": -22.0,
+   "out to the side": -65.0,
+   "overhead": -80.0
+  }
+ },
+ "subject": {
+  "mean_miss_mm": 9.4,
+  "worst_miss_mm": 22.6,
+  "angle_deg": [
+   -52.0,
+   4.0
+  ],
+  "off_the_blade_deg": 14.0,
+  "poses_mm": {
+   "arm hanging": 0.0,
+   "walking, arm back": 0.0,
+   "walking, arm forward": 1.6,
+   "reaching forward": 13.6,
+   "hand to face": 6.3,
+   "out to the side": 15.1,
+   "overhead": 15.9
+  },
+  "pose_angle_deg": {
+   "arm hanging": 0.0,
+   "walking, arm back": 0.0,
+   "walking, arm forward": 1.0,
+   "reaching forward": -15.0,
+   "hand to face": -4.0,
+   "out to the side": -35.0,
+   "overhead": -42.0
+  }
+ },
+ "motor_on_the_hinge": {
+  "AKE80-8": {
+   "rib_dent_mm": 16.4,
+   "past_skin_shell_mm": 0.3,
+   "slide_mm": 12.0
+  },
+  "AKE60-8": {
+   "rib_dent_mm": 5.2,
+   "past_skin_shell_mm": 0.5,
+   "slide_mm": 4.0
+  },
+  "AK10-9": {
+   "rib_dent_mm": 50.0,
+   "past_skin_shell_mm": 0.0,
+   "slide_mm": 32.0
+  }
+ },
+ "loads": {
+  "empty, 222 deg/s, 1 kg riding": {
+   "torque_Nm": 13.2,
+   "speed_deg_s": 216.1,
+   "power_W": 27.2,
+   "side_moment_Nm": 7.0,
+   "torque_rms_Nm": 7.6
+  },
+  "empty, 222 deg/s, 3 kg riding": {
+   "torque_Nm": 16.7,
+   "speed_deg_s": 216.1,
+   "power_W": 31.6,
+   "side_moment_Nm": 7.2,
+   "torque_rms_Nm": 8.9
+  },
+  "1 kg, 180 deg/s, 1 kg riding": {
+   "torque_Nm": 17.1,
+   "speed_deg_s": 175.2,
+   "power_W": 36.8,
+   "side_moment_Nm": 11.6,
+   "torque_rms_Nm": 13.0
+  },
+  "1 kg, 180 deg/s, 3 kg riding": {
+   "torque_Nm": 19.9,
+   "speed_deg_s": 175.2,
+   "power_W": 40.3,
+   "side_moment_Nm": 11.8,
+   "torque_rms_Nm": 14.2
+  },
+  "hold 0 kg, following, 1 kg riding": {
+   "torque_Nm": 8.1,
+   "hanging_Nm": 2.4,
+   "worst_pose": [
+    80,
+    45
+   ],
+   "range_Nm": [
+    -8.1,
+    -2.2
+   ]
+  },
+  "hold 0 kg, following, 3 kg riding": {
+   "torque_Nm": 9.2,
+   "hanging_Nm": 3.8,
+   "worst_pose": [
+    80,
+    60
+   ],
+   "range_Nm": [
+    -9.2,
+    -2.2
+   ]
+  },
+  "hold 0 kg, neutral, 1 kg riding": {
+   "torque_Nm": 9.0,
+   "hanging_Nm": 2.4,
+   "worst_pose": [
+    90,
+    45
+   ],
+   "range_Nm": [
+    -9.0,
+    -2.4
+   ]
+  },
+  "hold 0 kg, neutral, 3 kg riding": {
+   "torque_Nm": 10.4,
+   "hanging_Nm": 3.8,
+   "worst_pose": [
+    90,
+    45
+   ],
+   "range_Nm": [
+    -10.4,
+    -3.8
+   ]
+  },
+  "hold 1 kg, following, 1 kg riding": {
+   "torque_Nm": 14.2,
+   "hanging_Nm": 3.2,
+   "worst_pose": [
+    80,
+    45
+   ],
+   "range_Nm": [
+    -14.2,
+    -3.2
+   ]
+  },
+  "hold 1 kg, following, 3 kg riding": {
+   "torque_Nm": 15.2,
+   "hanging_Nm": 4.6,
+   "worst_pose": [
+    80,
+    45
+   ],
+   "range_Nm": [
+    -15.2,
+    -4.2
+   ]
+  },
+  "hold 1 kg, neutral, 1 kg riding": {
+   "torque_Nm": 15.3,
+   "hanging_Nm": 3.2,
+   "worst_pose": [
+    90,
+    45
+   ],
+   "range_Nm": [
+    -15.3,
+    -3.2
+   ]
+  },
+  "hold 1 kg, neutral, 3 kg riding": {
+   "torque_Nm": 16.7,
+   "hanging_Nm": 4.6,
+   "worst_pose": [
+    90,
+    45
+   ],
+   "range_Nm": [
+    -16.7,
+    -4.6
+   ]
+  }
+ },
+ "reach_mm": 110.0,
+ "cost_per_seed": [
+  35.38,
+  35.39,
+  50.09
+ ],
+ "other_seeds": [
+  {
+   "axis": [
+    0.73,
+    0.68,
+    -0.09
+   ],
+   "point": [
+    -50.0,
+    54.0,
+    -2.0
+   ]
+  },
+  {
+   "axis": [
+    -0.73,
+    0.41,
+    -0.54
+   ],
+   "point": [
+    48.0,
+    91.0,
+    5.0
+   ]
+  }
+ ]
+}
