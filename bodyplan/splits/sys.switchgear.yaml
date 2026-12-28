@@ -1,0 +1,22 @@
+# The switch box in pieces (memo 170; Joe, 2026-12-28: "seems like another easy win"). It takes the place of the one box of 0.572 l that
+# fo.abdomen.two-rims-a carried (memo 143's contactor, e-stop relay, fuse block and capacitors). The three battery string switches are part of
+# it too, but each stays at its battery string, so sys.battery's splits host them. Six fuses is memo 143's count; which limb has which is memo 171's guess.
+schema: split-set/1
+subject: sys.switchgear
+summary: Where the pieces of the split switch box sit.
+splits:
+  - id: sp.switchgear.pieces
+    status: proposed
+    summary: "Fifteen small pieces in the gaps between the chest's and the pelvis's big parts, none in the belly but a battery string's own switch."
+    source: "memo 170; Joe, 2026-12-28"
+    hosts:
+      seg.thorax:
+        - {id: stop-board, name: "Emergency-stop board", primitive: {type: box, half: [20, 12.5, 5]}, clearance_mm: 3, mass_kg: 0.02, confidence: estimate, source: "memo 170: 40 x 25 x 10 mm, not designed; mass an estimate (memo 171)", zone: inside-cage}
+        - {id: limb-fuse, name: "Electronic fuse: two arms and the neck", primitive: {type: box, half: [14, 7, 4.5]}, count: 3, clearance_mm: 3, mass_kg: 0.008, confidence: estimate, source: "memo 170: 28 x 14 x 9 mm round a 6 x 5 mm chip rated 20 A (TPS1685), not designed; mass an estimate (memo 171)", zone: inside-cage}
+        - {id: bus-capacitor, name: "Bus capacitor (Rubycon 80ZLJ470M16X25)", primitive: {type: box, half: [14, 8.5, 8.5]}, count: 2, clearance_mm: 3, mass_kg: 0.01, confidence: estimate, source: "memo 170: 28 x 17 x 17 mm round a 16 x 27 mm capacitor; mass an estimate (memo 171)", zone: inside-cage}
+      seg.abdomen:
+        - {id: switch-wiring, name: "Extra wire between the pieces, at most 5 m of 4.5 mm", volume_l: 0.09, mass_kg: 0.25, confidence: estimate, source: "memo 170's upper figure, counted whole in the belly, which every run between chest and pelvis crosses (memo 171)"}
+      seg.pelvis:
+        - {id: limb-fuse, name: "Electronic fuse: two legs and the spine", primitive: {type: box, half: [14, 7, 4.5]}, count: 3, clearance_mm: 3, mass_kg: 0.008, confidence: estimate, source: "memo 170: 28 x 14 x 9 mm round a 6 x 5 mm chip rated 20 A (TPS1685), not designed; mass an estimate (memo 171)"}
+        - {id: bus-capacitor, name: "Bus capacitor (Rubycon 80ZLJ470M16X25)", primitive: {type: box, half: [14, 8.5, 8.5]}, count: 2, clearance_mm: 3, mass_kg: 0.01, confidence: estimate, source: "memo 170: 28 x 17 x 17 mm round a 16 x 27 mm capacitor; mass an estimate (memo 171)"}
+        - {id: service-plug, name: "Pull-out plug behind a small hatch (XT90-S)", primitive: {type: box, half: [24.5, 10.5, 5]}, clearance_mm: 3, mass_kg: 0.04, confidence: estimate, source: "memo 170: 49 x 21 x 10 mm, a real part; mass an estimate (memo 171)"}

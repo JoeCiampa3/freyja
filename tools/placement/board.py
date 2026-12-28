@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from . import runs
+from . import gaps, runs
 
 OUT_JSON = "bodyplan/derived/level1.json"
 OUT_MD = "bodyplan/PLACEMENT.md"
@@ -52,6 +52,13 @@ def build_doc(root) -> dict:
                         e = json.loads(g.read_text(encoding="utf-8"))
                         probes.append({"variant": v, "run": g.stem, "outcome": e["outcome"], "slack_mm": e["slack_mm"]})
             row["probes"] = probes
+            if c.gaps:
+                g = gaps.path(root, c, rules, f.stem)
+                e = json.loads(g.read_text(encoding="utf-8")) if g.is_file() else None
+                if e is None:
+                    missing.append(g.stem)
+                row["gaps"] = {"run": g.stem, **({k: e[k] for k in ("of", "placed", "missing", "span_mm", "tight", "room_left")} if e else {"of": None})}
+                row["outcome"] = gaps.outcome(row["outcome"], e)
         for p in c.plans:
             by_plan.setdefault(p, []).append(len(contents))
         contents.append(row)
@@ -142,6 +149,16 @@ def render(doc: dict) -> str:
             full = [f"gap room short in {z}: {e['left_l']} l left for {e['need_l']} l" for z, e in r["spread"].items() if not e["ok"]]
             out.append(f"| {short(r['splits'])} | {kind} | {r['outcome']} | {mm(r['slack_mm'])} | {seeds} | {'; '.join([_bind(b) for b in r['binding'][:2]] + full)} | {', '.join(r['motors_only'])} | {r['run']} |")
         out.append("")
+        small = [r for r in rows if (r.get("gaps") or {}).get("of")]
+        if small:
+            lost = lambda ms: ", ".join(f"{m['count']} {m['tenant']}" for m in ms) or "none"
+            out += [f"Small parts in the gaps those layouts leave (memo 171). They never move a big part. Where a layout is short its big parts overlap, so its gaps read too large: the harder test makes every big part {gaps.TIGHT_MM:g} mm fatter all round.", "",
+                    "| Chosen splits | In a gap | Without a place | In a gap, harder test | Without a place, harder test | Furthest two apart, mm | Room left for cables and padding | Placement | Gap run |", "|---|---|---|---|---|---|---|---|---|"]
+            for r in small:
+                g = r["gaps"]
+                left = "enough" if all(z["ok"] for z in g["room_left"].values()) else "short: " + ", ".join(f"{z['left_l']} l for {z['need_l']} l in {n}" for n, z in g["room_left"].items() if not z["ok"])
+                out.append(f"| {short(r['splits'])} | {g['placed']} of {g['of']} | {lost(g['missing'])} | {g['tight']['placed']} of {g['of']} | {lost(g['tight']['missing'])} | {g['span_mm']:g} | {left} | {r['run']} | {g['run']} |")
+            out.append("")
         if any(r.get("mounted") and r["outcome"] and r.get("alone") for r in rows):
             out += ["Parts that miss even with nothing else in the segment, the best place found for each, mm:", ""]
             seen = {}

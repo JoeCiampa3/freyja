@@ -1,0 +1,20 @@
+# The 48 V to 24 V converter (memo 169). The bare board is a working pick (Joe, 2026-12-28; bodyplan/picks.yaml). The fallback he keeps, a
+# separate pack for the computer, is not written here yet.
+schema: split-set/1
+subject: sys.converter
+summary: What makes the computer's 24 V from the main battery.
+splits:
+  - id: sp.converter.enclosed-200w
+    status: proposed
+    summary: "The enclosed 200 W converter of memo 143's list, in the belly."
+    source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe)"
+    hosts:
+      seg.abdomen:
+        - {id: dcdc, name: "Converter 48 V to 24 V, 200 W (RSD-200C-24)", primitive: {type: box, half: [95.5, 43.05, 19.95]}, mass_kg: 0.6, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe): 191 x 86.1 x 39.9 mm"}
+  - id: sp.converter.bare-board
+    status: proposed
+    summary: "A bare 500 W converter part on a small board of our own with a heat plate, in the belly on metal."
+    source: "memo 169"
+    hosts:
+      seg.abdomen:
+        - {id: dcdc-board, name: "Converter 48 V to 24 V, 500 W, bare board (TDK-Lambda i7A, 33 A)", primitive: {type: box, half: [35, 25, 12.5]}, mass_kg: 0.1, confidence: estimate, source: "memo 169: the part is 37 x 34 x 11.5 mm; 70 x 50 x 25 mm with capacitors, an over-voltage cut-off and a heat plate is an estimate; it sheds 4 to 13 W into metal"}

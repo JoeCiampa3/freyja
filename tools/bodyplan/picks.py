@@ -91,8 +91,15 @@ def _placed(root, match: set) -> dict | None:
             "segments": {s: {k: max(v) for k, v in e.items()} for s, e in segs.items()}}
 
 
+def _alone(root, ids: list) -> dict:
+    """segment -> its best slack over the plans that carry one pick and over those that do not, where the two differ."""
+    placed = _placed(root, set(ids))
+    return {s: e for s, e in (placed["segments"] if placed else {}).items() if {"picks", "rest"} <= set(e) and e["picks"] != e["rest"]}
+
+
 def view(root, level=None) -> dict:
-    """The picks and the plans that carry them: {picks: [each with `plans`, how many match it alone], on, match: [plan ids] or None on a problem,
+    """The picks and the plans that carry them: {picks: [each with `ids`, the plans that match it alone, `plans`, how many, and
+    `alone`, what it does to each segment by itself], on, match: [plan ids] or None on a problem,
     total, assumptions, studying, placed, problems}. `level`: the expanded level 0 document when the caller holds it."""
     root = Path(root)
     data, _ = _read(root)
@@ -105,7 +112,8 @@ def view(root, level=None) -> dict:
     out, ok = [], [True] * len(doc["plans"])
     for p in data["picks"]:
         m = [matches(p["rule"], s) for s in held[p["rule"]["segment"]]]
-        out.append({**p, "plans": sum(m)})
+        out.append({**p, "plans": sum(m), "ids": [q["id"] for q, k in zip(doc["plans"], m) if k]})
+        out[-1]["alone"] = _alone(root, out[-1]["ids"])
         if p["status"] == "picked":
             ok = [a and b for a, b in zip(ok, m)]
     match = [p["id"] for p, k in zip(doc["plans"], ok) if k]
@@ -141,7 +149,7 @@ def render(v: dict) -> str:
         rows = [(s, e) for s, e in pl["segments"].items() if "picks" in e and "rest" in e]
         out += ["| Segment | Best with the picks, mm | Best of the other plans, mm |", "|---|---|---|"] + [f"| {_seg(s)} | {_mm(e['picks'])} | {_mm(e['rest'])} |" for s, e in rows] + [""]
     out += ["To undo a pick, set its `status` to `open` in `bodyplan/picks.yaml` and run `python tools/fy bodyplan picks`. To search only the matching plans, run `python tools/fy bodyplan place --picks`. "
-            "The app's Harmonia tab has a switch for the same.", ""]
+            "The app's Harmonia tab has a switch for each pick.", ""]
     for title, status in (("On", "picked"), ("Undone", "open")):
         ps = [p for p in v["picks"] if p["status"] == status]
         out += [f"## {title}", ""] if ps else []
@@ -149,6 +157,8 @@ def render(v: dict) -> str:
             r = p["rule"]
             says = f"{'at least one of' if r['present'] else 'none of'} {', '.join(f'`{t}`' for t in r['tenants'])} in the {_seg(r['segment'])}"
             out += [f"### {p['title']}", "", f"- **Why:** {p['why']}", f"- **Agreed:** {p['agreed']}", "- **What would reopen it:**"] + [f"  - {x}" for x in p["reopen"]]
+            if p["alone"]:
+                out.append("- **By itself:** " + "; ".join(f"{_seg(s)} {_mm(e['picks'])} mm with it, {_mm(e['rest'])} without" for s, e in p["alone"].items()))
             out += [f"- **Matches:** {p['plans']} of {v['total']} plans ({says})", f"- **From:** {p['source']}", ""]
     if v["assumptions"]:
         out += ["## Working assumptions", "", "Numbers the next study may use in place of the recorded ones. They sort no body plans, and no load, record or run has changed for them. Undo one the same way.", ""]

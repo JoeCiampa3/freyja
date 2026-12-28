@@ -1,0 +1,748 @@
+{
+ "binding": [
+  {
+   "a": "spine-fe-motor + spine-fe-mount",
+   "asks_slack": true,
+   "b": "spine_l5",
+   "margin_mm": -22.63,
+   "rule": "spine"
+  }
+ ],
+ "converged": true,
+ "estimates": [
+  "small-pack"
+ ],
+ "fixed": [],
+ "generated_by": "fy bodyplan place (tools/placement/runs.py)",
+ "held": [
+  {
+   "gap_mm": -15.06,
+   "holder": "lower rim",
+   "part": "small-pack 1",
+   "reach_mm": 25,
+   "side": null
+  },
+  {
+   "gap_mm": -6.15,
+   "holder": "lower rim",
+   "part": "small-pack 2",
+   "reach_mm": 25,
+   "side": null
+  },
+  {
+   "gap_mm": -5.29,
+   "holder": "upper rim",
+   "part": "dcdc",
+   "reach_mm": 25,
+   "side": null
+  },
+  {
+   "gap_mm": -20.03,
+   "holder": "lower rim",
+   "part": "spine-fe-motor + spine-fe-mount",
+   "reach_mm": 25,
+   "side": null
+  },
+  {
+   "gap_mm": -4.07,
+   "holder": "lower rim",
+   "part": "spine-fe-board",
+   "reach_mm": 25,
+   "side": null
+  }
+ ],
+ "id": "pl.9672da885335",
+ "inputs": {
+  "envelope": "1fc6d23c4c8f",
+  "ledger": "abdomen",
+  "regions": {
+   "on the chest": {
+    "base": "any",
+    "hold": [
+     "upper rim"
+    ],
+    "planes": [
+     [
+      0.6697,
+      0.0,
+      -0.7427,
+      105.12
+     ],
+     [
+      -0.1849,
+      0.0,
+      -0.9828,
+      128.45
+     ],
+     [
+      0.0,
+      -0.3092,
+      -0.951,
+      124.79
+     ],
+     [
+      0.0,
+      0.3092,
+      -0.951,
+      124.79
+     ]
+    ],
+    "reach_mm": 25
+   },
+   "on the pelvis": {
+    "base": "any",
+    "hold": [
+     "lower rim"
+    ],
+    "planes": [
+     [
+      0.6697,
+      0.0,
+      0.7427,
+      17.87
+     ],
+     [
+      -0.1849,
+      0.0,
+      0.9828,
+      4.53
+     ],
+     [
+      -0.0082,
+      -0.3091,
+      0.951,
+      4.23
+     ],
+     [
+      -0.0082,
+      0.3091,
+      0.951,
+      4.23
+     ]
+    ],
+    "reach_mm": 25
+   }
+  },
+  "shell_mm": 5.0,
+  "spine": "572cd53582d7"
+ },
+ "margins": [
+  {
+   "a": "spine-fe-motor + spine-fe-mount",
+   "asks_slack": true,
+   "b": "spine_l5",
+   "margin_mm": -22.63,
+   "rule": "spine"
+  },
+  {
+   "a": "spine-fe-motor + spine-fe-mount",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -21.26,
+   "rule": "skin"
+  },
+  {
+   "a": "dcdc",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -21.1,
+   "rule": "skin"
+  },
+  {
+   "a": "spine-fe-motor + spine-fe-mount",
+   "asks_slack": true,
+   "b": "spine_l4",
+   "margin_mm": -20.68,
+   "rule": "spine"
+  },
+  {
+   "a": "spine-fe-motor + spine-fe-mount",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -20.03,
+   "rule": "end planes"
+  },
+  {
+   "a": "spine-fe-motor + spine-fe-mount",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -20.03,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "small-pack 1",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -18.64,
+   "rule": "skin"
+  },
+  {
+   "a": "spine-fe-motor + spine-fe-mount (tool room)",
+   "asks_slack": true,
+   "b": "spine_l4",
+   "margin_mm": -17.88,
+   "rule": "tool room"
+  },
+  {
+   "a": "spine-fe-motor + spine-fe-mount (tool room)",
+   "asks_slack": true,
+   "b": "spine_l5",
+   "margin_mm": -17.63,
+   "rule": "tool room"
+  },
+  {
+   "a": "small-pack 1",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -15.06,
+   "rule": "end planes"
+  },
+  {
+   "a": "small-pack 1",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -15.06,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "spine-fe-motor + spine-fe-mount",
+   "asks_slack": true,
+   "b": "spine_l3",
+   "margin_mm": -14.07,
+   "rule": "spine"
+  },
+  {
+   "a": "dcdc",
+   "asks_slack": true,
+   "b": "spine_l3",
+   "margin_mm": -12.18,
+   "rule": "spine"
+  },
+  {
+   "a": "spine-fe-motor + spine-fe-mount (tool room)",
+   "asks_slack": true,
+   "b": "spine_l3",
+   "margin_mm": -12.17,
+   "rule": "tool room"
+  },
+  {
+   "a": "small-pack 2",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -11.81,
+   "rule": "skin"
+  },
+  {
+   "a": "dcdc",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -11.22,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "dcdc",
+   "asks_slack": true,
+   "b": "spine_l2",
+   "margin_mm": -10.55,
+   "rule": "spine"
+  },
+  {
+   "a": "small-pack 2",
+   "asks_slack": true,
+   "b": "dcdc",
+   "margin_mm": -10.45,
+   "rule": "part to part"
+  },
+  {
+   "a": "small-pack 2",
+   "asks_slack": true,
+   "b": "spine_l4",
+   "margin_mm": -9.39,
+   "rule": "spine"
+  },
+  {
+   "a": "small-pack 1",
+   "asks_slack": true,
+   "b": "spine_l5",
+   "margin_mm": -8.57,
+   "rule": "spine"
+  },
+  {
+   "a": "small-pack 1",
+   "asks_slack": true,
+   "b": "small-pack 2",
+   "margin_mm": -8.49,
+   "rule": "part to part"
+  },
+  {
+   "a": "small-pack 2",
+   "asks_slack": true,
+   "b": "spine_l5",
+   "margin_mm": -6.71,
+   "rule": "spine"
+  },
+  {
+   "a": "spine-fe-board",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -6.38,
+   "rule": "skin"
+  },
+  {
+   "a": "small-pack 1",
+   "asks_slack": true,
+   "b": "dcdc",
+   "margin_mm": -6.25,
+   "rule": "part to part"
+  },
+  {
+   "a": "small-pack 2",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -6.15,
+   "rule": "end planes"
+  },
+  {
+   "a": "small-pack 2",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -6.15,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "dcdc",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -5.29,
+   "rule": "end planes"
+  },
+  {
+   "a": "dcdc",
+   "asks_slack": true,
+   "b": "spine-fe-motor + spine-fe-mount",
+   "margin_mm": -5.25,
+   "rule": "part to part"
+  },
+  {
+   "a": "spine-fe-board",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -4.07,
+   "rule": "end planes"
+  },
+  {
+   "a": "spine-fe-board",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -4.07,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "spine-fe-motor + spine-fe-mount",
+   "asks_slack": true,
+   "b": "spine-fe-board",
+   "margin_mm": -2.09,
+   "rule": "part to part"
+  },
+  {
+   "a": "small-pack 2",
+   "asks_slack": true,
+   "b": "spine_l3",
+   "margin_mm": -1.24,
+   "rule": "spine"
+  },
+  {
+   "a": "dcdc",
+   "asks_slack": true,
+   "b": "spine-fe-board",
+   "margin_mm": -0.79,
+   "rule": "part to part"
+  },
+  {
+   "a": "dcdc",
+   "asks_slack": true,
+   "b": "spine_l4",
+   "margin_mm": 0.34,
+   "rule": "spine"
+  },
+  {
+   "a": "small-pack 1",
+   "asks_slack": true,
+   "b": "spine_l4",
+   "margin_mm": 3.16,
+   "rule": "spine"
+  },
+  {
+   "a": "dcdc",
+   "asks_slack": true,
+   "b": "spine-fe-motor + spine-fe-mount (tool room)",
+   "margin_mm": 4.11,
+   "rule": "tool room"
+  },
+  {
+   "a": "small-pack 1",
+   "asks_slack": true,
+   "b": "spine-fe-motor + spine-fe-mount (tool room)",
+   "margin_mm": 8.39,
+   "rule": "tool room"
+  }
+ ],
+ "not_placed": [
+  {
+   "tenant": "small-pack",
+   "what": "its cables"
+  },
+  {
+   "tenant": "dcdc",
+   "what": "its cables"
+  },
+  {
+   "tenant": "spine-fe-motor",
+   "what": "its cables to the pulley"
+  },
+  {
+   "tenant": "spine-fe-board",
+   "what": "its cables"
+  }
+ ],
+ "outcome": "no fit found",
+ "parts": [
+  {
+   "axis": [
+    -0.96,
+    0.2783,
+    -0.0313
+   ],
+   "centre_mm": [
+    53.8,
+    -34.27,
+    -116.38
+   ],
+   "clearance_mm": 0.0,
+   "mirrored": false,
+   "part": "small-pack 1",
+   "region": "on the pelvis",
+   "rpy_deg": [
+    91.795,
+    -1.134,
+    -106.205
+   ],
+   "shape_names": {
+    "small-pack": "4 on 3"
+   },
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "half": [
+      47.6,
+      23.6,
+      43
+     ],
+     "type": "box"
+    }
+   ],
+   "tenant": "small-pack"
+  },
+  {
+   "axis": [
+    -0.0158,
+    -0.4346,
+    -0.9005
+   ],
+   "centre_mm": [
+    -8.0,
+    -88.18,
+    -84.26
+   ],
+   "clearance_mm": 0.0,
+   "mirrored": false,
+   "part": "small-pack 2",
+   "region": "on the pelvis",
+   "rpy_deg": [
+    154.222,
+    -0.107,
+    -2.3
+   ],
+   "shape_names": {
+    "small-pack": "4 on 3"
+   },
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "half": [
+      47.6,
+      23.6,
+      43
+     ],
+     "type": "box"
+    }
+   ],
+   "tenant": "small-pack"
+  },
+  {
+   "axis": [
+    0.9553,
+    0.1242,
+    0.2681
+   ],
+   "centre_mm": [
+    46.54,
+    8.49,
+    -48.14
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": false,
+   "part": "dcdc",
+   "region": "on the chest",
+   "rpy_deg": [
+    74.407,
+    4.034,
+    96.283
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "half": [
+      95.5,
+      43.05,
+      19.95
+     ],
+     "type": "box"
+    }
+   ],
+   "tenant": "dcdc"
+  },
+  {
+   "axis": [
+    0.0664,
+    -0.9922,
+    -0.1051
+   ],
+   "centre_mm": [
+    -29.78,
+    76.2,
+    -87.87
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": false,
+   "part": "spine-fe-motor + spine-fe-mount",
+   "region": "on the pelvis",
+   "rpy_deg": [
+    99.701,
+    -51.411,
+    -3.782
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "diameter": 107.5,
+     "length": 43.5,
+     "type": "cylinder"
+    },
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      24.75
+     ],
+     "diameter": 113.5,
+     "length": 6,
+     "type": "cylinder"
+    },
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      39.75
+     ],
+     "diameter": 44,
+     "length": 24,
+     "type": "cylinder"
+    },
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      56.25
+     ],
+     "diameter": 42,
+     "length": 9,
+     "type": "cylinder"
+    }
+   ],
+   "tenant": "spine-fe-motor"
+  },
+  {
+   "axis": [
+    -0.0551,
+    0.958,
+    0.2814
+   ],
+   "centre_mm": [
+    -11.0,
+    117.41,
+    -103.59
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": false,
+   "part": "spine-fe-board",
+   "region": "on the pelvis",
+   "rpy_deg": [
+    73.65,
+    -1.325,
+    -176.322
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "half": [
+      32,
+      25.5,
+      8.75
+     ],
+     "type": "box"
+    }
+   ],
+   "tenant": "spine-fe-board"
+  }
+ ],
+ "proofs": [],
+ "room_alone": [
+  {
+   "best_mm": -1.36,
+   "part": "small-pack 1"
+  },
+  {
+   "best_mm": -1.36,
+   "part": "small-pack 2"
+  },
+  {
+   "best_mm": -10.83,
+   "part": "dcdc"
+  },
+  {
+   "best_mm": -16.93,
+   "part": "spine-fe-motor + spine-fe-mount"
+  },
+  {
+   "best_mm": 22.04,
+   "part": "spine-fe-board"
+  }
+ ],
+ "sampled_slack_mm": -22.21,
+ "schema": "placement-run/1",
+ "seeds": [
+  -22.63,
+  -22.9
+ ],
+ "segment": "seg.abdomen",
+ "settings": {
+  "coarse_mm": 12.0,
+  "elite": 8,
+  "fine_mm": 4.0,
+  "lps": 60,
+  "more": 60,
+  "push": 60,
+  "refine": 6,
+  "rethrow": 12,
+  "starts": 32,
+  "throws": 24,
+  "tries": 48
+ },
+ "slack_mm": -22.63,
+ "solver": "3",
+ "spread": {
+  "segment": {
+   "left_l": 1.077,
+   "need_l": 0.558,
+   "ok": true
+  }
+ },
+ "starts_used": 8,
+ "tenants": [
+  {
+   "count": 1,
+   "id": "waist-link",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "lower-ribs",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "shell-skin",
+   "role": "wall"
+  },
+  {
+   "count": 1,
+   "id": "harness",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "sensors",
+   "role": "spread"
+  },
+  {
+   "count": 2,
+   "id": "small-pack",
+   "role": "float"
+  },
+  {
+   "count": 1,
+   "id": "dcdc",
+   "role": "float"
+  },
+  {
+   "count": 1,
+   "id": "spine-column-lumbar",
+   "role": "wall"
+  },
+  {
+   "count": 1,
+   "id": "spine-fe-motor",
+   "role": "near"
+  },
+  {
+   "count": 1,
+   "id": "spine-fe-mount",
+   "role": "attached"
+  },
+  {
+   "count": 1,
+   "id": "spine-fe-board",
+   "role": "float"
+  },
+  {
+   "count": 1,
+   "id": "switch-wiring",
+   "role": "spread"
+  }
+ ],
+ "variant": null
+}

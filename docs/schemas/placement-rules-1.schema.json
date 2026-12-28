@@ -261,7 +261,8 @@
             "axis",
             "near",
             "attached",
-            "float"
+            "float",
+            "gap"
           ]
         },
         "mirror": {
@@ -420,6 +421,16 @@
               }
             }
           }
+        },
+        "beside": {
+          "type": "string",
+          "minLength": 1,
+          "description": "a gap part's tenant to stand against, each on a part of its own"
+        },
+        "skin_mm": {
+          "type": "number",
+          "minimum": 0,
+          "description": "a gap part's nearest corner is at most this far under the skin's inside"
         }
       },
       "allOf": [
@@ -493,6 +504,20 @@
             "required": [
               "point",
               "options",
+              "regions"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "role": {
+                "const": "gap"
+              }
+            }
+          },
+          "then": {
+            "required": [
               "regions"
             ]
           }

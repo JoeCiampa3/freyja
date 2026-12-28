@@ -103,11 +103,12 @@ pl.e10d401a99a5 pl.e97ee2d2c2c1 pl.ec39f0ef97b1 pl.ff31206fe296
 
 
 # Gate H2, the same gate for memo 148's mounted runs: missed by these, all more than 10 mm short, by 1.2 to 2.7 mm, and by 5.4 mm by the six chests
-# with the side-bend drive at the top of the spine, which has parts far outside the ribs.
+# with the side-bend drive at the top of the spine, which has parts far outside the ribs. The last line is memo 171's bellies, 17 to 24 mm short, by 1.0 to 1.7 mm.
 H2_MISSES = frozenset("""
 pl.db019d4c602f pl.1d1abd5864b6 pl.9b5a80f2b9e5 pl.129c5e978355 pl.2329b57a084a pl.23e4a6d22e43
 pl.394cce879a52 pl.385a8879516c pl.c83fc4433a53 pl.efe4d70c5a27 pl.9aeb335729a4 pl.0a94f0b05a7c
 pl.97d884636f32 pl.1b4180141dfe pl.d89a5bb9e53c pl.9b7322edb168 pl.7b8d3cf55db1 pl.d4d59ee2c641
+pl.15a34e7650f6 pl.4c968d6282f5 pl.d1cdbfdb5561 pl.ae0e4e2da96d
 """.split())
 
 
@@ -127,8 +128,8 @@ def test_the_committed_runs_pass_their_schema_and_agree_with_the_oracle():
 
 
 def test_every_placed_part_is_held():
-    """Gate H3 (body plans brief 3): each mounted part's gap to what holds it is in the run file and within its reach, to half a voxel. Missed by 24 parts
-    of 396, by up to 19 mm, only in runs that do not fit: there the reach is stretched like every other rule, never by more than the shortfall."""
+    """Gate H3 (body plans brief 3): each mounted part's gap to what holds it is in the run file and within its reach, to half a voxel. Missed by 30 parts
+    of 545, by up to 19 mm, only in runs that do not fit: there the reach is stretched like every other rule, never by more than the shortfall."""
     n = missed = 0
     for f in RUNS:
         d = json.loads(f.read_text(encoding="utf-8"))
@@ -141,7 +142,7 @@ def test_every_placed_part_is_held():
         over = [h["gap_mm"] - h["reach_mm"] for h in d["held"]]
         assert all(x <= max(0.0, -(d["slack_mm"] or 0.0)) + 1.0 for x in over), f.stem
         missed += sum(x > 1.0 for x in over)
-    assert (n, missed) == (396, 24)
+    assert (n, missed) == (545, 30)  # the 25th: the side-swing motor of the thigh with the geared motor in the bone (memo 158b), 14.7 mm over in a run 14.7 mm short; five in memo 171's bellies
 
 
 def test_the_board_is_what_the_runs_say():

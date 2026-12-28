@@ -1,7 +1,7 @@
 """Pictures of placed contents in the body (body plans brief 2, Finish): the parts as solids, the skin as glass, the ribcage wall as rings and the
 spine column in grey, from three sides. Reads run files, the envelope cache and the cage wall; numpy and matplotlib only.
 
-    python tools/placement/draw.py --out FILE.png --title "..." pl.<id> [pl.<id> ...]        (one run per segment, trunk or a single limb)
+    python tools/placement/draw.py --out FILE.png --title "..." pl.<id> [pl.<id> ...] [--gaps gp.<id> ...]        (one run per segment, trunk or a single limb)
 """
 from __future__ import annotations
 
@@ -23,17 +23,26 @@ COLOURS = {"battery-pack": "#1baf7a", "compute": "#2a78d6", "devkit": "#2a78d6",
            "pitch-unit": "#eb6834", "roll-unit": "#eb6834", "yaw-unit": "#f0a27f", "hip-unit-1": "#eb6834", "hip-unit-2": "#eb6834", "rotation-unit": "#f0a27f", "cable-stages": "#e87ba4",
            "knee-motor": "#4a3aa7", "ankle-motor": "#4a3aa7", "elbow-drive": "#4a3aa7",
            # memo 148's mounted parts
-           "small-pack": "#1baf7a", "computer": "#2a78d6", "computer-cooling": "#86b6ef", "switchgear": "#eda100", "dcdc": "#eda100", "brake-resistor": "#eda100", "neck-motor": "#4a3aa7",
+           "small-pack": "#1baf7a", "computer": "#2a78d6", "computer-cooling": "#86b6ef", "switchgear": "#eda100", "dcdc": "#eda100", "brake-resistor": "#eda100", "dcdc-board": "#eda100", "neck-motor": "#4a3aa7",
            "spine-fe-motor": "#e34948", "spine-side-motor": "#e34948", "twist-motor": "#e34948", "spine-fe-set": "#e87ba4", "spine-side-set": "#e87ba4", "spine-side-top": "#e87ba4",
            "spine-fe-board": "#d9c36a", "pitch-motor": "#eb6834", "roll-motor": "#eb6834", "yaw-motor": "#eb6834", "hip1-motor": "#eb6834", "hip2-motor": "#eb6834", "rotation-motor": "#f0a27f",
-           "rotation-stage": "#e87ba4", "hip1-board": "#d9c36a", "hip-boards": "#d9c36a", "knee-board": "#d9c36a", "ankle-boards": "#d9c36a", "yaw-board": "#d9c36a", "elbow-board": "#d9c36a",
-           "knee-drive": "#4a3aa7", "ankle-drive": "#4a3aa7", "elbow-motor": "#4a3aa7"}
+           "rotation-stage": "#e87ba4", "leg-turn-in-bone": "#f0a27f", "hip1-board": "#d9c36a", "hip-boards": "#d9c36a", "knee-board": "#d9c36a", "ankle-boards": "#d9c36a", "yaw-board": "#d9c36a", "elbow-board": "#d9c36a",
+           "knee-drive": "#4a3aa7", "ankle-drive": "#4a3aa7", "elbow-motor": "#4a3aa7",
+           # memo 171's small pieces: the split switch box, the brake resistor
+           "string-switch": "#00a3a3", "stop-board": "#00a3a3", "limb-fuse": "#00a3a3", "bus-capacitor": "#00a3a3", "service-plug": "#00a3a3",
+           "brake-plate": "#7a4b00", "brake-switch": "#7a4b00", "brake-resistor-small": "#7a4b00"}
 FIXED, SPINE = "#b9b7ae", "#8b8980"
 VIEWS = (("from the front", (1.0, 0.0, 0.0)), ("from the front left, above", (0.72, 0.55, 0.42)), ("from the left side", (0.0, 1.0, 0.0)), ("from behind", (-1.0, 0.0, 0.0)))
 
 
 def _rgb(h):
     return np.array([int(h[i:i + 2], 16) for i in (1, 3, 5)]) / 255.0
+
+
+def with_gaps(doc: dict, gaps: list) -> dict:
+    """The run with the small parts of its gap run standing in it."""
+    small = [p for g in gaps if g["run"] == doc["id"] for p in g["parts"]]
+    return {**doc, "parts": doc["parts"] + [{**p, "shapes": [{**p["shape"], "at_mm": [0, 0, 0]}], "mirrored": False} for p in small]}
 
 
 def solids(docs, spaces, offsets) -> list:
@@ -187,6 +196,7 @@ def main(argv=None) -> int:
     from placement import rules as rl, runs
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("runs", nargs="+")
+    ap.add_argument("--gaps", nargs="+", default=[], help="gap runs of these placement runs, drawn with them")
     ap.add_argument("--out", required=True)
     ap.add_argument("--title", default="")
     ap.add_argument("--subtitle", default="")
@@ -194,6 +204,10 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
     rules = rl.load(ROOT)
     docs = [json.loads((ROOT / runs.RUN_DIR / f"{r}.json").read_text(encoding="utf-8")) for r in args.runs]
+    gap_docs = [json.loads((ROOT / "bodyplan/gaps" / f"{g}.json").read_text(encoding="utf-8")) for g in args.gaps]
+    if stray := [g["id"] for g in gap_docs if g["run"] not in args.runs]:
+        ap.error(f"{', '.join(stray)}: made in a placement run that is not drawn")
+    docs = [with_gaps(d, gap_docs) for d in docs]
     spaces = [runs.load_space(ROOT, d["segment"], rules, mounted=d["solver"] != runs.BARE_SOLVER) for d in docs]
     mark = None
     if args.mark:

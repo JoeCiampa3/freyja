@@ -1,0 +1,52 @@
+{
+ "generated_by": "fy bodyplan place (tools/placement/gaps.py)",
+ "id": "gp.0b615e032484",
+ "missing": [],
+ "of": 1,
+ "parts": [
+  {
+   "against": "small-pack 1",
+   "centre_mm": [
+    52.45,
+    4.24,
+    -83.32
+   ],
+   "margin_mm": 0.14,
+   "part": "string-switch",
+   "region": "on the pelvis",
+   "rpy_deg": [
+    -179.535,
+    3.607,
+    32.314
+   ],
+   "shape": {
+    "half": [
+     22.5,
+     12.5,
+     6
+    ],
+    "type": "box"
+   },
+   "tenant": "string-switch"
+  }
+ ],
+ "placed": 1,
+ "room_left": {
+  "segment": {
+   "left_l": 1.463,
+   "need_l": 0.558,
+   "ok": true
+  }
+ },
+ "run": "pl.5279eacc1451",
+ "run_slack_mm": -16.34,
+ "schema": "gap-run/1",
+ "segment": "seg.abdomen",
+ "span_mm": 0.0,
+ "tight": {
+  "fatter_mm": 8.0,
+  "missing": [],
+  "placed": 1
+ },
+ "version": "1"
+}

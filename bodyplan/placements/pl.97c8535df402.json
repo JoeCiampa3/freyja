@@ -1,0 +1,863 @@
+{
+ "binding": [
+  {
+   "a": "spine-fe-motor + spine-fe-mount",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -15.54,
+   "rule": "skin"
+  },
+  {
+   "a": "spine-fe-motor + spine-fe-mount",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -15.5,
+   "rule": "end planes"
+  },
+  {
+   "a": "spine-fe-motor + spine-fe-mount",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -15.5,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "spine-fe-motor + spine-fe-mount",
+   "asks_slack": true,
+   "b": "spine_l5",
+   "margin_mm": -15.5,
+   "rule": "spine"
+  }
+ ],
+ "converged": true,
+ "estimates": [],
+ "fixed": [],
+ "generated_by": "fy bodyplan place (tools/placement/runs.py)",
+ "held": [
+  {
+   "gap_mm": 16.99,
+   "holder": "lower rim",
+   "part": "brake-plate 1",
+   "reach_mm": 25,
+   "side": null
+  },
+  {
+   "gap_mm": -6.1,
+   "holder": "lower rim",
+   "part": "brake-plate 2",
+   "reach_mm": 25,
+   "side": null
+  },
+  {
+   "gap_mm": 22.63,
+   "holder": "upper rim",
+   "part": "brake-plate 3",
+   "reach_mm": 25,
+   "side": null
+  },
+  {
+   "gap_mm": -12.57,
+   "holder": "upper rim",
+   "part": "brake-switch",
+   "reach_mm": 25,
+   "side": null
+  },
+  {
+   "gap_mm": 5.14,
+   "holder": "upper rim",
+   "part": "dcdc-board",
+   "reach_mm": 25,
+   "side": null
+  },
+  {
+   "gap_mm": -15.5,
+   "holder": "lower rim",
+   "part": "spine-fe-motor + spine-fe-mount",
+   "reach_mm": 25,
+   "side": null
+  },
+  {
+   "gap_mm": 31.7,
+   "holder": "lower rim",
+   "part": "spine-fe-board",
+   "reach_mm": 25,
+   "side": null
+  }
+ ],
+ "id": "pl.97c8535df402",
+ "inputs": {
+  "envelope": "1fc6d23c4c8f",
+  "ledger": "abdomen",
+  "regions": {
+   "on the chest": {
+    "base": "any",
+    "hold": [
+     "upper rim"
+    ],
+    "planes": [
+     [
+      0.6697,
+      0.0,
+      -0.7427,
+      105.12
+     ],
+     [
+      -0.1849,
+      0.0,
+      -0.9828,
+      128.45
+     ],
+     [
+      0.0,
+      -0.3092,
+      -0.951,
+      124.79
+     ],
+     [
+      0.0,
+      0.3092,
+      -0.951,
+      124.79
+     ]
+    ],
+    "reach_mm": 25
+   },
+   "on the pelvis": {
+    "base": "any",
+    "hold": [
+     "lower rim"
+    ],
+    "planes": [
+     [
+      0.6697,
+      0.0,
+      0.7427,
+      17.87
+     ],
+     [
+      -0.1849,
+      0.0,
+      0.9828,
+      4.53
+     ],
+     [
+      -0.0082,
+      -0.3091,
+      0.951,
+      4.23
+     ],
+     [
+      -0.0082,
+      0.3091,
+      0.951,
+      4.23
+     ]
+    ],
+    "reach_mm": 25
+   }
+  },
+  "shell_mm": 5.0,
+  "spine": "572cd53582d7"
+ },
+ "margins": [
+  {
+   "a": "spine-fe-motor + spine-fe-mount",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -15.54,
+   "rule": "skin"
+  },
+  {
+   "a": "spine-fe-motor + spine-fe-mount",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -15.5,
+   "rule": "end planes"
+  },
+  {
+   "a": "spine-fe-motor + spine-fe-mount",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -15.5,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "spine-fe-motor + spine-fe-mount",
+   "asks_slack": true,
+   "b": "spine_l5",
+   "margin_mm": -15.5,
+   "rule": "spine"
+  },
+  {
+   "a": "brake-plate 3",
+   "asks_slack": true,
+   "b": "dcdc-board",
+   "margin_mm": -13.96,
+   "rule": "part to part"
+  },
+  {
+   "a": "brake-switch",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -12.57,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "brake-switch",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -12.57,
+   "rule": "end planes"
+  },
+  {
+   "a": "dcdc-board",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -11.5,
+   "rule": "skin"
+  },
+  {
+   "a": "dcdc-board",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -9.67,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "dcdc-board",
+   "asks_slack": true,
+   "b": "spine-fe-board",
+   "margin_mm": -8.59,
+   "rule": "part to part"
+  },
+  {
+   "a": "brake-plate 1",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -8.46,
+   "rule": "skin"
+  },
+  {
+   "a": "spine-fe-motor + spine-fe-mount",
+   "asks_slack": true,
+   "b": "spine_l3",
+   "margin_mm": -8.09,
+   "rule": "spine"
+  },
+  {
+   "a": "spine-fe-motor + spine-fe-mount",
+   "asks_slack": true,
+   "b": "spine-fe-board",
+   "margin_mm": -8.06,
+   "rule": "part to part"
+  },
+  {
+   "a": "spine-fe-board",
+   "asks_slack": true,
+   "b": "spine_l4",
+   "margin_mm": -7.86,
+   "rule": "spine"
+  },
+  {
+   "a": "spine-fe-motor + spine-fe-mount",
+   "asks_slack": true,
+   "b": "spine_l4",
+   "margin_mm": -7.66,
+   "rule": "spine"
+  },
+  {
+   "a": "spine-fe-board",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -7.04,
+   "rule": "skin"
+  },
+  {
+   "a": "spine-fe-board",
+   "asks_slack": false,
+   "b": "lower rim",
+   "margin_mm": -6.7,
+   "rule": "held"
+  },
+  {
+   "a": "brake-plate 2",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -6.1,
+   "rule": "end planes"
+  },
+  {
+   "a": "brake-plate 2",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -6.1,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "brake-switch",
+   "asks_slack": true,
+   "b": "dcdc-board",
+   "margin_mm": -5.79,
+   "rule": "part to part"
+  },
+  {
+   "a": "brake-plate 3",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -5.52,
+   "rule": "skin"
+  },
+  {
+   "a": "spine-fe-board",
+   "asks_slack": true,
+   "b": "spine_l5",
+   "margin_mm": -3.86,
+   "rule": "spine"
+  },
+  {
+   "a": "dcdc-board",
+   "asks_slack": true,
+   "b": "spine_l3",
+   "margin_mm": -2.47,
+   "rule": "spine"
+  },
+  {
+   "a": "brake-plate 3",
+   "asks_slack": true,
+   "b": "spine-fe-board",
+   "margin_mm": -1.34,
+   "rule": "part to part"
+  },
+  {
+   "a": "brake-plate 3",
+   "asks_slack": false,
+   "b": "upper rim",
+   "margin_mm": 2.37,
+   "rule": "held"
+  },
+  {
+   "a": "brake-plate 1",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": 3.16,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "dcdc-board",
+   "asks_slack": true,
+   "b": "spine_l2",
+   "margin_mm": 3.81,
+   "rule": "spine"
+  },
+  {
+   "a": "brake-plate 3",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": 4.47,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "brake-switch",
+   "asks_slack": true,
+   "b": "spine_l3",
+   "margin_mm": 4.94,
+   "rule": "spine"
+  },
+  {
+   "a": "dcdc-board",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": 5.14,
+   "rule": "end planes"
+  },
+  {
+   "a": "brake-plate 3",
+   "asks_slack": true,
+   "b": "spine-fe-motor + spine-fe-mount",
+   "margin_mm": 5.3,
+   "rule": "part to part"
+  },
+  {
+   "a": "brake-switch",
+   "asks_slack": true,
+   "b": "spine_l2",
+   "margin_mm": 6.89,
+   "rule": "spine"
+  },
+  {
+   "a": "spine-fe-board",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": 7.13,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "brake-plate 1",
+   "asks_slack": false,
+   "b": "lower rim",
+   "margin_mm": 8.01,
+   "rule": "held"
+  },
+  {
+   "a": "brake-plate 3",
+   "asks_slack": true,
+   "b": "spine_l3",
+   "margin_mm": 9.53,
+   "rule": "spine"
+  },
+  {
+   "a": "brake-switch",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": 9.99,
+   "rule": "skin"
+  }
+ ],
+ "not_placed": [
+  {
+   "tenant": "brake-plate",
+   "what": "its cables and the flat metal it lies on"
+  },
+  {
+   "tenant": "brake-switch",
+   "what": "its cables"
+  },
+  {
+   "tenant": "dcdc-board",
+   "what": "its cables and the metal it is cooled by"
+  },
+  {
+   "tenant": "spine-fe-motor",
+   "what": "its cables to the pulley"
+  },
+  {
+   "tenant": "spine-fe-board",
+   "what": "its cables"
+  }
+ ],
+ "outcome": "no fit found",
+ "parts": [
+  {
+   "axis": [
+    0.0072,
+    -0.992,
+    0.1257
+   ],
+   "centre_mm": [
+    -45.83,
+    -89.84,
+    -84.61
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": false,
+   "part": "brake-plate 1",
+   "region": "on the pelvis",
+   "rpy_deg": [
+    10.544,
+    -82.654,
+    79.789
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "half": [
+      25,
+      18,
+      3
+     ],
+     "type": "box"
+    }
+   ],
+   "tenant": "brake-plate"
+  },
+  {
+   "axis": [
+    0.8429,
+    -0.4897,
+    0.223
+   ],
+   "centre_mm": [
+    31.06,
+    -80.42,
+    -105.93
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": false,
+   "part": "brake-plate 2",
+   "region": "on the pelvis",
+   "rpy_deg": [
+    32.817,
+    -74.615,
+    116.066
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "half": [
+      25,
+      18,
+      3
+     ],
+     "type": "box"
+    }
+   ],
+   "tenant": "brake-plate"
+  },
+  {
+   "axis": [
+    0.3448,
+    -0.6695,
+    -0.6579
+   ],
+   "centre_mm": [
+    66.58,
+    23.87,
+    -47.01
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": false,
+   "part": "brake-plate 3",
+   "region": "on the chest",
+   "rpy_deg": [
+    138.454,
+    28.468,
+    55.525
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "half": [
+      25,
+      18,
+      3
+     ],
+     "type": "box"
+    }
+   ],
+   "tenant": "brake-plate"
+  },
+  {
+   "axis": [
+    0.232,
+    -0.9651,
+    -0.1211
+   ],
+   "centre_mm": [
+    46.1,
+    -42.28,
+    -15.4
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": false,
+   "part": "brake-switch",
+   "region": "on the chest",
+   "rpy_deg": [
+    -98.63,
+    -36.16,
+    -161.368
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "half": [
+      22.5,
+      17.5,
+      6
+     ],
+     "type": "box"
+    }
+   ],
+   "tenant": "brake-switch"
+  },
+  {
+   "axis": [
+    -0.2505,
+    -0.6662,
+    0.7025
+   ],
+   "centre_mm": [
+    63.01,
+    -20.87,
+    -44.42
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": false,
+   "part": "dcdc-board",
+   "region": "on the chest",
+   "rpy_deg": [
+    -27.187,
+    -37.842,
+    109.331
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "half": [
+      35,
+      25,
+      12.5
+     ],
+     "type": "box"
+    }
+   ],
+   "tenant": "dcdc-board"
+  },
+  {
+   "axis": [
+    0.1736,
+    0.9848,
+    0.0005
+   ],
+   "centre_mm": [
+    1.62,
+    66.6,
+    -85.95
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": false,
+   "part": "spine-fe-motor + spine-fe-mount",
+   "region": "on the pelvis",
+   "rpy_deg": [
+    89.968,
+    -25.199,
+    170.014
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "diameter": 107.5,
+     "length": 43.5,
+     "type": "cylinder"
+    },
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      24.75
+     ],
+     "diameter": 113.5,
+     "length": 6,
+     "type": "cylinder"
+    },
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      39.75
+     ],
+     "diameter": 44,
+     "length": 24,
+     "type": "cylinder"
+    },
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      56.25
+     ],
+     "diameter": 42,
+     "length": 9,
+     "type": "cylinder"
+    }
+   ],
+   "tenant": "spine-fe-motor"
+  },
+  {
+   "axis": [
+    0.1351,
+    -0.0172,
+    0.9907
+   ],
+   "centre_mm": [
+    58.3,
+    3.1,
+    -81.25
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": false,
+   "part": "spine-fe-board",
+   "region": "on the pelvis",
+   "rpy_deg": [
+    5.123,
+    -5.926,
+    131.788
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "at_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "half": [
+      32,
+      25.5,
+      8.75
+     ],
+     "type": "box"
+    }
+   ],
+   "tenant": "spine-fe-board"
+  }
+ ],
+ "proofs": [],
+ "room_alone": [
+  {
+   "best_mm": 30.03,
+   "part": "brake-plate 1"
+  },
+  {
+   "best_mm": 30.03,
+   "part": "brake-plate 2"
+  },
+  {
+   "best_mm": 30.03,
+   "part": "brake-plate 3"
+  },
+  {
+   "best_mm": 27.9,
+   "part": "brake-switch"
+  },
+  {
+   "best_mm": 18.8,
+   "part": "dcdc-board"
+  },
+  {
+   "best_mm": -16.93,
+   "part": "spine-fe-motor + spine-fe-mount"
+  },
+  {
+   "best_mm": 22.04,
+   "part": "spine-fe-board"
+  }
+ ],
+ "sampled_slack_mm": -15.5,
+ "schema": "placement-run/1",
+ "seeds": [
+  -15.54,
+  -16.52
+ ],
+ "segment": "seg.abdomen",
+ "settings": {
+  "coarse_mm": 12.0,
+  "elite": 8,
+  "fine_mm": 4.0,
+  "lps": 60,
+  "more": 60,
+  "push": 60,
+  "refine": 6,
+  "rethrow": 12,
+  "starts": 32,
+  "throws": 24,
+  "tries": 48
+ },
+ "slack_mm": -15.54,
+ "solver": "3",
+ "spread": {
+  "segment": {
+   "left_l": 2.003,
+   "need_l": 0.558,
+   "ok": true
+  }
+ },
+ "starts_used": 8,
+ "tenants": [
+  {
+   "count": 1,
+   "id": "waist-link",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "lower-ribs",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "shell-skin",
+   "role": "wall"
+  },
+  {
+   "count": 1,
+   "id": "harness",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "sensors",
+   "role": "spread"
+  },
+  {
+   "count": 3,
+   "id": "brake-plate",
+   "role": "float"
+  },
+  {
+   "count": 1,
+   "id": "brake-switch",
+   "role": "float"
+  },
+  {
+   "count": 1,
+   "id": "dcdc-board",
+   "role": "float"
+  },
+  {
+   "count": 1,
+   "id": "spine-column-lumbar",
+   "role": "wall"
+  },
+  {
+   "count": 1,
+   "id": "spine-fe-motor",
+   "role": "near"
+  },
+  {
+   "count": 1,
+   "id": "spine-fe-mount",
+   "role": "attached"
+  },
+  {
+   "count": 1,
+   "id": "spine-fe-board",
+   "role": "float"
+  },
+  {
+   "count": 1,
+   "id": "switch-wiring",
+   "role": "spread"
+  }
+ ],
+ "variant": null
+}
