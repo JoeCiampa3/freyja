@@ -15,6 +15,8 @@ from __future__ import annotations
 
 import numpy as np
 
+from . import fit
+
 # BodyParts3D v3.0 parts added below the memo 108 set, FMA id -> (name, group). The hip bones, sacrum and femurs are already in fit.PARTS
 # (group pelvis_legs); here they get their own groups. FMA's "intervertebral disk of the Nth vertebra" is the disc below it (checked by height
 # against the vertebral bodies). The source has no coccyx.
@@ -28,6 +30,7 @@ PARTS = {
     "FMA24474": ("right femur", "femurs"), "FMA24475": ("left femur", "femurs"),
 }
 LUMBAR_ORDER = ["FMA13072", "FMA13073", "FMA13074", "FMA13075", "FMA13076"]          # L1 (memo 108, slice warp) to L5
+PARTS_DISCS = _DISCS[:13]                  # C7/T1 to T12/L1, in order: disc i lies between fit.SPINE_ORDER[i] and [i + 1]
 LUMBAR_LABELS = ["L1", "L2", "L3", "L4", "L5"]
 L5_S1_DISC = "FMA16037"
 ABOVE_HEAD_MM = 40.0          # the ilium's landmarks are looked for above the femoral head centre plus this (the pubis and ischium sit below)
@@ -270,3 +273,8 @@ class HipSquare:
 
     def __call__(self, v):
         return (np.asarray(v, float) - self.c) @ self.R.T + self.c
+
+
+def depth_behind(v) -> float:
+    """How far a vertebra reaches behind its body's centre, mm: the length of its arch and spinous process."""
+    return float(fit.body_centre(v)[0] - np.asarray(v)[:, 0].min())

@@ -83,3 +83,4 @@ by_address:
   b1_elevation_max: {address: "data/shoulder/inputs/axis_search.yaml#/required/B1/elevation_max/value"}
   gimbal_axis: {address: "data/shoulder/axis_search.json#/basins/1/u1", note: "adr-0025 D2b; its lower end is the singular direction in front of the chest"}
   gimbal_worst_angle: {address: "data/shoulder/axis_search.json#/basins/1/active/0/angle_deg", note: "adr-0025's own worst angle over the required set"}
+  shoulder_joint: {address: "data/shoulder/room.json#/gates/G-B1/sjc_mm", note: "the shoulder joint of the body's own bones in the thorax's model frame, mm: where the arm hangs (memo 172b)"}

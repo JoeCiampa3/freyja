@@ -16,7 +16,9 @@ lie, and how far the gimbal's lower singular end is from each zone.
 
 Frames. World and body axes are x anterior, y left, z up, mm. Angles are the model's right-arm hinges: shoulder_fe (positive flexion), then shoulder_aa carried by it (positive
 adduction, the elbow toward the midline). The humerus points along (cos aa sin fe, sin aa, -cos aa cos fe). The arm and thigh fields are in their model body frames; the trunk
-fields are in the model body frame shifted by the cache's own `model_to_segment_mm`. The left thigh is the right one mirrored in y.
+fields are in the model body frame shifted by the cache's own `model_to_segment_mm`. The left thigh is the right one mirrored in y. The arm hangs from the shoulder joint of the
+body's own bones, carried into the thorax's frame (room.json's G-B1 `sjc_mm`), not from the model's offset: in the model's straight zero pose the two are about 34 mm apart, front
+to back, because the fields keep the body's own posture (memos 154 and 172b).
 
 Contact. The arm's skin is sampled as points at the inputs' spacing and looked up in the signed-distance field of every obstacle (positive inside, trilinear, as
 tools/envelope/field.py). At each flexion angle adduction is scanned up from the first clear angle, and the first depth above the tolerance is interpolated.
@@ -83,6 +85,11 @@ def _at(d, *keys):
     for k in keys:
         d = d[k]
     return d
+
+
+def shoulder_joint(s) -> list:
+    """The body's shoulder joint in the thorax's model frame, mm: by address, from the shoulder room."""
+    return [float(v) for v in resolve(ROOT, s["by_address"]["shoulder_joint"])]
 
 
 def cache_bodies(s) -> list:
@@ -196,6 +203,13 @@ class Model:
         assert all(not any(j[2]) for b in arm for j in self.hinge[b])
         self.fe_range = tuple(float(v) for v in self.hinge["upper_arm_right"][0][3].split())
 
+    def seat_arm(self, sjc_mm):
+        """Hang the right arm from this point of the thorax's model frame (mm) instead of the model's own offset."""
+        shift = np.asarray(sjc_mm, float) - self.local["upper_arm_right"]
+        self.local["upper_arm_right"] = self.local["upper_arm_right"] + shift
+        for b in (MODEL_BODY[a] for a in ARM):
+            self.pos[b] = self.pos[b] + shift
+
     def read(self) -> dict:
         """What the map takes from the model and nothing else: the origin of each body it poses or tests (mm, world, at qpos0), the right arm's hinges in order (name, axis) and
         the flexion range. The file records the hash of this, not of the model file: a sheet edit that moves none of it (the adduction range itself, a mass) leaves the map
@@ -224,6 +238,7 @@ class Scene:
 
     def __init__(self, bodies, s):
         self.model, self.s, self.obst = Model(), s, {}
+        self.model.seat_arm(shoulder_joint(s))
         for n in s["obstacles"]:
             src = "thigh_R" if n == "thigh_L" else n
             seg = bodies[src]
@@ -521,7 +536,8 @@ def inputs_record(s) -> dict:
         with np.load(ROOT / CACHE / f"{n}.npz", allow_pickle=False) as z:
             built_from = json.loads(str(z["meta"]))["inputs_sha256_12"]
         cache[n] = {"path": f"{CACHE}/{n}.npz", "sha256": hashlib.sha256(b).hexdigest(), "bytes": len(b), "inputs_sha256_12": built_from}
-    return {"files": {p: file_sha(ROOT, p) for p in (INPUTS, AXIS, AXIS_INPUTS)}, "model": {"path": MODEL_FILE, "values_read_sha256": model_read_sha()}, "cache": cache}
+    return {"files": {p: file_sha(ROOT, p) for p in (INPUTS, AXIS, AXIS_INPUTS)}, "model": {"path": MODEL_FILE, "values_read_sha256": model_read_sha()},
+            "shoulder_joint": {"address": s["by_address"]["shoulder_joint"], "value_mm": shoulder_joint(s)}, "cache": cache}
 
 
 def _build():

@@ -35,7 +35,7 @@ def leg_outputs(inp) -> dict:
 
 def load():
     """The body and its arm vertices."""
-    inp = trial.load_inputs(REPO, REPO / "data/makehuman/freyja-body-v3.obj")
+    inp = trial.load_inputs(REPO, REPO / "data/makehuman/freyja-body-v4.obj")
     return inp, decompose.arm_vertices(inp.V, inp.F, trial.find_features(inp)["crotch_apex_mm"])
 
 

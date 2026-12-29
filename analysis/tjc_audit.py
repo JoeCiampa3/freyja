@@ -70,7 +70,7 @@ def refit(src, skin_bp, fr_skin, prm, t12_y, shell, planes):
     tjc = np.array([prm["tjc_x"], prm["tjc_y"], 0.0])
     rib10 = {s: float(fitted[k][0][:, 1].min()) for s, k in RIB10.items()}
     ljc = np.array([prm["ljc_x"], prm["ljc_y"], 0.0])
-    keys = ("inner_t5_l", "cage_enclosure_l", "frame_t0_l", "cavity_t0_l", "frame_t3_l", "cavity_t3_l", "frame_t0_outside_shell_l")
+    keys = ("inner_l", "cage_enclosure_l", "frame_t0_l", "cavity_t0_l", "frame_t3_l", "cavity_t3_l", "frame_t0_outside_shell_l")
     return {
         "t12_l1_mm": [round(float(x), 1) for x in dd["t12_l1"]],
         "c7_t1_mm": [round(float(x), 1) for x in dd["c7_t1"]],
@@ -79,7 +79,7 @@ def refit(src, skin_bp, fr_skin, prm, t12_y, shell, planes):
         "rib10_lowest_mm": {s: round(v, 1) for s, v in rib10.items()},
         "lumbar_chord_ljc_to_t12_l1_mm": round(float(np.linalg.norm(dd["t12_l1"] - ljc)), 1),
         "thorax": {k: vols["thorax"][k] for k in keys},
-        "abdomen": {k: vols["abdomen"][k] for k in ("inner_t5_l", "ribs_t0_l", "cartilage_t0_l", "frame_t0_outside_shell_l")},
+        "abdomen": {k: vols["abdomen"][k] for k in ("inner_l", "ribs_t0_l", "cartilage_t0_l", "frame_t0_outside_shell_l")},
         "skin_to_bone_mm": {str(a): {"min": round(float(np.nanmin(x)), 1), "median": round(float(np.nanmedian(x)), 1)} for a, x in sorted(by_angle.items())},
     }, fitted
 

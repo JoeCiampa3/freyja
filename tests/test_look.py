@@ -163,7 +163,7 @@ def test_the_helper_vertices_are_the_rebuild():
     if not (REPO / "data/makehuman/cache/targets").is_dir():
         pytest.skip("the MakeHuman targets are not downloaded (python analysis/makehuman_fetch.py)")
     from envelope import meshio
-    H, res = mh.helpers(mh.rebuild(), meshio.read_obj(body.BODY_OBJ)[0])
+    H, res = mh.helpers(mh.rebuild(), mh.body())
     assert res <= mh.TOL_MM
     assert np.abs(H - meshio.read_obj(body.HELPERS)[0]).max() <= 0.51e-4
 

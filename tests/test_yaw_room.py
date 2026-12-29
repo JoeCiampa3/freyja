@@ -190,11 +190,11 @@ def test_every_addressed_value_in_the_output_equals_its_address():
     assert e["elbow_zone_upper_face_s_mm"] == pytest.approx(get(f"{yr.ARM_LEDGER}#/length_mm") - v["zone_h_mm"], abs=yr.LEDGER_PRECISION_MM)   # the ledger prints 0.01 mm
 
 
-def test_ga1_the_free_centre_radius_under_the_ledgers_rule_equals_cheb_r_t5_at_every_station():
+def test_ga1_the_free_centre_radius_under_the_ledgers_rule_equals_cheb_r_cover_at_every_station():
     g = committed()["gates"]["G-A1"]
     assert len(g["rows"]) == len(yr.SECTION_STATIONS)
     for row in g["rows"]:
-        assert row["ledger_mm"] == float(ti.resolve(ROOT, f"{yr.ARM_SECTIONS}#/{row['key']}/cheb_r_t5_mm"))
+        assert row["ledger_mm"] == float(ti.resolve(ROOT, f"{yr.ARM_SECTIONS}#/{row['key']}/cheb_r_cover_mm"))
         assert abs(row["measured_mm"] - row["ledger_mm"]) <= yr.LEDGER_PRECISION_MM, row
     assert g["pass"] is True
 
@@ -224,8 +224,9 @@ def test_ga2_the_region_held_disc_reproduces_memo_75s_oracle():
     # re-recorded for memo 96c on the arm cache rebuilt at k 1.054395 (memo 96): the region field moved, so the held disc did (memo 75's values were 3.23 and 14.14)
     # memo 106 (top authored at 38, k 1.052736): 0.89 at 100 (9.46 at k 1.054395), 0.0 at 110
     # memo 113b (k 1.051120): 1.28 at 100 and 14.14 at 110; the ledger's pinhole moved from 130 to 110 (cheb_r_t5 32.28 -> 17.81 at 110, 24.49 -> 31.50 at 130)
-    assert rows[100.0]["region_held_disc_mm"] == pytest.approx(1.28, abs=0.1)
-    assert rows[110.0]["region_held_disc_mm"] == pytest.approx(14.14, abs=0.1)
+    # memo 172b (the arm 5 mm thicker, the joint 24 mm further in): 38.69 and 29.72; the region gives out at 130 and 140 instead
+    assert rows[100.0]["region_held_disc_mm"] == pytest.approx(38.69, abs=0.1)
+    assert rows[110.0]["region_held_disc_mm"] == pytest.approx(29.72, abs=0.1)
     for s, r in rows.items():
         assert r["pass"] == (abs(r["pinhole_disc_mm"] - r["ledger_mm"]) <= VOXEL), s
 

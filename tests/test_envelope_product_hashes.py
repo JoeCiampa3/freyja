@@ -44,7 +44,7 @@ sys.path.insert(0, str(REPO / "tools"))
 from envelope import frames, masses, occupancy, registry, ruler, trial, trunk  # noqa: E402
 
 SCOPE = "data/envelope/"
-MESH = "data/makehuman/freyja-body-v3.obj"               # the mesh `fy envelope build` and `gates` default to
+MESH = "data/makehuman/freyja-body-v4.obj"               # the mesh `fy envelope build` and `gates` default to
 # What the recomputation reads besides data/envelope/: the snapshot, the ANSUR ratios, the mesh, the ruler's vertex lists.
 INPUT_FILES = ("params/snapshot.csv", "data/ansur2/ratios.json", MESH, ruler.PATH, "sim/models/freyja.xml")
 MODEL = "sim/models/freyja.xml"

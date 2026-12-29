@@ -192,7 +192,9 @@ def test_the_slim_upper_spine_keeps_its_ridge_and_frees_the_rest():
     e9 = next(e for e in levels if e["level"] == "T9")
     move = np.array([t9.pose[0] - e9["centre_xz_mm"][0], 0.0, t9.pose[2] - sum(e9["y_mm"]) / 2])
     tips = np.array([[e["spinous_tip"]["mm"][0], -e["spinous_tip"]["mm"][2], e["spinous_tip"]["mm"][1]] for e in levels if e["level"] in rules["column"]["levels"]]) + move
-    assert np.abs(f(new)(tips[:-1])).max() < 1.0            # the fins end at the spinous tips
+    fins = {c.name: c for c in new.components}
+    own = [occupancy.shape_sdf(fins[f"spine_{n.lower()}_fin"].primitive, fins[f"spine_{n.lower()}_fin"].pose)(tips[i:i + 1])[0] for i, n in enumerate(rules["column"]["levels"])]
+    assert len(own) == len(tips) and np.abs(own).max() < 1.0            # each fin ends at its own spinous tip (memo 172b: T3's tip lies inside T4's fin, T1 is cut by the neck's plane)
     assert f(new)(tips[-1:])[0] < 0                         # T8's tip lies over T9, which keeps its column
     side = np.array([[old.by_name("spine_t5").pose[0], 35.0, old.by_name("spine_t5").pose[2]]])
     assert f(old)(side)[0] < 0 < f(new)(side)[0]
@@ -231,12 +233,12 @@ def test_the_union_of_many_pieces_skips_only_what_cannot_matter():
 
 def test_the_bellys_planes_are_the_spine_models_stops():
     """The chest's lower face seen from the pelvis and the pelvis's upper face seen from the chest, with L2/3 to L5/S1 at their stops together, from
-    data/skeleton/spine_model.json (workbench frame: x forward, y up, z right; the abdomen's own is x - 41.63, -z, y - 1105.78)."""
+    data/skeleton/spine_model.json (workbench frame: x forward, y up, z right; the abdomen's own is x - 41.63, -z, y - 1105.69)."""
     import json
     from scipy.spatial.transform import Rotation
     levels = [x for x in json.loads((ROOT / "data/skeleton/spine_model.json").read_text(encoding="utf-8"))["levels"] if x["name"] in ("L2/3", "L3/4", "L4/5", "L5/S1")]
     assert len(levels) == 4
-    top, low, ax = 1105.78, 978.83, 41.63
+    top, low, ax = 1105.69, 978.78, 41.63
     vec, here = lambda n: np.array([n[0], -n[2], n[1]]), lambda P: np.array([P[0] - ax, -P[2], P[1] - top])
     regions = rl.load(ROOT)["regions"]["seg.abdomen"]
     for k, (axis, sign, stop) in enumerate((("ml", -1, "flex"), ("ml", 1, "ext"), ("ap", 1, "lb"), ("ap", -1, "lb"))):

@@ -2,7 +2,7 @@
 T1 to L5, from the fitted skeleton (analysis/torso_skeleton_fit.py's bones: memo 108's slice warp above L1, memo 112c's blend for L2 to L5),
 grown by the route allowance. Method and zones: tools/skeleton/column.py's docstring.
 
-Harmonia's volume (zones/<zone>/harmonia_l) is the vertebrae themselves grown by the allowance, inside the t5 shell, per segment, less the T1 to L1
+Harmonia's volume (zones/<zone>/harmonia_l) is the vertebrae themselves grown by the allowance, inside the inner skin, per segment, less the T1 to L1
 bone the thorax frame allowance already counts: the budget follows the bone's shape, the cylinders are the simple shape the placing analyses
 take (they hold about 1.7 times as much). Both are reported at allowances 0, 5 and 10 mm.
 
@@ -124,7 +124,7 @@ def run(root: Path, source: Path, pelvis_source: Path) -> dict:
                     "keep_out_l": round(sum(np.pi * (x["diameter_mm"] / 2) ** 2 * (x["y_mm"][1] - x["y_mm"][0]) for x in mine) / 1e6, 4),
                     "diameter_mm": [min(x["diameter_mm"] for x in mine), max(x["diameter_mm"] for x in mine)],
                     "spinous_skin_depth_mm": [min(x["spinous_tip"]["skin_depth_mm"] for x in mine), max(x["spinous_tip"]["skin_depth_mm"] for x in mine)]}
-    # ---- usable volume: each zone's keep-out inside the t5 shell (memo 108's grid and masks), per trunk segment (planes as memo 108 takes them)
+    # ---- usable volume: each zone's keep-out inside the inner skin (memo 108's grid and masks), per trunk segment (planes as memo 108 takes them)
     import ribcage_fit as rf
     nodes = b.th["mesh_nodes_mm"]
     planes = {"abdomen": (nodes["tjc"] - b.prm["abdomen_len"], nodes["tjc"]), "thorax": (nodes["tjc"], nodes["cjc"])}
@@ -149,18 +149,18 @@ def run(root: Path, source: Path, pelvis_source: Path) -> dict:
     dist = ndimage.distance_transform_edt(~all_bone) * G.h        # 0 in the bone, else the distance to it
     for z, lvs in column.ZONES.items():
         m = keep_out(z, column.ALLOWANCE_MM)
-        zones[z]["in_t5_shell_l"] = {seg: round(G.litres(m & shell & rf.band(seg, planes)), 4) for seg in planes}
-        zones[z]["in_t5_shell_l"]["above_cjc"] = round(G.litres(m & shell & ((yc >= nodes["cjc"])[None, :, None])), 4)
+        zones[z]["in_inner_skin_l"] = {seg: round(G.litres(m & shell & rf.band(seg, planes)), 4) for seg in planes}
+        zones[z]["in_inner_skin_l"]["above_cjc"] = round(G.litres(m & shell & ((yc >= nodes["cjc"])[None, :, None])), 4)
         bone = np.zeros(G.shape, bool)
         for lv in lvs:
             bone |= g.voxel_inside(*b.fitted[PART_OF[lv]], G.o, G.h, G.shape)
-        zones[z]["bone_in_t5_shell_l"] = {seg: round(G.litres(bone & shell & rf.band(seg, planes)), 4) for seg in planes}
+        zones[z]["bone_in_inner_skin_l"] = {seg: round(G.litres(bone & shell & rf.band(seg, planes)), 4) for seg in planes}
         zones[z]["bone_volume_l"] = round(sum(g.mesh_volume(*b.fitted[PART_OF[lv]]) for lv in lvs) / 1e6, 4)
         # T1 to L1 are memo 108's "spine" group, which the thorax frame allowance already counts at bone size (cage_cover frame_l); L2 to L5 are not
         in_frame = all(fit.PARTS.get(PART_OF[lv], ("", ""))[1] == "spine" for lv in lvs)
         zones[z]["bone_in_thorax_frame_allowance"] = in_frame
         # sensitivity (memo 115): the same less the frame's bone, at other route allowances; the cylinders and the board use ALLOWANCE_MM
-        less = zones[z]["bone_in_t5_shell_l"]["thorax"] if in_frame else 0.0
+        less = zones[z]["bone_in_inner_skin_l"]["thorax"] if in_frame else 0.0
         zones[z]["cylinders_less_frame_bone_l_by_allowance_mm"] = {
             f"{a:g}": {seg: round(G.litres(keep_out(z, a) & shell & rf.band(seg, planes)) - (less if seg == "thorax" else 0.0), 4) for seg in planes}
             for a in column.ALLOWANCE_SENSITIVITY_MM}

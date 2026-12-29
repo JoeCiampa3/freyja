@@ -1,7 +1,7 @@
 """Mesh, section and voxel helpers for the published-skeleton fit (memo 108). numpy and scipy only.
 
 Frames: everything here works in the CAD workbench frame (ISB, mm: x anterior, y up, z right; `cad/workbench/params.json`), the frame of the
-converted body mesh `cad/workbench/mesh/freyja-body-v3-workbench.obj`. BodyParts3D comes in as x to the body's left, y posterior, z up, mm.
+converted body mesh `cad/workbench/mesh/freyja-body-v4-workbench.obj`. BodyParts3D comes in as x to the body's left, y posterior, z up, mm.
 """
 from __future__ import annotations
 

@@ -65,8 +65,8 @@ regions:
     in the ribs: {base: inside-cage, hold: [ribs, {spine: *rigid}], reach_mm: 25, wall_mm: 0}
     swept: {base: inside-cage}
   seg.abdomen:
-    on the pelvis: {base: any, hold: [lower rim], reach_mm: 25, planes: [[0.6697, 0.0, 0.7427, 17.87], [-0.1849, 0.0, 0.9828, 4.53], [-0.0082, -0.3091, 0.951, 4.23], [-0.0082, 0.3091, 0.951, 4.23]]}
-    on the chest: {base: any, hold: [upper rim], reach_mm: 25, planes: [[0.6697, 0.0, -0.7427, 105.12], [-0.1849, 0.0, -0.9828, 128.45], [0.0, -0.3092, -0.951, 124.79], [0.0, 0.3092, -0.951, 124.79]]}
+    on the pelvis: {base: any, hold: [lower rim], reach_mm: 25, planes: [[0.6697, 0.0008, 0.7426, 13.55], [-0.1849, 0.0004, 0.9828, 5.38], [-0.009, -0.3086, 0.9512, 3.76], [-0.009, 0.3086, 0.9512, 4.64]]}
+    on the chest: {base: any, hold: [upper rim], reach_mm: 25, planes: [[0.6697, -0.0021, -0.7426, 101.7], [-0.1849, 0.0001, -0.9828, 129.27], [0.0003, -0.3087, -0.9512, 124.41], [0.0003, 0.3087, -0.9512, 125.28]]}
   seg.pelvis:
     near a bone: {base: any, hold: [pelvis bones], reach_mm: 25}
     across the hip line: {base: hull}
@@ -78,8 +78,8 @@ regions:
     beside the bone: {base: any, avoid: [{name: tibia, type: cylinder, diameter: 34, length: 407.8, at: [0.0, 0.0, -203.9]}], hold: [{name: tibia, type: cylinder, diameter: 34, length: 407.8, at: [0.0, 0.0, -203.9]}], reach_mm: 25}
     in line with the bone: {base: any, hold: [{name: bone line, type: capsule, radius: 0.001, length: 407.8, at: [0.0, 0.0, -203.9]}], reach_mm: 15, casing_mm: 4}
   seg.upper_arm:
-    beside the bone: {base: any, avoid: [{name: humerus, type: cylinder, diameter: 22, length: 255.4, at: [0.0, 0.0, -127.7]}], hold: [{name: humerus, type: cylinder, diameter: 22, length: 255.4, at: [0.0, 0.0, -127.7]}], reach_mm: 25}
-    in line with the bone: {base: any, hold: [{name: bone line, type: capsule, radius: 0.001, length: 255.4, at: [0.0, 0.0, -127.7]}], reach_mm: 15, casing_mm: 4}
+    beside the bone: {base: any, avoid: [{name: humerus, type: cylinder, diameter: 22, length: 270.0, at: [0.0, 0.0, -135.0]}], hold: [{name: humerus, type: cylinder, diameter: 22, length: 270.0, at: [0.0, 0.0, -135.0]}], reach_mm: 25}
+    in line with the bone: {base: any, hold: [{name: bone line, type: capsule, radius: 0.001, length: 270.0, at: [0.0, 0.0, -135.0]}], reach_mm: 15, casing_mm: 4}
 
 shapes:
   computer-cooling:
@@ -129,8 +129,8 @@ segments:
     fall-sweep:
       role: reserve
       pieces:
-        - {type: capsule, radius: 28.55, length: 79.1, at: [-26.11, -152.92, -77.63], axis: [0, 1, 0]}
-        - {type: capsule, radius: 28.55, length: 79.1, at: [-26.11, 152.92, -77.63], axis: [0, 1, 0]}
+        - {type: capsule, radius: 28.55, length: 79.1, at: [-17.13, -129.05, -61.27], axis: [0, 1, 0]}
+        - {type: capsule, radius: 28.55, length: 79.1, at: [-17.13, 129.05, -61.27], axis: [0, 1, 0]}
       source: "estimate: a capsule from the shoulder joint inwards, of the tenant's volume; radius from data/shoulder/fall_arc.json"
     compute: {role: float, not_placed: its cables}
     devkit: {role: float, not_placed: its cables and cooling air}
@@ -151,7 +151,7 @@ segments:
         sp.shoulder.pitch-roll-thorax:
           role: axis
           mirror: true
-          point: [-26.11, -192.47, -77.63]
+          point: [-17.13, -168.6, -61.27]
           line: [-0.438, -0.571, 0.694]
           slide_mm: [-40, 40]
           straddles: true
@@ -165,9 +165,9 @@ segments:
     clavicle:
       role: fixed
       pieces:
-        - {type: cylinder, diameter: 26.72, length: 176.4, at: [-7.27, -108.74, -57.3], axis: [-37.68, -167.47, -40.65]}
-        - {type: cylinder, diameter: 26.72, length: 176.4, at: [-7.27, 108.74, -57.3], axis: [-37.68, 167.47, -40.65]}
-      source: "data/shoulder/fall_arc.json: the sternal pivot at c = 25 mm to the shoulder joint, 176.4 mm (memo 71); it moves in a fall, which fall-sweep covers near the shoulder only"
+        - {type: cylinder, diameter: 26.72, length: 148.4, at: [-2.79, -96.8, -49.1], axis: [-28.68, -143.6, -24.33]}
+        - {type: cylinder, diameter: 26.72, length: 148.4, at: [-2.79, 96.8, -49.1], axis: [-28.68, 143.6, -24.33]}
+      source: "data/shoulder/fall_arc.json: the sternal pivot at c = 25 mm to the shoulder joint, 148.4 mm (memo 71; joint of memo 172b); it moves in a fall, which fall-sweep covers near the shoulder only"
     conduits: {role: spread}
     pitch-motor: {role: float, mirror: true, regions: [inside-cage, outside-cage], tool_mm: 20, not_placed: its Bowden cables to the shoulder}
     pitch-mount: {role: attached, to: pitch-motor, pieces: [{type: cylinder, diameter: 104, length: 6, at: [0, 0, 33.85], grip: true}, {type: cylinder, diameter: 34.9, length: 16, at: [0, 0, 44.85]}]}

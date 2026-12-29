@@ -120,7 +120,7 @@ def test_every_spine_split_carries_the_column_volumes_of_the_result(res):
 
 
 # memo 148: T1 to T8 as a tube and fins, T9 as memo 115 fitted it (grown bone), less the bone the thorax frame allowance already counts
-SLIM_UPPER_L, T9_L, SLIM_BLOCK_L = 0.307, 0.078, 0.229
+SLIM_UPPER_L, T9_L, SLIM_BLOCK_L = 0.298, 0.071, 0.239          # memo 172b, her bones; T9 is a ninth of the block with its bone, as before (was 0.307, 0.078, 0.229)
 
 
 def test_the_slim_upper_spines_volume_is_that_of_the_tube_and_fins_the_placement_keeps_clear(res):
@@ -136,5 +136,5 @@ def test_the_slim_upper_spines_volume_is_that_of_the_tube_and_fins_the_placement
     Q = np.stack(np.meshgrid(*axes, indexing="ij"), axis=-1).reshape(-1, 3)
     inside = np.min([occupancy.shape_sdf(c.primitive, c.pose)(Q) for c in upper], axis=0) < 0
     assert inside.sum() * h ** 3 / 1e6 == pytest.approx(SLIM_UPPER_L, abs=0.005)      # the 2 mm grid's own error is about 0.002 l
-    bone = res["zones"]["cage_block"]["bone_in_t5_shell_l"]["thorax"]
+    bone = res["zones"]["cage_block"]["bone_in_inner_skin_l"]["thorax"]
     assert SLIM_UPPER_L + T9_L - bone == pytest.approx(SLIM_BLOCK_L, abs=0.001)

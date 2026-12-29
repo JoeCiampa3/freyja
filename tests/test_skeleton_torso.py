@@ -142,7 +142,7 @@ def test_the_parts_table_adds_four_lumbar_vertebrae_and_eighteen_discs_and_regro
     assert torso.L5_S1_DISC in torso.PARTS and torso.PARTS[torso.L5_S1_DISC][0].startswith("L5/S1")
 
 
-def test_the_fit_lands_on_the_models_joints_and_leaves_the_ribcage_alone():
+def test_the_fit_lands_on_the_models_joints():
     d = json.loads(FIT.read_text())
     assert d["schema"] == "torso-fit/1" and d["generated_by"] == "analysis/torso_skeleton_fit.py"
     res = d["pelvis_map"]["residual_mm"]
@@ -161,7 +161,7 @@ def test_the_fit_reports_every_landmark_with_its_skin_depth_and_the_model_compar
             assert set(d["landmarks"][f"{n}_{side}"]) == {"mm", "skin_depth_mm"}
     assert {f"spinous_L{i}" for i in range(1, 6)} <= set(d["landmarks"])
     m = d["against_model"]
-    assert m["k"] == pytest.approx(1.051120, abs=1e-6) and abs(m["ljc_hjc_length_mismatch_mm"]) < 0.01     # 1.052736 before record 0048 D3 (memo 113b)
+    assert m["k"] == pytest.approx(1.050687, abs=1e-6) and abs(m["ljc_hjc_length_mismatch_mm"]) < 0.01     # 1.051120 before memo 172b's chest lean, 1.052736 before record 0048 D3 (memo 113b)
     assert set(d["meshes"]) == {"lumbar", "discs", "pelvis", "femurs"}
     assert all(e["file"].startswith("cad/workbench/mesh/skeleton/") for e in d["meshes"].values())
 
@@ -208,15 +208,13 @@ def test_t12_l1_from_a_lumbar_length_takes_its_vertical_share():
 AUDIT = ROOT / "data/skeleton/tjc_audit.json"
 
 
-def test_the_ribcage_fit_is_anchored_at_the_audits_mean_t12_l1_and_the_audit_reproduces_it():
+def test_the_ribcage_fit_is_anchored_at_the_audits_mean_t12_l1():
     """Memo 112c (Joe chose re-anchoring, 2026-12-12): memo 108's fit maps the source's T12/L1 to the audit's mean, not to the TJC."""
     a, r = json.loads(AUDIT.read_text()), json.loads((ROOT / "data/skeleton/ribcage_fit.json").read_text())
     assert r["height_map"]["freyja_mm"][1] == pytest.approx(a["mean_t12_l1_height_mm"], abs=1e-6)
     assert r["height_map"]["landmarks"][1].startswith("T12/L1 disc / data/skeleton/tjc_audit.json")
-    mean = a["refits"]["mean of the three"]
-    wide = r["fits"]["wide"]["volumes"]["thorax"]
-    for k in ("cage_enclosure_l", "frame_t0_l", "cavity_t0_l", "frame_t3_l", "cavity_t3_l"):
-        assert mean["thorax"][k] == wide[k]
+    # the audit refits the male; the ribcage fit's bones are the placed female ones (memo 172b), in the same thorax
+    assert a["refits"]["mean of the three"]["thorax"]["inner_l"] == r["fits"]["wide"]["volumes"]["thorax"]["inner_l"]
     assert a["refits"]["memo 108 (T12/L1 at the TJC)"]["t12_l1_height_set_mm"] == pytest.approx(a["model_tjc_mm"][1], abs=0.05)
     t = json.loads(FIT.read_text())
     assert t["memo108_warp"]["height_map_bodyparts3d_mm"] == r["height_map"]["bodyparts3d_mm"]

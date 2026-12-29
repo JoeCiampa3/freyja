@@ -39,9 +39,9 @@ def workbench_rows(root: Path) -> tuple:
     th = yaml.safe_load((root / rf.THORAX).read_text())
     nodes = th["mesh_nodes_mm"]
     planes = {"thorax": (nodes["tjc"], nodes["cjc"])}
-    _, shell = rf.body_masks(g.read_obj(root / rf.MESH), planes, th["axilla_mesh_mm"], th["shoulder_plane_lateral_mm"])
+    skin, shell = rf.body_masks(g.read_obj(root / rf.MESH), planes, th["axilla_mesh_mm"], th["shoulder_plane_lateral_mm"])
     G = rf.GRID
-    T = shell & rf.band("thorax", planes)
+    T, S = (m & rf.band("thorax", planes) for m in (shell, skin))
     meshes = cc.load_meshes(root)
     cage = np.vstack([meshes[k] for k in fit.CAGE])
     hull = g.section_hull(cage, G, rf.HULL_HALF_MM)
@@ -58,10 +58,10 @@ def workbench_rows(root: Path) -> tuple:
         poly = P[ConvexHull(P).vertices]
         c = poly.mean(axis=0)
         r_h = g.polar(poly, c, th_)
-        r_s = cc._ray_exit(T[:, j, :], xc, zc, c, th_)
+        r_s, r_i = (cc._ray_exit(m[:, j, :], xc, zc, c, th_) for m in (S, T))
         near = lambda k: meshes[k][np.abs(meshes[k][:, 1] - y) < rf.HULL_HALF_MM][:, [0, 2]]
         r = cc.moved_radius(r_h, r_s, np.degrees(th_), y, COVER_MM, th["axilla_mesh_mm"], cc._sector_min(near("girdle"), c, th_, r_h),
-                            cc._sector_min(near("spine"), c, th_, r_h))
+                            cc._sector_min(near("spine"), c, th_, r_h), r_i)
         new[:, j, :] |= cc._fill_polygon(c + np.c_[np.cos(th_), np.sin(th_)] * r[:, None], xc, zc)
         rows.append((float(y), c, r))
     back_y = float(meshes["girdle"][:, 1].min())
@@ -73,7 +73,7 @@ def to_oracle(root: Path, rows, th_, axilla, back_y) -> list:
     negative towards y."""
     from envelope import bodies as bd, liveorigin, masses, trial
     from envelope.column import workbench_to_mesh
-    inp = trial.load_inputs(root, root / "data/makehuman/freyja-body-v3.obj")
+    inp = trial.load_inputs(root, root / "data/makehuman/freyja-body-v4.obj")
     reg = trial.make_registration(inp, trial.find_features(inp), "chords")
     tm = bd.trunk_map(inp, reg, masses.load_dumas_table1(root))
     o = np.asarray(liveorigin.live_origins(inp, reg, tm)["thorax"], float)

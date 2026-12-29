@@ -27,7 +27,7 @@
                     workbench brief 1, T10: read a landmarks/1 document from stdin and validate it; --write writes data/makehuman/landmarks.json.
                     Anything that does not validate is refused and nothing is written
     skin [--check]
-                    body mesh brief 1, T3: MakeHuman's rig weights summed per model body (data/makehuman/skin_map.yaml) and the v3 mesh baked into the
+                    body mesh brief 1, T3: MakeHuman's rig weights summed per model body (data/makehuman/skin_map.yaml) and the v4 mesh baked into the
                     model's zero pose; writes sim/models/freyja_skin.json (body-skin/1), which the sim pane skins. --check exits 1 naming the inputs that moved
     column [--out DIR]
                     memo 115: the spine column (data/skeleton/spine_column.json, one cylinder per vertebra T1 to L5 from the fitted skeleton, analysis/spine_column.py) as reserved
@@ -41,7 +41,7 @@
                     HJC's AP target with the thigh's shear and lean under the pre-0048 target (adr-0048);
                     writes <out>/hip_registration.json. Needs `build`
 
-Defaults: mesh data/makehuman/freyja-body-v3.obj (the baseline since adr-0042; v1 and v2 are historical), sheet values from params/snapshot.csv, out data/envelope, cache data/envelope/cache (gitignored).
+Defaults: mesh data/makehuman/freyja-body-v4.obj (the baseline since adr-0042; v1 and v2 are historical), sheet values from params/snapshot.csv, out data/envelope, cache data/envelope/cache (gitignored).
 """
 from __future__ import annotations
 
@@ -56,7 +56,7 @@ REPO = Path(__file__).resolve().parents[2]
 
 def _paths(args, root: Path):
     return {
-        "mesh": Path(args.mesh) if args.mesh else root / "data/makehuman/freyja-body-v3.obj",
+        "mesh": Path(args.mesh) if args.mesh else root / "data/makehuman/freyja-body-v4.obj",
         "out": Path(args.out) if args.out else root / "data/envelope",
         "cache": Path(args.cache_dir) if args.cache_dir else root / "data/envelope/cache",
     }
@@ -203,7 +203,7 @@ def cmd_hip(args, root):
             print(f"fy envelope hip: no built segment at {_label(cache / (n + '.npz'), root)}; run `fy envelope build` first", file=sys.stderr)
             return 2
     sh = trial.register.sheet_nodes(root / "params/snapshot.csv")
-    mesh = Path(args.mesh) if args.mesh else root / "data/makehuman/freyja-body-v3.obj"
+    mesh = Path(args.mesh) if args.mesh else root / "data/makehuman/freyja-body-v4.obj"
     live = hipcheck.registration_numbers(root, mesh, rebuild_status_quo=not args.no_alternative)
     built = {n: field.Segment.load(cache / f"{n}.npz") for n in ("thigh_R", "pelvis")}
     res = hipcheck.frame_numbers(built["thigh_R"], built["pelvis"], sh.lateral_y, sh.hjc_x_mm, live["hip_section_centroid_y_mm"])
@@ -432,7 +432,7 @@ def cmd_free(args, root):
     print("wrote", _label(out / f"{tag}.yaml", root))
     insp = cache / "inspect"
     if (insp / "inspect.json").exists():
-        inp = trial.load_inputs(root, Path(args.mesh) if args.mesh else root / "data/makehuman/freyja-body-v3.obj")
+        inp = trial.load_inputs(root, Path(args.mesh) if args.mesh else root / "data/makehuman/freyja-body-v4.obj")
         V, F = bundle.marching_tetrahedra(np.where(virt.region, virt.sd.astype(float), -1.0e3), virt.o + virt.h / 2, virt.h, 0.0)
         bundle.write_obj(insp / f"free_{tag}.obj", bundle.to_mh_dm(V + o0, inp), F)
         j = json.loads((insp / "inspect.json").read_text(encoding="utf-8"))

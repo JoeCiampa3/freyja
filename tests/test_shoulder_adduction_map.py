@@ -77,6 +77,22 @@ def test_the_model_is_tied_by_the_values_the_map_reads_not_by_its_file(doc, tmp_
         assert (sam.model_read_sha(sam.Model(tmp_path / f"{name}.xml")) == doc["inputs"]["model"]["values_read_sha256"]) is same, name
 
 
+def test_the_arm_hangs_from_the_bodys_own_shoulder_joint(doc):
+    """Memos 154 and 172b: not from the model's offset, which in the straight zero pose sits some 34 mm behind it in the same chest."""
+    rec = doc["inputs"]["shoulder_joint"]
+    room = json.loads((ROOT / "data/shoulder/room.json").read_text(encoding="utf-8"))
+    assert rec == {"address": "data/shoulder/room.json#/gates/G-B1/sjc_mm", "value_mm": room["gates"]["G-B1"]["sjc_mm"]}, "rerun analysis/shoulder_adduction_map.py"
+    m, seated = sam.Model(), sam.Model()
+    seated.seat_arm(rec["value_mm"])
+    assert np.allclose(seated.pos["upper_arm_right"] - seated.pos["thorax"], rec["value_mm"])
+    for b in ("forearm_right", "hand_right"):
+        assert np.allclose(seated.pos[b] - seated.pos["upper_arm_right"], m.pos[b] - m.pos["upper_arm_right"])
+    fe = np.array([30.0, 90.0])
+    moved = seated.pos["upper_arm_right"] - m.pos["upper_arm_right"]
+    for seg, (R, t) in seated.arm(fe, fe / 3).items():
+        assert np.allclose(R, m.arm(fe, fe / 3)[seg][0]) and np.allclose(t - moved, m.arm(fe, fe / 3)[seg][1])
+
+
 def test_the_png_is_a_png():
     assert PNG.read_bytes()[:8] == b"\x89PNG\r\n\x1a\n"
 

@@ -15,17 +15,22 @@ import cage_cover as cc  # noqa: E402
 AXILLA = 1294.0
 DEG = np.array([0.0, 30.0, 90.0, 150.0, 180.0, -90.0])
 R_HULL = np.full(6, 100.0)
-R_SHELL = np.full(6, 130.0)          # the t5 shell: the skin is at 135 mm
+R_SKIN = np.full(6, 135.0)
 FAR = np.full(6, np.inf)
 
 
-def moved(cover, y=1150.0, r_hull=R_HULL, r_shell=R_SHELL, r_girdle=FAR, r_spine=None):
-    return cc.moved_radius(r_hull, r_shell, DEG, y, cover, AXILLA, r_girdle, r_spine)
+def moved(cover, y=1150.0, r_hull=R_HULL, r_skin=R_SKIN, r_girdle=FAR, r_spine=None, r_inner=None):
+    return cc.moved_radius(r_hull, r_skin, DEG, y, cover, AXILLA, r_girdle, r_spine, r_inner)
 
 
 def test_a_cover_puts_the_wall_that_far_under_the_skin():
-    # skin 135, cover 10: wall at 125 = shell 130 - (10 - 5)
+    # skin 135, cover 10: wall at 125
     assert moved(10.0).tolist() == [125.0] * 6
+
+
+def test_the_wall_stops_at_the_inner_skin():
+    inner = np.array([128.0, 128.0, 124.0, 128.0, 126.0, 95.0])
+    assert moved(7.0, r_inner=inner).tolist() == [128.0, 128.0, 124.0, 128.0, 126.0, 100.0]
 
 
 def test_a_cover_deeper_than_the_fit_moves_nothing():
@@ -55,9 +60,9 @@ def test_the_wall_never_moves_inward():
 
 
 def test_a_missed_ray_keeps_the_fitted_wall():
-    rs = R_SHELL.copy()
+    rs = R_SKIN.copy()
     rs[0] = np.nan
-    assert moved(10.0, r_shell=rs)[0] == 100.0
+    assert moved(10.0, r_skin=rs)[0] == 100.0
 
 
 def test_the_published_profile_by_region():

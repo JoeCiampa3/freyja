@@ -53,17 +53,23 @@ def test_the_frames_are_orthonormal_right_handed_and_up(model):
         assert n[1] > 0.8 and ap[0] > 0.4 and abs(ap[2]) < 1e-6
 
 
-def test_the_level_centres_and_normals_are_round_2s_where_round_2_measured_them(model):
-    """T0: round 2's levels.json (T7/8 .. L5/S1, written to 0.1 mm and 0.001) from the same disc meshes."""
+# Memo 172b: how far a woman's bones in the new body put each level from round 2's (mm: forward, up, right). Round 2 and 3 designed the machine spine on the old places.
+FROM_ROUND_2 = {"T7/8": [-0.2, -3.2, 0.2], "T8/9": [0.4, -4.2, -0.0], "T9/10": [1.4, -4.9, -0.3], "T10/11": [-1.1, -4.5, -0.7],
+               "T11/12": [-6.5, -2.3, -1.0], "T12/L1": [-12.8, 1.0, -1.0], "L1/2": [-15.5, 2.5, -1.2], "L2/3": [-12.5, 1.8, -0.9],
+               "L3/4": [-8.0, 1.2, -0.7], "L4/5": [-3.5, 0.5, -0.2], "L5/S1": [-0.3, 0.1, -0.0]}
+TURNED_DEG = {"L1/2": 4.6, "L3/4": 1.9}                 # and how far it tips; the others stay
+
+
+def test_the_level_centres_and_normals_are_round_2s_moved_by_what_memo_172b_reports(model):
+    """T0: round 2's levels.json (T7/8 .. L5/S1, written to 0.1 mm and 0.001), on the bones of its day, and today's."""
     lj = json.loads((ROOT / sm.R3 / "r2/package/data/levels.json").read_text(encoding="utf-8"))
     r2 = {x["level"]: x for x in lj["levels"]}
-    seen = 0
-    for L in model["levels"]:
-        if L["name"] in r2:
-            seen += 1
-            assert np.allclose(L["centre_mm"], r2[L["name"]]["disc"]["centre_mm"], atol=0.051)
-            assert np.allclose(L["frame"]["n"], r2[L["name"]]["frame"]["n"], atol=6e-4)
-    assert seen == 11
+    levels = {L["name"]: L for L in model["levels"] if L["name"] in r2}
+    assert set(levels) == set(FROM_ROUND_2)
+    for k, L in levels.items():
+        assert np.allclose(np.array(L["centre_mm"]) - r2[k]["disc"]["centre_mm"], FROM_ROUND_2[k], atol=0.11), k
+        turn = np.degrees(np.arccos(np.clip(np.dot(L["frame"]["n"], r2[k]["frame"]["n"]), -1, 1)))
+        assert turn == pytest.approx(TURNED_DEG.get(k, 0.0), abs=0.11), k
 
 
 def test_the_machine_joints_are_rigid_above_t8_the_twist_at_t8_9_and_pivots_below(model):

@@ -123,7 +123,7 @@ def test_the_lateral_case_carries_its_direction_family_with_gamma_0_governing_an
     gov = [r for r in fam["rows"] if r["governs"]]
     assert len(gov) == 1 and gov[0]["gamma_deg"] == 0.0
     assert [r["gamma_deg"] for r in fam["rows"]] == [-15.0, 0.0, 15.0, 30.0, 45.0]
-    assert fam["worst"]["gamma_deg"] == 45.0 and abs(fam["worst"]["moment_magnitude_nm"] - 683.28) < 0.05     # memo 74: 643 N m at 45 degrees; 674.16 on the ledger rebuilt at k 1.054395 (memo 96c: the contact row is 2 mm below the joint station, was 4)
+    assert fam["worst"]["gamma_deg"] == 45.0 and abs(fam["worst"]["moment_magnitude_nm"] - 805.68) < 0.05     # memo 172b: the contact 39.98 mm from the joint (34.21); memo 74: 643 N m at 45 degrees; 674.16 on the ledger rebuilt at k 1.054395 (memo 96c: the contact row is 2 mm below the joint station, was 4)
     #   635.76 at k 1.052736 (memo 104b: the joint station 38 -> 36, the contact row 4 mm below it again); 678.82 with the top authored at 38 (memo 106: the contact row 2 mm
     #   below the joint again, its skin depth 34.00 against 33.78 at memo 104, +0.65%, the moment +0.69%); 683.28 at k 1.051120 (memo 113b: the contact's skin depth
     #   34.21, so |M| = 34.21 x 21213.2 - 2 x 21213.2 N mm)

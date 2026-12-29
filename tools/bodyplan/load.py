@@ -38,6 +38,7 @@ class Ledger:
     length_mm: float | None
     sections_csv: str | None
     widths: list = field(default_factory=list)      # per station: (hw_left + hw_right, hw_ant + hw_post), mm
+    cover_widths: list = field(default_factory=list)                              # the same inside the cover by region, where the ledger has it
     error: str | None = None
     skin_volume_l: float | None = None              # the outer skin's volume: the wall's outside (memo 146)
 
@@ -158,12 +159,26 @@ def read_ledger(root: Path, stem: str) -> Ledger | None:
         for row in csv.DictReader(io.StringIO("\n".join(lines))):
             side = ("hw_left_mm", "hw_right_mm") if "hw_left_mm" in row else ("hw_med_mm", "hw_lat_mm")   # trunk / limb ledgers
             led.widths.append((float(row[side[0]]) + float(row[side[1]]), float(row["hw_ant_mm"]) + float(row["hw_post_mm"])))
+            if "hw_ant_cover_mm" in row:
+                w = {k: float(row[k.replace("_mm", "_cover_mm")]) for k in (*side, "hw_ant_mm", "hw_post_mm")}
+                led.cover_widths.append((w[side[0]] + w[side[1]], w["hw_ant_mm"] + w["hw_post_mm"]))
     except (KeyError, ValueError, TypeError) as e:
         led.error = f"{led.sections_csv} lacks a readable half-width column ({e})"
-        led.widths = []
+        led.widths, led.cover_widths = [], []
     return led
 
 
+def inner_box(led: Ledger, shell: str) -> list:
+    """[length, the widest left-right, the widest front-back] inside the policy's shell, mm: the box the single-part screen tests against."""
+    widths, less = (led.cover_widths, 0.0) if shell == COVER else (led.widths, 2 * shell_mm(shell))
+    if not widths:
+        raise ValueError(f"{led.sections_csv} has no widths inside {shell}")
+    return [float(led.length_mm), max(w[0] for w in widths) - less, max(w[1] for w in widths) - less]
+
+
+COVER = "cover"             # the policy's shell key for the depth by region (memo 172)
+
+
 def shell_mm(shell: str) -> float:
-    """The thickness of the policy's shell key: t5 -> 5 mm."""
-    return float(shell[1:])
+    """The thickness of the policy's shell key: t5 -> 5 mm. The cover by region has no one thickness: 0, since a segment's own cover grid replaces it (field.Segment.under)."""
+    return 0.0 if shell == COVER else float(shell[1:])

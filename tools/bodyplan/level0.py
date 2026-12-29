@@ -11,8 +11,8 @@ For one body plan, a segment's contents are its allowances, its fit-out's tenant
 - Band: clear at fill <= fill_clear, tight at fill <= fill_tight, else over, compared on the fill rounded as written (0.001 %), so a
   fill exactly on a line is in the lower band. A body plan takes its worst segment's band.
 - Single-part screen (necessary only): each primitive tenant with inside_fraction 1, without clearance, sorted extents against the sorted
-  inner bounding box (length by the widest left-right by the widest front-back over the section stations, both widths less twice the
-  shell thickness). One failure marks the plan blocked.
+  inner bounding box (length by the widest left-right by the widest front-back over the section stations, both widths inside the
+  shell). One failure marks the plan blocked.
 - Mass: contents (mass x count x inside_fraction) against the ledger's sheet mass. Never changes a band or the rank. The whole-body
   centre-of-mass shift places each scoped segment's mass difference at its body's centre of mass in the model's zero pose (both sides
   of a bilateral segment), every other body at its model mass (equal to the sheet's by check.mjcf.mass_closure).
@@ -238,8 +238,7 @@ def zone_volumes(inp: ld.Inputs) -> dict:
 def _segment_info(inp: ld.Inputs, seg: str, policy: dict) -> dict:
     rec = inp.records[seg]
     led = inp.ledger(ld.ledger_stem(rec))
-    shell = ld.shell_mm(policy["shell"])
-    box = [float(led.length_mm), max(w[0] for w in led.widths) - 2 * shell, max(w[1] for w in led.widths) - 2 * shell]
+    box = ld.inner_box(led, policy["shell"])
     return {"ledger": led.path, "usable_l": led.inner_volume_l[policy["shell"]], "sheet_mass_kg": led.sheet_mass_kg,
             "box_mm": [r_mm(x) for x in box], "bilateral": bool(rec.get("sides")), "model_bodies": ld.model_bodies(rec)}
 

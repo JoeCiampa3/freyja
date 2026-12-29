@@ -160,7 +160,7 @@ def test_g_a2_v3_has_the_base_topology_and_the_file_counts_the_helper_weights_it
 
 def meshio_difference():
     from envelope import meshio
-    return meshio.topology_difference(REPO / "data/makehuman/freyja-body-v3.obj", REPO / "data/makehuman/base.obj")
+    return meshio.topology_difference(REPO / "data/makehuman/freyja-body-v4.obj", REPO / "data/makehuman/base.obj")
 
 
 def test_g_a3_every_vertex_has_one_to_four_influences_summing_to_one(built):
@@ -233,7 +233,7 @@ def test_g_a7_a_changed_input_is_named_stale(built):
     doc = dict(built, input_files=dict(built["input_files"]))
     doc["input_files"]["cad/workbench/params.json"] = "0" * 12
     assert skin.stale_inputs(doc) == ["cad/workbench/params.json"]
-    assert set(built["input_files"]) == {"cad/workbench/mesh/freyja-body-v3-workbench.obj", "cad/workbench/params.json",
+    assert set(built["input_files"]) == {"cad/workbench/mesh/freyja-body-v4-workbench.obj", "cad/workbench/params.json",
                                          "data/makehuman/default_weights.mhw", "data/makehuman/skin_map.yaml", "sim/models/freyja.xml"}
     import hashlib
     assert built["model_sha256"] == hashlib.sha256(skin.MODEL.read_bytes()).hexdigest()
@@ -248,8 +248,8 @@ def test_the_shoulder_ramp_is_zero_on_the_midline_full_at_each_sjc_and_its_size_
     mid = skin.to_model_m(np.array([pts["tjc"]["mesh"], pts["cjc"]["mesh"], (pts["tjc"]["mesh"] + pts["cjc"]["mesh"]) / 2]))
     assert np.abs(maps["thorax"].apply(mid) - plain.apply(mid)).max() == 0.0
     ramp = built["report"]["shoulder_ramp_mm"]
-    for side in ("right", "left"):
-        assert ramp[side][0] == pytest.approx(41.8, abs=0.1) and ramp[side][2] == pytest.approx(9.2, abs=0.1) and abs(ramp[side][1]) < 0.01
+    for side in ("right", "left"):                                              # 41.8 forward and 9.2 up until memo 172b took the joint from the bones
+        assert max(abs(c) for c in ramp[side]) < 0.1
     half = skin.to_model_m(pts["sjc"]["mesh"] * np.array([1.0, 1.0, 0.5]))      # halfway out to the right shoulder: half the shift
     assert (maps["thorax"].apply(half) - plain.apply(half))[0] * 1000 == pytest.approx(np.array(ramp["right"]) / 2, abs=1e-3)  # the report rounds to 1e-3 mm
 

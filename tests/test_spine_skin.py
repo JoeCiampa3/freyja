@@ -160,7 +160,7 @@ def test_the_committed_spine_skin_is_what_the_build_writes_and_two_builds_agree(
 
 def test_the_spine_skin_names_its_inputs_and_carries_no_vertices(doc):
     assert set(doc["input_files"]) >= {"data/skeleton/spine_model.json", "data/makehuman/default_weights.mhw", "data/makehuman/skin_map.yaml",
-                                       "cad/workbench/mesh/freyja-body-v3-workbench.obj"}
+                                       "cad/workbench/mesh/freyja-body-v4-workbench.obj"}
     assert "rest_m" not in doc and "vertices_mm" not in doc and "triangles" not in doc
     moved = [k for k in sm.stale_inputs(doc, ROOT) if (ROOT / k).exists()]
     assert moved == [], moved

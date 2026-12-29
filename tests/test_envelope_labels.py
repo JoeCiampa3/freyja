@@ -19,7 +19,7 @@ DIAGONAL = [(d, d, d) for d in (0.5, 1.0, 1.5)]
 
 @pytest.fixture(scope="module")
 def world():
-    inp = trial.load_inputs(REPO, REPO / "data/makehuman/freyja-body-v3.obj")
+    inp = trial.load_inputs(REPO, REPO / "data/makehuman/freyja-body-v4.obj")
     apex = trial.find_features(inp)["crotch_apex_mm"]
     o0 = np.array([inp.V[:, 0].min() - 6.0, inp.V[:, 1].min() - 6.0, -6.0])          # the pre-snap origin that brief 11's phases are measured from
 

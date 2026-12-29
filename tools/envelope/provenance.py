@@ -32,4 +32,4 @@ def keys(root, files, bodies=None) -> dict:
 
 # What trial.load_inputs and bodies.trunk_map read, beside the mesh.
 REGISTRATION = ("data/ansur2/ratios.json", "data/envelope/dumas2015_table1_female.json", "data/makehuman/ruler_measures.json", "params/snapshot.csv")
-MESH = "data/makehuman/freyja-body-v3.obj"
+MESH = "data/makehuman/freyja-body-v4.obj"

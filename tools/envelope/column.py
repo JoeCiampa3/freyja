@@ -54,7 +54,7 @@ def build(root: Path) -> tuple:
     from . import bodies as bd, frames, liveorigin, masses, trial, trunk
     root = Path(root)
     spine = json.loads((root / SPINE).read_text(encoding="utf-8"))
-    inp = trial.load_inputs(root, root / "data/makehuman/freyja-body-v3.obj")
+    inp = trial.load_inputs(root, root / "data/makehuman/freyja-body-v4.obj")
     feats = trial.find_features(inp)
     reg = trial.make_registration(inp, feats, "chords")
     tm = bd.trunk_map(inp, reg, masses.load_dumas_table1(root))

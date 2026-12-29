@@ -1201,7 +1201,7 @@ def _t10_bundle(d):
 def t10(tmp_path_factory):
     root = make(tmp_path_factory.mktemp("t10") / "r", {"rm.root": {"title": "Freyja walks"}})
     (root / "data" / "makehuman").mkdir(parents=True)
-    shutil.copyfile(REPO / "data" / "makehuman" / "freyja-body-v3.obj", root / "data" / "makehuman" / "freyja-body-v3.obj")
+    shutil.copyfile(REPO / "data" / "makehuman" / "freyja-body-v4.obj", root / "data" / "makehuman" / "freyja-body-v4.obj")
     lm = {"schema": "landmarks/1", "topology": 13380, "landmarks": {k: {"vertex": v} for k, v in T10_PICKS.items()}}
     (root / "data" / "makehuman" / "landmarks.json").write_text(json.dumps(lm, indent=2) + "\n", encoding="utf-8", newline="\n")
     (root / "data" / "envelope").mkdir(parents=True)
@@ -1223,7 +1223,7 @@ def test_t10_g_b8_the_picker_opens_in_the_pane_on_the_repos_body_with_no_file_di
     assert t10["src"] == "/pickers/landmark/"
     assert t10["info"].startswith("Loaded 13380 vertices") and t10["warn"] == "" and t10["drop"] == "none"
     assert t10["fileInputs"] == 0
-    assert "data/makehuman/freyja-body-v3.obj, 13380 vertices" in t10["bodyRow"]
+    assert "data/makehuman/freyja-body-v4.obj, 13380 vertices" in t10["bodyRow"]
     assert t10["done"] == [True] * 5  # Joe's tracked picks, handed over with the body
 
 

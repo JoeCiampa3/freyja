@@ -4,7 +4,7 @@
 schema: allowances/1
 segments:
   seg.thorax:
-    - {id: frame, name: "Thorax frame: ribcage, costal cartilage, sternum and thoracic spine at bone size, the ribs moved out to 7 mm under the skin as the shell", volume_l: 0.98, mass_kg: 2.5, confidence: estimate, source: "memo 109b, re-anchored memo 112c (T12/L1 at 1149 mm, Joe chose 2026-12-12; was 1.06 l), refit at the hip line 21 mm forward memo 113b (0.9775 l; Joe chose 0.98, memo 113c; was 0.99 l), data/skeleton/cage_cover.json#/cover/7/volumes/t0/frame_l (Joe chose 2026-12-11: bone-sized printed ribs for v1, CFRP later; 7 mm of skin); mass kept from the torso tenant list"}
+    - {id: frame, name: "Thorax frame: ribcage, costal cartilage, sternum and thoracic spine at bone size, the ribs moved out to 7 mm under the skin as the shell", volume_l: 0.79, mass_kg: 2.5, confidence: estimate, source: "a woman's bones in the ribcage memo 172b (0.7907 l; was 0.98 l); memo 109b, re-anchored memo 112c (T12/L1 at 1149 mm, Joe chose 2026-12-12; was 1.06 l), refit at the hip line 21 mm forward memo 113b (0.9775 l; Joe chose 0.98, memo 113c; was 0.99 l), data/skeleton/cage_cover.json#/cover/7/volumes/t0/frame_l (Joe chose 2026-12-11: bone-sized printed ribs for v1, CFRP later; 7 mm of skin); mass kept from the torso tenant list"}
     - {id: breast-padding, name: "Breast padding (silicone, holds no hardware)", volume_l: 0.8, mass_kg: 0.8, confidence: estimate, source: "Joe, 2026-11-28", zone: breast}
     - {id: shell-skin, name: Shell and skin, volume_l: 0.0, mass_kg: 1.5, confidence: estimate, source: outside the inner volume; torso tenant list}
     - {id: harness, name: Harness, volume_l: 0.15, mass_kg: 0.3, confidence: estimate, source: torso tenant list, zone: inside-cage}
@@ -24,7 +24,7 @@ segments:
     - {id: harness, name: Harness, volume_l: 0.05, mass_kg: 0.1, confidence: estimate, source: torso tenant list}
     - {id: comms-imu, name: Comms hubs and IMU, volume_l: 0.05, mass_kg: 0.05, confidence: estimate, source: torso tenant list}
     - {id: shell-skin, name: Shell and skin, volume_l: 0.0, mass_kg: 0.6, confidence: estimate, source: outside the inner volume; torso tenant list}
-  # Memo 110: the segments outside the trunk. Shell and skin mass is the ledger's 5 mm wall, skin_volume_l less inner_volume_l.t5, at
+  # Memo 110: the segments outside the trunk. Shell and skin mass is the ledger's wall, skin_volume_l less inner_volume_l at the policy's inner skin (by region since memo 172b, 5 mm before), at
   # 1.07 kg/l (wall_kg_per_l: computed from the ledger at every build since memo 146, never typed), the trunk's own guess (2.5 kg over 2.331 l of wall in thorax, abdomen and pelvis); it is a first guess like the trunk's. No
   # limb has a structure allowance yet: the fit-outs say so. A bilateral segment's allowances are per side.
   seg.head_neck:

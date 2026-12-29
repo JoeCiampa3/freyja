@@ -43,7 +43,7 @@ def summary(g: dict) -> list:
     first = "none within the travel" if fc["inner_first_contact_deg"] is None else f"{fc['inner_first_contact_deg']:g} deg"
     out.append(f"  flexion clearance (zones {fc['zone_h_mm']:g} mm excluded): inner shells first contact {first}; inner separation/skin mm at {at}; {len(fc['rows'])} rows")
     v = p["volume"]
-    out.append(f"  volume: {v['inner_volume_l']} l inside the {v['shell_mm']:g} mm shell; {len(v['stations'])} station rows")
+    out.append(f"  volume: {v['inner_volume_l']} l inside the inner skin; {len(v['stations'])} station rows")
     return out
 
 

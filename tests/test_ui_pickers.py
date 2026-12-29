@@ -35,7 +35,7 @@ def _repo(tmp_path, ledgers=("thigh_R.yaml", "pelvis.yaml"), landmarks=None):
     """A git repo with the body OBJ and ledgers tracked (each ledger carries inputs_sha256_12, as fy envelope build writes them), Joe's
     reservations.yaml (no hash, not a ledger) and an untracked ledger."""
     root = make(tmp_path / "r", {"rm.root": {"title": "Top"}, "rm.a": leaf("rm.root")})
-    files = {"data/makehuman/freyja-body-v3.obj": "v 0 0 0\nv 1 0 0\nv 0 1 0\nf 1 2 3\n",
+    files = {"data/makehuman/freyja-body-v4.obj": "v 0 0 0\nv 1 0 0\nv 0 1 0\nf 1 2 3\n",
              "data/envelope/reservations.yaml": "schema: reservations/1\n"}
     for name in ledgers:
         files[f"data/envelope/{name}"] = "inputs_sha256_12: 0123456789ab\n"
@@ -165,8 +165,8 @@ def test_t10_the_body_route_hands_over_the_tracked_body_and_landmarks(tmp_path):
     r = _get(_app(root), "/api/ui/pickers/body")
     d = json.loads(r.body)
     assert r.status == 200
-    assert d["mesh"] == "data/makehuman/freyja-body-v3.obj"
-    assert d["obj"] == (root / "data/makehuman/freyja-body-v3.obj").read_text(encoding="utf-8")
+    assert d["mesh"] == "data/makehuman/freyja-body-v4.obj"
+    assert d["obj"] == (root / "data/makehuman/freyja-body-v4.obj").read_text(encoding="utf-8")
     assert d["landmarks_path"] == "data/makehuman/landmarks.json" and d["landmarks"] == lm
 
 
@@ -180,10 +180,10 @@ def test_t10_without_tracked_landmarks_the_body_route_says_so(tmp_path):
 
 def test_t10_an_untracked_body_is_not_served(tmp_path):
     root = _repo(tmp_path)
-    git(root, "rm", "-q", "--cached", "data/makehuman/freyja-body-v3.obj")
+    git(root, "rm", "-q", "--cached", "data/makehuman/freyja-body-v4.obj")
     git(root, "commit", "-q", "-m", "untrack")
     r = _get(_app(root), "/api/ui/pickers/body")
-    assert r.status == 404 and "freyja-body-v3.obj" in json.loads(r.body)["error"]
+    assert r.status == 404 and "freyja-body-v4.obj" in json.loads(r.body)["error"]
 
 
 # ---- the inspect bundles
@@ -249,7 +249,7 @@ def test_t10_a_bundles_file_is_served_as_bytes_and_nothing_else_is(tmp_path):
     r = _get(app, "/api/ui/pickers/inspect/file?bundle=.&name=original.obj")
     assert r.status == 200 and r.body == b"v 0 0 0\n" and r.headers["Content-Type"] == "application/octet-stream"
     assert _get(app, "/api/ui/pickers/inspect/file?bundle=older&name=inspect.json").status == 200
-    for q in ("bundle=.&name=secret.txt", "bundle=.&name=../../makehuman/freyja-body-v3.obj", "bundle=.&name=older/inspect.json",
+    for q in ("bundle=.&name=secret.txt", "bundle=.&name=../../makehuman/freyja-body-v4.obj", "bundle=.&name=older/inspect.json",
               "bundle=..&name=reservations.yaml", "bundle=older/..&name=original.obj", "bundle=none&name=inspect.json", "bundle=.&name=gone.obj",
               "bundle=.", "name=original.obj", "bundle=.&name=original.obj&name=conformed.obj"):
         assert _get(app, "/api/ui/pickers/inspect/file?" + q).status in (400, 404), q

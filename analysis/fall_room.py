@@ -5,8 +5,8 @@ Writes data/falls/room.json. Takes no arguments. Read-only on data/envelope/: it
 Skin depths come from the ledgers (`*_sections.csv`): `hw_*` is the ray from the body's frame axis, `r_*` the ray from the section's Chebyshev centre. The buttock's and the back's
 posterior ray is the exception (Joe's ruling on memo 97 finding 2, 2026-12-08): it starts at the Chebyshev centre of the right half (y < 0) of the body's section, read from the
 body's cache (data/envelope/cache/, gitignored, its inputs hash checked against the ledger's), because the pelvis section has two near-equal inscribed circles, one per buttock,
-and the whole section's centre can fall in either. A ledger holds a shell thickness only as
-`cheb_r_t*` and `area_t*`, so the depth inside the shell along the normal is the ray less t. Contact points are vertices of the conformed baseline mesh, used to name the station and pick the
+and the whole section's centre can fall in either. The cover is the skin's depth by region
+(memo 172): each ray's own, the ledger's ray to the skin less its ray to the inner skin (`hw_*` less `hw_*_cover`). Contact points are vertices of the conformed baseline mesh, used to name the station and pick the
 ledger row; no room number comes from a vertex. Occupants come from the component registries, in the built bodies' frames. Strokes and claims are read from the decision records, never typed.
 """
 from __future__ import annotations
@@ -25,16 +25,15 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
-from envelope import bodies, field, frames, liveorigin, masses, register, trial  # noqa: E402
+from envelope import bodies, field, frames, ledger as ledgers, liveorigin, masses, register, trial  # noqa: E402
 from envelope.sheet import StopAndAsk  # noqa: E402
 
 sys.path.insert(0, str(ROOT / "analysis"))
 from shoulder_room import REGISTRATION_FILES, conformed_sjc  # noqa: E402  (shoulder-room Amendment 1 R1's chain, shared; shoulder fall arc brief, T1)
 from thread.inputs import Inputs  # noqa: E402
 
-BASELINE_MESH = "data/makehuman/freyja-body-v3.obj"     # adr-0042
+BASELINE_MESH = "data/makehuman/freyja-body-v4.obj"     # adr-0042
 OUT = "data/falls/room.json"
-SHELL_MM = 5.0                                           # adr-0007 D4
 SHELLS_MM = (3.0, 5.0, 8.0, 10.0)                        # the shell thicknesses the ledgers carry
 CAPS_KN = (10, 20, 40)                                   # adr-0037 D2(c)
 HIP_SLAB_MM = 15.0                                       # half height of the slab at the trochanter the hip vertex is searched in: a locator only, wider than the mesh's vertex spacing there (5 mm missed the lateral ring by 12 mm)
@@ -79,9 +78,14 @@ class Ledger:
     def row(self, station_mm: float) -> dict:
         return min(self.rows, key=lambda r: abs(r["s_mm"] - station_mm))
 
+    @staticmethod
+    def cover(row: dict, column: str) -> float:
+        """The cover along the ray `column` (hw_<side>_mm), mm."""
+        return round(row[column] - row[column.replace("_mm", "_cover_mm")], 2)
+
     def source(self, row: dict, column: str) -> dict:
         return {"file": f"data/envelope/{self.name}_sections.csv", "mesh_file": self.header["mesh_file"], "inputs_sha256_12": self.header["inputs_sha256_12"],
-                "station_mm": row["s_mm"], "column": column, "value_mm": row[column], "shell_mm": SHELL_MM}
+                "station_mm": row["s_mm"], "column": column, "value_mm": row[column], "cover_mm": self.cover(row, column)}
 
 
 def lowest_cap(room_mm: float, strokes: dict):
@@ -196,14 +200,14 @@ def reading(room_mm: float, strokes: dict, claim: dict) -> dict:
     return {"room_mm": round(room_mm, 2), "lowest_cap_kN": cap, "s_res_mm": strokes[cap] if cap else None, "claim_released_kg": released_kg(claim, cap)}
 
 
-def ray_case(label: str, skin_mm: float, origin, direction, station_mm: float, cyls: list, strokes: dict, claim: dict) -> dict:
-    """Reading (a) on one ray that starts on the skin: depth to the first occupant, less the shell and the occupant's clearance. With nothing on the ray, reading (a) is the ledger depth."""
+def ray_case(label: str, skin_mm: float, cover_mm: float, origin, direction, station_mm: float, cyls: list, strokes: dict, claim: dict) -> dict:
+    """Reading (a) on one ray that starts on the skin: depth to the first occupant, less the cover and the occupant's clearance. With nothing on the ray, reading (a) is the ledger depth."""
     d, c = nearest(origin, direction, station_mm, cyls)
     gap = side_gap(origin, direction, station_mm, cyls)
     if c is None:
-        return {"label": label, "occupant": None, "skin_to_occupant_mm": None, "beside_the_ray": gap, **reading(skin_mm - SHELL_MM, strokes, claim)}
+        return {"label": label, "occupant": None, "skin_to_occupant_mm": None, "beside_the_ray": gap, **reading(skin_mm - cover_mm, strokes, claim)}
     return {"label": label, "occupant": c["id"], "occupant_status": c["status"], "occupant_file": c["file"], "clearance_mm": c["clearance"], "skin_to_occupant_mm": round(d, 2), "beside_the_ray": gap,
-            **reading(d - SHELL_MM - c["clearance"], strokes, claim)}
+            **reading(d - cover_mm - c["clearance"], strokes, claim)}
 
 
 def shells(skin_mm: float, row: dict, occupant_mm=None, clearance=0.0) -> dict:
@@ -227,14 +231,15 @@ def support(V, mask, direction) -> int:
 
 
 def right_half_ray(seg: field.Segment, s_mm: float):
-    """(cx, cy, depth) at station `s_mm`: the Chebyshev centre of the right half (y < 0) of the section, and the skin distance along -x from it
+    """(cx, cy, depth, cover) at station `s_mm`: the Chebyshev centre of the right half (y < 0) of the section, the skin distance along -x from it and the cover on that ray
     (Joe's ruling on memo 97 finding 2). The half is the section with its region cut at the midplane, so the midplane bounds the circle."""
     sec = seg.section(s_mm)
     sec.region = sec.region & (sec.y < 0.0)[None, :]
     cx, cy, _ = sec.chebyshev(0.0)
     if not np.isfinite(cx):
         raise StopAndAsk(f"station {s_mm} mm: the section has no right half")
-    return cx, cy, sec.ray((cx, cy), 180.0)
+    depth = sec.ray((cx, cy), 180.0)
+    return cx, cy, depth, depth - seg.under(0.0).section(s_mm).ray((cx, cy), 180.0)
 
 
 def load_cache(root: Path, body: str, ledger: "Ledger") -> tuple:
@@ -246,9 +251,9 @@ def load_cache(root: Path, body: str, ledger: "Ledger") -> tuple:
     return seg, hashlib.sha256(p.read_bytes()).hexdigest()
 
 
-def cache_source(body: str, sha: str, ledger: "Ledger", s_mm: float, column: str, value) -> dict:
+def cache_source(body: str, sha: str, ledger: "Ledger", s_mm: float, column: str, value, cover_mm: float) -> dict:
     return {"file": CACHES[body], "sha256": sha, "mesh_file": ledger.header["mesh_file"], "inputs_sha256_12": ledger.header["inputs_sha256_12"],
-            "station_mm": s_mm, "column": column, "value_mm": value, "shell_mm": SHELL_MM}
+            "station_mm": s_mm, "column": column, "value_mm": value, "cover_mm": cover_mm}
 
 
 def inputs_hash(root: Path) -> str:
@@ -302,9 +307,10 @@ def build(root: Path = ROOT) -> dict:
     v = support(V, right & (np.abs(V[:, 2] - gt_z) <= HIP_SLAB_MM) & (V[:, 1] > pelvis_o[1] - 260.0), (0, -1, 0))
     pt = V[v] - pelvis_o
     row = p.row(pelvis_o[2] - gt_z)
-    skin = row["hw_right_mm"]
+    skin, cov = row["hw_right_mm"], p.cover(row, "hw_right_mm")
     th_row = led["thigh_R"].row(0.0)
-    case = ray_case("ledger ray at x = 0 (the hip line); no spine in the pelvis", skin, (0.0, -skin), (0.0, 1.0), row["s_mm"], pelvis_cyl, strokes["hip"], claims["hip"])
+    th_cov = led["thigh_R"].cover(th_row, "hw_lat_mm")
+    case = ray_case("ledger ray at x = 0 (the hip line); no spine in the pelvis", skin, cov, (0.0, -skin), (0.0, 1.0), row["s_mm"], pelvis_cyl, strokes["hip"], claims["hip"])
     hjc_pelvis = hip_reg["lateral_skin_distance_at_hjc_plane_mm"]["pelvis_frame"]
     hjc_thigh = hip_reg["lateral_skin_distance_at_hjc_plane_mm"]["thigh_frame"]
     zones["hip"] = {
@@ -312,13 +318,13 @@ def build(root: Path = ROOT) -> dict:
         "station": station(v, "pelvis (lower plane) / thigh_R (top)", row["s_mm"], pt, "pelvis ledger frame: origin on the hip line and midline at the LSJ plane, x anterior, y left, z up", "-y (right lateral)"),
         "sources": [p.source(row, "hw_right_mm"), led["thigh_R"].source(th_row, "hw_lat_mm")],
         "skin_depth_mm": skin, "greater_trochanter_above_hjc_mm": round(gt_above_hjc, 2), "vertex_minus_ledger_mm": round(float(-pt[1] - skin), 2),
-        "reading_b": reading(skin - SHELL_MM, strokes["hip"], claims["hip"]), "reading_a": case,
+        "reading_b": reading(skin - cov, strokes["hip"], claims["hip"]), "reading_a": case,
         "variants": [
-            ray_case("the same ray at the contact vertex's own x", skin, (float(pt[0]), -skin), (0.0, 1.0), row["s_mm"], pelvis_cyl, strokes["hip"], claims["hip"]),
-            ray_case("10 mm below the HJC plane, in the hip zone: nothing named", th_row["hw_lat_mm"] + hip_reg["origins_conformed_mm"]["thigh_minus_pelvis_y"] * -1.0, (0.0, 0.0), (0.0, 1.0), led["pelvis"].header["length_mm"] + 10.0, pelvis_cyl, strokes["hip"], claims["hip"]),
-            {"label": "to the HJC node, pelvis frame (a node, not an occupant; the mesh places the hip)", "skin_to_node_mm": round(hjc_pelvis, 2), **reading(hjc_pelvis - SHELL_MM, strokes["hip"], claims["hip"])},
-            {"label": "to the HJC node, thigh frame (the model places the hip)", "skin_to_node_mm": round(hjc_thigh, 2), **reading(hjc_thigh - SHELL_MM, strokes["hip"], claims["hip"])},
-            {"label": "thigh ledger radius from its axis, hw_lat at station 0", "skin_to_node_mm": th_row["hw_lat_mm"], **reading(th_row["hw_lat_mm"] - SHELL_MM, strokes["hip"], claims["hip"])},
+            ray_case("the same ray at the contact vertex's own x", skin, cov, (float(pt[0]), -skin), (0.0, 1.0), row["s_mm"], pelvis_cyl, strokes["hip"], claims["hip"]),
+            ray_case("10 mm below the HJC plane, in the hip zone: nothing named", th_row["hw_lat_mm"] + hip_reg["origins_conformed_mm"]["thigh_minus_pelvis_y"] * -1.0, th_cov, (0.0, 0.0), (0.0, 1.0), led["pelvis"].header["length_mm"] + 10.0, pelvis_cyl, strokes["hip"], claims["hip"]),
+            {"label": "to the HJC node, pelvis frame (a node, not an occupant; the mesh places the hip)", "skin_to_node_mm": round(hjc_pelvis, 2), **reading(hjc_pelvis - cov, strokes["hip"], claims["hip"])},
+            {"label": "to the HJC node, thigh frame (the model places the hip)", "skin_to_node_mm": round(hjc_thigh, 2), **reading(hjc_thigh - th_cov, strokes["hip"], claims["hip"])},
+            {"label": "thigh ledger radius from its axis, hw_lat at station 0", "skin_to_node_mm": th_row["hw_lat_mm"], **reading(th_row["hw_lat_mm"] - th_cov, strokes["hip"], claims["hip"])},
         ],
         "shell_sensitivity": shells(skin, row, case.get("skin_to_occupant_mm"), case.get("clearance_mm", 0.0)),
         "not_in_a_file": ["the hip mechanism: components/thigh_R.yaml holds two hand-typed worked examples, the higher ending 40 mm below the HJC, outside the hip zone, and neither is a hip part", "any pelvis structure or the LSJ actuators"],
@@ -332,19 +338,19 @@ def build(root: Path = ROOT) -> dict:
         q = V[vid] - origin
         r = ledger.row(origin[2] - V[vid, 2])
         seg, sha = load_cache(root, body, ledger)
-        cx, cy, depth = (round(float(v), 2) for v in right_half_ray(seg, r["s_mm"]))
+        cx, cy, depth, cov = (round(float(v), 2) for v in right_half_ray(seg, r["s_mm"]))
         o = (cx - depth, cy)
-        c = ray_case("ray along -x from the right half's Chebyshev centre (the body's cache), at the support vertex's side", depth, o, (1.0, 0.0), r["s_mm"], cyls, strokes[zone], claims[zone])
+        c = ray_case("ray along -x from the right half's Chebyshev centre (the body's cache), at the support vertex's side", depth, cov, o, (1.0, 0.0), r["s_mm"], cyls, strokes[zone], claims[zone])
         mid = r["hw_post_mm"]
         return {
             "outcome": "answered",
             "station": station(vid, ledger.name, r["s_mm"], q, f"{ledger.name} ledger frame: origin on the hip line and midline at the body's upper plane, x anterior, y left, z up", "-x (posterior)"),
-            "sources": [cache_source(body, sha, ledger, r["s_mm"], "right_half_cheb_centre_mm", [cx, cy]), cache_source(body, sha, ledger, r["s_mm"], "right_half_r_post_mm", depth),
+            "sources": [cache_source(body, sha, ledger, r["s_mm"], "right_half_cheb_centre_mm", [cx, cy], cov), cache_source(body, sha, ledger, r["s_mm"], "right_half_r_post_mm", depth, cov),
                         ledger.source(r, "hw_post_mm")],
             "skin_depth_mm": depth, "ray_origin_mm": [cx, cy], "vertex_minus_ledger_mm": round(float(-q[0] - (depth - cx)), 2),
-            "reading_b": reading(depth - SHELL_MM, strokes[zone], claims[zone]), "reading_a": c,
+            "reading_b": reading(depth - cov, strokes[zone], claims[zone]), "reading_a": c,
             "variants": [
-                ray_case("midline ray hw_post from the frame axis", mid, (-mid, 0.0), (1.0, 0.0), r["s_mm"], cyls, strokes[zone], claims[zone]),
+                ray_case("midline ray hw_post from the frame axis", mid, ledger.cover(r, "hw_post_mm"), (-mid, 0.0), (1.0, 0.0), r["s_mm"], cyls, strokes[zone], claims[zone]),
             ],
             "shell_sensitivity": shells(depth, r, c.get("skin_to_occupant_mm"), c.get("clearance_mm", 0.0)),
         }
@@ -358,7 +364,7 @@ def build(root: Path = ROOT) -> dict:
     # shoulder: right lateral skin of the deltoid at the SJC height; the contact lies in the upper arm's ledger and the thorax ledger stops at the shoulder plane, which is not skin
     ua = led["upper_arm_R"]
     r = next(x for x in ua.rows if x["s_mm"] >= ua.header["stations"]["joint_station_mm"] and x["hw_lat_mm"] > 0.0)
-    lat = r["hw_lat_mm"]
+    lat, cov = r["hw_lat_mm"], ua.cover(r, "hw_lat_mm")
     # the mesh's arm is in an A-pose and the ledger's at zero, so no support search agrees with the ledger here: the vertex is the one nearest the ledger's skin point
     sjc_x = ua.header["mesh_nodes_mm"]["sjc"][0] - pelvis_o[0]
     v = int(np.argmin(np.linalg.norm(V - (thorax_o + np.array([sjc_x, -(lateral_sjc + lat), -sjc_below])), axis=1)))
@@ -366,7 +372,7 @@ def build(root: Path = ROOT) -> dict:
     member_face = member["primitive"]["half"][1] - member["primitive"]["offset"][1]
     d_member = lat - member_face
     a = {"label": "ledger ray at the skin, in the upper arm", "occupant": member["id"], "occupant_status": member["status"], "occupant_file": "data/envelope/components/cad/upper_arm_R.yaml", "clearance_mm": float(member["clearance_mm"]),
-         "skin_to_occupant_mm": round(d_member, 2), **reading(d_member - SHELL_MM - float(member["clearance_mm"]), strokes["shoulder"], claims["shoulder"])}
+         "skin_to_occupant_mm": round(d_member, 2), **reading(d_member - cov - float(member["clearance_mm"]), strokes["shoulder"], claims["shoulder"])}
     skin = lateral_sjc + lat
     trow = led["thorax"].row(sjc_below)
     inboard = []
@@ -384,7 +390,7 @@ def build(root: Path = ROOT) -> dict:
         "sources": [ua.source(r, "hw_lat_mm"), led["thorax"].source(trow, "hw_right_mm")],
         "skin_depth_mm": round(skin, 2), "shoulder_plane_lateral_mm": lateral_sjc, "skin_to_sjc_mm": lat, "vertex_minus_ledger_mm": round(float(-q[1] - skin), 2),
         "thorax_ray_is_the_cut_plane_not_skin": trow["hw_right_mm"],
-        "reading_b": reading(skin - SHELL_MM, strokes["shoulder"], claims["shoulder"]), "reading_a": a, "variants": inboard,
+        "reading_b": reading(skin - cov, strokes["shoulder"], claims["shoulder"]), "reading_a": a, "variants": inboard,
         "shell_sensitivity": shells(skin, trow, d_member, float(member["clearance_mm"])),
         "not_in_a_file": ["the shoulder mechanism and any joint hardware at the SJC (rm.v1-shoulder-concept)", "the sternal pivot position (adr-0008 D6(c))", "the thorax structure"],
     }
@@ -393,19 +399,19 @@ def build(root: Path = ROOT) -> dict:
     thigh = led["thigh_R"]
     v = support(V, right & (np.abs(V[:, 2] - kjc_z) <= KNEE_SLAB_MM), (1, 0, 0))
     r, r2 = thigh.row(thigh.header["length_mm"]), led["shank_R"].row(0.0)
-    skin = r["hw_ant_mm"]
+    skin, cov, sh_cov = r["hw_ant_mm"], thigh.cover(r, "hw_ant_mm"), led["shank_R"].cover(r2, "hw_ant_mm")
     q = V[v] - thigh_o
-    knee_a = ray_case("ledger ray at the KJC plane; nothing named on it", skin, (-skin, 0.0), (1.0, 0.0), r["s_mm"], [], strokes["knee"], claims["knee"])
-    sh_min = led["shank_R"].header["min_inscribed_radius_inner"]["t5"]
+    knee_a = ray_case("ledger ray at the KJC plane; nothing named on it", skin, cov, (-skin, 0.0), (1.0, 0.0), r["s_mm"], [], strokes["knee"], claims["knee"])
+    sh_min = led["shank_R"].header["min_inscribed_radius_inner"][ledgers.INNER]
     zones["knee"] = {
         "outcome": "answered",
         "station": station(v, "thigh_R (distal end)", r["s_mm"], q, "thigh_R ledger frame: origin at the HJC, x anterior, y left, z up", "+x (anterior, zero pose)"),
         "sources": [thigh.source(r, "hw_ant_mm"), led["shank_R"].source(r2, "hw_ant_mm")],
         "skin_depth_mm": skin, "shank_top_hw_ant_mm": r2["hw_ant_mm"], "vertex_minus_ledger_mm": round(float(q[0] - skin), 2),
-        "thigh_min_inscribed_t5": thigh.header["min_inscribed_radius_inner"]["t5"], "shank_min_inscribed_t5": sh_min,
-        "reading_b": reading(skin - SHELL_MM, strokes["knee"], claims["knee"]), "reading_a": knee_a,
-        "variants": [{"label": "the inscribed radius at the same row, cheb_r_t5", "skin_to_node_mm": r["cheb_r_t5_mm"], **reading(r["cheb_r_t5_mm"], strokes["knee"], claims["knee"])},
-                     {"label": "shank top, hw_ant at station 0", "skin_to_node_mm": r2["hw_ant_mm"], **reading(r2["hw_ant_mm"] - SHELL_MM, strokes["knee"], claims["knee"])}],
+        "thigh_min_inscribed_cover": thigh.header["min_inscribed_radius_inner"][ledgers.INNER], "shank_min_inscribed_cover": sh_min,
+        "reading_b": reading(skin - cov, strokes["knee"], claims["knee"]), "reading_a": knee_a,
+        "variants": [{"label": "the inscribed radius at the same row, cheb_r_cover", "skin_to_node_mm": r[f"cheb_r_{ledgers.INNER}_mm"], **reading(r[f"cheb_r_{ledgers.INNER}_mm"], strokes["knee"], claims["knee"])},
+                     {"label": "shank top, hw_ant at station 0", "skin_to_node_mm": r2["hw_ant_mm"], **reading(r2["hw_ant_mm"] - sh_cov, strokes["knee"], claims["knee"])}],
         "shell_sensitivity": shells(skin, r),
         "not_in_a_file": ["the knee mechanism: the thigh registry's two worked examples end 245 mm below the HJC"],
     }
@@ -415,7 +421,7 @@ def build(root: Path = ROOT) -> dict:
                   "repo's sweeps cover the model's hinges and the column corridor, not this arc. Answering needs a new sweep tool and a pivot choice adr-0007 does not make. Not built (brief, T1).",
         "fits_45_mm": None, "fits_90_mm": None,
     }
-    return {"schema": "fall-room/1", "generated_by": "analysis/fall_room.py", "inputs": f"sha256:{inputs_hash(root)}", "arguments": {}, "baseline_mesh": BASELINE_MESH, "shell_mm": SHELL_MM,
+    return {"schema": "fall-room/1", "generated_by": "analysis/fall_room.py", "inputs": f"sha256:{inputs_hash(root)}", "arguments": {}, "baseline_mesh": BASELINE_MESH, "inner_skin": "by region",
             "strokes_mm_by_cap_kN": strokes, "zones": zones}
 
 

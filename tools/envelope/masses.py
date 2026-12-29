@@ -21,7 +21,8 @@ from .sheet import StopAndAsk
 PATH = "data/envelope/body_density.json"
 BRACKET = (0.15, 0.35)                    # the brief's sensitivity bracket for the body fat fraction
 BLENDER_TOLERANCE = 0.005                 # the brief: the computed volume must match Joe's Blender volume within 0.5%
-BLENDER_KEYS = {"freyja-body-v1": "blender_volume_m3", "freyja-body-v2": "blender_volume_v2_m3", "freyja-body-v3": "blender_volume_v3_m3"}     # sculpt -> its key in body_density.json
+BLENDER_KEYS = {"freyja-body-v1": "blender_volume_m3", "freyja-body-v2": "blender_volume_v2_m3", "freyja-body-v3": "blender_volume_v3_m3",
+                "freyja-body-v4": "blender_volume_v4_m3"}     # sculpt -> its key in body_density.json
 DENSITIES_PATH = "data/envelope/reference_densities.json"
 DUMAS_TABLE1_PATH = "data/envelope/dumas2015_table1_female.json"
 

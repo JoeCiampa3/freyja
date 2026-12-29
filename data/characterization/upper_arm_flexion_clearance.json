@@ -3,409 +3,409 @@
  "frame": "the upper arm field's frame (upper_arm_R: origin at the SJC, x anterior, y left, z up, mm); stations are the ledger's, distances below its top",
  "generated_by": "analysis/elbow_flexion_clearance.py",
  "hardware_clearance": {
-  "first_contact_deg": 78.0,
+  "first_contact_deg": 72.0,
   "first_contact_note": "the first 1 degree step from 0 at which the inner shells touch; null if none up to the mechanism's end",
   "label": "M1, basis",
   "rows": [
    {
     "angle_deg": 0.0,
     "binding_point_upper_arm_mm": [
-     -47.9,
-     -17.91,
-     -256.42
+     -50.97,
+     -9.97,
+     -269.0
     ],
     "inner_separation_mm": 50.0
    },
    {
     "angle_deg": 30.0,
     "binding_point_upper_arm_mm": [
-     48.16,
-     -15.91,
-     -242.63
+     49.23,
+     -5.97,
+     -261.21
     ],
-    "inner_separation_mm": 25.08
+    "inner_separation_mm": 24.83
    },
    {
     "angle_deg": 60.0,
     "binding_point_upper_arm_mm": [
-     36.24,
-     -11.91,
-     -234.66
+     37.7,
+     -5.97,
+     -246.7
     ],
-    "inner_separation_mm": 8.59
+    "inner_separation_mm": 5.83
    },
    {
     "angle_deg": 90.0,
     "binding_point_upper_arm_mm": [
-     13.0,
-     -1.91,
-     -209.32
+     17.0,
+     -3.97,
+     -224.97
     ],
-    "inner_separation_mm": -8.4
+    "inner_separation_mm": -11.28
    },
    {
     "angle_deg": 120.0,
     "binding_point_upper_arm_mm": [
-     26.72,
-     -9.91,
-     -223.71
+     27.99,
+     -7.97,
+     -236.48
     ],
-    "inner_separation_mm": -19.69
+    "inner_separation_mm": -24.06
    },
    {
     "angle_deg": 121.0,
     "binding_point_upper_arm_mm": [
-     26.17,
-     -9.91,
-     -223.25
+     27.4,
+     -7.97,
+     -236.0
     ],
-    "inner_separation_mm": -20.17
+    "inner_separation_mm": -24.39
    },
    {
     "angle_deg": 122.0,
     "binding_point_upper_arm_mm": [
-     25.6,
-     -9.91,
-     -222.8
+     26.81,
+     -7.97,
+     -235.53
     ],
-    "inner_separation_mm": -20.73
+    "inner_separation_mm": -24.98
    },
    {
     "angle_deg": 123.0,
     "binding_point_upper_arm_mm": [
-     25.03,
-     -7.91,
-     -222.35
+     26.2,
+     -7.97,
+     -235.07
     ],
-    "inner_separation_mm": -21.26
+    "inner_separation_mm": -25.82
    },
    {
     "angle_deg": 124.0,
     "binding_point_upper_arm_mm": [
-     24.45,
-     -7.91,
-     -221.92
+     25.59,
+     -7.97,
+     -234.61
     ],
-    "inner_separation_mm": -21.66
+    "inner_separation_mm": -26.11
    },
    {
     "angle_deg": 125.0,
     "binding_point_upper_arm_mm": [
-     23.86,
-     -7.91,
-     -221.5
+     24.96,
+     -7.97,
+     -234.17
     ],
-    "inner_separation_mm": -22.17
+    "inner_separation_mm": -26.48
    },
    {
     "angle_deg": 126.0,
     "binding_point_upper_arm_mm": [
-     23.26,
-     -7.91,
-     -221.09
+     24.34,
+     -7.97,
+     -233.74
     ],
-    "inner_separation_mm": -22.83
+    "inner_separation_mm": -27.1
    },
    {
     "angle_deg": 127.0,
     "binding_point_upper_arm_mm": [
-     22.66,
-     -7.91,
-     -220.69
+     23.7,
+     -7.97,
+     -233.32
     ],
-    "inner_separation_mm": -23.26
+    "inner_separation_mm": -27.68
    },
    {
     "angle_deg": 128.0,
     "binding_point_upper_arm_mm": [
-     24.86,
-     -7.91,
-     -220.64
+     25.86,
+     -7.97,
+     -233.26
     ],
-    "inner_separation_mm": -23.84
+    "inner_separation_mm": -28.25
    },
    {
     "angle_deg": 129.0,
     "binding_point_upper_arm_mm": [
-     24.25,
-     -7.91,
-     -220.21
+     25.22,
+     -7.97,
+     -232.81
     ],
-    "inner_separation_mm": -24.32
+    "inner_separation_mm": -28.9
    },
    {
     "angle_deg": 130.0,
     "binding_point_upper_arm_mm": [
-     23.63,
-     -7.91,
-     -219.8
+     24.56,
+     -7.97,
+     -232.38
     ],
-    "inner_separation_mm": -24.87
+    "inner_separation_mm": -29.52
    },
    {
     "angle_deg": 131.0,
     "binding_point_upper_arm_mm": [
-     23.0,
-     -7.91,
-     -219.39
+     23.9,
+     -7.97,
+     -231.96
     ],
-    "inner_separation_mm": -25.49
+    "inner_separation_mm": -30.08
    },
    {
     "angle_deg": 132.0,
     "binding_point_upper_arm_mm": [
-     22.37,
-     -7.91,
-     -218.99
+     23.24,
+     -7.97,
+     -231.54
     ],
-    "inner_separation_mm": -26.05
+    "inner_separation_mm": -30.58
    },
    {
     "angle_deg": 133.0,
     "binding_point_upper_arm_mm": [
-     21.73,
-     -7.91,
-     -218.61
+     22.56,
+     -7.97,
+     -231.14
     ],
-    "inner_separation_mm": -26.53
+    "inner_separation_mm": -31.34
    },
    {
     "angle_deg": 134.0,
     "binding_point_upper_arm_mm": [
-     21.09,
-     -7.91,
-     -218.24
+     21.88,
+     -7.97,
+     -230.76
     ],
-    "inner_separation_mm": -27.07
+    "inner_separation_mm": -31.94
    },
    {
     "angle_deg": 135.0,
     "binding_point_upper_arm_mm": [
-     20.43,
-     -7.91,
-     -217.87
+     21.19,
+     -7.97,
+     -230.38
     ],
-    "inner_separation_mm": -27.49
+    "inner_separation_mm": -32.17
    },
    {
     "angle_deg": 136.0,
     "binding_point_upper_arm_mm": [
-     19.78,
-     -7.91,
-     -217.52
+     20.5,
+     -7.97,
+     -230.02
     ],
-    "inner_separation_mm": -27.97
+    "inner_separation_mm": -32.63
    },
    {
     "angle_deg": 137.0,
     "binding_point_upper_arm_mm": [
-     19.11,
-     -7.91,
-     -217.18
+     22.62,
+     -7.97,
+     -229.57
     ],
-    "inner_separation_mm": -28.61
+    "inner_separation_mm": -33.16
    },
    {
     "angle_deg": 138.0,
     "binding_point_upper_arm_mm": [
-     18.44,
-     -7.91,
-     -216.86
+     21.91,
+     -5.97,
+     -229.18
     ],
-    "inner_separation_mm": -29.0
+    "inner_separation_mm": -33.85
    },
    {
     "angle_deg": 139.0,
     "binding_point_upper_arm_mm": [
-     20.59,
-     -5.91,
-     -216.34
+     21.2,
+     -5.97,
+     -228.8
     ],
-    "inner_separation_mm": -29.47
+    "inner_separation_mm": -34.5
    },
    {
     "angle_deg": 140.0,
     "binding_point_upper_arm_mm": [
-     19.9,
-     -5.91,
-     -215.99
+     20.48,
+     -5.97,
+     -228.44
     ],
-    "inner_separation_mm": -30.0
+    "inner_separation_mm": -35.15
    },
    {
     "angle_deg": 141.0,
     "binding_point_upper_arm_mm": [
-     19.21,
-     -5.91,
-     -215.65
+     19.75,
+     -5.97,
+     -228.09
     ],
-    "inner_separation_mm": -30.61
+    "inner_separation_mm": -35.69
    },
    {
     "angle_deg": 142.0,
     "binding_point_upper_arm_mm": [
-     18.51,
-     -5.91,
-     -215.32
+     19.01,
+     -5.97,
+     -227.75
     ],
-    "inner_separation_mm": -31.18
+    "inner_separation_mm": -36.17
    },
    {
     "angle_deg": 143.0,
     "binding_point_upper_arm_mm": [
-     17.81,
-     -5.91,
-     -215.0
+     18.27,
+     -5.97,
+     -227.42
     ],
-    "inner_separation_mm": -31.79
+    "inner_separation_mm": -36.83
    },
    {
     "angle_deg": 144.0,
     "binding_point_upper_arm_mm": [
-     17.1,
-     -5.91,
-     -214.7
+     20.32,
+     -5.97,
+     -226.67
     ],
-    "inner_separation_mm": -32.34
+    "inner_separation_mm": -37.34
    },
    {
     "angle_deg": 145.0,
     "binding_point_upper_arm_mm": [
-     19.17,
-     -3.91,
-     -213.91
+     19.56,
+     -5.97,
+     -226.32
     ],
-    "inner_separation_mm": -32.72
+    "inner_separation_mm": -38.03
    },
    {
     "angle_deg": 146.0,
     "binding_point_upper_arm_mm": [
-     18.45,
-     -3.91,
-     -213.58
+     18.8,
+     -5.97,
+     -225.99
     ],
-    "inner_separation_mm": -33.39
+    "inner_separation_mm": -38.74
    },
    {
     "angle_deg": 147.0,
     "binding_point_upper_arm_mm": [
-     17.71,
-     -3.91,
-     -213.27
+     18.03,
+     -5.97,
+     -225.66
     ],
-    "inner_separation_mm": -34.11
+    "inner_separation_mm": -39.48
    },
    {
     "angle_deg": 148.0,
     "binding_point_upper_arm_mm": [
-     16.98,
-     -3.91,
-     -212.97
+     17.25,
+     -5.97,
+     -225.36
     ],
-    "inner_separation_mm": -34.94
+    "inner_separation_mm": -40.05
    },
    {
     "angle_deg": 149.0,
     "binding_point_upper_arm_mm": [
-     16.23,
-     -3.91,
-     -212.68
+     16.47,
+     -5.97,
+     -225.06
     ],
-    "inner_separation_mm": -35.36
+    "inner_separation_mm": -40.79
    },
    {
     "angle_deg": 150.0,
     "binding_point_upper_arm_mm": [
-     17.22,
-     -3.91,
-     -213.4
+     15.68,
+     -5.97,
+     -224.78
     ],
-    "inner_separation_mm": -36.09
+    "inner_separation_mm": -41.22
    },
    {
     "angle_deg": 151.0,
     "binding_point_upper_arm_mm": [
-     16.48,
-     -3.91,
-     -213.11
+     17.61,
+     -5.97,
+     -223.74
     ],
-    "inner_separation_mm": -36.7
+    "inner_separation_mm": -41.81
    },
    {
     "angle_deg": 152.0,
     "binding_point_upper_arm_mm": [
-     15.74,
-     -3.91,
-     -212.82
+     16.8,
+     -5.97,
+     -223.44
     ],
-    "inner_separation_mm": -37.14
+    "inner_separation_mm": -42.51
    },
    {
     "angle_deg": 153.0,
     "binding_point_upper_arm_mm": [
-     17.68,
-     -3.91,
-     -211.68
+     15.98,
+     -5.97,
+     -223.15
     ],
-    "inner_separation_mm": -37.89
+    "inner_separation_mm": -43.23
    },
    {
     "angle_deg": 154.0,
     "binding_point_upper_arm_mm": [
-     16.92,
-     -3.91,
-     -211.38
+     15.16,
+     -5.97,
+     -222.88
     ],
-    "inner_separation_mm": -38.65
+    "inner_separation_mm": -43.95
    },
    {
     "angle_deg": 155.0,
     "binding_point_upper_arm_mm": [
-     16.14,
-     -3.91,
-     -211.09
+     14.34,
+     -5.97,
+     -222.62
     ],
-    "inner_separation_mm": -39.34
+    "inner_separation_mm": -44.65
    },
    {
     "angle_deg": 156.0,
     "binding_point_upper_arm_mm": [
-     15.37,
-     -3.91,
-     -210.82
+     13.51,
+     -5.97,
+     -222.38
     ],
-    "inner_separation_mm": -40.07
+    "inner_separation_mm": -44.93
    },
    {
     "angle_deg": 157.0,
     "binding_point_upper_arm_mm": [
-     14.59,
-     -3.91,
-     -210.56
+     14.52,
+     -3.97,
+     -222.93
     ],
-    "inner_separation_mm": -40.64
+    "inner_separation_mm": -45.65
    }
   ],
   "shell_mm": 5.0,
   "step_deg": 1.0,
   "zone_h_mm": 25.0
  },
- "inputs": "sha256:dde530a1ce0a",
+ "inputs": "sha256:1c1e3a78ece5",
  "keep_out": {
   "definition": "per body: the voxels of its inner set outside its zone that the other body's posed inner set holds at some step; deepest = max sd - t there; stations in that body's ledger",
   "forearm_R": {
-   "deepest_mm": 26.45,
+   "deepest_mm": 30.51,
    "sides_l": {
-    "ant": 0.0475,
-    "lat": 0.0251,
-    "med": 0.0192,
-    "post": 0.0066
+    "ant": 0.0619,
+    "lat": 0.0383,
+    "med": 0.0271,
+    "post": 0.0111
    },
    "stations_mm": [
     25.0,
-    133.0
+    141.0
    ],
-   "volume_l": 0.0984
+   "volume_l": 0.1384
   },
   "label": "M3, reported, not subtracted from any volume",
   "shell_mm": 5.0,
@@ -415,18 +415,18 @@
    157.0
   ],
   "upper_arm_R": {
-   "deepest_mm": 26.53,
+   "deepest_mm": 29.48,
    "sides_l": {
-    "ant": 0.0605,
-    "lat": 0.021,
-    "med": 0.0118,
-    "post": 0.0032
+    "ant": 0.0861,
+    "lat": 0.0296,
+    "med": 0.0178,
+    "post": 0.0045
    },
    "stations_mm": [
-    165.0,
-    267.0
+    173.0,
+    283.0
    ],
-   "volume_l": 0.0966
+   "volume_l": 0.1379
   },
   "zone_h_mm": 25.0
  },
@@ -436,240 +436,240 @@
   "rows": [
    {
     "angle_deg": 0.0,
-    "inner_separation_mm": -0.58,
-    "skin_interpenetration_mm": 0.58
+    "inner_separation_mm": 0.0,
+    "skin_interpenetration_mm": 0.0
    },
    {
     "angle_deg": 30.0,
-    "inner_separation_mm": -1.93,
-    "skin_interpenetration_mm": 2.07
+    "inner_separation_mm": -1.89,
+    "skin_interpenetration_mm": 1.89
    },
    {
     "angle_deg": 60.0,
-    "inner_separation_mm": -9.82,
-    "skin_interpenetration_mm": 11.24
+    "inner_separation_mm": -10.2,
+    "skin_interpenetration_mm": 11.34
    },
    {
     "angle_deg": 90.0,
-    "inner_separation_mm": -22.64,
-    "skin_interpenetration_mm": 25.9
+    "inner_separation_mm": -24.47,
+    "skin_interpenetration_mm": 27.37
    },
    {
     "angle_deg": 120.0,
-    "inner_separation_mm": -32.31,
-    "skin_interpenetration_mm": 37.8
+    "inner_separation_mm": -36.04,
+    "skin_interpenetration_mm": 40.84
    },
    {
     "angle_deg": 121.0,
-    "inner_separation_mm": -32.79,
-    "skin_interpenetration_mm": 38.32
+    "inner_separation_mm": -36.74,
+    "skin_interpenetration_mm": 41.34
    },
    {
     "angle_deg": 122.0,
-    "inner_separation_mm": -33.24,
-    "skin_interpenetration_mm": 38.88
+    "inner_separation_mm": -37.42,
+    "skin_interpenetration_mm": 41.86
    },
    {
     "angle_deg": 123.0,
-    "inner_separation_mm": -33.65,
-    "skin_interpenetration_mm": 39.45
+    "inner_separation_mm": -37.53,
+    "skin_interpenetration_mm": 42.39
    },
    {
     "angle_deg": 124.0,
-    "inner_separation_mm": -34.1,
-    "skin_interpenetration_mm": 39.86
+    "inner_separation_mm": -37.78,
+    "skin_interpenetration_mm": 43.02
    },
    {
     "angle_deg": 125.0,
-    "inner_separation_mm": -34.58,
-    "skin_interpenetration_mm": 40.35
+    "inner_separation_mm": -38.22,
+    "skin_interpenetration_mm": 43.48
    },
    {
     "angle_deg": 126.0,
-    "inner_separation_mm": -35.09,
-    "skin_interpenetration_mm": 40.92
+    "inner_separation_mm": -38.76,
+    "skin_interpenetration_mm": 43.93
    },
    {
     "angle_deg": 127.0,
-    "inner_separation_mm": -35.62,
-    "skin_interpenetration_mm": 41.61
+    "inner_separation_mm": -39.25,
+    "skin_interpenetration_mm": 44.55
    },
    {
     "angle_deg": 128.0,
-    "inner_separation_mm": -35.98,
-    "skin_interpenetration_mm": 42.07
+    "inner_separation_mm": -39.8,
+    "skin_interpenetration_mm": 45.29
    },
    {
     "angle_deg": 129.0,
-    "inner_separation_mm": -36.24,
-    "skin_interpenetration_mm": 42.36
+    "inner_separation_mm": -40.3,
+    "skin_interpenetration_mm": 45.68
    },
    {
     "angle_deg": 130.0,
-    "inner_separation_mm": -36.55,
-    "skin_interpenetration_mm": 42.72
+    "inner_separation_mm": -40.76,
+    "skin_interpenetration_mm": 46.11
    },
    {
     "angle_deg": 131.0,
-    "inner_separation_mm": -37.03,
-    "skin_interpenetration_mm": 43.32
+    "inner_separation_mm": -41.22,
+    "skin_interpenetration_mm": 46.8
    },
    {
     "angle_deg": 132.0,
-    "inner_separation_mm": -37.51,
-    "skin_interpenetration_mm": 43.75
+    "inner_separation_mm": -41.79,
+    "skin_interpenetration_mm": 47.32
    },
    {
     "angle_deg": 133.0,
-    "inner_separation_mm": -37.8,
-    "skin_interpenetration_mm": 44.18
+    "inner_separation_mm": -42.44,
+    "skin_interpenetration_mm": 47.66
    },
    {
     "angle_deg": 134.0,
-    "inner_separation_mm": -38.16,
-    "skin_interpenetration_mm": 44.6
+    "inner_separation_mm": -42.9,
+    "skin_interpenetration_mm": 48.19
    },
    {
     "angle_deg": 135.0,
-    "inner_separation_mm": -38.59,
-    "skin_interpenetration_mm": 45.16
+    "inner_separation_mm": -43.22,
+    "skin_interpenetration_mm": 48.64
    },
    {
     "angle_deg": 136.0,
-    "inner_separation_mm": -39.08,
-    "skin_interpenetration_mm": 45.69
+    "inner_separation_mm": -43.62,
+    "skin_interpenetration_mm": 49.16
    },
    {
     "angle_deg": 137.0,
-    "inner_separation_mm": -39.59,
-    "skin_interpenetration_mm": 46.18
+    "inner_separation_mm": -44.09,
+    "skin_interpenetration_mm": 49.67
    },
    {
     "angle_deg": 138.0,
-    "inner_separation_mm": -40.03,
-    "skin_interpenetration_mm": 46.57
+    "inner_separation_mm": -44.63,
+    "skin_interpenetration_mm": 50.2
    },
    {
     "angle_deg": 139.0,
-    "inner_separation_mm": -40.36,
-    "skin_interpenetration_mm": 46.93
+    "inner_separation_mm": -45.2,
+    "skin_interpenetration_mm": 50.76
    },
    {
     "angle_deg": 140.0,
-    "inner_separation_mm": -40.62,
-    "skin_interpenetration_mm": 47.33
+    "inner_separation_mm": -45.67,
+    "skin_interpenetration_mm": 51.19
    },
    {
     "angle_deg": 141.0,
-    "inner_separation_mm": -40.93,
-    "skin_interpenetration_mm": 47.79
+    "inner_separation_mm": -46.08,
+    "skin_interpenetration_mm": 51.74
    },
    {
     "angle_deg": 142.0,
-    "inner_separation_mm": -41.22,
-    "skin_interpenetration_mm": 48.22
+    "inner_separation_mm": -46.47,
+    "skin_interpenetration_mm": 52.44
    },
    {
     "angle_deg": 143.0,
-    "inner_separation_mm": -41.5,
-    "skin_interpenetration_mm": 48.73
+    "inner_separation_mm": -46.8,
+    "skin_interpenetration_mm": 52.93
    },
    {
     "angle_deg": 144.0,
-    "inner_separation_mm": -41.82,
-    "skin_interpenetration_mm": 49.25
+    "inner_separation_mm": -47.18,
+    "skin_interpenetration_mm": 53.57
    },
    {
     "angle_deg": 145.0,
-    "inner_separation_mm": -42.16,
-    "skin_interpenetration_mm": 49.69
+    "inner_separation_mm": -47.61,
+    "skin_interpenetration_mm": 53.96
    },
    {
     "angle_deg": 146.0,
-    "inner_separation_mm": -42.6,
-    "skin_interpenetration_mm": 50.24
+    "inner_separation_mm": -48.15,
+    "skin_interpenetration_mm": 54.57
    },
    {
     "angle_deg": 147.0,
-    "inner_separation_mm": -42.86,
-    "skin_interpenetration_mm": 50.84
+    "inner_separation_mm": -48.45,
+    "skin_interpenetration_mm": 55.16
    },
    {
     "angle_deg": 148.0,
-    "inner_separation_mm": -43.29,
-    "skin_interpenetration_mm": 51.31
+    "inner_separation_mm": -48.81,
+    "skin_interpenetration_mm": 55.71
    },
    {
     "angle_deg": 149.0,
-    "inner_separation_mm": -43.76,
-    "skin_interpenetration_mm": 51.68
+    "inner_separation_mm": -49.24,
+    "skin_interpenetration_mm": 56.06
    },
    {
     "angle_deg": 150.0,
-    "inner_separation_mm": -44.19,
-    "skin_interpenetration_mm": 52.1
+    "inner_separation_mm": -49.64,
+    "skin_interpenetration_mm": 56.44
    },
    {
     "angle_deg": 151.0,
-    "inner_separation_mm": -44.51,
-    "skin_interpenetration_mm": 52.56
+    "inner_separation_mm": -49.89,
+    "skin_interpenetration_mm": 56.88
    },
    {
     "angle_deg": 152.0,
-    "inner_separation_mm": -44.71,
-    "skin_interpenetration_mm": 53.01
+    "inner_separation_mm": -50.16,
+    "skin_interpenetration_mm": 57.46
    },
    {
     "angle_deg": 153.0,
-    "inner_separation_mm": -44.97,
-    "skin_interpenetration_mm": 53.46
+    "inner_separation_mm": -50.43,
+    "skin_interpenetration_mm": 58.1
    },
    {
     "angle_deg": 154.0,
-    "inner_separation_mm": -45.3,
-    "skin_interpenetration_mm": 53.95
+    "inner_separation_mm": -50.7,
+    "skin_interpenetration_mm": 58.57
    },
    {
     "angle_deg": 155.0,
-    "inner_separation_mm": -45.61,
-    "skin_interpenetration_mm": 54.37
+    "inner_separation_mm": -51.07,
+    "skin_interpenetration_mm": 59.15
    },
    {
     "angle_deg": 156.0,
-    "inner_separation_mm": -45.84,
-    "skin_interpenetration_mm": 54.55
+    "inner_separation_mm": -51.55,
+    "skin_interpenetration_mm": 59.76
    },
    {
     "angle_deg": 157.0,
-    "inner_separation_mm": -46.0,
-    "skin_interpenetration_mm": 54.88
+    "inner_separation_mm": -51.91,
+    "skin_interpenetration_mm": 60.41
    }
   ]
  },
  "provenance": {
   "cache": {
    "forearm_R": {
-    "bytes": 4709987,
+    "bytes": 7548634,
     "path": "data/envelope/cache/forearm_R.npz",
-    "sha256": "549585ea8d0ee3c22ca73f92463c232ad4cc347d6888eae94261437d71decbd6"
+    "sha256": "74f96618696735f80b5852fd4a30b0ba8768f593b131e8a17b6c20bf46b6c53f"
    },
    "upper_arm_R": {
-    "bytes": 6310460,
+    "bytes": 10992597,
     "path": "data/envelope/cache/upper_arm_R.npz",
-    "sha256": "b1ada08d4d503fb4ed924feb3ee31c98c5e0b7a387aab5ff73a18b875e4239f7"
+    "sha256": "5c4258975b264ccb3c4a884e073fd57f1edfef7a0b154f2f3307c68beb2ca408"
    }
   },
   "forearm_origin_vs_model_mm": 0.0,
   "ledgers": {
    "forearm_R": {
     "file": "data/envelope/forearm_R.yaml",
-    "inputs_sha256_12": "8aff8ba087e4",
-    "mesh_file": "data/makehuman/freyja-body-v3.obj"
+    "inputs_sha256_12": "8c78412db237",
+    "mesh_file": "data/makehuman/freyja-body-v4.obj"
    },
    "upper_arm_R": {
     "file": "data/envelope/upper_arm_R.yaml",
-    "inputs_sha256_12": "8aff8ba087e4",
-    "mesh_file": "data/makehuman/freyja-body-v3.obj"
+    "inputs_sha256_12": "8c78412db237",
+    "mesh_file": "data/makehuman/freyja-body-v4.obj"
    }
   },
   "mechanism_end_deg": {
@@ -690,17 +690,17 @@
  },
  "schema": "flexion-clearance/1",
  "sculpt": {
-  "axes_angle_deg": 40.7854,
+  "axes_angle_deg": 42.2191,
   "axial_stretch": {
-   "forearm_R": 1.0006591191385623,
-   "upper_arm_R": 1.0010539699304424
+   "forearm_R": 0.9957156993145003,
+   "upper_arm_R": 0.9990901321862471
   },
-  "carrying_deg": -5.1156,
+  "carrying_deg": -3.9132,
   "carrying_direction": "lateral",
-  "flexion_deg": 40.5191,
+  "flexion_deg": 42.0713,
   "label": "T7b: the forearm field's rotation in the upper arm field's frame as the sculpt has them (arms.ArmFrame from the cache's frames)",
-  "ledger_elbow_bend_deg": 40.79,
-  "twist_deg": 4.7118,
+  "ledger_elbow_bend_deg": 42.22,
+  "twist_deg": 3.5566,
   "twist_finding": true,
   "twist_finding_above_deg": 2.0
  },
@@ -708,11 +708,11 @@
   "label": "sensitivity, not basis: first contact at other zone heights",
   "rows": [
    {
-    "first_contact_deg": 91.0,
+    "first_contact_deg": 89.0,
     "zone_h_mm": 35.0
    },
    {
-    "first_contact_deg": 120.0,
+    "first_contact_deg": 114.0,
     "zone_h_mm": 50.0
    }
   ]
@@ -734,159 +734,159 @@
    },
    {
     "angle_deg": 90.0,
-    "skin_interpenetration_mm": 13.05
+    "skin_interpenetration_mm": 16.96
    },
    {
     "angle_deg": 120.0,
-    "skin_interpenetration_mm": 25.76
+    "skin_interpenetration_mm": 29.12
    },
    {
     "angle_deg": 121.0,
-    "skin_interpenetration_mm": 26.47
+    "skin_interpenetration_mm": 29.73
    },
    {
     "angle_deg": 122.0,
-    "skin_interpenetration_mm": 27.18
+    "skin_interpenetration_mm": 30.4
    },
    {
     "angle_deg": 123.0,
-    "skin_interpenetration_mm": 27.51
+    "skin_interpenetration_mm": 31.0
    },
    {
     "angle_deg": 124.0,
-    "skin_interpenetration_mm": 28.05
+    "skin_interpenetration_mm": 31.53
    },
    {
     "angle_deg": 125.0,
-    "skin_interpenetration_mm": 28.87
+    "skin_interpenetration_mm": 32.2
    },
    {
     "angle_deg": 126.0,
-    "skin_interpenetration_mm": 29.35
+    "skin_interpenetration_mm": 32.78
    },
    {
     "angle_deg": 127.0,
-    "skin_interpenetration_mm": 29.7
+    "skin_interpenetration_mm": 33.42
    },
    {
     "angle_deg": 128.0,
-    "skin_interpenetration_mm": 30.33
+    "skin_interpenetration_mm": 34.05
    },
    {
     "angle_deg": 129.0,
-    "skin_interpenetration_mm": 30.93
+    "skin_interpenetration_mm": 34.49
    },
    {
     "angle_deg": 130.0,
-    "skin_interpenetration_mm": 31.37
+    "skin_interpenetration_mm": 35.06
    },
    {
     "angle_deg": 131.0,
-    "skin_interpenetration_mm": 32.0
+    "skin_interpenetration_mm": 35.84
    },
    {
     "angle_deg": 132.0,
-    "skin_interpenetration_mm": 32.69
+    "skin_interpenetration_mm": 36.33
    },
    {
     "angle_deg": 133.0,
-    "skin_interpenetration_mm": 33.29
+    "skin_interpenetration_mm": 36.9
    },
    {
     "angle_deg": 134.0,
-    "skin_interpenetration_mm": 33.89
+    "skin_interpenetration_mm": 37.54
    },
    {
     "angle_deg": 135.0,
-    "skin_interpenetration_mm": 34.76
+    "skin_interpenetration_mm": 38.3
    },
    {
     "angle_deg": 136.0,
-    "skin_interpenetration_mm": 35.24
+    "skin_interpenetration_mm": 38.87
    },
    {
     "angle_deg": 137.0,
-    "skin_interpenetration_mm": 35.59
+    "skin_interpenetration_mm": 39.48
    },
    {
     "angle_deg": 138.0,
-    "skin_interpenetration_mm": 36.17
+    "skin_interpenetration_mm": 39.98
    },
    {
     "angle_deg": 139.0,
-    "skin_interpenetration_mm": 36.68
+    "skin_interpenetration_mm": 40.56
    },
    {
     "angle_deg": 140.0,
-    "skin_interpenetration_mm": 37.41
+    "skin_interpenetration_mm": 41.29
    },
    {
     "angle_deg": 141.0,
-    "skin_interpenetration_mm": 38.12
+    "skin_interpenetration_mm": 42.18
    },
    {
     "angle_deg": 142.0,
-    "skin_interpenetration_mm": 38.83
+    "skin_interpenetration_mm": 42.73
    },
    {
     "angle_deg": 143.0,
-    "skin_interpenetration_mm": 39.3
+    "skin_interpenetration_mm": 43.35
    },
    {
     "angle_deg": 144.0,
-    "skin_interpenetration_mm": 39.94
+    "skin_interpenetration_mm": 44.0
    },
    {
     "angle_deg": 145.0,
-    "skin_interpenetration_mm": 40.64
+    "skin_interpenetration_mm": 44.5
    },
    {
     "angle_deg": 146.0,
-    "skin_interpenetration_mm": 41.22
+    "skin_interpenetration_mm": 45.2
    },
    {
     "angle_deg": 147.0,
-    "skin_interpenetration_mm": 41.96
+    "skin_interpenetration_mm": 46.01
    },
    {
     "angle_deg": 148.0,
-    "skin_interpenetration_mm": 42.75
-   },
-   {
-    "angle_deg": 149.0,
-    "skin_interpenetration_mm": 43.42
-   },
-   {
-    "angle_deg": 150.0,
-    "skin_interpenetration_mm": 44.19
-   },
-   {
-    "angle_deg": 151.0,
-    "skin_interpenetration_mm": 44.74
-   },
-   {
-    "angle_deg": 152.0,
-    "skin_interpenetration_mm": 45.08
-   },
-   {
-    "angle_deg": 153.0,
-    "skin_interpenetration_mm": 45.87
-   },
-   {
-    "angle_deg": 154.0,
     "skin_interpenetration_mm": 46.66
    },
    {
+    "angle_deg": 149.0,
+    "skin_interpenetration_mm": 47.43
+   },
+   {
+    "angle_deg": 150.0,
+    "skin_interpenetration_mm": 48.12
+   },
+   {
+    "angle_deg": 151.0,
+    "skin_interpenetration_mm": 48.69
+   },
+   {
+    "angle_deg": 152.0,
+    "skin_interpenetration_mm": 49.57
+   },
+   {
+    "angle_deg": 153.0,
+    "skin_interpenetration_mm": 50.39
+   },
+   {
+    "angle_deg": 154.0,
+    "skin_interpenetration_mm": 51.18
+   },
+   {
     "angle_deg": 155.0,
-    "skin_interpenetration_mm": 47.31
+    "skin_interpenetration_mm": 52.09
    },
    {
     "angle_deg": 156.0,
-    "skin_interpenetration_mm": 47.99
+    "skin_interpenetration_mm": 52.6
    },
    {
     "angle_deg": 157.0,
-    "skin_interpenetration_mm": 48.51
+    "skin_interpenetration_mm": 53.53
    }
   ],
   "zone_h_mm": 25.0
@@ -895,8 +895,8 @@
   "v1_synthetic": "tests/test_elbow_flexion_clearance.py (cylinders side by side and overlapping, an axial gap across the slab planes, a cut solid reassembled, zone exclusion at zero, a hinged pair at 90 degrees, symmetry, the sign mutation through the sweep); no cache",
   "v2_reassembly": {
    "m_mm": {
-    "t0": 1.12,
-    "t5": 1.11
+    "t0": 1.85,
+    "t5": 1.85
    },
    "pass": true,
    "pose": "the sculpt's own transform (sculpt_transform), no zone excluded",
