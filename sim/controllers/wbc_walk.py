@@ -103,6 +103,10 @@ def _other(side):
     return "left" if side == "right" else "right"
 
 
+def _xy(p) -> tuple:
+    return float(p[0]), float(p[1])
+
+
 def step_timing(v, params, g=9.81) -> tuple:
     """(step time, double support, single support), s, at forward speed v (m/s): the human line (module docstring, item 2)."""
     L = float(params["walk_leg_m"])
@@ -119,14 +123,15 @@ def dcm_start(segs, xi_end, w) -> np.ndarray:
     """The capture point at the start of a run of centre-of-pressure pieces [(from (2,), to (2,), duration s)] (the centre of
     pressure moving linearly from `from` to `to`) that ends at xi_end: backward through each piece's closed form,
     xi(t) = p(t) + (to - from) / (w D) + C e^{w t}."""
-    xi = np.asarray(xi_end, dtype=float)[:2].copy()
-    for a, b, D in reversed(list(segs)):
-        a, b, D = np.asarray(a, dtype=float)[:2], np.asarray(b, dtype=float)[:2], float(D)
+    x, y = float(xi_end[0]), float(xi_end[1])
+    for a, b, D in reversed(segs):
         if D <= 1e-9:
             continue
-        drift = (b - a) / (w * D)
-        xi = a + drift + (xi - b - drift) * math.exp(-w * D)
-    return xi
+        ax, ay, bx, by = float(a[0]), float(a[1]), float(b[0]), float(b[1])
+        wD, fade = w * D, math.exp(-w * D)
+        dx, dy = (bx - ax) / wD, (by - ay) / wD
+        x, y = ax + dx + (x - bx - dx) * fade, ay + dy + (y - by - dy) * fade
+    return np.array([x, y])
 
 
 def law_carried_error(e, w, T, k, lim) -> float:
@@ -145,6 +150,45 @@ def law_carried_error(e, w, T, k, lim) -> float:
             return s + (e - s) * math.exp(w * T)
         e, T = math.copysign(sat, e), T - t_sat
     return e * math.exp(-k * T)
+
+
+class Trace:
+    """The path's last n points, (step length, x, y, heading, turn rate) each, one per control step."""
+
+    def __init__(self, n):
+        self.n = max(int(n), 1)
+        self.mem = np.zeros((2 * self.n, 5))
+        self.clear()
+
+    def clear(self):
+        self.a = self.b = 0                         # the points are mem[a:b]
+        self.count = 0                              # points so far; the last one with a turn, and with a turn on the spot
+        self.turn = self.spot = -self.n
+
+    def append(self, row):
+        if self.b == len(self.mem):
+            self.mem[:self.b - self.a] = self.mem[self.a:self.b].copy()
+            self.a, self.b = 0, self.b - self.a
+        self.mem[self.b] = row
+        self.b += 1
+        self.a = max(self.a, self.b - self.n)
+        self.count += 1
+        if row[4] != 0.0:
+            self.turn = self.count
+            if row[0] == 0.0:
+                self.spot = self.count
+
+    def __len__(self):
+        return self.b - self.a
+
+    def rows(self) -> np.ndarray:
+        return self.mem[self.a:self.b]
+
+    def turned(self) -> bool:
+        return self.count - self.turn < self.n and self.turn > 0
+
+    def turned_on_the_spot(self) -> bool:
+        return self.count - self.spot < self.n and self.spot > 0
 
 
 class Walker:
@@ -177,7 +221,10 @@ class Walker:
         # plan knows the speeds ahead (v_in). Planned at the present speed while the command rose at 0.5 m/s2, each step came short
         self.buf = [0.0] * int(round(float(params.get("walk_command_lag_s", 0.0)) * float(rate_hz)))
         self.buf_w, self.wz = [0.0] * len(self.buf), 0.0       # M5: the turn rates asked for in the same time, and the present one
-        self.track, self.gone, self.bend = None, [], 0.0
+        self.track, self.bend = None, 0.0
+        self.gone = Trace(int(round(float(params.get("walk_track_past_s", 3.0)) / self.dt)))
+        self._phases = {}               # phases(), by the speed
+        self._track_of, self._cols = None, None              # _columns
         self.spin, self.first = False, None      # M5: she turns on the spot; the side her first step is taken with, if not walk_first_swing
         self.delta0 = None              # the opening shift's offset of the measured capture point from the plan's (reference)
         self.trail_c = None             # the trailing foot's sole centre (2,) in the last double support (the plan's weight shift)
@@ -215,7 +262,8 @@ class Walker:
                 left = np.array([-math.sin(yaw), math.cos(yaw)])
                 self.width = abs(float(np.dot(np.asarray(sole["left"][0])[:2] - np.asarray(sole["right"][0])[:2], left)))
                 self.active, self.t_start, self.steps_taken, self.closing = True, float(t), 0, False
-                self.delta0, self.track, self.gone = None, None, []
+                self.delta0, self.track = None, None
+                self.gone.clear()
                 # a turn on the spot starts with the foot on its inside: the other one would have to cross it
                 self.first = None if soon > 0.0 else ("left" if soon_w > 0.0 else "right")
             else:
@@ -230,7 +278,7 @@ class Walker:
         self.path = (x + (v * c - cmd[1] * s) * self.dt, y + (v * s + cmd[1] * c) * self.dt, yaw + wz * self.dt)
         self._lay_track()
         self.spin = self.track is not None and v <= 0.0 and not any(self.buf) and (
-            wz != 0.0 or any(self.buf_w) or any(g[0] == 0.0 and g[4] != 0.0 for g in self.gone))
+            wz != 0.0 or any(self.buf_w) or self.gone.turned_on_the_spot())
         if self.steps_taken == 0 and max(self.v, soon) <= 0.0 and wz == soon_w == 0.0 and stepper.state == "stand":
             self.active = False                        # the command went back to zero during the weight shift
 
@@ -260,18 +308,21 @@ class Walker:
     def _footstep(self, after_xy, side, L, tau=0.0):
         """The footstep of `side` L further along the line than the point after_xy, walk width / 2 to its side of the line; on
         the spot, the one for a landing tau seconds from now."""
-        P, f, n = self._frame()
         L = L * (1.0 + (0.0 if self.slowing() else self.boost))
+        x, y, yaw = self.path
         if self.spin:
             a = self.spot_yaw(tau)
             # wider while she turns: her feet stand up to 30 deg apart, and at the walk's width their tips touched
             wide = self.width if self.yaw_in(tau) == self.yaw_in(1e3) else max(self.width, float(self.p["walk_spot_width_m"]))
-            return np.array(self.path[:2]) + LEFT_SIGN[side] * 0.5 * wide * np.array([-math.sin(a), math.cos(a)])
+            out = LEFT_SIGN[side] * 0.5 * wide
+            return np.array([x - out * math.sin(a), y + out * math.cos(a)])
+        out = LEFT_SIGN[side] * 0.5 * self.width
         if self.track is None:
-            u = float(np.dot(np.asarray(after_xy, dtype=float)[:2] - P, f)) + L
-            return P + u * f + LEFT_SIGN[side] * 0.5 * self.width * n
-        P, yaw = self._pose(self._nearest(after_xy) + L)            # M5: the line is a curve
-        return P + LEFT_SIGN[side] * 0.5 * self.width * np.array([-math.sin(yaw), math.cos(yaw)])
+            c, s = math.cos(yaw), math.sin(yaw)
+            u = (float(after_xy[0]) - x) * c + (float(after_xy[1]) - y) * s + L
+            return np.array([x + u * c - out * s, y + u * s + out * c])
+        (x, y), yaw = self._pose(self._nearest(after_xy) + L)       # M5: the line is a curve
+        return np.array([x - out * math.sin(yaw), y + out * math.cos(yaw)])
 
     # -------------------------------------------------------------- M5: a path that turns
     def _lay_track(self):
@@ -279,11 +330,10 @@ class Walker:
         far ahead as the commands on their way tell. None while no turn is asked for in all of it."""
         x, y, yaw = self.path
         self.gone.append((self.v * self.dt, x, y, yaw, self.wz))
-        self.gone = self.gone[-int(round(float(self.p.get("walk_track_past_s", 3.0)) / self.dt)):]
-        if self.wz == 0.0 and not any(self.buf_w) and not any(g[4] for g in self.gone):
+        if self.wz == 0.0 and not any(self.buf_w) and not self.gone.turned():
             self.track = None
             return
-        back = np.array(self.gone)
+        back = self.gone.rows()
         sb = np.cumsum(back[:, 0]) - back[:, 0].sum()
         v, w = np.array(self.buf), np.array(self.buf_w)
         th = yaw + np.cumsum(w) * self.dt
@@ -294,31 +344,40 @@ class Walker:
     def _nearest(self, xy) -> float:
         """The length along the track of its point nearest to xy (2,); past its ends, along its tangent or on its last
         circle."""
-        T, q = self.track, np.asarray(xy, dtype=float)[:2]
-        i = int(np.argmin((T[:, 1] - q[0]) ** 2 + (T[:, 2] - q[1]) ** 2))
+        T, (U, X, Y) = self.track, self._columns()
+        qx, qy = float(xy[0]), float(xy[1])
+        i = int(((X - qx) ** 2 + (Y - qy) ** 2).argmin())
+        u, x, y, a = T[i].tolist()
         if i == len(T) - 1 and abs(self.bend) > 1e-6:                      # beyond it, on the circle it goes on with
-            k, (_, x, y, a) = self.bend, T[-1]
-            c = np.array([x - math.sin(a) / k, y + math.cos(a) / k])
-            d = (q - c) * (1.0 if k > 0.0 else -1.0)
-            on = (math.atan2(d[0], -d[1]) - a + math.pi) % (2.0 * math.pi) - math.pi
-            return float(T[-1, 0] + on / k)
-        return float(T[i, 0] + (q[0] - T[i, 1]) * math.cos(T[i, 3]) + (q[1] - T[i, 2]) * math.sin(T[i, 3]))
+            k = self.bend
+            way = 1.0 if k > 0.0 else -1.0
+            dx, dy = (qx - (x - math.sin(a) / k)) * way, (qy - (y + math.cos(a) / k)) * way
+            on = (math.atan2(dx, -dy) - a + math.pi) % (2.0 * math.pi) - math.pi
+            return u + on / k
+        return u + (qx - x) * math.cos(a) + (qy - y) * math.sin(a)
+
+    def _columns(self) -> tuple:
+        """The track's length, x and y, each in one piece of memory (searched some 40 times per control step on a curve)."""
+        if self._track_of is not self.track:
+            self._track_of, self._cols = self.track, tuple(self.track[:, k].copy() for k in range(3))
+        return self._cols
 
     def _pose(self, u) -> tuple:
         """((x, y), heading) of the track u m from the present point."""
-        T = self.track
-        if u <= T[0, 0]:
-            a = T[0]
-            return a[1:3] + (u - a[0]) * np.array([math.cos(a[3]), math.sin(a[3])]), float(a[3])
-        if u >= T[-1, 0]:
-            a, d, k = T[-1], u - T[-1, 0], self.bend
-            m = a[3] + 0.5 * k * d
+        T, U = self.track, self._columns()[0]
+        if u <= U[0]:
+            u0, x, y, a = T[0].tolist()
+            return (x + (u - u0) * math.cos(a), y + (u - u0) * math.sin(a)), a
+        if u >= U[-1]:
+            u1, x, y, a = T[-1].tolist()
+            d, k = u - u1, self.bend
+            m = a + 0.5 * k * d
             c = d if abs(k * d) < 1e-6 else 2.0 * math.sin(0.5 * k * d) / k
-            return a[1:3] + c * np.array([math.cos(m), math.sin(m)]), float(a[3] + k * d)
-        i = int(np.searchsorted(T[:, 0], u, side="right"))
-        a, b = T[i - 1], T[min(i, len(T) - 1)]
-        r = 0.0 if b[0] <= a[0] else (u - a[0]) / (b[0] - a[0])
-        return a[1:3] + r * (b[1:3] - a[1:3]), float(a[3] + r * (b[3] - a[3]))
+            return (x + c * math.cos(m), y + c * math.sin(m)), a + k * d
+        i = int(U.searchsorted(u, side="right"))
+        (u0, x0, y0, a0), (u1, x1, y1, a1) = T[i - 1].tolist(), T[min(i, len(T) - 1)].tolist()
+        r = 0.0 if u1 <= u0 else (u - u0) / (u1 - u0)
+        return (x0 + r * (x1 - x0), y0 + r * (y1 - y0)), a0 + r * (a1 - a0)
 
     def heading_at(self, xy) -> float:
         """The path's heading (rad) at its point nearest to xy (2,)."""
@@ -335,17 +394,19 @@ class Walker:
 
     def _axes(self, xy) -> tuple:
         """(forward, left) of the path at its point nearest to xy (2,)."""
-        if self.track is None:
-            return self._frame()[1:]
-        a = self.heading_at(xy)
-        return np.array([math.cos(a), math.sin(a)]), np.array([-math.sin(a), math.cos(a)])
+        c, s = self._way(xy)
+        return np.array([c, s]), np.array([-s, c])
+
+    def _way(self, xy) -> tuple:
+        """The path's direction at its point nearest to xy: (cosine, sine)."""
+        a = self.path[2] if self.track is None else self.heading_at(xy)
+        return math.cos(a), math.sin(a)
 
     @staticmethod
     def _along(a, b, D, rem):
         """The point of a shift from a to b over D seconds with rem seconds left (where the centre of pressure is now)."""
-        a, b = np.asarray(a, dtype=float)[:2], np.asarray(b, dtype=float)[:2]
         u = 1.0 if D <= 1e-9 else min(1.0, max(0.0, 1.0 - rem / D))
-        return a + u * (b - a)
+        return a[0] + u * (b[0] - a[0]), a[1] + u * (b[1] - a[1])
 
     def v_soon(self) -> float:
         """The speed asked for once a weight shift that began now were over (the walk starts by it)."""
@@ -370,9 +431,14 @@ class Walker:
         while the centre of pressure is already planned on the stance foot); the swing is the line's single support."""
         # item l: while she slows down her steps stay as quick as they were walk_slow_lag_s ago and get shorter
         vt = max(self.v if v is None else v, self.brisk)
-        T, T_ds, T_ss = step_timing(vt, self.p)
-        T_u = min(max(0.0, float(self.p["walk_unload_s"])), max(0.0, T_ds - float(self.p["walk_shift_min_s"])))
-        return T_ds - T_u, T_u, T_ss
+        out = self._phases.get(vt)                 # asked for some 75 times per control step, nearly always for the same speed
+        if out is None:
+            T, T_ds, T_ss = step_timing(vt, self.p)
+            T_u = min(max(0.0, float(self.p["walk_unload_s"])), max(0.0, T_ds - float(self.p["walk_shift_min_s"])))
+            if len(self._phases) > 1000:
+                self._phases.clear()
+            out = self._phases[vt] = (T_ds - T_u, T_u, T_ss)
+        return out
 
     def pushoff(self) -> bool:
         """Whether the step due or under way ends its double support with a push-off (item 5d): walk_pushoff, from the walk's step
@@ -398,12 +464,13 @@ class Walker:
         of it left. One piece, linear; with a tip roll two: the first ends when the ball lifts with walk_tip_share of the way still
         to go, the second takes the rest while the toe's tip still presses."""
         T_r, T_u, _ = self.phases(v)
-        a, b = np.asarray(a, dtype=float)[:2], np.asarray(b, dtype=float)[:2]
+        a, b = _xy(a), _xy(b)
         tip = self.tip_s(v)
         if tip <= 0.0:
             return [(self._along(a, b, T_r, rem), b, rem)]
         T1 = T_r - tip + T_u                               # the touchdown to the ball's lift
-        mid = b + self.by_speed("walk_tip_share") * (a - b)
+        k = self.by_speed("walk_tip_share")
+        mid = (b[0] + k * (a[0] - b[0]), b[1] + k * (a[1] - b[1]))
         gone = T_r - rem
         if gone >= T1:
             return [(self._along(mid, b, T_r - T1, rem), b, rem)]
@@ -468,11 +535,12 @@ class Walker:
     def _hold(self, c, D, v=None, roll=True) -> list:
         """The plan's pieces of the D seconds left on one foot (sole centre c) before a touchdown: at its centre, then (item h) to
         its ball and there until the touchdown."""
-        c = np.asarray(c, dtype=float)[:2]
+        c = _xy(c)
         D1, D2 = self.roll_s(v)
         if not roll or D1 <= 0.0:
             return [(c, c, D)]
-        ball = c + self.roll_share(v) * float(self.p["walk_trail_cop_share"]) * float(self.ball_m) * self._axes(c)[0]
+        d, (fx, fy) = self.roll_share(v) * float(self.p["walk_trail_cop_share"]) * float(self.ball_m), self._way(c)
+        ball = (c[0] + d * fx, c[1] + d * fy)
         out = []
         if D > D1:
             out.append((c, c, D - D1))
@@ -481,15 +549,15 @@ class Walker:
         out.append((ball, ball, min(D, D2)))
         return out
 
-    def _trail(self, trail_xy, lead_xy) -> np.ndarray:
+    def _trail(self, trail_xy, lead_xy) -> tuple:
         """Where a double support's weight shift starts on the trailing foot (sole centre trail_xy): walk_trail_cop_share of the way
         from its sole centre to its front edge (ball_m ahead of the centre along the path's heading), never ahead of the leading
         foot's centre. M3 pass 3, measured at cf844e9 (seed 0, 28 steps): from 40 ms after the touchdown the trailing foot rolls on
         its ball and its own centre of pressure is 86 to 101 mm ahead of its sole centre (the front edge: 95)."""
-        f, _ = self._axes(trail_xy)
-        a, b = np.asarray(trail_xy, dtype=float)[:2], np.asarray(lead_xy, dtype=float)[:2]
-        d = min(max(float(np.dot(b - a, f)), 0.0), float(self.p["walk_trail_cop_share"]) * float(self.ball_m))
-        return a + d * f
+        fx, fy = self._way(trail_xy)
+        a, b = _xy(trail_xy), _xy(lead_xy)
+        d = min(max((b[0] - a[0]) * fx + (b[1] - a[1]) * fy, 0.0), float(self.p["walk_trail_cop_share"]) * float(self.ball_m))
+        return a[0] + d * fx, a[1] + d * fy
 
     def _ahead(self, segs, r0, nxt, side, more, stopping) -> tuple:
         """_plan's tail: after the pieces `segs` that end at the touchdown of `side` on nxt (the stance foot r0), `more` footsteps
@@ -513,7 +581,7 @@ class Walker:
                 segs.extend(self._hold(feet[k], T_u + T_ss, vs[k - 1]))
         T_r = self.phases()[0]
         if stopping:
-            end = 0.5 * (feet[-2] + feet[-1])
+            end = 0.5 * (np.asarray(feet[-2]) + np.asarray(feet[-1]))
             segs.append((feet[-1], end, T_r))
         else:
             end = feet[-1]
@@ -667,15 +735,21 @@ class Walker:
             # is the nominal one again. Sideways the later footsteps keep to the line and the first foot's share of the start is
             # about 0.3, so the same solve moved the foot about 3 times the error: pass 2's fall at half the timestep (seed 1:
             # stance widths 0.15, 0.34, 0.40 m in three steps, the reach circle then cut the step to 0.21 m). The start is
-            # piecewise linear in the spot (_trail's clip), so a few Newton steps on the measured slope
+            # piecewise linear in the spot (_trail's clip), so a few Newton steps on the measured slope: the first from a probe
+            # 1 mm on, the later ones from the last two spots (each try is a whole plan, the walk's dearest computation)
             spot = xi_td + (nxt - xi_td_plan)
             spot = spot + float(np.dot(nxt - spot, f)) * f
-            for _ in range(6):
-                g0 = float(np.dot(self.start_after_touchdown(stepper.swing, spot, r0, w) - xi_td, f))
+            miss = lambda s: float(np.dot(self.start_after_touchdown(stepper.swing, s, r0, w) - xi_td, f))  # noqa: E731
+            g0, slope = miss(spot), None
+            for _ in range(8):
                 if abs(g0) < 1e-10:
                     break
-                g1 = float(np.dot(self.start_after_touchdown(stepper.swing, spot + 1e-3 * f, r0, w) - xi_td, f))
-                spot = spot - (g0 / max((g1 - g0) / 1e-3, 0.1)) * f
+                if slope is None:
+                    slope = (miss(spot + 1e-3 * f) - g0) / 1e-3
+                d = -g0 / max(slope, 0.1)
+                spot, was = spot + d * f, g0
+                g0 = miss(spot)
+                slope = (g0 - was) / d if abs(d) > 1e-7 else slope
         else:
             # along the line, the offset of steady walking (the brief's): the foot b = L / (e^{wT} - 1) behind the capture point, T
             # the step time (a plan without the double-support ramp has exactly this offset, test_proto_walk.py). Sideways, the

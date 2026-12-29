@@ -1,5 +1,6 @@
 """
-wbc_qp: the whole-body quadratic program of sim/controllers/wbc.py, solved with osqp every control step.
+wbc_qp: the whole-body quadratic program of sim/controllers/wbc.py, solved every control step: with the exact active-set
+solver of wbc_dual.py (qp_solver: dual, memo 129t), or with osqp (the default without that parameter, as before memo 129t).
 
 Unknowns x = [qdd (nv), f / force_scale (3 per contact point)]: the generalized accelerations and the world-frame forces of the
 floor on each contact point (the inset corners of each foot's sole). Cost: weighted least squares of the motion tasks
@@ -23,7 +24,7 @@ unloading before lift-off, a landed foot taking its load.
 
 The centre of pressure of each foot lies inside the polygon of its contact points by construction, so placing them inset from
 the sole's corners keeps it that far inside the sole. The problem's shape is fixed (every foot's points always present), so
-osqp is set up once and only its numbers change; it is warm started from the previous solution.
+osqp is set up once and only its numbers change. Both solvers start from the previous answer.
 """
 from __future__ import annotations
 
@@ -34,9 +35,7 @@ ROOT_DOFS = 6
 
 class WholeBodyQP:
     def __init__(self, nv, n_points, n_feet, act_dofs, tau_max, *, mu, fz_min, fz_max, force_scale, reg_qdd, reg_f, osqp_settings,
-                 passive_dofs=(), n_extra=0):
-        import osqp
-        from scipy import sparse
+                 passive_dofs=(), n_extra=0, dual=None):
         self.nv, self.np_, self.nfeet = int(nv), int(n_points), int(n_feet)
         self.act = np.asarray(act_dofs, dtype=int)
         self.passive = np.asarray(passive_dofs, dtype=int)
@@ -64,6 +63,7 @@ class WholeBodyQP:
         self.nc = r
         # the constant part of A: the friction rows
         self.A = np.zeros((self.nc, self.nx))
+        self._diag = np.diag_indices(self.nx)
         a0 = self.rows["friction"][0]
         for i in range(self.np_):
             c = self.nv + 3 * i
@@ -73,6 +73,7 @@ class WholeBodyQP:
             self.A[rr + 2, [c + 1, c + 2]] = [1.0, -self.mu]
             self.A[rr + 3, [c + 1, c + 2]] = [-1.0, -self.mu]
             self.A[rr + 4, c + 2] = 1.0
+        self._cone = (a0 + (5 * np.arange(self.np_)[:, None] + np.arange(4)).ravel(), np.repeat(self.nv + 3 * np.arange(self.np_) + 2, 4))
         a0 = self.rows["qdd"][0]
         self.A[a0 + np.arange(len(self.act)), self.act] = 1.0
         a0 = self.rows["load"][0]
@@ -81,16 +82,58 @@ class WholeBodyQP:
             for k in range(self.per_foot):
                 self.A[a0 + i, self.nv + 3 * (self.per_foot * i + k) + 2] = 1.0
         self.l, self.u = np.zeros(self.nc), np.zeros(self.nc)
+        self.dual, self.active = dual, []                   # wbc_dual, or None for osqp; the active rows of the last answer
+        self.eps = [float(osqp_settings.get(k, 1.0e-3)) for k in ("eps_abs", "eps_rel")]        # osqp's own defaults
+        if dual is None:
+            self._setup_osqp(osqp_settings)
+        self.solver_ok = 0
+        self.solver_fail = 0
+        self.x = np.zeros(self.nx)
+
+    def _setup_osqp(self, settings) -> None:
+        import osqp
+        from scipy import sparse
         # dense sparsity patterns, so every update keeps the pattern osqp was set up with
         P_pat = sparse.csc_matrix(np.triu(np.ones((self.nx, self.nx))))
         A_pat = sparse.csc_matrix(np.ones((self.nc, self.nx)))
         self._Pij = self._ij(P_pat)
         self._Aij = self._ij(A_pat)
         self.solver = osqp.OSQP()
-        self.solver.setup(P=P_pat, q=np.zeros(self.nx), A=A_pat, l=-np.ones(self.nc), u=np.ones(self.nc), **osqp_settings)
-        self.solver_ok = 0
-        self.solver_fail = 0
-        self.x = np.zeros(self.nx)
+        self.solver.setup(P=P_pat, q=np.zeros(self.nx), A=A_pat, l=-np.ones(self.nc), u=np.ones(self.nc), **settings)
+
+    def _solve_osqp(self, H, g) -> tuple:
+        self.solver.update(q=g, l=self.l, u=self.u, Px=H[self._Pij], Ax=self.A[self._Aij])
+        res = self.solver.solve(raise_error=False)
+        status = str(res.info.status)
+        ok = res.x is not None and status in ("solved", "solved inaccurate") and bool(np.all(np.isfinite(res.x)))
+        return res.x if ok else None, status, int(res.info.iter)
+
+    def _solve_dual(self, H, g, support) -> tuple:
+        """wbc_dual on the problem without the points that carry nothing (their forces are zero) and the rows that ask nothing. Its answer
+        breaks rows that cannot all be met as little as it can; it counts as a solution where osqp would have called it one, by osqp's
+        own measure of the largest broken row (eps_abs + eps_rel x the largest row value)."""
+        A, l, u = self.A, self.l, self.u
+        col, row = np.ones(self.nx, dtype=bool), np.isfinite(l) | np.isfinite(u)
+        col[self.nv:] = np.repeat(support, 3)
+        a, b = self.rows["friction"]
+        row[a:b] &= np.repeat(support, 5)
+        row &= A[:, col].any(axis=1)
+        c, r = np.flatnonzero(col), np.flatnonzero(row)
+        at = np.full(self.nc, -1)
+        at[r] = np.arange(len(r))
+        Ar, lr, ur = A[r[:, None], c], l[r], u[r]
+        ans = self.dual.solve(H[c[:, None], c], g[c], Ar, lr, ur, [(int(at[i]), s) for i, s in self.active if at[i] >= 0])
+        if ans["x"] is None or not np.all(np.isfinite(ans["x"])):
+            self.active = []
+            return None, ans["status"], ans["iter"]
+        self.active = [(int(r[i]), s) for i, s in ans["active"]]
+        v = Ar @ ans["x"]
+        z = np.minimum(np.maximum(v, lr), ur)
+        if np.abs(v - z).max() > self.eps[0] + self.eps[1] * max(np.abs(v).max(), np.abs(z).max()):
+            return None, "primal infeasible", ans["iter"]
+        x = np.zeros(self.nx)
+        x[c] = ans["x"]
+        return x, ans["status"], ans["iter"]
 
     @staticmethod
     def _ij(csc) -> tuple:
@@ -122,11 +165,14 @@ class WholeBodyQP:
         A, l, u = self.A, self.l, self.u
         JcT = Jc.T * fs                                     # (nv, nf): generalized force of the scaled contact forces
         # cost
-        H = np.diag(self.reg).astype(float)
+        H = np.zeros((self.nx, self.nx))
+        H[self._diag] = self.reg
         g = np.zeros(self.nx)
-        for J, b, w in tasks:
-            H[:nv, :nv] += w * (J.T @ J)
-            g[:nv] -= w * (J.T @ b)
+        if tasks:
+            J = np.concatenate([t[0] for t in tasks])
+            wJ = J * np.concatenate([np.full(len(t[1]), float(t[2])) for t in tasks])[:, None]
+            H[:nv, :nv] += J.T @ wJ
+            g[:nv] -= wJ.T @ np.concatenate([t[1] for t in tasks])
         if reg_t is not None:
             ii = nv + 3 * np.arange(self.np_)
             H[ii, ii] += np.asarray(reg_t, dtype=float)
@@ -134,11 +180,9 @@ class WholeBodyQP:
         if lean is not None:
             k = self.np_ // self.nfeet
             for i, (w, slope) in ((i, x) for i, x in enumerate(lean) if x is not None):
-                for ax in range(2):
-                    row = np.zeros(self.nf)
-                    row[3 * k * i + ax:3 * k * (i + 1):3] = 1.0
-                    row[3 * k * i + 2:3 * k * (i + 1):3] = -float(slope[ax])
-                    H[nv:, nv:] += w * np.outer(row, row)
+                at = nv + 3 * k * i
+                sx, sy = float(slope[0]), float(slope[1])
+                H[at:at + 3 * k, at:at + 3 * k] += np.tile(w * np.array([[1.0, 0.0, -sx], [0.0, 1.0, -sy], [-sx, -sy, sx * sx + sy * sy]]), (k, k))
         H *= 2.0
         g *= 2.0
         # dynamics
@@ -159,22 +203,17 @@ class WholeBodyQP:
                 l[rr:rr + 6] = u[rr:rr + 6] = fe[1]
         # friction and unilateral contact
         r0, _ = self.rows["friction"]
-        for i in range(self.np_):
-            rr = r0 + 5 * i
-            c = self.nv + 3 * i
-            mu_i = self.mu * (1.0 if mu_scale is None else float(mu_scale[i]))
-            A[rr:rr + 4, c + 2] = -mu_i
-            l[rr:rr + 4] = -np.inf
-            u[rr:rr + 4] = 0.0
-            if support[i]:
-                k = min(1.0, max(0.0, float(scale[i])))
-                if mins is not None:
-                    k = min(k, max(0.0, float(mins[i])))
-                lo = self.fz_min * k
-                hi = max(lo, self.fz_max * float(scale[i]))
-                l[rr + 4], u[rr + 4] = lo / fs, hi / fs
-            else:
-                l[rr + 4] = u[rr + 4] = 0.0
+        sup = np.asarray(support, dtype=bool)
+        mu = np.full(self.np_, self.mu) if mu_scale is None else self.mu * np.asarray(mu_scale, dtype=float)
+        A[self._cone] = np.repeat(-mu, 4)
+        share = np.minimum(1.0, np.maximum(0.0, scale))
+        if mins is not None:
+            share = np.minimum(share, np.maximum(0.0, mins))
+        lo = self.fz_min * share
+        lf, uf = l[r0:r0 + 5 * self.np_].reshape(-1, 5), u[r0:r0 + 5 * self.np_].reshape(-1, 5)
+        lf[:, :4], uf[:, :4] = -np.inf, 0.0
+        lf[:, 4] = np.where(sup, lo / fs, 0.0)
+        uf[:, 4] = np.where(sup, np.maximum(lo, self.fz_max * scale) / fs, 0.0)
         # torque ceilings
         r0, r1 = self.rows["torque"]
         A[r0:r1, :nv] = M[self.act]
@@ -212,17 +251,15 @@ class WholeBodyQP:
                 A[r0:r1, nv:] = -extra["tau"] @ JcT
                 shift = extra["tau"] @ h
                 l[r0:r1], u[r0:r1] = extra["lo"] - shift, extra["hi"] - shift
-        self.solver.update(q=g, l=l, u=u, Px=H[self._Pij], Ax=A[self._Aij])
-        res = self.solver.solve(raise_error=False)
-        status = str(res.info.status)
-        ok = res.x is not None and status in ("solved", "solved inaccurate") and bool(np.all(np.isfinite(res.x)))
+        x, status, it = self._solve_osqp(H, g) if self.dual is None else self._solve_dual(H, g, sup)
+        ok = x is not None
         if ok:
-            self.x = np.asarray(res.x, dtype=float).copy()
+            self.x = np.array(x, dtype=float)
             self.solver_ok += 1
         else:
             self.solver_fail += 1
         qdd = self.x[:nv]
         f = self.x[nv:] * fs
-        f.reshape(-1, 3)[~np.asarray(support, dtype=bool)] = 0.0
+        f.reshape(-1, 3)[~sup] = 0.0
         tau = M @ qdd + h - Jc.T @ f
-        return {"qdd": qdd, "f": f.reshape(-1, 3), "tau": tau, "status": status, "ok": bool(ok), "iter": int(res.info.iter)}
+        return {"qdd": qdd, "f": f.reshape(-1, 3), "tau": tau, "status": status, "ok": ok, "iter": it}
