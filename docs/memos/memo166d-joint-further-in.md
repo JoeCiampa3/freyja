@@ -6,6 +6,8 @@ STATE: base cf99ad7 (memo 166c) | light study, no pull request | tests: see the 
 
 ![A side fall from above, joint 17 mm in](memo166-assets/side-fall-from-above-in17.png)
 
+> **Provisional (2026-12-29).** Memo 167f now puts the joint at about 172 mm, not 176, and finds the model's joint too low as well. This memo moved it sideways only. Rerun it once Joe settles the joint's place, height included.
+
 ## Decision summary
 
 - **Moving the joint in hides the drive, and the ribs pay for it.** With the joint 175.5 mm from her midline (memo 167b), nothing sticks out with the arm hanging and 2 mm at worst, against 5 and 6 before. The ribs have to go in 24 mm instead of 10.
