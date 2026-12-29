@@ -127,9 +127,11 @@ class Cover:
         P = np.atleast_2d(np.asarray(P, float))
         dist, near = self.skin.query(P, workers=-1)
         ins = self.inside(P, dist) if inside is None else np.asarray(inside, bool)
-        out = np.full(len(P), np.inf)
-        for dep, tree in self.bins:
-            out = np.minimum(out, tree.query(P, workers=-1)[0] - dep)
+        out = dist - self.d[near]
+        for dep, tree in self.bins[::-1]:                                         # deepest first; the nearest skin is the least a bin can be away
+            k = np.flatnonzero(dist - dep < out)
+            if len(k):
+                out[k] = np.minimum(out[k], tree.query(P[k], workers=-1)[0] - dep)
         if (~ins).any():
             out[~ins] = -(dist + self.d[near])[~ins]
         return out
