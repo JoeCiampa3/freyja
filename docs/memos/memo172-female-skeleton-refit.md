@@ -27,6 +27,8 @@ They change after the sheet does, and the sheet is Joe's.
 | Joint to the arm's middle line | 12.7 mm | 10.3 mm | 0 would be ideal |
 | Worst bone against the inner skin | 9.6 mm outside | 0.04 mm inside | must not be negative |
 
+**Superseded the same day by memo 172b: you picked a 270 mm upper arm, so use the table there, not this one.**
+
 **Decision for you: change these sheet cells?** *Recommended: yes, all together.*
 
 | Cell | What | Now | Type |

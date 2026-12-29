@@ -25,7 +25,7 @@ V3_OBJ = REPO / "data/makehuman/freyja-body-v3.obj"
 V4_OBJ = REPO / "data/makehuman/freyja-body-v4.obj"
 SHAPE = REPO / "data/makehuman/freyja-body-v4-shape.txt"
 STEP = 1e-4                                                       # dm: the OBJ's last decimal
-WEIGHTS = dict(v3.V3_WEIGHTS)                                     # the arm targets' weights in v4
+WEIGHTS = {**v3.V3_WEIGHTS, "upper": 0.233363}                      # the arm targets' weights in v4: the upper arm is 270 mm from the bones' shoulder joint (memo 172b; v3's 0.381365 gives 280.5)
 
 
 def _split(data: bytes):
