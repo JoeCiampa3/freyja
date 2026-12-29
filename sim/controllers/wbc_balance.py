@@ -21,21 +21,22 @@ import numpy as np
 
 def convex_hull(points) -> np.ndarray:
     """Andrew's monotone chain on (n, 2) points -> the hull's vertices counter-clockwise."""
-    pts = sorted(map(tuple, np.asarray(points, dtype=float)[:, :2]))
+    pts = sorted(map(tuple, np.asarray(points, dtype=float)[:, :2].tolist()))
     if len(pts) <= 2:
         return np.array(pts)
 
-    def cross(o, a, b):
-        return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
-    lower, upper = [], []
-    for p in pts:
-        while len(lower) >= 2 and cross(lower[-2], lower[-1], p) <= 0:
-            lower.pop()
-        lower.append(p)
-    for p in reversed(pts):
-        while len(upper) >= 2 and cross(upper[-2], upper[-1], p) <= 0:
-            upper.pop()
-        upper.append(p)
+    def half(points):
+        out = []
+        for p in points:
+            x, y = p
+            while len(out) >= 2:
+                (ox, oy), (ax, ay) = out[-2], out[-1]
+                if (ax - ox) * (y - oy) - (ay - oy) * (x - ox) > 0:
+                    break
+                out.pop()
+            out.append(p)
+        return out
+    lower, upper = half(pts), half(reversed(pts))
     return np.array(lower[:-1] + upper[:-1])
 
 
@@ -43,13 +44,8 @@ def clip_to_polygon(p, hull) -> np.ndarray:
     """p itself when inside the counter-clockwise convex polygon, else the nearest point on its boundary."""
     p = np.asarray(p, dtype=float)
     n = len(hull)
-    inside = True
-    for i in range(n):
-        a, b = hull[i], hull[(i + 1) % n]
-        if (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]) < 0:
-            inside = False
-            break
-    if inside:
+    x, y, corners = float(p[0]), float(p[1]), np.asarray(hull).tolist()
+    if all((b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0]) >= 0 for a, b in zip(corners, corners[1:] + corners[:1])):
         return p.copy()
     best, best_d = None, math.inf
     for i in range(n):
@@ -63,24 +59,28 @@ def clip_to_polygon(p, hull) -> np.ndarray:
     return best
 
 
+def _same_point(a, b) -> bool:
+    """np.allclose(a, b) for two points (2,)."""
+    return all(abs(x - y) <= 1e-8 + 1e-5 * abs(y) for x, y in zip(a.tolist(), b.tolist()))
+
+
 def clip_along_ray(origin, p, hull) -> np.ndarray:
     """p itself when inside the counter-clockwise convex polygon; else, for an origin inside it, the point where the segment from
     origin to p leaves it (the correction keeps its direction, only its size is cut); for an origin outside, the nearest point."""
     p = np.asarray(p, dtype=float)
     o = np.asarray(origin, dtype=float)[:2]
-    if np.allclose(clip_to_polygon(p, hull), p):
+    if _same_point(clip_to_polygon(p, hull), p):
         return p.copy()
-    if not np.allclose(clip_to_polygon(o, hull), o):
+    if not _same_point(clip_to_polygon(o, hull), o):
         return clip_to_polygon(p, hull)
     d = p - o
     s_max = 1.0
-    n = len(hull)
-    for i in range(n):
-        a, b = hull[i], hull[(i + 1) % n]
-        e = b - a
+    (ox, oy), (dx, dy), corners = o.tolist(), d.tolist(), np.asarray(hull).tolist()
+    for a, b in zip(corners, corners[1:] + corners[:1]):
+        ex, ey = b[0] - a[0], b[1] - a[1]
         # inside: cross(e, x - a) >= 0; along the ray x = o + s d
-        c0 = e[0] * (o[1] - a[1]) - e[1] * (o[0] - a[0])
-        c1 = e[0] * d[1] - e[1] * d[0]
+        c0 = ex * (oy - a[1]) - ey * (ox - a[0])
+        c1 = ex * dy - ey * dx
         if c1 < 0.0:
             s_max = min(s_max, max(0.0, c0 / -c1))
     return o + s_max * d

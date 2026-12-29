@@ -369,6 +369,7 @@ class Stepper:
         p = params
         self.p = p
         self.enabled = bool(p.get("step_enabled", False))
+        self._shared = None                     # shared_hull
         self.hull_of, self.clip_to = hull_of, clip_to
         self.state = "stand"
         self.swing = None              # the side stepping, in unload and swing
@@ -448,8 +449,14 @@ class Stepper:
         """The polygon the balance law clips the centre of pressure to: in double support the min-share hull (both feet keep
         support_min_share), else the stance foot's sole; each sole shrunk by margin_m."""
         if self.state == "stand" and self.share > 0.0:
-            return min_share_hull(feet, margin_m, self.share, self.hull_of)
+            return self.shared_hull(feet, margin_m)
         return self.hull_of(feet_points(feet, self.balance_feet(), margin_m))
+
+    def shared_hull(self, feet, margin_m) -> np.ndarray:
+        """min_share_hull of these feet, kept for the next question about the same ones (the balance law asks again)."""
+        if self._shared is None or self._shared[0] is not feet or self._shared[1] != (margin_m, self.share):
+            self._shared = (feet, (margin_m, self.share), min_share_hull(feet, margin_m, self.share, self.hull_of))
+        return self._shared[2]
 
     def aim_goal(self, feet, stand_xy) -> np.ndarray:
         """Where the standing aim goes (M2 pass 5): the landed foot's sole centre while a squaring step is pending after a capture
@@ -776,7 +783,7 @@ class Stepper:
             # the capture point past the min-share hull: no centre of pressure that leaves both feet loaded brings it back
             share_out, share_prev = 0.0, self.cop_prev
             if self.share > 0.0:
-                hull = min_share_hull(feet, margin_m, self.share, self.hull_of)
+                hull = self.shared_hull(feet, margin_m)
                 x2 = np.asarray(xi, dtype=float)[:2]
                 share_out = float(np.linalg.norm(x2 - self.clip_to(x2, hull)))
             self.cop_prev = share_out
@@ -903,8 +910,7 @@ def min_share_hull(feet: dict, margin_m, share, hull_of) -> np.ndarray:
     corner combinations (1 - s) a_i + s b_j and s a_i + (1 - s) b_j (a Minkowski combination of convex sets)."""
     a, b = (feet_points(feet, (s,), margin_m) for s in SIDES)
     s = float(share)
-    pts = [(1.0 - x) * ai + x * bj for x in (s, 1.0 - s) for ai in a for bj in b]
-    return hull_of(np.array(pts))
+    return hull_of(np.concatenate([((1.0 - x) * a[:, None] + x * b).reshape(-1, 2) for x in (s, 1.0 - s)]))
 
 
 def feet_points(feet: dict, sides, margin_m) -> np.ndarray:
