@@ -4,7 +4,7 @@ The Pickers pane's data (docs/briefs/architecture/workbench-brief1.md, T10).
     picker_csp   the landmark picker's own policy (Joe's choice, 2026-12-15): the app's CSP with script-src 'self' plus the sha256 of
                  each inline <script> of the file as served, and frame-ancestors 'self', so the page can sit in the app's iframe and run
                  its one inline script and nothing else inline; every other response keeps the app's CSP
-    body_doc     the body the pane hands the picker: data/makehuman/freyja-body-v3.obj (the mesh `fy envelope build` reads) and Joe's
+    body_doc     the body the pane hands the picker: data/makehuman/freyja-body-v4.obj (the mesh `fy envelope build` reads) and Joe's
                  data/makehuman/landmarks.json, each only when tracked
     inspect_doc  the inspect bundles in data/envelope/cache/inspect/ (gitignored, written by `fy envelope build`): that directory and each
                  directory in it holding an inspect.json, their files, and whether each is older than the committed ledgers
@@ -28,7 +28,7 @@ from . import repo as repo_mod
 
 PICKER = Path(__file__).resolve().parents[1] / "landmark-picker" / "index.html"
 PICKER_THREE = PICKER.parent / "vendor" / "three.min.js"
-BODY = "data/makehuman/freyja-body-v3.obj"
+BODY = "data/makehuman/freyja-body-v4.obj"
 LANDMARKS = "data/makehuman/landmarks.json"
 INSPECT = "data/envelope/cache/inspect"
 LEDGER_DIR = "data/envelope/"

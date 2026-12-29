@@ -76,7 +76,7 @@ def test_to_cad_is_the_transpose_of_isb_to_segment():
 def test_gg1_both_ledgers_name_the_v3_mesh(run):
     prov = run["report"]["provenance"]
     assert set(prov) == {"upper_arm_R", "forearm_R"}
-    assert all(v["mesh_file"] == "data/makehuman/freyja-body-v3.obj" for v in prov.values())
+    assert all(v["mesh_file"] == "data/makehuman/freyja-body-v4.obj" for v in prov.values())
     assert all(len(v["inputs_sha256_12"]) == 12 for v in prov.values())
 
 
@@ -102,7 +102,7 @@ def test_gg3_bars_and_the_tilt_bound(run):
     assert a["wrist"]["position"]["bar"]["value_mm"] == 5
     assert a["shoulder"]["position"]["bar"]["value_mm"] == "unstated"
     t = run["part"]["axis_tilt_bound"]["value_deg"]
-    assert abs(t - math.degrees(math.atan(7 / L_MM))) < 1e-6 and abs(t - 1.6) <= 0.05
+    assert abs(t - math.degrees(math.atan(7 / L_MM))) < 1e-6 and abs(t - 1.485) <= 0.005                                         # 1.57 on the 255.4 mm arm
 
 
 def test_the_wrist_is_the_two_sheet_lengths_below_the_shoulder_at_the_zero_pose(run):
@@ -120,7 +120,7 @@ def test_gg4_each_interface_carries_its_two_bracketing_rows_uninterpolated(run):
     assert sh["joint_station_mm"] == yaml.safe_load(LEDGER.read_text(encoding="utf-8"))["stations"]["joint_station_mm"] == 38.0
     assert [x["station_mm"] for x in sh["sections"]] == [30.0, 40.0]
     assert [x["offset_from_joint_mm"] for x in sh["sections"]] == [8.0, -2.0]                # [6.0, -4.0] at memo 104b's 36 mm top
-    assert [x["station_mm"] for x in el["sections"]] == [290.0, 293.4]                        # [290.0, 294.2] at k 1.054395; [290.0, 291.8] at memo 104b's 36 mm top; [290.0, 293.8] at memo 106 (k 1.052736); 293.4 at k 1.051120 (memo 113b)
+    assert [x["station_mm"] for x in el["sections"]] == [300.0, 308.0]                        # memo 172b, the 270 mm arm; [290.0, 294.2] at k 1.054395; [290.0, 291.8] at memo 104b's 36 mm top; [290.0, 293.8] at memo 106 (k 1.052736); 293.4 at k 1.051120 (memo 113b)
     assert abs(el["joint_station_mm"] - (38.0 + L_MM)) < 1e-6                                 # 36.0 + L at memo 104b's top
     for i in (sh, el):
         for x in i["sections"]:
@@ -134,10 +134,10 @@ def test_gg4_every_ray_is_labelled_and_the_shoulder_s_first_lateral_skin_ray_is_
     sh = run["part"]["interfaces"]["shoulder"]["sections"]
     for i in run["part"]["interfaces"].values():
         for x in i["sections"]:
-            assert len(x["rays"]) == 12 and all(v["label"] in ("skin", "cut_plane") for v in x["rays"].values())
+            assert len(x["rays"]) == 16 and all(v["label"] in ("skin", "cut_plane") for v in x["rays"].values())
     first = next(r for r in run["part"]["volume"]["stations"] if r["rays"]["hw_lat_mm"]["label"] == "skin")
-    assert first["station_mm"] == 40.0 and sh[1]["rays"]["hw_lat_mm"] == {"mm": 34.21, "label": "skin"}     # 33.97 printed (memo 104b); 34.21 at k 1.051120 (memo 113b); 34.3 before the k 1.054395 rebuild (memo 96c); 33.78 before memo 104b's
-    assert abs(first["rays"]["hw_lat_mm"]["mm"] - 34.21) <= 0.01
+    assert first["station_mm"] == 40.0 and sh[1]["rays"]["hw_lat_mm"] == {"mm": 39.98, "label": "skin"}     # memo 172b (the joint 24 mm further in, the arm 5 mm thicker); 33.97 printed (memo 104b); 34.21 at k 1.051120 (memo 113b); 34.3 before the k 1.054395 rebuild (memo 96c); 33.78 before memo 104b's
+    assert abs(first["rays"]["hw_lat_mm"]["mm"] - 39.98) <= 0.01
 
 
 def test_no_ray_labelled_skin_is_a_step_multiple(run):
@@ -152,11 +152,11 @@ def test_no_ray_labelled_skin_is_a_step_multiple(run):
 
 def test_gg5_the_room_around_the_elbow_node(run):
     d = run["report"]["distal_room"]
-    assert d["station_mm"] == 270.0                                                      # 270.0 on the ledger at k 1.054395 (last row 294.2; memo 104b: 291.8); 260.0 at memo 106 (row 270's hw_lat exactly 32.25, a step multiple); 270.0 at k 1.051120 (memo 113b)
+    assert d["station_mm"] == 290.0                                                      # memo 172b, the 270 mm arm; 270.0 on the ledger at k 1.054395 (last row 294.2; memo 104b: 291.8); 260.0 at memo 106 (row 270's hw_lat exactly 32.25, a step multiple); 270.0 at k 1.051120 (memo 113b)
     assert len(d["r_mm"]) == 8 and all(v > 0 for v in d["r_mm"].values())
-    assert len(d["hw_mm"]) == 4 and all(v > 0 for v in d["hw_mm"].values())
+    assert len(d["hw_mm"]) == 8 and all(v > 0 for v in d["hw_mm"].values())
     rows = csv_rows()
-    assert all(not all(geometry.ray_label(rows[s][k]) == "skin" for k in rows[s] if k.startswith(("hw_", "r_"))) for s in ("280.0", "290.0", "293.4"))   # "294.2" at k 1.054395, "291.8" at memo 104b's 36 mm top (memo 106), "293.8" at memo 106, "293.4" at k 1.051120 (memo 113b)
+    assert all(not all(geometry.ray_label(rows[s][k]) == "skin" for k in rows[s] if k.startswith(("hw_", "r_"))) for s in ("300.0", "308.0"))   # memo 172b; "280.0", "290.0" and "293.4" on the 255.4 mm arm; "294.2" at k 1.054395, "291.8" at memo 104b's 36 mm top (memo 106), "293.8" at memo 106, "293.4" at k 1.051120 (memo 113b)
 
 
 # ---- G-G6 ROM ----------------------------------------------------------------------------------------------------------------------------
@@ -174,7 +174,7 @@ def test_gg6_rom(run):
 def test_gg7_volume_is_read_not_recomputed(run):
     v = run["part"]["volume"]
     led = yaml.safe_load(LEDGER.read_text(encoding="utf-8"))
-    assert v["shell_mm"] == 5.0 and v["inner_volume_l"] == led["inner_volume_l"]["t5"]
+    assert v["shell_mm"] == 5.0 and v["inner_volume_l"] == led["inner_volume_l"]["cover"]
     rows = csv_rows()
     assert run["report"]["empty_end_rows_mm"] == [0.0]                                   # the empty top row of a 38 mm top (memo 96c; memo 106); none at memo 104b's 36 mm top
     assert [r["station_mm"] for r in v["stations"]] == [float(s) for s in rows if float(s) not in run["report"]["empty_end_rows_mm"]]
@@ -187,7 +187,7 @@ def test_gg7_volume_is_read_not_recomputed(run):
 def test_everything_is_read_by_address_and_nothing_under_catalog(run):
     c = run["consumes"]
     assert "data/envelope/upper_arm_R_sections.csv#" in c and "snapshot#/upper_arm_right_length" in c
-    assert "data/envelope/upper_arm_R.yaml#/inner_volume_l/t5" in c and any(a.startswith("data/characterization/inputs/upper_arm.yaml#") for a in c)
+    assert "data/envelope/upper_arm_R.yaml#/inner_volume_l/cover" in c and any(a.startswith("data/characterization/inputs/upper_arm.yaml#") for a in c)
     assert not any(a.startswith("catalog/") for a in c)
 
 
@@ -243,6 +243,6 @@ def test_the_dry_run_prints_a_summary_and_writes_nothing(capsys):
     lines = []
     assert cli.main(["upper_arm", "--dry-run"], default_root=REPO, say=lines.append) == 0
     text = "\n".join(lines)
-    assert "seg.upper_arm" in text and "unstated" in text and "0.8346" in text and "station 38.0" in text     # station 36.0 at memo 104b's top (memo 106); volume 0.8351 l at memo 106, 0.8346 at k 1.051120 (memo 113b)
-    assert "flexion clearance" in text and "first contact 78" in text and "zones 25 mm" in text
+    assert "seg.upper_arm" in text and "unstated" in text and "1.1246" in text and "station 38.0" in text     # station 36.0 at memo 104b's top (memo 106); volume 0.8351 l at memo 106, 0.8346 at k 1.051120 (memo 113b)
+    assert "flexion clearance" in text and "first contact 72" in text and "zones 25 mm" in text
     assert len(lines) < 40 and all(len(ln) < 400 for ln in lines)          # the loads joined the summary at T11; writing is tested in test_characterization_file

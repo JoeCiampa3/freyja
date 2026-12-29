@@ -176,32 +176,51 @@ def test_every_pose_carries_each_spring_set_with_the_same_numbers(doc):
 
 # memo 130b's table: back max, machine against human, and in brackets the sharing-only part, per set (off, stock, couple, ring); memo 130's
 # last column: the ideal-sharing machine against the human. Printed to 0.1 mm, so held to half of that.
-MEMO_130B = {
-    "upright": [(25.5, 25.5), (5.9, 5.9), (0.0, 0.0), (0.0, 0.0)],
-    "forward 20": [(49.8, 29.7), (51.9, 31.6), (29.5, 8.8), (29.4, 8.8)],
-    "forward 40": [(98.4, 58.1), (85.1, 44.3), (58.8, 17.7), (58.8, 17.7)],
-    "forward 60": [(71.4, 25.4), (71.2, 24.9), (71.2, 25.0), (71.2, 24.9)],
-    "extension 15": [(22.2, 9.4), (34.3, 15.5), (27.2, 8.3), (27.1, 8.3)],
-    "side 15 right": [(42.0, 36.8), (22.5, 9.3), (20.3, 5.4), (18.9, 2.5)],
-    "side 15 left": [(29.8, 30.3), (22.8, 9.0), (20.3, 5.4), (18.9, 2.5)],
-    "side 30 right": [(45.0, 32.0), (39.2, 8.6), (36.9, 4.6), (37.8, 5.5)],
-    "side 30 left": [(44.9, 31.0), (39.6, 8.2), (36.9, 4.6), (37.9, 5.5)],
-    "twist 10 left": [(33.8, 25.4), (13.6, 5.9), (10.4, 0.0), (10.4, 0.0)],
-    "twist 10 right": [(34.3, 25.6), (13.2, 5.9), (10.4, 0.0), (10.4, 0.0)],
-    "twist 20 left": [(43.6, 25.1), (23.8, 5.9), (20.9, 0.0), (20.9, 0.0)],
-    "twist 20 right": [(44.5, 25.6), (23.4, 5.9), (21.0, 0.0), (21.0, 0.0)],
-    "twist 30.9 left": [(54.1, 24.9), (36.3, 5.9), (36.9, 0.0), (36.9, 0.0)],
-    "twist 30.9 right": [(59.9, 25.6), (36.9, 5.9), (36.6, 0.0), (36.6, 0.0)],
-    "hang lean 30": [(77.2, 58.3), (55.6, 36.3), (39.0, 19.5), (38.7, 19.2)],
-    "hang lean 60": [(97.7, 59.4), (83.9, 45.1), (72.1, 33.1), (72.0, 33.0)],
-    "side lean 45": [(90.7, 62.2), (70.7, 41.6), (57.0, 27.7), (56.6, 27.4)],
-    "reach lean 30": [(77.2, 58.3), (53.9, 34.6), (35.9, 16.3), (35.3, 15.8)],
-    "walking peak": [(41.5, 38.2), (13.5, 6.9), (12.3, 5.8), (10.5, 2.3)],
+# Remeasured on the v4 body and its CT bones (memo 172c); the memo's own number stands beside each.
+BACK_MAX = {
+    "upright": [(23.9, 23.9), (5.9, 5.9), (0.0, 0.0), (0.0, 0.0)],   # memo 130b: [(25.5, 25.5), (5.9, 5.9), (0.0, 0.0), (0.0, 0.0)]
+    "forward 20": [(47.3, 27.7), (51.2, 31.2), (29.0, 8.6), (29.0, 8.6)],   # memo 130b: [(49.8, 29.7), (51.9, 31.6), (29.5, 8.8), (29.4, 8.8)]
+    "forward 40": [(94.1, 54.9), (83.7, 43.3), (58.0, 17.1), (58.0, 17.1)],   # memo 130b: [(98.4, 58.1), (85.1, 44.3), (58.8, 17.7), (58.8, 17.7)]
+    "forward 60": [(68.8, 24.4), (69.1, 23.9), (69.1, 23.9), (69.1, 23.9)],   # memo 130b: [(71.4, 25.4), (71.2, 24.9), (71.2, 25.0), (71.2, 24.9)]
+    "extension 15": [(22.7, 8.8), (33.8, 15.4), (26.7, 8.2), (26.7, 8.1)],   # memo 130b: [(22.2, 9.4), (34.3, 15.5), (27.2, 8.3), (27.1, 8.3)]
+    "side 15 right": [(41.1, 36.1), (22.1, 9.6), (19.7, 5.4), (18.4, 2.6)],   # memo 130b: [(42.0, 36.8), (22.5, 9.3), (20.3, 5.4), (18.9, 2.5)]
+    "side 15 left": [(31.6, 32.1), (22.4, 9.3), (19.7, 5.4), (18.4, 2.6)],   # memo 130b: [(29.8, 30.3), (22.8, 9.0), (20.3, 5.4), (18.9, 2.5)]
+    "side 30 right": [(44.4, 31.9), (38.3, 8.9), (35.9, 4.7), (36.8, 5.7)],   # memo 130b: [(45.0, 32.0), (39.2, 8.6), (36.9, 4.6), (37.8, 5.5)]
+    "side 30 left": [(44.2, 31.1), (38.7, 8.5), (36.0, 4.7), (36.9, 5.7)],   # memo 130b: [(44.9, 31.0), (39.6, 8.2), (36.9, 4.6), (37.9, 5.5)]
+    "twist 10 left": [(32.3, 23.8), (13.5, 5.9), (10.3, 0.0), (10.3, 0.0)],   # memo 130b: [(33.8, 25.4), (13.6, 5.9), (10.4, 0.0), (10.4, 0.0)]
+    "twist 10 right": [(33.2, 23.9), (13.2, 5.9), (10.3, 0.0), (10.3, 0.0)],   # memo 130b: [(34.3, 25.6), (13.2, 5.9), (10.4, 0.0), (10.4, 0.0)]
+    "twist 20 left": [(41.7, 23.8), (23.6, 5.9), (20.8, 0.0), (20.8, 0.0)],   # memo 130b: [(43.6, 25.1), (23.8, 5.9), (20.9, 0.0), (20.9, 0.0)]
+    "twist 20 right": [(43.5, 23.9), (23.0, 5.9), (20.8, 0.0), (20.8, 0.0)],   # memo 130b: [(44.5, 25.6), (23.4, 5.9), (21.0, 0.0), (21.0, 0.0)]
+    "twist 30.9 left": [(55.4, 23.7), (37.2, 5.9), (36.8, 0.0), (36.8, 0.0)],   # memo 130b: [(54.1, 24.9), (36.3, 5.9), (36.9, 0.0), (36.9, 0.0)]
+    "twist 30.9 right": [(59.0, 23.9), (37.4, 5.9), (36.7, 0.0), (36.7, 0.0)],   # memo 130b: [(59.9, 25.6), (36.9, 5.9), (36.6, 0.0), (36.6, 0.0)]
+    "hang lean 30": [(74.9, 56.3), (54.9, 36.0), (38.4, 19.1), (38.2, 18.8)],   # memo 130b: [(77.2, 58.3), (55.6, 36.3), (39.0, 19.5), (38.7, 19.2)]
+    "hang lean 60": [(93.6, 56.3), (82.5, 44.0), (70.9, 32.2), (70.9, 32.1)],   # memo 130b: [(97.7, 59.4), (83.9, 45.1), (72.1, 33.1), (72.0, 33.0)]
+    "side lean 45": [(87.6, 59.7), (69.7, 41.0), (56.1, 27.1), (55.8, 26.7)],   # memo 130b: [(90.7, 62.2), (70.7, 41.6), (57.0, 27.7), (56.6, 27.4)]
+    "reach lean 30": [(74.9, 56.3), (53.3, 34.3), (35.4, 16.0), (34.8, 15.5)],   # memo 130b: [(77.2, 58.3), (53.9, 34.6), (35.9, 16.3), (35.3, 15.8)]
+    "walking peak": [(40.8, 37.1), (14.1, 7.2), (13.0, 5.8), (10.5, 2.3)],   # memo 130b: [(41.5, 38.2), (13.5, 6.9), (12.3, 5.8), (10.5, 2.3)]
 }
-MEMO_130_IDEAL = {"upright": 0.0, "forward 20": 20.7, "forward 40": 41.3, "forward 60": 46.3, "extension 15": 19.0, "side 15 right": 17.3,
-                  "side 15 left": 17.3, "side 30 right": 34.6, "side 30 left": 34.6, "twist 10 left": 10.4, "twist 10 right": 10.4,
-                  "twist 20 left": 20.9, "twist 20 right": 21.0, "twist 30.9 left": 36.9, "twist 30.9 right": 36.6, "hang lean 30": 19.7,
-                  "hang lean 60": 39.3, "side lean 45": 29.6, "reach lean 30": 19.7, "walking peak": 9.5}
+BACK_MAX_IDEAL = {
+    "upright": 0.0,   # memo 130: 0.0
+    "forward 20": 20.5,   # memo 130: 20.7
+    "forward 40": 41.1,   # memo 130: 41.3
+    "forward 60": 45.5,   # memo 130: 46.3
+    "extension 15": 18.7,   # memo 130: 19.0
+    "side 15 right": 16.8,   # memo 130: 17.3
+    "side 15 left": 16.8,   # memo 130: 17.3
+    "side 30 right": 33.6,   # memo 130: 34.6
+    "side 30 left": 33.7,   # memo 130: 34.6
+    "twist 10 left": 10.3,   # memo 130: 10.4
+    "twist 10 right": 10.3,   # memo 130: 10.4
+    "twist 20 left": 20.8,   # memo 130: 20.9
+    "twist 20 right": 20.8,   # memo 130: 21.0
+    "twist 30.9 left": 36.8,   # memo 130: 36.9
+    "twist 30.9 right": 36.7,   # memo 130: 36.6
+    "hang lean 30": 19.5,   # memo 130: 19.7
+    "hang lean 60": 39.1,   # memo 130: 39.3
+    "side lean 45": 29.3,   # memo 130: 29.6
+    "reach lean 30": 19.5,   # memo 130: 19.7
+    "walking peak": 9.4,   # memo 130: 9.5
+}
 
 
 def _blocks(p):
@@ -209,13 +228,13 @@ def _blocks(p):
     return [("off", p)] + [(k, p["springs"][k]) for k in smc.SETS[1:]]
 
 
-def test_memo_130_and_130b_numbers_are_reproduced_unchanged(doc):
-    assert set(MEMO_130B) == set(POSES) == set(MEMO_130_IDEAL)
+def test_the_back_skin_table_of_memos_130_and_130b_is_the_recorded_one(doc):
+    assert set(BACK_MAX) == set(POSES) == set(BACK_MAX_IDEAL)
     for p in doc["poses"]:
-        for (k, b), (tot, share) in zip(_blocks(p), MEMO_130B[p["name"]]):
+        for (k, b), (tot, share) in zip(_blocks(p), BACK_MAX[p["name"]]):
             assert b["difference"]["skin"]["back"]["max_mm"] == pytest.approx(tot, abs=0.05), (p["name"], k)
             assert b["sharing_only"]["skin"]["back"]["max_mm"] == pytest.approx(share, abs=0.05), (p["name"], k)
-        assert p["ideal"]["difference"]["skin"]["back"]["max_mm"] == pytest.approx(MEMO_130_IDEAL[p["name"]], abs=0.05), p["name"]
+        assert p["ideal"]["difference"]["skin"]["back"]["max_mm"] == pytest.approx(BACK_MAX_IDEAL[p["name"]], abs=0.05), p["name"]
 
 
 def test_every_set_reaches_the_same_totals_so_one_ideal_machine_serves_them_all(doc, model):
@@ -362,9 +381,10 @@ def test_g7b_the_6905_housing_is_the_6805_pair_with_bigger_bearings_and_both_are
         assert b[k]["r_out"] - a[k]["r_out"] == pytest.approx(2.5)
         assert (b[k]["s1"] - b[k]["s0"]) - (a[k]["s1"] - a[k]["s0"]) == pytest.approx(2.0)
         assert b[k]["s0"] + b[k]["s1"] == pytest.approx(a[k]["s0"] + a[k]["s1"])
-    # round 3's own 6805 numbers reproduced (twist_choice.json recommended: skin 37.0099, L9 re-rooted on the housing by 1.2709 mm)
+    # round 3's own 6805 numbers reproduced (twist_choice.json recommended: skin 37.0099, L9 re-rooted on the housing by 1.2709 mm;
+    # on the v4 body's bones by 2.4856 mm, memo 172c, the housing itself not moved)
     assert o[sd.OPTION_6805]["skin_rest_mm"]["min_to_skin_mm"] == pytest.approx(37.0099, abs=1e-3)
-    assert o[sd.OPTION_6805]["ribs_9_12_mm"]["L9"] == pytest.approx(-1.2709, abs=1e-3)
+    assert o[sd.OPTION_6805]["ribs_9_12_mm"]["L9"] == pytest.approx(-2.4856, abs=1e-3)
     for row in o.values():
         assert set(row["ribs_9_12_mm"]) == set(sd.G7B_RIBS)
         assert set(row["spinous_mm"]) == {"T8", "T9"}

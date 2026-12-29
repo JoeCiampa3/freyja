@@ -26,6 +26,16 @@ def test_every_body_vertex_has_one_region_and_a_depth():
     assert max(d.values()) == 10.0 and min(d.values()) == 2.5                    # the cap and the fingers
 
 
+def test_joes_own_setting_stands_in_place_of_the_recommended_depth():
+    """Joe, 2026-12-29 (memo 172c decision 1): the pelvis stays at 5 mm for now; the recommended depth stays in the table for a later attempt."""
+    d = cover.table(ROOT)
+    assert {k: d[k] for k in ("buttock", "hip_side", "lower_abdomen")} == {"buttock": 5.0, "hip_side": 5.0, "lower_abdomen": 5.0}
+    r = cover.table(ROOT, recommended=True)
+    assert {k: r[k] for k in ("buttock", "hip_side", "lower_abdomen")} == {"buttock": 10.0, "hip_side": 9.0, "lower_abdomen": 8.5}
+    assert {k for k in r if r[k] != d[k]} == {"buttock", "hip_side", "lower_abdomen"}
+    assert all(d[k] <= r[k] for k in r)                                          # skeleton_refit.py fits under the recommended depths: its bones are inside the skin in use too
+
+
 def test_the_same_region_map_must_cover_every_vertex_once():
     good = {"a": [0, 1], "b": [2]}
     assert cover.region_list(good, 3) == ["a", "a", "b"]

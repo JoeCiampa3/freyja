@@ -40,7 +40,7 @@ RASTER_MM = 2.0                        # the whole-body raster of trunk.py (memo
 SHELL_MM = 5.0                         # ADR 0007 D4: the design shell t
 TILT_SD_DEG = 3.90                     # ADR 0004: Dumas-frame static pelvic tilt, SD over the 17 static trials
 STATURE_TOL_MM = 3.0                   # ADR 0038 decision 4: the built model's top of head within 3 mm of the stature
-MESH = "data/makehuman/freyja-body-v3.obj"
+MESH = "data/makehuman/freyja-body-v4.obj"
 
 # The gates are fixed here before the first run on the sculpt; each limit's reason is in GATES.
 GATES = {
@@ -235,10 +235,11 @@ def _place(segs, fr, z_c7, z_sup, z_rr10, ljc, vertex, lengths, table, s_ab) -> 
 
 
 def _finish(pl, tjc, lengths) -> dict:
-    """The chain and segment tilts with the combined TJC."""
+    """The chain and segment tilts with the combined TJC. The thorax's tilt is the placed joints' own line, TJC to CJC; it was the C7-SUP fit's axis, which kept 3.8 deg when
+    record 0040 moved the TJC and left the joints leaning 1.05 (memo 154)."""
     ch = chain(pl["ljc"], tjc, pl["fit"]["axis"], pl["u_head"], lengths)
     return {**pl, "tjc_landmark": np.asarray(tjc, float), "chain": ch,
-            "angles": {"abdomen_deg": tilt_deg(ch["u_abdomen"]), "thorax_deg": pl["fit"]["tilt_deg"], "head_neck_deg": tilt_deg(pl["u_head"])}}
+            "angles": {"abdomen_deg": tilt_deg(ch["u_abdomen"]), "thorax_deg": tilt_deg(pl["fit"]["cjc"] - np.asarray(tjc, float)), "head_neck_deg": tilt_deg(pl["u_head"])}}
 
 
 def _ljc(snap_hjc_ahead, ljc_above, tilt):

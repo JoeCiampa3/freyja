@@ -43,7 +43,7 @@ from . import spine_shape as shp
 OUT = "data/skeleton/spine_diff.json"
 SCHEMA = "spine-diff/4"
 SKIN = "data/skeleton/spine_skin.json"
-BODY = "cad/workbench/mesh/freyja-body-v3-workbench.obj"
+BODY = "cad/workbench/mesh/freyja-body-v4-workbench.obj"
 SKIN_MAP = "data/makehuman/skin_map.yaml"
 WEIGHTS = "data/makehuman/default_weights.mhw"
 MODEL_XML = "sim/models/freyja.xml"
@@ -235,14 +235,20 @@ OPTION_6905 = "B1-6905x2-s45"
 G7B_RIBS = [f"{s}{k}" for k in (9, 10, 11, 12) for s in ("L", "R")]
 
 
+ROUND_3_BODY = "freyja-body-v3-workbench.obj"         # the name twist_fit asks for
+
+
 class _MeshDir:
     """Stands in for twist_fit.MESH (round 3's gitignored inputs/meshes, absent here): `/ name` and `glob` resolve into the workbench's mesh
-    folders, which hold the same files (twist_fit.json's inputs_sha12 match them)."""
+    folders. Round 3 read the body and bones of its day; here the same names give today's (memo 172b: the body it calls v3 is BODY)."""
 
     def __init__(self, root):
-        self.dirs = [Path(root) / d for d in MESH_DIRS]
+        self.root = Path(root)
+        self.dirs = [self.root / d for d in MESH_DIRS]
 
     def __truediv__(self, name):
+        if name == ROUND_3_BODY:
+            return self.root / BODY
         for d in self.dirs:
             if (d / name).exists():
                 return d / name

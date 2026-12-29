@@ -95,7 +95,8 @@ def test_the_joint_zones_are_reported_with_and_without_and_the_upper_arm_without
     z = res["joint_zone_volumes_l"]
     u = z["upper_arm"]
     assert u["without_all_l"] < u["with_zones_l"] and u["without_girdle_l"] == pytest.approx(u["with_zones_l"] - u["girdle_l"], abs=1e-9)
-    assert 0.2 < u["girdle_l"] < 0.35 and set(u["slab_l"]) == {"elbow", "sjc_sphere"}
+    assert 0.2 < u["girdle_l"] < 0.6 and set(u["slab_l"]) == {"elbow", "sjc_sphere"}
+    # 0.267 l up to memo 172b; 0.507 there: the joint is 24 mm further into the torso, so the zone takes in more of it
     assert set(z["forearm"]["slab_l"]) == {"elbow", "wrist"} and set(z["hand"]["slab_l"]) == {"wrist"}
 
 
@@ -165,11 +166,11 @@ def test_the_upper_arm_top_is_authored_not_the_girdle_rounded_to_the_voxel():
 
 def test_the_upper_arm_reaches_above_the_sjc_by_the_girdle_and_the_arm_frames_need_no_offset():
     ua = field.Segment.load(CACHE / "upper_arm_R.npz")
-    assert ua.z_top > 20.0 and ua.length == pytest.approx(ua.z_top + 255.4221, abs=0.01)     # the upper arm length, 255.2347 at k 1.0504, 256.2179 at k 1.054395 (adr-0040 D6; memo 104b), 255.8149 at k 1.052736 (memo 113b: x k_new / k_old)
+    assert ua.z_top > 20.0 and ua.length == pytest.approx(ua.z_top + 270.0, abs=0.01)     # 270 mm since memo 172b (255.4221 at k 1.051120); the upper arm length, 255.2347 at k 1.0504, 256.2179 at k 1.054395 (adr-0040 D6; memo 104b), 255.8149 at k 1.052736 (memo 113b: x k_new / k_old)
     assert ua.meta["joint_station_mm"] == pytest.approx(ua.z_top)
     assert ua.meta["origin_xyz"] == [0.0, 0.0, 0.0]
     fa = field.Segment.load(CACHE / "forearm_R.npz")
-    assert fa.meta["origin_xyz"][2] == pytest.approx(-255.4221, abs=1e-3)                  # -256.2179 at k 1.054395 (memo 104b); -255.8149 at k 1.052736 (memo 113b)
+    assert fa.meta["origin_xyz"][2] == pytest.approx(-270.0, abs=1e-3)                  # memo 172b (-255.4221 at k 1.051120); -256.2179 at k 1.054395 (memo 104b); -255.8149 at k 1.052736 (memo 113b)
     from envelope import frames
     assert frames.segment_offset_mm("upper_arm_R", ua.meta) == (0.0, 0.0, 0.0)
 
@@ -190,6 +191,6 @@ def test_the_union_across_the_elbow_holds_a_rod_neither_body_holds_alone():
     alone = cli("check", "--segment", "upper_arm_R", *args, "--poses", str(EX / "arm_union_feasible_poses.csv"))
     both = cli("check", "--segment", "upper_arm_R,forearm_R", *args, "--poses", str(EX / "arm_union_feasible_poses.csv"))
     bad = cli("check", "--segment", "upper_arm_R,forearm_R", *args, "--poses", str(EX / "arm_union_infeasible_poses.csv"))
-    assert alone.returncode == 1 and "slab overrun 79.81" in alone.stdout          # 80.00 at k 1.0504: the upper arm is 0.98 mm longer; 79.02 at k 1.054395, the arm 0.40 mm shorter at 1.052736 (memo 104b); 79.42 there, the arm 0.39 mm shorter at 1.051120 (memo 113b)
+    assert alone.returncode == 1 and "slab overrun 65.23" in alone.stdout          # memo 172b: the upper arm is 14.58 mm longer (79.81 before); 80.00 at k 1.0504: the upper arm is 0.98 mm longer; 79.02 at k 1.054395, the arm 0.40 mm shorter at 1.052736 (memo 104b); 79.42 there, the arm 0.39 mm shorter at 1.051120 (memo 113b)
     assert both.returncode == 0 and "FEASIBLE" in both.stdout and "slab overrun 0.00" in both.stdout, both.stdout
     assert bad.returncode == 1

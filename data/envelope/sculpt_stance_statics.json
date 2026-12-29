@@ -1,49 +1,49 @@
 {
  "generated_by": "python analysis/sculpt_stance_statics.py; do not edit, rerun",
- "inputs": "the model and data/envelope/trunk_joints.json (inputs sha256:2e8aba751404)",
+ "inputs": "the model and data/envelope/trunk_joints.json (inputs sha256:cce451245c51)",
  "note": "torques in the model's sign convention, N m; both stances leaned about the ankle so the CoM is over it (stand_static)",
  "schema": "sculpt-stance-statics/1",
  "stances": {
   "design_stance": {
-   "above_pelvis_com_x_rel_hjc_mm": -4.549,
-   "ankle_pdflex_deg": 1.298,
+   "above_pelvis_com_x_rel_hjc_mm": -7.665,
+   "ankle_pdflex_deg": 1.412,
    "com_x_rel_ankle_mm": -0.0,
-   "com_x_rel_hjc_mm": -18.267,
+   "com_x_rel_hjc_mm": -19.861,
    "feasible": true,
    "pose": {
     "lsj_fe_deg": -12.0,
     "pelvic_tilt_deg": 12.0
    },
-   "support_margin_mm": 62.016,
+   "support_margin_mm": 61.991,
    "torque_nm": {
-    "ankle_pdflex_right": 0.299,
-    "cj_fe": -0.33,
-    "hip_fe_right": 1.9,
-    "knee_right": -2.508,
-    "lsj_fe": -4.312,
-    "tj_fe": -2.704
+    "ankle_pdflex_right": 0.298,
+    "cj_fe": -0.343,
+    "hip_fe_right": 2.34,
+    "knee_right": -2.751,
+    "lsj_fe": -3.348,
+    "tj_fe": -1.67
    }
   },
   "sculpt_stance": {
-   "above_pelvis_com_x_rel_hjc_mm": 9.5,
-   "ankle_pdflex_deg": 0.784,
+   "above_pelvis_com_x_rel_hjc_mm": 0.965,
+   "ankle_pdflex_deg": 1.096,
    "com_x_rel_ankle_mm": -0.0,
-   "com_x_rel_hjc_mm": -11.038,
+   "com_x_rel_hjc_mm": -15.42,
    "feasible": true,
    "pose": {
-    "cj_fe_deg": -1.354,
-    "lsj_fe_deg": -8.568,
+    "cj_fe_deg": 1.416,
+    "lsj_fe_deg": -8.592,
     "pelvic_tilt_deg": 12.0,
-    "tj_fe_deg": 0.387
+    "tj_fe_deg": -2.359
    },
-   "support_margin_mm": 62.016,
+   "support_margin_mm": 61.991,
    "torque_nm": {
-    "ankle_pdflex_right": 0.299,
-    "cj_fe": -0.552,
-    "hip_fe_right": -0.091,
-    "knee_right": -1.407,
-    "lsj_fe": -8.623,
-    "tj_fe": -5.226
+    "ankle_pdflex_right": 0.298,
+    "cj_fe": -0.587,
+    "hip_fe_right": 1.117,
+    "knee_right": -2.074,
+    "lsj_fe": -5.997,
+    "tj_fe": -2.425
    }
   }
  }

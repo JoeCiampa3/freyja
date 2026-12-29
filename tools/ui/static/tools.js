@@ -96,7 +96,7 @@
     const marg = (o) => ["ljc", "tjc", "cjc"].map((k) => k.toUpperCase() + " " + f1(o[k])).join(", ");
     const side = h("aside", { class: "tside" },
       h("h2", { class: "sec" }, "Show"),
-      tog("skin", "skin (the v3 sculpt)", COL.skin, true), h("label", { class: "tchk" }, "opacity ", opacity),
+      tog("skin", "skin (the v4 sculpt)", COL.skin, true), h("label", { class: "tchk" }, "opacity ", opacity),
       tog("placed", "joints placed from landmarks", COL.placed, true),
       tog("landmarks", "landmarks: C7, SUP, MSR10, vertex", COL.landmark, true),
       tog("sculpt", d.chains.sculpt_stance.label, COL.sculpt, true),

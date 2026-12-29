@@ -5,18 +5,18 @@ the ribs buys, and what the frame's thickness costs, for the wide fit of memo 10
 Cover. The cover is the distance from the skin to the outer face of the cage bone. Memo 108's fit carries the source man's soft tissue (wide fit:
 front 5.8 mm at the sternum, sides about 23 mm, back 15 mm, medians). A cover of c mm moves the cage wall outward, row by row, to c mm under the
 skin wherever it lies deeper than that, and nowhere else:
-- per 2 mm row in the thorax band, along rays every 1 deg from the centroid of the row's cage hull, the hull's radius r_h and the t5 shell's
-  radius r_s (the shell is 5 mm under the skin) are read; the new wall is at max(r_h, r_s - (c - 5));
+- per 2 mm row in the thorax band, along rays every 1 deg from the centroid of the row's cage hull, the hull's radius r_h, the skin's r_s and the
+  inner skin's r_i (the cover by region, memo 172b) are read; the new wall is at max(r_h, min(r_s - c, r_i));
 - held as fitted: the breasts (BREAST_Y_MM, BREAST_DEG: the breast is a design element and the breast padding sits there), the shoulders above
   the axilla (SHOULDER_DEG: the shoulder joint and girdle sit there, not rib cover), and any ray that meets a girdle bone (clavicle, scapula)
   beyond the wall, which stops GIRDLE_GAP_MM short of it; a ray that meets a thoracic vertebra beyond the wall stops at the bone, so the
   spine is never swallowed into the cage's inside (the gutters beside it, where a human carries the erector spinae, do move);
-- the cage's inside grows by the moved cells (inside the t5 shell), and the outer band loses exactly the same cells: the thorax does not grow.
+- the cage's inside grows by the moved cells (inside the inner skin), and the outer band loses exactly the same cells: the thorax does not grow.
 The frame (ribs, cartilage and sternum, grown by t mm) moves with the wall; its volume grows with the wall's perimeter, row by row (the spine
 does not move). That frame figure is an estimate, stated as such.
 
 Frame thickness t: 0 is bone-sized (a CFRP rib can be that size or smaller), 3 is memo 108's allowance for a printed rib. A cover c with a frame
-t puts the frame's outer face c - t mm under the skin; below 5 mm (the shell) the frame is the shell there, and the table marks it.
+t puts the frame's outer face c - t mm under the skin, and the table marks it. No wall passes the inner skin, so a cover thinner than a region's own depth gains nothing there.
 
 Reads the gitignored meshes analysis/ribcage_fit.py wrote (cad/workbench/mesh/ribcage/*.obj, wide rule, decimated to 2 mm) and its JSON. The
 decimated cage gives a hull within HULL_CHECK_PCT of the JSON's; every volume written here is the JSON's as-fitted value plus a difference
@@ -47,7 +47,6 @@ OUT_PNG = "data/skeleton/cage_cover.png"
 FIG_HEIGHTS_MM = (1130.0, 1180.0, 1230.0, 1270.0, 1320.0, 1380.0)
 MESH_DIR = "cad/workbench/mesh/ribcage"
 RULE = "wide"                       # Joe's choice of 2026-12-10 (memo 108 decision 1); the exported meshes are the wide fit
-SHELL_MM = 5.0
 COVERS_MM = (20.0, 15.0, 12.0, 10.0, 8.0, 7.0, 5.0)    # 7: Joe's choice of 2026-12-11 (memo 109b), with bone-sized ribs as the shell
 FRAMES_MM = (0, 2, 3, 4)
 STEP_DEG = 1.0
@@ -91,9 +90,11 @@ def region_of(y, theta_deg, axilla, back_y):
     return out
 
 
-def moved_radius(r_hull, r_shell, theta_deg, y, cover, axilla, r_girdle, r_spine=None):
+def moved_radius(r_hull, r_skin, theta_deg, y, cover, axilla, r_girdle, r_spine=None, r_inner=None):
     """The new wall radius along each ray (all arrays over the rays of one row). Pure: the unit test drives it with synthetic rows."""
-    target = r_shell - (cover_at(theta_deg, cover) - SHELL_MM)
+    target = r_skin - cover_at(theta_deg, cover)
+    if r_inner is not None:
+        target = np.minimum(target, r_inner)
     a = np.abs(theta_deg)
     hold = np.zeros_like(r_hull, dtype=bool)
     if BREAST_Y_MM[0] <= y <= BREAST_Y_MM[1]:
@@ -160,9 +161,9 @@ def run(root: Path) -> dict:
     nodes = th["mesh_nodes_mm"]
     planes = {"abdomen": (nodes["tjc"] - prm["abdomen_len"], nodes["tjc"]), "thorax": (nodes["tjc"], nodes["cjc"])}
     fr_skin = g.read_obj(root / rf.MESH)
-    _, shell = rf.body_masks(fr_skin, planes, th["axilla_mesh_mm"], th["shoulder_plane_lateral_mm"])
+    skin, shell = rf.body_masks(fr_skin, planes, th["axilla_mesh_mm"], th["shoulder_plane_lateral_mm"])
     G = rf.GRID
-    T = shell & rf.band("thorax", planes)
+    T, S = (m & rf.band("thorax", planes) for m in (shell, skin))
     meshes = load_meshes(root)
     cage = np.vstack([meshes[k] for k in fit.CAGE])
     hull = g.section_hull(cage, G, rf.HULL_HALF_MM)
@@ -187,12 +188,12 @@ def run(root: Path) -> dict:
         poly = P[H.vertices]
         c = poly.mean(axis=0)
         r_h = g.polar(poly, c, thetas)
-        r_s = _ray_exit(T[:, j, :], xc, zc, c, thetas)
+        r_s, r_i = (_ray_exit(m[:, j, :], xc, zc, c, thetas) for m in (S, T))
         Gp = meshes["girdle"][np.abs(meshes["girdle"][:, 1] - y) < rf.HULL_HALF_MM][:, [0, 2]]
         r_g = _sector_min(Gp, c, thetas, r_h)
         Sp = meshes["spine"][np.abs(meshes["spine"][:, 1] - y) < rf.HULL_HALF_MM][:, [0, 2]]
         r_v = _sector_min(Sp, c, thetas, r_h)
-        geo[j] = (y, c, r_h, r_s, r_g, r_v, H.area)            # in 2D, ConvexHull.area is the perimeter
+        geo[j] = (y, c, r_h, r_s, r_i, r_g, r_v, H.area)            # in 2D, ConvexHull.area is the perimeter
     cage_frame = {t: sum(base[f"{gr}_t{t}_l"] for gr in fit.CAGE) for t in FRAMES_MM}
 
     fig_rows = {int(np.argmin([abs(geo[j][0] - h) if j in geo else 1e9 for j in range(len(yc))])): h for h in FIG_HEIGHTS_MM}
@@ -218,8 +219,8 @@ def run(root: Path) -> dict:
         new = hull.copy()
         per_old = per_new = 0.0
         held_rows = 0
-        for j, (y, c, r_h, r_s, r_g, r_v, per) in geo.items():
-            r_n = r_h if cover is None else moved_radius(r_h, r_s, deg, y, cover, th["axilla_mesh_mm"], r_g, r_v)
+        for j, (y, c, r_h, r_s, r_i, r_g, r_v, per) in geo.items():
+            r_n = r_h if cover is None else moved_radius(r_h, r_s, deg, y, cover, th["axilla_mesh_mm"], r_g, r_v, r_i)
             if cover is None:
                 continue
             if j in fig_rows:
@@ -249,7 +250,7 @@ def run(root: Path) -> dict:
     res = {"schema": "cage-cover/1", "generated_by": "analysis/cage_cover.py",
            "inputs": f"sha256:{sha12((root / FIT_JSON).read_bytes() + Path(__file__).read_bytes())}",
            "ribcage_fit_inputs": fj["inputs"], "rule": RULE, "segment": "thorax",
-           "constants": {"shell_mm": SHELL_MM, "step_deg": STEP_DEG, "breast_y_mm": list(BREAST_Y_MM), "breast_deg": list(BREAST_DEG),
+           "constants": {"inner_skin": "by region", "step_deg": STEP_DEG, "breast_y_mm": list(BREAST_Y_MM), "breast_deg": list(BREAST_DEG),
                          "shoulder_deg": list(SHOULDER_DEG), "axilla_mm": th["axilla_mesh_mm"], "girdle_gap_mm": GIRDLE_GAP_MM},
            "fitted_regions_note": "fitted regions measured on the decimated hull; rib_cover is the remainder against ribcage_fit.json's band",
            "hull_check": {"decimated_l": round(hull_l, 4), "json_l": base["cage_enclosure_l"], "diff_pct": round(check_pct, 3)},
@@ -289,7 +290,7 @@ def figure(path, G, T, geo, walls, fig_rows, thetas, cage, meshes):
         a.set_aspect("equal")
         a.set_xlim(-230, 230)
         a.set_ylim(-110, 200)
-        a.set_title(f"y = {y:.0f} mm (front up, right to the right); t5 shell blue", fontsize=8)
+        a.set_title(f"y = {y:.0f} mm (front up, right to the right); inner skin blue", fontsize=8)
     ax[0, 0].legend(fontsize=7, loc="lower left")
     fig.tight_layout()
     fig.savefig(path, dpi=70)

@@ -11,4 +11,4 @@ supports:
   jnt.shoulder: [sp.shoulder.chest-mounted]
 tenants:
   - {id: sensors, name: "Sensors (per side): 1 x Magnet-and-chip encoder on the joint (MagnTek MT6835)", volume_l: 0.0015, mass_kg: 0.003, confidence: estimate, source: "data/sensors/sensor-list.md (memo 139, set R)"}
-  - {id: bone, name: "Humerus, a straight tube from joint to joint", volume_l: 0.0971, mass_kg: 0.18, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe), 22 mm across, 255.4 mm from joint to joint"}
+  - {id: bone, name: "Humerus, a straight tube from joint to joint", volume_l: 0.1026, mass_kg: 0.19, confidence: estimate, source: "memo 143 (branch claude/project-thread-6q06wh, not accepted by Joe), 22 mm across; length 270 mm from joint to joint since memo 172b"}

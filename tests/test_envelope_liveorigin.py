@@ -42,7 +42,7 @@ def load_generator(name):
 
 @pytest.fixture(scope="module")
 def live():
-    inp = trial.load_inputs(ROOT, ROOT / "data/makehuman/freyja-body-v3.obj")
+    inp = trial.load_inputs(ROOT, ROOT / "data/makehuman/freyja-body-v4.obj")
     reg = trial.make_registration(inp, trial.find_features(inp), "chords")
     tm = bodies.trunk_map(inp, reg, masses.load_dumas_table1(ROOT))
     return liveorigin.live_origins(inp, reg, tm)

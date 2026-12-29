@@ -29,8 +29,8 @@
     },
     "shell": {
       "type": "string",
-      "pattern": "^t[0-9]+$",
-      "description": "the inner shell whose volume is usable: a key of every ledger's inner_volume_l; the digits are its thickness in mm"
+      "pattern": "^(t[0-9]+|cover)$",
+      "description": "the inner skin whose volume is usable: a key of every ledger's inner_volume_l; cover is the depth by body region, t and digits one thickness in mm"
     },
     "clearance_mm": {
       "type": "number",

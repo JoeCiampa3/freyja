@@ -9,7 +9,7 @@
     "L5"
    ],
    "registry": "data/envelope/reserved/abdomen.yaml",
-   "volume_l": 1.1322
+   "volume_l": 1.058
   },
   "thorax": {
    "levels": [
@@ -29,7 +29,7 @@
     "L2"
    ],
    "registry": "data/envelope/reserved/thorax.yaml",
-   "volume_l": 2.0542
+   "volume_l": 1.8371
   }
  },
  "clearance_mm": 5.0,
@@ -37,12 +37,12 @@
  "input_files": {
   "data/ansur2/ratios.json": "0023d351b944",
   "data/envelope/dumas2015_table1_female.json": "5956f4dff76b",
-  "data/makehuman/freyja-body-v3.obj": "0418e7b3531c",
+  "data/makehuman/freyja-body-v4.obj": "c1dfdf4dfed6",
   "data/makehuman/ruler_measures.json": "40a7a4dc08c9",
-  "data/skeleton/spine_column.json": "af4b18eb69be",
-  "params/snapshot.csv": "08f442c49af1"
+  "data/skeleton/spine_column.json": "0ccca93b1522",
+  "params/snapshot.csv": "aae7330c6503"
  },
- "inputs": "sha256:f1d0389e2a78",
- "model_hjc_x_mm": 43.187428,
- "spine_column": "sha256:5598ec087255"
+ "inputs": "sha256:a10c618eb717",
+ "model_hjc_x_mm": 43.149779,
+ "spine_column": "sha256:64637ea4d1e6"
 }

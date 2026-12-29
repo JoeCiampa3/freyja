@@ -58,7 +58,7 @@ ARM_SECTIONS = "data/envelope/upper_arm_R_sections.csv"
 TRUNK_BODIES = "data/envelope/trunk_bodies.json"
 TRUNK_REGISTRATION = "data/envelope/trunk_registration.json"
 DUMAS = "data/envelope/dumas2015_table1_female.json"
-MESH = "data/makehuman/freyja-body-v3.obj"
+MESH = "data/makehuman/freyja-body-v4.obj"
 
 S_FROM_MM, S_TO_MM, S_STEP_MM = -150.0, 60.0, 2.0              # M1: the s range, and the step (one voxel)
 DISC_LENGTH_MM = 1.0                                           # M1: the thin cylinder

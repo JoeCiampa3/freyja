@@ -86,12 +86,14 @@ def slim_column(root, spine, rule: dict) -> None:
     from .bodies import euler_deg, rotation_to
     levels = {e["level"]: e for e in json.loads((Path(root) / rule["file"]).read_text(encoding="utf-8"))["levels"]}
     out = []
+    edges = {c.name: [c.pose[2] + s * c.primitive["length"] / 2 - y for s, y in zip((-1, 1), levels[c.name.split("_")[-1].upper()]["y_mm"])] for c in spine.components}
+    mid = float(np.median([np.mean(v) for v in edges.values()]))
     for c in spine.components:
         e = levels[c.name.split("_")[-1].upper()]
         if e["level"] not in rule["levels"]:
             out.append(c)
             continue
-        here = np.array([c.pose[0] - e["centre_xz_mm"][0], c.pose[1] + e["centre_xz_mm"][1], c.pose[2] - sum(e["y_mm"]) / 2])
+        here = np.array([c.pose[0] - e["centre_xz_mm"][0], c.pose[1] + e["centre_xz_mm"][1], min(edges[c.name], key=lambda z: abs(z - mid))])   # a level the segment's end cuts keeps its other edge
         to = lambda p: np.array([p[0], -p[2], p[1]]) + here
         body, tip = to(e["body_centre_mm"]), to(e["spinous_tip"]["mm"])
         body[2] = c.pose[2]

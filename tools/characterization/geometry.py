@@ -263,7 +263,8 @@ class Segment:
         shell = self.input_entry("/shell")
         t = float(shell["value"])
         key = f"t{t:g}" if ledger.INNER == "t5" else ledger.INNER
-        return {"definition": f"the body envelope inside the {t:g} mm shell (adr-0007 D4), not the free field; read from the ledger, not recomputed",
+        inside = f"the {t:g} mm shell (adr-0007 D4)" if ledger.INNER == "t5" else f"the skin's depth by region (memo 172), which replaced the flat shell_mm of {t:g}"
+        return {"definition": f"the body envelope inside {inside}, not the free field; read from the ledger, not recomputed",
                 "shell_mm": t, "inner_volume_l": float(self.rd.get(f"{self.ledger}#/inner_volume_l/{key}")),
                 "stations": [self.section_row(r) for r in self.rows]}
 

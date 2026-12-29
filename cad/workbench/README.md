@@ -30,7 +30,7 @@ The unprefixed joint names (`hjc_x`, `tjc_y`, ...) are **in the mesh's posture**
 MakeHuman sculpt (the trunk is the model posed in the sculpt stance; the legs and arms come from their registrations). The `zp_` names are the
 model's zero pose (the upright stack the sims start from).
 
-To overlay the body: Insert > Insert Mesh > `cad\workbench\mesh\freyja-body-v3-workbench.obj`, units **mm**, at the origin, no move. It is
+To overlay the body: Insert > Insert Mesh > `cad\workbench\mesh\freyja-body-v4-workbench.obj`, units **mm**, at the origin, no move. It is
 the sculpt converted to workbench axes, so it lands on the joints. `mesh_ref_x/y/z` is where the original MakeHuman OBJ's own origin lands, if
 you ever bring in another mesh exported from the same MakeHuman file: snap its origin to that point (the original is in decimetres).
 

@@ -137,7 +137,7 @@ def result():
 
 @needs_result
 def test_the_committed_result_is_what_the_tool_produces_now(result):
-    fresh = json.loads(json.dumps(tj.run(REPO, REPO / "data/makehuman/freyja-body-v3.obj")))
+    fresh = json.loads(json.dumps(tj.run(REPO, REPO / "data/makehuman/freyja-body-v4.obj")))
     assert fresh == result
 
 

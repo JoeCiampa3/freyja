@@ -9,7 +9,7 @@ LJC); L2 to L5 bridge the two; each femur runs from the HJC to the KJC. The skin
 Checks written: the anchors' residuals; the pelvic landmarks (ASIS, PSIS, symphysis, iliac crest, greater trochanters, sacrum, lumbar spinous
 processes) with their signed depth under the skin; the fitted ASIS against the model's (Dumas 2007 x k from the LJC, which record 0047 keeps);
 the HJC from the fitted ASIS midpoint against Hara 2016's fit (record 0047); the pelvic depth; the lumbar column's length and how much each
-vertebra is squashed; the waist; the bone outside the skin and outside the t5 shell; the bone volume in the abdomen and pelvis segments.
+vertebra is squashed; the waist; the bone outside the skin and outside the inner skin; the bone volume in the abdomen and pelvis segments.
 
 Memo 112c (Joe, 2026-12-12): two changes. (1) The pelvis is the NIH 3D female pelvis (Visible Human female, --pelvis-source, outside the
 repo) in place of BodyParts3D's male hip bones and sacrum. Its file's orientation is not trusted: tools/skeleton/register.py registers it onto
@@ -18,6 +18,9 @@ around each (register.transfer) and the hip centres refit on its own sockets (to
 model's HJCs and LJC. So its orientation comes from its anatomy and its posture (tilt) from the model's joints; the skin checks it. The male
 pelvis is still fitted, as before, for the comparison (male_pelvis) and as the lower end of the lumbar blend (L5 sits on the male's L5/S1).
 (2) Memo 108's warp now maps T12/L1 to data/skeleton/tjc_audit.json's mean (analysis/ribcage_fit.py), not to the TJC.
+
+Memo 172b: C7 to L1, the ribcage, the shoulders and the humeri are the female bones analysis/skeleton_refit.py placed (run it first). The male's warp now only carries
+his discs and L2 to L5 (the scanned woman has six lumbar vertebrae): each thoracic disc moves with the vertebrae it lies between, and the lumbar bridge starts at her L1.
 
 Writes data/skeleton/torso_fit.json (generated, banner keys, no timestamps), data/skeleton/torso_fit.png, and the fitted bones as
 cad/workbench/mesh/skeleton/freyja-skeleton-<group>.obj (gitignored), decimated to 2 mm, for Insert Mesh (mm, at the origin) beside the memo 108
@@ -36,11 +39,15 @@ import numpy as np
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "tools"))
+sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "analysis")]
 
-from skeleton import fit, geometry as g, register as rg, torso  # noqa: E402
+import ribcage_fit as rf  # noqa: E402
+import skeleton_refit  # noqa: E402
+from envelope import cover, ledger  # noqa: E402
+from skeleton import fit, geometry as g, girdle, placed, register as rg, torso  # noqa: E402
 
-MESH = "cad/workbench/mesh/freyja-body-v3-workbench.obj"
+MESH = "cad/workbench/mesh/freyja-body-v4-workbench.obj"
+TUCK_LIMIT_MM = 8.0              # stop if a bone below L1 has to be pushed further than this to stay inside the inner skin (7.2 mm needed at the left hip bone)
 PARAMS = "cad/workbench/params.json"
 THORAX = "data/envelope/thorax.yaml"
 PELVIS = "data/envelope/pelvis.yaml"
@@ -52,7 +59,6 @@ OUT_PNG = "data/skeleton/torso_fit.png"
 OUT_VIEWS = "data/skeleton/torso_fit_views.png"
 OUT_MESH = "cad/workbench/mesh/skeleton"
 GRID = g.Grid(o=np.array([-130.0, 440.0, -260.0]), h=2.0, shape=(190, 345, 260))
-SHELL_MM = 5.0                   # policy.yaml shell t5, as memo 108
 DECIMATE_MM = 2.0
 STATIONS = np.arange(1000.0, 1481.0, 10.0)          # memo 108's stations: the warp must be rebuilt identically
 EXPORT_GROUPS = ("lumbar", "discs", "pelvis", "femurs")
@@ -75,7 +81,7 @@ def part_ids():
 
 def inputs_hash(root: Path, source: Path, pelvis_source: Path) -> str:
     h = hashlib.sha256()
-    for rel in (MESH, PARAMS, THORAX, PELVIS, ABDOMEN, AUDIT, "tools/skeleton/fit.py", "tools/skeleton/geometry.py", "tools/skeleton/torso.py",
+    for rel in (MESH, PARAMS, THORAX, PELVIS, ABDOMEN, AUDIT, placed.RESULT, cover.TABLE, cover.REGIONS, "tools/envelope/cover.py", "tools/skeleton/fit.py", "tools/skeleton/geometry.py", "tools/skeleton/torso.py",
                 "tools/skeleton/register.py", "analysis/torso_skeleton_fit.py"):
         h.update((root / rel).read_bytes())
     for k in part_ids():
@@ -116,11 +122,10 @@ def memo108_warp(src, skin_bp, fr_skin, prm, t12_y):
 
 
 def body_masks(fr_skin, axilla, lateral):
-    """(inside skin, torso, torso t5 shell) on GRID, the torso as memo 108 takes it: below the axilla the section's part on the midline (the
+    """(inside skin, torso, the torso inside the inner skin) on GRID, the torso as memo 108 takes it: below the axilla the section's part on the midline (the
     arms and, below the crotch, the legs fall away), above it the shoulder planes."""
     from scipy import ndimage
     ins = g.voxel_inside(*fr_skin, GRID.o, GRID.h, GRID.shape)
-    depth = ndimage.distance_transform_edt(ins) * GRID.h
     yc, zc = GRID.centres(1), GRID.centres(2)
     torso_m = np.zeros_like(ins)
     mid = int(np.argmin(np.abs(zc)))
@@ -132,7 +137,7 @@ def body_masks(fr_skin, axilla, lateral):
             torso_m[:, j, :] = np.isin(lab, keep[keep > 0])
         else:
             torso_m[:, j, :] = sl & (np.abs(zc)[None, :] <= lateral)
-    return ins, torso_m, torso_m & (depth > SHELL_MM)
+    return ins, torso_m, rf.inner_skin(fr_skin, ins, torso_m, GRID)
 
 
 def band(lo, hi):
@@ -201,7 +206,7 @@ def figure(path, fr_skin, fitted, shell, heights):
         a.set_aspect("equal")
         a.set_xlim(-230, 230)
         a.set_ylim(-130, 190)
-        a.set_title(f"y = {h:.0f} mm: skin (grey), torso t5 shell (blue)", fontsize=8)
+        a.set_title(f"y = {h:.0f} mm: skin (grey), inner skin (blue)", fontsize=8)
     for gr, c in col.items():
         ax[1, 3].plot([], [], c=c, lw=3, label=gr)
     ax[1, 3].legend(loc="center", fontsize=9)
@@ -342,7 +347,13 @@ def fit_bones(root: Path, source: Path, pelvis_source: Path) -> SimpleNamespace:
         "anchors_own_surface_mm": nih_detail, "acetabulum_radius_mm": acet_r,
         "male_femoral_head_radius_mm": {s: round(r, 1) for s, (_, r) in heads.items()},
         "landmark_window_mm": torso.LANDMARK_WINDOW_MM, "sphere_keep_mm": torso.SPHERE_KEEP_MM}
-    blend = torso.Blend(warp, male_map, y_top=float(l1l2[1]), y_bottom=float(l5s1[1]), column=(float(l1l2[0]), float(l5s1[0])))
+    female = placed.load(root)
+    step = {k: fit.body_centre(female[k][0]) - fit.body_centre(warp(src[k][0])) for k in fit.SPINE_ORDER}        # her vertebral body less his, both in Freyja
+    disc_step = {d: (step[a] + step[b]) / 2 for d, a, b in zip(torso.PARTS_DISCS, fit.SPINE_ORDER, fit.SPINE_ORDER[1:])}
+    l1 = torso.LUMBAR_ORDER[0]                                          # the bridge starts at her L1, as deep front to back as hers: his is a fifth deeper
+    his, hers = warp(src[l1][0]), female[l1][0]
+    l1_depth = torso.depth_behind(hers) / torso.depth_behind(his)
+    blend = torso.Blend(lambda v: fit.body_centre(hers) + (warp(v) - fit.body_centre(his)) * [l1_depth, 1.0, 1.0], male_map, y_top=float(l1l2[1]), y_bottom=float(l5s1[1]), column=(float(l1l2[0]), float(l5s1[0])))
     kjc_r = np.array([prm["kjc_x"], prm["kjc_y"], prm["kjc_z"]])
     fmap = {"r": torso.FemurMap(head["r"], torso.knee_centre(src["FMA24474"][0]), a_dst["hjc_r"], kjc_r),
             "l": torso.FemurMap(head["l"], torso.knee_centre(src["FMA24475"][0]), a_dst["hjc_l"], kjc_r * [1, 1, -1])}
@@ -356,15 +367,32 @@ def fit_bones(root: Path, source: Path, pelvis_source: Path) -> SimpleNamespace:
             return fmap["r"](v)
         if k == "FMA24475":
             return fmap["l"](v)
+        if k in disc_step:
+            return warp(v) + disc_step[k]
         if group_of(k) in ("lumbar", "discs"):
             return blend(v)
-        return warp(v)                    # memo 108's parts, unchanged
+        return warp(v)                    # only parts female has not: none of the frame's
 
-    fitted = {k: (place(k, v), f) for k, (v, f) in src.items() if k not in MALE_PELVIS}
+    fitted = {k: female.get(k) or (place(k, v), f) for k, (v, f) in src.items() if k not in MALE_PELVIS}
+    # L2 to L5: the body is shallowest at L2/L3, so L2 keeps the squeeze her L1 has and it eases off evenly to L5, which stays at the pelvis's scale. Then every bone
+    # below L1 is pushed inside the inner skin the way skeleton_refit pushes the others (Joe, 2026-12-29: the bones stay inside the inner skin).
+    lum = torso.LUMBAR_ORDER[1:]
+    deep = {k: torso.depth_behind(fitted[k][0]) for k in lum}
+    want = np.linspace(torso.depth_behind(hers) * torso.depth_behind(src[lum[0]][0]) / torso.depth_behind(src[l1][0]), deep[lum[-1]], len(lum))
+    lumbar_depth = {k: float(w / deep[k]) for k, w in zip(lum, want)}
+    inner = cover.of_mesh(root, *skeleton_refit.body(root))
+    tucked = {}
+    for k in (*lum, *torso.NIH_PARTS):
+        v = fitted[k][0]
+        if k in lum:
+            c = fit.body_centre(v)
+            v = c + (v - c) * [lumbar_depth[k], 1.0, 1.0]
+        v, tucked[k] = girdle.tuck(v, inner.margin, limit=TUCK_LIMIT_MM)
+        fitted[k] = (v, fitted[k][1])
     male = {k: (place(k, src[k][0]), src[k][1]) for k in MALE_PELVIS}
-    for k in fit.PARTS:                   # memo 108's bones must not move: same warp, same vertices
-        if k != "FMA7163" and group_of(k) in fit.FRAME + ("girdle",) and not np.array_equal(fitted[k][0], warp(src[k][0])):
-            raise AssertionError(f"{k} moved")
+    for k in fit.PARTS:                   # the ribcage, C7 to L1 and the shoulders are hers, exactly as placed
+        if k != "FMA7163" and group_of(k) in fit.FRAME + ("girdle", "arm") and k not in female:
+            raise AssertionError(f"{k} has no placed bone")
 
     def at(k, p):
         return place(k, np.atleast_2d(p))[0]
@@ -394,10 +422,10 @@ def run(root: Path, source: Path, pelvis_source: Path) -> dict:
         lm_src[f"greater_trochanter_{side}"] = (k, torso.greater_trochanter(src[k][0]))
     sv = src["NIH:sacrum"][0]
     lm_src["sacrum_posterior"] = ("NIH:sacrum", sv[np.argmin(sv[:, 0])])
-    for lab, k in zip(torso.LUMBAR_LABELS, torso.LUMBAR_ORDER):
-        v = src[k][0]
-        lm_src[f"spinous_{lab}"] = (k, v[np.argmin(v[:, 0])])
     lm = {n: at(k, p) for n, (k, p) in lm_src.items()}
+    for lab, k in zip(torso.LUMBAR_LABELS, torso.LUMBAR_ORDER):
+        v = fitted[k][0]
+        lm[f"spinous_{lab}"] = v[np.argmin(v[:, 0])]
     depth = torso.skin_depth(*fr_skin, np.vstack(list(lm.values())))
     landmarks = {n: {"mm": r1(p), "skin_depth_mm": round(float(d), 1)} for (n, p), d in zip(lm.items(), depth)}
 
@@ -433,7 +461,10 @@ def run(root: Path, source: Path, pelvis_source: Path) -> dict:
         "t12_l1_fitted_mm": r1(t12l1_fit), "ljc_mm": r1(a_dst["ljc"]),
         "t12_l1_to_ljc_mm": {"fitted": round(chord_fit, 1), "source": round(chord_src, 1),
                              "source_at_pelvis_scale": round(chord_src * male_map.scale_sagittal, 1), "hay2015_women": HAY2015_LUMBAR_MM},
-        "body_height_ratio": {lab: round(torso.height_ratio(src[k][0], fitted[k][0]), 3) for lab, k in zip(torso.LUMBAR_LABELS, torso.LUMBAR_ORDER)},
+        "body_height_ratio": {lab: round(torso.height_ratio(src[k][0], fitted[k][0]), 3) for lab, k in zip(torso.LUMBAR_LABELS[1:], torso.LUMBAR_ORDER[1:])},        # his, L2 down; L1 is hers
+        "depth_behind_body_mm": {lab: round(torso.depth_behind(fitted[k][0]), 1) for lab, k in zip(torso.LUMBAR_LABELS, torso.LUMBAR_ORDER)},
+        "depth_scale": {"L1_hers_over_his": round(b.l1_depth, 3), **{lab: round(b.lumbar_depth[k], 3) for lab, k in zip(torso.LUMBAR_LABELS[1:], torso.LUMBAR_ORDER[1:])}},
+        "tucked_mm": {name_of(k): round(v, 2) for k, v in b.tucked.items()},
         "blend_mm": {"y_top_source": round(float(l1l2[1]), 1), "y_bottom_source": round(float(l5s1[1]), 1)},
     }
     # the map must not fold: heights along the lumbar column stay in order
@@ -465,9 +496,9 @@ def run(root: Path, source: Path, pelvis_source: Path) -> dict:
             vox[gr] = m if gr not in vox else (vox[gr] | m)
     vols = {}
     for gr, m in sorted(vox.items()):
-        e = {"outside_skin_ml": round(1000 * GRID.litres(m & ~ins), 1), "outside_t5_shell_ml": round(1000 * GRID.litres(m & ins & ~shell & torso_m), 1)}
+        e = {"outside_skin_ml": round(1000 * GRID.litres(m & ~ins), 1), "outside_inner_skin_ml": round(1000 * GRID.litres(m & ins & ~shell & torso_m), 1)}
         for seg, (lo, hi) in planes.items():
-            e[f"{seg}_t5_l"] = round(GRID.litres(m & shell & band(lo, hi)), 4)
+            e[f"{seg}_inner_l"] = round(GRID.litres(m & shell & band(lo, hi)), 4)
         vols[gr] = e
     # ---- sensitivity, not used for the fit: the forward tilt of the pelvis about the hip axis at which none of it is outside the skin
     lookup = lambda P: ins[tuple(np.clip(np.floor((P - GRID.o) / GRID.h).astype(int), 0, np.array(GRID.shape) - 1).T)]
@@ -482,7 +513,7 @@ def run(root: Path, source: Path, pelvis_source: Path) -> dict:
                  "ljc_moves_mm": None if clear is None else r1(clear[2]),
                  "outside_by_tilt": {f"{t:.1f}": n for t, n, _ in sweep[::2]}}
 
-    segs = {seg: {"inner_t5_l": round(GRID.litres(shell & band(lo, hi)), 4), "ledger_t5_l": (pe if seg == "pelvis" else ab)["inner_volume_l"]["t5"],
+    segs = {seg: {"inner_l": round(GRID.litres(shell & band(lo, hi)), 4), "ledger_l": (pe if seg == "pelvis" else ab)["inner_volume_l"][ledger.INNER],
                   "planes_mm": [round(lo, 2), round(hi, 2)]} for seg, (lo, hi) in planes.items()}
 
     # ---- the male pelvis (memo 112), for the comparison; and where L5 meets the female sacrum
@@ -517,7 +548,7 @@ def run(root: Path, source: Path, pelvis_source: Path) -> dict:
            "frame": "CAD workbench, ISB mm: x anterior, y up, z right (cad/workbench/params.json), the mesh posture",
            "pelvis_source": pelvis_source_info, "male_pelvis": male_report, "l5_on_sacrum": l5_sacrum,
            "memo108_warp": {"rule": "wide", "height_map_bodyparts3d_mm": [round(x, 2) for x in hmap.bp], "t12_l1_freyja_mm": float(hmap.fr[1]),
-                            "unchanged": "C7 to L1, ribs, cartilage, sternum, girdle: the memo 108 vertices exactly"},
+                            "used_for": "the discs and the top of the L2 to L5 bridge; C7 to L1, the ribcage, the shoulders and the humeri are the placed female bones exactly"},
            "pelvis_map": {"scale_sagittal": round(pmap.scale_sagittal, 4), "scale_lateral": round(pmap.scale_lateral, 4),
                           "tilt_deg": round(pmap.tilt_deg, 2), "anchors_source_mm": {k: r1(v) for k, v in nih_anchor.items()},
                           "anchors_freyja_mm": {k: r1(v) for k, v in a_dst.items()}, "residual_mm": res_anchor},
@@ -526,10 +557,10 @@ def run(root: Path, source: Path, pelvis_source: Path) -> dict:
            "landmarks": landmarks, "against_model": model, "lumbar": lumbar, "waist": waist,
            "literature": {"town2023_soft_tissue_mm": TOWN2023_MM, "hay2015_lumbar_mm": HAY2015_LUMBAR_MM, "hara2016_at_1700_mm": HARA_AT_1700},
            "bone": vols, "segments": segs, "pelvis_tilt_sensitivity": tilt_sens,
-           "constants": {"grid_mm": GRID.h, "shell_mm": SHELL_MM, "decimate_mm": DECIMATE_MM, "above_head_mm": torso.ABOVE_HEAD_MM,
+           "constants": {"grid_mm": GRID.h, "inner_skin": cover.TABLE, "decimate_mm": DECIMATE_MM, "above_head_mm": torso.ABOVE_HEAD_MM,
                          "midline_mm": torso.MIDLINE_MM, "dumas_pelvis_length_mm": DUMAS_PELVIS_LENGTH_MM}}
     header = [f"GENERATED by analysis/torso_skeleton_fit.py from BodyParts3D v3.0 and {MESH} (inputs sha256:{res['inputs'][7:]}). Do not edit; rerun.",
-              "BodyParts3D, (c) The Database Center for Life Science, licensed under CC Attribution-Share Alike 2.1 Japan; fitted to Freyja.",
+              "BodyParts3D, (c) The Database Center for Life Science, licensed under CC Attribution-Share Alike 2.1 Japan; fitted to Freyja (discs, L2 to L5, femurs).",
               "Pelvis (hip bones, sacrum, coccyx): NIH 3D vh_f_pelvis, Visible Human Project female (memo 112c); fitted to Freyja.",
               "CAD workbench frame, mm: x anterior, y up, z right. Insert Mesh with units mm at the origin."]
     res["meshes"] = export_meshes(root, {k: v for k, v in fitted.items() if group_of(k) in EXPORT_GROUPS}, header)

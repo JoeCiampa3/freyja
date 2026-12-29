@@ -14,7 +14,8 @@ is 270 mm with the shoulder joint where the bones put it, and the forearm keeps 
 
 ## Decision
 
-**D1. The inner skin is by region.** `data/envelope/skin_depth/skin-depths.csv` replaces the flat 5 mm of adr-0007 D4 wherever room is counted. The ribs keep 7 mm. Fat and deeper tissue get no room.
+**D1. The inner skin is by region.** `data/envelope/skin_depth/skin-depths.csv` replaces the flat 5 mm of adr-0007 D4 wherever room is counted. The ribs keep 7 mm. The buttocks, hip sides and lower belly are held at 5 mm for now
+(Joe, 2026-12-29, `set_mm` in the table), because the pelvis is over full; the recommended depths stay beside them for a later attempt. Fat and deeper tissue get no room.
 
 **D2. The mesh's shoulder joint, elbow and wrist come from the bones.** They are read from `data/skeleton/skeleton_refit.json`, not from the sheet. This amends record 0025 D5 and record 0040 for the shoulder, and
 record 0042 D1 for where the upper arm's axis starts and ends. The sheet's shoulder and upper arm length are then typed to agree with it.

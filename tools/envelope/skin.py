@@ -1,4 +1,4 @@
-"""The body skin (body mesh brief 1): the MakeHuman v3 body skinned to the model for the sim pane.
+"""The body skin (body mesh brief 1): the MakeHuman v4 body skinned to the model for the sim pane.
 
 MakeHuman's rig weights (data/makehuman/default_weights.mhw) are summed per model body through the bone map (data/makehuman/skin_map.yaml).
 The mesh is baked from its posture into the model's zero pose by one rest map per body, built from the joint centres that
@@ -22,7 +22,7 @@ from . import meshio
 REPO = Path(__file__).resolve().parents[2]
 MAP = REPO / "data/makehuman/skin_map.yaml"
 WEIGHTS = REPO / "data/makehuman/default_weights.mhw"
-MESH = REPO / "cad/workbench/mesh/freyja-body-v3-workbench.obj"   # the v3 mesh in the workbench frame and the mesh's posture (mm)
+MESH = REPO / "cad/workbench/mesh/freyja-body-v4-workbench.obj"   # the v4 mesh in the workbench frame and the mesh's posture (mm)
 PARAMS = REPO / "cad/workbench/params.json"
 MODEL = REPO / "sim/models/freyja.xml"
 

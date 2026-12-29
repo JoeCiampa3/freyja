@@ -11,7 +11,7 @@ from . import field
 
 STATION_MM = 10.0
 SHELL_MM = (0.0, 3.0, 5.0, 8.0, 10.0)      # shell thicknesses t reported when the sheet has none (the brief)
-INNER = "t5"                               # the inner skin every reader of a ledger works to: adr-0007 D4's flat 5 mm; "cover" (the depth by region, memo 172) once the ledgers are v4's
+INNER = "cover"                               # the inner skin every reader of a ledger works to: the depth by region (memo 172); the v1 to v3 ledgers carried adr-0007 D4's flat 5 mm alone, "t5"
 DIRECTIONS = (0, 45, 90, 135, 180, 225, 270, 315)   # degrees from +x (anterior) towards +y (left)
 
 
@@ -81,6 +81,8 @@ def rows_for(seg: field.Segment, side: str, shells=SHELL_MM):
         if inner is not None:
             sec = inner.section(s)
             row["area_cover_mm2"], row["cheb_r_cover_mm"] = round(sec.area(), 1), round(sec.chebyshev()[2], 2)
+            for nm in hw_names:
+                row[f"hw_{nm}_cover_mm"] = round(sec.ray((0.0, 0.0), dirs[nm]), 2)
         out.append(row)
     return out
 

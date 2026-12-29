@@ -245,16 +245,21 @@ def test_asb_gb3_the_d45_box_is_yaw_rooms_function_on_the_profile_and_reproduces
     # memo 106 (top authored at 38, k 1.052736): [81.94, 130.0], 48.06 (was [81.55, 119.0], 37.45)
     # memo 113c (Joe's ruling on memo 113b's decision 3), k 1.051120: [81.94, 172.0], 90.06. A knife-edge: r_box from 131 to 172 mm is 22.51 to
     # 22.53 mm against the 22.5 mm a 45 mm box needs, a 0.01 to 0.03 mm margin that flips with k (memo 96c went the other way, 22.5 -> 22.1)
-    assert got["overall"]["s_mm"] == [81.94, 172.0] and got["overall"]["length_mm"] == 90.06
+    # memo 172b (the arm 5 mm thicker and 270 mm long): [80.0, 190.0], 110.0
+    assert got["overall"]["s_mm"] == [80.0, 190.0] and got["overall"]["length_mm"] == 110.0
     for b in room["a2"]["baseline"]:                                       # the reconstruction is Group A's: every committed baseline box
         r = yc.d45_box(ROOT, b["D_mm"])
         for z in ("overall", "above", "through", "below"):
-            assert r[z]["s_mm"] == b[z]["s_mm"] and r[z]["length_mm"] == b[z]["length_mm"], (b["D_mm"], z)
+            # the profile prints r_box to 0.01 mm: a station printed at exactly D / 2 may fall either side of it, one station (memo 172b: D 60 at 161 mm)
+            edge = b["D_mm"] / 2 in room["profile"]["r_box_mm"]
+            assert np.allclose(r[z]["s_mm"] or 0.0, b[z]["s_mm"] or 0.0, rtol=0, atol=1.0 if edge else 0.0), (b["D_mm"], z)
+            assert r[z]["length_mm"] == pytest.approx(b[z]["length_mm"], abs=1.0 if edge else 0.0), (b["D_mm"], z)
     sd45 = d["S_D45"]
     # memo 96c to memo 106: empty (no K044 stack and reducer fit the box's 37.45 / 48.06 mm). Memo 113c: the 90.06 mm box holds three concepts, the
     # K044050 on the GP 42 C at each of its rows, 87.4 mm long; none passes the basis (worst u 6.10 to 10.46, motor_cont)
-    assert sorted((c["motor"], c["reducer"], c["reducer_row"]) for c in sd45["concepts"]) == [("parker-k044050-7y", "maxon-gp-42-c", r) for r in (0, 1, 2)]
-    assert not any(c["pass"] for c in sd45["concepts"])
+    # memo 172b: the 110 mm box holds 33, and the K044050 on the GP 32 HP passes the basis at two of its rows (worst u 0.95)
+    assert len(sd45["concepts"]) == 33 and {c["motor"] for c in sd45["concepts"]} == {"parker-k044050-7y", "parker-k044100-7y"}
+    assert [(c["motor"], c["reducer"]) for c in sd45["concepts"] if c["pass"]] == [("parker-k044050-7y", "maxon-gp-32-hp")] * 2
     assert set(sd45["motors"]) == {"parker-k044050-7y", "parker-k044100-7y", "parker-k044200-7y"}
 
 
@@ -279,7 +284,8 @@ def test_asb_gb3_k044s_values_equal_its_entry_and_a_mutation_moves_its_rows(tmp_
     changed = {k for k in ra if ra[k] != rb[k]}
     # memo 96c to memo 106: S-D45 was empty, so the edit moved the hash only. Memo 113c (k 1.051120, the 90.06 mm box): the three K044050 concepts'
     # rows move with its rated torque
-    assert sorted(ra) == sorted(rb) == [("parker-k044050-7y", "maxon-gp-42-c", r) for r in (0, 1, 2)] and changed == set(ra)
+    # memo 172b: the 110 mm box also holds the K044100, whose rows stay
+    assert sorted(ra) == sorted(rb) and changed and changed == {k for k in ra if k[0] == "parker-k044050-7y"}
     assert [x["rows"] for x in a["concepts"]] == [x["rows"] for x in b["concepts"]], "the K044 fits no basis box: the basis screen does not move"
 
 

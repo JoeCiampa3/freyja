@@ -1,14 +1,18 @@
 """analysis/ribcage_fit.py (memo 108, Joe's ribcage idea of 2026-12-10): a published skeleton fitted to Freyja's body mesh, its torso bones
 exported for the CAD workbench, and the room the ribcage leaves inside the thorax.
 
-Source: BodyParts3D v3.0 (20110915), one adult male, binary STL per FMA part, CC BY-SA 2.1 Japan (attribution in data/skeleton/ATTRIBUTION.md).
+The bones (memo 172b): C7 to L1, ribs, cartilage, sternum, collarbones, shoulder blades and humeri are the female ones analysis/skeleton_refit.py placed inside the
+inner skin; run that first. The rest of this file's method is memo 108's: it still fits BodyParts3D v3.0's male for the femoral heads, the check of the hips, and
+torso_skeleton_fit.py carries that male fit on for the lumbar spine (L2 to L5).
+
+Source of the male: BodyParts3D v3.0 (20110915), binary STL per FMA part, CC BY-SA 2.1 Japan (attribution in data/skeleton/ATTRIBUTION.md).
 The raw files stay outside the repo (CLAUDE.md rule 8): pass their folder as --source (no environment variable, so the test records'
 environment inventory, tools/testkit/deps.py ENV_VARS, is untouched). The method is tools/skeleton/fit.py's
-docstring. Frame: the CAD workbench (ISB, mm: x anterior, y up, z right), the frame of cad/workbench/mesh/freyja-body-v3-workbench.obj.
+docstring. Frame: the CAD workbench (ISB, mm: x anterior, y up, z right), the frame of cad/workbench/mesh/freyja-body-v4-workbench.obj.
 
-Volumes are counted on a 2 mm grid inside the t5 inner shell (5 mm in from the skin), between the envelope's own planes (thorax: TJC to CJC mesh
+Volumes are counted on a 2 mm grid inside the inner skin (the cover by region, tools/envelope/cover.py), between the envelope's own planes (thorax: TJC to CJC mesh
 heights; abdomen: LJC to TJC), arms removed as the envelope removes them (below the axilla, the section's component on the midline; above it, the
-shoulder planes); this reproduces data/envelope/thorax.yaml's inner_volume_l.t5 to 0.001 l. The ribcage's enclosure is, at each 2 mm row, the convex
+shoulder planes); this reproduces data/envelope/thorax.yaml's inner volume. The ribcage's enclosure is, at each 2 mm row, the convex
 hull of the cage bones (ribs, costal cartilage, sternum) within 8 mm of that height. "Frame" is the cage plus the vertebrae, grown by t mm on every
 face for t = 0, 2, 3, 4 (real ribs are thin; a printed or machined rib needs more section).
 
@@ -33,9 +37,10 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
-from skeleton import fit, geometry as g  # noqa: E402
+from envelope import cover, ledger  # noqa: E402
+from skeleton import fit, geometry as g, placed  # noqa: E402
 
-MESH = "cad/workbench/mesh/freyja-body-v3-workbench.obj"
+MESH = "cad/workbench/mesh/freyja-body-v4-workbench.obj"
 PARAMS = "cad/workbench/params.json"
 THORAX = "data/envelope/thorax.yaml"
 AUDIT = "data/skeleton/tjc_audit.json"
@@ -43,7 +48,6 @@ OUT_JSON = "data/skeleton/ribcage_fit.json"
 OUT_PNG = "data/skeleton/ribcage_fit.png"
 OUT_MESH = "cad/workbench/mesh/ribcage"
 GRID = g.Grid(o=np.array([-120.0, 940.0, -280.0]), h=2.0, shape=(190, 270, 280))
-SHELL_MM = 5.0                   # policy.yaml shell t5
 HULL_HALF_MM = 8.0               # rows of the cage hull take the bones within 8 mm: one rib's section plus the next rib's edge
 GROW_MM = (0, 2, 3, 4)
 DECIMATE_MM = 2.0
@@ -67,7 +71,7 @@ def load(root: Path, source: Path):
 
 def inputs_hash(root: Path, source: Path) -> str:
     h = hashlib.sha256()
-    for rel in (MESH, PARAMS, THORAX, AUDIT, "tools/skeleton/fit.py", "tools/skeleton/geometry.py", "analysis/ribcage_fit.py"):
+    for rel in (MESH, PARAMS, THORAX, AUDIT, placed.RESULT, cover.TABLE, cover.REGIONS, "tools/skeleton/fit.py", "tools/skeleton/geometry.py", "tools/envelope/cover.py", "analysis/ribcage_fit.py"):
         h.update((root / rel).read_bytes())
     for k in sorted(fit.PARTS):
         h.update((source / f"{k}.stl").read_bytes())
@@ -75,10 +79,9 @@ def inputs_hash(root: Path, source: Path) -> str:
 
 
 def body_masks(fr_skin, planes, axilla, lateral):
-    """(torso, inner t5 shell) on GRID: the body's cells, arms removed as the envelope removes them, and those more than SHELL_MM from the skin."""
+    """(torso, inner skin) on GRID: the body's cells, arms removed as the envelope removes them, and those of them under the cover by region (tools/envelope/cover.py)."""
     from scipy import ndimage
     ins = g.voxel_inside(*fr_skin, GRID.o, GRID.h, GRID.shape)
-    depth = ndimage.distance_transform_edt(ins) * GRID.h
     yc, zc = GRID.centres(1), GRID.centres(2)
     torso = np.zeros_like(ins)
     mid = int(np.argmin(np.abs(zc)))
@@ -90,7 +93,14 @@ def body_masks(fr_skin, planes, axilla, lateral):
             torso[:, j, :] = np.isin(lab, keep[keep > 0])
         else:
             torso[:, j, :] = sl & (np.abs(zc)[None, :] <= lateral)
-    return torso, torso & (depth > SHELL_MM)
+    return torso, inner_skin(fr_skin, ins, torso, GRID)
+
+
+def inner_skin(fr_skin, ins, region, G):
+    """The cells of `region` inside the inner skin, on the grid G."""
+    from scipy import ndimage
+    sd = (ndimage.distance_transform_edt(ins) - ndimage.distance_transform_edt(~ins)) * G.h
+    return region & (cover.on_grid(cover.of_mesh(ROOT, *fr_skin), G.o, G.h, sd, region) > 0)
 
 
 def band(name, planes):
@@ -112,7 +122,7 @@ def volumes(fitted, shell, planes):
     out = {}
     for seg in planes:
         T = shell & band(seg, planes)
-        e = {"inner_t5_l": GRID.litres(T), "cage_enclosure_l": GRID.litres(hull & T), "outside_cage_l": GRID.litres(T & ~hull),
+        e = {"inner_l": GRID.litres(T), "cage_enclosure_l": GRID.litres(hull & T), "outside_cage_l": GRID.litres(T & ~hull),
              "girdle_bone_l": GRID.litres(vox["girdle"] & T)}
         for t in GROW_MM:
             e[f"frame_t{t}_l"] = GRID.litres(grown[t] & T)
@@ -175,7 +185,7 @@ def figure(path, fr_skin, fitted, shell, hull, planes):
         a.set_aspect("equal")
         a.set_xlim(-200, 200)
         a.set_ylim(-110, 190)
-        a.set_title(f"y = {h:.0f} mm: skin (grey), t5 shell (blue), cage enclosure (purple)", fontsize=8)
+        a.set_title(f"y = {h:.0f} mm: skin (grey), inner skin (blue), cage enclosure (purple)", fontsize=8)
     ax[1, 3].axis("off")
     fig.tight_layout()
     fig.savefig(path, dpi=70)
@@ -216,21 +226,22 @@ def run(root: Path, source: Path) -> dict:
     planes = {"abdomen": (nodes["tjc"] - prm["abdomen_len"], nodes["tjc"]), "thorax": (nodes["tjc"], nodes["cjc"])}
     torso, shell = body_masks(fr_skin, planes, th["axilla_mesh_mm"], th["shoulder_plane_lateral_mm"])
     res = {"schema": "ribcage-fit/1", "generated_by": "analysis/ribcage_fit.py", "inputs": f"sha256:{inputs_hash(root, source)}",
-           "source": {"name": "BodyParts3D v3.0 (20110915)", "subject": "one adult Japanese male", "licence": "CC BY-SA 2.1 JP",
+           "source": {"name": "Visible Human Female CT bones on BodyParts3D triangles", "subject": "one woman; the femoral heads one man's", "placed_by": placed.RESULT,
                       "attribution": "data/skeleton/ATTRIBUTION.md", "parts": len(fit.PARTS)},
            "frame": "CAD workbench, ISB mm: x anterior, y up, z right (cad/workbench/params.json)",
            "height_map": {"bodyparts3d_mm": [round(x, 2) for x in hmap.bp], "freyja_mm": [round(x, 3) for x in hmap.fr],
                           "landmarks": ["femoral head centre / hjc_y", "T12/L1 disc / data/skeleton/tjc_audit.json mean_t12_l1_height_mm",
                                         "C7/T1 disc / cjc_y"]},
            "constants": {"arm_halfwidth_mm": fit.ARM_HALFWIDTH_MM, "smooth_stations": fit.SMOOTH_STATIONS, "station_step_mm": 10.0,
-                         "grid_mm": GRID.h, "shell_mm": SHELL_MM, "hull_half_mm": HULL_HALF_MM, "decimate_mm": DECIMATE_MM},
+                         "grid_mm": GRID.h, "inner_skin": cover.TABLE, "hull_half_mm": HULL_HALF_MM, "decimate_mm": DECIMATE_MM},
            "planes_mm": {k: [round(a, 2), round(b, 2)] for k, (a, b) in planes.items()},
-           "inner_t5_ledger_l": {"thorax": th["inner_volume_l"]["t5"]},
+           "inner_ledger_l": {"thorax": th["inner_volume_l"][ledger.INNER]},
            "fits": {}}
     keep = {}
-    for rule in ("wide", "narrow"):
+    female = placed.load(root)
+    for rule in ("wide",):                    # the name readers know the fit by (memo 108 decision 1); the bones are the placed female ones
         warp = fit.SliceWarp(st, hmap, czb, lateral=rule)
-        fitted = {k: (warp(v), f) for k, (v, f) in src.items()}
+        fitted = {k: female.get(k) or (warp(v), f) for k, (v, f) in src.items()}
         vols, hull, _ = volumes(fitted, shell, planes)
         cage_fit = np.vstack([v for k, (v, _) in fitted.items() if fit.PARTS[k][1] in fit.FRAME])
         depth = fit.soft_tissue(fr_skin, cage_fit, np.arange(1110.0, 1421.0, 20.0))
@@ -247,8 +258,8 @@ def run(root: Path, source: Path) -> dict:
             "volumes": vols}
         keep[rule] = (fitted, hull)
     fitted, hull = keep["wide"]
-    header = [f"GENERATED by analysis/ribcage_fit.py from BodyParts3D v3.0 and {MESH} (inputs sha256:{res['inputs'][7:]}). Do not edit; rerun.",
-              "BodyParts3D, (c) The Database Center for Life Science, licensed under CC Attribution-Share Alike 2.1 Japan; fitted to Freyja (wide rule).",
+    header = [f"GENERATED by analysis/ribcage_fit.py from {placed.RESULT} and {MESH} (inputs sha256:{res['inputs'][7:]}). Do not edit; rerun.",
+              "Shape: Visible Human Female CT, University of Denver, CC BY 4.0. Triangles: BodyParts3D, (c) The Database Center for Life Science, CC BY-SA 2.1 Japan.",
               "CAD workbench frame, mm: x anterior, y up, z right. Insert Mesh with units mm at the origin."]
     res["meshes"] = export_meshes(root, fitted, header)
     (root / OUT_PNG).parent.mkdir(parents=True, exist_ok=True)
@@ -265,7 +276,7 @@ def main(argv=None) -> int:
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(res, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
     v = res["fits"]["wide"]["volumes"]["thorax"]
-    print(f"wrote {OUT_JSON}: thorax t5 {v['inner_t5_l']} l, cage enclosure {v['cage_enclosure_l']} l, frame t3 {v['frame_t3_l']} l, "
+    print(f"wrote {OUT_JSON}: thorax inside the inner skin {v['inner_l']} l, cage enclosure {v['cage_enclosure_l']} l, frame t3 {v['frame_t3_l']} l, "
           f"cavity t3 {v['cavity_t3_l']} l (wide rule)")
     return 0
 

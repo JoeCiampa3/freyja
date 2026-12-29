@@ -3,7 +3,7 @@
  * (/pickers/landmark/, tools/landmark-picker/index.html, served with a policy of its own), on the MakeHuman body from the repo, with no
  * file dialog.
  *
- * - The body: /api/ui/pickers/body hands over data/makehuman/freyja-body-v3.obj and, when it is tracked, Joe's
+ * - The body: /api/ui/pickers/body hands over data/makehuman/freyja-body-v4.obj and, when it is tracked, Joe's
  *   data/makehuman/landmarks.json; the pane posts both into the picker through its one hook (a message from this origin to that frame).
  * - Save: the pane asks the picker for its picks (the same landmarks/1 document its Export button downloads) and starts the T3 action
  *   envelope.landmarks with that document as its body: `fy envelope landmarks --write` validates it again and writes landmarks.json, or

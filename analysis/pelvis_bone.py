@@ -61,7 +61,7 @@ def run(root: Path) -> dict:
     if sha != want:
         raise SystemExit(f"{MESH} is {sha}, and data/skeleton/torso_fit.json names {want}")
     V, F = g.read_obj(root / MESH)
-    inp = trial.load_inputs(root, root / "data/makehuman/freyja-body-v3.obj")
+    inp = trial.load_inputs(root, root / "data/makehuman/freyja-body-v4.obj")
     reg = trial.make_registration(inp, trial.find_features(inp), "chords")
     tm = bd.trunk_map(inp, reg, masses.load_dumas_table1(root))
     o = np.asarray(liveorigin.live_origins(inp, reg, tm)["pelvis"], float)

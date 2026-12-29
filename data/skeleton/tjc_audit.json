@@ -6,13 +6,13 @@
    "sd": 13.0,
    "what": "straight length of the lumbar curve, about T12 to S1, CT, women"
   },
-  "lumbar_lean_deg": 8.39,
-  "trunk_scale": 0.9761
+  "lumbar_lean_deg": 8.38,
+  "trunk_scale": 0.9772
  },
  "estimates_above_tjc_mm": {
-  "lumbar": 50.1,
-  "proportion": 33.8,
-  "rib10": 52.5
+  "lumbar": 50.2,
+  "proportion": 34.0,
+  "rib10": 52.7
  },
  "estimates_sd_mm": {
   "lumbar": 12.9,
@@ -20,13 +20,13 @@
  },
  "estimates_t12_l1_height_mm": {
   "lumbar": 1155.9,
-  "proportion": 1139.6,
+  "proportion": 1139.7,
   "rib10": 1158.3
  },
  "frame": "CAD workbench, ISB mm: x anterior, y up, z right, the mesh posture",
  "generated_by": "analysis/tjc_audit.py",
- "inputs": "sha256:054e2aa18e69",
- "mean_above_tjc_mm": 45.5,
+ "inputs": "sha256:12a08f67fdf5",
+ "mean_above_tjc_mm": 45.6,
  "mean_t12_l1_height_mm": 1151.3,
  "model_tjc_basis": {
   "ansur_tenth_rib_height_mm": 1101.75,
@@ -36,30 +36,30 @@
  },
  "model_tjc_mm": [
   27.3,
-  1105.8,
+  1105.7,
   0.0
  ],
  "refits": {
   "highest estimate": {
    "abdomen": {
-    "cartilage_t0_l": 0.0052,
+    "cartilage_t0_l": 0.0054,
     "frame_t0_outside_shell_l": 0.0,
-    "inner_t5_l": 4.0804,
-    "ribs_t0_l": 0.0029
+    "inner_l": 3.9459,
+    "ribs_t0_l": 0.0031
    },
    "c7_t1_mm": [
-    14.8,
-    1434.2,
+    15.0,
+    1434.6,
     0.7
    ],
-   "lumbar_chord_ljc_to_t12_l1_mm": 178.4,
+   "lumbar_chord_ljc_to_t12_l1_mm": 178.5,
    "rib10_lowest_mm": {
     "l": 1095.8,
     "r": 1095.8
    },
    "skin_to_bone_mm": {
     "0": {
-     "median": 4.4,
+     "median": 4.2,
      "min": -2.9
     },
     "120": {
@@ -67,24 +67,24 @@
      "min": 18.7
     },
     "150": {
-     "median": 31.4,
-     "min": 18.1
+     "median": 34.4,
+     "min": 21.1
     },
     "180": {
-     "median": 15.9,
+     "median": 14.5,
      "min": 6.6
     },
     "30": {
-     "median": 29.7,
+     "median": 33.1,
      "min": 12.9
     },
     "60": {
-     "median": 30.1,
-     "min": 13.8
+     "median": 30.3,
+     "min": 13.6
     },
     "90": {
-     "median": 20.9,
-     "min": 10.9
+     "median": 20.8,
+     "min": 11.9
     }
    },
    "t12_l1_height_set_mm": 1158.3,
@@ -94,119 +94,119 @@
     -0.3
    ],
    "thorax": {
-    "cage_enclosure_l": 9.1309,
-    "cavity_t0_l": 8.3431,
-    "cavity_t3_l": 7.548,
-    "frame_t0_l": 0.7961,
-    "frame_t0_outside_shell_l": 0.0029,
-    "frame_t3_l": 1.7153,
-    "inner_t5_l": 14.4248
+    "cage_enclosure_l": 9.236,
+    "cavity_t0_l": 8.444,
+    "cavity_t3_l": 7.65,
+    "frame_t0_l": 0.8009,
+    "frame_t0_outside_shell_l": 0.0051,
+    "frame_t3_l": 1.7216,
+    "inner_l": 13.668
    },
    "thorax_change_from_memo108_l": {
-    "cage_enclosure_l": 0.1366,
-    "cavity_t0_l": 0.1774,
-    "cavity_t3_l": 0.1712,
-    "frame_t0_l": -0.0437,
-    "frame_t0_outside_shell_l": 0.0008,
-    "frame_t3_l": -0.0476,
-    "inner_t5_l": 0.0
+    "cage_enclosure_l": 0.1293,
+    "cavity_t0_l": 0.1736,
+    "cavity_t3_l": 0.168,
+    "frame_t0_l": -0.0465,
+    "frame_t0_outside_shell_l": 0.0011,
+    "frame_t3_l": -0.0499,
+    "inner_l": 0.0
    },
    "tjc_lumbar_levels_below_t12_l1": 1.43,
    "tjc_minus_t12_l1_mm": [
     -7.5,
-    -50.8,
+    -50.9,
     0.3
    ]
   },
   "lowest estimate": {
    "abdomen": {
-    "cartilage_t0_l": 0.0084,
+    "cartilage_t0_l": 0.0091,
     "frame_t0_outside_shell_l": 0.0,
-    "inner_t5_l": 4.0804,
-    "ribs_t0_l": 0.0074
+    "inner_l": 3.9459,
+    "ribs_t0_l": 0.008
    },
    "c7_t1_mm": [
-    15.1,
-    1434.1,
+    15.2,
+    1434.5,
     0.7
    ],
-   "lumbar_chord_ljc_to_t12_l1_mm": 161.2,
+   "lumbar_chord_ljc_to_t12_l1_mm": 161.4,
    "rib10_lowest_mm": {
-    "l": 1081.2,
-    "r": 1081.2
+    "l": 1081.3,
+    "r": 1081.3
    },
    "skin_to_bone_mm": {
     "0": {
      "median": 3.3,
-     "min": -2.6
+     "min": -2.7
     },
     "120": {
      "median": 27.3,
-     "min": 15.8
+     "min": 15.6
     },
     "150": {
-     "median": 37.3,
-     "min": 16.2
+     "median": 37.2,
+     "min": 16.0
     },
     "180": {
      "median": 13.5,
-     "min": 7.3
+     "min": 7.2
     },
     "30": {
-     "median": 31.1,
-     "min": 11.3
+     "median": 32.7,
+     "min": 11.5
     },
     "60": {
      "median": 34.7,
-     "min": 12.1
+     "min": 12.5
     },
     "90": {
      "median": 25.1,
-     "min": 11.0
+     "min": 12.0
     }
    },
-   "t12_l1_height_set_mm": 1139.6,
+   "t12_l1_height_set_mm": 1139.7,
    "t12_l1_mm": [
     36.8,
-    1139.1,
+    1139.2,
     -0.2
    ],
    "thorax": {
-    "cage_enclosure_l": 9.1689,
-    "cavity_t0_l": 8.3521,
-    "cavity_t3_l": 7.5485,
-    "frame_t0_l": 0.826,
-    "frame_t0_outside_shell_l": 0.0028,
-    "frame_t3_l": 1.7583,
-    "inner_t5_l": 14.4248
+    "cage_enclosure_l": 9.2795,
+    "cavity_t0_l": 8.4565,
+    "cavity_t3_l": 7.6525,
+    "frame_t0_l": 0.8322,
+    "frame_t0_outside_shell_l": 0.0049,
+    "frame_t3_l": 1.7677,
+    "inner_l": 13.668
    },
    "thorax_change_from_memo108_l": {
-    "cage_enclosure_l": 0.1746,
-    "cavity_t0_l": 0.1864,
-    "cavity_t3_l": 0.1717,
-    "frame_t0_l": -0.0138,
-    "frame_t0_outside_shell_l": 0.0007,
-    "frame_t3_l": -0.0046,
-    "inner_t5_l": 0.0
+    "cage_enclosure_l": 0.1728,
+    "cavity_t0_l": 0.1861,
+    "cavity_t3_l": 0.1705,
+    "frame_t0_l": -0.0152,
+    "frame_t0_outside_shell_l": 0.0009,
+    "frame_t3_l": -0.0038,
+    "inner_l": 0.0
    },
-   "tjc_lumbar_levels_below_t12_l1": 1.04,
+   "tjc_lumbar_levels_below_t12_l1": 1.05,
    "tjc_minus_t12_l1_mm": [
     -9.5,
-    -33.3,
+    -33.5,
     0.2
    ]
   },
   "mean of the three": {
    "abdomen": {
-    "cartilage_t0_l": 0.0067,
+    "cartilage_t0_l": 0.0073,
     "frame_t0_outside_shell_l": 0.0,
-    "inner_t5_l": 4.0804,
-    "ribs_t0_l": 0.0043
+    "inner_l": 3.9459,
+    "ribs_t0_l": 0.0047
    },
    "c7_t1_mm": [
-    14.9,
-    1434.2,
-    0.7
+    15.0,
+    1434.7,
+    0.8
    ],
    "lumbar_chord_ljc_to_t12_l1_mm": 172.0,
    "rib10_lowest_mm": {
@@ -215,16 +215,16 @@
    },
    "skin_to_bone_mm": {
     "0": {
-     "median": 4.8,
-     "min": -3.0
+     "median": 5.0,
+     "min": -2.9
     },
     "120": {
-     "median": 28.8,
-     "min": 15.6
+     "median": 30.1,
+     "min": 16.1
     },
     "150": {
-     "median": 29.5,
-     "min": 17.8
+     "median": 31.8,
+     "min": 18.2
     },
     "180": {
      "median": 14.3,
@@ -232,109 +232,109 @@
     },
     "30": {
      "median": 32.9,
-     "min": 12.9
+     "min": 13.0
     },
     "60": {
-     "median": 31.9,
-     "min": 17.0
+     "median": 30.3,
+     "min": 15.0
     },
     "90": {
-     "median": 22.7,
-     "min": 9.9
+     "median": 22.6,
+     "min": 10.9
     }
    },
    "t12_l1_height_set_mm": 1151.3,
    "t12_l1_mm": [
     35.6,
-    1150.0,
+    1150.1,
     -0.3
    ],
    "thorax": {
-    "cage_enclosure_l": 9.0402,
-    "cavity_t0_l": 8.2503,
-    "cavity_t3_l": 7.4605,
-    "frame_t0_l": 0.7978,
-    "frame_t0_outside_shell_l": 0.0027,
-    "frame_t3_l": 1.7129,
-    "inner_t5_l": 14.4248
+    "cage_enclosure_l": 9.1477,
+    "cavity_t0_l": 8.3532,
+    "cavity_t3_l": 7.5634,
+    "frame_t0_l": 0.8024,
+    "frame_t0_outside_shell_l": 0.0049,
+    "frame_t3_l": 1.7202,
+    "inner_l": 13.668
    },
    "thorax_change_from_memo108_l": {
-    "cage_enclosure_l": 0.0459,
-    "cavity_t0_l": 0.0846,
-    "cavity_t3_l": 0.0837,
-    "frame_t0_l": -0.042,
-    "frame_t0_outside_shell_l": 0.0006,
-    "frame_t3_l": -0.05,
-    "inner_t5_l": 0.0
+    "cage_enclosure_l": 0.041,
+    "cavity_t0_l": 0.0828,
+    "cavity_t3_l": 0.0814,
+    "frame_t0_l": -0.045,
+    "frame_t0_outside_shell_l": 0.0009,
+    "frame_t3_l": -0.0513,
+    "inner_l": 0.0
    },
-   "tjc_lumbar_levels_below_t12_l1": 1.29,
+   "tjc_lumbar_levels_below_t12_l1": 1.3,
    "tjc_minus_t12_l1_mm": [
     -8.3,
-    -44.3,
+    -44.4,
     0.3
    ]
   },
   "memo 108 (T12/L1 at the TJC)": {
    "abdomen": {
-    "cartilage_t0_l": 0.0189,
-    "frame_t0_outside_shell_l": 0.0,
-    "inner_t5_l": 4.0804,
-    "ribs_t0_l": 0.0186
+    "cartilage_t0_l": 0.02,
+    "frame_t0_outside_shell_l": 0.0001,
+    "inner_l": 3.9459,
+    "ribs_t0_l": 0.0198
    },
    "c7_t1_mm": [
-    15.3,
-    1434.2,
+    15.4,
+    1434.6,
     0.7
    ],
    "lumbar_chord_ljc_to_t12_l1_mm": 130.1,
    "rib10_lowest_mm": {
     "l": 1054.8,
-    "r": 1054.8
+    "r": 1054.7
    },
    "skin_to_bone_mm": {
     "0": {
      "median": 4.9,
-     "min": -0.7
+     "min": -0.6
     },
     "120": {
      "median": 28.1,
-     "min": 11.1
+     "min": 11.2
     },
     "150": {
-     "median": 33.0,
-     "min": 15.7
+     "median": 32.8,
+     "min": 16.5
     },
     "180": {
-     "median": 16.3,
+     "median": 16.4,
      "min": 7.4
     },
     "30": {
-     "median": 24.5,
-     "min": 7.6
+     "median": 22.4,
+     "min": 7.4
     },
     "60": {
-     "median": 34.3,
-     "min": 12.8
+     "median": 34.4,
+     "min": 13.7
     },
     "90": {
      "median": 23.7,
-     "min": 12.8
+     "min": 13.9
     }
    },
-   "t12_l1_height_set_mm": 1105.8,
+   "t12_l1_height_set_mm": 1105.7,
    "t12_l1_mm": [
     38.7,
-    1107.6,
+    1107.5,
     0.0
    ],
    "thorax": {
-    "cage_enclosure_l": 8.9943,
-    "cavity_t0_l": 8.1657,
-    "cavity_t3_l": 7.3768,
-    "frame_t0_l": 0.8398,
-    "frame_t0_outside_shell_l": 0.0021,
-    "frame_t3_l": 1.7629,
-    "inner_t5_l": 14.4248
+    "cage_enclosure_l": 9.1067,
+    "cavity_t0_l": 8.2704,
+    "cavity_t3_l": 7.482,
+    "frame_t0_l": 0.8474,
+    "frame_t0_outside_shell_l": 0.004,
+    "frame_t3_l": 1.7715,
+    "inner_l": 13.668
    },
    "thorax_change_from_memo108_l": {
     "cage_enclosure_l": 0.0,
@@ -343,7 +343,7 @@
     "frame_t0_l": 0.0,
     "frame_t0_outside_shell_l": 0.0,
     "frame_t3_l": 0.0,
-    "inner_t5_l": 0.0
+    "inner_l": 0.0
    },
    "tjc_lumbar_levels_below_t12_l1": 0.07,
    "tjc_minus_t12_l1_mm": [

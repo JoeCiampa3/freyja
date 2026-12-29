@@ -21,7 +21,7 @@ for _p in (str(REPO / "tools"), str(REPO / "analysis")):
 from characterization import geometry, loads  # noqa: E402
 from characterization.reader import CharacterizationError, Reader  # noqa: E402
 
-ADR_0008 = {"design": 5.00, "nominal": 3.45, "none": 1.90}         # D2 and D7's static torques at forearm horizontal, N m, on the k of the abdomen tilt 3.4 (5.0042 / 3.4496 / 1.8950; memo 113b;
+ADR_0008 = {"design": 5.00, "nominal": 3.45, "none": 1.89}         # memo 172b: 1.8942 at k 1.050687, 1.8950 before; D2 and D7's static torques at forearm horizontal, N m, on the k of the abdomen tilt 3.4 (5.0042 / 3.4496 / 1.8950; memo 113b;
 #                                                                   printed 5.00 / 3.45 / 1.89 at the old k; 5.02 / 3.46 / 1.90 at memo 96's k; 5.01 / 3.45 / 1.90 at the tilt 11.9, memo 104b)
 G_L1_TOL = 0.005                                                   # the brief's G-L1 tolerance, N m
 G_L2_SAMPLES = 2000                                                # the brief's G-L2 minimum
@@ -222,7 +222,7 @@ def test_gl5_removing_a_flag_from_the_inputs_fails_generation():
 def test_gl6_the_shoulder_lateral_row(run):
     c = next(x for x in run["load_cases"]["fall"] if x["case"] == "lc.fall-shoulder-lateral")
     assert c["energy_j"] == 540 and c["flag"] == "structural" and c["basis"] == [{"record": "adr-0025", "clause": "D7(g)"}]
-    assert c["contact"]["station_mm"] == 40.0 and c["contact"]["skin_depth_mm"] == 34.21      # 34.3 before the arm ledger rebuilt on the new k (memo 96); 33.78 at k 1.054395; 33.97 at memo 104b's 36 mm top; 34.0 at memo 106; 34.21 at k 1.051120 (memo 113b)
+    assert c["contact"]["station_mm"] == 40.0 and c["contact"]["skin_depth_mm"] == 39.98      # memo 172b (the joint 24 mm further in, the arm 5 mm thicker); 34.3 before the arm ledger rebuilt on the new k (memo 96); 33.78 at k 1.054395; 33.97 at memo 104b's 36 mm top; 34.0 at memo 106; 34.21 at k 1.051120 (memo 113b)
     assert c["contact"]["normal"] == [0.0, 0.0, -1.0], "the inward normal of a lateral skin point is medial, CAD -z"
     assert c["rating"]["value_n"] == 30000.0 and c["rating"]["basis"] == [{"record": "adr-0025", "clause": "D7(e)"}]
     w = c["wrenches"]

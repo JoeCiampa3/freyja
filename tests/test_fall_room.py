@@ -83,7 +83,7 @@ def test_memo97_f2_a_two_lobed_section_gives_a_right_half_ray_origin():
     seg = _two_lobes()
     whole = seg.section(10.0).chebyshev(0.0)
     assert whole[1] > 0.0                                   # the premise: the whole section's centre is in the left lobe
-    cx, cy, depth = fr.right_half_ray(seg, 10.0)
+    cx, cy, depth, cov = fr.right_half_ray(seg, 10.0)
     assert cy < 0.0
     assert cy == pytest.approx(-60.0, abs=2.0) and cx == pytest.approx(0.0, abs=2.0)
     assert depth == pytest.approx(60.0 + cx, abs=1.0)      # the right lobe's skin along -x from the origin
@@ -140,7 +140,7 @@ def test_g1_every_room_number_names_its_file_mesh_hash_and_shell(outputs):
         for src in z.get("sources", []):
             assert src["mesh_file"] == fr.BASELINE_MESH, name
             assert len(src["inputs_sha256_12"]) == 12, name
-            assert src["file"] and src["column"] and src["shell_mm"] == 5.0, name
+            assert src["file"] and src["column"] and 0.0 <= src["cover_mm"] <= 25.0, name
 
 
 def test_g4_every_zone_has_an_outcome(outputs):
@@ -182,7 +182,7 @@ def test_memo115_the_spine_the_fall_room_reads_is_the_fitted_column(outputs):
 # ---- G5 (shoulder fall arc brief, T1): memo 59's two "mesh SJC x" rows take the SJC from shoulder-room R1's chain -------------------------------
 
 PRE_FIX = ROOT / "tests" / "fixtures" / "falls" / "room_pre_t1.json"   # data/falls/room.json as committed at 8b822f7, before T1
-MEMO68_SJC_X_LEDGER_MM = -26.11                                       # memo 68 finding 3: R1's SJC x in the thorax ledger frame, on the k of the abdomen tilt 3.4 with the hip line 21 mm ahead (memo 68 printed -5.12;
+MEMO68_SJC_X_LEDGER_MM = -17.13                                       # memo 172b: the ball of the bones; before it -26.11, memo 68 finding 3: R1's SJC x in the thorax ledger frame, on the k of the abdomen tilt 3.4 with the hip line 21 mm ahead (memo 68 printed -5.12;
 #                                                                       -5.07 on the k of adr-0040 D6, memo 96; -5.09 at the abdomen tilt 11.9, memo 104b; memo 113b: -21.0 from adr-0048 D1, the ledger
 #                                                                       frame's origin is the model's hip line and the sculpt's thorax sits 21 mm further back in it, and -0.02 from k)
 SJC_X_TOL_MM = 0.01                                                   # G5

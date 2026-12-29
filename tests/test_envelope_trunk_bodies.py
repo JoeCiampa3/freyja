@@ -46,8 +46,8 @@ def test_the_registration_is_the_decided_one(res):
     assert reg["primary_candidate"] == res["cjc_anchor"]
     st = reg["candidates"]["ansur_cervicale"]["modes"]["slope1"]["stretch"]
     assert all(abs(v - 1.0) < 0.08 for v in st.values())
-    assert st["head_neck"] == pytest.approx(265.933324 / (1698.95 - res["mesh_nodes_mm"]["cjc"]), rel=1e-4)       # the head and neck keeps the sheet's length (266.342233 at k 1.052736 before memo 113b's re-closure; 265.738185 before the adr-0040 D6 k re-closure; 266.761886 before memo 104b's)
-    assert res["sheet_nodes_mm"]["vertex"] - res["sheet_nodes_mm"]["cjc"] == pytest.approx(265.933324, abs=1e-3)   # 266.342233 before memo 113b's re-closure (k 1.052736 -> 1.051120); 265.738185 before the k re-closure; 266.761886 before memo 104b's
+    assert st["head_neck"] == pytest.approx(265.823841 / (1698.95 - res["mesh_nodes_mm"]["cjc"]), rel=1e-4)       # the head and neck keeps the sheet's length (266.342233 at k 1.052736 before memo 113b's re-closure; 265.738185 before the adr-0040 D6 k re-closure; 266.761886 before memo 104b's)
+    assert res["sheet_nodes_mm"]["vertex"] - res["sheet_nodes_mm"]["cjc"] == pytest.approx(265.823841, abs=1e-3)   # memo 172b (k 1.050687); 265.933324 at k 1.051120; 266.342233 before memo 113b's re-closure (k 1.052736 -> 1.051120); 265.738185 before the k re-closure; 266.761886 before memo 104b's
 
 
 def test_design_numbers_are_the_sheet_mass_over_the_volumes_and_the_inner_volumes_shrink(res):
@@ -103,10 +103,10 @@ def test_joint_zones_report_each_body_with_and_without_the_slabs(res):
 
 def test_the_shoulder_cut_is_the_vertical_plane_through_the_sjc_with_a_sphere_zone_owned_jointly(res):
     s = res["shoulder"]
-    assert s["plane"]["lateral_mm"] == pytest.approx(192.470091884) and s["plane"]["below_cjc_mm"] == pytest.approx(77.6260591577) and s["plane"]["ahead_of_cjc_mm"] == pytest.approx(13.8238187541)   # 192.328859146 / 77.5690978875 / 13.8136749663 before the k re-closure;
+    assert s["plane"]["lateral_mm"] == pytest.approx(168.6) and s["plane"]["below_cjc_mm"] == pytest.approx(61.27046933727456) and s["plane"]["ahead_of_cjc_mm"] == pytest.approx(22.804124912607783)   # the ball of the bones, memo 172b; the sheet's 192.470091884 / 77.6260591577 / 13.8238187541 before it; 192.328859146 / 77.5690978875 / 13.8136749663 before the k re-closure;
     #   193.069765699 / 77.8679165527 / 13.8668892491 at k 1.054395 (memo 104b); 192.76604051 / 77.7454196534 / 13.8450747328 at k 1.052736 (memo 113b: x k_new / k_old)
-    assert s["plane"]["dumas2015_cross_check"]["lateral_mm"] == pytest.approx(178.0 * 329.000515924 / 313.0)                  # Dumas 2015 Table 1 is a cross-check only (thorax 330.025573857 at k 1.054395, memo 104b; 329.506398422 at k 1.052736, memo 113b)
-    assert s["plane"]["sheet_minus_dumas_mm"]["lateral"] == pytest.approx(5.4, abs=0.1) and s["plane"]["sheet_minus_dumas_mm"]["z"] == pytest.approx(10.7, abs=0.1)
+    assert s["plane"]["dumas2015_cross_check"]["lateral_mm"] == pytest.approx(178.0 * 328.865068528 / 313.0)                  # Dumas 2015 Table 1 is a cross-check only (thorax 330.025573857 at k 1.054395, memo 104b; 329.506398422 at k 1.052736, memo 113b)
+    assert s["plane"]["sheet_minus_dumas_mm"]["lateral"] == pytest.approx(-18.4, abs=0.1) and s["plane"]["sheet_minus_dumas_mm"]["z"] == pytest.approx(19.2, abs=0.1)      # 5.4 and 10.7 before memo 172b
     assert s["sphere_radius_mm"] == bodies.ZONE_H_MM
     assert s["thorax_with_zone_l"] > s["thorax_without_zone_l"] > 0 and s["thorax_in_spheres_l"] == pytest.approx(s["thorax_with_zone_l"] - s["thorax_without_zone_l"])
     g = s["shoulder_girdle_assigned_to_the_arm_side_l"]
@@ -128,7 +128,7 @@ def test_ledgers_are_the_thigh_schema_every_10_mm_with_trunk_directions():
         s = [float(r["s_mm"]) for r in rows]
         assert s[0] == 0.0 and s[-1] == pytest.approx(h["length_mm"], abs=0.06) and all(abs(b - a - 10.0) < 1e-6 for a, b in zip(s[:-2], s[1:-1]))
         assert {"s_mm", "area_mm2", "perimeter_mm", "cheb_r_mm", "hw_ant_mm", "hw_left_mm", "area_t5_mm2", "cheb_r_t10_mm"} <= set(rows[0])
-        assert set(thigh_cols) - {"hw_med_mm", "hw_lat_mm", "r_med_mm", "r_post_med_mm", "r_post_lat_mm", "r_lat_mm", "r_ant_lat_mm", "r_ant_med_mm"} <= set(rows[0])
+        assert set(thigh_cols) - {"hw_med_mm", "hw_lat_mm", "hw_med_cover_mm", "hw_lat_cover_mm", "r_med_mm", "r_post_med_mm", "r_post_lat_mm", "r_lat_mm", "r_ant_lat_mm", "r_ant_med_mm"} <= set(rows[0])
         assert h["segment"] == n and h["cjc_anchor"] == "ansur_cervicale" and h["checks"]["boundary_edges_near_segment"] == 0 and h["inputs_sha256_12"]
         for view in ("sagittal", "coronal"):
             assert (ENV / f"{n}_{view}.png").exists()
@@ -168,5 +168,5 @@ def test_the_whole_body_average_density_is_reported_on_the_robot_and_the_tissue_
     d = bodies_report.whole_body_density(64.94, 52.3315, 2.787)
     assert d["robot_kg_per_l"] == pytest.approx(64.94 / 52.3315) and d["tissue_kg_per_l"] == pytest.approx(64.94 / (52.3315 - 2.787))
     w = res["whole_body_density"]
-    assert w["robot_kg_per_l"] == pytest.approx(1.232, abs=0.002) and w["tissue_kg_per_l"] == pytest.approx(1.301, abs=0.002)        # v3, memo 52; on v2 about 1.24 and 1.311 (memo 32)
+    assert w["robot_kg_per_l"] == pytest.approx(1.2097, abs=0.002) and w["tissue_kg_per_l"] == pytest.approx(1.276, abs=0.002)        # v4, memo 172b, 1.0 l more body; 1.232 and 1.301 on v3, memo 52; on v2 about 1.24 and 1.311 (memo 32)
     assert w["sheet_total_mass_kg"] == pytest.approx(64.94, abs=0.01) and w["v_lung_l"] == pytest.approx(2.787) and "packaging" in w["comparator"]

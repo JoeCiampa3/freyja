@@ -1,4 +1,4 @@
-"""The figure's body: Freyja's MakeHuman v3 mesh in the model's zero pose, with relaxed fingers, texture coordinates and per-body weights.
+"""The figure's body: Freyja's MakeHuman v4 mesh in the model's zero pose, with relaxed fingers, texture coordinates and per-body weights.
 
 The posture comes from tools/envelope/skin.py (the rest maps that put every joint centre on the model's), so the look and the sim pane's skin
 agree wherever this module does not reshape on purpose. It reshapes three things, all display only: the fingers curl to a relaxed hand, the upper
@@ -16,8 +16,8 @@ from envelope import skin
 from . import geom
 
 REPO = Path(__file__).resolve().parents[2]
-BODY_OBJ = REPO / "data/makehuman/freyja-body-v3.obj"
-HELPERS = REPO / "data/makehuman/freyja-body-v3-helpers.obj"
+BODY_OBJ = REPO / "data/makehuman/freyja-body-v4.obj"
+HELPERS = REPO / "data/makehuman/freyja-body-v4-helpers.obj"
 BASE = REPO / "data/makehuman/base.obj"
 N = skin.BODY_VERTICES
 
@@ -57,11 +57,11 @@ def helper_groups(path=BASE) -> dict:
     return {k: np.array(v) for k, v in out.items()}
 
 
-def to_workbench(V_v3_dm: np.ndarray, ref_v3: np.ndarray, ref_wb: np.ndarray) -> np.ndarray:
-    """v3's OBJ frame (dm; x left, y up, z anterior) -> the workbench frame (mm; x anterior, y up, z right). The height offset is read off the
+def to_workbench(V_dm: np.ndarray, ref_obj: np.ndarray, ref_wb: np.ndarray) -> np.ndarray:
+    """The body's OBJ frame (dm; x left, y up, z anterior) -> the workbench frame (mm; x anterior, y up, z right). The height offset is read off the
     two committed copies of the body."""
     turn = lambda P: 100.0 * np.c_[P[:, 2], P[:, 1], -P[:, 0]]     # noqa: E731
-    return turn(V_v3_dm) + (ref_wb - turn(ref_v3)).mean(0)
+    return turn(V_dm) + (ref_wb - turn(ref_obj)).mean(0)
 
 
 def _rot(axis, angle):

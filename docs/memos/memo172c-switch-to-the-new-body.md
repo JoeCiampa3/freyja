@@ -23,7 +23,13 @@ Follows memo 172b. No brief; Joe's messages of 2026-12-29 in the project. Cloud,
 | Ribcage and upper spine bone (l) | 0.98 | 0.79 | |
 | Outward angle a hanging arm needs, armpit rigid / giving (degrees) | 0 | 16 / 6 | the controller holds 1.5 |
 
-**Decisions for you**
+**Decided by Joe, 2026-12-29** (the three below)
+
+1. **Pelvis: 5 mm skin for now**, with the thicker skin logged for a later attempt (`docs/levers.md`). It is done on the switch's pull request: see "After the decisions" at the end, which replaces the pelvis numbers above.
+2. **Soft armpit, arms 8 degrees out.** Passed to the controller's thread.
+3. **The arm-across-the-body map gets its own small job**, after the switch merges.
+
+**The decisions as they were put**
 
 1. **The pelvis.** The skin depths by region cost it 0.36 l, and thinning the skin there back to 5 mm would return most of that. You chose by region everywhere. I recommend leaving it until the hip drive layout is redone,
    because the pelvis was over before this too.
@@ -138,3 +144,29 @@ Every red one, by what clears it:
 | 2 | `test_envelope_arm_bodies`, `test_envelope_trunk_bodies` | the new body's volume from Blender |
 | 6 | `test_shoulder_room` (2), `test_agents_toy` (2), `test_bias`, `test_spine_pivot_layout` | nothing yet: findings 4, 10 and 11 |
 | 2 | `test_workbench` | a cloud font difference, red before this too |
+
+## After the decisions: the pelvis at 5 mm
+
+The skin over the buttocks, hip sides and lower belly is set to 5 mm (10, 9 and 8.5 before). The tops of the thighs keep their depths, which is where the last 0.06 l went. The recommended depths stay in the table beside Joe's.
+
+| | Old body | New body, skin by region | New body, pelvis at 5 mm |
+|---|---|---|---|
+| Room in the pelvis (l) | 5.10 | 4.74 | 5.03 |
+| Pelvis, best body plan (% full) | 103 | 111 | 105 |
+| Room in the belly (l) | | 3.84 | 3.90 |
+| Fall room at the buttocks (mm) | 116.8 | 111.4 | 116.6 |
+| Fall room at the hip (mm) | 157.9 | 153.4 | 157.6 |
+
+- **A backward fall gets its softest landing back.** The buttocks need 113 mm to keep the force under 10 kN. With the thicker skin they had 111 and dropped to the 20 kN class.
+- **The shoulder joint, the model and the sheet cells do not change.** The upper body's bones are fitted under the recommended depths, so Joe's setting for the pelvis can't move them. Without that, the joint moved 0.4 mm for no physical reason: the cover code groups skin samples by depth, and the groups shift when any region's depth changes.
+- Joe's concern, for the later attempt: the glutes change shape a lot from standing to sitting, and 5 mm may look odd there.
+- Joe's sheet, read on 2026-12-29 after he typed the cells, builds the same model bit for bit (06fed58998af).
+- Joe's Blender volume of the new body, 53.6833 l, is entered. Blender 5.3.1 run in the cloud gives the same number, and the repo's own calculation gives 53.679 (0.01 % less, the way the faces are split).
+- The pelvis's edges now need a push of at most 4.9 mm to stay inside the inner skin (7.2 before).
+- On the 288 seed plans of the body plan tests, 72 are now tight instead of over (24 before). All 1,152 current plans are still over, because of the pelvis.
+- The shoulder packaging search is sensitive to changes this small: some layouts that were not chosen came out different. The two in use, and the cable drive built on them, are unchanged.
+- I had left out one step (`tjc_audit.py`) and the spine's typed volume in the body plans, 0.5612 to 0.5611 l. The tests caught both.
+
+**Tests after this change** (the switch, PR 199): `fy test` ran 154 files, 2,824 passed and 213 red, and reused 2,366 tests in 135 files. The 2 that waited for the Blender volume pass now, and `fy envelope gates` passes 35 of 35. The 213 are the table above without that row, plus 3 in `test_proto_qp.py`, which arrived with the faster controller (PR 198) and wait for the model's hash like the other controller tests.
+
+**What is left before PR 199 can merge:** the cells are typed (read back on 2026-12-29, and the sheet builds the tested model exactly) and the volume is in. Next is the PC prompt (memo 172d), then your stamp on `work.upper-arm-characterization`.
