@@ -16,7 +16,7 @@
    "metric": "mean_speed",
    "ok": true,
    "unit": "m/s",
-   "value": 0.5029718
+   "value": 0.5029533
   },
   {
    "limit": null,
@@ -35,123 +35,124 @@
  ],
  "her": {
   "cadence_spm": 77.68624,
-  "double_support_frac": 0.2750417,
+  "double_support_frac": 0.2748313,
   "knee": {
    "by_side": {
     "left": {
-     "hs_deg": 5.588181,
-     "loading_peak_deg": 9.723914,
-     "mid_stance_deg": 4.890525,
-     "stance_min_deg": 4.563103,
+     "hs_deg": 5.587961,
+     "loading_peak_deg": 9.737736,
+     "mid_stance_deg": 4.896206,
+     "stance_min_deg": 4.566149,
      "strides": 10,
-     "swing_peak_deg": 62.2904,
-     "toe_off_deg": 35.17549
+     "swing_peak_deg": 62.25737,
+     "toe_off_deg": 35.14612
     },
     "right": {
-     "hs_deg": 5.397657,
-     "loading_peak_deg": 9.406307,
-     "mid_stance_deg": 4.339573,
-     "stance_min_deg": 4.118292,
+     "hs_deg": 5.398078,
+     "loading_peak_deg": 9.406023,
+     "mid_stance_deg": 4.337934,
+     "stance_min_deg": 4.116406,
      "strides": 9,
-     "swing_peak_deg": 62.34418,
-     "toe_off_deg": 35.254
+     "swing_peak_deg": 62.33069,
+     "toe_off_deg": 35.23766
     }
    },
-   "hs_deg": 5.497933,
-   "loading_peak_deg": 9.573469,
-   "mid_stance_deg": 4.629548,
-   "stance_min_deg": 4.352403,
+   "hs_deg": 5.498016,
+   "loading_peak_deg": 9.580609,
+   "mid_stance_deg": 4.631761,
+   "stance_min_deg": 4.353113,
    "strides": 19,
    "strides_skipped": 0,
-   "swing_peak_deg": 62.31588,
-   "toe_off_deg": 35.21268
+   "swing_peak_deg": 62.2921,
+   "toe_off_deg": 35.18948
   },
-  "mean_speed_mps": 0.5029718,
-  "pelvis_ptp_step_m": 0.0230415,
-  "pelvis_ptp_stride_m": 0.02343707,
+  "mean_speed_mps": 0.5029533,
+  "pelvis_ptp_step_m": 0.02303936,
+  "pelvis_ptp_stride_m": 0.02344714,
   "same_foot_twice": 0,
   "standing_knee_by_side_deg": {
-   "left": 3.029957,
-   "right": 3.742966
+   "left": 3.030108,
+   "right": 3.742533
   },
-  "standing_knee_deg": 3.386462,
-  "step_length_footprint_max_m": 0.3928102,
-  "step_length_footprint_mean_m": 0.3882709,
-  "step_length_footprint_median_m": 0.3883959,
-  "step_length_footprint_min_m": 0.380583,
-  "step_length_m": 0.388464,
+  "standing_knee_deg": 3.386321,
+  "step_length_footprint_max_m": 0.3930758,
+  "step_length_footprint_mean_m": 0.3883061,
+  "step_length_footprint_median_m": 0.3884401,
+  "step_length_footprint_min_m": 0.3808159,
+  "step_length_m": 0.3884497,
   "step_time_s": 0.7723375,
-  "step_width_m": 0.1444847,
-  "step_width_median_m": 0.1412892,
+  "step_width_m": 0.1450378,
+  "step_width_median_m": 0.1423067,
   "steps": 20,
   "torque": {
    "ankle_ie": {
-    "peak_nm": 22.11735,
+    "peak_nm": 21.95938,
     "peak_side": "right",
-    "rms_nm": 4.266873,
+    "rms_nm": 4.30991,
     "rms_side": "right",
-    "stride_peak_median_nm": 18.31619
+    "stride_peak_median_nm": 18.34956
    },
    "ankle_pdflex": {
     "peak_nm": 122.0,
     "peak_side": "right",
-    "rms_nm": 28.52612,
+    "rms_nm": 28.53961,
     "rms_side": "right",
     "stride_peak_median_nm": 122.0
    },
    "hip_aa": {
-    "peak_nm": 77.16035,
+    "peak_nm": 77.10355,
     "peak_side": "right",
-    "rms_nm": 30.478,
+    "rms_nm": 30.45565,
     "rms_side": "left",
-    "stride_peak_median_nm": 76.31664
+    "stride_peak_median_nm": 75.87022
    },
    "hip_fe": {
     "peak_nm": 62.0,
     "peak_side": "right",
-    "rms_nm": 19.60021,
+    "rms_nm": 19.60149,
     "rms_side": "left",
-    "stride_peak_median_nm": 57.00179
+    "stride_peak_median_nm": 56.98339
    },
    "hip_ier": {
     "peak_nm": 21.0,
     "peak_side": "right",
-    "rms_nm": 3.193283,
+    "rms_nm": 3.167483,
     "rms_side": "left",
-    "stride_peak_median_nm": 20.57872
+    "stride_peak_median_nm": 20.37417
    },
    "knee": {
-    "peak_nm": 52.82103,
+    "peak_nm": 52.87908,
     "peak_side": "left",
-    "rms_nm": 18.01206,
+    "rms_nm": 18.01786,
     "rms_side": "left",
-    "stride_peak_median_nm": 48.40162
+    "stride_peak_median_nm": 48.42112
    }
   },
   "touchdowns": 21,
   "trunk": {
-   "pitch_mean_deg": 6.860801,
-   "pitch_range_deg": 0.580912,
-   "pitch_swing_stride_deg": 0.5788572,
+   "pitch_mean_deg": 6.860987,
+   "pitch_range_deg": 0.5853161,
+   "pitch_swing_stride_deg": 0.5760186,
    "standing_pitch_deg": 6.864854
   },
   "window": {
-   "end_s": 24.04754,
+   "end_s": 24.05066,
    "from_m": 2.0,
-   "start_s": 8.142072,
+   "start_s": 8.144607,
    "to_m": 10.0
   }
  },
  "inputs": {
   "controllers": {
-   "sim/controllers/wbc.py": "75597b1ad128fe92",
-   "sim/controllers/wbc_arms.py": "eb0d64fd6c142a43",
-   "sim/controllers/wbc_balance.py": "02a7a481abc82b95",
+   "sim/controllers/wbc.py": "995498ba0512feb6",
+   "sim/controllers/wbc_arms.py": "45770ab60bc61ce5",
+   "sim/controllers/wbc_balance.py": "3b71397f22fd6c7d",
+   "sim/controllers/wbc_dual.py": "acc37d6cc34583c9",
    "sim/controllers/wbc_learn.py": "00e34a38eb7b1f01",
    "sim/controllers/wbc_model.py": "5e53520e4e024cc8",
-   "sim/controllers/wbc_qp.py": "5ab7c70ab338db51",
-   "sim/controllers/wbc_step.py": "58ce6faee99a953a",
-   "sim/controllers/wbc_walk.py": "fbf1e748db483351"
+   "sim/controllers/wbc_qp.py": "89b371bb749b3b82",
+   "sim/controllers/wbc_step.py": "9d8713bc5b9876ae",
+   "sim/controllers/wbc_walk.py": "99a8d62fc463d88b"
   },
   "gates": {
    "sim/scenarios/proto/gates.yaml": "8e5defeeba00460d"
@@ -182,7 +183,7 @@
    "sim/scenarios/proto/arm_limits.yaml": "959e2a55fb0557a7",
    "sim/scenarios/proto/learned.yaml": "c608edd6dac947ed",
    "sim/scenarios/proto/options.yaml": "802c94615273931f",
-   "sim/scenarios/proto/walk-0p5.yaml": "7df4306b6fc3863f"
+   "sim/scenarios/proto/walk-0p5.yaml": "a0f9ac5262332d23"
   }
  },
  "milestone": "walk-0p5",
@@ -284,7 +285,7 @@
    },
    "shown_with": null,
    "unit": "m",
-   "value": 0.388464
+   "value": 0.3884497
   },
   {
    "definition": "mean over the landings of the distance across the start line between the two sole centres; the dataset measures heel marker to heel marker",
@@ -310,7 +311,7 @@
    },
    "shown_with": null,
    "unit": "m",
-   "value": 0.1444847
+   "value": 0.1450378
   },
   {
    "definition": "steps with both feet in contact (protometrics.foot_contacts, the gates' rule) from the first to the last landing of the window; the dataset counts both treadmill plates above its ingest's contact_force_n",
@@ -321,7 +322,7 @@
    "label": "Share of the time with both feet on the ground",
    "mark": "outside",
    "note": "",
-   "outside_by": -0.20583,
+   "outside_by": -0.22687,
    "reference": {
     "hi": 40.43,
     "key": "sensitivity.piecewise_linear.0.5.double_support_frac",
@@ -336,7 +337,7 @@
    },
    "shown_with": null,
    "unit": "%",
-   "value": 27.50417
+   "value": 27.48313
   },
   {
    "definition": "mean pitch of the thorax's long axis from the vertical over the window, forward positive",
@@ -351,7 +352,7 @@
    "reference": null,
    "shown_with": null,
    "unit": "deg",
-   "value": 6.860801
+   "value": 6.860987
   },
   {
    "definition": "largest minus smallest thorax pitch over the window",
@@ -366,7 +367,7 @@
    "reference": null,
    "shown_with": null,
    "unit": "deg",
-   "value": 0.580912
+   "value": 0.5853161
   },
   {
    "definition": "protometrics.trunk_pitch_swing: the largest peak to peak within a stride of the window",
@@ -381,7 +382,7 @@
    "reference": null,
    "shown_with": null,
    "unit": "deg",
-   "value": 0.5788572
+   "value": 0.5760186
   },
   {
    "definition": "mean of both knees over the last 1 s before the command starts; people: their static trial by the dataset's knee zero",
@@ -408,7 +409,7 @@
    },
    "shown_with": null,
    "unit": "deg",
-   "value": 3.386462
+   "value": 3.386321
   },
   {
    "definition": "walk_kinematics.json knee_hs_deg, per stride of either leg, then the mean",
@@ -419,7 +420,7 @@
    "label": "Knee bend when the foot lands (raw angle)",
    "mark": "outside",
    "note": "",
-   "outside_by": -0.426667,
+   "outside_by": -0.426584,
    "reference": {
     "hi": 20.3918,
     "key": "sensitivity.piecewise_linear.0.5.knee_hs_deg",
@@ -434,7 +435,7 @@
    },
    "shown_with": null,
    "unit": "deg",
-   "value": 5.497933
+   "value": 5.498016
   },
   {
    "definition": "the raw angle minus the standing knee: hers minus hers, each person's minus that person's",
@@ -460,7 +461,7 @@
    },
    "shown_with": null,
    "unit": "deg",
-   "value": 2.111471
+   "value": 2.111696
   },
   {
    "definition": "walk_kinematics.json knee_loading_peak_deg, per stride of either leg, then the mean",
@@ -486,7 +487,7 @@
    },
    "shown_with": null,
    "unit": "deg",
-   "value": 9.573469
+   "value": 9.580609
   },
   {
    "definition": "the raw angle minus the standing knee: hers minus hers, each person's minus that person's",
@@ -512,7 +513,7 @@
    },
    "shown_with": null,
    "unit": "deg",
-   "value": 6.187007
+   "value": 6.194288
   },
   {
    "definition": "walk_kinematics.json knee_stance_min_deg, per stride of either leg, then the mean",
@@ -538,7 +539,7 @@
    },
    "shown_with": null,
    "unit": "deg",
-   "value": 4.352403
+   "value": 4.353113
   },
   {
    "definition": "the raw angle minus the standing knee: hers minus hers, each person's minus that person's",
@@ -564,7 +565,7 @@
    },
    "shown_with": null,
    "unit": "deg",
-   "value": 0.9659416
+   "value": 0.9667923
   },
   {
    "definition": "walk_kinematics.json knee_toe_off_deg, per stride of either leg, then the mean",
@@ -590,7 +591,7 @@
    },
    "shown_with": null,
    "unit": "deg",
-   "value": 35.21268
+   "value": 35.18948
   },
   {
    "definition": "the raw angle minus the standing knee: hers minus hers, each person's minus that person's",
@@ -616,7 +617,7 @@
    },
    "shown_with": null,
    "unit": "deg",
-   "value": 31.82622
+   "value": 31.80316
   },
   {
    "definition": "walk_kinematics.json knee_swing_peak_deg, per stride of either leg, then the mean",
@@ -642,7 +643,7 @@
    },
    "shown_with": null,
    "unit": "deg",
-   "value": 62.31588
+   "value": 62.2921
   },
   {
    "definition": "the raw angle minus the standing knee: hers minus hers, each person's minus that person's",
@@ -668,7 +669,7 @@
    },
    "shown_with": null,
    "unit": "deg",
-   "value": 58.92942
+   "value": 58.90578
   },
   {
    "definition": "peak to peak height of the pelvis origin per stride, the mean over the strides (walk_kinematics.json pelvis_ptp_m); per step in her.pelvis_ptp_step_m",
@@ -694,7 +695,7 @@
    },
    "shown_with": null,
    "unit": "mm",
-   "value": 23.43707
+   "value": 23.44714
   },
   {
    "above_p95": 1,
@@ -748,7 +749,7 @@
    },
    "shown_with": null,
    "unit": "N m",
-   "value": 77.16035
+   "value": 77.10355
   },
   {
    "above_p95": 1,
@@ -802,7 +803,7 @@
    },
    "shown_with": null,
    "unit": "N m",
-   "value": 52.82103
+   "value": 52.87908
   },
   {
    "above_p95": 1,
@@ -856,7 +857,7 @@
    },
    "shown_with": null,
    "unit": "N m",
-   "value": 22.11735
+   "value": 21.95938
   },
   {
    "definition": "root mean square torque over the window, the larger of the two sides",
@@ -871,7 +872,7 @@
    "reference": null,
    "shown_with": "torque_hip_fe",
    "unit": "N m",
-   "value": 19.60021
+   "value": 19.60149
   },
   {
    "definition": "root mean square torque over the window, the larger of the two sides",
@@ -886,7 +887,7 @@
    "reference": null,
    "shown_with": "torque_hip_aa",
    "unit": "N m",
-   "value": 30.478
+   "value": 30.45565
   },
   {
    "definition": "root mean square torque over the window, the larger of the two sides",
@@ -901,7 +902,7 @@
    "reference": null,
    "shown_with": "torque_hip_ier",
    "unit": "N m",
-   "value": 3.193283
+   "value": 3.167483
   },
   {
    "definition": "root mean square torque over the window, the larger of the two sides",
@@ -916,7 +917,7 @@
    "reference": null,
    "shown_with": "torque_knee",
    "unit": "N m",
-   "value": 18.01206
+   "value": 18.01786
   },
   {
    "definition": "root mean square torque over the window, the larger of the two sides",
@@ -931,7 +932,7 @@
    "reference": null,
    "shown_with": "torque_ankle_pdflex",
    "unit": "N m",
-   "value": 28.52612
+   "value": 28.53961
   },
   {
    "definition": "root mean square torque over the window, the larger of the two sides",
@@ -946,7 +947,7 @@
    "reference": null,
    "shown_with": "torque_ankle_ie",
    "unit": "N m",
-   "value": 4.266873
+   "value": 4.30991
   }
  ],
  "schema": "proto-scorecard/1",

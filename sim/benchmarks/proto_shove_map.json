@@ -35,14 +35,15 @@
  "generated_by": "fy proto shovemap",
  "inputs": {
   "controllers": {
-   "sim/controllers/wbc.py": "75597b1ad128fe92",
-   "sim/controllers/wbc_arms.py": "eb0d64fd6c142a43",
-   "sim/controllers/wbc_balance.py": "02a7a481abc82b95",
+   "sim/controllers/wbc.py": "995498ba0512feb6",
+   "sim/controllers/wbc_arms.py": "45770ab60bc61ce5",
+   "sim/controllers/wbc_balance.py": "3b71397f22fd6c7d",
+   "sim/controllers/wbc_dual.py": "acc37d6cc34583c9",
    "sim/controllers/wbc_learn.py": "00e34a38eb7b1f01",
    "sim/controllers/wbc_model.py": "5e53520e4e024cc8",
-   "sim/controllers/wbc_qp.py": "5ab7c70ab338db51",
-   "sim/controllers/wbc_step.py": "58ce6faee99a953a",
-   "sim/controllers/wbc_walk.py": "fbf1e748db483351"
+   "sim/controllers/wbc_qp.py": "89b371bb749b3b82",
+   "sim/controllers/wbc_step.py": "9d8713bc5b9876ae",
+   "sim/controllers/wbc_walk.py": "99a8d62fc463d88b"
   },
   "gates": {
    "sim/scenarios/proto/gates.yaml": "8e5defeeba00460d"
@@ -67,8 +68,8 @@
    "sim/scenarios/proto/arm_limits.yaml": "959e2a55fb0557a7",
    "sim/scenarios/proto/learned.yaml": "c608edd6dac947ed",
    "sim/scenarios/proto/options.yaml": "802c94615273931f",
-   "sim/scenarios/proto/stand.yaml": "2638bc370a3f87d0",
-   "sim/scenarios/proto/step.yaml": "0acfc29762a6db8d"
+   "sim/scenarios/proto/stand.yaml": "44cd816bd2b28071",
+   "sim/scenarios/proto/step.yaml": "9ddab7ba7d45e611"
   }
  },
  "on_the_spot": {
@@ -167,15 +168,15 @@
     ],
     [
      0.28125,
-     0
+     1
     ],
     [
-     0.265625,
-     1
+     0.296875,
+     0
     ]
    ],
-   "failed_mps": 0.28125,
-   "survived_mps": 0.265625
+   "failed_mps": 0.296875,
+   "survived_mps": 0.28125
   },
   "157.5": {
    "capped": 0,
@@ -206,11 +207,11 @@
     ],
     [
      0.296875,
-     0
+     1
     ]
    ],
-   "failed_mps": 0.296875,
-   "survived_mps": 0.28125
+   "failed_mps": 0.3125,
+   "survived_mps": 0.296875
   },
   "180": {
    "capped": 0,
@@ -451,11 +452,11 @@
     ],
     [
      0.265625,
-     1
+     0
     ]
    ],
-   "failed_mps": 0.28125,
-   "survived_mps": 0.265625
+   "failed_mps": 0.265625,
+   "survived_mps": 0.25
   },
   "315": {
    "capped": 0,
@@ -743,19 +744,19 @@
     ],
     [
      0.4375,
+     0
+    ],
+    [
+     0.40625,
      1
     ],
     [
-     0.46875,
-     0
-    ],
-    [
-     0.453125,
+     0.421875,
      0
     ]
    ],
-   "failed_mps": 0.453125,
-   "survived_mps": 0.4375
+   "failed_mps": 0.421875,
+   "survived_mps": 0.40625
   },
   "157.5": {
    "capped": 0,
@@ -766,31 +767,31 @@
     ],
     [
      0.5,
+     0
+    ],
+    [
+     0.25,
      1
     ],
     [
-     0.75,
-     0
+     0.375,
+     1
     ],
     [
-     0.625,
-     0
+     0.4375,
+     1
     ],
     [
-     0.5625,
-     0
+     0.46875,
+     1
     ],
     [
-     0.53125,
-     0
-    ],
-    [
-     0.515625,
-     0
+     0.484375,
+     1
     ]
    ],
-   "failed_mps": 0.515625,
-   "survived_mps": 0.5
+   "failed_mps": 0.5,
+   "survived_mps": 0.484375
   },
   "180": {
    "capped": 0,
@@ -957,15 +958,15 @@
     ],
     [
      0.46875,
-     1
+     0
     ],
     [
-     0.484375,
-     0
+     0.453125,
+     1
     ]
    ],
-   "failed_mps": 0.484375,
-   "survived_mps": 0.46875
+   "failed_mps": 0.46875,
+   "survived_mps": 0.453125
   },
   "270": {
    "capped": 0,
@@ -1019,23 +1020,23 @@
     ],
     [
      0.375,
-     0
-    ],
-    [
-     0.3125,
      1
     ],
     [
-     0.34375,
+     0.4375,
      1
     ],
     [
-     0.359375,
-     0
+     0.46875,
+     1
+    ],
+    [
+     0.484375,
+     1
     ]
    ],
-   "failed_mps": 0.359375,
-   "survived_mps": 0.34375
+   "failed_mps": 0.5,
+   "survived_mps": 0.484375
   },
   "315": {
    "capped": 0,
