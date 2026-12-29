@@ -621,7 +621,8 @@ def build(root: Path = ROOT) -> dict:
         segs[n] = field.Segment.load(p)
         if segs[n].meta.get("inputs_sha256_12") != led[n]["inputs_sha256_12"]:
             raise StopAndAsk(f"{n}: the cache was built from inputs {segs[n].meta.get('inputs_sha256_12')}, the ledger from {led[n]['inputs_sha256_12']}")
-    T, A = segs[THORAX], segs[ARM]
+    skin_arm = segs[ARM]                                     # its sd is the distance to the skin; the room below is read under the cover
+    T, A = (segs[n].equivalent(t) for n in (THORAX, ARM))
     snap = snapshot(root)
     model_sjc = np.array([float(snap[f"{SJC_BODY}_pos_{k}"]) * 1000.0 for k in "xyz"])
     sjc, chain, to_model = envelope_sjc(root, T.meta, led[ARM], {ARM: A.meta})
@@ -630,7 +631,7 @@ def build(root: Path = ROOT) -> dict:
     # G-B1: the centre and the lateral skin (u1 is checked per axis)
     d = sjc - model_sjc
     hw_lat = float(read_address(root, SECTIONS_ADDR))
-    ray = A.section(LATERAL_STATION_MM).ray((0.0, 0.0), 270.0)
+    ray = skin_arm.section(LATERAL_STATION_MM).ray((0.0, 0.0), 270.0)
     lateral = abs(sjc[1]) + ray
     g1 = {"sjc_mm": [_mm(v) for v in sjc], "chain": chain, "upper_arm_right_mm": [_mm(v) for v in model_sjc],
           "x_difference_mm": _mm(d[0]), "y_difference_mm": float(f"{d[1]:.6f}") + 0.0, "z_difference_mm": float(f"{d[2]:.6f}") + 0.0,

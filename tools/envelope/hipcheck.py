@@ -101,8 +101,8 @@ def _bodies_under(root, inp, feats, reg, voxel) -> dict:
     names = np.array(decompose.labels(inp.V, inp.F, raster, feats["crotch_apex_mm"], decompose.neck_height(prof, inp.stature_mesh)))
     ax = bodies.axilla(prof, feats["crotch_apex_mm"])
     sh = {"ajc": inp.sheet.ajc, "kjc": inp.sheet.kjc, **trunk.sheet_nodes(inp.sheet)}
-    sj = bodies.sjc(table, inp.sheet)
     tm = bodies.trunk_map(inp, reg, table)
+    sj = bodies.sjc_in_mesh(table, inp, tm)
     pelvis = bodies.build_body(inp, raster, tm, "pelvis", names == "arms", sh, ax["level_mm"], sj["lateral_mm"], voxel)
     return {"hip_target": reg.hip_target, "target_lateral_y_mm": float(reg.shear.dy[-1] + reg.centroids["hjc"][1]), "thigh_volume_l": thigh.seg.volume(0.0) / 1e6,
             "pelvis_volume_l": pelvis.seg.volume(0.0) / 1e6, "thigh_origin_y_mm": float(thigh.origin_xyz[1]), "pelvis_origin_y_mm": float(pelvis.origin_xyz[1])}

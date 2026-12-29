@@ -88,7 +88,7 @@ def _inp(total=10.0):
 
 
 def _fake(v):
-    return SimpleNamespace(seg=SimpleNamespace(volume=lambda t=0.0, s0=0.0, s1=None: v * 1e6))
+    return SimpleNamespace(seg=SimpleNamespace(volume=lambda t=0.0, s0=0.0, s1=None: v * 1e6, cover=None))
 
 
 def _dumas_volumes():

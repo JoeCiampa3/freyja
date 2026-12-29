@@ -167,10 +167,13 @@ def centre_line(V, F, frame, L) -> dict:
     return {"fx": fx, "fy": fy, "first_station_mm": float(P[0, 0]), "last_station_mm": float(P[-1, 0]), "stations": len(P), "residual_rms_mm": [float(np.sqrt((res[:, i] ** 2).mean())) for i in (0, 1)]}
 
 
-def d1_nodes(V, F, sjc, elbow, wrist, L) -> dict:
-    """adr-0042 D1: each joint on the proximal segment's centre line at the joint station, in the frames of the Ruler-chord nodes `elbow` and `wrist` (one pass, not iterated). L: sheet lengths. Mesh frame, mm."""
+def d1_nodes(V, F, sjc, elbow, wrist, L, segments=("upper_arm", "forearm")) -> dict:
+    """adr-0042 D1: each joint on the proximal segment's centre line at the joint station, in the frames of the Ruler-chord nodes `elbow` and `wrist` (one pass, not iterated). L: sheet lengths. Mesh frame, mm.
+    `segments`: those to do; the forearm alone gives the wrist when the elbow is known."""
     out = {"residual_rms_mm": {}}
     for n, name, a, b in (("elbow", "upper_arm", sjc, elbow), ("wrist", "forearm", elbow, wrist)):
+        if name not in segments:
+            continue
         u = np.asarray(b, float) - np.asarray(a, float)
         fr = ArmFrame(a, u, L[name] / np.linalg.norm(u))
         c = centre_line(V, F, fr, L[name])
@@ -209,7 +212,12 @@ def registration(inp, tb, ruler_measures, arm_sheet, side="R") -> dict:
     sjc = np.array([sph["centre_x_mesh_mm"], sgn * tb.sjc["lateral_mm"], z_sjc])
     chord = {"sjc": sjc, "elbow": 0.5 * (P[1] + P[2]), "wrist": P[3]}
     sheet_len = {n: arm_sheet[n]["length_mm"] for n in NAMES}
-    d1 = d1_nodes(V, inp.F, sjc, chord["elbow"], chord["wrist"], sheet_len)
+    if inp.bones is None:
+        d1 = d1_nodes(V, inp.F, sjc, chord["elbow"], chord["wrist"], sheet_len)
+    else:                       # the elbow of the fitted skeleton; D1 still gives the wrist
+        d1 = d1_nodes(V, inp.F, sjc, chord["elbow"], chord["wrist"], sheet_len, ("forearm",))
+        x, y, z = inp.bones["elbow"]
+        d1["elbow"], d1["residual_rms_mm"]["upper_arm"] = np.array([x, -sgn * y, z]), list(inp.bones["residual_rms_mm"])
     elbow, wrist = d1["elbow"], d1["wrist"]
     u_up, u_fo = (elbow - sjc), (wrist - elbow)
     l_mesh = {"upper_arm": float(np.linalg.norm(u_up)), "forearm": float(np.linalg.norm(u_fo))}
@@ -347,7 +355,7 @@ def build_segment(inp, tb, reg, mem, name, voxel=trial.VOXEL_MM, h_zone=ZONE_H_M
         return np.array([0.0, 0.0, -0.5 * L_sheet[name]])
 
     seed = seed_point()
-    seg = field.build_segment(Vf, inp.F, length=length, voxel=voxel, z_top=z_top, margin=trial.MARGIN_MM, xy=xy, region_fn=region, seed_point=seed, full_ray=True)
+    seg = field.build_segment(Vf, inp.F, length=length, voxel=voxel, z_top=z_top, margin=trial.MARGIN_MM, xy=xy, region_fn=region, seed_point=seed, full_ray=True, depth=inp.depth)
     touch = (cand & slab)[inp.F].any(axis=1)
     wt = field.watertight(inp.F, touch)
     checks = {"boundary_edges_near_segment": wt["boundary_edges"], "nonmanifold_edges_near_segment": wt["nonmanifold_edges"],
@@ -374,7 +382,7 @@ def design_in_range(res, rows, name, station_range) -> dict:
     d = bodies.design_numbers(res, keep)
     d["min_inscribed_radius"]["from_station_mm"], d["min_inscribed_radius"]["to_station_mm"] = lo, hi
     d["skin_volume_l"] = res.seg.volume(0.0) / 1e6                 # the volumes are of the whole body, not of the range
-    d["inner_volume_l"] = {f"t{t:g}": res.seg.volume(t) / 1e6 for t in bodies.INNER_MM}
+    d["inner_volume_l"] = ledger.inner_volumes(res.seg, bodies.INNER_MM)
     d["required_density_skin_kg_per_l"] = res.mass_kg / d["skin_volume_l"]
     d["required_density_inner_kg_per_l"] = {t: res.mass_kg / v for t, v in d["inner_volume_l"].items()}
     d["pinch_stations"] = bodies.pinch_stations(keep)

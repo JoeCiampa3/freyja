@@ -551,7 +551,7 @@ def _path_init(root: str, shared: dict):
     """A worker's context: the scalars and frames the build computed, and what does not pickle (the thorax field, the reserved items' signed
     distances), rebuilt here from the same files the build read."""
     root = Path(root)
-    T = field.Segment.load(root / "data" / "envelope" / "cache" / f"{sr.THORAX}.npz")
+    T = field.Segment.load(root / "data" / "envelope" / "cache" / f"{sr.THORAX}.npz").equivalent(shared["t"])
     thorax = sr.Body(sr.THORAX, T, shared["off_T"])
     _UNIT.clear()
     _UNIT.update(shared, seam=Seam(thorax, shared["t"], shared["plane_y"]), module_set=module_items(root / sr.RESERVED))
@@ -643,7 +643,7 @@ def build(root: Path = ROOT, only=None) -> dict:
     cache = {"path": f"data/envelope/cache/{sr.THORAX}.npz", "sha256": hashlib.sha256(raw).hexdigest(), "bytes": len(raw)}
     if cache["sha256"] != read_address(root, ROOM_CACHE_ADDR):
         raise StopAndAsk(f"the thorax cache is not the one {ROOM} was built from")
-    T = field.Segment.load(p)
+    T = field.Segment.load(p).equivalent(t)
     if T.meta.get("inputs_sha256_12") != led[sr.THORAX]["inputs_sha256_12"]:
         raise StopAndAsk(f"thorax: the cache was built from inputs {T.meta.get('inputs_sha256_12')}, the ledger from {led[sr.THORAX]['inputs_sha256_12']}")
 

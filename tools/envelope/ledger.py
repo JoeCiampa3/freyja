@@ -11,6 +11,7 @@ from . import field
 
 STATION_MM = 10.0
 SHELL_MM = (0.0, 3.0, 5.0, 8.0, 10.0)      # shell thicknesses t reported when the sheet has none (the brief)
+INNER = "t5"                               # the inner skin every reader of a ledger works to: adr-0007 D4's flat 5 mm; "cover" (the depth by region, memo 172) once the ledgers are v4's
 DIRECTIONS = (0, 45, 90, 135, 180, 225, 270, 315)   # degrees from +x (anterior) towards +y (left)
 
 
@@ -39,6 +40,16 @@ def stations(length: float):
     return [float(x) for x in s]
 
 
+def inner_tags(seg, shells=SHELL_MM) -> list:
+    """The inner skins a segment's numbers are given for: each flat depth t, and the regional cover where the segment has one."""
+    return [f"t{t:g}" for t in shells if t != 0.0] + ([] if seg.cover is None else ["cover"])
+
+
+def inner_volumes(seg, shells=SHELL_MM) -> dict:
+    """{tag: litres inside that skin}."""
+    return {**{f"t{t:g}": seg.volume(t) / 1e6 for t in shells}, **({} if seg.cover is None else {"cover": seg.under(0.0).volume() / 1e6})}
+
+
 def rows_for(seg: field.Segment, side: str, shells=SHELL_MM):
     names = direction_names(side)
     dirs = {"ant": 0, "post": 180}
@@ -49,6 +60,7 @@ def rows_for(seg: field.Segment, side: str, shells=SHELL_MM):
         dirs["lat" if side == "right" else "med"] = 270
     hw_names = ("ant", "post", "left", "right") if side == "trunk" else ("ant", "post", "med", "lat")
     out = []
+    inner = None if seg.cover is None else seg.under(0.0)
     for s in stations(seg.length):
         sec = seg.section(s)
         cx, cy, r = sec.chebyshev(0.0)
@@ -66,6 +78,9 @@ def rows_for(seg: field.Segment, side: str, shells=SHELL_MM):
             tag = f"t{t:g}"
             row[f"area_{tag}_mm2"] = round(sec.area(t), 1)
             row[f"cheb_r_{tag}_mm"] = round(sec.chebyshev(t)[2], 2)
+        if inner is not None:
+            sec = inner.section(s)
+            row["area_cover_mm2"], row["cheb_r_cover_mm"] = round(sec.area(), 1), round(sec.chebyshev()[2], 2)
         out.append(row)
     return out
 
@@ -100,14 +115,14 @@ def header(res, rows, shells, density_note, mesh_label, ansur_label, inputs_sha,
         "ansur_source": ansur_label,
         "voxel_mm": seg.h,
         "skin_volume_l": round(skin / 1e6, 4),
-        "inner_volume_l": {f"t{t:g}": round(seg.volume(t) / 1e6, 4) for t in shells},
+        "inner_volume_l": {k: round(v, 4) for k, v in inner_volumes(seg, shells).items()},
         "skin_volume_excluding_hip_zone_l": round(seg.volume(0.0, zone, None) / 1e6, 4) if zone else None,
         "sheet_mass_kg": round(mass, 4) if mass else None,
         "min_inscribed_radius": {
             "outside_hip_zone": {**minrow(body, "cheb_r_mm"), "from_station_mm": zone},
             "hip_zone": {**minrow(hip, "cheb_r_mm"), "below_station_mm": zone} if hip else None,
         },
-        "min_inscribed_radius_inner": {f"t{t:g}": minrow(body, f"cheb_r_t{t:g}_mm") for t in shells if t != 0.0},
+        "min_inscribed_radius_inner": {k: minrow(body, f"cheb_r_{k}_mm") for k in inner_tags(seg, shells)},
         "directions": {str(a): n for a, n in direction_names("right").items()},
         "sections_csv": f"{res.name}_R_sections.csv",
         "inputs_sha256_12": inputs_sha,

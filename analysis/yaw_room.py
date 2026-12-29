@@ -52,7 +52,7 @@ sys.path.insert(0, str(ROOT / "analysis"))
 
 import elbow_flexion_clearance as efc  # noqa: E402
 import shoulder_room as sr  # noqa: E402
-from envelope import bodies, field, foreign, joint_poses, registry  # noqa: E402
+from envelope import bodies, field, foreign, joint_poses, ledger, registry  # noqa: E402
 from envelope.sheet import StopAndAsk  # noqa: E402
 from thread.inputs import Inputs  # noqa: E402
 
@@ -101,7 +101,7 @@ INPUTS_DECL = Inputs(
        f"{ARM_LEDGER}#/inputs_sha256_12", f"{ARM_LEDGER}#/joint_zone_volumes_l/zone_h_mm", f"{ARM_LEDGER}#/voxel_mm",
        f"{FORE_LEDGER}#/inputs_sha256_12", f"{FORE_LEDGER}#/joint_zone_volumes_l/zone_h_mm", f"{THORAX_LEDGER}#/axilla_mesh_mm",
        f"{ARM_CAD}#/components/0/id", f"{ARM_CAD}#/components/0/status", f"{ARM_CAD}#/components/0/primitive"]
-    + [f"{ARM_SECTIONS}#/{k}/cheb_r_t5_mm" for k in SECTION_STATIONS]
+    + [f"{ARM_SECTIONS}#/{k}/cheb_r_{ledger.INNER}_mm" for k in SECTION_STATIONS]
     + [f"{ARM_SECTIONS}#/{s:.1f}/{c}" for s in DIP_STATIONS for c in ("cheb_cx_mm", "cheb_cy_mm")],
     [efc.MODEL_FILE, efc.POLARITY_FILE])
 
@@ -430,7 +430,7 @@ def dip(root, A: field.Segment, room: Room) -> list:
     for s in DIP_STATIONS:
         k = f"{s:.1f}"
         cx, cy = float(get(root, f"{ARM_SECTIONS}#/{k}/cheb_cx_mm")), float(get(root, f"{ARM_SECTIONS}#/{k}/cheb_cy_mm"))
-        r_led = float(get(root, f"{ARM_SECTIONS}#/{k}/cheb_r_t5_mm"))
+        r_led = float(get(root, f"{ARM_SECTIONS}#/{k}/cheb_r_{ledger.INNER}_mm"))
         c = np.array([cx, cy, A.z_top - s])
 
         def pts(r, c=c):
@@ -491,7 +491,7 @@ def load(root: Path = ROOT) -> dict:
         cache[n] = {"path": f"data/envelope/cache/{n}.npz", "sha256": hashlib.sha256(p.read_bytes()).hexdigest()}
         if cache[n]["sha256"] != get(root, f"{CLEARANCE}#/provenance/cache/{n}/sha256"):
             raise StopAndAsk(f"the {n} cache is not the one {CLEARANCE} was built from")
-        segs[n] = field.Segment.load(p)
+        segs[n] = field.Segment.load(p).equivalent(t)
         if segs[n].meta.get("inputs_sha256_12") != led[n]:
             raise StopAndAsk(f"{n}: the cache's inputs {segs[n].meta.get('inputs_sha256_12')} are not the ledger's {led[n]}")
     if cache[ARM]["sha256"] != get(root, f"{ROOM}#/cache/{ARM}/sha256"):
@@ -521,7 +521,7 @@ def build(root: Path = ROOT) -> dict:
     for k in SECTION_STATIONS:
         s = float(k) if k != SECTION_STATIONS[-1] else length
         r = room.station(s, rule="ledger")["r_free_mm"]
-        r_led = float(get(root, f"{ARM_SECTIONS}#/{k}/cheb_r_t5_mm"))
+        r_led = float(get(root, f"{ARM_SECTIONS}#/{k}/cheb_r_{ledger.INNER}_mm"))
         g1.append({"key": k, "station_mm": _r(s, 4), "ledger_mm": r_led, "measured_mm": _r(r, 4), "pass": bool(abs(r - r_led) <= LEDGER_PRECISION_MM)})
 
     # A1 at the ledger's stations, and the 1 mm profile for A2
@@ -540,7 +540,7 @@ def build(root: Path = ROOT) -> dict:
         r_led_rule = room.station(s, rule="ledger")["r_skin_mm"]
         st = room.station(s)
         row = {"station_mm": s, "cad_y_mm": _r(cad_y(s, jst)), "below_sjc_mm": _r(s - jst), "in_baseline": bool(s >= s0b),
-               "ledger_cheb_r_t5_mm": float(get(root, f"{ARM_SECTIONS}#/{k}/cheb_r_t5_mm")), "r_skin_ledger_rule_mm": _r(r_led_rule),
+               "ledger_cheb_r_t5_mm": float(get(root, f"{ARM_SECTIONS}#/{k}/cheb_r_{ledger.INNER}_mm")), "r_skin_ledger_rule_mm": _r(r_led_rule),
                "r_free_mm": _r(st["r_free_mm"]), "free_centre_mm": [_r(x) for x in st["free_centre_mm"]] if st["free_centre_mm"] else None,
                "r_skin_mm": _r(st["r_skin_mm"]), "skin_side": st["skin_side"], "skin_kind": st["skin_kind"], "r_m3_mm": _r(st["r_m3_mm"]),
                "harness_limit_mm": _r(st["harness_limit_mm"]), "harness_side": st["harness_side"], "harness": st["harness"],

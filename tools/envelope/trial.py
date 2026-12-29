@@ -8,7 +8,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import anthro, features, field, meshio, register, ruler
+from . import anthro, cover, features, field, meshio, register, ruler
 from .sheet import StopAndAsk
 
 VOXEL_MM = 2.0                      # the brief's voxel
@@ -40,6 +40,25 @@ class Inputs:
     mesh_label: str
     ruler: dict                      # Ruler loop and chord statistics (left leg; heights and lengths carry to the right)
     z_sole_mm: float                 # the sole's height in the original mesh coordinates (to map back to them)
+    depth: np.ndarray | None = None  # the skin's depth at every vertex (`cover.depths_for`); None: adr-0007 D4's one depth
+    bones: dict | None = None        # the right arm's joints off the skeleton fitted in this mesh (`bone_nodes`), in V's frame; None: the sheet's SJC and adr-0042 D1's elbow
+
+
+REFIT = "data/skeleton/skeleton_refit.json"
+
+
+def bone_nodes(root: Path, mesh_label: str) -> dict | None:
+    """{"sjc", "elbow"} of the skeleton fitted in this mesh, right side, (x anterior, y left, z above the sole) mm, and the arm centre line's residuals; None when the
+    fitted skeleton stands in another mesh. The model's SJC comes from the sheet; the mesh's own must not, or the two always agree by construction (memo 154). The elbow
+    comes with it because D1's sections, cut square to the line from this SJC, run into the torso near the shoulder; the refit cuts them on a fixed axis."""
+    path = root / REFIT
+    if not path.exists():
+        return None
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    if doc["body"] != mesh_label:
+        return None
+    to_mesh = lambda p: (float(p[0]), -float(p[2]), float(p[1]))
+    return {"sjc": to_mesh(doc["shoulder_joint"]["ball_mm"]), "elbow": to_mesh(doc["upper_arm"]["elbow_mm"]), "residual_rms_mm": doc["shoulder_joint"]["arm_line_residual_rms_mm"]}
 
 
 def load_inputs(root: Path, mesh_path, snapshot_path=None) -> Inputs:
@@ -58,7 +77,8 @@ def load_inputs(root: Path, mesh_path, snapshot_path=None) -> Inputs:
         label = Path(mesh_path).resolve().relative_to(root.resolve()).as_posix()
     except ValueError:
         label = Path(mesh_path).name
-    return Inputs(V, triangulate(polys), sh, ansur, float(V[:, 2].max()), {**sole, "y_mid_mm": y_mid}, y_mid, label, rs, sole["z_mm"])
+    F = triangulate(polys)
+    return Inputs(V, F, sh, ansur, float(V[:, 2].max()), {**sole, "y_mid_mm": y_mid}, y_mid, label, rs, sole["z_mm"], cover.depths_for(root, label, F), bone_nodes(root, label))
 
 
 def find_features(inp: Inputs) -> dict:
@@ -172,7 +192,7 @@ def build_segment(inp: Inputs, feats: dict, reg: register.Registration, name="th
     xy = (snap(sel[:, 0].min() - SIDE_PAD_MM), sel[:, 0].max() + SIDE_PAD_MM, snap(sel[:, 1].min() - SIDE_PAD_MM), sel[:, 1].max() + SIDE_PAD_MM)
     sp = _seed_point(feats, (u_m + l_m) / 2)
     seed = reg.apply(sp[None, :])[0] - origin
-    seg = field.build_segment(Vs, inp.F, length=L, voxel=voxel, z_top=0.0, margin=MARGIN_MM, xy=xy, region_fn=right_of_midplane, seed_point=seed)
+    seg = field.build_segment(Vs, inp.F, length=L, voxel=voxel, z_top=0.0, margin=MARGIN_MM, xy=xy, region_fn=right_of_midplane, seed_point=seed, depth=inp.depth)
     touch = (inz & right)[inp.F].any(axis=1)
     wt = field.watertight(inp.F, touch)
     checks = {
@@ -225,5 +245,6 @@ def inputs_hash(inp: Inputs, extra: dict) -> str:
     h = hashlib.sha256()
     h.update(np.round(inp.V, 4).tobytes())
     h.update(json.dumps({"sheet": [inp.sheet.ajc, inp.sheet.kjc, inp.sheet.hjc, inp.sheet.lateral_y, inp.sheet.k_pelvis, inp.sheet.thigh_mass_kg],
-                         "ansur": inp.ansur.get("source_sha256_12"), "pelvis_ref_mm": register.DUMAS_PELVIS_LENGTH_MM, "ruler": inp.ruler, **extra}, sort_keys=True).encode())
+                         "ansur": inp.ansur.get("source_sha256_12"), "pelvis_ref_mm": register.DUMAS_PELVIS_LENGTH_MM, "ruler": inp.ruler, **({"bones": inp.bones} if inp.bones else {}),
+                         **({} if inp.depth is None else {"skin_depth": hashlib.sha256(np.round(inp.depth, 4).tobytes()).hexdigest()[:12]}), **extra}, sort_keys=True).encode())
     return h.hexdigest()[:12]

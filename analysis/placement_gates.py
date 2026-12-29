@@ -59,7 +59,7 @@ def pelvis(rules, contents):
 def cage(rules, contents):
     sp = runs.load_space(ROOT, rules["cage"]["segment"], rules, None, False)
     want = json.loads((ROOT / rules["cage"]["file"]).read_text(encoding="utf-8"))["check"]["cage_cover_enclosure_l"]
-    got = sp.litres(sp.inside & (sp.seg.sd >= sp.shell))
+    got = sp.litres(sp.inside & (sp.skin >= 0.0))
     print(f"P7 inside the cage wall: {got:.3f} l against cage_cover's {want} l ({100 * (got / want - 1):+.2f} %)")
 
 

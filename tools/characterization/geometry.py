@@ -259,9 +259,10 @@ class Segment:
                 "rows": [{"angle_deg": r["angle_deg"], "inner_separation_mm": r["inner_separation_mm"], "skin_interpenetration_mm": skin[r["angle_deg"]]} for r in rows]}
 
     def volume(self) -> dict:
+        from envelope import ledger
         shell = self.input_entry("/shell")
         t = float(shell["value"])
-        key = f"t{t:g}"
+        key = f"t{t:g}" if ledger.INNER == "t5" else ledger.INNER
         return {"definition": f"the body envelope inside the {t:g} mm shell (adr-0007 D4), not the free field; read from the ledger, not recomputed",
                 "shell_mm": t, "inner_volume_l": float(self.rd.get(f"{self.ledger}#/inner_volume_l/{key}")),
                 "stations": [self.section_row(r) for r in self.rows]}

@@ -14,6 +14,7 @@ import json
 from pathlib import Path
 
 import numpy as np
+from scipy import ndimage
 from scipy.sparse import coo_matrix
 from scipy.spatial import cKDTree
 
@@ -24,6 +25,8 @@ REGIONS = "data/envelope/skin_depth/skin-regions.json"
 SMOOTH_PASSES = 3              # of half the vertex and half the mean of its neighbours: about two edges, so no step stays between two regions
 BIN_MM = 0.25                  # skin samples are grouped by depth in bins of this width, one tree a bin; the margin is good to half of it
 GRID_MM = 2.0                  # the inside test's voxels
+DEEP_MM = 14.0                 # deeper than this under the skin a grid's margins are interpolated (`on_grid`); past the greatest depth, so the inner skin itself is exact
+FLAT_MESHES = ("freyja-body-v1", "freyja-body-v2", "freyja-body-v3")
 SPACING_MM = 1.5               # skin sampling: a margin reads at most about spacing^2 / (2 x depth) long, 0.2 mm at 5 mm
 
 
@@ -135,6 +138,33 @@ class Cover:
         if (~ins).any():
             out[~ins] = -(dist + self.d[near])[~ins]
         return out
+
+
+def on_grid(C: Cover, o, h, sd, region) -> np.ndarray:
+    """C's margin at the cell centres of a segment's grid (origin o, voxel h, skin distance sd). Exact on every cell of the region within DEEP_MM of the skin; deeper cells
+    are interpolated from every second cell, where the margin is as smooth as the distance. Cells out of the region, or farther than that outside the skin, take
+    sd less the greatest depth: nothing reads them but the interpolation at the region's edge."""
+    sd = np.asarray(sd, float)
+    out = sd - float(C.d.max())
+    deep = region & (sd > DEEP_MM)
+    near = ndimage.binary_dilation(region, iterations=2) & (np.abs(sd) <= DEEP_MM)
+    centre = lambda idx: np.asarray(o, float) + h * (np.asarray(idx) + 0.5)
+    if deep.any():
+        coarse = np.stack(np.meshgrid(*[np.arange(0, n + 1, 2) for n in sd.shape], indexing="ij"), axis=-1)
+        shape = coarse.shape[:3]
+        used = ndimage.maximum_filter(np.pad(deep, [(0, 2)] * 3), size=5)[tuple(np.moveaxis(coarse, -1, 0))]        # the corners of the deep cells' coarse cells
+        val = np.zeros(shape)
+        val[used] = C.margin(centre(coarse[used]))
+        idx = np.argwhere(deep)
+        out[deep] = ndimage.map_coordinates(val, (idx / 2.0).T, order=1, mode="nearest")
+    if near.any():
+        out[near] = C.margin(centre(np.argwhere(near)), inside=sd[near] > 0)
+    return out.astype(np.float32)
+
+
+def depths_for(root, mesh_label: str, F):
+    """The skin's depth at every vertex, or None for the sculpts that carry adr-0007 D4's one depth (v1 to v3)."""
+    return None if Path(mesh_label).stem in FLAT_MESHES else vertex_depths(root, F)
 
 
 def of_mesh(root, V, F, spacing=SPACING_MM) -> Cover:

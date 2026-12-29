@@ -136,7 +136,7 @@ def test_share_ratio_arithmetic_with_stand_in_segments():
     V, F = box(50, 50, 50)                                  # 100 mm cube = 1 l
     sh = SimpleNamespace(total_mass_kg=10.0, thigh_mass_kg=1.0, shank_mass_kg=0.5, foot_mass_kg=0.2, pelvis_mass_kg=1.0)
     inp = SimpleNamespace(V=V, F=F, sheet=sh, stature_mesh=100.0)
-    fake = lambda v: SimpleNamespace(seg=SimpleNamespace(volume=lambda t=0.0, s0=0.0, s1=None: v * 1e6))
+    fake = lambda v: SimpleNamespace(seg=SimpleNamespace(volume=lambda t=0.0, s0=0.0, s1=None: v * 1e6, cover=None))
     consts = {"body_fat_fraction": 0.2, "v_lung_l": 0.1, "blender_volume_m3": 0.001}
     out = masses.report(inp, {"thigh": fake(0.2), "shank": fake(0.1), "foot": fake(0.02)}, consts, mesh_label="data/makehuman/freyja-body-v1.obj")
     D = 4.95 / 4.7
@@ -222,7 +222,7 @@ def test_mass_rows_for_the_new_cuts_carry_sheet_mass_per_skin_volume():
     V, F = box(50, 50, 50)                                  # 1 l
     sh = SimpleNamespace(total_mass_kg=10.0, thigh_mass_kg=1.0, shank_mass_kg=0.5, foot_mass_kg=0.2, pelvis_mass_kg=1.0, abdomen_mass_kg=0.3)
     inp = SimpleNamespace(V=V, F=F, sheet=sh, stature_mesh=100.0)
-    fake = lambda v: SimpleNamespace(seg=SimpleNamespace(volume=lambda t=0.0, s0=0.0, s1=None: v * 1e6))
+    fake = lambda v: SimpleNamespace(seg=SimpleNamespace(volume=lambda t=0.0, s0=0.0, s1=None: v * 1e6, cover=None))
     vols = {"thigh_in": 0.2e6, "thigh_out": 0.1e6, "thigh_crotch": 0.15e6, "pelvis_hjc": 0.3e6, "pelvis_crotch": 0.4e6}
     for top in ("ilio", "ilio_lo", "ilio_hi"):
         vols[f"pelvis_hjc_{top}"], vols[f"pelvis_crotch_{top}"] = 0.35e6, 0.45e6

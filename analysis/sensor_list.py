@@ -9,11 +9,14 @@ segment; the fit-outs of bodyplan/ carry them (tests/test_sensor_list.py keeps t
 from __future__ import annotations
 
 import math
+import sys
 from pathlib import Path
 
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+from envelope import ledger  # noqa: E402
 HOME = ROOT / "data/sensors"
 LEDGER = {"seg.head_neck": "head_neck", "seg.forearm": "forearm_R", "seg.pelvis": "pelvis", "seg.thigh": "thigh_R", "seg.shank": "shank_R", "seg.foot": "foot_R", "seg.thorax": "thorax",
           "seg.abdomen": "abdomen", "seg.upper_arm": "upper_arm_R"}
@@ -137,7 +140,7 @@ def totals(S, cat) -> dict:
         p["mass_g"] += (r["mass_g_each"] or 0) * r["count"]
         p["volume_cm3"] += (r["volume_cm3_each"] or 0) * r["count"]
     for seg, p in per_seg.items():
-        inner = yaml.safe_load((ROOT / "data/envelope" / f"{LEDGER[seg]}.yaml").read_text(encoding="utf-8"))["inner_volume_l"]["t5"]
+        inner = yaml.safe_load((ROOT / "data/envelope" / f"{LEDGER[seg]}.yaml").read_text(encoding="utf-8"))["inner_volume_l"][ledger.INNER]
         p["share_of_inner_volume"] = p["volume_cm3"] / 1000 / (inner * (2 if seg in BILATERAL else 1))
     return {"lines": rows, "items": sum(r["count"] for r in rows), "volume_cm3": sum(p["volume_cm3"] for p in per_seg.values()),
             "mass_g": sum(p["mass_g"] for p in per_seg.values()) + (2 * plates["mass_g"] if s["foot"] == "load-cells" else 0),

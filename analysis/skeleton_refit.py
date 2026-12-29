@@ -20,6 +20,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "analysis")]
@@ -31,6 +32,7 @@ BODY = "data/makehuman/freyja-body-v4.obj"
 PARAMS = "cad/workbench/params.json"
 AUDIT = "data/skeleton/tjc_audit.json"
 ARM_IDS = "data/envelope/arm_bodies.json"
+INPUTS = "data/skeleton/skeleton_refit_inputs.yaml"
 OUT = "data/skeleton/skeleton_refit.json"
 MESHES = "cad/workbench/mesh/skeleton"
 SOLE_MM = 9.96                                  # the body mesh's sole under its own origin (cad/workbench/README.md)
@@ -56,15 +58,27 @@ def to_bench(p):
     return np.array([p[0], p[2], -p[1]])
 
 
-def arm_line(root):
+def previous_joint(root) -> dict:
+    """The shoulder joint and elbow the refit started from, mesh frame. Kept as typed inputs: the registration's own nodes follow this file's result."""
+    d = yaml.safe_load((root / INPUTS).read_text(encoding="utf-8"))["previous_joint"]
+    return {k: np.array(d[k], float) for k in ("sjc", "elbow")}
+
+
+def live_values(root) -> dict:
+    """The generated values the fit reads. The record's hash takes these, not the files' bytes, which also carry the shoulder."""
+    prm = {p["name"]: p["value"] for p in json.loads((root / PARAMS).read_text(encoding="utf-8"))["parameters"]}
+    return {"cjc_mm": [prm[f"cjc_{a}"] for a in "xyz"], "t12_l1_height_mm": json.loads((root / AUDIT).read_text(encoding="utf-8"))["mean_t12_l1_height_mm"],
+            "vertex_ids": json.loads((root / ARM_IDS).read_text(encoding="utf-8"))["registration"]["vertex_ids"]}
+
+
+def arm_line(root, ids):
     """The upper arm's centre line on this body, a property of the skin alone: (a point, its direction down the arm, the elbow, the wrist, the residuals), workbench frame.
 
-    The line is adr-0042 D1's least-squares line through the section centroids, cut square to today's shoulder-to-elbow axis, where the sections are the arm's own. The
+    The line is adr-0042 D1's least-squares line through the section centroids, cut square to the previous shoulder-to-elbow axis (previous_joint), where the sections are the arm's own. The
     elbow is the point of it level with the mesh's elbow landmark (the Ruler chords' ends), the wrist D1's on the forearm from there."""
     inp = trial.load_inputs(root, root / BODY)
-    reg = json.loads((root / ARM_IDS).read_text(encoding="utf-8"))["registration"]
-    ids, V = reg["vertex_ids"], inp.V
-    a, e = (np.asarray(reg["nodes_mesh_mm"][n], float) for n in ("sjc", "elbow"))
+    V, prev = inp.V, previous_joint(root)
+    a, e = prev["sjc"], prev["elbow"]
     L = float(np.linalg.norm(e - a))
     fr = arms.ArmFrame(a, e - a, 1.0)
     c = arms.centre_line(V, inp.F, fr, L)
@@ -99,13 +113,13 @@ def run(root: Path, source: Path) -> dict:
     skin_ct = src.pop("FMA7163")
     V, F = body(root)
     C = cover.of_mesh(root, V, F)
-    prm = {p["name"]: p["value"] for p in json.loads((root / PARAMS).read_text(encoding="utf-8"))["parameters"]}
-    P = lambda n: np.array([prm[f"{n}_x"], prm[f"{n}_y"], prm[f"{n}_z"]])
+    live = live_values(root)
+    cjc, before = np.array(live["cjc_mm"], float), to_bench(previous_joint(root)["sjc"])
     d = fit.disc_centres(src)
     t12, c7 = float(d["t12_l1"][1]), float(d["c7_t1"][1])
-    t12_f = float(json.loads((root / AUDIT).read_text(encoding="utf-8"))["mean_t12_l1_height_mm"])
-    scale = (prm["cjc_y"] - t12_f) / (c7 - t12)
-    hmap = fit.HeightMap(bp=[t12 - (t12_f - LOW_MM) / scale, t12, c7], fr=[LOW_MM, t12_f, prm["cjc_y"]])
+    t12_f = float(live["t12_l1_height_mm"])
+    scale = (cjc[1] - t12_f) / (c7 - t12)
+    hmap = fit.HeightMap(bp=[t12 - (t12_f - LOW_MM) / scale, t12, c7], fr=[LOW_MM, t12_f, cjc[1]])
     cage = np.vstack([v for k, (v, _) in src.items() if fit.PARTS[k][1] in fit.FRAME])
     st = fit.stations((V, F), skin_ct, cage, hmap, STATIONS)
     warp = girdle.TorsoWarp(st, hmap, float(np.median([fit.body_centre(src[k][0])[2] for k in fit.SPINE_ORDER])), scale)
@@ -115,7 +129,7 @@ def run(root: Path, source: Path) -> dict:
     x, cost = sh.solve(scale)
     ball, radius = sh.ball(x)
     clav, scap, s = sh.maps(x)
-    p0, t0, elb, wrist, line_res = arm_line(root)
+    p0, t0, elb, wrist, line_res = arm_line(root, live["vertex_ids"])
     hum, s_hum = humerus_map(src[girdle.HUMERUS][0], sh.ball0, ball, elb)
     placed |= {girdle.CLAVICLE: clav(src[girdle.CLAVICLE][0]), girdle.SCAPULA: scap(src[girdle.SCAPULA][0]), girdle.HUMERUS: hum(src[girdle.HUMERUS][0])}
     bones = {}
@@ -139,24 +153,25 @@ def run(root: Path, source: Path) -> dict:
     discs = fit.disc_centres({k: (placed[k], None) for k in fit.SPINE_ORDER})
     sc, cage_v = placed[girdle.SCAPULA], np.vstack([v for k, v in placed.items() if fit.PARTS[k][1] == "ribs"])
     h = hashlib.sha256()
-    for rel in (BODY, PARAMS, AUDIT, ARM_IDS, cover.TABLE, cover.REGIONS, *CODE):
+    h.update(json.dumps(live, sort_keys=True).encode())
+    for rel in (BODY, INPUTS, cover.TABLE, cover.REGIONS, *CODE):
         h.update((root / rel).read_bytes())
     for k in sorted(set(src) | {"FMA7163"}):
         h.update((source / f"{k}.stl").read_bytes())
     res = {"schema": "skeleton-refit/1", "generated_by": "analysis/skeleton_refit.py", "inputs": f"sha256:{h.hexdigest()[:12]}",
            "source": "Visible Human Female CT bones on BodyParts3D triangles (data/skeleton/ATTRIBUTION.md)", "body": BODY,
            "frame": "CAD workbench, mm: x forward, y up, z right",
-           "height_map": {"scan_mm": [round(t12, 2), round(c7, 2)], "freyja_mm": [round(t12_f, 2), round(prm["cjc_y"], 2)], "scale": round(scale, 4)},
+           "height_map": {"scan_mm": [round(t12, 2), round(c7, 2)], "freyja_mm": [round(t12_f, 2), round(cjc[1], 2)], "scale": round(scale, 4)},
            "torso": {"notes": {k: round(v, 3) for k, v in warp.notes.items()}, "cage_half_width_mm": round(float(np.abs(cage_v[:, 2]).max()), 1),
                      "c7_t1_disc_mm": r1(discs["c7_t1"]), "t12_l1_disc_mm": r1(discs["t12_l1"]),
-                     "cjc_minus_c7_t1_disc_mm": r1(P("cjc") - discs["c7_t1"])},
+                     "cjc_minus_c7_t1_disc_mm": r1(cjc - discs["c7_t1"])},
            "shoulder_fit": {"clavicle_turn_deg": r1(np.degrees(x[:3])), "scapula_turn_deg": r1(np.degrees(x[3:6])), "scale": round(float(s), 3), "cost": round(cost, 2),
                             "rib_gap_mm": {"scapula": round(float(sh.rib_gap(sc).min()), 1), "clavicle": round(float(sh.rib_tree.query(placed[girdle.CLAVICLE])[0].min()), 1)},
                             "acromion_half_breadth_mm": round(float(sc[sc[:, 1] > ball[1]][:, 2].max()), 1)},
-           "shoulder_joint": {"ball_mm": r1(ball), "ball_radius_mm": round(radius, 1), "today_mm": r1(P("sjc")), "ball_minus_today_mm": r1(ball - P("sjc")),
-                              "off_arm_middle_line_mm": round(off_line(ball, p0, t0), 1), "today_off_arm_middle_line_mm": round(off_line(P("sjc"), p0, t0), 1),
+           "shoulder_joint": {"ball_mm": r1(ball), "ball_radius_mm": round(radius, 1), "today_mm": r1(before), "ball_minus_today_mm": r1(ball - before),
+                              "off_arm_middle_line_mm": round(off_line(ball, p0, t0), 1), "today_off_arm_middle_line_mm": round(off_line(before, p0, t0), 1),
                               "arm_line_residual_rms_mm": r1(line_res)},
-           "upper_arm": {"elbow_mm": r1(elb), "wrist_mm": r1(wrist), "ball_to_elbow_mm": round(float(np.linalg.norm(elb - ball)), 1), "today_to_elbow_mm": round(float(np.linalg.norm(elb - P("sjc"))), 1), "humerus_scale": round(s_hum, 3),
+           "upper_arm": {"elbow_mm": r1(elb), "wrist_mm": r1(wrist), "ball_to_elbow_mm": round(float(np.linalg.norm(elb - ball)), 1), "today_to_elbow_mm": round(float(np.linalg.norm(elb - before)), 1), "humerus_scale": round(s_hum, 3),
                          "forearm_mm": round(float(np.linalg.norm(wrist - elb)), 1)},
            "sensitivity": sens, "largest_shift_in_sensitivity_mm": r1(np.max([np.abs(np.array(v["ball_mm"]) - ball) for v in sens.values()], axis=0)), "bones": bones}
     out = root / MESHES

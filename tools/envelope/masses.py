@@ -15,6 +15,7 @@ from pathlib import Path
 
 import numpy as np
 
+from . import ledger
 from .sheet import StopAndAsk
 
 PATH = "data/envelope/body_density.json"
@@ -141,7 +142,7 @@ def report(inp, results: dict, constants: dict, cuts: dict | None = None, densit
 
     for name, r in results.items():
         add(name, r.seg.volume(0.0) / 1e6, mass[name], densities[name])
-        rows[name]["inner_volume_l"] = {f"t{t:g}": r.seg.volume(t) / 1e6 for t in (3.0, 5.0, 8.0, 10.0)}
+        rows[name]["inner_volume_l"] = ledger.inner_volumes(r.seg, (3.0, 5.0, 8.0, 10.0))
     if cuts:
         v = cuts["volumes_mm3"]
         m_tp = 2 * mass["thigh"] + mass["pelvis"]

@@ -1,0 +1,8 @@
+# Inputs of analysis/skeleton_refit.py that must not follow its own result (memo 172).
+# The refit sets the mesh's shoulder joint, and arm_bodies.json's nodes and the workbench's sjc then come from it. So the joint it started from is kept here.
+schema: skeleton-refit-inputs/1
+previous_joint:
+  source: "data/envelope/arm_bodies.json#/registration/nodes_mesh_mm on main at 655c3be8 (v3 body, the sheet's shoulder cells)"
+  frame: "the envelope's mesh frame, mm: x anterior, y left, z above the sole; the right arm"
+  sjc: [15.519693841492217, -192.470091884, 1349.2603674921802]
+  elbow: [25.451217897277235, -345.80439420438404, 1145.5617836919478]
