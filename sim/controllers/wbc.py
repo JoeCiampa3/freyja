@@ -71,6 +71,7 @@ wbc_qp = _helper("wbc_qp")
 wbc_step = _helper("wbc_step")
 wbc_walk = _helper("wbc_walk")
 wbc_learn = _helper("wbc_learn")
+wbc_ground = _helper("wbc_ground")
 wbc_arms = _helper("wbc_arms")
 SIDES = wbc_model.SIDES
 LEG = ("hip_fe", "hip_aa", "hip_ier", "knee", "ankle_pdflex", "ankle_ie")
@@ -106,13 +107,17 @@ def rotmat(v) -> np.ndarray:
                      [c * x * z - s * y, c * y * z + s * x, 1.0 - c * (x * x + y * y)]])
 
 
-def foot_level_acc(R, kp) -> np.ndarray:
-    """The angular acceleration (world, rad/s^2) that turns a foot with rotation R back to flat on a level floor at its own
-    heading: kp times the tilt, about a horizontal axis only."""
+def foot_level_acc(R, kp, normal=None) -> np.ndarray:
+    """The angular acceleration (world, rad/s^2) that turns a foot with rotation R back to flat on the floor at its own heading: kp
+    times the tilt, about an axis in the floor only. normal: the floor's, (3,); None: a level floor."""
     R = np.asarray(R, dtype=float)
     yaw = math.atan2(R[1, 0], R[0, 0])
     c, s = math.cos(yaw), math.sin(yaw)
     flat = np.array([[c, -s, 0.0], [s, c, 0.0], [0.0, 0.0, 1.0]])
+    if normal is not None and (normal[0] or normal[1]):
+        ahead = np.array([c, s, -(c * normal[0] + s * normal[1]) / normal[2]])
+        ahead /= np.linalg.norm(ahead)
+        flat = np.column_stack((ahead, np.cross(normal, ahead), normal))
     return float(kp) * rotvec(flat @ R.T)
 
 
@@ -153,6 +158,8 @@ class Controller:
         # the learned changes to a walking step (wbc_learn), only with walk_learned
         self.policy = wbc_learn.StepPolicy(self.p_walk["walk_learned"]) if self.p_walk.get("walk_learned") else None
         self.stepper.tune = self._step_changes if self.policy is not None else None
+        # memo 129u: what she feels of the floor under each foot while she walks, and the touchdown it was last cleared for
+        self.ground, self._landing_felt = wbc_ground.Ground(self.p_walk, SIDES, r.mass * r.g, self.rate_hz, p["friction_mu"]), None
         self._sagittal_leg = np.array([_base(n) in ("hip_fe", "knee", "ankle_pdflex") for n in r.hinge_names])
         self.leg = {s: np.array([_base(n) in LEG and n.endswith("_" + s) for n in r.actuated]) for s in SIDES}
         self.ankle = {s: np.array([_base(n) in ANKLE and n.endswith("_" + s) for n in r.actuated]) for s in SIDES}
@@ -646,11 +653,12 @@ class Controller:
 
     def _grip_shares(self, push, state) -> np.ndarray:
         """Each contact point's share of friction_mu, (n_points,): walk_pushoff_mu_share under the foot that pushes off, from the
-        other's touchdown to its own lift (M3 session 2), 1 under every other."""
-        out = np.ones(self.n_points)
+        other's touchdown to its own lift (M3 session 2), 1 under every other; all of it less on a floor she slid on while walking
+        (wbc_ground)."""
+        out = np.full(self.n_points, self.ground.grip_share() if self._walk_set else 1.0)
         if push is not None and state != "swing":
             k = SIDES.index(push["side"])
-            out[4 * k:4 * k + 4] = float(self.p["walk_pushoff_mu_share"])
+            out[4 * k:4 * k + 4] *= float(self.p["walk_pushoff_mu_share"])
         return out
 
     def _tip_roll(self, t, side, pitch, toe_m, hinge_m) -> tuple:
@@ -670,7 +678,7 @@ class Controller:
             T = min(T, float(p["walk_tip_low_bend_s"]) + min(max((bend - lo) / (hi - lo), 0.0), 1.0) * T)
         s, ds, _ = wbc_step._smooth5((t - self.stepper.t_lift) / T)
         up = max(pitch - bend * (1.0 - s), 0.0)            # the toe box's pitch on its tip
-        return (float(self.ref["floor_z"]) + toe_m * math.sin(up) + hinge_m * math.cos(up) + clear * s,
+        return (self._floor_at_toe(side) + toe_m * math.sin(up) + hinge_m * math.cos(up) + clear * s,
                 toe_m * math.cos(up) * bend * ds / T + clear * ds / T)
 
     def _push_hull(self, st, frames, feet, margin, ceiling) -> np.ndarray:
@@ -786,6 +794,31 @@ class Controller:
                 out[list(r.passive_dofs).index(dof)] = -float(self.p["foot_kd_per_s"]) * float(r.qvel[dof])
         return out
 
+    def _feel_floor(self, t, st, frames, force):
+        """Memo 129u: while she walks, each sole that lies on the floor tells its slope and height, and whether it slides (wbc_ground)."""
+        if self._landing_felt != st.t_touchdown:
+            self._landing_felt = st.t_touchdown
+            if st.landed is not None:
+                self.ground.touched(st.landed)
+        if not st.walking():
+            return
+        for s in SIDES:
+            if self.toe[s] or (st.state == "swing" and s == st.swing):
+                self.ground.slides[s] = 0
+                continue
+            c, R = frames[s]
+            f = np.asarray(force[s], dtype=float)
+            v = (self.robot.jac_point(self.robot.foot[s], c)[0] @ self.robot.qvel)[:2]
+            self.ground.feel(s, f[2], R, c, self.ref["floor_z"])
+            self.ground.slide(s, f, float(np.linalg.norm(v)), t - st.t_touchdown if s == st.landed else math.inf)
+
+    def _floor_at_toe(self, side) -> float:
+        """The floor's height (world z) under the tip of a foot's toe, as far as she has felt it."""
+        z = float(self.ref["floor_z"])
+        if self.ground.over[side][1] is None:
+            return z
+        return z + self.ground.height(side, self._toe_tip_points(side, self.p["toe_tip_contact_inset_m"]).mean(axis=0))
+
     def _toe_states(self) -> dict:
         """Each toe in the plan (M2 session 3 pass 5): 'roll' on a foot rolling on its ball (its box a contact, zero torque); 'tip' on
         a swing foot whose toe, bent at lift-off, still presses its tip on the floor (the tip a contact, zero torque) until the toe
@@ -801,7 +834,7 @@ class Controller:
                 out[s] = "roll"
                 continue
             if st.state == "swing" and s == st.swing and self._tip[s]:
-                tip_z = float(self._toe_tip_points(s, self.p["toe_tip_contact_inset_m"])[:, 2].min()) - float(self.ref["floor_z"])
+                tip_z = float(self._toe_tip_points(s, self.p["toe_tip_contact_inset_m"])[:, 2].min()) - self._floor_at_toe(s)
                 self._tip[s] = q > lock and tip_z <= 0.005
             elif not (st.state == "swing" and s == st.swing):
                 self._tip[s] = False
@@ -926,7 +959,14 @@ class Controller:
         state = wbc_learn.step_state(xi=xi, xi_ref=wk.last["xi_ref"], vcom=vcom, speed=wk.v, forward=f, outward=wbc_walk.LEFT_SIGN[side] * n,
                                      late_s=self.stepper.last_late, miss_m=wk.miss, hip_height_m=float(r.body_pos(b)[2]) - floor_z,
                                      pelvis_R=r.body_rot(b), pelvis_rate=r.qvel[3:6])
-        return self.policy.changes(state, wk.v)
+        change = self.policy.changes(state, wk.v)
+        # memo 129u: a hole or a slope tips her forward, and longer steps alone came down too late to stop it (1.4 to 1.8 m/s in three
+        # steps): the further her capture point is ahead of the plan's, the sooner this step lands
+        hurry = float(self.p.get("walk_hurry_per_m", 0.0))
+        if hurry > 0.0:
+            ahead = max(0.0, state["ahead_error_m"] - float(self.p["walk_hurry_from_m"]))
+            change = change - np.array([0.0, 0.0, min(hurry * ahead, float(self.p["walk_hurry_most"]))]) * self.policy.share(wk.v)
+        return change
 
     def _trail_cap(self, vcom):
         """The most load of the rear foot in a walking double support, N, or None: she pushes off less when she is too fast. The cap
@@ -1040,6 +1080,7 @@ class Controller:
         if self.stepper.walking() != self._walk_set:
             self._walk_set = not self._walk_set
             self.p = self.stepper.p = self.p_walk if self._walk_set else self.p_stand
+            self.ground.slippery = False                           # a new walk starts on a good floor until a foot slides
         self.tau_max = self.qp.tau_max = self._torque_ceiling()
         r, p = self.robot, self.p
         t = float(obs["t"])
@@ -1105,6 +1146,7 @@ class Controller:
             self.toe = {s: s == push["side"] for s in SIDES}
             self.anchor = {s: None if not self.toe[s] else self.anchor.get(s) if self.anchor.get(s) is not None else self._pivot(s)
                            for s in SIDES}
+        self._feel_floor(t, st, frames, obs["foot_force"])
         self.toe_state = self._toe_states()
         if st.state == "swing" and self.toe_state.get(st.swing) == "tip":
             # M2 session 2 pass 7: the swing proper begins when the toe leaves the floor: its trajectory's clock is held at the
@@ -1287,26 +1329,26 @@ class Controller:
                 jpp, _ = r.jac_point(r.foot[s], a)
                 jdpp, _ = r.jacdot_point(r.foot[s], a)
                 ax, az = R[:, 0], np.array([0.0, 0.0, 1.0])
-                lev = foot_level_acc(R, kp_)
+                lev = foot_level_acc(R, kp_, self.ground.normal[s])
                 om, dr = jr @ qd, jdr @ qd
                 if self._heel_down(s):
                     ay = R[:, 1]
                     kh = float(p["step_heel_down_kp_per_s2"])
                     row6 = ay @ jr
-                    b6 = float(ay @ (foot_level_acc(R, kh) - dr - 2.0 * math.sqrt(kh) * om))
+                    b6 = float(ay @ (foot_level_acc(R, kh, self.ground.normal[s]) - dr - 2.0 * math.sqrt(kh) * om))
                 else:
                     _, TR = r.toe_frame(s)
                     _, jrt = r.jac_point(r.toe[s], r.body_pos(r.toe[s]))
                     _, jdrt = r.jacdot_point(r.toe[s], r.body_pos(r.toe[s]))
                     ay = TR[:, 1]
                     row6 = ay @ jrt
-                    b6 = float(ay @ (foot_level_acc(TR, kp_) - jdrt @ qd - kd * (jrt @ qd)))
+                    b6 = float(ay @ (foot_level_acc(TR, kp_, self.ground.normal[s]) - jdrt @ qd - kd * (jrt @ qd)))
                 Jt = np.vstack([jpp, ax @ jr, az @ jr, row6])
                 pull = float(p["foot_anchor_kp_per_s2"]) * (self.anchor[s] - a)
                 bt = np.concatenate([-(jdpp @ qd) - kd * (jpp @ qd) + pull, [ax @ (lev - dr - kd * om), az @ (lev - dr - kd * om)], [b6]])
                 foot_eq.append((Jt, bt))
             elif support[s]:
-                level = np.concatenate([np.zeros(3), foot_level_acc(R, float(p["foot_level_kp_per_s2"]))])
+                level = np.concatenate([np.zeros(3), foot_level_acc(R, float(p["foot_level_kp_per_s2"]), self.ground.normal[s])])
                 foot_eq.append((J6, -drift - float(p["foot_kd_per_s"]) * v6 + level))
             else:
                 if self.toe_state[s] == "tip":
@@ -1325,7 +1367,7 @@ class Controller:
                     Jt = np.vstack([jpt, TR[:, 0] @ jrt, az @ jrt, np.zeros(r.nv)])
                     bt = np.concatenate([-(jdpt @ qd) - kd * (jpt @ qd), [TR[:, 0] @ (-drt - kd * omt), az @ (-drt - kd * omt)], [0.0]])
                     if free:
-                        low = float(self._toe_tip_points(s, p["toe_tip_contact_inset_m"])[:, 2].min()) - float(ref["floor_z"])
+                        low = float(self._toe_tip_points(s, p["toe_tip_contact_inset_m"])[:, 2].min()) - self._floor_at_toe(s)
                         bt[2] += self._tip_hold_acc(low, float(jpt[2] @ qd))
                         # M4: a toe tip pressed with 50 to 150 N does not hold the foot's roll and yaw, as those two rows have it: the
                         # ankle, given no torque, spun at 18 rad/s and 7 deg past its stop. The ankle holds them instead (below)
@@ -1401,7 +1443,7 @@ class Controller:
                         tasks.append(("swing", np.vstack(rows), np.array(want), float(p["w_swing_foot"])))
                         swing_rows = len(rows)
                         continue
-                    hz = float(ref["floor_z"]) + lt * math.sin(max(pitch, 0.0)) + th_z * math.cos(pitch) + float(p["toe_tip_clear_m"])
+                    hz = self._floor_at_toe(s) + lt * math.sin(max(pitch, 0.0)) + th_z * math.cos(pitch) + float(p["toe_tip_clear_m"])
                     az = float(p["swing_kp"]) * (hz - float(hp[2])) - float(p["swing_kd"]) * float(jph[2] @ qd) - float(jdph[2] @ qd)
                     # Pass 7: and the foot's pitch held at its pitch at lift-off (swing_rot_kp, swing_rot_kd), so that the hinge rises
                     # by straightening the toe; with the height row alone the knee turned the whole foot about the toe's tip (pitch 14
