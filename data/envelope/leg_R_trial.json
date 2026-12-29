@@ -440,9 +440,9 @@
    "pass": true
   },
   {
-   "detail": "no Blender volume for data/makehuman/freyja-body-v4.obj in data/envelope/body_density.json",
+   "detail": "computed 53.6790 l, Blender 53.6833 l (-0.0079%)",
    "gate": "6 mesh volume matches Joe's Blender volume within 0.5%",
-   "pass": false
+   "pass": true
   },
   {
    "detail": "topology vs base.obj: identical; boundary edges near the body 0 (whole body 0); non-manifold 0; odd-parity columns 0",
@@ -629,7 +629,7 @@
  },
  "input_files": {
   "data/ansur2/ratios.json": "0023d351b944",
-  "data/envelope/body_density.json": "9acf1543ec61",
+  "data/envelope/body_density.json": "78796b36b01f",
   "data/envelope/dumas2015_table1_female.json": "5956f4dff76b",
   "data/envelope/examples/arm_union_feasible_poses.csv": "80c78fc1622e",
   "data/envelope/examples/arm_union_infeasible_poses.csv": "8669fbf19173",
@@ -658,7 +658,7 @@
   "data/makehuman/ruler_measures.json": "40a7a4dc08c9",
   "params/snapshot.csv": "aae7330c6503"
  },
- "inputs": "sha256:0106bb9cfb8d",
+ "inputs": "sha256:95dd028172df",
  "knee_anchor_mass_sensitivity": {
   "ansur": {
    "cases": {
@@ -833,9 +833,9 @@
   }
  },
  "mass_base": {
-  "blender_relative_difference": null,
-  "blender_volume_l": null,
-  "blender_within_tolerance": null,
+  "blender_relative_difference": -7.944801805370626e-05,
+  "blender_volume_l": 53.6833,
+  "blender_within_tolerance": true,
   "cases": {
    "f=0.15": {
     "body_density_kg_per_l": 1.064516129032258,
@@ -1106,7 +1106,7 @@
      }
     },
     "inner_volume_l": {
-     "cover": 0.37181420636367796,
+     "cover": 0.3718211147072315,
      "t10": 0.22240080690279637,
      "t3": 0.44090202706741893,
      "t5": 0.3670676805990192,
@@ -1767,7 +1767,7 @@
      }
     },
     "inner_volume_l": {
-     "cover": 1.9401169522211088,
+     "cover": 1.9395788445808424,
      "t10": 1.4703487780434659,
      "t3": 2.1469213746974347,
      "t5": 1.939002045369699,
@@ -1804,7 +1804,7 @@
      }
     },
     "inner_volume_l": {
-     "cover": 5.021231831710133,
+     "cover": 5.098172971009225,
      "t10": 4.777759008120329,
      "t3": 5.910112704628896,
      "t5": 5.572775755905492,

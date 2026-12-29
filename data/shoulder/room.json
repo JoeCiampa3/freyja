@@ -1968,7 +1968,7 @@
     "r_mm": {
      "N_off": [
       5.18,
-      5.96,
+      5.57,
       6.34,
       6.73,
       7.51,
@@ -2076,7 +2076,7 @@
      ],
      "N_on": [
       5.18,
-      5.96,
+      5.57,
       6.34,
       6.73,
       7.51,
@@ -2184,7 +2184,7 @@
      ],
      "S_off": [
       5.18,
-      5.96,
+      5.57,
       6.34,
       6.73,
       7.51,
@@ -2292,7 +2292,7 @@
      ],
      "S_on": [
       5.18,
-      5.96,
+      5.57,
       6.34,
       6.73,
       7.51,
@@ -3300,7 +3300,7 @@
      "point_mm": [
       -57.18,
       -85.4,
-      -186.99
+      -186.98
      ],
      "s_mm": -172.19,
      "surface": "thorax skin"
@@ -3381,7 +3381,7 @@
       7.51,
       6.73,
       6.34,
-      5.96,
+      5.57,
       5.18,
       4.01,
       3.23,
@@ -3470,7 +3470,7 @@
       7.51,
       6.73,
       6.34,
-      5.96,
+      5.57,
       5.18,
       4.01,
       3.23,
@@ -3771,14 +3771,14 @@
  },
  "cache": {
   "thorax": {
-   "bytes": 60179740,
+   "bytes": 60179127,
    "path": "data/envelope/cache/thorax.npz",
-   "sha256": "d30071adbb91b39804855386a40667a643a8305bf395b70d1e765ac320c48f06"
+   "sha256": "6f787cad1da52ea87a334f74207ec3faee39244492058e4103ddd3ec481bac87"
   },
   "upper_arm_R": {
-   "bytes": 10992597,
+   "bytes": 10992553,
    "path": "data/envelope/cache/upper_arm_R.npz",
-   "sha256": "5c4258975b264ccb3c4a884e073fd57f1edfef7a0b154f2f3307c68beb2ca408"
+   "sha256": "18d93af835a680b641bae0d947e3fd84acd2cfb57ec5ada496575c6f84788444"
   }
  },
  "constants": {
@@ -3949,15 +3949,15 @@
   }
  },
  "generated_by": "analysis/shoulder_room.py",
- "inputs": "sha256:d8a2d41fb780",
+ "inputs": "sha256:1ac27e2b9de3",
  "ledgers": {
   "thorax": {
    "file": "data/envelope/thorax.yaml",
-   "inputs_sha256_12": "f64a07cbd6f4"
+   "inputs_sha256_12": "1f230163c910"
   },
   "upper_arm_R": {
    "file": "data/envelope/upper_arm_R.yaml",
-   "inputs_sha256_12": "8c78412db237"
+   "inputs_sha256_12": "c8b0ef970d7d"
   }
  },
  "m4": {
@@ -3984,7 +3984,7 @@
      -15.0,
      -36.94
     ],
-    "node_thorax_sd_mm": 18.02,
+    "node_thorax_sd_mm": 18.01,
     "off": {
      "capsule_binding": {
       "at_mm_from_node": -4.79,
@@ -4251,7 +4251,7 @@
  "shell_address": "data/characterization/inputs/upper_arm.yaml#/shell/value",
  "shell_t_mm": 5.0,
  "unheld_sheet": {
-  "agreed_flesh_cm3": 689.46,
+  "agreed_flesh_cm3": 689.45,
   "ball_cm3": 82.41,
   "inside_ball_cm3": 7.12,
   "lattice_mm": [

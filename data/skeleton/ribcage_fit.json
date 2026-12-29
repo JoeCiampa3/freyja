@@ -278,8 +278,8 @@
      "frame_t3_l": 0.0182,
      "frame_t4_l": 0.0234,
      "girdle_bone_l": 0.0,
-     "inner_l": 3.8764,
-     "outside_cage_l": 3.5904,
+     "inner_l": 3.9459,
+     "outside_cage_l": 3.6599,
      "ribs_t0_l": 0.0014,
      "ribs_t2_l": 0.0043,
      "ribs_t3_l": 0.0062,
@@ -309,8 +309,8 @@
      "frame_t3_l": 1.4345,
      "frame_t4_l": 1.7635,
      "girdle_bone_l": 0.1758,
-     "inner_l": 13.6683,
-     "outside_cage_l": 5.8114,
+     "inner_l": 13.668,
+     "outside_cage_l": 5.8111,
      "ribs_t0_l": 0.2676,
      "ribs_t2_l": 0.5399,
      "ribs_t3_l": 0.7348,
@@ -347,38 +347,38 @@
   ]
  },
  "inner_ledger_l": {
-  "thorax": 13.7608
+  "thorax": 13.7606
  },
- "inputs": "sha256:ee29eb9d608e",
+ "inputs": "sha256:4ecce4bf4ddb",
  "meshes": {
   "cartilage": {
    "file": "cad/workbench/mesh/ribcage/freyja-ribcage-cartilage.obj",
    "parts": 16,
-   "sha256_12": "87ce15a0992d",
+   "sha256_12": "e25dabf740bf",
    "triangles": 21072
   },
   "girdle": {
    "file": "cad/workbench/mesh/ribcage/freyja-ribcage-girdle.obj",
    "parts": 4,
-   "sha256_12": "78d6eb925ea8",
+   "sha256_12": "a168c593206a",
    "triangles": 35602
   },
   "ribs": {
    "file": "cad/workbench/mesh/ribcage/freyja-ribcage-ribs.obj",
    "parts": 24,
-   "sha256_12": "85921b8a435a",
+   "sha256_12": "303667d4bbc5",
    "triangles": 89320
   },
   "spine": {
    "file": "cad/workbench/mesh/ribcage/freyja-ribcage-spine.obj",
    "parts": 14,
-   "sha256_12": "7ebfc44e2dbc",
+   "sha256_12": "12ab8beca4b4",
    "triangles": 38634
   },
   "sternum": {
    "file": "cad/workbench/mesh/ribcage/freyja-ribcage-sternum.obj",
    "parts": 3,
-   "sha256_12": "f74731ab6de7",
+   "sha256_12": "9623f984f433",
    "triangles": 6526
   }
  },

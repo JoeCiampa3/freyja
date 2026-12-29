@@ -329,7 +329,7 @@
      -5.97,
      -223.74
     ],
-    "inner_separation_mm": -41.81
+    "inner_separation_mm": -41.82
    },
    {
     "angle_deg": 152.0,
@@ -390,7 +390,7 @@
   "step_deg": 1.0,
   "zone_h_mm": 25.0
  },
- "inputs": "sha256:1c1e3a78ece5",
+ "inputs": "sha256:48b154dbd73a",
  "keep_out": {
   "definition": "per body: the voxels of its inner set outside its zone that the other body's posed inner set holds at some step; deepest = max sd - t there; stations in that body's ledger",
   "forearm_R": {
@@ -626,7 +626,7 @@
    },
    {
     "angle_deg": 154.0,
-    "inner_separation_mm": -50.7,
+    "inner_separation_mm": -50.71,
     "skin_interpenetration_mm": 58.57
    },
    {
@@ -649,26 +649,26 @@
  "provenance": {
   "cache": {
    "forearm_R": {
-    "bytes": 7548634,
+    "bytes": 7548636,
     "path": "data/envelope/cache/forearm_R.npz",
-    "sha256": "74f96618696735f80b5852fd4a30b0ba8768f593b131e8a17b6c20bf46b6c53f"
+    "sha256": "fea00886603f4ed2ac1ef92fc5dba729d85ff268a106866e07cb66a1e270ac77"
    },
    "upper_arm_R": {
-    "bytes": 10992597,
+    "bytes": 10992553,
     "path": "data/envelope/cache/upper_arm_R.npz",
-    "sha256": "5c4258975b264ccb3c4a884e073fd57f1edfef7a0b154f2f3307c68beb2ca408"
+    "sha256": "18d93af835a680b641bae0d947e3fd84acd2cfb57ec5ada496575c6f84788444"
    }
   },
   "forearm_origin_vs_model_mm": 0.0,
   "ledgers": {
    "forearm_R": {
     "file": "data/envelope/forearm_R.yaml",
-    "inputs_sha256_12": "8c78412db237",
+    "inputs_sha256_12": "c8b0ef970d7d",
     "mesh_file": "data/makehuman/freyja-body-v4.obj"
    },
    "upper_arm_R": {
     "file": "data/envelope/upper_arm_R.yaml",
-    "inputs_sha256_12": "8c78412db237",
+    "inputs_sha256_12": "c8b0ef970d7d",
     "mesh_file": "data/makehuman/freyja-body-v4.obj"
    }
   },

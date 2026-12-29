@@ -20,9 +20,9 @@
  },
  "arguments": {},
  "cache": {
-  "bytes": 60179740,
+  "bytes": 60179127,
   "path": "data/envelope/cache/thorax.npz",
-  "sha256": "d30071adbb91b39804855386a40667a643a8305bf395b70d1e765ac320c48f06"
+  "sha256": "6f787cad1da52ea87a334f74207ec3faee39244492058e4103ddd3ec481bac87"
  },
  "constants": {
   "axial_not_loaded_below": 0.1,
@@ -279,7 +279,7 @@
      -15.0,
      -36.94
     ],
-    "node_thorax_sd_mm": 43.96,
+    "node_thorax_sd_mm": 43.97,
     "off": {
      "binding": "joint ball",
      "binding_at_mm_from_node": 169.42,
@@ -328,7 +328,7 @@
      -25.0,
      -36.94
     ],
-    "node_thorax_sd_mm": 31.2,
+    "node_thorax_sd_mm": 31.19,
     "off": {
      "binding": "thorax skin",
      "binding_at_mm_from_node": 41.31,
@@ -518,12 +518,12 @@
     "off": {
      "binding": {
       "failing": {
-       "thorax skin": 34
+       "thorax skin": 33
       },
       "point_mm": [
        61.53,
-       0.12,
-       -26.16
+       0.0,
+       -26.17
       ],
       "surface": "thorax skin"
      },
@@ -659,12 +659,12 @@
     "off": {
      "binding": {
       "failing": {
-       "thorax skin": 34
+       "thorax skin": 33
       },
       "point_mm": [
        61.53,
-       0.12,
-       -26.16
+       0.0,
+       -26.17
       ],
       "surface": "thorax skin"
      },
@@ -1958,7 +1958,7 @@
   "G6": "tests/test_shoulder_fall_arc.py rebuilds and compares with this file"
  },
  "generated_by": "analysis/shoulder_fall_arc.py",
- "inputs": "sha256:376d9ed159a7",
+ "inputs": "sha256:95e75eef5108",
  "inputs_file": "data/shoulder/inputs/fall_arc.yaml",
  "reserved_items": [
   "part.spine.l1",
@@ -1976,7 +1976,7 @@
   "part.spine.t8",
   "part.spine.t9"
  ],
- "room_json_inputs": "sha256:d8a2d41fb780",
+ "room_json_inputs": "sha256:1ac27e2b9de3",
  "rows": [
   {
    "a": -0.0801,
@@ -3493,7 +3493,7 @@
      "s_avail_mm": 48.8456,
      "seam": {
       "at_s_mm": 44.73,
-      "path_min_mm": 0.29,
+      "path_min_mm": 0.28,
       "rest_mm": 0.3
      },
      "steps": 86
@@ -4522,7 +4522,7 @@
      "run_limit": "the zone's 10 kN s_res",
      "s_avail_mm": 65.8173,
      "seam": {
-      "at_s_mm": 35.38,
+      "at_s_mm": 34.82,
       "path_min_mm": 0.28,
       "rest_mm": 0.3
      },
@@ -5004,7 +5004,7 @@
      "s_avail_mm": 89.5833,
      "seam": {
       "at_s_mm": 89.58,
-      "path_min_mm": -2.36,
+      "path_min_mm": -2.35,
       "rest_mm": 24.99
      },
      "steps": 174
@@ -5058,7 +5058,7 @@
      "s_avail_mm": 89.5833,
      "seam": {
       "at_s_mm": 89.58,
-      "path_min_mm": -2.36,
+      "path_min_mm": -2.35,
       "rest_mm": 24.99
      },
      "steps": 174
@@ -5434,7 +5434,7 @@
      "run_limit": "the zone's 10 kN s_res",
      "s_avail_mm": 89.5833,
      "seam": {
-      "at_s_mm": 88.45,
+      "at_s_mm": 88.09,
       "path_min_mm": 0.28,
       "rest_mm": 0.3
      },
@@ -5488,7 +5488,7 @@
      "run_limit": "the zone's 10 kN s_res",
      "s_avail_mm": 89.5833,
      "seam": {
-      "at_s_mm": 88.45,
+      "at_s_mm": 88.09,
       "path_min_mm": 0.28,
       "rest_mm": 0.3
      },
@@ -7467,7 +7467,7 @@
      "s_avail_mm": 39.5124,
      "seam": {
       "at_s_mm": 30.31,
-      "path_min_mm": -0.83,
+      "path_min_mm": -0.82,
       "rest_mm": 0.3
      },
      "steps": 96
@@ -8174,7 +8174,7 @@
      "s_avail_mm": 89.5833,
      "seam": {
       "at_s_mm": 89.58,
-      "path_min_mm": 1.64,
+      "path_min_mm": 1.63,
       "rest_mm": 2.4
      },
      "steps": 211
@@ -9481,7 +9481,7 @@
      "s_avail_mm": 45.625,
      "seam": {
       "at_s_mm": 35.0,
-      "path_min_mm": -0.83,
+      "path_min_mm": -0.82,
       "rest_mm": 0.3
      },
      "steps": 96
@@ -10815,7 +10815,7 @@
      "run_limit": "the zone's 10 kN s_res",
      "s_avail_mm": 89.5833,
      "seam": {
-      "at_s_mm": 40.58,
+      "at_s_mm": 15.11,
       "path_min_mm": 0.28,
       "rest_mm": 0.3
      },
@@ -10932,7 +10932,7 @@
      "run_limit": "the zone's 10 kN s_res",
      "s_avail_mm": 89.5833,
      "seam": {
-      "at_s_mm": 40.58,
+      "at_s_mm": 15.11,
       "path_min_mm": 0.28,
       "rest_mm": 0.3
      },
@@ -11469,7 +11469,7 @@
      "s_avail_mm": 39.5124,
      "seam": {
       "at_s_mm": 30.31,
-      "path_min_mm": -0.83,
+      "path_min_mm": -0.82,
       "rest_mm": 0.3
      },
      "steps": 96
@@ -12601,7 +12601,7 @@
      "s_avail_mm": 35.4144,
      "seam": {
       "at_s_mm": 35.41,
-      "path_min_mm": 0.29,
+      "path_min_mm": 0.28,
       "rest_mm": 0.3
      },
      "steps": 298
@@ -14061,7 +14061,7 @@
      "s_avail_mm": 37.4868,
      "seam": {
       "at_s_mm": 37.49,
-      "path_min_mm": 0.29,
+      "path_min_mm": 0.28,
       "rest_mm": 0.3
      },
      "steps": 298
@@ -15443,7 +15443,7 @@
      "s_avail_mm": 37.2808,
      "seam": {
       "at_s_mm": 37.28,
-      "path_min_mm": 0.29,
+      "path_min_mm": 0.28,
       "rest_mm": 0.3
      },
      "steps": 298
@@ -16347,7 +16347,7 @@
      "run_limit": "the zone's 10 kN s_res",
      "s_avail_mm": 112.5,
      "seam": {
-      "at_s_mm": 85.54,
+      "at_s_mm": 0.0,
       "path_min_mm": 2.4,
       "rest_mm": 2.4
      },
@@ -16473,7 +16473,7 @@
      "run_limit": "the zone's 10 kN s_res",
      "s_avail_mm": 112.5,
      "seam": {
-      "at_s_mm": 85.54,
+      "at_s_mm": 0.0,
       "path_min_mm": 2.4,
       "rest_mm": 2.4
      },
@@ -17050,7 +17050,7 @@
      "run_limit": "the zone's 10 kN s_res",
      "s_avail_mm": 112.5,
      "seam": {
-      "at_s_mm": 48.07,
+      "at_s_mm": 47.54,
       "path_min_mm": 0.28,
       "rest_mm": 0.3
      },
@@ -17176,7 +17176,7 @@
      "run_limit": "the zone's 10 kN s_res",
      "s_avail_mm": 112.5,
      "seam": {
-      "at_s_mm": 48.07,
+      "at_s_mm": 47.54,
       "path_min_mm": 0.28,
       "rest_mm": 0.3
      },
@@ -17731,7 +17731,7 @@
      "s_avail_mm": 44.0704,
      "seam": {
       "at_s_mm": 33.81,
-      "path_min_mm": -0.83,
+      "path_min_mm": -0.82,
       "rest_mm": 0.3
      },
      "steps": 96
@@ -18444,7 +18444,7 @@
      "s_avail_mm": 112.5,
      "seam": {
       "at_s_mm": 112.5,
-      "path_min_mm": -5.98,
+      "path_min_mm": -5.99,
       "rest_mm": 2.4
      },
      "steps": 246
@@ -19895,7 +19895,7 @@
      "s_avail_mm": 45.625,
      "seam": {
       "at_s_mm": 35.0,
-      "path_min_mm": -0.83,
+      "path_min_mm": -0.82,
       "rest_mm": 0.3
      },
      "steps": 96
@@ -22055,7 +22055,7 @@
      "s_avail_mm": 44.0704,
      "seam": {
       "at_s_mm": 33.81,
-      "path_min_mm": -0.83,
+      "path_min_mm": -0.82,
       "rest_mm": 0.3
      },
      "steps": 96
@@ -24254,7 +24254,7 @@
      "s_avail_mm": 39.5124,
      "seam": {
       "at_s_mm": 30.31,
-      "path_min_mm": -0.83,
+      "path_min_mm": -0.82,
       "rest_mm": 0.3
      },
      "steps": 96
@@ -26462,7 +26462,7 @@
      "s_avail_mm": 32.2617,
      "seam": {
       "at_s_mm": 24.75,
-      "path_min_mm": -0.83,
+      "path_min_mm": -0.82,
       "rest_mm": 0.3
      },
      "steps": 95

@@ -38,8 +38,8 @@
   "shares": "rom.json shares.whole_t1_s1"
  },
  "input_files": {
-  "cad/workbench/mesh/skeleton/freyja-skeleton-discs.obj": "e0ea2da97784",
-  "data/skeleton/spine_column.json": "b485f4f7a922",
+  "cad/workbench/mesh/skeleton/freyja-skeleton-discs.obj": "9d2f1e4fe7c7",
+  "data/skeleton/spine_column.json": "0ccca93b1522",
   "experiments/dg-007-spine-column-r3/package/data/detail.json": "15ba22df375e",
   "experiments/dg-007-spine-column-r3/package/data/rom.json": "dbdf494c10d3",
   "experiments/dg-007-spine-column-r3/package/data/spring_fit3.json": "caffe1a1482c",
@@ -60,7 +60,7 @@
   "experiments/dg-007-spine-column-r3/package/scripts/r2path.py": "1a543af4ebb0",
   "experiments/dg-007-spine-column-r3/package/scripts/springlib.py": "b5ed5f0cde54"
  },
- "inputs": "sha256:7f6bc7ee2350",
+ "inputs": "sha256:75023774feb8",
  "levels": [
   {
    "centre_mm": [
@@ -3646,8 +3646,8 @@
    "name": "L4",
    "rest": "the fitted position (identity at zero bend)",
    "spinous_tip_mm": [
-    -28.71,
-    1017.17,
+    -28.67,
+    1017.16,
     -1.22
    ]
   },

@@ -1,7 +1,7 @@
 """The skin cover by body region (memo 172; Joe, 2026-12-29: "by region everywhere"), in place of adr-0007 D4's flat 5 mm.
 
 `data/envelope/skin_depth/skin-depths.csv` gives each region the depth of skin plus the fat of a lean athletic woman (capped at 10 mm; Joe's 7 mm over the
-ribs), with its source and grade. `skin-regions.json` names the MakeHuman body vertices of each region; every export of the base mesh keeps that vertex order,
+ribs), with its source and grade; `set_mm` holds Joe's own depth where it differs (the pelvis at 5 mm, memo 172c). `skin-regions.json` names the MakeHuman body vertices of each region; every export of the base mesh keeps that vertex order,
 so the map carries to any later sculpt. A step between two regions is smoothed over the mesh's edges (SMOOTH_PASSES).
 
 The inner skin is what stays outside every skin point's own ball: a point's margin is the least, over the skin, of (distance to the skin point less that point's
@@ -30,10 +30,10 @@ FLAT_MESHES = ("freyja-body-v1", "freyja-body-v2", "freyja-body-v3")
 SPACING_MM = 1.5               # skin sampling: a margin reads at most about spacing^2 / (2 x depth) long, 0.2 mm at 5 mm
 
 
-def table(root) -> dict:
-    """{region: the recommended depth, mm}."""
+def table(root, recommended=False) -> dict:
+    """{region: the depth in use, mm}: Joe's setting (`set_mm`) where the table has one, else the recommended depth. recommended: that column alone."""
     with open(Path(root) / TABLE, newline="", encoding="utf-8") as fh:
-        return {r["region"]: float(r["recommended_mm"]) for r in csv.DictReader(fh)}
+        return {r["region"]: float((not recommended and r["set_mm"]) or r["recommended_mm"]) for r in csv.DictReader(fh)}
 
 
 def region_list(regions: dict, n: int) -> list:
@@ -68,8 +68,8 @@ def smooth(values, F, passes=SMOOTH_PASSES) -> np.ndarray:
     return out
 
 
-def vertex_depths(root, F) -> np.ndarray:
-    t = table(root)
+def vertex_depths(root, F, recommended=False) -> np.ndarray:
+    t = table(root, recommended)
     return smooth([t[r] for r in regions(root)], np.asarray(F))
 
 
@@ -167,6 +167,6 @@ def depths_for(root, mesh_label: str, F):
     return None if Path(mesh_label).stem in FLAT_MESHES else vertex_depths(root, F)
 
 
-def of_mesh(root, V, F, spacing=SPACING_MM) -> Cover:
+def of_mesh(root, V, F, spacing=SPACING_MM, recommended=False) -> Cover:
     """The body's cover: the repo's region depths on the body (V, F), whose vertices are MakeHuman's in order."""
-    return Cover(V, F, vertex_depths(root, F), spacing)
+    return Cover(V, F, vertex_depths(root, F, recommended), spacing)

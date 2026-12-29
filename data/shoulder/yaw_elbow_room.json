@@ -3,11 +3,11 @@
  "cache": {
   "forearm_R": {
    "path": "data/envelope/cache/forearm_R.npz",
-   "sha256": "74f96618696735f80b5852fd4a30b0ba8768f593b131e8a17b6c20bf46b6c53f"
+   "sha256": "fea00886603f4ed2ac1ef92fc5dba729d85ff268a106866e07cb66a1e270ac77"
   },
   "upper_arm_R": {
    "path": "data/envelope/cache/upper_arm_R.npz",
-   "sha256": "5c4258975b264ccb3c4a884e073fd57f1edfef7a0b154f2f3307c68beb2ca408"
+   "sha256": "18d93af835a680b641bae0d947e3fd84acd2cfb57ec5ada496575c6f84788444"
   }
  },
  "end_below_sjc_mm": 245.0,
@@ -15,7 +15,7 @@
  "frame": "the upper arm field's frame (upper_arm_R: origin at the SJC, x anterior, y left (medial for the right arm), z up, mm); stations are the ledger's; offsets are the cylinder axis's from axis 3; centre_cad_mm is (x anterior, z lateral) in the CAD frame via registry.isb_to_segment",
  "generated_by": "analysis/yaw_elbow_room.py",
  "harness_d_mm": 6.0,
- "inputs": "sha256:b770aa7ab3e2",
+ "inputs": "sha256:0d519f70629c",
  "inputs_file": "data/shoulder/inputs/yaw_elbow_room.yaml",
  "rows": [
   {
@@ -254,7 +254,7 @@
       100.0,
       216.0
      ],
-     "candidates_at_length": 13,
+     "candidates_at_length": 14,
      "centre_cad_mm": [
       -21.68,
       -10.19
@@ -368,7 +368,7 @@
       100.0,
       204.0
      ],
-     "candidates_at_length": 18,
+     "candidates_at_length": 19,
      "centre_cad_mm": [
       -18.68,
       -9.19
@@ -406,7 +406,7 @@
       100.0,
       200.0
      ],
-     "candidates_at_length": 13,
+     "candidates_at_length": 14,
      "centre_cad_mm": [
       -17.68,
       -9.19
@@ -831,7 +831,7 @@
       110.0,
       216.0
      ],
-     "candidates_at_length": 13,
+     "candidates_at_length": 14,
      "centre_cad_mm": [
       -21.68,
       -10.19
@@ -945,7 +945,7 @@
       110.0,
       204.0
      ],
-     "candidates_at_length": 18,
+     "candidates_at_length": 19,
      "centre_cad_mm": [
       -18.68,
       -9.19
@@ -983,7 +983,7 @@
       110.0,
       200.0
      ],
-     "candidates_at_length": 13,
+     "candidates_at_length": 14,
      "centre_cad_mm": [
       -17.68,
       -9.19
@@ -1408,7 +1408,7 @@
       120.0,
       216.0
      ],
-     "candidates_at_length": 13,
+     "candidates_at_length": 14,
      "centre_cad_mm": [
       -21.68,
       -10.19
@@ -1522,7 +1522,7 @@
       120.0,
       204.0
      ],
-     "candidates_at_length": 18,
+     "candidates_at_length": 19,
      "centre_cad_mm": [
       -18.68,
       -9.19
@@ -1560,7 +1560,7 @@
       120.0,
       200.0
      ],
-     "candidates_at_length": 13,
+     "candidates_at_length": 14,
      "centre_cad_mm": [
       -17.68,
       -9.19
@@ -1985,7 +1985,7 @@
       130.0,
       216.0
      ],
-     "candidates_at_length": 13,
+     "candidates_at_length": 14,
      "centre_cad_mm": [
       -21.68,
       -10.19
@@ -2099,7 +2099,7 @@
       130.0,
       204.0
      ],
-     "candidates_at_length": 18,
+     "candidates_at_length": 19,
      "centre_cad_mm": [
       -18.68,
       -9.19
@@ -2137,7 +2137,7 @@
       130.0,
       200.0
      ],
-     "candidates_at_length": 13,
+     "candidates_at_length": 14,
      "centre_cad_mm": [
       -17.68,
       -9.19
@@ -2562,7 +2562,7 @@
       140.0,
       216.0
      ],
-     "candidates_at_length": 13,
+     "candidates_at_length": 14,
      "centre_cad_mm": [
       -21.68,
       -10.19
@@ -2676,7 +2676,7 @@
       140.0,
       204.0
      ],
-     "candidates_at_length": 18,
+     "candidates_at_length": 19,
      "centre_cad_mm": [
       -18.68,
       -9.19
@@ -2714,7 +2714,7 @@
       140.0,
       200.0
      ],
-     "candidates_at_length": 13,
+     "candidates_at_length": 14,
      "centre_cad_mm": [
       -17.68,
       -9.19
@@ -3139,7 +3139,7 @@
       150.0,
       216.0
      ],
-     "candidates_at_length": 13,
+     "candidates_at_length": 14,
      "centre_cad_mm": [
       -21.68,
       -10.19
@@ -3253,7 +3253,7 @@
       150.0,
       204.0
      ],
-     "candidates_at_length": 18,
+     "candidates_at_length": 19,
      "centre_cad_mm": [
       -18.68,
       -9.19
@@ -3291,7 +3291,7 @@
       150.0,
       200.0
      ],
-     "candidates_at_length": 13,
+     "candidates_at_length": 14,
      "centre_cad_mm": [
       -17.68,
       -9.19
@@ -3716,7 +3716,7 @@
       160.0,
       216.0
      ],
-     "candidates_at_length": 13,
+     "candidates_at_length": 14,
      "centre_cad_mm": [
       -21.68,
       -10.19
@@ -3830,7 +3830,7 @@
       160.0,
       204.0
      ],
-     "candidates_at_length": 18,
+     "candidates_at_length": 19,
      "centre_cad_mm": [
       -18.68,
       -9.19
@@ -3868,7 +3868,7 @@
       160.0,
       200.0
      ],
-     "candidates_at_length": 13,
+     "candidates_at_length": 14,
      "centre_cad_mm": [
       -17.68,
       -9.19

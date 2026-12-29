@@ -34,7 +34,7 @@ Whole set: 53 parts (the reader boards included), 401 g with the plates, 112 cm3
 | head_neck | 4 | 13.0 | 7.5 | 0.26 % |
 | thorax | 10 | 31.0 | 16.5 | 0.12 % |
 | abdomen | 1 | 0.6 | 0.4 | 0.01 % |
-| pelvis | 10 | 108.6 | 27.4 | 0.58 % |
+| pelvis | 10 | 108.6 | 27.4 | 0.54 % |
 | upper_arm | 2 | 6.0 | 3.0 | 0.13 % |
 | forearm | 4 | 14.0 | 9.0 | 0.77 % |
 | thigh | 2 | 24.0 | 6.0 | 0.06 % |

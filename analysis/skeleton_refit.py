@@ -123,7 +123,7 @@ def run(root: Path, source: Path) -> dict:
     src = {k: g.read_stl(source / f"{k}.stl") for k in fit.PARTS if (source / f"{k}.stl").exists()}
     skin_ct = src.pop("FMA7163")
     V, F = body(root)
-    C = cover.of_mesh(root, V, F)
+    C = cover.of_mesh(root, V, F, recommended=True)           # never thinner than the depth in use, and Joe's settings (the pelvis) touch no bone fitted here: so they cannot move the shoulder joint
     live = fit_values(root)
     cjc, before = np.array(live["cjc_mm"], float), to_bench(previous_joint(root)["sjc"])
     d = fit.disc_centres(src)

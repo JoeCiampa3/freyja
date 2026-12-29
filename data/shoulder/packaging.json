@@ -14,11 +14,11 @@
  "cache": {
   "thorax": {
    "path": "data/envelope/cache/thorax.npz",
-   "sha256": "d30071adbb91b39804855386a40667a643a8305bf395b70d1e765ac320c48f06"
+   "sha256": "6f787cad1da52ea87a334f74207ec3faee39244492058e4103ddd3ec481bac87"
   },
   "upper_arm_R": {
    "path": "data/envelope/cache/upper_arm_R.npz",
-   "sha256": "5c4258975b264ccb3c4a884e073fd57f1edfef7a0b154f2f3307c68beb2ca408"
+   "sha256": "18d93af835a680b641bae0d947e3fd84acd2cfb57ec5ada496575c6f84788444"
   }
  },
  "capstan": {
@@ -1685,34 +1685,34 @@
          -18.6,
          -257.0
         ],
-        "conduit_margin_mm": 8.092,
+        "conduit_margin_mm": 8.089,
         "distance_to_P_mm": 220.2,
-        "fit_margin_mm": 8.092,
+        "fit_margin_mm": 8.089,
         "keep_out_mm": 135.292,
         "prescreen_mm": 24.62,
         "skin_mm": 25.52
        },
        "feasible": 177,
        "least_bend_feasible": {
-        "actuator_margin_mm": 24.118,
+        "actuator_margin_mm": 24.159,
         "axis": [
          0.2041,
          -0.9075,
          0.3672
         ],
-        "bend_at_P_deg": 93.77,
+        "bend_at_P_deg": 94.21,
         "binds": "conduit: skin",
         "centre_mm": [
          58.09,
-         -2.6,
-         -265.0
+         -4.6,
+         -263.0
         ],
-        "conduit_margin_mm": 8.073,
-        "distance_to_P_mm": 229.2,
-        "fit_margin_mm": 8.073,
-        "keep_out_mm": 146.979,
+        "conduit_margin_mm": 8.069,
+        "distance_to_P_mm": 227.0,
+        "fit_margin_mm": 8.069,
+        "keep_out_mm": 144.284,
         "prescreen_mm": 23.75,
-        "skin_mm": 24.118
+        "skin_mm": 24.301
        },
        "prescreen_candidates": 192,
        "verified": 192
@@ -1732,7 +1732,7 @@
          -70.6,
          -161.0
         ],
-        "conduit_margin_mm": 8.06,
+        "conduit_margin_mm": 8.055,
         "distance_to_P_mm": 134.2,
         "fit_margin_mm": 7.831,
         "keep_out_mm": 41.07,
@@ -1758,7 +1758,7 @@
         "distance_to_P_mm": 149.7,
         "fit_margin_mm": 0.265,
         "keep_out_mm": 103.585,
-        "prescreen_mm": -0.95,
+        "prescreen_mm": -0.96,
         "skin_mm": 0.265
        },
        "prescreen_candidates": 192,
@@ -1978,7 +1978,7 @@
        "least_bend": {
         "r_cap=27.00|mu=0.10": {
          "N": 0.9922,
-         "bend_deg": 242.23,
+         "bend_deg": 242.67,
          "geometry": {
           "N_range": [
            0.5022,
@@ -1987,30 +1987,30 @@
           "cable": {
            "breaking_load_N": 8200.0,
            "diameter_mm": 2.5,
-           "utilization": 0.2333
+           "utilization": 0.2335
           },
           "conduit_od_mm": 5.556,
           "ok": true,
           "r_bend_min_mm": 12.5,
           "reason": null,
-          "tension_actuator_max_N": 637.7
+          "tension_actuator_max_N": 638.2
          },
-         "hold_at_actuator_Nm": 14.5348,
-         "loss_factor": 1.5262,
+         "hold_at_actuator_Nm": 14.546,
+         "loss_factor": 1.5274,
          "pass": true,
-         "peak_friction_share_Nm": 5.9816,
+         "peak_friction_share_Nm": 5.9949,
          "r_drum_mm": 27.207,
          "r_drum_pass_mm": [
           12.543,
           53.75
          ],
          "screen_pass": true,
-         "static_friction_share_Nm": 5.0114,
-         "static_hold_at_actuator_Nm": 14.5354,
+         "static_friction_share_Nm": 5.0226,
+         "static_hold_at_actuator_Nm": 14.5466,
          "tension_actuator_N": {
-          "loaded_peak": 637.7,
-          "static": 534.2,
-          "unloaded_peak": 369.4
+          "loaded_peak": 638.2,
+          "static": 534.7,
+          "unloaded_peak": 369.7
          },
          "tension_capstan_N": {
           "loaded_peak": 397.0,
@@ -2018,11 +2018,11 @@
           "unloaded_peak": 229.9
          },
          "u": {
-          "envelope": 0.3943,
-          "recurring_peak": 0.3679,
+          "envelope": 0.3946,
+          "recurring_peak": 0.3682,
           "speed": 0.3957,
-          "tail": 0.1425,
-          "thermal": 0.3303
+          "tail": 0.1426,
+          "thermal": 0.3306
          },
          "voltage_v": 48,
          "worst_row": "speed",
@@ -2030,7 +2030,7 @@
         },
         "r_cap=27.00|mu=0.20": {
          "N": 1.2222,
-         "bend_deg": 242.23,
+         "bend_deg": 242.67,
          "geometry": {
           "N_range": [
            0.5022,
@@ -2039,30 +2039,30 @@
           "cable": {
            "breaking_load_N": 8200.0,
            "diameter_mm": 2.5,
-           "utilization": 0.356
+           "utilization": 0.3566
           },
           "conduit_od_mm": 5.556,
           "ok": true,
           "r_bend_min_mm": 12.5,
           "reason": null,
-          "tension_actuator_max_N": 973.2
+          "tension_actuator_max_N": 974.7
          },
-         "hold_at_actuator_Nm": 18.0085,
-         "loss_factor": 2.3292,
+         "hold_at_actuator_Nm": 18.0362,
+         "loss_factor": 2.3328,
          "pass": true,
-         "peak_friction_share_Nm": 12.2669,
+         "peak_friction_share_Nm": 12.3,
          "r_drum_mm": 22.087,
          "r_drum_pass_mm": [
           12.543,
           44.825
          ],
          "screen_pass": true,
-         "static_friction_share_Nm": 10.2774,
-         "static_hold_at_actuator_Nm": 18.0091,
+         "static_friction_share_Nm": 10.3051,
+         "static_hold_at_actuator_Nm": 18.0368,
          "tension_actuator_N": {
-          "loaded_peak": 973.3,
-          "static": 815.4,
-          "unloaded_peak": 563.8
+          "loaded_peak": 974.8,
+          "static": 816.6,
+          "unloaded_peak": 564.7
          },
          "tension_capstan_N": {
           "loaded_peak": 397.0,
@@ -2070,19 +2070,19 @@
           "unloaded_peak": 229.9
          },
          "u": {
-          "envelope": 0.4885,
-          "recurring_peak": 0.4558,
+          "envelope": 0.4893,
+          "recurring_peak": 0.4565,
           "speed": 0.4874,
-          "tail": 0.1791,
-          "thermal": 0.4093
+          "tail": 0.1794,
+          "thermal": 0.4099
          },
          "voltage_v": 48,
          "worst_row": "envelope",
-         "worst_u": 0.4885
+         "worst_u": 0.4893
         },
         "r_cap=8.00|mu=0.10": {
          "N": 0.6388,
-         "bend_deg": 242.23,
+         "bend_deg": 242.67,
          "geometry": {
           "N_range": [
            0.1488,
@@ -2091,30 +2091,30 @@
           "cable": {
            "breaking_load_N": 8200.0,
            "diameter_mm": 2.5,
-           "utilization": 0.7872
+           "utilization": 0.7878
           },
           "conduit_od_mm": 5.556,
           "ok": false,
           "r_bend_min_mm": 12.5,
           "reason": "the capstan's 8.00 mm is below the cable's bend bound 12.50 mm",
-          "tension_actuator_max_N": 2151.7
+          "tension_actuator_max_N": 2153.4
          },
-         "hold_at_actuator_Nm": 22.5754,
-         "loss_factor": 1.5262,
+         "hold_at_actuator_Nm": 22.5928,
+         "loss_factor": 1.5274,
          "pass": false,
-         "peak_friction_share_Nm": 9.2907,
+         "peak_friction_share_Nm": 9.3114,
          "r_drum_mm": 12.523,
          "r_drum_pass_mm": [
           12.523,
           20.058
          ],
          "screen_pass": true,
-         "static_friction_share_Nm": 7.7838,
-         "static_hold_at_actuator_Nm": 22.5767,
+         "static_friction_share_Nm": 7.8012,
+         "static_hold_at_actuator_Nm": 22.5941,
          "tension_actuator_N": {
-          "loaded_peak": 2151.9,
-          "static": 1802.8,
-          "unloaded_peak": 1246.6
+          "loaded_peak": 2153.6,
+          "static": 1804.1,
+          "unloaded_peak": 1247.5
          },
          "tension_capstan_N": {
           "loaded_peak": 1339.5,
@@ -2122,19 +2122,19 @@
           "unloaded_peak": 775.9
          },
          "u": {
-          "envelope": 0.6124,
-          "recurring_peak": 0.5714,
+          "envelope": 0.6129,
+          "recurring_peak": 0.5719,
           "speed": 0.2548,
-          "tail": 0.217,
-          "thermal": 0.5131
+          "tail": 0.2172,
+          "thermal": 0.5135
          },
          "voltage_v": 48,
          "worst_row": "envelope",
-         "worst_u": 0.6124
+         "worst_u": 0.6129
         },
         "r_cap=8.00|mu=0.20": {
          "N": 0.5288,
-         "bend_deg": 242.23,
+         "bend_deg": 242.67,
          "geometry": {
           "N_range": [
            0.1488,
@@ -2143,27 +2143,27 @@
           "cable": {
            "breaking_load_N": 12300.0,
            "diameter_mm": 3.0,
-           "utilization": 0.801
+           "utilization": 0.8022
           },
           "conduit_od_mm": 5.556,
           "ok": false,
           "r_bend_min_mm": 15.0,
           "reason": "the capstan's 8.00 mm is below the cable's bend bound 15.00 mm",
-          "tension_actuator_max_N": 3284.0
+          "tension_actuator_max_N": 3289.0
          },
-         "hold_at_actuator_Nm": 41.621,
-         "loss_factor": 2.3292,
+         "hold_at_actuator_Nm": 41.6849,
+         "loss_factor": 2.3328,
          "pass": false,
-         "peak_friction_share_Nm": 28.3522,
+         "peak_friction_share_Nm": 28.4286,
          "r_drum_mm": 15.128,
          "r_drum_pass_mm": null,
          "screen_pass": false,
-         "static_friction_share_Nm": 23.7538,
-         "static_hold_at_actuator_Nm": 41.6239,
+         "static_friction_share_Nm": 23.8178,
+         "static_hold_at_actuator_Nm": 41.6879,
          "tension_actuator_N": {
-          "loaded_peak": 3284.3,
-          "static": 2751.3,
-          "unloaded_peak": 1902.5
+          "loaded_peak": 3289.3,
+          "static": 2755.6,
+          "unloaded_peak": 1905.4
          },
          "tension_capstan_N": {
           "loaded_peak": 1339.5,
@@ -2171,15 +2171,15 @@
           "unloaded_peak": 775.9
          },
          "u": {
-          "envelope": 1.1291,
-          "recurring_peak": 1.0535,
+          "envelope": 1.1308,
+          "recurring_peak": 1.0551,
           "speed": 0.2109,
-          "tail": 0.3977,
-          "thermal": 0.9459
+          "tail": 0.3983,
+          "thermal": 0.9474
          },
          "voltage_v": 48,
          "worst_row": "envelope",
-         "worst_u": 1.1291
+         "worst_u": 1.1308
         }
        }
       },
@@ -2626,29 +2626,29 @@
      "placement": {
       "off": {
        "best": {
-        "actuator_margin_mm": 27.962,
+        "actuator_margin_mm": 28.464,
         "axis": [
          -0.303,
          -0.8425,
          0.4453
         ],
-        "bend_at_P_deg": 97.4,
+        "bend_at_P_deg": 97.42,
         "binds": "conduit: skin",
         "centre_mm": [
          52.09,
          -16.6,
-         -255.0
+         -257.0
         ],
-        "conduit_margin_mm": 8.094,
-        "distance_to_P_mm": 218.2,
-        "fit_margin_mm": 8.094,
-        "keep_out_mm": 129.94,
-        "prescreen_mm": 27.88,
-        "skin_mm": 28.917
+        "conduit_margin_mm": 8.089,
+        "distance_to_P_mm": 220.2,
+        "fit_margin_mm": 8.089,
+        "keep_out_mm": 131.717,
+        "prescreen_mm": 27.75,
+        "skin_mm": 28.464
        },
        "feasible": 165,
        "least_bend_feasible": {
-        "actuator_margin_mm": 23.325,
+        "actuator_margin_mm": 23.321,
         "axis": [
          0.4181,
          -0.8935,
@@ -2661,12 +2661,12 @@
          3.4,
          -267.0
         ],
-        "conduit_margin_mm": 8.072,
+        "conduit_margin_mm": 8.067,
         "distance_to_P_mm": 231.8,
-        "fit_margin_mm": 8.072,
+        "fit_margin_mm": 8.067,
         "keep_out_mm": 144.168,
         "prescreen_mm": 20.67,
-        "skin_mm": 23.325
+        "skin_mm": 23.321
        },
        "prescreen_candidates": 192,
        "verified": 192
@@ -2686,16 +2686,16 @@
          -66.6,
          -167.0
         ],
-        "conduit_margin_mm": 8.06,
+        "conduit_margin_mm": 8.056,
         "distance_to_P_mm": 138.2,
-        "fit_margin_mm": 8.06,
+        "fit_margin_mm": 8.056,
         "keep_out_mm": 43.559,
         "prescreen_mm": 8.83,
         "skin_mm": 12.673
        },
        "feasible": 167,
        "least_bend_feasible": {
-        "actuator_margin_mm": 0.25,
+        "actuator_margin_mm": 0.244,
         "axis": [
          -0.1247,
          -0.9622,
@@ -2710,10 +2710,10 @@
         ],
         "conduit_margin_mm": 2.254,
         "distance_to_P_mm": 157.7,
-        "fit_margin_mm": 0.25,
+        "fit_margin_mm": 0.244,
         "keep_out_mm": 101.701,
         "prescreen_mm": -0.83,
-        "skin_mm": 0.25
+        "skin_mm": 0.244
        },
        "prescreen_candidates": 192,
        "verified": 192
@@ -2725,7 +2725,7 @@
        "best": {
         "r_cap=27.00|mu=0.10": {
          "N": 2.1409,
-         "bend_deg": 245.86,
+         "bend_deg": 245.88,
          "geometry": {
           "N_range": [
            0.5509,
@@ -2742,21 +2742,21 @@
           "reason": null,
           "tension_actuator_max_N": 641.7
          },
-         "hold_at_actuator_Nm": 6.7792,
+         "hold_at_actuator_Nm": 6.7794,
          "loss_factor": 1.5359,
          "pass": true,
-         "peak_friction_share_Nm": 2.8233,
+         "peak_friction_share_Nm": 2.8235,
          "r_drum_mm": 12.609,
          "r_drum_pass_mm": [
           12.551,
           22.293
          ],
          "screen_pass": true,
-         "static_friction_share_Nm": 2.3653,
-         "static_hold_at_actuator_Nm": 6.7792,
+         "static_friction_share_Nm": 2.3656,
+         "static_hold_at_actuator_Nm": 6.7795,
          "tension_actuator_N": {
           "loaded_peak": 641.8,
-          "static": 537.6,
+          "static": 537.7,
           "unloaded_peak": 371.8
          },
          "tension_capstan_N": {
@@ -2777,7 +2777,7 @@
         },
         "r_cap=27.00|mu=0.20": {
          "N": 2.1509,
-         "bend_deg": 245.86,
+         "bend_deg": 245.88,
          "geometry": {
           "N_range": [
            0.5509,
@@ -2792,23 +2792,23 @@
           "ok": true,
           "r_bend_min_mm": 12.5,
           "reason": null,
-          "tension_actuator_max_N": 985.6
+          "tension_actuator_max_N": 985.7
          },
-         "hold_at_actuator_Nm": 10.3636,
-         "loss_factor": 2.359,
+         "hold_at_actuator_Nm": 10.3643,
+         "loss_factor": 2.3591,
          "pass": true,
-         "peak_friction_share_Nm": 7.1262,
+         "peak_friction_share_Nm": 7.127,
          "r_drum_mm": 12.551,
          "r_drum_pass_mm": [
           12.551,
           14.585
          ],
          "screen_pass": true,
-         "static_friction_share_Nm": 5.9704,
-         "static_hold_at_actuator_Nm": 10.3637,
+         "static_friction_share_Nm": 5.9711,
+         "static_hold_at_actuator_Nm": 10.3645,
          "tension_actuator_N": {
-          "loaded_peak": 985.7,
-          "static": 825.7,
+          "loaded_peak": 985.8,
+          "static": 825.8,
           "unloaded_peak": 571.0
          },
          "tension_capstan_N": {
@@ -2817,19 +2817,19 @@
           "unloaded_peak": 229.9
          },
          "u": {
-          "envelope": 0.859,
-          "recurring_peak": 0.8015,
+          "envelope": 0.8591,
+          "recurring_peak": 0.8016,
           "speed": 0.5629,
           "tail": 0.2577,
           "thermal": 0.7197
          },
          "voltage_v": 48,
          "worst_row": "envelope",
-         "worst_u": 0.859
+         "worst_u": 0.8591
         },
         "r_cap=8.00|mu=0.10": {
          "N": 0.6333,
-         "bend_deg": 245.86,
+         "bend_deg": 245.88,
          "geometry": {
           "N_range": [
            0.1633,
@@ -2838,26 +2838,26 @@
           "cable": {
            "breaking_load_N": 8200.0,
            "diameter_mm": 2.5,
-           "utilization": 0.7922
+           "utilization": 0.7923
           },
           "conduit_od_mm": 5.556,
           "ok": false,
           "r_bend_min_mm": 12.5,
           "reason": "the capstan's 8.00 mm is below the cable's bend bound 12.50 mm",
-          "tension_actuator_max_N": 2165.4
+          "tension_actuator_max_N": 2165.5
          },
-         "hold_at_actuator_Nm": 22.9188,
+         "hold_at_actuator_Nm": 22.9196,
          "loss_factor": 1.5359,
          "pass": false,
-         "peak_friction_share_Nm": 9.5441,
+         "peak_friction_share_Nm": 9.5451,
          "r_drum_mm": 12.633,
          "r_drum_pass_mm": null,
          "screen_pass": false,
-         "static_friction_share_Nm": 7.9962,
-         "static_hold_at_actuator_Nm": 22.9175,
+         "static_friction_share_Nm": 7.997,
+         "static_hold_at_actuator_Nm": 22.9183,
          "tension_actuator_N": {
-          "loaded_peak": 2165.6,
-          "static": 1814.2,
+          "loaded_peak": 2165.7,
+          "static": 1814.3,
           "unloaded_peak": 1254.5
          },
          "tension_capstan_N": {
@@ -2866,7 +2866,7 @@
           "unloaded_peak": 775.9
          },
          "u": {
-          "envelope": 1.8997,
+          "envelope": 1.8998,
           "recurring_peak": 1.7726,
           "speed": 0.3315,
           "tail": 0.5699,
@@ -2874,11 +2874,11 @@
          },
          "voltage_v": 24,
          "worst_row": "envelope",
-         "worst_u": 1.8997
+         "worst_u": 1.8998
         },
         "r_cap=8.00|mu=0.20": {
          "N": 0.5333,
-         "bend_deg": 245.86,
+         "bend_deg": 245.88,
          "geometry": {
           "N_range": [
            0.1633,
@@ -2893,21 +2893,21 @@
           "ok": false,
           "r_bend_min_mm": 15.0,
           "reason": "the capstan's 8.00 mm is below the cable's bend bound 15.00 mm",
-          "tension_actuator_max_N": 3325.8
+          "tension_actuator_max_N": 3326.1
          },
-         "hold_at_actuator_Nm": 41.8017,
-         "loss_factor": 2.359,
+         "hold_at_actuator_Nm": 41.8046,
+         "loss_factor": 2.3591,
          "pass": false,
-         "peak_friction_share_Nm": 28.7412,
+         "peak_friction_share_Nm": 28.7447,
          "r_drum_mm": 15.002,
          "r_drum_pass_mm": null,
          "screen_pass": false,
-         "static_friction_share_Nm": 24.0796,
-         "static_hold_at_actuator_Nm": 41.799,
+         "static_friction_share_Nm": 24.0826,
+         "static_hold_at_actuator_Nm": 41.8019,
          "tension_actuator_N": {
-          "loaded_peak": 3326.2,
-          "static": 2786.4,
-          "unloaded_peak": 1926.7
+          "loaded_peak": 3326.4,
+          "static": 2786.6,
+          "unloaded_peak": 1926.9
          },
          "tension_capstan_N": {
           "loaded_peak": 1339.5,
@@ -2915,15 +2915,15 @@
           "unloaded_peak": 775.9
          },
          "u": {
-          "envelope": 3.4649,
-          "recurring_peak": 3.233,
+          "envelope": 3.4651,
+          "recurring_peak": 3.2332,
           "speed": 0.2791,
           "tail": 1.0395,
-          "thermal": 2.9029
+          "thermal": 2.9031
          },
          "voltage_v": 24,
          "worst_row": "envelope",
-         "worst_u": 3.4649
+         "worst_u": 3.4651
         }
        },
        "least_bend": {
@@ -3565,29 +3565,29 @@
      "placement": {
       "off": {
        "best": {
-        "actuator_margin_mm": 27.962,
+        "actuator_margin_mm": 28.464,
         "axis": [
          -0.303,
          -0.8425,
          0.4453
         ],
-        "bend_at_P_deg": 97.4,
+        "bend_at_P_deg": 97.42,
         "binds": "conduit: skin",
         "centre_mm": [
          52.09,
          -16.6,
-         -255.0
+         -257.0
         ],
-        "conduit_margin_mm": 8.094,
-        "distance_to_P_mm": 218.2,
-        "fit_margin_mm": 8.094,
-        "keep_out_mm": 129.94,
-        "prescreen_mm": 27.88,
-        "skin_mm": 28.917
+        "conduit_margin_mm": 8.089,
+        "distance_to_P_mm": 220.2,
+        "fit_margin_mm": 8.089,
+        "keep_out_mm": 131.717,
+        "prescreen_mm": 27.75,
+        "skin_mm": 28.464
        },
        "feasible": 165,
        "least_bend_feasible": {
-        "actuator_margin_mm": 23.325,
+        "actuator_margin_mm": 23.321,
         "axis": [
          0.4181,
          -0.8935,
@@ -3600,12 +3600,12 @@
          3.4,
          -267.0
         ],
-        "conduit_margin_mm": 8.072,
+        "conduit_margin_mm": 8.067,
         "distance_to_P_mm": 231.8,
-        "fit_margin_mm": 8.072,
+        "fit_margin_mm": 8.067,
         "keep_out_mm": 144.168,
         "prescreen_mm": 20.67,
-        "skin_mm": 23.325
+        "skin_mm": 23.321
        },
        "prescreen_candidates": 192,
        "verified": 192
@@ -3625,16 +3625,16 @@
          -66.6,
          -167.0
         ],
-        "conduit_margin_mm": 8.06,
+        "conduit_margin_mm": 8.056,
         "distance_to_P_mm": 138.2,
-        "fit_margin_mm": 8.06,
+        "fit_margin_mm": 8.056,
         "keep_out_mm": 43.559,
         "prescreen_mm": 8.83,
         "skin_mm": 12.673
        },
        "feasible": 167,
        "least_bend_feasible": {
-        "actuator_margin_mm": 0.25,
+        "actuator_margin_mm": 0.244,
         "axis": [
          -0.1247,
          -0.9622,
@@ -3649,10 +3649,10 @@
         ],
         "conduit_margin_mm": 2.254,
         "distance_to_P_mm": 157.7,
-        "fit_margin_mm": 0.25,
+        "fit_margin_mm": 0.244,
         "keep_out_mm": 101.701,
         "prescreen_mm": -0.83,
-        "skin_mm": 0.25
+        "skin_mm": 0.244
        },
        "prescreen_candidates": 192,
        "verified": 192
@@ -3664,7 +3664,7 @@
        "best": {
         "r_cap=27.00|mu=0.10": {
          "N": 2.1409,
-         "bend_deg": 245.86,
+         "bend_deg": 245.88,
          "geometry": {
           "N_range": [
            0.5509,
@@ -3681,21 +3681,21 @@
           "reason": null,
           "tension_actuator_max_N": 641.7
          },
-         "hold_at_actuator_Nm": 6.7792,
+         "hold_at_actuator_Nm": 6.7794,
          "loss_factor": 1.5359,
          "pass": true,
-         "peak_friction_share_Nm": 2.8233,
+         "peak_friction_share_Nm": 2.8235,
          "r_drum_mm": 12.609,
          "r_drum_pass_mm": [
           12.551,
           22.293
          ],
          "screen_pass": true,
-         "static_friction_share_Nm": 2.3653,
-         "static_hold_at_actuator_Nm": 6.7792,
+         "static_friction_share_Nm": 2.3656,
+         "static_hold_at_actuator_Nm": 6.7795,
          "tension_actuator_N": {
           "loaded_peak": 641.8,
-          "static": 537.6,
+          "static": 537.7,
           "unloaded_peak": 371.8
          },
          "tension_capstan_N": {
@@ -3716,7 +3716,7 @@
         },
         "r_cap=27.00|mu=0.20": {
          "N": 2.1509,
-         "bend_deg": 245.86,
+         "bend_deg": 245.88,
          "geometry": {
           "N_range": [
            0.5509,
@@ -3731,23 +3731,23 @@
           "ok": true,
           "r_bend_min_mm": 12.5,
           "reason": null,
-          "tension_actuator_max_N": 985.6
+          "tension_actuator_max_N": 985.7
          },
-         "hold_at_actuator_Nm": 10.3636,
-         "loss_factor": 2.359,
+         "hold_at_actuator_Nm": 10.3643,
+         "loss_factor": 2.3591,
          "pass": true,
-         "peak_friction_share_Nm": 7.1262,
+         "peak_friction_share_Nm": 7.127,
          "r_drum_mm": 12.551,
          "r_drum_pass_mm": [
           12.551,
           14.585
          ],
          "screen_pass": true,
-         "static_friction_share_Nm": 5.9704,
-         "static_hold_at_actuator_Nm": 10.3637,
+         "static_friction_share_Nm": 5.9711,
+         "static_hold_at_actuator_Nm": 10.3645,
          "tension_actuator_N": {
-          "loaded_peak": 985.7,
-          "static": 825.7,
+          "loaded_peak": 985.8,
+          "static": 825.8,
           "unloaded_peak": 571.0
          },
          "tension_capstan_N": {
@@ -3756,19 +3756,19 @@
           "unloaded_peak": 229.9
          },
          "u": {
-          "envelope": 0.859,
-          "recurring_peak": 0.8015,
+          "envelope": 0.8591,
+          "recurring_peak": 0.8016,
           "speed": 0.5629,
           "tail": 0.2334,
           "thermal": 0.7197
          },
          "voltage_v": 48,
          "worst_row": "envelope",
-         "worst_u": 0.859
+         "worst_u": 0.8591
         },
         "r_cap=8.00|mu=0.10": {
          "N": 0.6333,
-         "bend_deg": 245.86,
+         "bend_deg": 245.88,
          "geometry": {
           "N_range": [
            0.1633,
@@ -3777,26 +3777,26 @@
           "cable": {
            "breaking_load_N": 8200.0,
            "diameter_mm": 2.5,
-           "utilization": 0.7922
+           "utilization": 0.7923
           },
           "conduit_od_mm": 5.556,
           "ok": false,
           "r_bend_min_mm": 12.5,
           "reason": "the capstan's 8.00 mm is below the cable's bend bound 12.50 mm",
-          "tension_actuator_max_N": 2165.4
+          "tension_actuator_max_N": 2165.5
          },
-         "hold_at_actuator_Nm": 22.9188,
+         "hold_at_actuator_Nm": 22.9196,
          "loss_factor": 1.5359,
          "pass": false,
-         "peak_friction_share_Nm": 9.5441,
+         "peak_friction_share_Nm": 9.5451,
          "r_drum_mm": 12.633,
          "r_drum_pass_mm": null,
          "screen_pass": false,
-         "static_friction_share_Nm": 7.9962,
-         "static_hold_at_actuator_Nm": 22.9175,
+         "static_friction_share_Nm": 7.997,
+         "static_hold_at_actuator_Nm": 22.9183,
          "tension_actuator_N": {
-          "loaded_peak": 2165.6,
-          "static": 1814.2,
+          "loaded_peak": 2165.7,
+          "static": 1814.3,
           "unloaded_peak": 1254.5
          },
          "tension_capstan_N": {
@@ -3805,19 +3805,19 @@
           "unloaded_peak": 775.9
          },
          "u": {
-          "envelope": 1.8997,
+          "envelope": 1.8998,
           "recurring_peak": 1.7726,
           "speed": 0.1657,
-          "tail": 0.5161,
+          "tail": 0.5162,
           "thermal": 1.5916
          },
          "voltage_v": 48,
          "worst_row": "envelope",
-         "worst_u": 1.8997
+         "worst_u": 1.8998
         },
         "r_cap=8.00|mu=0.20": {
          "N": 0.5333,
-         "bend_deg": 245.86,
+         "bend_deg": 245.88,
          "geometry": {
           "N_range": [
            0.1633,
@@ -3832,21 +3832,21 @@
           "ok": false,
           "r_bend_min_mm": 15.0,
           "reason": "the capstan's 8.00 mm is below the cable's bend bound 15.00 mm",
-          "tension_actuator_max_N": 3325.8
+          "tension_actuator_max_N": 3326.1
          },
-         "hold_at_actuator_Nm": 41.8017,
-         "loss_factor": 2.359,
+         "hold_at_actuator_Nm": 41.8046,
+         "loss_factor": 2.3591,
          "pass": false,
-         "peak_friction_share_Nm": 28.7412,
+         "peak_friction_share_Nm": 28.7447,
          "r_drum_mm": 15.002,
          "r_drum_pass_mm": null,
          "screen_pass": false,
-         "static_friction_share_Nm": 24.0796,
-         "static_hold_at_actuator_Nm": 41.799,
+         "static_friction_share_Nm": 24.0826,
+         "static_hold_at_actuator_Nm": 41.8019,
          "tension_actuator_N": {
-          "loaded_peak": 3326.2,
-          "static": 2786.4,
-          "unloaded_peak": 1926.7
+          "loaded_peak": 3326.4,
+          "static": 2786.6,
+          "unloaded_peak": 1926.9
          },
          "tension_capstan_N": {
           "loaded_peak": 1339.5,
@@ -3854,15 +3854,15 @@
           "unloaded_peak": 775.9
          },
          "u": {
-          "envelope": 3.4649,
-          "recurring_peak": 3.233,
+          "envelope": 3.4651,
+          "recurring_peak": 3.2332,
           "speed": 0.1396,
-          "tail": 0.9414,
-          "thermal": 2.9029
+          "tail": 0.9415,
+          "thermal": 2.9031
          },
          "voltage_v": 48,
          "worst_row": "envelope",
-         "worst_u": 3.4649
+         "worst_u": 3.4651
         }
        },
        "least_bend": {
@@ -4517,12 +4517,12 @@
          -62.6,
          -167.0
         ],
-        "conduit_margin_mm": 8.095,
+        "conduit_margin_mm": 8.089,
         "distance_to_P_mm": 135.8,
-        "fit_margin_mm": 8.095,
+        "fit_margin_mm": 8.089,
         "keep_out_mm": 27.332,
         "prescreen_mm": 15.72,
-        "skin_mm": 19.628
+        "skin_mm": 19.625
        },
        "feasible": 161,
        "least_bend_feasible": {
@@ -4539,11 +4539,11 @@
          3.4,
          -263.0
         ],
-        "conduit_margin_mm": 8.069,
+        "conduit_margin_mm": 8.064,
         "distance_to_P_mm": 227.9,
-        "fit_margin_mm": 8.069,
+        "fit_margin_mm": 8.064,
         "keep_out_mm": 140.789,
-        "prescreen_mm": 24.81,
+        "prescreen_mm": 24.82,
         "skin_mm": 25.727
        },
        "prescreen_candidates": 192,
@@ -4551,7 +4551,7 @@
       },
       "on": {
        "best": {
-        "actuator_margin_mm": 7.616,
+        "actuator_margin_mm": 7.62,
         "axis": [
          -0.5891,
          0.0734,
@@ -4564,16 +4564,16 @@
          -62.6,
          -157.0
         ],
-        "conduit_margin_mm": 8.058,
+        "conduit_margin_mm": 8.054,
         "distance_to_P_mm": 128.8,
-        "fit_margin_mm": 7.616,
+        "fit_margin_mm": 7.62,
         "keep_out_mm": 28.384,
         "prescreen_mm": 3.27,
-        "skin_mm": 7.616
+        "skin_mm": 7.62
        },
        "feasible": 105,
        "least_bend_feasible": {
-        "actuator_margin_mm": 1.031,
+        "actuator_margin_mm": 1.035,
         "axis": [
          0.0874,
          -0.9954,
@@ -4588,10 +4588,10 @@
         ],
         "conduit_margin_mm": 3.257,
         "distance_to_P_mm": 154.2,
-        "fit_margin_mm": 1.031,
+        "fit_margin_mm": 1.035,
         "keep_out_mm": 100.238,
         "prescreen_mm": -3.27,
-        "skin_mm": 1.031
+        "skin_mm": 1.035
        },
        "prescreen_candidates": 192,
        "verified": 192
@@ -5443,29 +5443,29 @@
      "placement": {
       "off": {
        "best": {
-        "actuator_margin_mm": 27.962,
+        "actuator_margin_mm": 28.446,
         "axis": [
          -0.303,
          -0.8425,
          0.4453
         ],
-        "bend_at_P_deg": 97.4,
+        "bend_at_P_deg": 97.42,
         "binds": "conduit: skin",
         "centre_mm": [
          52.09,
          -16.6,
-         -255.0
+         -257.0
         ],
-        "conduit_margin_mm": 8.094,
-        "distance_to_P_mm": 218.2,
-        "fit_margin_mm": 8.094,
-        "keep_out_mm": 129.859,
-        "prescreen_mm": 27.85,
-        "skin_mm": 28.9
+        "conduit_margin_mm": 8.089,
+        "distance_to_P_mm": 220.2,
+        "fit_margin_mm": 8.089,
+        "keep_out_mm": 131.637,
+        "prescreen_mm": 27.72,
+        "skin_mm": 28.446
        },
        "feasible": 165,
        "least_bend_feasible": {
-        "actuator_margin_mm": 23.294,
+        "actuator_margin_mm": 23.289,
         "axis": [
          0.4181,
          -0.8935,
@@ -5478,12 +5478,12 @@
          3.4,
          -267.0
         ],
-        "conduit_margin_mm": 8.072,
+        "conduit_margin_mm": 8.067,
         "distance_to_P_mm": 231.8,
-        "fit_margin_mm": 8.072,
+        "fit_margin_mm": 8.067,
         "keep_out_mm": 144.096,
         "prescreen_mm": 20.63,
-        "skin_mm": 23.294
+        "skin_mm": 23.289
        },
        "prescreen_candidates": 192,
        "verified": 192
@@ -5503,16 +5503,16 @@
          -66.6,
          -167.0
         ],
-        "conduit_margin_mm": 8.06,
+        "conduit_margin_mm": 8.056,
         "distance_to_P_mm": 138.2,
-        "fit_margin_mm": 8.06,
+        "fit_margin_mm": 8.056,
         "keep_out_mm": 43.46,
         "prescreen_mm": 8.83,
         "skin_mm": 12.657
        },
        "feasible": 166,
        "least_bend_feasible": {
-        "actuator_margin_mm": 0.235,
+        "actuator_margin_mm": 0.229,
         "axis": [
          -0.1247,
          -0.9622,
@@ -5527,10 +5527,10 @@
         ],
         "conduit_margin_mm": 2.254,
         "distance_to_P_mm": 157.7,
-        "fit_margin_mm": 0.235,
+        "fit_margin_mm": 0.229,
         "keep_out_mm": 101.602,
         "prescreen_mm": -0.84,
-        "skin_mm": 0.235
+        "skin_mm": 0.229
        },
        "prescreen_candidates": 192,
        "verified": 192
@@ -5542,7 +5542,7 @@
        "best": {
         "r_cap=27.00|mu=0.10": {
          "N": 0.6309,
-         "bend_deg": 245.86,
+         "bend_deg": 245.88,
          "geometry": {
           "N_range": [
            0.5509,
@@ -5559,21 +5559,21 @@
           "reason": null,
           "tension_actuator_max_N": 641.7
          },
-         "hold_at_actuator_Nm": 23.0038,
+         "hold_at_actuator_Nm": 23.0046,
          "loss_factor": 1.5359,
          "pass": true,
-         "peak_friction_share_Nm": 9.5804,
+         "peak_friction_share_Nm": 9.5814,
          "r_drum_mm": 42.787,
          "r_drum_pass_mm": [
           31.356,
           49.0
          ],
          "screen_pass": true,
-         "static_friction_share_Nm": 8.0266,
-         "static_hold_at_actuator_Nm": 23.0047,
+         "static_friction_share_Nm": 8.0274,
+         "static_hold_at_actuator_Nm": 23.0055,
          "tension_actuator_N": {
           "loaded_peak": 641.8,
-          "static": 537.6,
+          "static": 537.7,
           "unloaded_peak": 371.8
          },
          "tension_capstan_N": {
@@ -5582,7 +5582,7 @@
           "unloaded_peak": 229.9
          },
          "u": {
-          "envelope": 0.715,
+          "envelope": 0.7151,
           "recurring_peak": 0.6672,
           "speed": 0.7045,
           "tail": 0.2296,
@@ -5590,11 +5590,11 @@
          },
          "voltage_v": 48,
          "worst_row": "envelope",
-         "worst_u": 0.715
+         "worst_u": 0.7151
         },
         "r_cap=27.00|mu=0.20": {
          "N": 0.7909,
-         "bend_deg": 245.86,
+         "bend_deg": 245.88,
          "geometry": {
           "N_range": [
            0.5509,
@@ -5609,23 +5609,23 @@
           "ok": true,
           "r_bend_min_mm": 12.5,
           "reason": null,
-          "tension_actuator_max_N": 985.6
+          "tension_actuator_max_N": 985.7
          },
-         "hold_at_actuator_Nm": 28.1839,
-         "loss_factor": 2.359,
+         "hold_at_actuator_Nm": 28.1859,
+         "loss_factor": 2.3591,
          "pass": true,
-         "peak_friction_share_Nm": 19.38,
+         "peak_friction_share_Nm": 19.3824,
          "r_drum_mm": 34.131,
          "r_drum_pass_mm": [
           32.102,
           38.514
          ],
          "screen_pass": true,
-         "static_friction_share_Nm": 16.2368,
-         "static_hold_at_actuator_Nm": 28.1848,
+         "static_friction_share_Nm": 16.2388,
+         "static_hold_at_actuator_Nm": 28.1868,
          "tension_actuator_N": {
-          "loaded_peak": 985.7,
-          "static": 825.7,
+          "loaded_peak": 985.8,
+          "static": 825.8,
           "unloaded_peak": 571.0
          },
          "tension_capstan_N": {
@@ -5634,10 +5634,10 @@
           "unloaded_peak": 229.9
          },
          "u": {
-          "envelope": 0.876,
-          "recurring_peak": 0.8174,
+          "envelope": 0.8761,
+          "recurring_peak": 0.8175,
           "speed": 0.8832,
-          "tail": 0.4363,
+          "tail": 0.4364,
           "thermal": 0.734
          },
          "voltage_v": 48,
@@ -5646,7 +5646,7 @@
         },
         "r_cap=8.00|mu=0.10": {
          "N": 0.6333,
-         "bend_deg": 245.86,
+         "bend_deg": 245.88,
          "geometry": {
           "N_range": [
            0.1633,
@@ -5655,29 +5655,29 @@
           "cable": {
            "breaking_load_N": 8200.0,
            "diameter_mm": 2.5,
-           "utilization": 0.7922
+           "utilization": 0.7923
           },
           "conduit_od_mm": 5.556,
           "ok": false,
           "r_bend_min_mm": 12.5,
           "reason": "the capstan's 8.00 mm is below the cable's bend bound 12.50 mm",
-          "tension_actuator_max_N": 2165.4
+          "tension_actuator_max_N": 2165.5
          },
-         "hold_at_actuator_Nm": 22.9188,
+         "hold_at_actuator_Nm": 22.9196,
          "loss_factor": 1.5359,
          "pass": false,
-         "peak_friction_share_Nm": 9.5441,
+         "peak_friction_share_Nm": 9.5451,
          "r_drum_mm": 12.633,
          "r_drum_pass_mm": [
           12.633,
           17.65
          ],
          "screen_pass": true,
-         "static_friction_share_Nm": 7.9962,
-         "static_hold_at_actuator_Nm": 22.9175,
+         "static_friction_share_Nm": 7.997,
+         "static_hold_at_actuator_Nm": 22.9183,
          "tension_actuator_N": {
-          "loaded_peak": 2165.6,
-          "static": 1814.2,
+          "loaded_peak": 2165.7,
+          "static": 1814.3,
           "unloaded_peak": 1254.5
          },
          "tension_capstan_N": {
@@ -5690,7 +5690,7 @@
           "recurring_peak": 0.6647,
           "speed": 0.7071,
           "tail": 0.2289,
-          "thermal": 0.5968
+          "thermal": 0.5969
          },
          "voltage_v": 48,
          "worst_row": "envelope",
@@ -5698,7 +5698,7 @@
         },
         "r_cap=8.00|mu=0.20": {
          "N": 0.5333,
-         "bend_deg": 245.86,
+         "bend_deg": 245.88,
          "geometry": {
           "N_range": [
            0.1633,
@@ -5713,21 +5713,21 @@
           "ok": false,
           "r_bend_min_mm": 15.0,
           "reason": "the capstan's 8.00 mm is below the cable's bend bound 15.00 mm",
-          "tension_actuator_max_N": 3325.8
+          "tension_actuator_max_N": 3326.1
          },
-         "hold_at_actuator_Nm": 41.8017,
-         "loss_factor": 2.359,
+         "hold_at_actuator_Nm": 41.8046,
+         "loss_factor": 2.3591,
          "pass": false,
-         "peak_friction_share_Nm": 28.7412,
+         "peak_friction_share_Nm": 28.7447,
          "r_drum_mm": 15.002,
          "r_drum_pass_mm": null,
          "screen_pass": false,
-         "static_friction_share_Nm": 24.0796,
-         "static_hold_at_actuator_Nm": 41.799,
+         "static_friction_share_Nm": 24.0826,
+         "static_hold_at_actuator_Nm": 41.8019,
          "tension_actuator_N": {
-          "loaded_peak": 3326.2,
-          "static": 2786.4,
-          "unloaded_peak": 1926.7
+          "loaded_peak": 3326.4,
+          "static": 2786.6,
+          "unloaded_peak": 1926.9
          },
          "tension_capstan_N": {
           "loaded_peak": 1339.5,
@@ -5735,15 +5735,15 @@
           "unloaded_peak": 775.9
          },
          "u": {
-          "envelope": 1.2993,
-          "recurring_peak": 1.2124,
+          "envelope": 1.2994,
+          "recurring_peak": 1.2125,
           "speed": 0.5954,
           "tail": 0.4158,
-          "thermal": 1.0886
+          "thermal": 1.0887
          },
          "voltage_v": 48,
          "worst_row": "envelope",
-         "worst_u": 1.2993
+         "worst_u": 1.2994
         }
        },
        "least_bend": {
@@ -6397,29 +6397,29 @@
      "placement": {
       "off": {
        "best": {
-        "actuator_margin_mm": 31.962,
+        "actuator_margin_mm": 26.448,
         "axis": [
-         -0.303,
-         -0.8425,
-         0.4453
+         -0.9823,
+         -0.1738,
+         0.0703
         ],
-        "bend_at_P_deg": 97.4,
+        "bend_at_P_deg": 118.11,
         "binds": "conduit: skin",
         "centre_mm": [
-         52.09,
-         -16.6,
-         -255.0
+         42.09,
+         -64.6,
+         -159.0
         ],
-        "conduit_margin_mm": 8.094,
-        "distance_to_P_mm": 218.2,
-        "fit_margin_mm": 8.094,
-        "keep_out_mm": 132.81,
-        "prescreen_mm": 31.97,
-        "skin_mm": 32.955
+        "conduit_margin_mm": 8.091,
+        "distance_to_P_mm": 128.9,
+        "fit_margin_mm": 8.091,
+        "keep_out_mm": 27.005,
+        "prescreen_mm": 23.4,
+        "skin_mm": 26.448
        },
        "feasible": 170,
        "least_bend_feasible": {
-        "actuator_margin_mm": 27.306,
+        "actuator_margin_mm": 27.309,
         "axis": [
          0.4181,
          -0.8935,
@@ -6432,12 +6432,12 @@
          3.4,
          -267.0
         ],
-        "conduit_margin_mm": 8.072,
+        "conduit_margin_mm": 8.067,
         "distance_to_P_mm": 231.8,
-        "fit_margin_mm": 8.072,
+        "fit_margin_mm": 8.067,
         "keep_out_mm": 147.387,
-        "prescreen_mm": 24.91,
-        "skin_mm": 27.306
+        "prescreen_mm": 24.92,
+        "skin_mm": 27.309
        },
        "prescreen_candidates": 192,
        "verified": 192
@@ -6457,16 +6457,16 @@
          -74.6,
          -159.0
         ],
-        "conduit_margin_mm": 8.084,
+        "conduit_margin_mm": 8.08,
         "distance_to_P_mm": 132.2,
-        "fit_margin_mm": 8.084,
+        "fit_margin_mm": 8.08,
         "keep_out_mm": 21.496,
         "prescreen_mm": 8.74,
         "skin_mm": 10.48
        },
        "feasible": 189,
        "least_bend_feasible": {
-        "actuator_margin_mm": 4.274,
+        "actuator_margin_mm": 4.267,
         "axis": [
          -0.1247,
          -0.9622,
@@ -6484,7 +6484,7 @@
         "fit_margin_mm": 2.254,
         "keep_out_mm": 102.795,
         "prescreen_mm": 3.21,
-        "skin_mm": 4.274
+        "skin_mm": 4.267
        },
        "prescreen_candidates": 192,
        "verified": 192
@@ -6495,8 +6495,8 @@
       "off": {
        "best": {
         "r_cap=27.00|mu=0.10": {
-         "N": 1.0199,
-         "bend_deg": 245.86,
+         "N": 1.0399,
+         "bend_deg": 266.57,
          "geometry": {
           "N_range": [
            0.5999,
@@ -6505,30 +6505,30 @@
           "cable": {
            "breaking_load_N": 8200.0,
            "diameter_mm": 2.5,
-           "utilization": 0.2348
+           "utilization": 0.2434
           },
           "conduit_od_mm": 5.556,
           "ok": true,
           "r_bend_min_mm": 12.5,
           "reason": null,
-          "tension_actuator_max_N": 641.7
+          "tension_actuator_max_N": 665.3
          },
-         "hold_at_actuator_Nm": 14.2305,
-         "loss_factor": 1.5359,
+         "hold_at_actuator_Nm": 14.4706,
+         "loss_factor": 1.5924,
          "pass": true,
-         "peak_friction_share_Nm": 5.9264,
-         "r_drum_mm": 26.469,
+         "peak_friction_share_Nm": 6.4255,
+         "r_drum_mm": 25.96,
          "r_drum_pass_mm": [
-          21.949,
-          32.141
+          22.129,
+          31.033
          ],
          "screen_pass": true,
-         "static_friction_share_Nm": 4.9652,
-         "static_hold_at_actuator_Nm": 14.2305,
+         "static_friction_share_Nm": 5.3834,
+         "static_hold_at_actuator_Nm": 14.4705,
          "tension_actuator_N": {
-          "loaded_peak": 641.8,
-          "static": 537.6,
-          "unloaded_peak": 371.8
+          "loaded_peak": 665.4,
+          "static": 557.4,
+          "unloaded_peak": 385.4
          },
          "tension_capstan_N": {
           "loaded_peak": 397.0,
@@ -6536,19 +6536,19 @@
           "unloaded_peak": 229.9
          },
          "u": {
-          "envelope": 0.8166,
-          "recurring_peak": 0.762,
-          "speed": 0.8134,
-          "tail": 0.2178,
-          "thermal": 0.6842
+          "envelope": 0.8304,
+          "recurring_peak": 0.7748,
+          "speed": 0.8294,
+          "tail": 0.2214,
+          "thermal": 0.6957
          },
          "voltage_v": 48,
          "worst_row": "envelope",
-         "worst_u": 0.8166
+         "worst_u": 0.8304
         },
         "r_cap=27.00|mu=0.20": {
          "N": 1.2099,
-         "bend_deg": 245.86,
+         "bend_deg": 266.57,
          "geometry": {
           "N_range": [
            0.5999,
@@ -6557,27 +6557,27 @@
           "cable": {
            "breaking_load_N": 8200.0,
            "diameter_mm": 2.5,
-           "utilization": 0.3606
+           "utilization": 0.3876
           },
           "conduit_od_mm": 5.556,
           "ok": true,
           "r_bend_min_mm": 12.5,
           "reason": null,
-          "tension_actuator_max_N": 985.6
+          "tension_actuator_max_N": 1059.5
          },
-         "hold_at_actuator_Nm": 18.4242,
-         "loss_factor": 2.359,
+         "hold_at_actuator_Nm": 19.8054,
+         "loss_factor": 2.5358,
          "pass": false,
-         "peak_friction_share_Nm": 12.6685,
+         "peak_friction_share_Nm": 14.3172,
          "r_drum_mm": 22.312,
          "r_drum_pass_mm": null,
          "screen_pass": false,
-         "static_friction_share_Nm": 10.6138,
-         "static_hold_at_actuator_Nm": 18.4242,
+         "static_friction_share_Nm": 11.9951,
+         "static_hold_at_actuator_Nm": 19.8054,
          "tension_actuator_N": {
-          "loaded_peak": 985.7,
-          "static": 825.7,
-          "unloaded_peak": 571.0
+          "loaded_peak": 1059.6,
+          "static": 887.7,
+          "unloaded_peak": 613.8
          },
          "tension_capstan_N": {
           "loaded_peak": 397.0,
@@ -6585,19 +6585,19 @@
           "unloaded_peak": 229.9
          },
          "u": {
-          "envelope": 1.0573,
-          "recurring_peak": 0.9865,
+          "envelope": 1.1365,
+          "recurring_peak": 1.0605,
           "speed": 0.965,
-          "tail": 0.6729,
-          "thermal": 0.8858
+          "tail": 0.7234,
+          "thermal": 0.9522
          },
          "voltage_v": 48,
          "worst_row": "envelope",
-         "worst_u": 1.0573
+         "worst_u": 1.1365
         },
         "r_cap=8.00|mu=0.10": {
          "N": 0.6378,
-         "bend_deg": 245.86,
+         "bend_deg": 266.57,
          "geometry": {
           "N_range": [
            0.1778,
@@ -6606,27 +6606,27 @@
           "cable": {
            "breaking_load_N": 8200.0,
            "diameter_mm": 2.5,
-           "utilization": 0.7922
+           "utilization": 0.8214
           },
           "conduit_od_mm": 5.556,
           "ok": false,
           "r_bend_min_mm": 12.5,
           "reason": "the capstan's 8.00 mm is below the cable's bend bound 12.50 mm",
-          "tension_actuator_max_N": 2165.4
+          "tension_actuator_max_N": 2245.1
          },
-         "hold_at_actuator_Nm": 22.7566,
-         "loss_factor": 1.5359,
+         "hold_at_actuator_Nm": 23.5942,
+         "loss_factor": 1.5924,
          "pass": false,
-         "peak_friction_share_Nm": 9.4768,
+         "peak_friction_share_Nm": 10.4765,
          "r_drum_mm": 12.544,
          "r_drum_pass_mm": null,
          "screen_pass": false,
-         "static_friction_share_Nm": 7.9398,
-         "static_hold_at_actuator_Nm": 22.7559,
+         "static_friction_share_Nm": 8.7773,
+         "static_hold_at_actuator_Nm": 23.5934,
          "tension_actuator_N": {
-          "loaded_peak": 2165.6,
-          "static": 1814.2,
-          "unloaded_peak": 1254.5
+          "loaded_peak": 2245.3,
+          "static": 1881.0,
+          "unloaded_peak": 1300.6
          },
          "tension_capstan_N": {
           "loaded_peak": 1339.5,
@@ -6634,19 +6634,19 @@
           "unloaded_peak": 775.9
          },
          "u": {
-          "envelope": 1.3059,
-          "recurring_peak": 1.2185,
+          "envelope": 1.3539,
+          "recurring_peak": 1.2633,
           "speed": 0.5087,
-          "tail": 0.3482,
-          "thermal": 1.0941
+          "tail": 0.361,
+          "thermal": 1.1343
          },
          "voltage_v": 48,
          "worst_row": "envelope",
-         "worst_u": 1.3059
+         "worst_u": 1.3539
         },
         "r_cap=8.00|mu=0.20": {
          "N": 0.5278,
-         "bend_deg": 245.86,
+         "bend_deg": 266.57,
          "geometry": {
           "N_range": [
            0.1778,
@@ -6655,27 +6655,27 @@
           "cable": {
            "breaking_load_N": 12300.0,
            "diameter_mm": 3.0,
-           "utilization": 0.8112
+           "utilization": 0.872
           },
           "conduit_od_mm": 5.556,
           "ok": false,
           "r_bend_min_mm": 15.0,
           "reason": "the capstan's 8.00 mm is below the cable's bend bound 15.00 mm",
-          "tension_actuator_max_N": 3325.8
+          "tension_actuator_max_N": 3575.2
          },
-         "hold_at_actuator_Nm": 42.2363,
-         "loss_factor": 2.359,
+         "hold_at_actuator_Nm": 45.4027,
+         "loss_factor": 2.5358,
          "pass": false,
-         "peak_friction_share_Nm": 29.0407,
+         "peak_friction_share_Nm": 32.8199,
          "r_drum_mm": 15.158,
          "r_drum_pass_mm": null,
          "screen_pass": false,
-         "static_friction_share_Nm": 24.3306,
-         "static_hold_at_actuator_Nm": 42.2345,
+         "static_friction_share_Nm": 27.4968,
+         "static_hold_at_actuator_Nm": 45.4008,
          "tension_actuator_N": {
-          "loaded_peak": 3326.2,
-          "static": 2786.4,
-          "unloaded_peak": 1926.7
+          "loaded_peak": 3575.5,
+          "static": 2995.3,
+          "unloaded_peak": 2071.2
          },
          "tension_capstan_N": {
           "loaded_peak": 1339.5,
@@ -6683,15 +6683,15 @@
           "unloaded_peak": 775.9
          },
          "u": {
-          "envelope": 2.4237,
-          "recurring_peak": 2.2615,
+          "envelope": 2.6054,
+          "recurring_peak": 2.4311,
           "speed": 0.4209,
-          "tail": 0.6463,
-          "thermal": 2.0306
+          "tail": 0.6948,
+          "thermal": 2.1828
          },
          "voltage_v": 48,
          "worst_row": "envelope",
-         "worst_u": 2.4237
+         "worst_u": 2.6054
         }
        },
        "least_bend": {
@@ -7340,12 +7340,12 @@
          -62.6,
          -167.0
         ],
-        "conduit_margin_mm": 8.095,
+        "conduit_margin_mm": 8.089,
         "distance_to_P_mm": 135.8,
-        "fit_margin_mm": 8.095,
+        "fit_margin_mm": 8.089,
         "keep_out_mm": 37.934,
         "prescreen_mm": 26.95,
-        "skin_mm": 30.117
+        "skin_mm": 30.114
        },
        "feasible": 168,
        "least_bend_feasible": {
@@ -7362,9 +7362,9 @@
          5.4,
          -265.0
         ],
-        "conduit_margin_mm": 8.068,
+        "conduit_margin_mm": 8.063,
         "distance_to_P_mm": 230.1,
-        "fit_margin_mm": 8.068,
+        "fit_margin_mm": 8.063,
         "keep_out_mm": 151.776,
         "prescreen_mm": 35.86,
         "skin_mm": 36.117
@@ -7387,16 +7387,16 @@
          -66.6,
          -163.0
         ],
-        "conduit_margin_mm": 8.087,
+        "conduit_margin_mm": 8.083,
         "distance_to_P_mm": 133.2,
-        "fit_margin_mm": 8.087,
+        "fit_margin_mm": 8.083,
         "keep_out_mm": 31.062,
-        "prescreen_mm": 12.09,
+        "prescreen_mm": 12.1,
         "skin_mm": 17.714
        },
        "feasible": 187,
        "least_bend_feasible": {
-        "actuator_margin_mm": 8.805,
+        "actuator_margin_mm": 8.808,
         "axis": [
          -0.1247,
          -0.9622,
@@ -7414,7 +7414,7 @@
         "fit_margin_mm": 2.247,
         "keep_out_mm": 102.452,
         "prescreen_mm": 7.45,
-        "skin_mm": 8.805
+        "skin_mm": 8.808
        },
        "prescreen_candidates": 192,
        "verified": 192
@@ -8267,11 +8267,11 @@
          -54.6,
          -155.0
         ],
-        "conduit_margin_mm": 8.089,
+        "conduit_margin_mm": 8.084,
         "distance_to_P_mm": 125.0,
-        "fit_margin_mm": 8.089,
+        "fit_margin_mm": 8.084,
         "keep_out_mm": 34.227,
-        "prescreen_mm": 32.9,
+        "prescreen_mm": 32.89,
         "skin_mm": 40.598
        },
        "feasible": 192,
@@ -8289,11 +8289,11 @@
          -12.6,
          -261.0
         ],
-        "conduit_margin_mm": 8.081,
+        "conduit_margin_mm": 8.076,
         "distance_to_P_mm": 224.4,
-        "fit_margin_mm": 8.081,
+        "fit_margin_mm": 8.076,
         "keep_out_mm": 150.015,
-        "prescreen_mm": 35.05,
+        "prescreen_mm": 35.06,
         "skin_mm": 35.947
        },
        "prescreen_candidates": 192,
@@ -8314,16 +8314,16 @@
          -70.6,
          -147.0
         ],
-        "conduit_margin_mm": 8.087,
+        "conduit_margin_mm": 8.083,
         "distance_to_P_mm": 119.5,
-        "fit_margin_mm": 8.087,
+        "fit_margin_mm": 8.083,
         "keep_out_mm": 20.053,
         "prescreen_mm": 13.38,
         "skin_mm": 20.454
        },
        "feasible": 192,
        "least_bend_feasible": {
-        "actuator_margin_mm": 11.72,
+        "actuator_margin_mm": 11.723,
         "axis": [
          0.0874,
          -0.9954,
@@ -8341,7 +8341,7 @@
         "fit_margin_mm": 3.366,
         "keep_out_mm": 113.524,
         "prescreen_mm": 11.05,
-        "skin_mm": 11.72
+        "skin_mm": 11.723
        },
        "prescreen_candidates": 192,
        "verified": 192
@@ -9194,34 +9194,34 @@
          -18.6,
          -257.0
         ],
-        "conduit_margin_mm": 8.092,
+        "conduit_margin_mm": 8.089,
         "distance_to_P_mm": 220.2,
-        "fit_margin_mm": 8.092,
+        "fit_margin_mm": 8.089,
         "keep_out_mm": 137.962,
         "prescreen_mm": 29.34,
         "skin_mm": 30.137
        },
-       "feasible": 184,
+       "feasible": 185,
        "least_bend_feasible": {
-        "actuator_margin_mm": 30.186,
+        "actuator_margin_mm": 28.903,
         "axis": [
-         -0.1247,
-         -0.9622,
-         0.2422
+         0.2041,
+         -0.9075,
+         0.3672
         ],
-        "bend_at_P_deg": 93.0,
+        "bend_at_P_deg": 94.21,
         "binds": "conduit: skin",
         "centre_mm": [
-         56.09,
-         1.4,
-         -269.0
+         58.09,
+         -4.6,
+         -263.0
         ],
-        "conduit_margin_mm": 8.073,
-        "distance_to_P_mm": 233.6,
-        "fit_margin_mm": 8.073,
-        "keep_out_mm": 153.587,
-        "prescreen_mm": 30.01,
-        "skin_mm": 30.186
+        "conduit_margin_mm": 8.069,
+        "distance_to_P_mm": 227.0,
+        "fit_margin_mm": 8.069,
+        "keep_out_mm": 147.357,
+        "prescreen_mm": 28.49,
+        "skin_mm": 28.99
        },
        "prescreen_candidates": 192,
        "verified": 192
@@ -9241,11 +9241,11 @@
          -74.6,
          -155.0
         ],
-        "conduit_margin_mm": 8.077,
+        "conduit_margin_mm": 8.072,
         "distance_to_P_mm": 128.8,
-        "fit_margin_mm": 8.077,
+        "fit_margin_mm": 8.072,
         "keep_out_mm": 21.103,
-        "prescreen_mm": 6.51,
+        "prescreen_mm": 6.52,
         "skin_mm": 9.085
        },
        "feasible": 192,
@@ -9478,7 +9478,7 @@
        "least_bend": {
         "r_cap=27.00|mu=0.10": {
          "N": 2.1509,
-         "bend_deg": 241.46,
+         "bend_deg": 242.67,
          "geometry": {
           "N_range": [
            0.5509,
@@ -9487,79 +9487,27 @@
           "cable": {
            "breaking_load_N": 8200.0,
            "diameter_mm": 2.5,
-           "utilization": 0.233
+           "utilization": 0.2335
           },
           "conduit_od_mm": 5.556,
           "ok": true,
           "r_bend_min_mm": 12.5,
           "reason": null,
-          "tension_actuator_max_N": 636.8
+          "tension_actuator_max_N": 638.2
          },
-         "hold_at_actuator_Nm": 6.696,
-         "loss_factor": 1.5241,
-         "pass": true,
-         "peak_friction_share_Nm": 2.7485,
-         "r_drum_mm": 12.551,
-         "r_drum_pass_mm": [
-          12.551,
-          12.551
-         ],
-         "screen_pass": true,
-         "static_friction_share_Nm": 2.3027,
-         "static_hold_at_actuator_Nm": 6.6961,
-         "tension_actuator_N": {
-          "loaded_peak": 636.9,
-          "static": 533.5,
-          "unloaded_peak": 368.9
-         },
-         "tension_capstan_N": {
-          "loaded_peak": 397.0,
-          "static": 332.5,
-          "unloaded_peak": 229.9
-         },
-         "u": {
-          "envelope": 0.999,
-          "recurring_peak": 0.9322,
-          "speed": 0.5004,
-          "tail": 0.3197,
-          "thermal": 0.837
-         },
-         "voltage_v": 48,
-         "worst_row": "envelope",
-         "worst_u": 0.999
-        },
-        "r_cap=27.00|mu=0.20": {
-         "N": 2.1509,
-         "bend_deg": 241.46,
-         "geometry": {
-          "N_range": [
-           0.5509,
-           2.1596
-          ],
-          "cable": {
-           "breaking_load_N": 8200.0,
-           "diameter_mm": 2.5,
-           "utilization": 0.3551
-          },
-          "conduit_od_mm": 5.556,
-          "ok": true,
-          "r_bend_min_mm": 12.5,
-          "reason": null,
-          "tension_actuator_max_N": 970.6
-         },
-         "hold_at_actuator_Nm": 10.2057,
-         "loss_factor": 2.323,
+         "hold_at_actuator_Nm": 6.7102,
+         "loss_factor": 1.5274,
          "pass": false,
-         "peak_friction_share_Nm": 6.9376,
+         "peak_friction_share_Nm": 2.7654,
          "r_drum_mm": 12.551,
          "r_drum_pass_mm": null,
          "screen_pass": false,
-         "static_friction_share_Nm": 5.8124,
-         "static_hold_at_actuator_Nm": 10.2058,
+         "static_friction_share_Nm": 2.3169,
+         "static_hold_at_actuator_Nm": 6.7103,
          "tension_actuator_N": {
-          "loaded_peak": 970.7,
-          "static": 813.2,
-          "unloaded_peak": 562.3
+          "loaded_peak": 638.2,
+          "static": 534.7,
+          "unloaded_peak": 369.7
          },
          "tension_capstan_N": {
           "loaded_peak": 397.0,
@@ -9567,19 +9515,68 @@
           "unloaded_peak": 229.9
          },
          "u": {
-          "envelope": 1.5227,
-          "recurring_peak": 1.4208,
+          "envelope": 1.0011,
+          "recurring_peak": 0.9342,
           "speed": 0.5004,
-          "tail": 0.4873,
-          "thermal": 1.2757
+          "tail": 0.3204,
+          "thermal": 0.8388
          },
          "voltage_v": 48,
          "worst_row": "envelope",
-         "worst_u": 1.5227
+         "worst_u": 1.0011
+        },
+        "r_cap=27.00|mu=0.20": {
+         "N": 2.1509,
+         "bend_deg": 242.67,
+         "geometry": {
+          "N_range": [
+           0.5509,
+           2.1596
+          ],
+          "cable": {
+           "breaking_load_N": 8200.0,
+           "diameter_mm": 2.5,
+           "utilization": 0.3566
+          },
+          "conduit_od_mm": 5.556,
+          "ok": true,
+          "r_bend_min_mm": 12.5,
+          "reason": null,
+          "tension_actuator_max_N": 974.7
+         },
+         "hold_at_actuator_Nm": 10.2489,
+         "loss_factor": 2.3328,
+         "pass": false,
+         "peak_friction_share_Nm": 6.9892,
+         "r_drum_mm": 12.551,
+         "r_drum_pass_mm": null,
+         "screen_pass": false,
+         "static_friction_share_Nm": 5.8556,
+         "static_hold_at_actuator_Nm": 10.249,
+         "tension_actuator_N": {
+          "loaded_peak": 974.8,
+          "static": 816.6,
+          "unloaded_peak": 564.7
+         },
+         "tension_capstan_N": {
+          "loaded_peak": 397.0,
+          "static": 332.5,
+          "unloaded_peak": 229.9
+         },
+         "u": {
+          "envelope": 1.5291,
+          "recurring_peak": 1.4268,
+          "speed": 0.5004,
+          "tail": 0.4893,
+          "thermal": 1.2811
+         },
+         "voltage_v": 48,
+         "worst_row": "envelope",
+         "worst_u": 1.5291
         },
         "r_cap=8.00|mu=0.10": {
          "N": 0.6333,
-         "bend_deg": 241.46,
+         "bend_deg": 242.67,
          "geometry": {
           "N_range": [
            0.1633,
@@ -9588,27 +9585,27 @@
           "cable": {
            "breaking_load_N": 8200.0,
            "diameter_mm": 2.5,
-           "utilization": 0.7862
+           "utilization": 0.7878
           },
           "conduit_od_mm": 5.556,
           "ok": false,
           "r_bend_min_mm": 12.5,
           "reason": "the capstan's 8.00 mm is below the cable's bend bound 12.50 mm",
-          "tension_actuator_max_N": 2148.9
+          "tension_actuator_max_N": 2153.4
          },
-         "hold_at_actuator_Nm": 22.7435,
-         "loss_factor": 1.5241,
+         "hold_at_actuator_Nm": 22.7916,
+         "loss_factor": 1.5274,
          "pass": false,
-         "peak_friction_share_Nm": 9.3349,
+         "peak_friction_share_Nm": 9.3923,
          "r_drum_mm": 12.633,
          "r_drum_pass_mm": null,
          "screen_pass": false,
-         "static_friction_share_Nm": 7.8209,
-         "static_hold_at_actuator_Nm": 22.7422,
+         "static_friction_share_Nm": 7.8689,
+         "static_hold_at_actuator_Nm": 22.7903,
          "tension_actuator_N": {
-          "loaded_peak": 2149.1,
-          "static": 1800.3,
-          "unloaded_peak": 1244.9
+          "loaded_peak": 2153.6,
+          "static": 1804.1,
+          "unloaded_peak": 1247.5
          },
          "tension_capstan_N": {
           "loaded_peak": 1339.5,
@@ -9616,19 +9613,19 @@
           "unloaded_peak": 775.9
          },
          "u": {
-          "envelope": 3.3933,
-          "recurring_peak": 3.1662,
+          "envelope": 3.4005,
+          "recurring_peak": 3.1729,
           "speed": 0.1473,
-          "tail": 1.0859,
-          "thermal": 2.8429
+          "tail": 1.0881,
+          "thermal": 2.8489
          },
          "voltage_v": 48,
          "worst_row": "envelope",
-         "worst_u": 3.3933
+         "worst_u": 3.4005
         },
         "r_cap=8.00|mu=0.20": {
          "N": 0.5333,
-         "bend_deg": 241.46,
+         "bend_deg": 242.67,
          "geometry": {
           "N_range": [
            0.1633,
@@ -9637,27 +9634,27 @@
           "cable": {
            "breaking_load_N": 12300.0,
            "diameter_mm": 3.0,
-           "utilization": 0.7988
+           "utilization": 0.8022
           },
           "conduit_od_mm": 5.556,
           "ok": false,
           "r_bend_min_mm": 15.0,
           "reason": "the capstan's 8.00 mm is below the cable's bend bound 15.00 mm",
-          "tension_actuator_max_N": 3275.1
+          "tension_actuator_max_N": 3289.0
          },
-         "hold_at_actuator_Nm": 41.1646,
-         "loss_factor": 2.323,
+         "hold_at_actuator_Nm": 41.3388,
+         "loss_factor": 2.3328,
          "pass": false,
-         "peak_friction_share_Nm": 27.9808,
+         "peak_friction_share_Nm": 28.1887,
          "r_drum_mm": 15.002,
          "r_drum_pass_mm": null,
          "screen_pass": false,
-         "static_friction_share_Nm": 23.4426,
-         "static_hold_at_actuator_Nm": 41.1619,
+         "static_friction_share_Nm": 23.6168,
+         "static_hold_at_actuator_Nm": 41.3361,
          "tension_actuator_N": {
-          "loaded_peak": 3275.5,
-          "static": 2744.0,
-          "unloaded_peak": 1897.4
+          "loaded_peak": 3289.3,
+          "static": 2755.6,
+          "unloaded_peak": 1905.4
          },
          "tension_capstan_N": {
           "loaded_peak": 1339.5,
@@ -9665,15 +9662,15 @@
           "unloaded_peak": 775.9
          },
          "u": {
-          "envelope": 6.1417,
-          "recurring_peak": 5.7307,
+          "envelope": 6.1677,
+          "recurring_peak": 5.755,
           "speed": 0.1241,
-          "tail": 1.9653,
-          "thermal": 5.1456
+          "tail": 1.9737,
+          "thermal": 5.1673
          },
          "voltage_v": 48,
          "worst_row": "envelope",
-         "worst_u": 6.1417
+         "worst_u": 6.1677
         }
        }
       },
@@ -10102,29 +10099,29 @@
      "placement": {
       "off": {
        "best": {
-        "actuator_margin_mm": 30.86,
+        "actuator_margin_mm": 29.94,
         "axis": [
-         -0.1247,
-         -0.9622,
-         0.2422
+         -0.303,
+         -0.8425,
+         0.4453
         ],
-        "bend_at_P_deg": 97.38,
+        "bend_at_P_deg": 98.43,
         "binds": "conduit: skin",
         "centre_mm": [
-         54.09,
-         -16.6,
-         -263.0
+         52.09,
+         -20.6,
+         -255.0
         ],
-        "conduit_margin_mm": 8.09,
-        "distance_to_P_mm": 226.2,
-        "fit_margin_mm": 8.09,
-        "keep_out_mm": 141.738,
-        "prescreen_mm": 30.44,
-        "skin_mm": 30.86
+        "conduit_margin_mm": 8.086,
+        "distance_to_P_mm": 218.1,
+        "fit_margin_mm": 8.086,
+        "keep_out_mm": 137.458,
+        "prescreen_mm": 29.94,
+        "skin_mm": 31.098
        },
        "feasible": 190,
        "least_bend_feasible": {
-        "actuator_margin_mm": 29.144,
+        "actuator_margin_mm": 29.143,
         "axis": [
          0.2041,
          -0.9075,
@@ -10137,12 +10134,12 @@
          -2.6,
          -265.0
         ],
-        "conduit_margin_mm": 8.073,
+        "conduit_margin_mm": 8.068,
         "distance_to_P_mm": 229.2,
-        "fit_margin_mm": 8.073,
+        "fit_margin_mm": 8.068,
         "keep_out_mm": 152.034,
         "prescreen_mm": 28.79,
-        "skin_mm": 29.144
+        "skin_mm": 29.143
        },
        "prescreen_candidates": 192,
        "verified": 192
@@ -10162,16 +10159,16 @@
          -70.6,
          -153.0
         ],
-        "conduit_margin_mm": 8.075,
+        "conduit_margin_mm": 8.071,
         "distance_to_P_mm": 125.4,
-        "fit_margin_mm": 8.075,
+        "fit_margin_mm": 8.071,
         "keep_out_mm": 24.196,
         "prescreen_mm": 8.2,
         "skin_mm": 13.216
        },
        "feasible": 192,
        "least_bend_feasible": {
-        "actuator_margin_mm": 4.711,
+        "actuator_margin_mm": 4.715,
         "axis": [
          0.0874,
          -0.9954,
@@ -10189,7 +10186,7 @@
         "fit_margin_mm": 3.136,
         "keep_out_mm": 112.18,
         "prescreen_mm": 4.21,
-        "skin_mm": 4.711
+        "skin_mm": 4.715
        },
        "prescreen_candidates": 192,
        "verified": 192
@@ -10201,7 +10198,7 @@
        "best": {
         "r_cap=27.00|mu=0.10": {
          "N": 2.1509,
-         "bend_deg": 245.84,
+         "bend_deg": 246.89,
          "geometry": {
           "N_range": [
            0.5509,
@@ -10210,27 +10207,27 @@
           "cable": {
            "breaking_load_N": 8200.0,
            "diameter_mm": 2.5,
-           "utilization": 0.2348
+           "utilization": 0.2352
           },
           "conduit_od_mm": 5.556,
           "ok": true,
           "r_bend_min_mm": 12.5,
           "reason": null,
-          "tension_actuator_max_N": 641.7
+          "tension_actuator_max_N": 642.9
          },
-         "hold_at_actuator_Nm": 6.7474,
-         "loss_factor": 1.5358,
+         "hold_at_actuator_Nm": 6.7598,
+         "loss_factor": 1.5387,
          "pass": false,
-         "peak_friction_share_Nm": 2.8098,
+         "peak_friction_share_Nm": 2.8246,
          "r_drum_mm": 12.551,
          "r_drum_pass_mm": null,
          "screen_pass": false,
-         "static_friction_share_Nm": 2.3541,
-         "static_hold_at_actuator_Nm": 6.7475,
+         "static_friction_share_Nm": 2.3665,
+         "static_hold_at_actuator_Nm": 6.7599,
          "tension_actuator_N": {
-          "loaded_peak": 641.8,
-          "static": 537.6,
-          "unloaded_peak": 371.7
+          "loaded_peak": 642.9,
+          "static": 538.6,
+          "unloaded_peak": 372.4
          },
          "tension_capstan_N": {
           "loaded_peak": 397.0,
@@ -10238,19 +10235,19 @@
           "unloaded_peak": 229.9
          },
          "u": {
-          "envelope": 1.1186,
-          "recurring_peak": 1.0437,
+          "envelope": 1.1206,
+          "recurring_peak": 1.0456,
           "speed": 0.316,
-          "tail": 0.3661,
-          "thermal": 0.9371
+          "tail": 0.3667,
+          "thermal": 0.9389
          },
          "voltage_v": 48,
          "worst_row": "envelope",
-         "worst_u": 1.1186
+         "worst_u": 1.1206
         },
         "r_cap=27.00|mu=0.20": {
          "N": 2.1509,
-         "bend_deg": 245.84,
+         "bend_deg": 246.89,
          "geometry": {
           "N_range": [
            0.5509,
@@ -10259,27 +10256,27 @@
           "cable": {
            "breaking_load_N": 8200.0,
            "diameter_mm": 2.5,
-           "utilization": 0.3606
+           "utilization": 0.3619
           },
           "conduit_od_mm": 5.556,
           "ok": true,
           "r_bend_min_mm": 12.5,
           "reason": null,
-          "tension_actuator_max_N": 985.5
+          "tension_actuator_max_N": 989.2
          },
-         "hold_at_actuator_Nm": 10.3629,
-         "loss_factor": 2.3588,
+         "hold_at_actuator_Nm": 10.4009,
+         "loss_factor": 2.3674,
          "pass": false,
-         "peak_friction_share_Nm": 7.1253,
+         "peak_friction_share_Nm": 7.1707,
          "r_drum_mm": 12.551,
          "r_drum_pass_mm": null,
          "screen_pass": false,
-         "static_friction_share_Nm": 5.9697,
-         "static_hold_at_actuator_Nm": 10.363,
+         "static_friction_share_Nm": 6.0077,
+         "static_hold_at_actuator_Nm": 10.4011,
          "tension_actuator_N": {
-          "loaded_peak": 985.6,
-          "static": 825.7,
-          "unloaded_peak": 570.9
+          "loaded_peak": 989.2,
+          "static": 828.7,
+          "unloaded_peak": 573.0
          },
          "tension_capstan_N": {
           "loaded_peak": 397.0,
@@ -10287,19 +10284,19 @@
           "unloaded_peak": 229.9
          },
          "u": {
-          "envelope": 1.7179,
-          "recurring_peak": 1.603,
+          "envelope": 1.7242,
+          "recurring_peak": 1.6089,
           "speed": 0.316,
-          "tail": 0.5622,
-          "thermal": 1.4393
+          "tail": 0.5643,
+          "thermal": 1.4446
          },
          "voltage_v": 48,
          "worst_row": "envelope",
-         "worst_u": 1.7179
+         "worst_u": 1.7242
         },
         "r_cap=8.00|mu=0.10": {
          "N": 0.6333,
-         "bend_deg": 245.84,
+         "bend_deg": 246.89,
          "geometry": {
           "N_range": [
            0.1633,
@@ -10308,27 +10305,27 @@
           "cable": {
            "breaking_load_N": 8200.0,
            "diameter_mm": 2.5,
-           "utilization": 0.7922
+           "utilization": 0.7937
           },
           "conduit_od_mm": 5.556,
           "ok": false,
           "r_bend_min_mm": 12.5,
           "reason": "the capstan's 8.00 mm is below the cable's bend bound 12.50 mm",
-          "tension_actuator_max_N": 2165.3
+          "tension_actuator_max_N": 2169.3
          },
-         "hold_at_actuator_Nm": 22.918,
-         "loss_factor": 1.5358,
+         "hold_at_actuator_Nm": 22.96,
+         "loss_factor": 1.5387,
          "pass": false,
-         "peak_friction_share_Nm": 9.5432,
+         "peak_friction_share_Nm": 9.5934,
          "r_drum_mm": 12.633,
          "r_drum_pass_mm": null,
          "screen_pass": false,
-         "static_friction_share_Nm": 7.9954,
-         "static_hold_at_actuator_Nm": 22.9167,
+         "static_friction_share_Nm": 8.0374,
+         "static_hold_at_actuator_Nm": 22.9588,
          "tension_actuator_N": {
-          "loaded_peak": 2165.5,
-          "static": 1814.1,
-          "unloaded_peak": 1254.4
+          "loaded_peak": 2169.5,
+          "static": 1817.5,
+          "unloaded_peak": 1256.7
          },
          "tension_capstan_N": {
           "loaded_peak": 1339.5,
@@ -10336,19 +10333,19 @@
           "unloaded_peak": 775.9
          },
          "u": {
-          "envelope": 3.7993,
-          "recurring_peak": 3.545,
+          "envelope": 3.8062,
+          "recurring_peak": 3.5515,
           "speed": 0.093,
-          "tail": 1.2434,
-          "thermal": 3.1831
+          "tail": 1.2457,
+          "thermal": 3.1889
          },
          "voltage_v": 48,
          "worst_row": "envelope",
-         "worst_u": 3.7993
+         "worst_u": 3.8062
         },
         "r_cap=8.00|mu=0.20": {
          "N": 0.5333,
-         "bend_deg": 245.84,
+         "bend_deg": 246.89,
          "geometry": {
           "N_range": [
            0.1633,
@@ -10357,27 +10354,27 @@
           "cable": {
            "breaking_load_N": 12300.0,
            "diameter_mm": 3.0,
-           "utilization": 0.8111
+           "utilization": 0.8141
           },
           "conduit_od_mm": 5.556,
           "ok": false,
           "r_bend_min_mm": 15.0,
           "reason": "the capstan's 8.00 mm is below the cable's bend bound 15.00 mm",
-          "tension_actuator_max_N": 3325.6
+          "tension_actuator_max_N": 3337.8
          },
-         "hold_at_actuator_Nm": 41.7988,
-         "loss_factor": 2.3588,
+         "hold_at_actuator_Nm": 41.9522,
+         "loss_factor": 2.3674,
          "pass": false,
-         "peak_friction_share_Nm": 28.7377,
+         "peak_friction_share_Nm": 28.9209,
          "r_drum_mm": 15.002,
          "r_drum_pass_mm": null,
          "screen_pass": false,
-         "static_friction_share_Nm": 24.0767,
-         "static_hold_at_actuator_Nm": 41.796,
+         "static_friction_share_Nm": 24.2302,
+         "static_hold_at_actuator_Nm": 41.9495,
          "tension_actuator_N": {
-          "loaded_peak": 3325.9,
-          "static": 2786.2,
-          "unloaded_peak": 1926.6
+          "loaded_peak": 3338.1,
+          "static": 2796.5,
+          "unloaded_peak": 1933.7
          },
          "tension_capstan_N": {
           "loaded_peak": 1339.5,
@@ -10385,15 +10382,15 @@
           "unloaded_peak": 775.9
          },
          "u": {
-          "envelope": 6.9292,
-          "recurring_peak": 6.4656,
+          "envelope": 6.9547,
+          "recurring_peak": 6.4893,
           "speed": 0.0783,
-          "tail": 2.2677,
-          "thermal": 5.8054
+          "tail": 2.2761,
+          "thermal": 5.8267
          },
          "voltage_v": 48,
          "worst_row": "envelope",
-         "worst_u": 6.9292
+         "worst_u": 6.9547
         }
        },
        "least_bend": {
@@ -11017,29 +11014,29 @@
      "placement": {
       "off": {
        "best": {
-        "actuator_margin_mm": 27.713,
+        "actuator_margin_mm": 33.45,
         "axis": [
-         -0.607,
-         -0.7273,
-         0.3203
+         -0.303,
+         -0.8425,
+         0.4453
         ],
-        "bend_at_P_deg": 100.66,
+        "bend_at_P_deg": 97.92,
         "binds": "conduit: skin",
         "centre_mm": [
-         50.09,
-         -28.6,
-         -243.0
+         52.09,
+         -18.6,
+         -255.0
         ],
-        "conduit_margin_mm": 8.093,
-        "distance_to_P_mm": 206.1,
-        "fit_margin_mm": 8.093,
-        "keep_out_mm": 115.533,
-        "prescreen_mm": 27.7,
-        "skin_mm": 32.683
+        "conduit_margin_mm": 8.089,
+        "distance_to_P_mm": 218.2,
+        "fit_margin_mm": 8.089,
+        "keep_out_mm": 136.821,
+        "prescreen_mm": 33.45,
+        "skin_mm": 34.526
        },
        "feasible": 180,
        "least_bend_feasible": {
-        "actuator_margin_mm": 34.659,
+        "actuator_margin_mm": 34.677,
         "axis": [
          -0.1247,
          -0.9622,
@@ -11052,12 +11049,12 @@
          1.4,
          -269.0
         ],
-        "conduit_margin_mm": 8.073,
+        "conduit_margin_mm": 8.068,
         "distance_to_P_mm": 233.6,
-        "fit_margin_mm": 8.073,
+        "fit_margin_mm": 8.068,
         "keep_out_mm": 155.283,
-        "prescreen_mm": 34.49,
-        "skin_mm": 34.659
+        "prescreen_mm": 34.5,
+        "skin_mm": 34.677
        },
        "prescreen_candidates": 192,
        "verified": 192
@@ -11077,11 +11074,11 @@
          -66.6,
          -149.0
         ],
-        "conduit_margin_mm": 8.086,
+        "conduit_margin_mm": 8.082,
         "distance_to_P_mm": 119.9,
-        "fit_margin_mm": 8.086,
+        "fit_margin_mm": 8.082,
         "keep_out_mm": 20.093,
-        "prescreen_mm": 8.86,
+        "prescreen_mm": 8.87,
         "skin_mm": 16.838
        },
        "feasible": 192,
@@ -11116,7 +11113,7 @@
        "best": {
         "r_cap=27.00|mu=0.10": {
          "N": 2.1566,
-         "bend_deg": 249.12,
+         "bend_deg": 246.38,
          "geometry": {
           "N_range": [
            0.6066,
@@ -11125,27 +11122,27 @@
           "cable": {
            "breaking_load_N": 8200.0,
            "diameter_mm": 2.5,
-           "utilization": 0.2361
+           "utilization": 0.235
           },
           "conduit_od_mm": 5.556,
           "ok": true,
           "r_bend_min_mm": 12.5,
           "reason": null,
-          "tension_actuator_max_N": 645.4
+          "tension_actuator_max_N": 642.3
          },
-         "hold_at_actuator_Nm": 6.7682,
-         "loss_factor": 1.5447,
+         "hold_at_actuator_Nm": 6.7359,
+         "loss_factor": 1.5373,
          "pass": false,
-         "peak_friction_share_Nm": 2.8485,
+         "peak_friction_share_Nm": 2.81,
          "r_drum_mm": 12.517,
          "r_drum_pass_mm": null,
          "screen_pass": false,
-         "static_friction_share_Nm": 2.3865,
-         "static_hold_at_actuator_Nm": 6.7683,
+         "static_friction_share_Nm": 2.3542,
+         "static_hold_at_actuator_Nm": 6.736,
          "tension_actuator_N": {
-          "loaded_peak": 645.4,
-          "static": 540.7,
-          "unloaded_peak": 373.9
+          "loaded_peak": 642.4,
+          "static": 538.1,
+          "unloaded_peak": 372.1
          },
          "tension_capstan_N": {
           "loaded_peak": 397.0,
@@ -11153,19 +11150,19 @@
           "unloaded_peak": 229.9
          },
          "u": {
-          "envelope": 1.188,
-          "recurring_peak": 1.1085,
+          "envelope": 1.1823,
+          "recurring_peak": 1.1032,
           "speed": 0.5644,
-          "tail": 0.2767,
-          "thermal": 0.9953
+          "tail": 0.2753,
+          "thermal": 0.9906
          },
          "voltage_v": 48,
          "worst_row": "envelope",
-         "worst_u": 1.188
+         "worst_u": 1.1823
         },
         "r_cap=27.00|mu=0.20": {
          "N": 2.1566,
-         "bend_deg": 249.12,
+         "bend_deg": 246.38,
          "geometry": {
           "N_range": [
            0.6066,
@@ -11174,27 +11171,27 @@
           "cable": {
            "breaking_load_N": 8200.0,
            "diameter_mm": 2.5,
-           "utilization": 0.3647
+           "utilization": 0.3612
           },
           "conduit_od_mm": 5.556,
           "ok": true,
           "r_bend_min_mm": 12.5,
           "reason": null,
-          "tension_actuator_max_N": 996.9
+          "tension_actuator_max_N": 987.4
          },
-         "hold_at_actuator_Nm": 10.4545,
-         "loss_factor": 2.3859,
+         "hold_at_actuator_Nm": 10.355,
+         "loss_factor": 2.3632,
          "pass": false,
-         "peak_friction_share_Nm": 7.2485,
+         "peak_friction_share_Nm": 7.1297,
          "r_drum_mm": 12.517,
          "r_drum_pass_mm": null,
          "screen_pass": false,
-         "static_friction_share_Nm": 6.0729,
-         "static_hold_at_actuator_Nm": 10.4546,
+         "static_friction_share_Nm": 5.9734,
+         "static_hold_at_actuator_Nm": 10.3551,
          "tension_actuator_N": {
-          "loaded_peak": 997.0,
-          "static": 835.2,
-          "unloaded_peak": 577.5
+          "loaded_peak": 987.5,
+          "static": 827.2,
+          "unloaded_peak": 572.0
          },
          "tension_capstan_N": {
           "loaded_peak": 397.0,
@@ -11202,19 +11199,19 @@
           "unloaded_peak": 229.9
          },
          "u": {
-          "envelope": 1.835,
-          "recurring_peak": 1.7123,
+          "envelope": 1.8176,
+          "recurring_peak": 1.696,
           "speed": 0.5644,
-          "tail": 0.4273,
-          "thermal": 1.5374
+          "tail": 0.4233,
+          "thermal": 1.5228
          },
          "voltage_v": 48,
          "worst_row": "envelope",
-         "worst_u": 1.835
+         "worst_u": 1.8176
         },
         "r_cap=8.00|mu=0.10": {
          "N": 0.6398,
-         "bend_deg": 249.12,
+         "bend_deg": 246.38,
          "geometry": {
           "N_range": [
            0.1798,
@@ -11223,27 +11220,27 @@
           "cable": {
            "breaking_load_N": 8200.0,
            "diameter_mm": 2.5,
-           "utilization": 0.7967
+           "utilization": 0.7929
           },
           "conduit_od_mm": 5.556,
           "ok": false,
           "r_bend_min_mm": 12.5,
           "reason": "the capstan's 8.00 mm is below the cable's bend bound 12.50 mm",
-          "tension_actuator_max_N": 2177.8
+          "tension_actuator_max_N": 2167.4
          },
-         "hold_at_actuator_Nm": 22.815,
-         "loss_factor": 1.5447,
+         "hold_at_actuator_Nm": 22.7062,
+         "loss_factor": 1.5373,
          "pass": false,
-         "peak_friction_share_Nm": 9.6017,
+         "peak_friction_share_Nm": 9.4718,
          "r_drum_mm": 12.504,
          "r_drum_pass_mm": null,
          "screen_pass": false,
-         "static_friction_share_Nm": 8.0444,
-         "static_hold_at_actuator_Nm": 22.8142,
+         "static_friction_share_Nm": 7.9355,
+         "static_hold_at_actuator_Nm": 22.7053,
          "tension_actuator_N": {
-          "loaded_peak": 2178.0,
-          "static": 1824.6,
-          "unloaded_peak": 1261.6
+          "loaded_peak": 2167.6,
+          "static": 1815.9,
+          "unloaded_peak": 1255.6
          },
          "tension_capstan_N": {
           "loaded_peak": 1339.5,
@@ -11251,19 +11248,19 @@
           "unloaded_peak": 775.9
          },
          "u": {
-          "envelope": 4.0047,
-          "recurring_peak": 3.7367,
+          "envelope": 3.9856,
+          "recurring_peak": 3.7189,
           "speed": 0.1674,
-          "tail": 0.9326,
-          "thermal": 3.3552
+          "tail": 0.9281,
+          "thermal": 3.3391
          },
          "voltage_v": 48,
          "worst_row": "envelope",
-         "worst_u": 4.0047
+         "worst_u": 3.9856
         },
         "r_cap=8.00|mu=0.20": {
          "N": 0.5298,
-         "bend_deg": 249.12,
+         "bend_deg": 246.38,
          "geometry": {
           "N_range": [
            0.1798,
@@ -11272,27 +11269,27 @@
           "cable": {
            "breaking_load_N": 12300.0,
            "diameter_mm": 3.0,
-           "utilization": 0.8205
+           "utilization": 0.8127
           },
           "conduit_od_mm": 5.556,
           "ok": false,
           "r_bend_min_mm": 15.0,
           "reason": "the capstan's 8.00 mm is below the cable's bend bound 15.00 mm",
-          "tension_actuator_max_N": 3363.9
+          "tension_actuator_max_N": 3331.9
          },
-         "hold_at_actuator_Nm": 42.5586,
-         "loss_factor": 2.3859,
+         "hold_at_actuator_Nm": 42.1535,
+         "loss_factor": 2.3632,
          "pass": false,
-         "peak_friction_share_Nm": 29.5058,
+         "peak_friction_share_Nm": 29.0223,
          "r_drum_mm": 15.101,
          "r_drum_pass_mm": null,
          "screen_pass": false,
-         "static_friction_share_Nm": 24.7203,
-         "static_hold_at_actuator_Nm": 42.5566,
+         "static_friction_share_Nm": 24.3152,
+         "static_hold_at_actuator_Nm": 42.1515,
          "tension_actuator_N": {
-          "loaded_peak": 3364.2,
-          "static": 2818.3,
-          "unloaded_peak": 1948.8
+          "loaded_peak": 3332.2,
+          "static": 2791.5,
+          "unloaded_peak": 1930.2
          },
          "tension_capstan_N": {
           "loaded_peak": 1339.5,
@@ -11300,15 +11297,15 @@
           "unloaded_peak": 775.9
          },
          "u": {
-          "envelope": 7.4702,
-          "recurring_peak": 6.9704,
+          "envelope": 7.3991,
+          "recurring_peak": 6.904,
           "speed": 0.1386,
-          "tail": 1.7396,
-          "thermal": 6.2586
+          "tail": 1.7231,
+          "thermal": 6.199
          },
          "voltage_v": 48,
          "worst_row": "envelope",
-         "worst_u": 7.4702
+         "worst_u": 7.3991
         }
        },
        "least_bend": {
@@ -11952,25 +11949,25 @@
      "placement": {
       "off": {
        "best": {
-        "actuator_margin_mm": 32.814,
+        "actuator_margin_mm": 32.284,
         "axis": [
          0.4593,
          0.8016,
          0.3828
         ],
-        "bend_at_P_deg": 78.58,
+        "bend_at_P_deg": 79.28,
         "binds": "conduit: skin",
         "centre_mm": [
          46.09,
-         31.4,
+         29.4,
          -177.0
         ],
-        "conduit_margin_mm": 8.095,
-        "distance_to_P_mm": 151.2,
-        "fit_margin_mm": 8.095,
-        "keep_out_mm": 82.694,
-        "prescreen_mm": 29.62,
-        "skin_mm": 32.814
+        "conduit_margin_mm": 8.089,
+        "distance_to_P_mm": 150.5,
+        "fit_margin_mm": 8.089,
+        "keep_out_mm": 81.738,
+        "prescreen_mm": 29.4,
+        "skin_mm": 32.284
        },
        "feasible": 192,
        "least_bend_feasible": {
@@ -11987,9 +11984,9 @@
          53.4,
          -157.0
         ],
-        "conduit_margin_mm": 8.068,
+        "conduit_margin_mm": 8.065,
         "distance_to_P_mm": 144.3,
-        "fit_margin_mm": 8.068,
+        "fit_margin_mm": 8.065,
         "keep_out_mm": 75.046,
         "prescreen_mm": 29.02,
         "skin_mm": 32.013
@@ -12012,16 +12009,16 @@
          67.4,
          -167.0
         ],
-        "conduit_margin_mm": 8.063,
+        "conduit_margin_mm": 8.059,
         "distance_to_P_mm": 161.2,
-        "fit_margin_mm": 8.063,
+        "fit_margin_mm": 8.059,
         "keep_out_mm": 92.69,
         "prescreen_mm": 6.95,
         "skin_mm": 8.848
        },
        "feasible": 185,
        "least_bend_feasible": {
-        "actuator_margin_mm": 2.136,
+        "actuator_margin_mm": 2.137,
         "axis": [
          -0.044,
          0.9514,
@@ -12036,10 +12033,10 @@
         ],
         "conduit_margin_mm": 3.82,
         "distance_to_P_mm": 152.0,
-        "fit_margin_mm": 2.136,
+        "fit_margin_mm": 2.137,
         "keep_out_mm": 92.312,
         "prescreen_mm": -0.57,
-        "skin_mm": 2.136
+        "skin_mm": 2.137
        },
        "prescreen_candidates": 192,
        "verified": 192
@@ -12051,7 +12048,7 @@
        "best": {
         "r_cap=27.00|mu=0.10": {
          "N": 1.7622,
-         "bend_deg": 137.04,
+         "bend_deg": 137.74,
          "geometry": {
           "N_range": [
            0.5022,
@@ -12060,30 +12057,30 @@
           "cable": {
            "breaking_load_N": 8200.0,
            "diameter_mm": 2.5,
-           "utilization": 0.2943
+           "utilization": 0.2946
           },
           "conduit_od_mm": 5.556,
           "ok": true,
           "r_bend_min_mm": 12.5,
           "reason": null,
-          "tension_actuator_max_N": 804.3
+          "tension_actuator_max_N": 805.3
          },
-         "hold_at_actuator_Nm": 9.4648,
-         "loss_factor": 1.2702,
+         "hold_at_actuator_Nm": 9.4764,
+         "loss_factor": 1.2718,
          "pass": true,
-         "peak_friction_share_Nm": 2.6212,
+         "peak_friction_share_Nm": 2.6363,
          "r_drum_mm": 15.319,
          "r_drum_pass_mm": [
           12.543,
           53.75
          ],
          "screen_pass": true,
-         "static_friction_share_Nm": 2.0135,
-         "static_hold_at_actuator_Nm": 9.465,
+         "static_friction_share_Nm": 2.0251,
+         "static_hold_at_actuator_Nm": 9.4766,
          "tension_actuator_N": {
-          "loaded_peak": 804.4,
-          "static": 617.9,
-          "unloaded_peak": 468.3
+          "loaded_peak": 805.4,
+          "static": 618.6,
+          "unloaded_peak": 468.9
          },
          "tension_capstan_N": {
           "loaded_peak": 601.6,
@@ -12091,19 +12088,19 @@
           "unloaded_peak": 350.3
          },
          "u": {
-          "envelope": 0.28,
-          "recurring_peak": 0.2739,
+          "envelope": 0.2804,
+          "recurring_peak": 0.2742,
           "speed": 0.2789,
-          "tail": 0.1091,
-          "thermal": 0.2151
+          "tail": 0.1093,
+          "thermal": 0.2154
          },
          "voltage_v": 48,
          "worst_row": "envelope",
-         "worst_u": 0.28
+         "worst_u": 0.2804
         },
         "r_cap=27.00|mu=0.20": {
          "N": 1.9922,
-         "bend_deg": 137.04,
+         "bend_deg": 137.74,
          "geometry": {
           "N_range": [
            0.5022,
@@ -12112,30 +12109,30 @@
           "cable": {
            "breaking_load_N": 8200.0,
            "diameter_mm": 2.5,
-           "utilization": 0.3738
+           "utilization": 0.3747
           },
           "conduit_od_mm": 5.556,
           "ok": true,
           "r_bend_min_mm": 12.5,
           "reason": null,
-          "tension_actuator_max_N": 1021.7
+          "tension_actuator_max_N": 1024.2
          },
-         "hold_at_actuator_Nm": 10.6344,
-         "loss_factor": 1.6134,
+         "hold_at_actuator_Nm": 10.6604,
+         "loss_factor": 1.6174,
          "pass": true,
-         "peak_friction_share_Nm": 5.2637,
+         "peak_friction_share_Nm": 5.2975,
          "r_drum_mm": 13.55,
          "r_drum_pass_mm": [
           12.543,
           42.698
          ],
          "screen_pass": true,
-         "static_friction_share_Nm": 4.0433,
-         "static_hold_at_actuator_Nm": 10.6346,
+         "static_friction_share_Nm": 4.0693,
+         "static_hold_at_actuator_Nm": 10.6606,
          "tension_actuator_N": {
-          "loaded_peak": 1021.7,
-          "static": 784.8,
-          "unloaded_peak": 594.9
+          "loaded_peak": 1024.2,
+          "static": 786.7,
+          "unloaded_peak": 596.3
          },
          "tension_capstan_N": {
           "loaded_peak": 601.6,
@@ -12143,19 +12140,19 @@
           "unloaded_peak": 350.3
          },
          "u": {
-          "envelope": 0.3146,
-          "recurring_peak": 0.3077,
+          "envelope": 0.3154,
+          "recurring_peak": 0.3085,
           "speed": 0.3153,
-          "tail": 0.1254,
-          "thermal": 0.2417
+          "tail": 0.1257,
+          "thermal": 0.2423
          },
          "voltage_v": 48,
-         "worst_row": "speed",
-         "worst_u": 0.3153
+         "worst_row": "envelope",
+         "worst_u": 0.3154
         },
         "r_cap=8.00|mu=0.10": {
          "N": 0.6388,
-         "bend_deg": 137.04,
+         "bend_deg": 137.74,
          "geometry": {
           "N_range": [
            0.1488,
@@ -12164,30 +12161,30 @@
           "cable": {
            "breaking_load_N": 8200.0,
            "diameter_mm": 2.5,
-           "utilization": 0.993
+           "utilization": 0.9942
           },
           "conduit_od_mm": 5.556,
           "ok": false,
           "r_bend_min_mm": 12.5,
           "reason": "the capstan's 8.00 mm is below the cable's bend bound 12.50 mm",
-          "tension_actuator_max_N": 2714.2
+          "tension_actuator_max_N": 2717.5
          },
-         "hold_at_actuator_Nm": 26.1088,
-         "loss_factor": 1.2702,
+         "hold_at_actuator_Nm": 26.1408,
+         "loss_factor": 1.2718,
          "pass": false,
-         "peak_friction_share_Nm": 7.2309,
+         "peak_friction_share_Nm": 7.2724,
          "r_drum_mm": 12.523,
          "r_drum_pass_mm": [
           12.523,
           16.037
          ],
          "screen_pass": true,
-         "static_friction_share_Nm": 5.5544,
-         "static_hold_at_actuator_Nm": 26.1104,
+         "static_friction_share_Nm": 5.5863,
+         "static_hold_at_actuator_Nm": 26.1423,
          "tension_actuator_N": {
-          "loaded_peak": 2714.3,
-          "static": 2084.9,
-          "unloaded_peak": 1580.3
+          "loaded_peak": 2717.6,
+          "static": 2087.5,
+          "unloaded_peak": 1582.2
          },
          "tension_capstan_N": {
           "loaded_peak": 2030.1,
@@ -12195,19 +12192,19 @@
           "unloaded_peak": 1181.9
          },
          "u": {
-          "envelope": 0.7725,
-          "recurring_peak": 0.7556,
+          "envelope": 0.7734,
+          "recurring_peak": 0.7565,
           "speed": 0.1011,
-          "tail": 0.2755,
-          "thermal": 0.5934
+          "tail": 0.2758,
+          "thermal": 0.5941
          },
          "voltage_v": 48,
          "worst_row": "envelope",
-         "worst_u": 0.7725
+         "worst_u": 0.7734
         },
         "r_cap=8.00|mu=0.20": {
          "N": 0.5288,
-         "bend_deg": 137.04,
+         "bend_deg": 137.74,
          "geometry": {
           "N_range": [
            0.1488,
@@ -12216,27 +12213,27 @@
           "cable": {
            "breaking_load_N": 12300.0,
            "diameter_mm": 3.0,
-           "utilization": 0.8409
+           "utilization": 0.8429
           },
           "conduit_od_mm": 5.556,
           "ok": false,
           "r_bend_min_mm": 15.0,
           "reason": "the capstan's 8.00 mm is below the cable's bend bound 15.00 mm",
-          "tension_actuator_max_N": 3447.6
+          "tension_actuator_max_N": 3456.0
          },
-         "hold_at_actuator_Nm": 40.0619,
-         "loss_factor": 1.6134,
+         "hold_at_actuator_Nm": 40.1599,
+         "loss_factor": 1.6174,
          "pass": false,
-         "peak_friction_share_Nm": 19.8303,
+         "peak_friction_share_Nm": 19.9579,
          "r_drum_mm": 15.128,
          "r_drum_pass_mm": null,
          "screen_pass": false,
-         "static_friction_share_Nm": 15.2327,
-         "static_hold_at_actuator_Nm": 40.0647,
+         "static_friction_share_Nm": 15.3307,
+         "static_hold_at_actuator_Nm": 40.1627,
          "tension_actuator_N": {
-          "loaded_peak": 3447.8,
-          "static": 2648.3,
-          "unloaded_peak": 2007.3
+          "loaded_peak": 3456.2,
+          "static": 2654.8,
+          "unloaded_peak": 2012.2
          },
          "tension_capstan_N": {
           "loaded_peak": 2030.1,
@@ -12244,15 +12241,15 @@
           "unloaded_peak": 1181.9
          },
          "u": {
-          "envelope": 1.1853,
-          "recurring_peak": 1.1594,
+          "envelope": 1.1882,
+          "recurring_peak": 1.1622,
           "speed": 0.0837,
-          "tail": 0.4196,
-          "thermal": 0.9105
+          "tail": 0.4207,
+          "thermal": 0.9127
          },
          "voltage_v": 48,
          "worst_row": "envelope",
-         "worst_u": 1.1853
+         "worst_u": 1.1882
         }
        },
        "least_bend": {
@@ -12916,9 +12913,9 @@
          -28.6,
          -185.0
         ],
-        "conduit_margin_mm": 8.097,
+        "conduit_margin_mm": 8.092,
         "distance_to_P_mm": 148.2,
-        "fit_margin_mm": 8.097,
+        "fit_margin_mm": 8.092,
         "keep_out_mm": 61.149,
         "prescreen_mm": 28.08,
         "skin_mm": 31.002
@@ -12938,9 +12935,9 @@
          51.4,
          -149.0
         ],
-        "conduit_margin_mm": 8.065,
+        "conduit_margin_mm": 8.063,
         "distance_to_P_mm": 136.9,
-        "fit_margin_mm": 8.065,
+        "fit_margin_mm": 8.063,
         "keep_out_mm": 69.374,
         "prescreen_mm": 33.23,
         "skin_mm": 36.668
@@ -12963,12 +12960,12 @@
          75.4,
          -141.0
         ],
-        "conduit_margin_mm": 8.078,
+        "conduit_margin_mm": 8.074,
         "distance_to_P_mm": 144.6,
-        "fit_margin_mm": 8.078,
+        "fit_margin_mm": 8.074,
         "keep_out_mm": 81.17,
         "prescreen_mm": 8.88,
-        "skin_mm": 11.004
+        "skin_mm": 11.008
        },
        "feasible": 187,
        "least_bend_feasible": {
@@ -12989,7 +12986,7 @@
         "distance_to_P_mm": 153.3,
         "fit_margin_mm": 2.409,
         "keep_out_mm": 87.28,
-        "prescreen_mm": 0.6,
+        "prescreen_mm": 0.59,
         "skin_mm": 2.409
        },
        "prescreen_candidates": 192,
@@ -13851,29 +13848,29 @@
      "placement": {
       "off": {
        "best": {
-        "actuator_margin_mm": 35.933,
+        "actuator_margin_mm": 36.535,
         "axis": [
          0.6075,
          0.7924,
          0.0547
         ],
-        "bend_at_P_deg": 78.46,
+        "bend_at_P_deg": 78.74,
         "binds": "conduit: skin",
         "centre_mm": [
          46.09,
          29.4,
-         -171.0
+         -173.0
         ],
-        "conduit_margin_mm": 8.095,
-        "distance_to_P_mm": 144.9,
-        "fit_margin_mm": 8.095,
-        "keep_out_mm": 78.787,
-        "prescreen_mm": 32.67,
-        "skin_mm": 35.933
+        "conduit_margin_mm": 8.09,
+        "distance_to_P_mm": 146.8,
+        "fit_margin_mm": 8.09,
+        "keep_out_mm": 80.531,
+        "prescreen_mm": 32.81,
+        "skin_mm": 36.535
        },
        "feasible": 192,
        "least_bend_feasible": {
-        "actuator_margin_mm": 41.66,
+        "actuator_margin_mm": 41.661,
         "axis": [
          -0.6526,
          0.3349,
@@ -13886,12 +13883,12 @@
          51.4,
          -151.0
         ],
-        "conduit_margin_mm": 8.064,
+        "conduit_margin_mm": 8.062,
         "distance_to_P_mm": 138.5,
-        "fit_margin_mm": 8.064,
+        "fit_margin_mm": 8.062,
         "keep_out_mm": 74.859,
         "prescreen_mm": 37.85,
-        "skin_mm": 41.66
+        "skin_mm": 41.661
        },
        "prescreen_candidates": 192,
        "verified": 192
@@ -13911,12 +13908,12 @@
          71.4,
          -147.0
         ],
-        "conduit_margin_mm": 8.087,
+        "conduit_margin_mm": 8.083,
         "distance_to_P_mm": 146.3,
-        "fit_margin_mm": 8.087,
+        "fit_margin_mm": 8.083,
         "keep_out_mm": 79.8,
         "prescreen_mm": 9.44,
-        "skin_mm": 14.582
+        "skin_mm": 14.586
        },
        "feasible": 191,
        "least_bend_feasible": {
@@ -13950,7 +13947,7 @@
        "best": {
         "r_cap=27.00|mu=0.10": {
          "N": 1.8199,
-         "bend_deg": 136.92,
+         "bend_deg": 137.2,
          "geometry": {
           "N_range": [
            0.5999,
@@ -13959,30 +13956,30 @@
           "cable": {
            "breaking_load_N": 8200.0,
            "diameter_mm": 2.5,
-           "utilization": 0.2942
+           "utilization": 0.2944
           },
           "conduit_od_mm": 5.556,
           "ok": true,
           "r_bend_min_mm": 12.5,
           "reason": null,
-          "tension_actuator_max_N": 804.2
+          "tension_actuator_max_N": 804.6
          },
-         "hold_at_actuator_Nm": 9.1631,
-         "loss_factor": 1.2699,
+         "hold_at_actuator_Nm": 9.1675,
+         "loss_factor": 1.2706,
          "pass": true,
-         "peak_friction_share_Nm": 2.5356,
+         "peak_friction_share_Nm": 2.5414,
          "r_drum_mm": 14.833,
          "r_drum_pass_mm": [
           12.557,
           25.712
          ],
          "screen_pass": true,
-         "static_friction_share_Nm": 1.9477,
-         "static_hold_at_actuator_Nm": 9.163,
+         "static_friction_share_Nm": 1.9522,
+         "static_hold_at_actuator_Nm": 9.1675,
          "tension_actuator_N": {
-          "loaded_peak": 804.2,
-          "static": 617.7,
-          "unloaded_peak": 468.2
+          "loaded_peak": 804.6,
+          "static": 618.0,
+          "unloaded_peak": 468.4
          },
          "tension_capstan_N": {
           "loaded_peak": 601.6,
@@ -13990,11 +13987,11 @@
           "unloaded_peak": 350.3
          },
          "u": {
-          "envelope": 0.5735,
-          "recurring_peak": 0.5609,
+          "envelope": 0.5738,
+          "recurring_peak": 0.5612,
           "speed": 0.576,
-          "tail": 0.1529,
-          "thermal": 0.4405
+          "tail": 0.153,
+          "thermal": 0.4407
          },
          "voltage_v": 48,
          "worst_row": "speed",
@@ -14002,7 +13999,7 @@
         },
         "r_cap=27.00|mu=0.20": {
          "N": 2.0499,
-         "bend_deg": 136.92,
+         "bend_deg": 137.2,
          "geometry": {
           "N_range": [
            0.5999,
@@ -14011,30 +14008,30 @@
           "cable": {
            "breaking_load_N": 8200.0,
            "diameter_mm": 2.5,
-           "utilization": 0.3736
+           "utilization": 0.374
           },
           "conduit_od_mm": 5.556,
           "ok": true,
           "r_bend_min_mm": 12.5,
           "reason": null,
-          "tension_actuator_max_N": 1021.3
+          "tension_actuator_max_N": 1022.3
          },
-         "hold_at_actuator_Nm": 10.3309,
-         "loss_factor": 1.6128,
+         "hold_at_actuator_Nm": 10.341,
+         "loss_factor": 1.6143,
          "pass": true,
-         "peak_friction_share_Nm": 5.1099,
+         "peak_friction_share_Nm": 5.123,
          "r_drum_mm": 13.169,
          "r_drum_pass_mm": [
           12.557,
           20.299
          ],
          "screen_pass": true,
-         "static_friction_share_Nm": 3.9252,
-         "static_hold_at_actuator_Nm": 10.3309,
+         "static_friction_share_Nm": 3.9353,
+         "static_hold_at_actuator_Nm": 10.341,
          "tension_actuator_N": {
-          "loaded_peak": 1021.3,
-          "static": 784.5,
-          "unloaded_peak": 594.6
+          "loaded_peak": 1022.3,
+          "static": 785.2,
+          "unloaded_peak": 595.2
          },
          "tension_capstan_N": {
           "loaded_peak": 601.6,
@@ -14042,11 +14039,11 @@
           "unloaded_peak": 350.3
          },
          "u": {
-          "envelope": 0.6466,
-          "recurring_peak": 0.6324,
+          "envelope": 0.6472,
+          "recurring_peak": 0.6331,
           "speed": 0.6488,
-          "tail": 0.1724,
-          "thermal": 0.4967
+          "tail": 0.1726,
+          "thermal": 0.4972
          },
          "voltage_v": 48,
          "worst_row": "speed",
@@ -14054,7 +14051,7 @@
         },
         "r_cap=8.00|mu=0.10": {
          "N": 0.6378,
-         "bend_deg": 136.92,
+         "bend_deg": 137.2,
          "geometry": {
           "N_range": [
            0.1778,
@@ -14063,27 +14060,27 @@
           "cable": {
            "breaking_load_N": 8200.0,
            "diameter_mm": 2.5,
-           "utilization": 0.9928
+           "utilization": 0.9933
           },
           "conduit_od_mm": 5.556,
           "ok": false,
           "r_bend_min_mm": 12.5,
           "reason": "the capstan's 8.00 mm is below the cable's bend bound 12.50 mm",
-          "tension_actuator_max_N": 2713.6
+          "tension_actuator_max_N": 2714.9
          },
-         "hold_at_actuator_Nm": 26.1467,
-         "loss_factor": 1.2699,
+         "hold_at_actuator_Nm": 26.1595,
+         "loss_factor": 1.2706,
          "pass": false,
-         "peak_friction_share_Nm": 7.2351,
+         "peak_friction_share_Nm": 7.2517,
          "r_drum_mm": 12.544,
          "r_drum_pass_mm": null,
          "screen_pass": false,
-         "static_friction_share_Nm": 5.5576,
-         "static_hold_at_actuator_Nm": 26.1458,
+         "static_friction_share_Nm": 5.5704,
+         "static_hold_at_actuator_Nm": 26.1586,
          "tension_actuator_N": {
-          "loaded_peak": 2713.8,
-          "static": 2084.5,
-          "unloaded_peak": 1579.9
+          "loaded_peak": 2715.1,
+          "static": 2085.5,
+          "unloaded_peak": 1580.7
          },
          "tension_capstan_N": {
           "loaded_peak": 2030.1,
@@ -14091,19 +14088,19 @@
           "unloaded_peak": 1181.9
          },
          "u": {
-          "envelope": 1.6365,
-          "recurring_peak": 1.6006,
+          "envelope": 1.6373,
+          "recurring_peak": 1.6014,
           "speed": 0.2018,
-          "tail": 0.4364,
-          "thermal": 1.2571
+          "tail": 0.4366,
+          "thermal": 1.2577
          },
          "voltage_v": 48,
          "worst_row": "envelope",
-         "worst_u": 1.6365
+         "worst_u": 1.6373
         },
         "r_cap=8.00|mu=0.20": {
          "N": 0.5278,
-         "bend_deg": 136.92,
+         "bend_deg": 137.2,
          "geometry": {
           "N_range": [
            0.1778,
@@ -14112,27 +14109,27 @@
           "cable": {
            "breaking_load_N": 12300.0,
            "diameter_mm": 3.0,
-           "utilization": 0.8405
+           "utilization": 0.8413
           },
           "conduit_od_mm": 5.556,
           "ok": false,
           "r_bend_min_mm": 15.0,
           "reason": "the capstan's 8.00 mm is below the cable's bend bound 15.00 mm",
-          "tension_actuator_max_N": 3446.1
+          "tension_actuator_max_N": 3449.5
          },
-         "hold_at_actuator_Nm": 40.1255,
-         "loss_factor": 1.6128,
+         "hold_at_actuator_Nm": 40.1647,
+         "loss_factor": 1.6143,
          "pass": false,
-         "peak_friction_share_Nm": 19.846,
+         "peak_friction_share_Nm": 19.897,
          "r_drum_mm": 15.158,
          "r_drum_pass_mm": null,
          "screen_pass": false,
-         "static_friction_share_Nm": 15.2448,
-         "static_hold_at_actuator_Nm": 40.1238,
+         "static_friction_share_Nm": 15.284,
+         "static_hold_at_actuator_Nm": 40.163,
          "tension_actuator_N": {
-          "loaded_peak": 3446.3,
-          "static": 2647.2,
-          "unloaded_peak": 2006.4
+          "loaded_peak": 3449.7,
+          "static": 2649.8,
+          "unloaded_peak": 2008.4
          },
          "tension_capstan_N": {
           "loaded_peak": 2030.1,
@@ -14140,15 +14137,15 @@
           "unloaded_peak": 1181.9
          },
          "u": {
-          "envelope": 2.5114,
-          "recurring_peak": 2.4564,
+          "envelope": 2.5138,
+          "recurring_peak": 2.4588,
           "speed": 0.167,
-          "tail": 0.6697,
-          "thermal": 1.9291
+          "tail": 0.6704,
+          "thermal": 1.931
          },
          "voltage_v": 48,
          "worst_row": "envelope",
-         "worst_u": 2.5114
+         "worst_u": 2.5138
         }
        },
        "least_bend": {
@@ -14790,25 +14787,25 @@
      "placement": {
       "off": {
        "best": {
-        "actuator_margin_mm": 41.602,
+        "actuator_margin_mm": 29.124,
         "axis": [
-         -0.0854,
-         0.2633,
-         0.9609
+         -0.7372,
+         0.6753,
+         0.0234
         ],
-        "bend_at_P_deg": 79.76,
+        "bend_at_P_deg": 102.24,
         "binds": "conduit: skin",
         "centre_mm": [
          48.09,
-         33.4,
-         -193.0
+         -30.6,
+         -175.0
         ],
-        "conduit_margin_mm": 8.094,
-        "distance_to_P_mm": 166.8,
-        "fit_margin_mm": 8.094,
-        "keep_out_mm": 91.75,
-        "prescreen_mm": 41.43,
-        "skin_mm": 41.602
+        "conduit_margin_mm": 8.089,
+        "distance_to_P_mm": 138.3,
+        "fit_margin_mm": 8.089,
+        "keep_out_mm": 55.526,
+        "prescreen_mm": 24.25,
+        "skin_mm": 29.124
        },
        "feasible": 192,
        "least_bend_feasible": {
@@ -14825,11 +14822,11 @@
          55.4,
          -143.0
         ],
-        "conduit_margin_mm": 8.075,
+        "conduit_margin_mm": 8.072,
         "distance_to_P_mm": 134.4,
-        "fit_margin_mm": 8.075,
+        "fit_margin_mm": 8.072,
         "keep_out_mm": 71.907,
-        "prescreen_mm": 31.91,
+        "prescreen_mm": 31.92,
         "skin_mm": 35.521
        },
        "prescreen_candidates": 192,
@@ -14850,12 +14847,12 @@
          -68.6,
          -175.0
         ],
-        "conduit_margin_mm": 8.077,
+        "conduit_margin_mm": 8.073,
         "distance_to_P_mm": 145.6,
-        "fit_margin_mm": 8.077,
+        "fit_margin_mm": 8.073,
         "keep_out_mm": 38.047,
         "prescreen_mm": 8.04,
-        "skin_mm": 13.566
+        "skin_mm": 13.57
        },
        "feasible": 180,
        "least_bend_feasible": {
@@ -14877,7 +14874,7 @@
         "fit_margin_mm": 6.649,
         "keep_out_mm": 69.356,
         "prescreen_mm": 12.65,
-        "skin_mm": 13.15
+        "skin_mm": 13.149
        },
        "prescreen_candidates": 192,
        "verified": 192
@@ -14888,8 +14885,8 @@
       "off": {
        "best": {
         "r_cap=27.00|mu=0.10": {
-         "N": 0.6199,
-         "bend_deg": 138.22,
+         "N": 0.6299,
+         "bend_deg": 160.7,
          "geometry": {
           "N_range": [
            0.5999,
@@ -14898,30 +14895,30 @@
           "cable": {
            "breaking_load_N": 8200.0,
            "diameter_mm": 2.5,
-           "utilization": 0.2949
+           "utilization": 0.3067
           },
           "conduit_od_mm": 5.556,
           "ok": true,
           "r_bend_min_mm": 12.5,
           "reason": null,
-          "tension_actuator_max_N": 806.0
+          "tension_actuator_max_N": 838.3
          },
-         "hold_at_actuator_Nm": 26.962,
-         "loss_factor": 1.2728,
+         "hold_at_actuator_Nm": 27.5958,
+         "loss_factor": 1.3238,
          "pass": true,
-         "peak_friction_share_Nm": 7.5235,
-         "r_drum_mm": 43.548,
+         "peak_friction_share_Nm": 8.7863,
+         "r_drum_mm": 42.857,
          "r_drum_pass_mm": [
           26.212,
           45.0
          ],
          "screen_pass": true,
-         "static_friction_share_Nm": 5.7792,
-         "static_hold_at_actuator_Nm": 26.9619,
+         "static_friction_share_Nm": 6.7492,
+         "static_hold_at_actuator_Nm": 27.5956,
          "tension_actuator_N": {
-          "loaded_peak": 806.0,
-          "static": 619.1,
-          "unloaded_peak": 469.3
+          "loaded_peak": 838.3,
+          "static": 643.9,
+          "unloaded_peak": 488.1
          },
          "tension_capstan_N": {
           "loaded_peak": 601.6,
@@ -14929,19 +14926,19 @@
           "unloaded_peak": 350.3
          },
          "u": {
-          "envelope": 0.5929,
-          "recurring_peak": 0.5799,
-          "speed": 0.5886,
-          "tail": 0.1581,
-          "thermal": 0.4554
+          "envelope": 0.6068,
+          "recurring_peak": 0.5936,
+          "speed": 0.5981,
+          "tail": 0.1618,
+          "thermal": 0.4661
          },
          "voltage_v": 48,
          "worst_row": "envelope",
-         "worst_u": 0.5929
+         "worst_u": 0.6068
         },
         "r_cap=27.00|mu=0.20": {
-         "N": 0.6999,
-         "bend_deg": 138.22,
+         "N": 0.7299,
+         "bend_deg": 160.7,
          "geometry": {
           "N_range": [
            0.5999,
@@ -14950,30 +14947,30 @@
           "cable": {
            "breaking_load_N": 8200.0,
            "diameter_mm": 2.5,
-           "utilization": 0.3753
+           "utilization": 0.406
           },
           "conduit_od_mm": 5.556,
           "ok": true,
           "r_bend_min_mm": 12.5,
           "reason": null,
-          "tension_actuator_max_N": 1025.9
+          "tension_actuator_max_N": 1109.6
          },
-         "hold_at_actuator_Nm": 30.3954,
-         "loss_factor": 1.6201,
+         "hold_at_actuator_Nm": 31.5253,
+         "loss_factor": 1.7523,
          "pass": true,
-         "peak_friction_share_Nm": 15.1452,
-         "r_drum_mm": 38.57,
+         "peak_friction_share_Nm": 17.62,
+         "r_drum_mm": 36.985,
          "r_drum_pass_mm": [
           26.469,
           45.0
          ],
          "screen_pass": true,
-         "static_friction_share_Nm": 11.6338,
-         "static_hold_at_actuator_Nm": 30.3953,
+         "static_friction_share_Nm": 13.5349,
+         "static_hold_at_actuator_Nm": 31.5252,
          "tension_actuator_N": {
-          "loaded_peak": 1026.0,
-          "static": 788.0,
-          "unloaded_peak": 597.3
+          "loaded_peak": 1109.7,
+          "static": 852.4,
+          "unloaded_peak": 646.1
          },
          "tension_capstan_N": {
           "loaded_peak": 601.6,
@@ -14981,71 +14978,19 @@
           "unloaded_peak": 350.3
          },
          "u": {
-          "envelope": 0.6684,
-          "recurring_peak": 0.6538,
-          "speed": 0.6645,
-          "tail": 0.1782,
-          "thermal": 0.5134
+          "envelope": 0.6932,
+          "recurring_peak": 0.6781,
+          "speed": 0.693,
+          "tail": 0.1862,
+          "thermal": 0.5325
          },
          "voltage_v": 48,
          "worst_row": "envelope",
-         "worst_u": 0.6684
+         "worst_u": 0.6932
         },
         "r_cap=8.00|mu=0.10": {
-         "N": 0.6178,
-         "bend_deg": 138.22,
-         "geometry": {
-          "N_range": [
-           0.1778,
-           0.64
-          ],
-          "cable": {
-           "breaking_load_N": 8200.0,
-           "diameter_mm": 2.5,
-           "utilization": 0.995
-          },
-          "conduit_od_mm": 5.556,
-          "ok": false,
-          "r_bend_min_mm": 12.5,
-          "reason": "the capstan's 8.00 mm is below the cable's bend bound 12.50 mm",
-          "tension_actuator_max_N": 2719.8
-         },
-         "hold_at_actuator_Nm": 27.0545,
-         "loss_factor": 1.2728,
-         "pass": false,
-         "peak_friction_share_Nm": 7.5491,
-         "r_drum_mm": 12.95,
-         "r_drum_pass_mm": [
-          12.544,
-          21.752
-         ],
-         "screen_pass": true,
-         "static_friction_share_Nm": 5.7989,
-         "static_hold_at_actuator_Nm": 27.0536,
-         "tension_actuator_N": {
-          "loaded_peak": 2719.9,
-          "static": 2089.2,
-          "unloaded_peak": 1583.5
-         },
-         "tension_capstan_N": {
-          "loaded_peak": 2030.1,
-          "static": 1559.3,
-          "unloaded_peak": 1181.9
-         },
-         "u": {
-          "envelope": 0.5949,
-          "recurring_peak": 0.5819,
-          "speed": 0.5865,
-          "tail": 0.1586,
-          "thermal": 0.457
-         },
-         "voltage_v": 48,
-         "worst_row": "envelope",
-         "worst_u": 0.5949
-        },
-        "r_cap=8.00|mu=0.20": {
          "N": 0.5278,
-         "bend_deg": 138.22,
+         "bend_deg": 160.7,
          "geometry": {
           "N_range": [
            0.1778,
@@ -15054,30 +14999,30 @@
           "cable": {
            "breaking_load_N": 12300.0,
            "diameter_mm": 3.0,
-           "utilization": 0.8443
+           "utilization": 0.6899
           },
           "conduit_od_mm": 5.556,
           "ok": false,
           "r_bend_min_mm": 15.0,
           "reason": "the capstan's 8.00 mm is below the cable's bend bound 15.00 mm",
-          "tension_actuator_max_N": 3461.8
+          "tension_actuator_max_N": 2828.6
          },
-         "hold_at_actuator_Nm": 40.308,
-         "loss_factor": 1.6201,
+         "hold_at_actuator_Nm": 32.9352,
+         "loss_factor": 1.3238,
          "pass": false,
-         "peak_friction_share_Nm": 20.0835,
+         "peak_friction_share_Nm": 10.486,
          "r_drum_mm": 15.158,
          "r_drum_pass_mm": [
           15.158,
-          16.744
+          20.63
          ],
          "screen_pass": true,
-         "static_friction_share_Nm": 15.4272,
-         "static_hold_at_actuator_Nm": 40.3063,
+         "static_friction_share_Nm": 8.0548,
+         "static_hold_at_actuator_Nm": 32.9338,
          "tension_actuator_N": {
-          "loaded_peak": 3462.0,
-          "static": 2659.2,
-          "unloaded_peak": 2015.6
+          "loaded_peak": 2828.8,
+          "static": 2172.8,
+          "unloaded_peak": 1646.9
          },
          "tension_capstan_N": {
           "loaded_peak": 2030.1,
@@ -15085,15 +15030,67 @@
           "unloaded_peak": 1181.9
          },
          "u": {
-          "envelope": 0.8864,
-          "recurring_peak": 0.867,
+          "envelope": 0.7243,
+          "recurring_peak": 0.7084,
           "speed": 0.5011,
-          "tail": 0.2364,
-          "thermal": 0.6809
+          "tail": 0.1931,
+          "thermal": 0.5563
          },
          "voltage_v": 48,
          "worst_row": "envelope",
-         "worst_u": 0.8864
+         "worst_u": 0.7243
+        },
+        "r_cap=8.00|mu=0.20": {
+         "N": 0.5278,
+         "bend_deg": 160.7,
+         "geometry": {
+          "N_range": [
+           0.1778,
+           0.5333
+          ],
+          "cable": {
+           "breaking_load_N": 12300.0,
+           "diameter_mm": 3.0,
+           "utilization": 0.9133
+          },
+          "conduit_od_mm": 5.556,
+          "ok": false,
+          "r_bend_min_mm": 15.0,
+          "reason": "the capstan's 8.00 mm is below the cable's bend bound 15.00 mm",
+          "tension_actuator_max_N": 3744.4
+         },
+         "hold_at_actuator_Nm": 43.5983,
+         "loss_factor": 1.7523,
+         "pass": false,
+         "peak_friction_share_Nm": 24.3668,
+         "r_drum_mm": 15.158,
+         "r_drum_pass_mm": [
+          15.158,
+          15.755
+         ],
+         "screen_pass": true,
+         "static_friction_share_Nm": 18.7175,
+         "static_hold_at_actuator_Nm": 43.5965,
+         "tension_actuator_N": {
+          "loaded_peak": 3744.6,
+          "static": 2876.3,
+          "unloaded_peak": 2180.1
+         },
+         "tension_capstan_N": {
+          "loaded_peak": 2030.1,
+          "static": 1559.3,
+          "unloaded_peak": 1181.9
+         },
+         "u": {
+          "envelope": 0.9587,
+          "recurring_peak": 0.9377,
+          "speed": 0.5011,
+          "tail": 0.2557,
+          "thermal": 0.7365
+         },
+         "voltage_v": 48,
+         "worst_row": "envelope",
+         "worst_u": 0.9587
         }
        },
        "least_bend": {
@@ -15750,7 +15747,7 @@
      "placement": {
       "off": {
        "best": {
-        "actuator_margin_mm": 39.61,
+        "actuator_margin_mm": 39.611,
         "axis": [
          0.4708,
          -0.7322,
@@ -15763,12 +15760,12 @@
          -28.6,
          -185.0
         ],
-        "conduit_margin_mm": 8.097,
+        "conduit_margin_mm": 8.092,
         "distance_to_P_mm": 148.2,
-        "fit_margin_mm": 8.097,
+        "fit_margin_mm": 8.092,
         "keep_out_mm": 65.007,
-        "prescreen_mm": 36.51,
-        "skin_mm": 39.61
+        "prescreen_mm": 36.5,
+        "skin_mm": 39.611
        },
        "feasible": 192,
        "least_bend_feasible": {
@@ -15785,9 +15782,9 @@
          57.4,
          -159.0
         ],
-        "conduit_margin_mm": 8.076,
+        "conduit_margin_mm": 8.074,
         "distance_to_P_mm": 148.0,
-        "fit_margin_mm": 8.076,
+        "fit_margin_mm": 8.074,
         "keep_out_mm": 92.598,
         "prescreen_mm": 35.48,
         "skin_mm": 39.635
@@ -15797,29 +15794,29 @@
       },
       "on": {
        "best": {
-        "actuator_margin_mm": 11.887,
+        "actuator_margin_mm": 11.804,
         "axis": [
-         0.4181,
-         -0.8935,
-         0.1641
+         0.2498,
+         -0.6739,
+         0.6953
         ],
-        "bend_at_P_deg": 57.94,
+        "bend_at_P_deg": 60.13,
         "binds": "conduit: skin",
         "centre_mm": [
          58.09,
          63.4,
-         -135.0
+         -143.0
         ],
-        "conduit_margin_mm": 8.087,
-        "distance_to_P_mm": 132.1,
-        "fit_margin_mm": 8.087,
-        "keep_out_mm": 67.221,
-        "prescreen_mm": 11.49,
-        "skin_mm": 15.744
+        "conduit_margin_mm": 8.082,
+        "distance_to_P_mm": 138.1,
+        "fit_margin_mm": 8.082,
+        "keep_out_mm": 85.61,
+        "prescreen_mm": 11.58,
+        "skin_mm": 18.022
        },
        "feasible": 192,
        "least_bend_feasible": {
-        "actuator_margin_mm": 13.745,
+        "actuator_margin_mm": 13.746,
         "axis": [
          -0.3486,
          0.833,
@@ -15837,7 +15834,7 @@
         "fit_margin_mm": 5.231,
         "keep_out_mm": 80.441,
         "prescreen_mm": 13.33,
-        "skin_mm": 13.745
+        "skin_mm": 13.746
        },
        "prescreen_candidates": 192,
        "verified": 192
@@ -16259,7 +16256,7 @@
        "best": {
         "r_cap=27.00|mu=0.10": {
          "N": 1.7934,
-         "bend_deg": 116.4,
+         "bend_deg": 118.59,
          "geometry": {
           "N_range": [
            0.6834,
@@ -16268,30 +16265,30 @@
           "cable": {
            "breaking_load_N": 8200.0,
            "diameter_mm": 2.5,
-           "utilization": 0.2839
+           "utilization": 0.2849
           },
           "conduit_od_mm": 5.556,
           "ok": true,
           "r_bend_min_mm": 12.5,
           "reason": null,
-          "tension_actuator_max_N": 775.9
+          "tension_actuator_max_N": 778.9
          },
-         "hold_at_actuator_Nm": 8.9712,
-         "loss_factor": 1.2253,
+         "hold_at_actuator_Nm": 9.0055,
+         "loss_factor": 1.23,
          "pass": true,
-         "peak_friction_share_Nm": 2.1472,
+         "peak_friction_share_Nm": 2.1919,
          "r_drum_mm": 15.052,
          "r_drum_pass_mm": [
           12.536,
-          24.689
+          24.465
          ],
          "screen_pass": true,
-         "static_friction_share_Nm": 1.6494,
-         "static_hold_at_actuator_Nm": 8.9713,
+         "static_friction_share_Nm": 1.6837,
+         "static_hold_at_actuator_Nm": 9.0057,
          "tension_actuator_N": {
-          "loaded_peak": 775.9,
-          "static": 596.0,
-          "unloaded_peak": 451.7
+          "loaded_peak": 778.9,
+          "static": 598.3,
+          "unloaded_peak": 453.5
          },
          "tension_capstan_N": {
           "loaded_peak": 601.6,
@@ -16299,19 +16296,19 @@
           "unloaded_peak": 350.3
          },
          "u": {
-          "envelope": 0.6083,
-          "recurring_peak": 0.595,
+          "envelope": 0.6106,
+          "recurring_peak": 0.5972,
           "speed": 0.6081,
-          "tail": 0.2088,
-          "thermal": 0.4672
+          "tail": 0.2096,
+          "thermal": 0.469
          },
          "voltage_v": 48,
          "worst_row": "envelope",
-         "worst_u": 0.6083
+         "worst_u": 0.6106
         },
         "r_cap=27.00|mu=0.20": {
-         "N": 1.9834,
-         "bend_deg": 116.4,
+         "N": 1.9934,
+         "bend_deg": 118.59,
          "geometry": {
           "N_range": [
            0.6834,
@@ -16320,30 +16317,30 @@
           "cable": {
            "breaking_load_N": 8200.0,
            "diameter_mm": 2.5,
-           "utilization": 0.3478
+           "utilization": 0.3505
           },
           "conduit_od_mm": 5.556,
           "ok": true,
           "r_bend_min_mm": 12.5,
           "reason": null,
-          "tension_actuator_max_N": 950.7
+          "tension_actuator_max_N": 958.0
          },
-         "hold_at_actuator_Nm": 9.9391,
-         "loss_factor": 1.5013,
+         "hold_at_actuator_Nm": 9.9651,
+         "loss_factor": 1.5128,
          "pass": true,
-         "peak_friction_share_Nm": 4.3204,
-         "r_drum_mm": 13.61,
+         "peak_friction_share_Nm": 4.3975,
+         "r_drum_mm": 13.542,
          "r_drum_pass_mm": [
           12.536,
-          20.094
+          19.946
          ],
          "screen_pass": true,
-         "static_friction_share_Nm": 3.3187,
-         "static_hold_at_actuator_Nm": 9.9392,
+         "static_friction_share_Nm": 3.378,
+         "static_hold_at_actuator_Nm": 9.9653,
          "tension_actuator_N": {
-          "loaded_peak": 950.7,
-          "static": 730.3,
-          "unloaded_peak": 553.5
+          "loaded_peak": 958.0,
+          "static": 735.9,
+          "unloaded_peak": 557.7
          },
          "tension_capstan_N": {
           "loaded_peak": 601.6,
@@ -16351,19 +16348,19 @@
           "unloaded_peak": 350.3
          },
          "u": {
-          "envelope": 0.6739,
-          "recurring_peak": 0.6592,
-          "speed": 0.6726,
-          "tail": 0.2513,
-          "thermal": 0.5177
+          "envelope": 0.6757,
+          "recurring_peak": 0.6609,
+          "speed": 0.6759,
+          "tail": 0.2532,
+          "thermal": 0.519
          },
          "voltage_v": 48,
-         "worst_row": "envelope",
-         "worst_u": 0.6739
+         "worst_row": "speed",
+         "worst_u": 0.6759
         },
         "r_cap=8.00|mu=0.10": {
          "N": 0.6325,
-         "bend_deg": 116.4,
+         "bend_deg": 118.59,
          "geometry": {
           "N_range": [
            0.2025,
@@ -16372,27 +16369,27 @@
           "cable": {
            "breaking_load_N": 8200.0,
            "diameter_mm": 2.5,
-           "utilization": 0.9579
+           "utilization": 0.9615
           },
           "conduit_od_mm": 5.556,
           "ok": false,
           "r_bend_min_mm": 12.5,
           "reason": "the capstan's 8.00 mm is below the cable's bend bound 12.50 mm",
-          "tension_actuator_max_N": 2618.2
+          "tension_actuator_max_N": 2628.2
          },
-         "hold_at_actuator_Nm": 25.4361,
-         "loss_factor": 1.2253,
+         "hold_at_actuator_Nm": 25.5335,
+         "loss_factor": 1.23,
          "pass": false,
-         "peak_friction_share_Nm": 6.0882,
+         "peak_friction_share_Nm": 6.215,
          "r_drum_mm": 12.648,
          "r_drum_pass_mm": null,
          "screen_pass": false,
-         "static_friction_share_Nm": 4.6767,
-         "static_hold_at_actuator_Nm": 25.4374,
+         "static_friction_share_Nm": 4.7741,
+         "static_hold_at_actuator_Nm": 25.5348,
          "tension_actuator_N": {
-          "loaded_peak": 2618.3,
-          "static": 2011.1,
-          "unloaded_peak": 1524.4
+          "loaded_peak": 2628.3,
+          "static": 2018.8,
+          "unloaded_peak": 1530.2
          },
          "tension_capstan_N": {
           "loaded_peak": 2030.1,
@@ -16400,19 +16397,19 @@
           "unloaded_peak": 1181.9
          },
          "u": {
-          "envelope": 1.7247,
-          "recurring_peak": 1.6869,
+          "envelope": 1.7313,
+          "recurring_peak": 1.6934,
           "speed": 0.2145,
-          "tail": 0.4599,
-          "thermal": 1.3248
+          "tail": 0.4617,
+          "thermal": 1.3299
          },
          "voltage_v": 48,
          "worst_row": "envelope",
-         "worst_u": 1.7247
+         "worst_u": 1.7313
         },
         "r_cap=8.00|mu=0.20": {
          "N": 0.5325,
-         "bend_deg": 116.4,
+         "bend_deg": 118.59,
          "geometry": {
           "N_range": [
            0.2025,
@@ -16421,27 +16418,27 @@
           "cable": {
            "breaking_load_N": 12300.0,
            "diameter_mm": 3.0,
-           "utilization": 0.7824
+           "utilization": 0.7884
           },
           "conduit_od_mm": 5.556,
           "ok": false,
           "r_bend_min_mm": 15.0,
           "reason": "the capstan's 8.00 mm is below the cable's bend bound 15.00 mm",
-          "tension_actuator_max_N": 3207.9
+          "tension_actuator_max_N": 3232.5
          },
-         "hold_at_actuator_Nm": 37.0184,
-         "loss_factor": 1.5013,
+         "hold_at_actuator_Nm": 37.3025,
+         "loss_factor": 1.5128,
          "pass": false,
-         "peak_friction_share_Nm": 16.0921,
+         "peak_friction_share_Nm": 16.4619,
          "r_drum_mm": 15.023,
          "r_drum_pass_mm": null,
          "screen_pass": false,
-         "static_friction_share_Nm": 12.3612,
-         "static_hold_at_actuator_Nm": 37.0206,
+         "static_friction_share_Nm": 12.6453,
+         "static_hold_at_actuator_Nm": 37.3047,
          "tension_actuator_N": {
-          "loaded_peak": 3208.1,
-          "static": 2464.2,
-          "unloaded_peak": 1867.7
+          "loaded_peak": 3232.7,
+          "static": 2483.1,
+          "unloaded_peak": 1882.1
          },
          "tension_capstan_N": {
           "loaded_peak": 2030.1,
@@ -16449,15 +16446,15 @@
           "unloaded_peak": 1181.9
          },
          "u": {
-          "envelope": 2.51,
-          "recurring_peak": 2.455,
+          "envelope": 2.5292,
+          "recurring_peak": 2.4739,
           "speed": 0.1806,
-          "tail": 0.6693,
-          "thermal": 1.928
+          "tail": 0.6745,
+          "thermal": 1.9428
          },
          "voltage_v": 48,
          "worst_row": "envelope",
-         "worst_u": 2.51
+         "worst_u": 2.5292
         }
        },
        "least_bend": {
@@ -16702,16 +16699,16 @@
          -28.6,
          -185.0
         ],
-        "conduit_margin_mm": 8.097,
+        "conduit_margin_mm": 8.092,
         "distance_to_P_mm": 148.2,
-        "fit_margin_mm": 8.097,
+        "fit_margin_mm": 8.092,
         "keep_out_mm": 61.229,
         "prescreen_mm": 28.13,
         "skin_mm": 31.028
        },
        "feasible": 192,
        "least_bend_feasible": {
-        "actuator_margin_mm": 37.682,
+        "actuator_margin_mm": 37.683,
         "axis": [
          -0.6526,
          0.3349,
@@ -16724,12 +16721,12 @@
          51.4,
          -151.0
         ],
-        "conduit_margin_mm": 8.064,
+        "conduit_margin_mm": 8.062,
         "distance_to_P_mm": 138.5,
-        "fit_margin_mm": 8.064,
+        "fit_margin_mm": 8.062,
         "keep_out_mm": 70.818,
-        "prescreen_mm": 33.43,
-        "skin_mm": 37.682
+        "prescreen_mm": 33.42,
+        "skin_mm": 37.683
        },
        "prescreen_candidates": 192,
        "verified": 192
@@ -16749,12 +16746,12 @@
          75.4,
          -141.0
         ],
-        "conduit_margin_mm": 8.078,
+        "conduit_margin_mm": 8.074,
         "distance_to_P_mm": 144.6,
-        "fit_margin_mm": 8.078,
+        "fit_margin_mm": 8.074,
         "keep_out_mm": 81.169,
         "prescreen_mm": 8.88,
-        "skin_mm": 11.023
+        "skin_mm": 11.027
        },
        "feasible": 187,
        "least_bend_feasible": {
@@ -17641,16 +17638,16 @@
          -28.6,
          -185.0
         ],
-        "conduit_margin_mm": 8.097,
+        "conduit_margin_mm": 8.092,
         "distance_to_P_mm": 148.2,
-        "fit_margin_mm": 8.097,
+        "fit_margin_mm": 8.092,
         "keep_out_mm": 61.229,
         "prescreen_mm": 28.13,
         "skin_mm": 31.028
        },
        "feasible": 192,
        "least_bend_feasible": {
-        "actuator_margin_mm": 37.682,
+        "actuator_margin_mm": 37.683,
         "axis": [
          -0.6526,
          0.3349,
@@ -17663,12 +17660,12 @@
          51.4,
          -151.0
         ],
-        "conduit_margin_mm": 8.064,
+        "conduit_margin_mm": 8.062,
         "distance_to_P_mm": 138.5,
-        "fit_margin_mm": 8.064,
+        "fit_margin_mm": 8.062,
         "keep_out_mm": 70.818,
-        "prescreen_mm": 33.43,
-        "skin_mm": 37.682
+        "prescreen_mm": 33.42,
+        "skin_mm": 37.683
        },
        "prescreen_candidates": 192,
        "verified": 192
@@ -17688,12 +17685,12 @@
          75.4,
          -141.0
         ],
-        "conduit_margin_mm": 8.078,
+        "conduit_margin_mm": 8.074,
         "distance_to_P_mm": 144.6,
-        "fit_margin_mm": 8.078,
+        "fit_margin_mm": 8.074,
         "keep_out_mm": 81.169,
         "prescreen_mm": 8.88,
-        "skin_mm": 11.023
+        "skin_mm": 11.027
        },
        "feasible": 187,
        "least_bend_feasible": {
@@ -18567,25 +18564,25 @@
      "placement": {
       "off": {
        "best": {
-        "actuator_margin_mm": 29.596,
+        "actuator_margin_mm": 37.071,
         "axis": [
-         0.6075,
-         0.7924,
-         0.0547
+         -0.0893,
+         -0.1958,
+         0.9766
         ],
-        "bend_at_P_deg": 78.46,
+        "bend_at_P_deg": 101.92,
         "binds": "conduit: skin",
         "centre_mm": [
-         46.09,
-         29.4,
-         -171.0
+         48.09,
+         -30.6,
+         -193.0
         ],
-        "conduit_margin_mm": 8.095,
-        "distance_to_P_mm": 144.9,
-        "fit_margin_mm": 8.095,
-        "keep_out_mm": 72.66,
-        "prescreen_mm": 25.44,
-        "skin_mm": 29.596
+        "conduit_margin_mm": 8.09,
+        "distance_to_P_mm": 156.3,
+        "fit_margin_mm": 8.09,
+        "keep_out_mm": 67.188,
+        "prescreen_mm": 36.55,
+        "skin_mm": 37.071
        },
        "feasible": 192,
        "least_bend_feasible": {
@@ -18602,9 +18599,9 @@
          53.4,
          -147.0
         ],
-        "conduit_margin_mm": 8.069,
+        "conduit_margin_mm": 8.066,
         "distance_to_P_mm": 136.4,
-        "fit_margin_mm": 8.069,
+        "fit_margin_mm": 8.066,
         "keep_out_mm": 68.109,
         "prescreen_mm": 30.06,
         "skin_mm": 33.89
@@ -18627,12 +18624,12 @@
          71.4,
          -161.0
         ],
-        "conduit_margin_mm": 8.066,
+        "conduit_margin_mm": 8.061,
         "distance_to_P_mm": 157.9,
-        "fit_margin_mm": 8.066,
+        "fit_margin_mm": 8.061,
         "keep_out_mm": 83.524,
         "prescreen_mm": 8.16,
-        "skin_mm": 10.026
+        "skin_mm": 10.03
        },
        "feasible": 135,
        "least_bend_feasible": {
@@ -18666,7 +18663,7 @@
        "best": {
         "r_cap=27.00|mu=0.10": {
          "N": 2.1499,
-         "bend_deg": 136.92,
+         "bend_deg": 160.38,
          "geometry": {
           "N_range": [
            0.5399,
@@ -18675,30 +18672,30 @@
           "cable": {
            "breaking_load_N": 8200.0,
            "diameter_mm": 2.5,
-           "utilization": 0.2942
+           "utilization": 0.3065
           },
           "conduit_od_mm": 5.556,
           "ok": true,
           "r_bend_min_mm": 12.5,
           "reason": null,
-          "tension_actuator_max_N": 804.2
+          "tension_actuator_max_N": 837.8
          },
-         "hold_at_actuator_Nm": 7.7565,
-         "loss_factor": 1.2699,
+         "hold_at_actuator_Nm": 8.0807,
+         "loss_factor": 1.323,
          "pass": true,
-         "peak_friction_share_Nm": 2.1464,
+         "peak_friction_share_Nm": 2.5684,
          "r_drum_mm": 12.557,
          "r_drum_pass_mm": [
           12.557,
-          17.879
+          17.087
          ],
          "screen_pass": true,
-         "static_friction_share_Nm": 1.6488,
-         "static_hold_at_actuator_Nm": 7.7566,
+         "static_friction_share_Nm": 1.9729,
+         "static_hold_at_actuator_Nm": 8.0807,
          "tension_actuator_N": {
-          "loaded_peak": 804.2,
-          "static": 617.7,
-          "unloaded_peak": 468.2
+          "loaded_peak": 837.8,
+          "static": 643.5,
+          "unloaded_peak": 487.8
          },
          "tension_capstan_N": {
           "loaded_peak": 601.6,
@@ -18706,19 +18703,19 @@
           "unloaded_peak": 350.3
          },
          "u": {
-          "envelope": 0.7012,
-          "recurring_peak": 0.6859,
+          "envelope": 0.7305,
+          "recurring_peak": 0.7145,
           "speed": 0.2552,
-          "tail": 0.384,
-          "thermal": 0.5386
+          "tail": 0.4,
+          "thermal": 0.5612
          },
          "voltage_v": 48,
          "worst_row": "envelope",
-         "worst_u": 0.7012
+         "worst_u": 0.7305
         },
         "r_cap=27.00|mu=0.20": {
          "N": 2.1499,
-         "bend_deg": 136.92,
+         "bend_deg": 160.38,
          "geometry": {
           "N_range": [
            0.5399,
@@ -18727,30 +18724,30 @@
           "cable": {
            "breaking_load_N": 8200.0,
            "diameter_mm": 2.5,
-           "utilization": 0.3736
+           "utilization": 0.4055
           },
           "conduit_od_mm": 5.556,
           "ok": true,
           "r_bend_min_mm": 12.5,
           "reason": null,
-          "tension_actuator_max_N": 1021.3
+          "tension_actuator_max_N": 1108.4
          },
-         "hold_at_actuator_Nm": 9.8503,
-         "loss_factor": 1.6128,
+         "hold_at_actuator_Nm": 10.6909,
+         "loss_factor": 1.7504,
          "pass": true,
-         "peak_friction_share_Nm": 4.8722,
+         "peak_friction_share_Nm": 5.9665,
          "r_drum_mm": 12.557,
          "r_drum_pass_mm": [
           12.557,
-          14.061
+          12.979
          ],
          "screen_pass": true,
-         "static_friction_share_Nm": 3.7426,
-         "static_hold_at_actuator_Nm": 9.8504,
+         "static_friction_share_Nm": 4.5832,
+         "static_hold_at_actuator_Nm": 10.691,
          "tension_actuator_N": {
-          "loaded_peak": 1021.3,
-          "static": 784.5,
-          "unloaded_peak": 594.6
+          "loaded_peak": 1108.5,
+          "static": 851.4,
+          "unloaded_peak": 645.3
          },
          "tension_capstan_N": {
           "loaded_peak": 601.6,
@@ -18758,68 +18755,19 @@
           "unloaded_peak": 350.3
          },
          "u": {
-          "envelope": 0.8905,
-          "recurring_peak": 0.871,
+          "envelope": 0.9665,
+          "recurring_peak": 0.9453,
           "speed": 0.2552,
-          "tail": 0.4876,
-          "thermal": 0.6841
+          "tail": 0.5292,
+          "thermal": 0.7424
          },
          "voltage_v": 48,
          "worst_row": "envelope",
-         "worst_u": 0.8905
+         "worst_u": 0.9665
         },
         "r_cap=8.00|mu=0.10": {
-         "N": 0.64,
-         "bend_deg": 136.92,
-         "geometry": {
-          "N_range": [
-           0.16,
-           0.64
-          ],
-          "cable": {
-           "breaking_load_N": 8200.0,
-           "diameter_mm": 2.5,
-           "utilization": 0.9928
-          },
-          "conduit_od_mm": 5.556,
-          "ok": false,
-          "r_bend_min_mm": 12.5,
-          "reason": "the capstan's 8.00 mm is below the cable's bend bound 12.50 mm",
-          "tension_actuator_max_N": 2713.6
-         },
-         "hold_at_actuator_Nm": 26.056,
-         "loss_factor": 1.2699,
-         "pass": false,
-         "peak_friction_share_Nm": 7.2102,
-         "r_drum_mm": 12.5,
-         "r_drum_pass_mm": null,
-         "screen_pass": false,
-         "static_friction_share_Nm": 5.5385,
-         "static_hold_at_actuator_Nm": 26.056,
-         "tension_actuator_N": {
-          "loaded_peak": 2713.8,
-          "static": 2084.5,
-          "unloaded_peak": 1579.9
-         },
-         "tension_capstan_N": {
-          "loaded_peak": 2030.1,
-          "static": 1559.3,
-          "unloaded_peak": 1181.9
-         },
-         "u": {
-          "envelope": 2.3556,
-          "recurring_peak": 2.304,
-          "speed": 0.076,
-          "tail": 1.1846,
-          "thermal": 1.8094
-         },
-         "voltage_v": 48,
-         "worst_row": "envelope",
-         "worst_u": 2.3556
-        },
-        "r_cap=8.00|mu=0.20": {
          "N": 0.53,
-         "bend_deg": 136.92,
+         "bend_deg": 160.38,
          "geometry": {
           "N_range": [
            0.16,
@@ -18828,27 +18776,27 @@
           "cable": {
            "breaking_load_N": 12300.0,
            "diameter_mm": 3.0,
-           "utilization": 0.8405
+           "utilization": 0.6895
           },
           "conduit_od_mm": 5.556,
           "ok": false,
           "r_bend_min_mm": 15.0,
           "reason": "the capstan's 8.00 mm is below the cable's bend bound 15.00 mm",
-          "tension_actuator_max_N": 3446.1
+          "tension_actuator_max_N": 2827.0
          },
-         "hold_at_actuator_Nm": 39.9572,
-         "loss_factor": 1.6128,
+         "hold_at_actuator_Nm": 32.7788,
+         "loss_factor": 1.323,
          "pass": false,
-         "peak_friction_share_Nm": 19.7636,
+         "peak_friction_share_Nm": 10.4186,
          "r_drum_mm": 15.094,
          "r_drum_pass_mm": null,
          "screen_pass": false,
-         "static_friction_share_Nm": 15.1815,
-         "static_hold_at_actuator_Nm": 39.9572,
+         "static_friction_share_Nm": 8.0031,
+         "static_hold_at_actuator_Nm": 32.7788,
          "tension_actuator_N": {
-          "loaded_peak": 3446.3,
-          "static": 2647.2,
-          "unloaded_peak": 2006.4
+          "loaded_peak": 2827.2,
+          "static": 2171.6,
+          "unloaded_peak": 1646.0
          },
          "tension_capstan_N": {
           "loaded_peak": 2030.1,
@@ -18856,15 +18804,64 @@
           "unloaded_peak": 1181.9
          },
          "u": {
-          "envelope": 3.6123,
-          "recurring_peak": 3.5332,
+          "envelope": 2.9633,
+          "recurring_peak": 2.8985,
           "speed": 0.0629,
-          "tail": 1.807,
-          "thermal": 2.7748
+          "tail": 1.4823,
+          "thermal": 2.2763
          },
          "voltage_v": 48,
          "worst_row": "envelope",
-         "worst_u": 3.6123
+         "worst_u": 2.9633
+        },
+        "r_cap=8.00|mu=0.20": {
+         "N": 0.53,
+         "bend_deg": 160.38,
+         "geometry": {
+          "N_range": [
+           0.16,
+           0.5333
+          ],
+          "cable": {
+           "breaking_load_N": 12300.0,
+           "diameter_mm": 3.0,
+           "utilization": 0.9122
+          },
+          "conduit_od_mm": 5.556,
+          "ok": false,
+          "r_bend_min_mm": 15.0,
+          "reason": "the capstan's 8.00 mm is below the cable's bend bound 15.00 mm",
+          "tension_actuator_max_N": 3740.2
+         },
+         "hold_at_actuator_Nm": 43.3671,
+         "loss_factor": 1.7504,
+         "pass": false,
+         "peak_friction_share_Nm": 24.2026,
+         "r_drum_mm": 15.094,
+         "r_drum_pass_mm": null,
+         "screen_pass": false,
+         "static_friction_share_Nm": 18.5913,
+         "static_hold_at_actuator_Nm": 43.3671,
+         "tension_actuator_N": {
+          "loaded_peak": 3740.4,
+          "static": 2873.1,
+          "unloaded_peak": 2177.7
+         },
+         "tension_capstan_N": {
+          "loaded_peak": 2030.1,
+          "static": 1559.3,
+          "unloaded_peak": 1181.9
+         },
+         "u": {
+          "envelope": 3.9206,
+          "recurring_peak": 3.8347,
+          "speed": 0.0629,
+          "tail": 1.9612,
+          "thermal": 3.0116
+         },
+         "voltage_v": 48,
+         "worst_row": "envelope",
+         "worst_u": 3.9206
         }
        },
        "least_bend": {
@@ -19519,9 +19516,9 @@
          31.4,
          -179.0
         ],
-        "conduit_margin_mm": 8.094,
+        "conduit_margin_mm": 8.09,
         "distance_to_P_mm": 153.1,
-        "fit_margin_mm": 8.094,
+        "fit_margin_mm": 8.09,
         "keep_out_mm": 94.806,
         "prescreen_mm": 42.92,
         "skin_mm": 44.613
@@ -19541,9 +19538,9 @@
          49.4,
          -155.0
         ],
-        "conduit_margin_mm": 8.062,
+        "conduit_margin_mm": 8.059,
         "distance_to_P_mm": 140.8,
-        "fit_margin_mm": 8.062,
+        "fit_margin_mm": 8.059,
         "keep_out_mm": 82.223,
         "prescreen_mm": 42.75,
         "skin_mm": 47.169
@@ -19553,29 +19550,29 @@
       },
       "on": {
        "best": {
-        "actuator_margin_mm": 14.012,
+        "actuator_margin_mm": 13.47,
         "axis": [
-         0.4708,
-         -0.7322,
-         0.4922
+         0.2652,
+         0.6514,
+         0.7109
         ],
-        "bend_at_P_deg": 57.74,
+        "bend_at_P_deg": 120.33,
         "binds": "conduit: skin",
         "centre_mm": [
-         58.09,
-         71.4,
-         -143.0
+         64.09,
+         -70.6,
+         -147.0
         ],
-        "conduit_margin_mm": 8.088,
-        "distance_to_P_mm": 143.4,
-        "fit_margin_mm": 8.088,
-        "keep_out_mm": 96.912,
-        "prescreen_mm": 13.99,
-        "skin_mm": 22.715
+        "conduit_margin_mm": 8.083,
+        "distance_to_P_mm": 119.5,
+        "fit_margin_mm": 8.083,
+        "keep_out_mm": 20.053,
+        "prescreen_mm": 13.38,
+        "skin_mm": 20.454
        },
        "feasible": 192,
        "least_bend_feasible": {
-        "actuator_margin_mm": 14.529,
+        "actuator_margin_mm": 14.53,
         "axis": [
          -0.1386,
          0.7618,
@@ -19592,8 +19589,8 @@
         "distance_to_P_mm": 148.7,
         "fit_margin_mm": 4.731,
         "keep_out_mm": 89.767,
-        "prescreen_mm": 14.04,
-        "skin_mm": 14.529
+        "prescreen_mm": 14.05,
+        "skin_mm": 14.53
        },
        "prescreen_candidates": 192,
        "verified": 192
@@ -20003,7 +20000,7 @@
        "best": {
         "r_cap=27.00|mu=0.10": {
          "N": 2.1506,
-         "bend_deg": 116.2,
+         "bend_deg": 178.79,
          "geometry": {
           "N_range": [
            0.6206,
@@ -20012,27 +20009,27 @@
           "cable": {
            "breaking_load_N": 8200.0,
            "diameter_mm": 2.5,
-           "utilization": 0.2838
+           "utilization": 0.3165
           },
           "conduit_od_mm": 5.556,
           "ok": true,
           "r_bend_min_mm": 12.5,
           "reason": null,
-          "tension_actuator_max_N": 775.6
+          "tension_actuator_max_N": 865.1
          },
-         "hold_at_actuator_Nm": 7.4787,
-         "loss_factor": 1.2248,
+         "hold_at_actuator_Nm": 8.342,
+         "loss_factor": 1.3662,
          "pass": false,
-         "peak_friction_share_Nm": 1.7872,
+         "peak_friction_share_Nm": 2.911,
          "r_drum_mm": 12.553,
          "r_drum_pass_mm": null,
          "screen_pass": false,
-         "static_friction_share_Nm": 1.3728,
-         "static_hold_at_actuator_Nm": 7.4786,
+         "static_friction_share_Nm": 2.2361,
+         "static_hold_at_actuator_Nm": 8.3419,
          "tension_actuator_N": {
-          "loaded_peak": 775.7,
-          "static": 595.8,
-          "unloaded_peak": 451.6
+          "loaded_peak": 865.2,
+          "static": 664.6,
+          "unloaded_peak": 503.7
          },
          "tension_capstan_N": {
           "loaded_peak": 601.6,
@@ -20040,19 +20037,19 @@
           "unloaded_peak": 350.3
          },
          "u": {
-          "envelope": 1.0142,
-          "recurring_peak": 0.992,
+          "envelope": 1.1312,
+          "recurring_peak": 1.1065,
           "speed": 0.3665,
-          "tail": 0.3245,
-          "thermal": 0.779
+          "tail": 0.362,
+          "thermal": 0.869
          },
          "voltage_v": 48,
          "worst_row": "envelope",
-         "worst_u": 1.0142
+         "worst_u": 1.1312
         },
         "r_cap=27.00|mu=0.20": {
          "N": 2.1506,
-         "bend_deg": 116.2,
+         "bend_deg": 178.79,
          "geometry": {
           "N_range": [
            0.6206,
@@ -20061,27 +20058,27 @@
           "cable": {
            "breaking_load_N": 8200.0,
            "diameter_mm": 2.5,
-           "utilization": 0.3476
+           "utilization": 0.4324
           },
           "conduit_od_mm": 5.556,
           "ok": true,
           "r_bend_min_mm": 12.5,
           "reason": null,
-          "tension_actuator_max_N": 950.0
+          "tension_actuator_max_N": 1182.0
          },
-         "hold_at_actuator_Nm": 9.1602,
-         "loss_factor": 1.5002,
+         "hold_at_actuator_Nm": 11.397,
+         "loss_factor": 1.8666,
          "pass": false,
-         "peak_friction_share_Nm": 3.9762,
+         "peak_friction_share_Nm": 6.888,
          "r_drum_mm": 12.553,
          "r_drum_pass_mm": null,
          "screen_pass": false,
-         "static_friction_share_Nm": 3.0543,
-         "static_hold_at_actuator_Nm": 9.1601,
+         "static_friction_share_Nm": 5.2911,
+         "static_hold_at_actuator_Nm": 11.3969,
          "tension_actuator_N": {
-          "loaded_peak": 950.0,
-          "static": 729.7,
-          "unloaded_peak": 553.1
+          "loaded_peak": 1182.0,
+          "static": 907.9,
+          "unloaded_peak": 688.2
          },
          "tension_capstan_N": {
           "loaded_peak": 601.6,
@@ -20089,68 +20086,19 @@
           "unloaded_peak": 350.3
          },
          "u": {
-          "envelope": 1.2422,
-          "recurring_peak": 1.215,
+          "envelope": 1.5455,
+          "recurring_peak": 1.5117,
           "speed": 0.3665,
-          "tail": 0.3975,
-          "thermal": 0.9542
+          "tail": 0.4946,
+          "thermal": 1.1872
          },
          "voltage_v": 48,
          "worst_row": "envelope",
-         "worst_u": 1.2422
+         "worst_u": 1.5455
         },
         "r_cap=8.00|mu=0.10": {
-         "N": 0.6339,
-         "bend_deg": 116.2,
-         "geometry": {
-          "N_range": [
-           0.1839,
-           0.64
-          ],
-          "cable": {
-           "breaking_load_N": 8200.0,
-           "diameter_mm": 2.5,
-           "utilization": 0.9575
-          },
-          "conduit_od_mm": 5.556,
-          "ok": false,
-          "r_bend_min_mm": 12.5,
-          "reason": "the capstan's 8.00 mm is below the cable's bend bound 12.50 mm",
-          "tension_actuator_max_N": 2617.2
-         },
-         "hold_at_actuator_Nm": 25.372,
-         "loss_factor": 1.2248,
-         "pass": false,
-         "peak_friction_share_Nm": 6.0632,
-         "r_drum_mm": 12.62,
-         "r_drum_pass_mm": null,
-         "screen_pass": false,
-         "static_friction_share_Nm": 4.6575,
-         "static_hold_at_actuator_Nm": 25.3723,
-         "tension_actuator_N": {
-          "loaded_peak": 2617.4,
-          "static": 2010.4,
-          "unloaded_peak": 1523.8
-         },
-         "tension_capstan_N": {
-          "loaded_peak": 2030.1,
-          "static": 1559.3,
-          "unloaded_peak": 1181.9
-         },
-         "u": {
-          "envelope": 3.4406,
-          "recurring_peak": 3.3653,
-          "speed": 0.108,
-          "tail": 1.101,
-          "thermal": 2.6429
-         },
-         "voltage_v": 48,
-         "worst_row": "envelope",
-         "worst_u": 3.4406
-        },
-        "r_cap=8.00|mu=0.20": {
          "N": 0.5239,
-         "bend_deg": 116.2,
+         "bend_deg": 178.79,
          "geometry": {
           "N_range": [
            0.1839,
@@ -20159,27 +20107,27 @@
           "cable": {
            "breaking_load_N": 12300.0,
            "diameter_mm": 3.0,
-           "utilization": 0.7819
+           "utilization": 0.712
           },
           "conduit_od_mm": 5.556,
           "ok": false,
           "r_bend_min_mm": 15.0,
           "reason": "the capstan's 8.00 mm is below the cable's bend bound 15.00 mm",
-          "tension_actuator_max_N": 3205.7
+          "tension_actuator_max_N": 2919.3
          },
-         "hold_at_actuator_Nm": 37.6015,
-         "loss_factor": 1.5002,
+         "hold_at_actuator_Nm": 34.2428,
+         "loss_factor": 1.3662,
          "pass": false,
-         "peak_friction_share_Nm": 16.3221,
+         "peak_friction_share_Nm": 11.9495,
          "r_drum_mm": 15.27,
          "r_drum_pass_mm": null,
          "screen_pass": false,
-         "static_friction_share_Nm": 12.5379,
-         "static_hold_at_actuator_Nm": 37.6021,
+         "static_friction_share_Nm": 9.1791,
+         "static_hold_at_actuator_Nm": 34.2433,
          "tension_actuator_N": {
-          "loaded_peak": 3205.9,
-          "static": 2462.5,
-          "unloaded_peak": 1866.4
+          "loaded_peak": 2919.5,
+          "static": 2242.5,
+          "unloaded_peak": 1699.7
          },
          "tension_capstan_N": {
           "loaded_peak": 2030.1,
@@ -20187,15 +20135,64 @@
           "unloaded_peak": 1181.9
          },
          "u": {
-          "envelope": 5.099,
-          "recurring_peak": 4.9874,
+          "envelope": 4.6435,
+          "recurring_peak": 4.5419,
           "speed": 0.0893,
-          "tail": 1.6317,
-          "thermal": 3.9168
+          "tail": 1.4859,
+          "thermal": 3.567
          },
          "voltage_v": 48,
          "worst_row": "envelope",
-         "worst_u": 5.099
+         "worst_u": 4.6435
+        },
+        "r_cap=8.00|mu=0.20": {
+         "N": 0.5239,
+         "bend_deg": 178.79,
+         "geometry": {
+          "N_range": [
+           0.1839,
+           0.5333
+          ],
+          "cable": {
+           "breaking_load_N": 12300.0,
+           "diameter_mm": 3.0,
+           "utilization": 0.9728
+          },
+          "conduit_od_mm": 5.556,
+          "ok": false,
+          "r_bend_min_mm": 15.0,
+          "reason": "the capstan's 8.00 mm is below the cable's bend bound 15.00 mm",
+          "tension_actuator_max_N": 3988.5
+         },
+         "hold_at_actuator_Nm": 46.7832,
+         "loss_factor": 1.8666,
+         "pass": false,
+         "peak_friction_share_Nm": 28.2752,
+         "r_drum_mm": 15.27,
+         "r_drum_pass_mm": null,
+         "screen_pass": false,
+         "static_friction_share_Nm": 21.7197,
+         "static_hold_at_actuator_Nm": 46.7839,
+         "tension_actuator_N": {
+          "loaded_peak": 3988.7,
+          "static": 3063.8,
+          "unloaded_peak": 2322.2
+         },
+         "tension_capstan_N": {
+          "loaded_peak": 2030.1,
+          "static": 1559.3,
+          "unloaded_peak": 1181.9
+         },
+         "u": {
+          "envelope": 6.3441,
+          "recurring_peak": 6.2052,
+          "speed": 0.0893,
+          "tail": 2.0301,
+          "thermal": 4.8733
+         },
+         "voltage_v": 48,
+         "worst_row": "envelope",
+         "worst_u": 6.3441
         }
        },
        "least_bend": {
@@ -20442,7 +20439,7 @@
      "placement": {
       "off": {
        "best": {
-        "actuator_margin_mm": 21.743,
+        "actuator_margin_mm": 21.741,
         "axis": [
          0.4181,
          -0.8935,
@@ -20455,14 +20452,14 @@
          11.4,
          -271.0
         ],
-        "conduit_margin_mm": 8.069,
+        "conduit_margin_mm": 8.064,
         "distance_to_P_mm": 236.9,
-        "fit_margin_mm": 8.069,
+        "fit_margin_mm": 8.064,
         "keep_out_mm": 154.106,
         "prescreen_mm": 18.71,
-        "skin_mm": 21.743
+        "skin_mm": 21.741
        },
-       "feasible": 93,
+       "feasible": 92,
        "least_bend_feasible": {
         "actuator_margin_mm": 11.815,
         "axis": [
@@ -20489,7 +20486,7 @@
       },
       "on": {
        "best": {
-        "actuator_margin_mm": 4.969,
+        "actuator_margin_mm": 4.968,
         "axis": [
          -0.565,
          0.6108,
@@ -20504,10 +20501,10 @@
         ],
         "conduit_margin_mm": 5.045,
         "distance_to_P_mm": 141.0,
-        "fit_margin_mm": 4.969,
+        "fit_margin_mm": 4.968,
         "keep_out_mm": 70.35,
         "prescreen_mm": 4.74,
-        "skin_mm": 4.969
+        "skin_mm": 4.968
        },
        "feasible": 143,
        "least_bend_feasible": {
@@ -21418,14 +21415,14 @@
          7.4,
          -245.0
         ],
-        "conduit_margin_mm": 8.072,
+        "conduit_margin_mm": 8.067,
         "distance_to_P_mm": 210.6,
-        "fit_margin_mm": 8.072,
+        "fit_margin_mm": 8.067,
         "keep_out_mm": 133.23,
-        "prescreen_mm": 7.48,
-        "skin_mm": 39.436
+        "prescreen_mm": 7.49,
+        "skin_mm": 39.437
        },
-       "feasible": 76,
+       "feasible": 77,
        "least_bend_feasible": {
         "actuator_margin_mm": 5.94,
         "axis": [
@@ -21452,7 +21449,7 @@
       },
       "on": {
        "best": {
-        "actuator_margin_mm": 6.011,
+        "actuator_margin_mm": 6.012,
         "axis": [
          -0.3486,
          0.833,
@@ -21470,11 +21467,11 @@
         "fit_margin_mm": 5.097,
         "keep_out_mm": 76.338,
         "prescreen_mm": 4.5,
-        "skin_mm": 6.011
+        "skin_mm": 6.012
        },
        "feasible": 109,
        "least_bend_feasible": {
-        "actuator_margin_mm": 0.25,
+        "actuator_margin_mm": 0.244,
         "axis": [
          -0.1247,
          -0.9622,
@@ -21489,10 +21486,10 @@
         ],
         "conduit_margin_mm": 2.254,
         "distance_to_P_mm": 157.7,
-        "fit_margin_mm": 0.25,
+        "fit_margin_mm": 0.244,
         "keep_out_mm": 101.701,
         "prescreen_mm": -0.83,
-        "skin_mm": 0.25
+        "skin_mm": 0.244
        },
        "prescreen_candidates": 192,
        "verified": 192
@@ -22372,14 +22369,14 @@
          7.4,
          -245.0
         ],
-        "conduit_margin_mm": 8.072,
+        "conduit_margin_mm": 8.067,
         "distance_to_P_mm": 210.6,
-        "fit_margin_mm": 8.072,
+        "fit_margin_mm": 8.067,
         "keep_out_mm": 133.23,
-        "prescreen_mm": 7.48,
-        "skin_mm": 39.436
+        "prescreen_mm": 7.49,
+        "skin_mm": 39.437
        },
-       "feasible": 76,
+       "feasible": 77,
        "least_bend_feasible": {
         "actuator_margin_mm": 5.94,
         "axis": [
@@ -22406,7 +22403,7 @@
       },
       "on": {
        "best": {
-        "actuator_margin_mm": 6.011,
+        "actuator_margin_mm": 6.012,
         "axis": [
          -0.3486,
          0.833,
@@ -22424,11 +22421,11 @@
         "fit_margin_mm": 5.097,
         "keep_out_mm": 76.338,
         "prescreen_mm": 4.5,
-        "skin_mm": 6.011
+        "skin_mm": 6.012
        },
        "feasible": 109,
        "least_bend_feasible": {
-        "actuator_margin_mm": 0.25,
+        "actuator_margin_mm": 0.244,
         "axis": [
          -0.1247,
          -0.9622,
@@ -22443,10 +22440,10 @@
         ],
         "conduit_margin_mm": 2.254,
         "distance_to_P_mm": 157.7,
-        "fit_margin_mm": 0.25,
+        "fit_margin_mm": 0.244,
         "keep_out_mm": 101.701,
         "prescreen_mm": -0.83,
-        "skin_mm": 0.25
+        "skin_mm": 0.244
        },
        "prescreen_candidates": 192,
        "verified": 192
@@ -23326,12 +23323,12 @@
          9.4,
          -251.0
         ],
-        "conduit_margin_mm": 8.072,
+        "conduit_margin_mm": 8.067,
         "distance_to_P_mm": 216.8,
-        "fit_margin_mm": 8.072,
+        "fit_margin_mm": 8.067,
         "keep_out_mm": 132.17,
         "prescreen_mm": 6.69,
-        "skin_mm": 25.843
+        "skin_mm": 25.851
        },
        "feasible": 65,
        "least_bend_feasible": {
@@ -23353,7 +23350,7 @@
         "fit_margin_mm": 0.028,
         "keep_out_mm": 150.463,
         "prescreen_mm": 1.42,
-        "skin_mm": 30.589
+        "skin_mm": 30.593
        },
        "prescreen_candidates": 192,
        "verified": 192
@@ -23382,7 +23379,7 @@
        },
        "feasible": 45,
        "least_bend_feasible": {
-        "actuator_margin_mm": 1.031,
+        "actuator_margin_mm": 1.035,
         "axis": [
          0.0874,
          -0.9954,
@@ -23397,10 +23394,10 @@
         ],
         "conduit_margin_mm": 3.257,
         "distance_to_P_mm": 154.2,
-        "fit_margin_mm": 1.031,
+        "fit_margin_mm": 1.035,
         "keep_out_mm": 100.238,
         "prescreen_mm": -3.27,
-        "skin_mm": 1.031
+        "skin_mm": 1.035
        },
        "prescreen_candidates": 192,
        "verified": 192
@@ -24267,7 +24264,7 @@
      "placement": {
       "off": {
        "best": {
-        "actuator_margin_mm": 28.975,
+        "actuator_margin_mm": 28.974,
         "axis": [
          0.0874,
          -0.9954,
@@ -24280,12 +24277,12 @@
          11.4,
          -277.0
         ],
-        "conduit_margin_mm": 8.069,
+        "conduit_margin_mm": 8.065,
         "distance_to_P_mm": 242.8,
-        "fit_margin_mm": 8.069,
+        "fit_margin_mm": 8.065,
         "keep_out_mm": 163.008,
         "prescreen_mm": 28.38,
-        "skin_mm": 28.975
+        "skin_mm": 28.974
        },
        "feasible": 117,
        "least_bend_feasible": {
@@ -24314,7 +24311,7 @@
       },
       "on": {
        "best": {
-        "actuator_margin_mm": 6.223,
+        "actuator_margin_mm": 6.227,
         "axis": [
          0.7211,
          0.1976,
@@ -24332,7 +24329,7 @@
         "fit_margin_mm": 6.222,
         "keep_out_mm": 79.852,
         "prescreen_mm": 1.8,
-        "skin_mm": 6.223
+        "skin_mm": 6.227
        },
        "feasible": 192,
        "least_bend_feasible": {
@@ -25206,7 +25203,7 @@
      "placement": {
       "off": {
        "best": {
-        "actuator_margin_mm": 25.403,
+        "actuator_margin_mm": 25.401,
         "axis": [
          -0.359,
          -0.0826,
@@ -25219,14 +25216,14 @@
          13.4,
          -285.0
         ],
-        "conduit_margin_mm": 8.069,
+        "conduit_margin_mm": 8.064,
         "distance_to_P_mm": 251.0,
-        "fit_margin_mm": 8.069,
+        "fit_margin_mm": 8.064,
         "keep_out_mm": 176.071,
-        "prescreen_mm": 24.97,
-        "skin_mm": 25.403
+        "prescreen_mm": 24.98,
+        "skin_mm": 25.401
        },
-       "feasible": 130,
+       "feasible": 131,
        "least_bend_feasible": {
         "actuator_margin_mm": 16.565,
         "axis": [
@@ -25246,7 +25243,7 @@
         "fit_margin_mm": 0.048,
         "keep_out_mm": 160.29,
         "prescreen_mm": 16.57,
-        "skin_mm": 34.997
+        "skin_mm": 34.998
        },
        "prescreen_candidates": 192,
        "verified": 192
@@ -25271,11 +25268,11 @@
         "fit_margin_mm": 6.66,
         "keep_out_mm": 97.913,
         "prescreen_mm": 1.52,
-        "skin_mm": 9.193
+        "skin_mm": 9.197
        },
        "feasible": 192,
        "least_bend_feasible": {
-        "actuator_margin_mm": 4.711,
+        "actuator_margin_mm": 4.715,
         "axis": [
          0.0874,
          -0.9954,
@@ -25293,7 +25290,7 @@
         "fit_margin_mm": 3.136,
         "keep_out_mm": 112.18,
         "prescreen_mm": 4.21,
-        "skin_mm": 4.711
+        "skin_mm": 4.715
        },
        "prescreen_candidates": 192,
        "verified": 192
@@ -26158,12 +26155,12 @@
          7.4,
          -251.0
         ],
-        "conduit_margin_mm": 8.072,
+        "conduit_margin_mm": 8.068,
         "distance_to_P_mm": 216.5,
-        "fit_margin_mm": 8.072,
+        "fit_margin_mm": 8.068,
         "keep_out_mm": 142.659,
         "prescreen_mm": 15.76,
-        "skin_mm": 43.901
+        "skin_mm": 43.895
        },
        "feasible": 116,
        "least_bend_feasible": {
@@ -26185,7 +26182,7 @@
         "fit_margin_mm": 0.659,
         "keep_out_mm": 156.722,
         "prescreen_mm": 18.19,
-        "skin_mm": 35.287
+        "skin_mm": 35.288
        },
        "prescreen_candidates": 192,
        "verified": 192
@@ -26210,7 +26207,7 @@
         "fit_margin_mm": 6.725,
         "keep_out_mm": 84.691,
         "prescreen_mm": 4.43,
-        "skin_mm": 10.639
+        "skin_mm": 10.643
        },
        "feasible": 185,
        "least_bend_feasible": {
@@ -27084,7 +27081,7 @@
      "placement": {
       "off": {
        "best": {
-        "actuator_margin_mm": 22.97,
+        "actuator_margin_mm": 22.985,
         "axis": [
          -0.6209,
          -0.2943,
@@ -27097,12 +27094,12 @@
          11.4,
          -275.0
         ],
-        "conduit_margin_mm": 8.072,
+        "conduit_margin_mm": 8.068,
         "distance_to_P_mm": 240.8,
-        "fit_margin_mm": 8.072,
+        "fit_margin_mm": 8.068,
         "keep_out_mm": 160.879,
         "prescreen_mm": 19.45,
-        "skin_mm": 22.97
+        "skin_mm": 22.985
        },
        "feasible": 95,
        "least_bend_feasible": {
@@ -27124,7 +27121,7 @@
         "fit_margin_mm": 0.371,
         "keep_out_mm": 152.213,
         "prescreen_mm": 12.13,
-        "skin_mm": 32.982
+        "skin_mm": 32.983
        },
        "prescreen_candidates": 192,
        "verified": 192
@@ -27153,7 +27150,7 @@
        },
        "feasible": 161,
        "least_bend_feasible": {
-        "actuator_margin_mm": 4.274,
+        "actuator_margin_mm": 4.267,
         "axis": [
          -0.1247,
          -0.9622,
@@ -27171,7 +27168,7 @@
         "fit_margin_mm": 2.254,
         "keep_out_mm": 102.795,
         "prescreen_mm": 3.21,
-        "skin_mm": 4.274
+        "skin_mm": 4.267
        },
        "prescreen_candidates": 192,
        "verified": 192
@@ -28060,14 +28057,14 @@
          7.4,
          -251.0
         ],
-        "conduit_margin_mm": 8.072,
+        "conduit_margin_mm": 8.068,
         "distance_to_P_mm": 216.5,
-        "fit_margin_mm": 8.072,
+        "fit_margin_mm": 8.068,
         "keep_out_mm": 142.815,
         "prescreen_mm": 16.34,
-        "skin_mm": 44.489
+        "skin_mm": 44.484
        },
-       "feasible": 119,
+       "feasible": 120,
        "least_bend_feasible": {
         "actuator_margin_mm": 19.07,
         "axis": [
@@ -28087,7 +28084,7 @@
         "fit_margin_mm": 0.659,
         "keep_out_mm": 157.035,
         "prescreen_mm": 18.75,
-        "skin_mm": 35.618
+        "skin_mm": 35.619
        },
        "prescreen_candidates": 192,
        "verified": 192
@@ -28111,8 +28108,8 @@
         "distance_to_P_mm": 134.4,
         "fit_margin_mm": 6.69,
         "keep_out_mm": 90.005,
-        "prescreen_mm": 3.43,
-        "skin_mm": 11.176
+        "prescreen_mm": 3.44,
+        "skin_mm": 11.177
        },
        "feasible": 188,
        "least_bend_feasible": {
@@ -28986,7 +28983,7 @@
      "placement": {
       "off": {
        "best": {
-        "actuator_margin_mm": 31.994,
+        "actuator_margin_mm": 31.999,
         "axis": [
          -0.368,
          -0.3734,
@@ -28999,14 +28996,14 @@
          11.4,
          -279.0
         ],
-        "conduit_margin_mm": 8.069,
+        "conduit_margin_mm": 8.065,
         "distance_to_P_mm": 244.8,
-        "fit_margin_mm": 8.069,
+        "fit_margin_mm": 8.065,
         "keep_out_mm": 184.626,
-        "prescreen_mm": 31.27,
-        "skin_mm": 31.994
+        "prescreen_mm": 31.29,
+        "skin_mm": 31.999
        },
-       "feasible": 163,
+       "feasible": 162,
        "least_bend_feasible": {
         "actuator_margin_mm": 24.77,
         "axis": [
@@ -29925,7 +29922,7 @@
      "placement": {
       "off": {
        "best": {
-        "actuator_margin_mm": 26.646,
+        "actuator_margin_mm": 26.661,
         "axis": [
          -0.6209,
          -0.2943,
@@ -29938,12 +29935,12 @@
          11.4,
          -275.0
         ],
-        "conduit_margin_mm": 8.072,
+        "conduit_margin_mm": 8.068,
         "distance_to_P_mm": 240.8,
-        "fit_margin_mm": 8.072,
+        "fit_margin_mm": 8.068,
         "keep_out_mm": 161.3,
         "prescreen_mm": 23.66,
-        "skin_mm": 26.646
+        "skin_mm": 26.661
        },
        "feasible": 89,
        "least_bend_feasible": {
@@ -29965,7 +29962,7 @@
         "fit_margin_mm": 0.028,
         "keep_out_mm": 160.964,
         "prescreen_mm": 13.4,
-        "skin_mm": 38.125
+        "skin_mm": 38.129
        },
        "prescreen_candidates": 192,
        "verified": 192
@@ -29990,11 +29987,11 @@
         "fit_margin_mm": 6.983,
         "keep_out_mm": 89.884,
         "prescreen_mm": 5.29,
-        "skin_mm": 11.923
+        "skin_mm": 11.927
        },
        "feasible": 149,
        "least_bend_feasible": {
-        "actuator_margin_mm": 8.805,
+        "actuator_margin_mm": 8.808,
         "axis": [
          -0.1247,
          -0.9622,
@@ -30012,7 +30009,7 @@
         "fit_margin_mm": 2.247,
         "keep_out_mm": 102.452,
         "prescreen_mm": 7.45,
-        "skin_mm": 8.805
+        "skin_mm": 8.808
        },
        "prescreen_candidates": 192,
        "verified": 192
@@ -30901,12 +30898,12 @@
          7.4,
          -245.0
         ],
-        "conduit_margin_mm": 8.072,
+        "conduit_margin_mm": 8.067,
         "distance_to_P_mm": 210.6,
-        "fit_margin_mm": 8.072,
+        "fit_margin_mm": 8.067,
         "keep_out_mm": 133.21,
-        "prescreen_mm": 7.39,
-        "skin_mm": 39.34
+        "prescreen_mm": 7.4,
+        "skin_mm": 39.341
        },
        "feasible": 76,
        "least_bend_feasible": {
@@ -30928,14 +30925,14 @@
         "fit_margin_mm": 0.328,
         "keep_out_mm": 153.233,
         "prescreen_mm": 5.95,
-        "skin_mm": 34.258
+        "skin_mm": 34.259
        },
        "prescreen_candidates": 192,
        "verified": 192
       },
       "on": {
        "best": {
-        "actuator_margin_mm": 6.012,
+        "actuator_margin_mm": 6.013,
         "axis": [
          -0.3486,
          0.833,
@@ -30953,11 +30950,11 @@
         "fit_margin_mm": 5.097,
         "keep_out_mm": 76.262,
         "prescreen_mm": 4.45,
-        "skin_mm": 6.012
+        "skin_mm": 6.013
        },
        "feasible": 108,
        "least_bend_feasible": {
-        "actuator_margin_mm": 0.235,
+        "actuator_margin_mm": 0.229,
         "axis": [
          -0.1247,
          -0.9622,
@@ -30972,10 +30969,10 @@
         ],
         "conduit_margin_mm": 2.254,
         "distance_to_P_mm": 157.7,
-        "fit_margin_mm": 0.235,
+        "fit_margin_mm": 0.229,
         "keep_out_mm": 101.602,
         "prescreen_mm": -0.84,
-        "skin_mm": 0.235
+        "skin_mm": 0.229
        },
        "prescreen_candidates": 192,
        "verified": 192
@@ -31851,7 +31848,7 @@
      "placement": {
       "off": {
        "best": {
-        "actuator_margin_mm": 25.403,
+        "actuator_margin_mm": 25.401,
         "axis": [
          -0.359,
          -0.0826,
@@ -31864,14 +31861,14 @@
          13.4,
          -285.0
         ],
-        "conduit_margin_mm": 8.069,
+        "conduit_margin_mm": 8.064,
         "distance_to_P_mm": 251.0,
-        "fit_margin_mm": 8.069,
+        "fit_margin_mm": 8.064,
         "keep_out_mm": 176.071,
-        "prescreen_mm": 24.97,
-        "skin_mm": 25.403
+        "prescreen_mm": 24.98,
+        "skin_mm": 25.401
        },
-       "feasible": 130,
+       "feasible": 131,
        "least_bend_feasible": {
         "actuator_margin_mm": 16.565,
         "axis": [
@@ -31891,7 +31888,7 @@
         "fit_margin_mm": 0.048,
         "keep_out_mm": 160.29,
         "prescreen_mm": 16.57,
-        "skin_mm": 34.997
+        "skin_mm": 34.998
        },
        "prescreen_candidates": 192,
        "verified": 192
@@ -31916,11 +31913,11 @@
         "fit_margin_mm": 6.66,
         "keep_out_mm": 97.913,
         "prescreen_mm": 1.52,
-        "skin_mm": 9.193
+        "skin_mm": 9.197
        },
        "feasible": 192,
        "least_bend_feasible": {
-        "actuator_margin_mm": 4.711,
+        "actuator_margin_mm": 4.715,
         "axis": [
          0.0874,
          -0.9954,
@@ -31938,7 +31935,7 @@
         "fit_margin_mm": 3.136,
         "keep_out_mm": 112.18,
         "prescreen_mm": 4.21,
-        "skin_mm": 4.711
+        "skin_mm": 4.715
        },
        "prescreen_candidates": 192,
        "verified": 192
@@ -32784,7 +32781,7 @@
      "placement": {
       "off": {
        "best": {
-        "actuator_margin_mm": 16.506,
+        "actuator_margin_mm": 16.493,
         "axis": [
          -0.359,
          -0.0826,
@@ -32797,14 +32794,14 @@
          15.4,
          -287.0
         ],
-        "conduit_margin_mm": 8.069,
+        "conduit_margin_mm": 8.064,
         "distance_to_P_mm": 253.3,
-        "fit_margin_mm": 8.069,
+        "fit_margin_mm": 8.064,
         "keep_out_mm": 172.856,
-        "prescreen_mm": 15.9,
-        "skin_mm": 16.506
+        "prescreen_mm": 15.92,
+        "skin_mm": 16.493
        },
-       "feasible": 63,
+       "feasible": 64,
        "least_bend_feasible": {
         "actuator_margin_mm": 8.065,
         "axis": [
@@ -32853,7 +32850,7 @@
        },
        "feasible": 53,
        "least_bend_feasible": {
-        "actuator_margin_mm": 0.15,
+        "actuator_margin_mm": 0.151,
         "axis": [
          0.0874,
          -0.9954,
@@ -32868,10 +32865,10 @@
         ],
         "conduit_margin_mm": 3.431,
         "distance_to_P_mm": 150.8,
-        "fit_margin_mm": 0.15,
+        "fit_margin_mm": 0.151,
         "keep_out_mm": 108.772,
         "prescreen_mm": -6.77,
-        "skin_mm": 0.15
+        "skin_mm": 0.151
        },
        "prescreen_candidates": 192,
        "verified": 192
@@ -33733,7 +33730,7 @@
      "placement": {
       "off": {
        "best": {
-        "actuator_margin_mm": 17.143,
+        "actuator_margin_mm": 17.138,
         "axis": [
          -0.368,
          -0.3734,
@@ -33746,14 +33743,14 @@
          13.4,
          -281.0
         ],
-        "conduit_margin_mm": 8.069,
+        "conduit_margin_mm": 8.064,
         "distance_to_P_mm": 247.1,
-        "fit_margin_mm": 8.069,
+        "fit_margin_mm": 8.064,
         "keep_out_mm": 179.399,
         "prescreen_mm": 15.84,
-        "skin_mm": 17.143
+        "skin_mm": 17.138
        },
-       "feasible": 75,
+       "feasible": 76,
        "least_bend_feasible": {
         "actuator_margin_mm": 8.065,
         "axis": [
@@ -33798,11 +33795,11 @@
         "fit_margin_mm": 2.775,
         "keep_out_mm": 66.596,
         "prescreen_mm": 2.13,
-        "skin_mm": 4.208
+        "skin_mm": 4.207
        },
        "feasible": 59,
        "least_bend_feasible": {
-        "actuator_margin_mm": 0.17,
+        "actuator_margin_mm": 0.171,
         "axis": [
          0.0874,
          -0.9954,
@@ -33817,10 +33814,10 @@
         ],
         "conduit_margin_mm": 3.431,
         "distance_to_P_mm": 150.8,
-        "fit_margin_mm": 0.17,
+        "fit_margin_mm": 0.171,
         "keep_out_mm": 109.272,
         "prescreen_mm": -6.54,
-        "skin_mm": 0.17
+        "skin_mm": 0.171
        },
        "prescreen_candidates": 192,
        "verified": 192
@@ -34682,7 +34679,7 @@
      "placement": {
       "off": {
        "best": {
-        "actuator_margin_mm": 42.815,
+        "actuator_margin_mm": 42.807,
         "axis": [
          -0.2583,
          0.9607,
@@ -34695,12 +34692,12 @@
          13.4,
          -277.0
         ],
-        "conduit_margin_mm": 8.069,
+        "conduit_margin_mm": 8.064,
         "distance_to_P_mm": 243.1,
-        "fit_margin_mm": 8.069,
+        "fit_margin_mm": 8.064,
         "keep_out_mm": 179.407,
-        "prescreen_mm": 42.57,
-        "skin_mm": 42.815
+        "prescreen_mm": 42.59,
+        "skin_mm": 42.807
        },
        "feasible": 175,
        "least_bend_feasible": {
@@ -34722,7 +34719,7 @@
         "fit_margin_mm": 0.019,
         "keep_out_mm": 185.538,
         "prescreen_mm": 35.82,
-        "skin_mm": 47.848
+        "skin_mm": 47.852
        },
        "prescreen_candidates": 192,
        "verified": 192
@@ -34747,7 +34744,7 @@
         "fit_margin_mm": 6.752,
         "keep_out_mm": 104.724,
         "prescreen_mm": 21.07,
-        "skin_mm": 26.384
+        "skin_mm": 26.388
        },
        "feasible": 192,
        "least_bend_feasible": {
@@ -35609,27 +35606,27 @@
      "placement": {
       "off": {
        "best": {
-        "actuator_margin_mm": 23.119,
+        "actuator_margin_mm": 17.718,
         "axis": [
-         0.4181,
-         -0.8935,
-         0.1641
+         -0.8485,
+         -0.4918,
+         0.1953
         ],
-        "bend_at_P_deg": 90.23,
+        "bend_at_P_deg": 90.88,
         "binds": "conduit: skin",
         "centre_mm": [
          56.09,
-         13.4,
-         -271.0
+         9.4,
+         -263.0
         ],
-        "conduit_margin_mm": 8.068,
-        "distance_to_P_mm": 237.2,
-        "fit_margin_mm": 8.068,
-        "keep_out_mm": 158.928,
-        "prescreen_mm": 21.04,
-        "skin_mm": 24.285
+        "conduit_margin_mm": 8.064,
+        "distance_to_P_mm": 228.7,
+        "fit_margin_mm": 8.064,
+        "keep_out_mm": 148.833,
+        "prescreen_mm": 16.29,
+        "skin_mm": 38.359
        },
-       "feasible": 134,
+       "feasible": 136,
        "least_bend_feasible": {
         "actuator_margin_mm": 17.349,
         "axis": [
@@ -35673,7 +35670,7 @@
         "distance_to_P_mm": 139.4,
         "fit_margin_mm": 6.273,
         "keep_out_mm": 88.573,
-        "prescreen_mm": 0.3,
+        "prescreen_mm": 0.31,
         "skin_mm": 7.691
        },
        "feasible": 192,
@@ -35708,7 +35705,7 @@
        "best": {
         "r_cap=27.00|mu=0.10": {
          "N": 2.1585,
-         "bend_deg": 212.71,
+         "bend_deg": 213.36,
          "geometry": {
           "N_range": [
            0.4985,
@@ -35717,27 +35714,27 @@
           "cable": {
            "breaking_load_N": 8200.0,
            "diameter_mm": 2.5,
-           "utilization": 0.1255
+           "utilization": 0.1257
           },
           "conduit_od_mm": 5.556,
           "ok": true,
           "r_bend_min_mm": 12.5,
           "reason": null,
-          "tension_actuator_max_N": 343.1
+          "tension_actuator_max_N": 343.5
          },
-         "hold_at_actuator_Nm": 3.3405,
-         "loss_factor": 1.4495,
+         "hold_at_actuator_Nm": 3.3443,
+         "loss_factor": 1.4512,
          "pass": false,
-         "peak_friction_share_Nm": 1.3309,
+         "peak_friction_share_Nm": 1.3358,
          "r_drum_mm": 12.506,
          "r_drum_pass_mm": null,
          "screen_pass": false,
-         "static_friction_share_Nm": 1.036,
-         "static_hold_at_actuator_Nm": 3.3406,
+         "static_friction_share_Nm": 1.0398,
+         "static_hold_at_actuator_Nm": 3.3443,
          "tension_actuator_N": {
-          "loaded_peak": 343.1,
-          "static": 267.1,
-          "unloaded_peak": 133.0
+          "loaded_peak": 343.5,
+          "static": 267.4,
+          "unloaded_peak": 133.1
          },
          "tension_capstan_N": {
           "loaded_peak": 224.9,
@@ -35745,20 +35742,20 @@
           "unloaded_peak": 87.2
          },
          "u": {
-          "envelope": 0.3663,
-          "recurring_peak": 0.3471,
+          "envelope": 0.3667,
+          "recurring_peak": 0.3475,
           "speed": 0.0637,
-          "tail": 0.293,
-          "thermal": 1.0439,
+          "tail": 0.2934,
+          "thermal": 1.0451,
           "thermal_swing": 0.216
          },
          "voltage_v": 48,
          "worst_row": "thermal",
-         "worst_u": 1.0439
+         "worst_u": 1.0451
         },
         "r_cap=27.00|mu=0.20": {
          "N": 2.1585,
-         "bend_deg": 212.71,
+         "bend_deg": 213.36,
          "geometry": {
           "N_range": [
            0.4985,
@@ -35767,27 +35764,27 @@
           "cable": {
            "breaking_load_N": 8200.0,
            "diameter_mm": 2.5,
-           "utilization": 0.182
+           "utilization": 0.1824
           },
           "conduit_od_mm": 5.556,
           "ok": true,
           "r_bend_min_mm": 12.5,
           "reason": null,
-          "tension_actuator_max_N": 497.4
+          "tension_actuator_max_N": 498.5
          },
-         "hold_at_actuator_Nm": 4.8422,
-         "loss_factor": 2.1012,
+         "hold_at_actuator_Nm": 4.8532,
+         "loss_factor": 2.1059,
          "pass": false,
-         "peak_friction_share_Nm": 3.2602,
+         "peak_friction_share_Nm": 3.2743,
          "r_drum_mm": 12.506,
          "r_drum_pass_mm": null,
          "screen_pass": false,
-         "static_friction_share_Nm": 2.5377,
-         "static_hold_at_actuator_Nm": 4.8423,
+         "static_friction_share_Nm": 2.5487,
+         "static_hold_at_actuator_Nm": 4.8533,
          "tension_actuator_N": {
-          "loaded_peak": 497.4,
-          "static": 387.2,
-          "unloaded_peak": 192.8
+          "loaded_peak": 498.5,
+          "static": 388.1,
+          "unloaded_peak": 193.2
          },
          "tension_capstan_N": {
           "loaded_peak": 224.9,
@@ -35795,20 +35792,20 @@
           "unloaded_peak": 87.2
          },
          "u": {
-          "envelope": 0.531,
-          "recurring_peak": 0.5032,
+          "envelope": 0.5322,
+          "recurring_peak": 0.5043,
           "speed": 0.0637,
-          "tail": 0.4248,
-          "thermal": 1.5132,
-          "thermal_swing": 0.2478
+          "tail": 0.4257,
+          "thermal": 1.5166,
+          "thermal_swing": 0.2482
          },
          "voltage_v": 48,
          "worst_row": "thermal",
-         "worst_u": 1.5132
+         "worst_u": 1.5166
         },
         "r_cap=8.00|mu=0.10": {
          "N": 0.6377,
-         "bend_deg": 212.71,
+         "bend_deg": 213.36,
          "geometry": {
           "N_range": [
            0.1477,
@@ -35817,27 +35814,27 @@
           "cable": {
            "breaking_load_N": 8200.0,
            "diameter_mm": 2.5,
-           "utilization": 0.4236
+           "utilization": 0.4241
           },
           "conduit_od_mm": 5.556,
           "ok": false,
           "r_bend_min_mm": 12.5,
           "reason": "the capstan's 8.00 mm is below the cable's bend bound 12.50 mm",
-          "tension_actuator_max_N": 1157.9
+          "tension_actuator_max_N": 1159.2
          },
-         "hold_at_actuator_Nm": 11.3065,
-         "loss_factor": 1.4495,
+         "hold_at_actuator_Nm": 11.3193,
+         "loss_factor": 1.4512,
          "pass": false,
-         "peak_friction_share_Nm": 4.5049,
+         "peak_friction_share_Nm": 4.5214,
          "r_drum_mm": 12.544,
          "r_drum_pass_mm": null,
          "screen_pass": false,
-         "static_friction_share_Nm": 3.5067,
-         "static_hold_at_actuator_Nm": 11.3072,
+         "static_friction_share_Nm": 3.5195,
+         "static_hold_at_actuator_Nm": 11.32,
          "tension_actuator_N": {
-          "loaded_peak": 1157.9,
-          "static": 901.3,
-          "unloaded_peak": 448.8
+          "loaded_peak": 1159.2,
+          "static": 902.3,
+          "unloaded_peak": 449.3
          },
          "tension_capstan_N": {
           "loaded_peak": 758.9,
@@ -35845,20 +35842,20 @@
           "unloaded_peak": 294.1
          },
          "u": {
-          "envelope": 1.2398,
-          "recurring_peak": 1.1749,
+          "envelope": 1.2412,
+          "recurring_peak": 1.1762,
           "speed": 0.0188,
-          "tail": 0.9918,
-          "thermal": 3.5333,
+          "tail": 0.9929,
+          "thermal": 3.5373,
           "thermal_swing": 0.731
          },
          "voltage_v": 48,
          "worst_row": "thermal",
-         "worst_u": 3.5333
+         "worst_u": 3.5373
         },
         "r_cap=8.00|mu=0.20": {
          "N": 0.6377,
-         "bend_deg": 212.71,
+         "bend_deg": 213.36,
          "geometry": {
           "N_range": [
            0.1477,
@@ -35867,27 +35864,27 @@
           "cable": {
            "breaking_load_N": 8200.0,
            "diameter_mm": 2.5,
-           "utilization": 0.6141
+           "utilization": 0.6155
           },
           "conduit_od_mm": 5.556,
           "ok": false,
           "r_bend_min_mm": 12.5,
           "reason": "the capstan's 8.00 mm is below the cable's bend bound 12.50 mm",
-          "tension_actuator_max_N": 1678.4
+          "tension_actuator_max_N": 1682.3
          },
-         "hold_at_actuator_Nm": 16.3892,
-         "loss_factor": 2.1012,
+         "hold_at_actuator_Nm": 16.4265,
+         "loss_factor": 2.1059,
          "pass": false,
-         "peak_friction_share_Nm": 11.0351,
+         "peak_friction_share_Nm": 11.0829,
          "r_drum_mm": 12.544,
          "r_drum_pass_mm": null,
          "screen_pass": false,
-         "static_friction_share_Nm": 8.5897,
-         "static_hold_at_actuator_Nm": 16.3902,
+         "static_friction_share_Nm": 8.6269,
+         "static_hold_at_actuator_Nm": 16.4274,
          "tension_actuator_N": {
-          "loaded_peak": 1678.4,
-          "static": 1306.5,
-          "unloaded_peak": 650.5
+          "loaded_peak": 1682.3,
+          "static": 1309.5,
+          "unloaded_peak": 652.0
          },
          "tension_capstan_N": {
           "loaded_peak": 758.9,
@@ -35895,16 +35892,16 @@
           "unloaded_peak": 294.1
          },
          "u": {
-          "envelope": 1.7971,
-          "recurring_peak": 1.703,
+          "envelope": 1.8012,
+          "recurring_peak": 1.7069,
           "speed": 0.0188,
-          "tail": 1.4377,
-          "thermal": 5.1216,
-          "thermal_swing": 0.8388
+          "tail": 1.441,
+          "thermal": 5.1333,
+          "thermal_swing": 0.8401
          },
          "voltage_v": 48,
          "worst_row": "thermal",
-         "worst_u": 5.1216
+         "worst_u": 5.1333
         }
        },
        "least_bend": {
@@ -36546,7 +36543,7 @@
      "placement": {
       "off": {
        "best": {
-        "actuator_margin_mm": 19.578,
+        "actuator_margin_mm": 19.573,
         "axis": [
          -0.6209,
          -0.2943,
@@ -36559,14 +36556,14 @@
          11.4,
          -275.0
         ],
-        "conduit_margin_mm": 8.069,
+        "conduit_margin_mm": 8.064,
         "distance_to_P_mm": 240.8,
-        "fit_margin_mm": 8.069,
+        "fit_margin_mm": 8.064,
         "keep_out_mm": 165.543,
-        "prescreen_mm": 13.86,
-        "skin_mm": 19.578
+        "prescreen_mm": 13.87,
+        "skin_mm": 19.573
        },
-       "feasible": 95,
+       "feasible": 94,
        "least_bend_feasible": {
         "actuator_margin_mm": 9.691,
         "axis": [
@@ -36613,9 +36610,9 @@
         "prescreen_mm": 3.68,
         "skin_mm": 4.645
        },
-       "feasible": 104,
+       "feasible": 105,
        "least_bend_feasible": {
-        "actuator_margin_mm": 0.289,
+        "actuator_margin_mm": 0.282,
         "axis": [
          -0.4577,
          -0.8813,
@@ -36630,10 +36627,10 @@
         ],
         "conduit_margin_mm": 2.572,
         "distance_to_P_mm": 155.2,
-        "fit_margin_mm": 0.289,
+        "fit_margin_mm": 0.282,
         "keep_out_mm": 91.783,
         "prescreen_mm": -4.3,
-        "skin_mm": 0.289
+        "skin_mm": 0.282
        },
        "prescreen_candidates": 192,
        "verified": 192
@@ -37789,7 +37786,7 @@
     "failing_above": {
      "outside_both": 0,
      "region_cut": 0,
-     "skin": 72
+     "skin": 69
     },
     "ledger_centre_mm": [
      -7.18,
@@ -79388,7 +79385,7 @@
    }
   }
  },
- "inputs": "sha256:70be87453e1f",
+ "inputs": "sha256:632962ed9e74",
  "inputs_file": "data/shoulder/inputs/packaging.yaml",
  "keep_out": {
   "P_mm": [

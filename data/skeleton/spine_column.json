@@ -2,7 +2,7 @@
  "allowance_mm": 10.0,
  "frame": "CAD workbench, ISB mm: x anterior, y up, z right (cad/workbench/params.json), the mesh posture",
  "generated_by": "analysis/spine_column.py",
- "inputs": "sha256:6683916f9b70",
+ "inputs": "sha256:64637ea4d1e6",
  "levels": [
   {
    "body_centre_mm": [
@@ -472,8 +472,8 @@
    "part": "FMA13075",
    "spinous_tip": {
     "mm": [
-     -28.71,
-     1017.17,
+     -28.67,
+     1017.16,
      -1.22
     ],
     "skin_depth_mm": 12.5
@@ -549,7 +549,7 @@
     },
     "10": {
      "abdomen": 0.0,
-     "thorax": 0.9869
+     "thorax": 0.9868
     },
     "5": {
      "abdomen": 0.0,
@@ -581,7 +581,7 @@
    "in_inner_skin_l": {
     "abdomen": 0.0,
     "above_cjc": 0.072,
-    "thorax": 1.1167
+    "thorax": 1.1166
    },
    "keep_out_l": 1.2375,
    "levels": [
@@ -677,15 +677,15 @@
    "bone_volume_l": 0.167,
    "cylinders_less_frame_bone_l_by_allowance_mm": {
     "0": {
-     "abdomen": 0.6233,
+     "abdomen": 0.6242,
      "thorax": 0.0545
     },
     "10": {
-     "abdomen": 0.8765,
+     "abdomen": 0.878,
      "thorax": 0.085
     },
     "5": {
-     "abdomen": 0.748,
+     "abdomen": 0.7492,
      "thorax": 0.0695
     }
    },
@@ -699,7 +699,7 @@
      "thorax": 0.0144
     },
     "10": {
-     "abdomen": 0.5612,
+     "abdomen": 0.5611,
      "thorax": 0.0564
     },
     "5": {
@@ -708,11 +708,11 @@
     }
    },
    "harmonia_l": {
-    "abdomen": 0.5612,
+    "abdomen": 0.5611,
     "thorax": 0.0564
    },
    "in_inner_skin_l": {
-    "abdomen": 0.8765,
+    "abdomen": 0.878,
     "above_cjc": 0.0,
     "thorax": 0.085
    },

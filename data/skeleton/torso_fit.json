@@ -79,10 +79,10 @@
    "pelvis_inner_l": 0.0
   },
   "pelvis": {
-   "abdomen_inner_l": 0.1309,
+   "abdomen_inner_l": 0.132,
    "outside_inner_skin_ml": 0.0,
    "outside_skin_ml": 0.0,
-   "pelvis_inner_l": 0.5461
+   "pelvis_inner_l": 0.5478
   },
   "ribs": {
    "abdomen_inner_l": 0.0014,
@@ -117,7 +117,7 @@
  },
  "frame": "CAD workbench, ISB mm: x anterior, y up, z right (cad/workbench/params.json), the mesh posture",
  "generated_by": "analysis/torso_skeleton_fit.py",
- "inputs": "sha256:78c61276923b",
+ "inputs": "sha256:785bba5c9be8",
  "l5_on_sacrum": {
   "closest_mm": 0.3,
   "ljc_by_disc_minus_by_pelvis_mm": [
@@ -356,12 +356,12 @@
    "source_at_pelvis_scale": 177.8
   },
   "tucked_mm": {
-   "coccyx (NIH 3D female)": 2.52,
+   "coccyx (NIH 3D female)": 1.71,
    "fifth lumbar vertebra": 0.0,
-   "fourth lumbar vertebra": 0.16,
-   "left hip bone (NIH 3D female)": 7.15,
-   "right hip bone (NIH 3D female)": 5.25,
-   "sacrum (NIH 3D female)": 5.48,
+   "fourth lumbar vertebra": 0.15,
+   "left hip bone (NIH 3D female)": 4.86,
+   "right hip bone (NIH 3D female)": 2.33,
+   "sacrum (NIH 3D female)": 4.1,
    "second lumbar vertebra": 0.4,
    "third lumbar vertebra": 0.0
   }
@@ -399,26 +399,26 @@
   "discs": {
    "file": "cad/workbench/mesh/skeleton/freyja-skeleton-discs.obj",
    "parts": 18,
-   "sha256_12": "e0ea2da97784",
+   "sha256_12": "9d2f1e4fe7c7",
    "triangles": 23778
   },
   "femurs": {
    "file": "cad/workbench/mesh/skeleton/freyja-skeleton-femurs.obj",
    "parts": 2,
-   "sha256_12": "4c3050058f45",
+   "sha256_12": "b4eb4dfd95ac",
    "triangles": 19345
   },
   "lumbar": {
    "file": "cad/workbench/mesh/skeleton/freyja-skeleton-lumbar.obj",
    "parts": 4,
-   "sha256_12": "c4ea12476ff5",
-   "triangles": 19104
+   "sha256_12": "8eab65305ca8",
+   "triangles": 19107
   },
   "pelvis": {
    "file": "cad/workbench/mesh/skeleton/freyja-skeleton-pelvis.obj",
    "parts": 4,
-   "sha256_12": "73df540b2d12",
-   "triangles": 50365
+   "sha256_12": "22d3a09c1ac3",
+   "triangles": 50511
   }
  },
  "pelvis_map": {
@@ -619,16 +619,16 @@
  "schema": "torso-fit/1",
  "segments": {
   "abdomen": {
-   "inner_l": 3.8764,
-   "ledger_l": 3.8356,
+   "inner_l": 3.9459,
+   "ledger_l": 3.9046,
    "planes_mm": [
     971.95,
     1099.08
    ]
   },
   "pelvis": {
-   "inner_l": 4.7668,
-   "ledger_l": 4.739,
+   "inner_l": 5.0626,
+   "ledger_l": 5.0346,
    "planes_mm": [
     874.23,
     971.94
