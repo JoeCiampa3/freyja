@@ -2,6 +2,8 @@ STATE: base 4225ac303e60 (memo 167) | asked for by Joe 2026-12-28, no pull reque
 
 # Memo 167b: her shoulder joint is about 16 mm too far out
 
+**Corrected by memo 167f:** the 185.8 mm "shoulder tip" below is a point on the skin, not the bone, which is at 176.5. The sideways estimate becomes about 172 mm, and the joint is also too low.
+
 ![Slice through her right shoulder](memo167b-assets/section.png)
 
 ## Decision summary
