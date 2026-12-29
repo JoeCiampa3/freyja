@@ -105,6 +105,18 @@ def sjc(table: dict, sh) -> dict:
             "dumas2015": dumas, "sheet_minus_dumas_mm": {"lateral": abs(y) - dumas["lateral_mm"], "z": z - (-dumas["below_cjc_mm"])}}
 
 
+def sjc_in_mesh(table: dict, inp, tm: TrunkMap) -> dict:
+    """The shoulder joint centre the mesh's bodies are cut on. A mesh with a fitted skeleton has its own, the ball of the humerus (`trial.bone_nodes`), at its own height through the
+    trunk map; the sheet's then only stands beside it (`sheet_mm`, the model's joint in the thorax frame), and what is left between the two is a finding. Else the sheet's (`sjc`)."""
+    sj = sjc(table, inp.sheet)
+    if inp.bones is None:
+        return {**sj, "x_mesh_mm": None}
+    x, y, z = inp.bones["sjc"]
+    return {**sj, "lateral_mm": abs(y), "below_cjc_mm": tm.sheet[2] - float(tm.forward(z)), "ahead_of_cjc_mm": None, "x_mesh_mm": x,
+            "source": f"{trial.REFIT}#/shoulder_joint/ball_mm (the ball of the humerus fitted in this mesh)",
+            "sheet_mm": {k: sj[k] for k in ("lateral_mm", "below_cjc_mm", "ahead_of_cjc_mm")}}
+
+
 def planes_sheet(sheet: dict) -> dict:
     return dict(sheet)
 
@@ -138,7 +150,7 @@ def axilla(prof: dict, apex_mm: float) -> dict:
 
 # ---- accounting of every cell ----------------------------------------------------------------------------------------------------------
 
-def classify(raster, V, arm_mask, tm: TrunkMap, sheet: dict, apex_mm: float, axilla_mm: float, lateral_mm: float, sjc_below_mm: float, h_zone: float = ZONE_H_MM, sjc_ahead_mm: float | None = None) -> dict:
+def classify(raster, V, arm_mask, tm: TrunkMap, sheet: dict, apex_mm: float, axilla_mm: float, lateral_mm: float, sjc_below_mm: float, h_zone: float = ZONE_H_MM, sjc_ahead_mm: float | None = None, sjc_x_mesh_mm: float | None = None) -> dict:
     """Every inside cell of the raster (mesh frame, sole at 0) to a class, with the conformed volumes. Returns volumes (litres, conformed and unconformed) by class, the per-layer
     areas by class (mm2, for the matched-station check), the zone accounting and the shoulder spheres.
 
@@ -229,11 +241,12 @@ def classify(raster, V, arm_mask, tm: TrunkMap, sheet: dict, apex_mm: float, axi
     arm_above = is_arm & (zc >= axilla_mm) & (np.abs(y) <= lateral_mm)
     # shoulder spheres: centre at the SJC, the plane's lateral distance from the midline, sjc_below_mm below the CJC. x: the thorax's centre line in the mesh is its mean x within 5 mm
     # of the CJC plane (thorax cells inside the shoulder planes), and the SJC lies sjc_ahead_mm in front of it (the sheet's x offset in the thorax frame). Without an offset the
-    # centre is the thorax's mean x at the sphere height, the rule before the sheet's SJC was used; that mean is reported either way
+    # centre is the thorax's mean x at the sphere height, the rule before the sheet's SJC was used; that mean is reported either way.
+    # sjc_x_mesh_mm, the x of the ball of the bones fitted in this mesh, goes before both
     zs = sheet["cjc"] - sjc_below_mm
     mean_x = lambda z0: (lambda sel: float(P[sel, 0].mean()) if sel.any() else float("nan"))((np.abs(zf - z0) < 5.0) & (cls == CODE["thorax"]) & (np.abs(y) < lateral_mm))
     x_sphere_level, x_cjc = mean_x(zs), mean_x(sheet["cjc"])
-    xc = x_sphere_level if sjc_ahead_mm is None else x_cjc + sjc_ahead_mm
+    xc = sjc_x_mesh_mm if sjc_x_mesh_mm is not None else x_sphere_level if sjc_ahead_mm is None else x_cjc + sjc_ahead_mm
     spheres = {"centre_height_mm": zs, "centre_x_mesh_mm": xc, "cjc_x_mesh_mm": x_cjc, "centre_x_thorax_mean_mesh_mm": x_sphere_level, "lateral_mm": lateral_mm, "radius_mm": h_zone, "sides": {}}
     for side, sgn in (("R", -1.0), ("L", 1.0)):
         dist = np.sqrt((P[:, 0] - xc) ** 2 + (y - sgn * lateral_mm) ** 2 + (zf - zs) ** 2)
@@ -311,7 +324,7 @@ def build_body(inp, raster, tm: TrunkMap, name, arm_mask, sheet, axilla_mm, late
     z_mid_mesh = float(tm.inverse(0.5 * (z_top + z_bot)))
     sp = _seed(raster, z_mid_mesh)
     seed = tm.apply(sp[None, :])[0] - origin
-    seg = field.build_segment(Vs, inp.F, length=L, voxel=voxel, z_top=0.0, margin=trial.MARGIN_MM, xy=xy, region_fn=region, seed_point=seed)
+    seg = field.build_segment(Vs, inp.F, length=L, voxel=voxel, z_top=0.0, margin=trial.MARGIN_MM, xy=xy, region_fn=region, seed_point=seed, depth=inp.depth)
     touch = inz[inp.F].any(axis=1)
     wt = field.watertight(inp.F, touch)
     checks = {"boundary_edges_near_segment": wt["boundary_edges"], "nonmanifold_edges_near_segment": wt["nonmanifold_edges"],
@@ -336,13 +349,13 @@ def design_numbers(res: trial.SegResult, rows) -> dict:
     and the pinch stations."""
     seg = res.seg
     skin = seg.volume(0.0) / 1e6
-    inner = {f"t{t:g}": seg.volume(t) / 1e6 for t in INNER_MM}
+    inner = ledger.inner_volumes(seg, INNER_MM)
     body = [r for r in rows if r["s_mm"] >= FREE_END_MM] if res.name == "head_neck" else rows
     k = min(body, key=lambda r: r["cheb_r_mm"])
     out = {"length_mm": seg.length, "skin_volume_l": skin, "inner_volume_l": inner, "sheet_mass_kg": res.mass_kg, "required_density_skin_kg_per_l": res.mass_kg / skin,
            "required_density_inner_kg_per_l": {t: res.mass_kg / v for t, v in inner.items()},
            "min_inscribed_radius": {"r_mm": k["cheb_r_mm"], "station_mm": k["s_mm"], "from_station_mm": FREE_END_MM if res.name == "head_neck" else 0.0},
-           "min_inscribed_radius_inner": {f"t{t:g}": (lambda r: {"r_mm": r[f"cheb_r_t{t:g}_mm"], "station_mm": r["s_mm"]})(min(body, key=lambda r: r[f"cheb_r_t{t:g}_mm"])) for t in INNER_MM},
+           "min_inscribed_radius_inner": {t: (lambda r: {"r_mm": r[f"cheb_r_{t}_mm"], "station_mm": r["s_mm"]})(min(body, key=lambda r: r[f"cheb_r_{t}_mm"])) for t in ledger.inner_tags(seg, INNER_MM)},
            "pinch_stations": pinch_stations(body)}
     return out
 
@@ -430,8 +443,8 @@ def build(inp, feats, reg, table, voxel=trial.VOXEL_MM, h_zone=ZONE_H_MM) -> Tru
     ax = axilla(prof, apex)
     if ax["merged_below_axilla"]:
         raise StopAndAsk(f"an arm piece is missing from a layer below the axilla (right {ax['right']['layers_missing_between']}, left {ax['left']['layers_missing_between']} layers): an arm merges with the trunk raster")
-    sj = sjc(table, sh)
-    acc = classify(raster, inp.V, arm_mask, tm, sheet, apex, ax["level_mm"], sj["lateral_mm"], sj["below_cjc_mm"], h_zone, sj["ahead_of_cjc_mm"])
+    sj = sjc_in_mesh(table, inp, tm)
+    acc = classify(raster, inp.V, arm_mask, tm, sheet, apex, ax["level_mm"], sj["lateral_mm"], sj["below_cjc_mm"], h_zone, sj["ahead_of_cjc_mm"], sj["x_mesh_mm"])
     results, rows, design, matched = {}, {}, {}, {}
     for name in BODIES:
         res = build_body(inp, raster, tm, name, arm_mask, sheet, ax["level_mm"], sj["lateral_mm"], voxel)

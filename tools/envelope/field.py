@@ -7,7 +7,7 @@ x anterior, y left; station s is the distance below z_top.
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass, field as dc_field
+from dataclasses import dataclass, field as dc_field, replace
 
 import numpy as np
 from scipy import ndimage
@@ -167,6 +167,17 @@ class Segment:
     zweight: np.ndarray           # per z layer: fraction inside the slab
     odd_columns: int = 0
     meta: dict = dc_field(default_factory=dict)
+    cover: np.ndarray | None = None      # the room under the skin's own depth by region at the cell centres (`cover.on_grid`), positive inside the inner skin; None: one depth
+
+    def under(self, t) -> "Segment":
+        """This segment with the room under the skin in place of sd: the regional cover where it has one (`t`, the flat depth, is then not used), else sd - t. Its zero is the
+        inner skin, so volume(0), sections and rays of it are the inner ones."""
+        return replace(self, sd=self.sd - t if self.cover is None else self.cover, cover=None)
+
+    def equivalent(self, t) -> "Segment":
+        """For a reader that tests sd against the flat depth `t`: this segment with sd = cover + t, so that sd - t is the room under the regional cover. The same segment where
+        it has no cover. Its sd is no longer the distance to the skin: a reader of the skin itself (sd at 0) keeps the segment as loaded."""
+        return self if self.cover is None else replace(self, sd=self.cover + np.float32(t), cover=None)
 
     def signed_distance(self, points) -> np.ndarray:
         """sd at points (n, 3) in the segment frame, trilinear. Outside the grid: the nearest grid value minus the distance to the grid."""
@@ -195,13 +206,13 @@ class Segment:
 
     def save(self, path):
         np.savez_compressed(path, o=self.o, h=self.h, sd=self.sd, region=self.region, length=self.length, z_top=self.z_top,
-                            zweight=self.zweight, odd=self.odd_columns, meta=json.dumps(self.meta, sort_keys=True))
+                            zweight=self.zweight, odd=self.odd_columns, meta=json.dumps(self.meta, sort_keys=True), **({} if self.cover is None else {"cover": self.cover}))
 
     @classmethod
     def load(cls, path):
         z = np.load(path, allow_pickle=False)
         return cls(o=z["o"], h=float(z["h"]), sd=z["sd"], region=z["region"], length=float(z["length"]), z_top=float(z["z_top"]),
-                   zweight=z["zweight"], odd_columns=int(z["odd"]), meta=json.loads(str(z["meta"])))
+                   zweight=z["zweight"], odd_columns=int(z["odd"]), meta=json.loads(str(z["meta"])), cover=z["cover"] if "cover" in z.files else None)
 
     def in_region(self, points) -> np.ndarray:
         """Whether points (n, 3) lie in the segment region (slab, side, connected component); trilinear, threshold one half."""
@@ -276,7 +287,7 @@ class Section:
         return float(r[k - 1] + step * sd[0] / (sd[0] - sd[1]))
 
 
-def build_segment(v, f, length, voxel, z_top=0.0, margin=40.0, xy=None, region_fn=None, seed_point=None, full_ray=False):
+def build_segment(v, f, length, voxel, z_top=0.0, margin=40.0, xy=None, region_fn=None, seed_point=None, full_ray=False, depth=None):
     """Voxelise the extended solid (v, f) in the segment frame and return a Segment.
 
     xy: optional (xmin, xmax, ymin, ymax) of the grid; default the mesh extent. The grid spans z_top + margin down to z_top - length - margin
@@ -284,6 +295,7 @@ def build_segment(v, f, length, voxel, z_top=0.0, margin=40.0, xy=None, region_f
     seed_point: a point inside the segment; when given, only the connected inside component of the region that holds it is kept.
     full_ray: count the parity along +x over every triangle whose y and z overlap the grid (not only those near the box in x too): for a grid that does not span the body along x, as an arm
     rotated into its frame does not, a ray that began inside the body beyond the box would otherwise flip its parity (volume-extractor brief 8).
+    depth: the skin's depth at every vertex of v; given, the segment carries the regional cover.
     """
     v = np.asarray(v, float)
     f = np.asarray(f)
@@ -314,4 +326,8 @@ def build_segment(v, f, length, voxel, z_top=0.0, margin=40.0, xy=None, region_f
             raise ValueError("seed point is not inside the segment region")
         # one voxel of dilation keeps the partially covered boundary cells (centre just outside) that the volume ramp counts
         region &= ndimage.binary_dilation(lab == lab[tuple(gi)])
-    return Segment(o=o, h=h, sd=sd, region=region, length=float(length), z_top=float(z_top), zweight=zweight, odd_columns=odd)
+    under = None
+    if depth is not None:
+        from . import cover
+        under = cover.on_grid(cover.Cover(v, f, depth), o, h, sd, region)
+    return Segment(o=o, h=h, sd=sd, region=region, length=float(length), z_top=float(z_top), zweight=zweight, odd_columns=odd, cover=under)

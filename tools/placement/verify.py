@@ -47,7 +47,7 @@ def margins(problem, X) -> list:
                 S = oracle.pose_points(oracle.sample_shape(comp.primitive), pose)
                 add("tool room", min(float(occupancy.shape_sdf(comp.primitive, pose)(Q).min()), float(dist(k, S).min())), cname)
             continue
-        add("skin", sp.seg.signed_distance(Q).min() - sp.shell)
+        add("skin", sp.inner.signed_distance(Q).min())
         for cname, comp, pose in sp.spine_items:
             S = oracle.pose_points(oracle.sample_shape(comp.primitive), pose)
             gap = min(float(occupancy.shape_sdf(comp.primitive, pose)(Q).min()), float(dist(k, S).min()))
@@ -126,7 +126,7 @@ def spread(problem, X, needs: dict) -> dict:
     sp = problem.space
     seg = sp.seg
     ii = np.unravel_index(sp.idx, sp.shape)
-    ok = seg.region[ii] & (seg.sd[ii] >= sp.shell)
+    ok = seg.region[ii] & (sp.skin[ii] >= 0.0)
     w = seg.zweight[ii[2]] * sp.h ** 3 / 1e6
     P = sp.P
     for b, R, t, i, mir in problem.bodies(X):

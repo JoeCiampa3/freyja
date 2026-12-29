@@ -113,7 +113,8 @@ class Space:
         ii, jj, kk = np.unravel_index(self.idx, seg.sd.shape)
         self.P = np.column_stack([C[0][ii], C[1][jj], C[2][kk]])
         self.shape = seg.sd.shape
-        self.skin = np.asarray(seg.sd, np.float32) - np.float32(shell)
+        self.inner = seg.under(shell)
+        self.skin = np.asarray(self.inner.sd, np.float32)                   # the room under the skin: the regional cover where the cache has it, else the flat shell
         self._hard = {}
         self._soft = {}
         self.spine_items = []

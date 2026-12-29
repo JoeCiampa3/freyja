@@ -69,9 +69,12 @@ def report(tb: bodies.TrunkBuild, leg_results: dict, mesh_volume_l: float, topo,
     gates += eg
     zt = bodies.zone_table(tb.acc)
     sph = tb.acc["spheres"]
-    shoulder = {"plane": {"lateral_mm": tb.sjc["lateral_mm"], "below_cjc_mm": tb.sjc["below_cjc_mm"], "ahead_of_cjc_mm": tb.sjc["ahead_of_cjc_mm"], "x_mesh_mm": sph["centre_x_mesh_mm"],
+    own = tb.sjc.get("x_mesh_mm")                   # the mesh's own joint, off its fitted bones (memo 172)
+    shoulder = {"plane": {"lateral_mm": tb.sjc["lateral_mm"], "below_cjc_mm": tb.sjc["below_cjc_mm"], "ahead_of_cjc_mm": tb.sjc["ahead_of_cjc_mm"] if own is None else sph["centre_x_mesh_mm"] - sph["cjc_x_mesh_mm"], "x_mesh_mm": sph["centre_x_mesh_mm"],
                           "source": tb.sjc["source"], "dumas2015_cross_check": tb.sjc["dumas2015"], "sheet_minus_dumas_mm": tb.sjc["sheet_minus_dumas_mm"],
-                          "x_note": "the sheet's x offset (ahead of the CJC) added to the mesh thorax's centre line at the CJC plane (cjc_x_mesh_mm)",
+                          "x_note": "the sheet's x offset (ahead of the CJC) added to the mesh thorax's centre line at the CJC plane (cjc_x_mesh_mm)" if own is None
+                          else "the ball of the fitted humerus; ahead_of_cjc_mm is counted from the mesh thorax's centre line at the CJC plane (cjc_x_mesh_mm)",
+                          **({} if own is None else {"sheet": tb.sjc["sheet_mm"]}),
                           "cjc_x_mesh_mm": sph["cjc_x_mesh_mm"], "thorax_mean_x_at_sphere_height_mesh_mm": sph["centre_x_thorax_mean_mesh_mm"],
                           "x_sheet_minus_previous_rule_mm": sph["centre_x_mesh_mm"] - sph["centre_x_thorax_mean_mesh_mm"]},
                 "sphere_radius_mm": sph["radius_mm"], "centre_height_mm": sph["centre_height_mm"],

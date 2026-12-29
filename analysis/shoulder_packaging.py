@@ -49,7 +49,7 @@ sys.path.insert(0, str(ROOT / "analysis"))
 
 import shoulder_fall_arc as fa  # noqa: E402
 import shoulder_room as sr  # noqa: E402
-from envelope import field, frames, occupancy, oracle, registry  # noqa: E402
+from envelope import field, frames, ledger, occupancy, oracle, registry  # noqa: E402
 from envelope.sheet import StopAndAsk  # noqa: E402
 import parallel  # noqa: E402  (memo 114: the chest placements and the arm fits run in worker processes)
 from thread import addr  # noqa: E402
@@ -82,7 +82,7 @@ DEMAND_ADDRS = ["/D3/trials", "/D3/kinematics", "/samples/torque", "/samples/kin
                [f"/D4/{a}/{k}" for a in AXES for k in ("static_Nm/design", "D1_peak_speed_rad_s")]
 ROOM_ADDRS = ["/gates/G-B1/sjc_mm", "/ball/R_B_mm", "/m4/rows", "/axes/basis/m1/s_mm", "/axes/basis/m1/r_mm", "/axes/basis/u1/used",
               "/cache/thorax/sha256", "/cache/upper_arm_R/sha256"]
-SECTION_COLS = ("cheb_r_t5_mm", "cheb_cx_mm", "cheb_cy_mm")
+SECTION_COLS = (f"cheb_r_{ledger.INNER}_mm", "cheb_cx_mm", "cheb_cy_mm")
 LEDGER_ADDRS = [f"{ARM_LEDGER}#/stations/joint_station_mm", f"{ARM_LEDGER}#/sheet_length_mm", f"{ARM_LEDGER}#/pinch_stations", f"{ARM_LEDGER}#/inputs_sha256_12",
                 f"{THORAX_LEDGER}#/inputs_sha256_12"]
 
@@ -1068,7 +1068,7 @@ def upper_member(root):
 
 def _chest_init(root: str, state: dict):
     """A worker's thorax as the build's stands before one axis: the parts placed so far and the two free grids the build computed for them."""
-    T = field.Segment.load(Path(root) / "data" / "envelope" / "cache" / f"{sr.THORAX}.npz")
+    T = field.Segment.load(Path(root) / "data" / "envelope" / "cache" / f"{sr.THORAX}.npz").equivalent(state["t"])
     _, modules = sr.reserved_modules(root)
     th = Thorax(T, state["off_T"], state["t"], modules, state["ko"])
     for name, solid, kind in state["placed"]:
@@ -1086,7 +1086,7 @@ def _chest_unit(unit):
 
 
 def _arm_init(root: str, t: float):
-    A = field.Segment.load(Path(root) / "data" / "envelope" / "cache" / f"{sr.ARM}.npz")
+    A = field.Segment.load(Path(root) / "data" / "envelope" / "cache" / f"{sr.ARM}.npz").equivalent(t)
     _UNIT.clear()
     _UNIT.update(A=A, region=Region(A), t=t, member=upper_member(root))
 
@@ -1104,7 +1104,7 @@ def dip_check(root, A: field.Segment, region, t, joint_station) -> list:
     for s in (100.0, 110.0, 120.0, 130.0, 140.0):
         cx = float(get(root, f"{sr.ARM_SECTIONS}#/{s}/cheb_cx_mm"))
         cy = float(get(root, f"{sr.ARM_SECTIONS}#/{s}/cheb_cy_mm"))
-        r_led = float(get(root, f"{sr.ARM_SECTIONS}#/{s}/cheb_r_t5_mm"))
+        r_led = float(get(root, f"{sr.ARM_SECTIONS}#/{s}/cheb_r_{ledger.INNER}_mm"))
         z = A.z_top - s
         c = np.array([cx, cy, z])
 
@@ -1178,7 +1178,7 @@ def build(root: Path = ROOT, fits: bool = True) -> dict:
         cache[n] = {"path": f"data/envelope/cache/{n}.npz", "sha256": hashlib.sha256(b).hexdigest()}
         if cache[n]["sha256"] != get(root, f"{ROOM}#/cache/{n}/sha256"):
             raise StopAndAsk(f"the {n} cache is not the one {ROOM} was built from")
-        segs[n] = field.Segment.load(p)
+        segs[n] = field.Segment.load(p).equivalent(t)
         if segs[n].meta.get("inputs_sha256_12") != led[n]:
             raise StopAndAsk(f"{n}: the cache's inputs {segs[n].meta.get('inputs_sha256_12')} are not the ledger's {led[n]}")
     out["cache"] = cache

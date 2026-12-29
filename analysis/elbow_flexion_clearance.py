@@ -77,7 +77,7 @@ class Clipped:
         h = seg.h
         reg = np.asarray(seg.region, bool)
         rd = np.where(reg, ndimage.distance_transform_edt(reg, sampling=h) - h / 2, -(ndimage.distance_transform_edt(~reg, sampling=h) - h / 2))
-        S = np.minimum(seg.sd - t, rd)
+        S = np.minimum(seg.sd if t == 0.0 else seg.under(t).sd, rd)
         if zone_mm > 0.0:
             z = seg.centres(2)
             if zone_end == "distal":
@@ -148,7 +148,7 @@ def keep_out(host: Clipped, owner: Clipped, Ts) -> dict:
         if not len(Q):
             out[name] = {"volume_l": 0.0, "deepest_mm": None, "stations_mm": None, "sides_l": {s: 0.0 for s in SIDES}}
             continue
-        sd = body.seg.sd.ravel()[sel][hit] - body.t
+        sd = (body.seg.sd if body.t == 0.0 else body.seg.under(body.t).sd).ravel()[sel][hit]
         ang = np.degrees(np.arctan2(Q[:, 1], Q[:, 0])) % 360.0
         side = np.array(SIDES)[(((ang + 45.0) % 360.0) // 90.0).astype(int)]
         st = body.seg.z_top - Q[:, 2]

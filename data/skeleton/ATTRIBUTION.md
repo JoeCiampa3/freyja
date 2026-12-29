@@ -28,3 +28,17 @@ STL, four pieces). The file stays outside the repo: pass it to `analysis/torso_s
 recorded here: NIH 3D states one per entry (often public domain or a Creative Commons licence). Joe to confirm it from the entry page before
 anything derived from it is published or sent outside the project. BodyParts3D's male hip bones and sacrum are still read, for the comparison
 and to place the lumbar column.
+
+## The female torso, shoulder and upper-arm bones (memo 172)
+
+`analysis/skeleton_refit.py` reads a set of STLs made for memo 172 from two sources, and every mesh it writes (`cad/workbench/mesh/skeleton/freyja-refit-*.obj`)
+derives from both:
+
+- Shape: the whole-body CT of the Visible Human Female, "Aligned CT DICOM", Center for Orthopaedic Biomechanics, University of Denver, CC BY 4.0
+  (https://digitalcommons.du.edu/visiblehuman/1/). Andreassen TE, Hume DR, Hamilton LD, Walker KE, Higinbotham SE, Shelburne KB. Three-dimensional lower
+  extremity musculoskeletal geometry of the Visible Human Female and Male. Sci Data 2023;10:34. doi:10.1038/s41597-022-01905-2.
+- Triangles and part names: BodyParts3D, as above. Each part was moved onto her CT bones, so the set carries BodyParts3D's share-alike terms.
+
+She is the same woman as the NIH pelvis. The set, its fit figures and the scripts that made it stay outside the repo (CLAUDE.md rule 8); pass the folder as
+`--source`. The left ribs, cartilage, collarbone, shoulder blade and humerus are mirrored from the right. Cartilage barely shows in CT and is carried between the
+ribs and the breastbone. The humerus has the template's proportions below the shaft, since her elbows lie at the edge of the scan.

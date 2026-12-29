@@ -1,0 +1,15 @@
+# Inputs of analysis/skeleton_refit.py that must not follow its own result (memo 172).
+# The refit sets the mesh's shoulder joint, and arm_bodies.json's nodes and the workbench's sjc then come from it. So the joint it started from is kept here.
+# The two heights the fit hangs on are typed too (memo 172b): 0.45 mm on the neck joint's height moves the fitted ball by 2.9 mm, since the collarbone and the blade settle
+# against other ribs. That is noise inside the joint's 6 to 11 mm, and it should not reach the sheet at every small change of scale. A test says when they have drifted.
+schema: skeleton-refit-inputs/1
+anchors:
+  source: "cad/workbench/params.json (cjc_x, cjc_y, cjc_z) and data/skeleton/tjc_audit.json#/mean_t12_l1_height_mm on main at 655c3be8"
+  frame: "the CAD workbench, mm: x forward, y up, z right"
+  cjc_mm: [49.241, 1434.053, 0.0]
+  t12_l1_height_mm: 1151.3
+previous_joint:
+  source: "data/envelope/arm_bodies.json#/registration/nodes_mesh_mm on main at 655c3be8 (v3 body, the sheet's shoulder cells)"
+  frame: "the envelope's mesh frame, mm: x anterior, y left, z above the sole; the right arm"
+  sjc: [15.519693841492217, -192.470091884, 1349.2603674921802]
+  elbow: [25.451217897277235, -345.80439420438404, 1145.5617836919478]

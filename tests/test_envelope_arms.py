@@ -83,7 +83,7 @@ class TwoTubes:
         self.V = np.vstack([Vl, Vl * np.array([1.0, -1.0, 1.0])])
         self.F = np.vstack([Fl, Fl[:, ::-1] + len(Vl)])
         self.rm = {arms.UPPER_ID: [0, 29 * n], arms.FORE_ID: [len(Vu), len(Vu) + 23 * n]}
-        self.inp = SimpleNamespace(V=self.V, F=self.F)
+        self.inp = SimpleNamespace(V=self.V, F=self.F, bones=None)
         self.tb = SimpleNamespace(acc={"spheres": {"centre_height_mm": 1349.0, "centre_x_mesh_mm": 15.0}}, tm=SimpleNamespace(inverse=lambda z: z), sjc={"lateral_mm": 192.0},
                                   arm_mask=np.ones(len(self.V), bool))
 
