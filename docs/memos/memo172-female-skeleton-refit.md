@@ -27,15 +27,21 @@ They change after the sheet does, and the sheet is Joe's.
 | Joint to the arm's middle line | 12.7 mm | 10.3 mm | 0 would be ideal |
 | Worst bone against the inner skin | 9.6 mm outside | 0.04 mm inside | must not be negative |
 
-**Decision for you: change these sheet cells?** *Recommended: yes, all five together.*
+**Decision for you: change these sheet cells?** *Recommended: yes, all together.*
 
-| Cell | What | Old | New |
+| Cell | What | Now | Type |
 |---|---|---|---|
-| 'Design Inputs'!B25 | chest lean, standing | 3.8 | 1.0 |
-| 'MuJoCo Positions '!B9 | shoulder, forward of the neck joint | +13.8 mm | -7.5 mm |
-| 'MuJoCo Positions '!C9 | shoulder, sideways | -192.5 mm | -168.6 mm |
-| 'MuJoCo Positions '!D9 | shoulder, below the neck joint | -77.6 mm | -69.7 mm |
-| 'MuJoCo Reference'!C19 | upper arm length | 255.4 mm | 280.5 mm |
+| 'Design Inputs'!B25 | chest lean, standing (degrees) | 3.8 | 1.0 |
+| 'MuJoCo Reference'!B55 | shoulder, forward of the neck joint (m) | formula, 0.0138 | -0.0075 |
+| 'MuJoCo Reference'!D55 | shoulder, above the neck joint (m) | formula, -0.0776 | -0.0697 |
+| 'MuJoCo Reference'!E55 | shoulder, sideways (m) | formula, 0.1925 | 0.1686 |
+| 'MuJoCo Reference'!F55, G55, H55 | the same three in the model's axes | formulas on row 37 | =B55, =-E55, =D55 |
+| 'BSIP Reference'!D10 | upper arm length (mm) | =$B$32*k_scale, 255.4 | 280.5 |
+
+Dumas's own numbers (row 37 and B32) stay as they are, so the source stays readable. The cells I listed first ('MuJoCo Positions '!B9 to D9, 'MuJoCo Reference'!C19) only link to these.
+
+**Tried on a copy of the sheet.** The untouched copy rebuilds today's model exactly. With the edits the model compiles at the same 64.9 kg. The upper arm's own inertia goes up 21 %
+(same mass, 10 % longer). The body scale k moves 0.04 %, from the lean, and carries every other length with it by the same amount.
 
 **Don't type them yet.** The mesh's joint is computed from the same shoulder cells (memo 154), so the code has to be changed first. I will say when.
 
