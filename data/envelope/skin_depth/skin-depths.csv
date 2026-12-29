@@ -1,0 +1,38 @@
+region,name,skin_mm,fat_lean_mm,fat_slim_mm,to_bone_mm,recommended_mm,grade,source
+scalp,Scalp,,,,,5,estimate,no usable source found; skin and scalp only
+face,"Forehead, temples and jaw line",2.2,,,5,5,measured (other women),"Saudi women n 110 CBCT: glabella 5.1, nasion 5.7, menton 4.6; skin: Chinese women n 33"
+cheeks,"Cheeks, lips and chin",1.7,,,10 to 14,10,measured (other women),"Saudi women n 110 CBCT: upper lip 10.1, lower lip 12.7, chin 14.0; capped at 10"
+neck,Neck,1.3,2.4,5.8,,4.5,measured (slim women),Lipometer; skin from a mixed-sex sample
+collarbone,Collarbone,2,,,,4,estimate,no source found; chest skin plus the lean neck and chest fat
+shoulder_tip,Shoulder tip (acromion),1.5,,,,4,estimate,no source found; upper arm skin plus thin fat
+shoulder_cap,Shoulder cap (deltoid),1.5,,5.1 to 7.3,14,6,measured (slim women),"ultrasound n 15 BMI 19.3 (fat); to bone: proximal humerus CT n 38 BMI 25.6"
+sternum,Breastbone,2,,,13,5,estimate,"to bone: CT n 21, all BMI, 13.0 +/- 6.0; lean chest fat 2.7 plus skin gives 4.7"
+breast,Breast,2,,,,7,design choice,the whole breast is its own padding zone; 7 is only the wall behind it matching the ribs
+upper_chest,Upper chest,2,2.7,8.6,10,7,Joe 2026-12-11,over the ribs; lean 4.7 and slim 10.6 bracket it
+side_ribs,Side of the ribs,2,2.2,6.3,7 to 11,7,Joe 2026-12-11,over the ribs; lean 4.2 and slim 8.3 bracket it
+upper_back,Upper back and shoulder blades,3.1,2.3,4.9,15 to 20,7,Joe 2026-12-11,over the ribs; lean 5.4 and slim 8.0 bracket it
+upper_abdomen,Upper belly,2.4,3.8,7.4,,6,measured (slim women),Lipometer
+lower_abdomen,Lower belly,2.4,6.3,10.2,,8.5,measured (slim women),"Lipometer; ultrasound gives 17 to 22 fat in normal-weight women"
+waist_side,Waist side,2.5,,7.8,,7,partly measured,ultrasound suprailiac n 58 BMI 21.3; no lean value
+lower_back,Lower back,3.1,9.1,11.4,19 to 30,10,measured (slim women),Lipometer; to bone: MRI over the lumbar interspaces; capped at 10
+hip_side,Hip side,1.9,7.1,8.5,31,9,measured (slim women),"Lipometer; to bone: CT, older women, BMI 25"
+buttock,Buttock,2.6,,,,10,estimate,"ultrasound or CT depth to muscle exceeds 25 mm in 9 of 10 women patients; capped at 10"
+arm_back,Upper arm back,1.5,7.9,12.5,,9.5,measured (slim women),Lipometer
+arm_front,Upper arm front and inside,1.5,3.2,5.3,,4.5,measured (slim women),Lipometer
+elbow_tip,Elbow tip,1.5,,,,3.5,estimate,no source found
+forearm,Forearm,1.5,2.2,,,4,partly measured,ultrasound on one gymnast at the brachioradialis
+wrist_hand_back,Wrist and back of hand,1.2,,3.2,,3,partly measured,ultrasound fat layers of the hand in women 3.2 mm down to the deep layer; the deep layer left out
+palm,Palm,,,,,4,estimate,no source found
+fingers,Fingers and thumb,,,,,2.5,estimate,no source found; finger pads will want more
+thigh_front,Thigh front,1.7,6.9,10.3,,8.5,measured (slim women),Lipometer
+thigh_outer,Thigh outside,1.7,8,10.4,,9.5,measured (slim women),Lipometer
+thigh_back,Thigh back,1.7,5.8,7.2,,7.5,measured (slim women),Lipometer
+thigh_inner,Thigh inside,1.7,7.4,11.2,,9,measured (slim women),Lipometer
+kneecap,Kneecap,1.7,,,,4.5,estimate,no source found
+knee,Knee sides and back,1.7,,,,6,estimate,between the thigh and calf values
+shin,Shin,1.7,,,7 (low) to 16 (top),5,partly measured,"to bone: distal tibia CT n 32 BMI 25.6 median 7.3; top of the tibia 15.7 at BMI 20 to 24"
+calf,Calf,1.7,3.5,6.3,,5,measured (slim women),Lipometer
+ankle,Ankle bones and heel cord,1.7,,,,4,estimate,no source found
+foot_top,Top of foot and toes,1.2,,,,3,estimate,skin measured (n 33); thin fat assumed
+sole,Ball of foot and arch,,,,6 to 7,6.5,measured (other women),"ultrasound under the metatarsal heads, n 18 women: 5.6 to 6.8"
+heel,Heel,,,,14,10,measured (other women),"MRI, women 14 +/- 2 at the heel bone; capped at 10"
