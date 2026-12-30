@@ -62,15 +62,11 @@ def test_a_sole_is_believed_as_far_as_it_is_loaded():
     assert np.array_equal(g.normal["right"], [0.0, 0.0, 1.0]) and g.height("right", [1.0, 0.0]) == 0.0
 
 
-def test_a_support_foot_is_turned_back_to_the_floor_it_lies_on_not_to_level():
-    m, kp = base.wbc(), 400.0
-    R = slope(2.0, -3.0, 30.0)
-    assert np.allclose(m.foot_level_acc(R, kp, R[:, 2]), 0.0, atol=1e-9)              # flat on its slope at any heading: nothing
-    assert np.linalg.norm(m.foot_level_acc(R, kp)) > 0.05 * kp                         # without the slope it was pushed off it
-    assert np.array_equal(m.foot_level_acc(R, kp, np.array([0.0, 0.0, 1.0])), m.foot_level_acc(R, kp))
-    Rx = slope(1.0, 0.0)
-    a = m.foot_level_acc(R @ Rx, kp, R[:, 2])                                          # rolled 1 deg on it: back about its own length
-    assert np.allclose(a, -kp * math.radians(1.0) * R[:, 0], atol=0.02)
+def test_what_she_feels_of_the_slope_never_turns_her_soles():
+    """Turning the support sole towards the felt slope brought her down on a circle: 6 falls in 10 on two bodies with 9 mm bumps, none
+    without it. Only the height under the toe's tip is used."""
+    src = (proto.REPO / "sim" / "controllers" / "wbc.py").read_text(encoding="utf-8")
+    assert "foot_level_acc(" in src and "ground.normal" not in src
 
 
 # ------------------------------------------------------------------------------ slipping

@@ -107,17 +107,13 @@ def rotmat(v) -> np.ndarray:
                      [c * x * z - s * y, c * y * z + s * x, 1.0 - c * (x * x + y * y)]])
 
 
-def foot_level_acc(R, kp, normal=None) -> np.ndarray:
-    """The angular acceleration (world, rad/s^2) that turns a foot with rotation R back to flat on the floor at its own heading: kp
-    times the tilt, about an axis in the floor only. normal: the floor's, (3,); None: a level floor."""
+def foot_level_acc(R, kp) -> np.ndarray:
+    """The angular acceleration (world, rad/s^2) that turns a foot with rotation R back to flat on a level floor at its own
+    heading: kp times the tilt, about a horizontal axis only."""
     R = np.asarray(R, dtype=float)
     yaw = math.atan2(R[1, 0], R[0, 0])
     c, s = math.cos(yaw), math.sin(yaw)
     flat = np.array([[c, -s, 0.0], [s, c, 0.0], [0.0, 0.0, 1.0]])
-    if normal is not None and (normal[0] or normal[1]):
-        ahead = np.array([c, s, -(c * normal[0] + s * normal[1]) / normal[2]])
-        ahead /= np.linalg.norm(ahead)
-        flat = np.column_stack((ahead, np.cross(normal, ahead), normal))
     return float(kp) * rotvec(flat @ R.T)
 
 
@@ -1329,26 +1325,26 @@ class Controller:
                 jpp, _ = r.jac_point(r.foot[s], a)
                 jdpp, _ = r.jacdot_point(r.foot[s], a)
                 ax, az = R[:, 0], np.array([0.0, 0.0, 1.0])
-                lev = foot_level_acc(R, kp_, self.ground.normal[s])
+                lev = foot_level_acc(R, kp_)
                 om, dr = jr @ qd, jdr @ qd
                 if self._heel_down(s):
                     ay = R[:, 1]
                     kh = float(p["step_heel_down_kp_per_s2"])
                     row6 = ay @ jr
-                    b6 = float(ay @ (foot_level_acc(R, kh, self.ground.normal[s]) - dr - 2.0 * math.sqrt(kh) * om))
+                    b6 = float(ay @ (foot_level_acc(R, kh) - dr - 2.0 * math.sqrt(kh) * om))
                 else:
                     _, TR = r.toe_frame(s)
                     _, jrt = r.jac_point(r.toe[s], r.body_pos(r.toe[s]))
                     _, jdrt = r.jacdot_point(r.toe[s], r.body_pos(r.toe[s]))
                     ay = TR[:, 1]
                     row6 = ay @ jrt
-                    b6 = float(ay @ (foot_level_acc(TR, kp_, self.ground.normal[s]) - jdrt @ qd - kd * (jrt @ qd)))
+                    b6 = float(ay @ (foot_level_acc(TR, kp_) - jdrt @ qd - kd * (jrt @ qd)))
                 Jt = np.vstack([jpp, ax @ jr, az @ jr, row6])
                 pull = float(p["foot_anchor_kp_per_s2"]) * (self.anchor[s] - a)
                 bt = np.concatenate([-(jdpp @ qd) - kd * (jpp @ qd) + pull, [ax @ (lev - dr - kd * om), az @ (lev - dr - kd * om)], [b6]])
                 foot_eq.append((Jt, bt))
             elif support[s]:
-                level = np.concatenate([np.zeros(3), foot_level_acc(R, float(p["foot_level_kp_per_s2"]), self.ground.normal[s])])
+                level = np.concatenate([np.zeros(3), foot_level_acc(R, float(p["foot_level_kp_per_s2"]))])
                 foot_eq.append((J6, -drift - float(p["foot_kd_per_s"]) * v6 + level))
             else:
                 if self.toe_state[s] == "tip":

@@ -4,7 +4,9 @@ MuJoCo, no files.
 
 Up to memo 129t she took the floor for level, at one height and with the grip her plan counts on. On a bumpy floor that brought her
 down: the toe of a leaving foot counts as off the floor once its tip is 5 mm above it, and under a tilted footprint the tip was above
-the floor she believed in while it still carried 200 to 300 N. Now each loaded sole tells her the slope and the height it lies on.
+the floor she believed in while it still carried 200 to 300 N. Now each loaded sole tells her the slope and the height it lies on, and
+the 5 mm count from the floor under that toe. The soles are still turned to level: turning them to the felt slope brought her down on
+a circle over 9 mm bumps, and gained nothing on a straight line.
 
 On a slippery floor she counted on more grip (friction_mu) than there was. Counting on less at all times costs balance on bumps, so
 she does it from the first time a loaded foot slides, for the rest of that walk.
