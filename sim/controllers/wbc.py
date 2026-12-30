@@ -806,7 +806,8 @@ class Controller:
             f = np.asarray(force[s], dtype=float)
             v = (self.robot.jac_point(self.robot.foot[s], c)[0] @ self.robot.qvel)[:2]
             self.ground.feel(s, f[2], R, c, self.ref["floor_z"])
-            self.ground.slide(s, f, float(np.linalg.norm(v)), t - st.t_touchdown if s == st.landed else math.inf)
+            self.ground.slide(s, f, float(np.linalg.norm(v)), t - st.t_touchdown if s == st.landed else math.inf,
+                              1.0 - self.walker.roll_share())
 
     def _floor_at_toe(self, side) -> float:
         """The floor's height (world z) under the tip of a foot's toe, as far as she has felt it."""

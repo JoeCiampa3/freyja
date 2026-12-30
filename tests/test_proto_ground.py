@@ -15,7 +15,7 @@ import proto
 
 SIDES, W, HZ = ("right", "left"), 638.0, 500.0
 PARAMS = {"walk_ground_s": 0.03, "walk_ground_bw": 0.3, "walk_slip_mps": 0.05, "walk_slip_steps": 3, "walk_slip_settle_s": 0.04,
-          "walk_slippery_mu": 0.35}
+          "walk_slip_slow_m": 0.013, "walk_slippery_mu": 0.35}
 HURRY = {"walk_hurry_per_m": 3.0, "walk_hurry_from_m": 0.02, "walk_hurry_most": 0.25}
 GATES = ("stand", "step", "walk-0p5", "walk-1p4", "turn", "payload")
 
@@ -72,6 +72,7 @@ def test_what_she_feels_of_the_slope_never_turns_her_soles():
 # ------------------------------------------------------------------------------ slipping
 
 def test_from_the_first_felt_slide_on_the_plan_counts_on_less_grip():
+    """At 1.2 m/s and more, that is; slower, see the next test."""
     g = ground()
     f = np.array([150.0, 0.0, 400.0])                                     # 0.375 of its load
     for _ in range(2):
@@ -80,6 +81,31 @@ def test_from_the_first_felt_slide_on_the_plan_counts_on_less_grip():
     g.slide("left", f, 0.08, 0.1)                                         # the third control step in a row
     assert g.slippery and g.grip_share() == pytest.approx(0.35 / 0.6)
     g.slide("left", f, 0.0, 0.3)
+    assert g.slippery
+
+
+def test_in_the_slow_walk_a_foot_that_slides_a_few_millimetres_is_no_news():
+    """On 10 mm bumps with friction 0.35 the feet of the slow walk slide up to 12 mm at a time and she stays up; planning for a slippery
+    floor from the first such slide on brought her down on 5 of 12 of these floors. The slides before a fall were 15 mm and longer."""
+    f = np.array([150.0, 0.0, 400.0])
+    g = ground()
+    for _ in range(5):                                                    # five slides of 12 mm: 60 control steps at 0.1 m/s
+        for _ in range(60):
+            g.slide("left", f, 0.1, 0.1, 1.0)
+        g.slide("left", f, 0.0, 0.1, 1.0)
+    assert not g.slippery
+    for _ in range(60):
+        g.slide("left", f, 0.1, 0.1, 1.0)
+    g.slides["left"] = 0                                                  # the foot rolled on its ball in between: a new slide
+    for _ in range(60):
+        g.slide("left", f, 0.1, 0.1, 1.0)
+    assert not g.slippery
+    for _ in range(10):                                                   # and on: 14 mm
+        g.slide("left", f, 0.1, 0.1, 1.0)
+    assert g.slippery
+    g = ground()
+    for _ in range(35):                                                   # half way between the slow and the fast walk: 6.5 mm are enough
+        g.slide("left", f, 0.1, 0.1, 0.5)
     assert g.slippery
 
 
@@ -131,6 +157,19 @@ def test_only_a_walk_feels_the_floor_and_a_new_walk_starts_with_a_good_one():
     c._walk_set = False
     assert np.array_equal(c._grip_shares(None, "stand"), np.ones(c.n_points))          # standing and the catch steps keep theirs
     assert r.nv == su.derived.model.nv
+
+
+def test_how_far_a_foot_may_slide_depends_on_how_fast_she_walks():
+    _, c = _walking()
+    st, seen = c.stepper, []
+    st.walking, st.state, st.landed, st.t_touchdown = (lambda: True), "stand", None, None
+    c.toe = {s: False for s in SIDES}
+    c.ground.slide = lambda side, f, v, since, slow: seen.append(slow)
+    frames = {s: (np.array([0.0, 0.1, c.ref["floor_z"]]), np.eye(3)) for s in SIDES}
+    for v in (0.5, 0.85, 1.2, 1.4):
+        c.walker.v = v
+        c._feel_floor(1.0, st, frames, {s: np.array([60.0, 0.0, 320.0]) for s in SIDES})
+    assert seen == pytest.approx([1.0, 1.0, 0.5, 0.5, 0.0, 0.0, 0.0, 0.0])
 
 
 def test_a_leaving_toe_stays_in_the_plan_while_its_tip_is_near_the_floor_under_that_foot():

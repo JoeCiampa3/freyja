@@ -27,7 +27,7 @@ SHIPPED = proto.load_scenario("walk-0p5")
 # and holds this list to the scenario file; the short walk at the end of this file runs the parameters as they are shipped
 M4_CHANGED = {"walk_pushoff_from": 3, "walk_swing_knee_release_from": 0.35, "walk_swing_knee_release_share": 0.45, "walk_unload_s": 0.03,
               "walk_shift_min_s": 0.05, "walk_swing_fold_s": 0.4}
-M4_ADDED = ("walk_ground_s", "walk_ground_bw", "walk_slip_mps", "walk_slip_steps", "walk_slip_settle_s", "walk_slippery_mu", "walk_hurry_per_m",
+M4_ADDED = ("walk_ground_s", "walk_ground_bw", "walk_slip_mps", "walk_slip_steps", "walk_slip_settle_s", "walk_slip_slow_m", "walk_slippery_mu", "walk_hurry_per_m",
             "walk_hurry_from_m", "walk_hurry_most", "param_file", "arm_limits", "walk_learned", "walk_miss_gain_fast", "walk_command_lag_s", "walk_slow_lag_s", "walk_reach_m", "walk_width_min_m", "walk_touchdown_from_swing", "walk_force_lean_w",
             "walk_miss_gain", "walk_miss_max_m", "walk_miss_start_m", "walk_side_gain", "walk_side_max_m", "walk_line_gain", "walk_late_gain",
             "walk_boost_gain", "walk_boost_aim", "walk_boost_aim_fast", "walk_boost_max", "walk_boost_max_fast", "walk_carry_gain_per_s",
