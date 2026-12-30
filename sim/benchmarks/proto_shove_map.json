@@ -35,10 +35,11 @@
  "generated_by": "fy proto shovemap",
  "inputs": {
   "controllers": {
-   "sim/controllers/wbc.py": "995498ba0512feb6",
+   "sim/controllers/wbc.py": "5a18f0d48209ef03",
    "sim/controllers/wbc_arms.py": "45770ab60bc61ce5",
    "sim/controllers/wbc_balance.py": "3b71397f22fd6c7d",
    "sim/controllers/wbc_dual.py": "acc37d6cc34583c9",
+   "sim/controllers/wbc_ground.py": "e3a3dcf88628f34d",
    "sim/controllers/wbc_learn.py": "00e34a38eb7b1f01",
    "sim/controllers/wbc_model.py": "5e53520e4e024cc8",
    "sim/controllers/wbc_qp.py": "89b371bb749b3b82",
@@ -68,8 +69,8 @@
    "sim/scenarios/proto/arm_limits.yaml": "959e2a55fb0557a7",
    "sim/scenarios/proto/learned.yaml": "c608edd6dac947ed",
    "sim/scenarios/proto/options.yaml": "802c94615273931f",
-   "sim/scenarios/proto/stand.yaml": "44cd816bd2b28071",
-   "sim/scenarios/proto/step.yaml": "9ddab7ba7d45e611"
+   "sim/scenarios/proto/stand.yaml": "7ddb3791197f7f11",
+   "sim/scenarios/proto/step.yaml": "8ec41dd63bfdc0ff"
   }
  },
  "on_the_spot": {

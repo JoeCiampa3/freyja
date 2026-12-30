@@ -86,7 +86,8 @@ def test_from_the_first_felt_slide_on_the_plan_counts_on_less_grip():
 
 def test_in_the_slow_walk_a_foot_that_slides_a_few_millimetres_is_no_news():
     """On 10 mm bumps with friction 0.35 the feet of the slow walk slide up to 12 mm at a time and she stays up; planning for a slippery
-    floor from the first such slide on brought her down on 5 of 12 of these floors. The slides before a fall were 15 mm and longer."""
+    floor from the first such slide on brought her down on 5 of 12 of these floors. In five walks that ended in a
+    fall the longest slide was 30 to 177 mm."""
     f = np.array([150.0, 0.0, 400.0])
     g = ground()
     for _ in range(5):                                                    # five slides of 12 mm: 60 control steps at 0.1 m/s

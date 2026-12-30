@@ -78,6 +78,13 @@
     "counted": 0,
     "held_out_seed": "c588f78e",
     "passed": 1
+   },
+   {
+    "attempt": 12,
+    "commit": "f52ffcabccaf12bbc05d7f867d9a5e772728bee6",
+    "counted": 0,
+    "held_out_seed": "f52ffcab",
+    "passed": 1
    }
   ],
   "max": 5
@@ -118,16 +125,16 @@
        "value": 0.0
       },
       {
-       "at_s": 9.348,
+       "at_s": 12.1325,
        "detail": "toe_left",
        "limit": 1.0,
        "metric": "joint_range",
        "ok": true,
        "unit": "deg",
-       "value": 0.4984073
+       "value": 0.5080064
       },
       {
-       "at_s": 23.822,
+       "at_s": 24.282,
        "detail": "elbow_right 8.3 N m of 8.5",
        "limit": 1.0,
        "metric": "torque_sanity",
@@ -136,25 +143,25 @@
        "value": 0.98
       },
       {
-       "at_s": 24.334,
-       "detail": "upper_arm_right 203.2 deg/s of 221.8",
+       "at_s": 24.336,
+       "detail": "upper_arm_right 202.2 deg/s of 221.8",
        "limit": 1.0,
        "metric": "arm_speed",
        "ok": true,
        "unit": "of limit",
-       "value": 0.9163322
+       "value": 0.9117915
       },
       {
-       "at_s": 24.336,
-       "detail": "pitch_right 272.9 deg/s of 388.2",
+       "at_s": 24.338,
+       "detail": "pitch_right 269.7 deg/s of 388.2",
        "limit": 1.0,
        "metric": "arm_axis_speed",
        "ok": true,
        "unit": "of limit",
-       "value": 0.7030035
+       "value": 0.6948496
       },
       {
-       "at_s": 24.286,
+       "at_s": 24.288,
        "detail": "pitch_left 12.8 N m of 13.1",
        "limit": 1.0,
        "metric": "arm_axis_torque",
@@ -172,22 +179,22 @@
        "value": 0.0
       },
       {
-       "at_s": 18.59175,
+       "at_s": 21.39575,
        "detail": "left path 5.9 mm",
        "limit": 10,
        "metric": "foot_slip",
        "ok": true,
        "unit": "mm",
-       "value": 2.780425
+       "value": 2.764826
       },
       {
-       "at_s": 7.17275,
-       "detail": "left",
+       "at_s": 8.582,
+       "detail": "right",
        "limit": 5,
        "metric": "foot_yaw_slip",
        "ok": true,
        "unit": "deg",
-       "value": 0.2598277
+       "value": 0.2455081
       },
       {
        "at_s": 3.68,
@@ -199,13 +206,13 @@
        "value": 1.911362
       },
       {
-       "at_s": 23.70275,
+       "at_s": 23.703,
        "detail": "left; 40 gaps under 2 ms ignored, without that 40 contacts under 0.1 s",
        "limit": 0.1,
        "metric": "scuff",
        "ok": true,
        "unit": "s",
-       "value": 0.53925
+       "value": 0.539
       },
       {
        "at_s": null,
@@ -217,7 +224,7 @@
        "value": 0.0
       },
       {
-       "at_s": 21.6544,
+       "at_s": 21.65172,
        "detail": "",
        "limit": [
         1.33,
@@ -226,25 +233,25 @@
        "metric": "mean_speed",
        "ok": true,
        "unit": "m/s",
-       "value": 1.346403
+       "value": 1.346645
       },
       {
-       "at_s": 25.81625,
+       "at_s": 25.82475,
        "detail": "",
        "limit": 0.2,
        "metric": "lateral_deviation",
        "ok": true,
        "unit": "m",
-       "value": 0.1033816
+       "value": 0.1050782
       },
       {
-       "at_s": 27.4545,
+       "at_s": 27.45175,
        "detail": "",
        "limit": 10,
        "metric": "final_heading",
        "ok": true,
        "unit": "deg",
-       "value": 0.002679211
+       "value": 0.002664829
       },
       {
        "at_s": null,
@@ -256,16 +263,16 @@
        "metric": "cadence",
        "ok": true,
        "unit": "steps/min",
-       "value": 128.6529
+       "value": 128.6507
       },
       {
-       "at_s": 6.8925,
+       "at_s": 6.89275,
        "detail": "",
        "limit": 10,
        "metric": "trunk_pitch_swing",
        "ok": true,
        "unit": "deg",
-       "value": 2.189566
+       "value": 2.067077
       },
       {
        "at_s": null,
@@ -291,7 +298,7 @@
       }
      ],
      "seed": 0,
-     "simulated_s": 27.45475
+     "simulated_s": 27.452
     },
     {
      "findings": [
@@ -323,16 +330,16 @@
        "value": 0.0
       },
       {
-       "at_s": 10.73975,
+       "at_s": 9.811,
        "detail": "toe_right",
        "limit": 1.0,
        "metric": "joint_range",
        "ok": true,
        "unit": "deg",
-       "value": 0.5208759
+       "value": 0.5298719
       },
       {
-       "at_s": 24.282,
+       "at_s": 24.28,
        "detail": "elbow_right 8.3 N m of 8.5",
        "limit": 1.0,
        "metric": "torque_sanity",
@@ -341,25 +348,25 @@
        "value": 0.98
       },
       {
-       "at_s": 24.336,
-       "detail": "upper_arm_right 201.4 deg/s of 221.8",
+       "at_s": 24.334,
+       "detail": "upper_arm_right 201.3 deg/s of 221.8",
        "limit": 1.0,
        "metric": "arm_speed",
        "ok": true,
        "unit": "of limit",
-       "value": 0.907991
+       "value": 0.9076952
       },
       {
-       "at_s": 24.338,
-       "detail": "pitch_right 269.8 deg/s of 388.2",
+       "at_s": 24.336,
+       "detail": "pitch_right 269.0 deg/s of 388.2",
        "limit": 1.0,
        "metric": "arm_axis_speed",
        "ok": true,
        "unit": "of limit",
-       "value": 0.6951817
+       "value": 0.6930781
       },
       {
-       "at_s": 24.288,
+       "at_s": 24.286,
        "detail": "pitch_left 12.8 N m of 13.1",
        "limit": 1.0,
        "metric": "arm_axis_torque",
@@ -377,22 +384,22 @@
        "value": 0.0
       },
       {
-       "at_s": 17.19175,
-       "detail": "right path 5.7 mm",
+       "at_s": 18.12375,
+       "detail": "right path 5.8 mm",
        "limit": 10,
        "metric": "foot_slip",
        "ok": true,
        "unit": "mm",
-       "value": 2.651024
+       "value": 2.661743
       },
       {
-       "at_s": 8.1155,
+       "at_s": 9.05075,
        "detail": "left",
        "limit": 5,
        "metric": "foot_yaw_slip",
        "ok": true,
        "unit": "deg",
-       "value": 0.2646028
+       "value": 0.2590115
       },
       {
        "at_s": 3.691,
@@ -404,13 +411,13 @@
        "value": 1.646026
       },
       {
-       "at_s": 23.7025,
+       "at_s": 23.7,
        "detail": "left; 40 gaps under 2 ms ignored, without that 40 contacts under 0.1 s",
        "limit": 0.1,
        "metric": "scuff",
        "ok": true,
        "unit": "s",
-       "value": 0.5395
+       "value": 0.54
       },
       {
        "at_s": null,
@@ -422,7 +429,7 @@
        "value": 0.0
       },
       {
-       "at_s": 21.66183,
+       "at_s": 21.66299,
        "detail": "",
        "limit": [
         1.33,
@@ -431,25 +438,25 @@
        "metric": "mean_speed",
        "ok": true,
        "unit": "m/s",
-       "value": 1.345729
+       "value": 1.345624
       },
       {
-       "at_s": 25.80525,
+       "at_s": 25.80625,
        "detail": "",
        "limit": 0.2,
        "metric": "lateral_deviation",
        "ok": true,
        "unit": "m",
-       "value": 0.06616314
+       "value": 0.06613199
       },
       {
-       "at_s": 27.462,
+       "at_s": 27.463,
        "detail": "",
        "limit": 10,
        "metric": "final_heading",
        "ok": true,
        "unit": "deg",
-       "value": 0.03080136
+       "value": 0.02953735
       },
       {
        "at_s": null,
@@ -461,16 +468,16 @@
        "metric": "cadence",
        "ok": true,
        "unit": "steps/min",
-       "value": 128.5996
+       "value": 128.6107
       },
       {
-       "at_s": 7.364,
+       "at_s": 8.3,
        "detail": "",
        "limit": 10,
        "metric": "trunk_pitch_swing",
        "ok": true,
        "unit": "deg",
-       "value": 2.056192
+       "value": 2.075803
       },
       {
        "at_s": null,
@@ -496,7 +503,7 @@
       }
      ],
      "seed": 1,
-     "simulated_s": 27.46225
+     "simulated_s": 27.46325
     },
     {
      "findings": [
@@ -528,16 +535,16 @@
        "value": 0.0
       },
       {
-       "at_s": 10.7435,
+       "at_s": 13.53275,
        "detail": "toe_right",
        "limit": 1.0,
        "metric": "joint_range",
        "ok": true,
        "unit": "deg",
-       "value": 0.5093959
+       "value": 0.4976262
       },
       {
-       "at_s": 23.83,
+       "at_s": 24.286,
        "detail": "elbow_right 8.3 N m of 8.5",
        "limit": 1.0,
        "metric": "torque_sanity",
@@ -547,21 +554,21 @@
       },
       {
        "at_s": 24.338,
-       "detail": "upper_arm_right 203.1 deg/s of 221.8",
+       "detail": "upper_arm_right 203.0 deg/s of 221.8",
        "limit": 1.0,
        "metric": "arm_speed",
        "ok": true,
        "unit": "of limit",
-       "value": 0.915888
+       "value": 0.9150827
       },
       {
        "at_s": 24.34,
-       "detail": "pitch_right 271.9 deg/s of 388.2",
+       "detail": "pitch_right 271.3 deg/s of 388.2",
        "limit": 1.0,
        "metric": "arm_axis_speed",
        "ok": true,
        "unit": "of limit",
-       "value": 0.7004995
+       "value": 0.6988855
       },
       {
        "at_s": 24.292,
@@ -583,21 +590,21 @@
       },
       {
        "at_s": 21.39775,
-       "detail": "left path 6.1 mm",
+       "detail": "left path 6.0 mm",
        "limit": 10,
        "metric": "foot_slip",
        "ok": true,
        "unit": "mm",
-       "value": 2.958329
+       "value": 2.83903
       },
       {
-       "at_s": 8.58625,
+       "at_s": 9.51775,
        "detail": "right",
        "limit": 5,
        "metric": "foot_yaw_slip",
        "ok": true,
        "unit": "deg",
-       "value": 0.2343291
+       "value": 0.2285763
       },
       {
        "at_s": 3.67325,
@@ -627,7 +634,7 @@
        "value": 0.0
       },
       {
-       "at_s": 21.63991,
+       "at_s": 21.64468,
        "detail": "",
        "limit": [
         1.33,
@@ -636,25 +643,25 @@
        "metric": "mean_speed",
        "ok": true,
        "unit": "m/s",
-       "value": 1.347717
+       "value": 1.347284
       },
       {
-       "at_s": 25.05975,
+       "at_s": 25.061,
        "detail": "",
        "limit": 0.2,
        "metric": "lateral_deviation",
        "ok": true,
        "unit": "m",
-       "value": 0.1019919
+       "value": 0.1018269
       },
       {
-       "at_s": 27.44,
+       "at_s": 27.445,
        "detail": "",
        "limit": 10,
        "metric": "final_heading",
        "ok": true,
        "unit": "deg",
-       "value": 0.002518149
+       "value": 0.002660558
       },
       {
        "at_s": null,
@@ -666,16 +673,16 @@
        "metric": "cadence",
        "ok": true,
        "unit": "steps/min",
-       "value": 128.6396
+       "value": 128.6329
       },
       {
-       "at_s": 6.89525,
+       "at_s": 8.76625,
        "detail": "",
        "limit": 10,
        "metric": "trunk_pitch_swing",
        "ok": true,
        "unit": "deg",
-       "value": 2.048735
+       "value": 2.032048
       },
       {
        "at_s": null,
@@ -701,7 +708,7 @@
       }
      ],
      "seed": 2,
-     "simulated_s": 27.44025
+     "simulated_s": 27.44525
     }
    ],
    "spec": {
@@ -755,16 +762,16 @@
        "value": 0.0
       },
       {
-       "at_s": 16.038,
-       "detail": "toe_left",
+       "at_s": 12.43425,
+       "detail": "toe_right",
        "limit": 1.0,
        "metric": "joint_range",
        "ok": true,
        "unit": "deg",
-       "value": 0.401289
+       "value": 0.378761
       },
       {
-       "at_s": 19.476,
+       "at_s": 20.388,
        "detail": "elbow_right 8.3 N m of 8.5",
        "limit": 1.0,
        "metric": "torque_sanity",
@@ -773,31 +780,31 @@
        "value": 0.98
       },
       {
-       "at_s": 20.112,
-       "detail": "upper_arm_right 192.0 deg/s of 221.8",
+       "at_s": 20.434,
+       "detail": "upper_arm_left 187.7 deg/s of 221.8",
        "limit": 1.0,
        "metric": "arm_speed",
        "ok": true,
        "unit": "of limit",
-       "value": 0.8656318
+       "value": 0.8464069
       },
       {
-       "at_s": 20.126,
-       "detail": "pitch_left 252.6 deg/s of 388.2",
+       "at_s": 20.446,
+       "detail": "pitch_right 241.3 deg/s of 388.2",
        "limit": 1.0,
        "metric": "arm_axis_speed",
        "ok": true,
        "unit": "of limit",
-       "value": 0.6508111
+       "value": 0.6216146
       },
       {
-       "at_s": 19.476,
+       "at_s": 20.386,
        "detail": "pitch_left 12.6 N m of 13.1",
        "limit": 1.0,
        "metric": "arm_axis_torque",
        "ok": true,
        "unit": "of limit",
-       "value": 0.9642264
+       "value": 0.9634764
       },
       {
        "at_s": null,
@@ -809,13 +816,13 @@
        "value": 0.0
       },
       {
-       "at_s": 19.41575,
-       "detail": "left path 1.5 mm",
+       "at_s": 11.7335,
+       "detail": "left path 2.3 mm",
        "limit": 10,
        "metric": "foot_slip",
        "ok": true,
        "unit": "mm",
-       "value": 0.9012497
+       "value": 1.38428
       },
       {
        "at_s": 3.76375,
@@ -824,25 +831,25 @@
        "metric": "foot_yaw_slip",
        "ok": true,
        "unit": "deg",
-       "value": 0.175863
+       "value": 0.1831761
       },
       {
-       "at_s": 3.68,
+       "at_s": 3.6795,
        "detail": "right",
        "limit": 3,
        "metric": "loaded_foot_roll",
        "ok": true,
        "unit": "deg",
-       "value": 1.911362
+       "value": 1.916722
       },
       {
-       "at_s": 19.35225,
+       "at_s": 20.244,
        "detail": "right",
        "limit": 0.1,
        "metric": "scuff",
        "ok": true,
        "unit": "s",
-       "value": 0.65575
+       "value": 0.712
       },
       {
        "at_s": null,
@@ -854,43 +861,43 @@
        "value": 0.0
       },
       {
-       "at_s": 18.24095,
+       "at_s": 18.93959,
        "detail": "",
        "limit": [
-        0.7656819,
-        0.9358335
+        0.6804159,
+        0.8316195
        ],
        "metric": "mean_speed",
        "ok": true,
        "unit": "m/s",
-       "value": 0.7974988
+       "value": 0.744749
       },
       {
-       "at_s": 20.94025,
+       "at_s": 21.99925,
        "detail": "",
        "limit": 0.2,
        "metric": "lateral_deviation",
        "ok": true,
        "unit": "m",
-       "value": 0.06542998
+       "value": 0.0737528
       },
       {
-       "at_s": 22.94275,
+       "at_s": 23.452,
        "detail": "",
        "limit": 10,
        "metric": "final_heading",
        "ok": true,
        "unit": "deg",
-       "value": 0.002871202
+       "value": 0.0004642628
       },
       {
-       "at_s": 7.836,
+       "at_s": 5.55625,
        "detail": "",
        "limit": 10,
        "metric": "trunk_pitch_swing",
        "ok": true,
        "unit": "deg",
-       "value": 1.650516
+       "value": 1.682707
       },
       {
        "at_s": null,
@@ -912,7 +919,7 @@
        "metric": "cadence",
        "ok": true,
        "unit": "steps/min",
-       "value": 104.171
+       "value": 98.11556
       },
       {
        "at_s": null,
@@ -925,7 +932,7 @@
       }
      ],
      "seed": 0,
-     "simulated_s": 22.943
+     "simulated_s": 23.45225
     },
     {
      "findings": [
@@ -957,16 +964,16 @@
        "value": 0.0
       },
       {
-       "at_s": 14.31525,
-       "detail": "toe_right",
+       "at_s": 19.17,
+       "detail": "toe_left",
        "limit": 1.0,
        "metric": "joint_range",
        "ok": true,
        "unit": "deg",
-       "value": 0.4144168
+       "value": 0.3710138
       },
       {
-       "at_s": 19.482,
+       "at_s": 20.39,
        "detail": "elbow_right 8.3 N m of 8.5",
        "limit": 1.0,
        "metric": "torque_sanity",
@@ -975,31 +982,31 @@
        "value": 0.98
       },
       {
-       "at_s": 19.53,
-       "detail": "upper_arm_right 189.8 deg/s of 221.8",
+       "at_s": 20.434,
+       "detail": "upper_arm_right 185.8 deg/s of 221.8",
        "limit": 1.0,
        "metric": "arm_speed",
        "ok": true,
        "unit": "of limit",
-       "value": 0.8559027
+       "value": 0.8378986
       },
       {
-       "at_s": 19.532,
-       "detail": "pitch_right 250.8 deg/s of 388.2",
+       "at_s": 20.446,
+       "detail": "pitch_right 240.4 deg/s of 388.2",
        "limit": 1.0,
        "metric": "arm_axis_speed",
        "ok": true,
        "unit": "of limit",
-       "value": 0.6460402
+       "value": 0.6194595
       },
       {
-       "at_s": 19.484,
+       "at_s": 20.388,
        "detail": "pitch_left 12.6 N m of 13.1",
        "limit": 1.0,
        "metric": "arm_axis_torque",
        "ok": true,
        "unit": "of limit",
-       "value": 0.964062
+       "value": 0.9625262
       },
       {
        "at_s": null,
@@ -1011,40 +1018,40 @@
        "value": 0.0
       },
       {
-       "at_s": 20.00175,
-       "detail": "right path 1.5 mm",
+       "at_s": 12.3475,
+       "detail": "right path 2.4 mm",
        "limit": 10,
        "metric": "foot_slip",
        "ok": true,
        "unit": "mm",
-       "value": 0.8531648
+       "value": 1.476117
       },
       {
-       "at_s": 19.6245,
+       "at_s": 3.76575,
        "detail": "right",
        "limit": 5,
        "metric": "foot_yaw_slip",
        "ok": true,
        "unit": "deg",
-       "value": 0.1714264
+       "value": 0.1291018
       },
       {
-       "at_s": 3.691,
+       "at_s": 3.69275,
        "detail": "right",
        "limit": 3,
        "metric": "loaded_foot_roll",
        "ok": true,
        "unit": "deg",
-       "value": 1.646026
+       "value": 1.686418
       },
       {
-       "at_s": 19.3625,
+       "at_s": 20.246,
        "detail": "right",
        "limit": 0.1,
        "metric": "scuff",
        "ok": true,
        "unit": "s",
-       "value": 0.6535
+       "value": 0.712
       },
       {
        "at_s": null,
@@ -1056,43 +1063,43 @@
        "value": 0.0
       },
       {
-       "at_s": 18.22925,
+       "at_s": 18.94234,
        "detail": "",
        "limit": [
-        0.7656819,
-        0.9358335
+        0.6804159,
+        0.8316195
        ],
        "metric": "mean_speed",
        "ok": true,
        "unit": "m/s",
-       "value": 0.7982435
+       "value": 0.7445966
       },
       {
-       "at_s": 3.202,
+       "at_s": 22.004,
        "detail": "",
        "limit": 0.2,
        "metric": "lateral_deviation",
        "ok": true,
        "unit": "m",
-       "value": 0.05539976
+       "value": 0.05577577
       },
       {
-       "at_s": 22.93125,
+       "at_s": 23.45475,
        "detail": "",
        "limit": 10,
        "metric": "final_heading",
        "ok": true,
        "unit": "deg",
-       "value": 0.003289616
+       "value": 0.0001112578
       },
       {
-       "at_s": 6.10275,
+       "at_s": 5.55775,
        "detail": "",
        "limit": 10,
        "metric": "trunk_pitch_swing",
        "ok": true,
        "unit": "deg",
-       "value": 1.660604
+       "value": 1.663447
       },
       {
        "at_s": null,
@@ -1114,7 +1121,7 @@
        "metric": "cadence",
        "ok": true,
        "unit": "steps/min",
-       "value": 104.0871
+       "value": 98.13466
       },
       {
        "at_s": null,
@@ -1127,7 +1134,7 @@
       }
      ],
      "seed": 1,
-     "simulated_s": 22.9315
+     "simulated_s": 23.455
     },
     {
      "findings": [
@@ -1159,16 +1166,16 @@
        "value": 0.0
       },
       {
-       "at_s": 17.76025,
+       "at_s": 13.65225,
        "detail": "toe_right",
        "limit": 1.0,
        "metric": "joint_range",
        "ok": true,
        "unit": "deg",
-       "value": 0.4007853
+       "value": 0.3735038
       },
       {
-       "at_s": 19.472,
+       "at_s": 20.378,
        "detail": "elbow_right 8.3 N m of 8.5",
        "limit": 1.0,
        "metric": "torque_sanity",
@@ -1177,31 +1184,31 @@
        "value": 0.98
       },
       {
-       "at_s": 20.11,
-       "detail": "upper_arm_right 191.4 deg/s of 221.8",
+       "at_s": 20.422,
+       "detail": "upper_arm_left 187.6 deg/s of 221.8",
        "limit": 1.0,
        "metric": "arm_speed",
        "ok": true,
        "unit": "of limit",
-       "value": 0.8630613
+       "value": 0.8458015
       },
       {
-       "at_s": 20.124,
-       "detail": "pitch_left 249.1 deg/s of 388.2",
+       "at_s": 20.434,
+       "detail": "pitch_right 242.3 deg/s of 388.2",
        "limit": 1.0,
        "metric": "arm_axis_speed",
        "ok": true,
        "unit": "of limit",
-       "value": 0.6418701
+       "value": 0.624288
       },
       {
-       "at_s": 19.472,
+       "at_s": 20.376,
        "detail": "pitch_left 12.6 N m of 13.1",
        "limit": 1.0,
        "metric": "arm_axis_torque",
        "ok": true,
        "unit": "of limit",
-       "value": 0.963259
+       "value": 0.9635865
       },
       {
        "at_s": null,
@@ -1213,40 +1220,40 @@
        "value": 0.0
       },
       {
-       "at_s": 19.41175,
-       "detail": "left path 1.5 mm",
+       "at_s": 11.73,
+       "detail": "left path 2.4 mm",
        "limit": 10,
        "metric": "foot_slip",
        "ok": true,
        "unit": "mm",
-       "value": 0.9089795
+       "value": 1.416122
       },
       {
-       "at_s": 3.75775,
+       "at_s": 3.75975,
        "detail": "right",
        "limit": 5,
        "metric": "foot_yaw_slip",
        "ok": true,
        "unit": "deg",
-       "value": 0.187957
+       "value": 0.1953564
       },
       {
-       "at_s": 3.67325,
+       "at_s": 3.674,
        "detail": "right",
        "limit": 3,
        "metric": "loaded_foot_roll",
        "ok": true,
        "unit": "deg",
-       "value": 1.996995
+       "value": 1.984902
       },
       {
-       "at_s": 19.351,
+       "at_s": 20.234,
        "detail": "right",
        "limit": 0.1,
        "metric": "scuff",
        "ok": true,
        "unit": "s",
-       "value": 0.653
+       "value": 0.71
       },
       {
        "at_s": null,
@@ -1258,43 +1265,43 @@
        "value": 0.0
       },
       {
-       "at_s": 18.23492,
+       "at_s": 18.94362,
        "detail": "",
        "limit": [
-        0.7656819,
-        0.9358335
+        0.6804159,
+        0.8316195
        ],
        "metric": "mean_speed",
        "ok": true,
        "unit": "m/s",
-       "value": 0.7978825
+       "value": 0.7445256
       },
       {
-       "at_s": 21.7055,
+       "at_s": 21.21375,
        "detail": "",
        "limit": 0.2,
        "metric": "lateral_deviation",
        "ok": true,
        "unit": "m",
-       "value": 0.0750191
+       "value": 0.06959022
       },
       {
-       "at_s": 22.93675,
+       "at_s": 23.456,
        "detail": "",
        "limit": 10,
        "metric": "final_heading",
        "ok": true,
        "unit": "deg",
-       "value": 0.002431186
+       "value": 0.00019538
       },
       {
-       "at_s": 7.837,
+       "at_s": 5.55775,
        "detail": "",
        "limit": 10,
        "metric": "trunk_pitch_swing",
        "ok": true,
        "unit": "deg",
-       "value": 1.631429
+       "value": 1.711233
       },
       {
        "at_s": null,
@@ -1316,7 +1323,7 @@
        "metric": "cadence",
        "ok": true,
        "unit": "steps/min",
-       "value": 104.2033
+       "value": 98.18628
       },
       {
        "at_s": null,
@@ -1329,19 +1336,19 @@
       }
      ],
      "seed": 2,
-     "simulated_s": 22.937
+     "simulated_s": 23.45625
     }
    ],
    "spec": {
     "band_mps": [
-     0.7656819,
-     0.9358335
+     0.6804159,
+     0.8316195
     ],
     "command": {
      "accel_mps2": 0.5,
      "distance_m": 10.0,
      "settle_s": 2,
-     "speed_mps": 0.8507577,
+     "speed_mps": 0.7560177,
      "stand_s": 2,
      "stop_stand_s": 3
     }
@@ -1371,13 +1378,14 @@
   "passed": 1,
   "timestep_s": 0.000125
  },
- "held_out_seed": "c588f78e",
+ "held_out_seed": "f52ffcab",
  "inputs": {
   "controllers": {
-   "sim/controllers/wbc.py": "995498ba0512feb6",
+   "sim/controllers/wbc.py": "5a18f0d48209ef03",
    "sim/controllers/wbc_arms.py": "45770ab60bc61ce5",
    "sim/controllers/wbc_balance.py": "3b71397f22fd6c7d",
    "sim/controllers/wbc_dual.py": "acc37d6cc34583c9",
+   "sim/controllers/wbc_ground.py": "e3a3dcf88628f34d",
    "sim/controllers/wbc_learn.py": "00e34a38eb7b1f01",
    "sim/controllers/wbc_model.py": "5e53520e4e024cc8",
    "sim/controllers/wbc_qp.py": "89b371bb749b3b82",
@@ -1406,181 +1414,181 @@
    "sim/scenarios/proto/arm_limits.yaml": "959e2a55fb0557a7",
    "sim/scenarios/proto/learned.yaml": "c608edd6dac947ed",
    "sim/scenarios/proto/options.yaml": "802c94615273931f",
-   "sim/scenarios/proto/walk-1p4.yaml": "fcac68511ae95070"
+   "sim/scenarios/proto/walk-1p4.yaml": "717f29ce11a422e3"
   }
  },
  "joint_loads": {
   "ankle_ie_left": {
-   "power_positive_peak_w": 18.27392,
-   "speed_peak_rad_s": 2.478555,
-   "torque_held_20ms_nm": 15.25359,
-   "torque_peak_nm": 28.5222,
-   "torque_rms_nm": 4.632058
+   "power_positive_peak_w": 25.9026,
+   "speed_peak_rad_s": 2.618444,
+   "torque_held_20ms_nm": 18.84016,
+   "torque_peak_nm": 27.12712,
+   "torque_rms_nm": 4.659324
   },
   "ankle_ie_right": {
-   "power_positive_peak_w": 16.55389,
-   "speed_peak_rad_s": 3.85876,
-   "torque_held_20ms_nm": 17.425,
-   "torque_peak_nm": 29.22706,
-   "torque_rms_nm": 4.776914
+   "power_positive_peak_w": 25.77839,
+   "speed_peak_rad_s": 3.498623,
+   "torque_held_20ms_nm": 18.67834,
+   "torque_peak_nm": 27.89582,
+   "torque_rms_nm": 4.814405
   },
   "ankle_pdflex_left": {
-   "power_positive_peak_w": 218.3586,
-   "speed_peak_rad_s": 6.729071,
-   "torque_held_20ms_nm": 119.9812,
+   "power_positive_peak_w": 217.9051,
+   "speed_peak_rad_s": 6.872574,
+   "torque_held_20ms_nm": 120.4684,
    "torque_peak_nm": 181.0,
-   "torque_rms_nm": 31.62975
+   "torque_rms_nm": 30.272
   },
   "ankle_pdflex_right": {
-   "power_positive_peak_w": 209.7021,
-   "speed_peak_rad_s": 6.576061,
-   "torque_held_20ms_nm": 120.6397,
+   "power_positive_peak_w": 213.3012,
+   "speed_peak_rad_s": 6.589614,
+   "torque_held_20ms_nm": 120.8079,
    "torque_peak_nm": 181.0,
-   "torque_rms_nm": 31.84977
+   "torque_rms_nm": 30.33959
   },
   "elbow_left": {
-   "power_positive_peak_w": 4.48947,
-   "speed_peak_rad_s": 1.196856,
+   "power_positive_peak_w": 4.80104,
+   "speed_peak_rad_s": 1.201965,
    "torque_held_20ms_nm": 8.33,
    "torque_peak_nm": 8.33,
-   "torque_rms_nm": 1.219654
+   "torque_rms_nm": 1.216338
   },
   "elbow_right": {
-   "power_positive_peak_w": 4.832852,
-   "speed_peak_rad_s": 1.387217,
-   "torque_held_20ms_nm": 8.290048,
+   "power_positive_peak_w": 4.848577,
+   "speed_peak_rad_s": 1.410139,
+   "torque_held_20ms_nm": 8.33,
    "torque_peak_nm": 8.33,
-   "torque_rms_nm": 1.195708
+   "torque_rms_nm": 1.197621
   },
   "hip_aa_left": {
-   "power_positive_peak_w": 57.3053,
-   "speed_peak_rad_s": 2.169436,
-   "torque_held_20ms_nm": 73.26887,
-   "torque_peak_nm": 87.01701,
-   "torque_rms_nm": 28.63688
+   "power_positive_peak_w": 62.68038,
+   "speed_peak_rad_s": 2.184264,
+   "torque_held_20ms_nm": 71.41722,
+   "torque_peak_nm": 85.38568,
+   "torque_rms_nm": 28.03901
   },
   "hip_aa_right": {
-   "power_positive_peak_w": 93.88081,
-   "speed_peak_rad_s": 2.06186,
-   "torque_held_20ms_nm": 75.80148,
-   "torque_peak_nm": 87.17388,
-   "torque_rms_nm": 28.74518
+   "power_positive_peak_w": 93.6313,
+   "speed_peak_rad_s": 2.076883,
+   "torque_held_20ms_nm": 75.55686,
+   "torque_peak_nm": 85.32889,
+   "torque_rms_nm": 28.75373
   },
   "hip_fe_left": {
-   "power_positive_peak_w": 407.0845,
-   "speed_peak_rad_s": 5.81088,
+   "power_positive_peak_w": 402.4333,
+   "speed_peak_rad_s": 5.71897,
    "torque_held_20ms_nm": 138.0,
    "torque_peak_nm": 138.0,
-   "torque_rms_nm": 41.7363
+   "torque_rms_nm": 41.21859
   },
   "hip_fe_right": {
-   "power_positive_peak_w": 406.1235,
-   "speed_peak_rad_s": 5.607869,
+   "power_positive_peak_w": 405.1823,
+   "speed_peak_rad_s": 5.639853,
    "torque_held_20ms_nm": 138.0,
    "torque_peak_nm": 138.0,
-   "torque_rms_nm": 41.7357
+   "torque_rms_nm": 41.19653
   },
   "hip_ier_left": {
-   "power_positive_peak_w": 16.99995,
-   "speed_peak_rad_s": 1.807169,
-   "torque_held_20ms_nm": 54.39401,
+   "power_positive_peak_w": 16.82847,
+   "speed_peak_rad_s": 1.785561,
+   "torque_held_20ms_nm": 55.91207,
    "torque_peak_nm": 56.0,
-   "torque_rms_nm": 9.704366
+   "torque_rms_nm": 9.57195
   },
   "hip_ier_right": {
-   "power_positive_peak_w": 18.18695,
-   "speed_peak_rad_s": 1.874937,
+   "power_positive_peak_w": 20.49915,
+   "speed_peak_rad_s": 1.949329,
    "torque_held_20ms_nm": 56.0,
    "torque_peak_nm": 56.0,
-   "torque_rms_nm": 9.718911
+   "torque_rms_nm": 9.564137
   },
   "knee_left": {
-   "power_positive_peak_w": 340.0309,
-   "speed_peak_rad_s": 11.78843,
-   "torque_held_20ms_nm": 128.1863,
+   "power_positive_peak_w": 328.0622,
+   "speed_peak_rad_s": 11.81888,
+   "torque_held_20ms_nm": 128.6846,
    "torque_peak_nm": 158.0,
-   "torque_rms_nm": 30.46605
+   "torque_rms_nm": 30.09848
   },
   "knee_right": {
-   "power_positive_peak_w": 324.8395,
-   "speed_peak_rad_s": 11.83987,
-   "torque_held_20ms_nm": 126.3155,
+   "power_positive_peak_w": 324.3493,
+   "speed_peak_rad_s": 11.85206,
+   "torque_held_20ms_nm": 127.7749,
    "torque_peak_nm": 158.0,
-   "torque_rms_nm": 30.72857
+   "torque_rms_nm": 30.47063
   },
   "lsj_ax": {
-   "power_positive_peak_w": 1.489242,
-   "speed_peak_rad_s": 1.503797,
-   "torque_held_20ms_nm": 8.531028,
-   "torque_peak_nm": 10.03248,
-   "torque_rms_nm": 1.736125
+   "power_positive_peak_w": 1.338719,
+   "speed_peak_rad_s": 1.496075,
+   "torque_held_20ms_nm": 8.355357,
+   "torque_peak_nm": 10.24157,
+   "torque_rms_nm": 1.702463
   },
   "lsj_fe": {
-   "power_positive_peak_w": 28.37125,
-   "speed_peak_rad_s": 0.6588643,
-   "torque_held_20ms_nm": 60.51704,
-   "torque_peak_nm": 83.85708,
-   "torque_rms_nm": 22.59529
+   "power_positive_peak_w": 29.22559,
+   "speed_peak_rad_s": 0.6576977,
+   "torque_held_20ms_nm": 60.46419,
+   "torque_peak_nm": 82.69054,
+   "torque_rms_nm": 22.53708
   },
   "lsj_lat": {
-   "power_positive_peak_w": 15.39864,
-   "speed_peak_rad_s": 1.399549,
-   "torque_held_20ms_nm": 14.0093,
-   "torque_peak_nm": 23.20719,
-   "torque_rms_nm": 5.342094
+   "power_positive_peak_w": 18.17542,
+   "speed_peak_rad_s": 1.602459,
+   "torque_held_20ms_nm": 13.82211,
+   "torque_peak_nm": 23.01169,
+   "torque_rms_nm": 5.175979
   },
   "shoulder_aa_left": {
-   "power_positive_peak_w": 0.2171962,
-   "speed_peak_rad_s": 0.2250067,
-   "torque_held_20ms_nm": 1.539117,
-   "torque_peak_nm": 2.628935,
-   "torque_rms_nm": 0.4591757
+   "power_positive_peak_w": 0.2525632,
+   "speed_peak_rad_s": 0.2405074,
+   "torque_held_20ms_nm": 1.594053,
+   "torque_peak_nm": 1.934029,
+   "torque_rms_nm": 0.4554452
   },
   "shoulder_aa_right": {
    "power_positive_peak_w": 0.1932173,
    "speed_peak_rad_s": 0.2393354,
-   "torque_held_20ms_nm": 1.519255,
-   "torque_peak_nm": 2.607858,
-   "torque_rms_nm": 0.4537712
+   "torque_held_20ms_nm": 1.364742,
+   "torque_peak_nm": 2.595326,
+   "torque_rms_nm": 0.4519145
   },
   "shoulder_fe_left": {
-   "power_positive_peak_w": 48.03335,
-   "speed_peak_rad_s": 3.479832,
-   "torque_held_20ms_nm": 20.84456,
-   "torque_peak_nm": 21.79446,
-   "torque_rms_nm": 3.378354
+   "power_positive_peak_w": 48.09486,
+   "speed_peak_rad_s": 3.481184,
+   "torque_held_20ms_nm": 20.83551,
+   "torque_peak_nm": 21.79653,
+   "torque_rms_nm": 3.38035
   },
   "shoulder_fe_right": {
-   "power_positive_peak_w": 45.69404,
-   "speed_peak_rad_s": 3.547142,
-   "torque_held_20ms_nm": 20.27318,
-   "torque_peak_nm": 21.05529,
-   "torque_rms_nm": 3.317709
+   "power_positive_peak_w": 45.67275,
+   "speed_peak_rad_s": 3.542464,
+   "torque_held_20ms_nm": 20.3973,
+   "torque_peak_nm": 21.26394,
+   "torque_rms_nm": 3.332415
   },
   "shoulder_ier_left": {
-   "power_positive_peak_w": 0.005876122,
-   "speed_peak_rad_s": 0.150711,
-   "torque_held_20ms_nm": 0.121661,
-   "torque_peak_nm": 0.1356133,
-   "torque_rms_nm": 0.02429945
+   "power_positive_peak_w": 0.005581116,
+   "speed_peak_rad_s": 0.155699,
+   "torque_held_20ms_nm": 0.1361697,
+   "torque_peak_nm": 0.140387,
+   "torque_rms_nm": 0.02370035
   },
   "shoulder_ier_right": {
-   "power_positive_peak_w": 0.005833668,
-   "speed_peak_rad_s": 0.1583278,
-   "torque_held_20ms_nm": 0.1183447,
-   "torque_peak_nm": 0.137367,
-   "torque_rms_nm": 0.0245403
+   "power_positive_peak_w": 0.005720615,
+   "speed_peak_rad_s": 0.168073,
+   "torque_held_20ms_nm": 0.1171601,
+   "torque_peak_nm": 0.1256922,
+   "torque_rms_nm": 0.02423913
   },
   "toe_left": {
    "power_positive_peak_w": 0.0,
-   "speed_peak_rad_s": 13.80849,
+   "speed_peak_rad_s": 15.39524,
    "torque_held_20ms_nm": 0.0,
    "torque_peak_nm": 0.0,
    "torque_rms_nm": 0.0
   },
   "toe_right": {
    "power_positive_peak_w": 0.0,
-   "speed_peak_rad_s": 15.80176,
+   "speed_peak_rad_s": 15.89297,
    "torque_held_20ms_nm": 0.0,
    "torque_peak_nm": 0.0,
    "torque_rms_nm": 0.0
@@ -1614,5 +1622,5 @@
  },
  "passed": 1,
  "schema": "proto-result/1",
- "wall_s_per_simulated_s": 2.99626
+ "wall_s_per_simulated_s": 2.232287
 }
