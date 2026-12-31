@@ -165,7 +165,8 @@ def course(shape, st, p, g=9.81) -> dict:
     cop[:] = last
     for i, f in enumerate(phases):
         a, b = f["swing"], 1 - f["swing"]
-        for t0, T, to in ((f["ds"], Tds, f["stance"][0] + c0), (f["ss"], Tss if up else Tss * float(p["roll_from"]), f["stance"][0] + (c1 if up else shape.ball + 0.013))):
+        ahead = c1 if up else shape.ball + 0.013 if i < len(phases) - 1 else float(st["rest"])      # at the bottom she stands: no weight on the ball for a step that does not come
+        for t0, T, to in ((f["ds"], Tds, f["stance"][0] + c0), (f["ss"], Tss if up else Tss * float(p["roll_from"]), f["stance"][0] + ahead)):
             goal, m = np.array([to, y[b] * float(p["cop_side_share"])]), ts >= t0
             cop[m] = last + (goal - last) * ease((ts[m] - t0) / T)[:, None]
             last = goal
@@ -367,6 +368,7 @@ class Stairs:
         P["load"], P["share"] = T["load"][at], np.stack([np.interp(fine, T["t"], T["share"][:, a]) for a in (0, 1)], axis=1)
         self.q_ref = c.ref["q"] + c.ref["stance"]["dq"]
         self.down, self.late, self.heel = [True, True], [0, 0], [True, True]
+        self.off, self.off_step, self.soon = np.zeros(2), 0.0, [False, False]      # off: how much higher each foot's step is than she was told; off_step: per step
 
     def turn(self, obs):
         """This control step's torques while she is on the stairs; None while she is not: the standing law's turn."""
@@ -394,6 +396,48 @@ class Stairs:
         c.ref["com"][2], c.ref["hip_z"] = old["com"][2] + lift, old["hip_z"] + lift
         c.t0, self.t0 = t - 1e3, None
 
+    def pace(self, i, com, v) -> float:
+        """How fast the course goes on. On the ball of one foot she cannot steer for half a second, and an error of a few mm grows to 15 to
+        25 mm. With both feet down she can: there the course waits for a weight that lags behind and hurries after one that is ahead."""
+        T, me, u = self.path, self.p, i / self.c.rate_hz
+        if not float(me["pace_s"]) or not any(f["ds"] <= u < f["ss"] for f in T["phases"][1:]):
+            return 1.0
+        lag = float(T["com"][i, 0] - com[0] + (T["v_com"][i, 0] - v[0]) / math.sqrt(self.c.robot.g / 0.8))
+        return float(np.clip(1.0 - lag / (max(float(T["v_com"][i, 0]), 0.1) * float(me["pace_s"])), float(me["pace_least"]), float(me["pace_most"])))
+
+    def feel(self, u, a, load_n, sole_z):
+        """A sole that lies flat on its step and carries her weight tells how high the step really is; the steps still to come are taken to
+        be off by as much more each."""
+        T, me = self.path, self.p
+        k = [n for n, f in enumerate(T["phases"], 1) if f["swing"] == a and f["end"] <= u + 0.02]
+        if not k or not float(me["feel_s"]):
+            return
+        f, level = T["phases"][k[-1] - 1], min(k[-1], len(T["phases"]) - 1)
+        w = min(max(load_n / (0.3 * self.c.robot.mass * self.c.robot.g), 0.0), 1.0) / (self.c.rate_hz * float(me["feel_s"]))
+        self.off[a] += min(w, 1.0) * (sole_z - self.floor - f["to"][1] - self.off[a])
+        if k[-1] == max(n for n, q in enumerate(T["phases"], 1) if q["end"] <= u + 0.02):
+            self.off_step = self.off[a] / level
+
+    def off_next(self, u, a) -> tuple:
+        """A foot in the air: (how much higher than told its reference is now, and the step it goes to)."""
+        T = self.path
+        n, f = next(((n, f) for n, f in enumerate(T["phases"], 1) if f["swing"] == a and f["ss"] - 0.02 <= u < f["end"]), (0, None))
+        if f is None:                                                 # it is due and has not touched
+            n = max([n for n, q in enumerate(T["phases"], 1) if q["swing"] == a and q["end"] <= u + 0.02], default=0)
+            e = 1.0
+        else:
+            e = float(ease((u - f["ss"]) / (f["end"] - f["ss"])))
+        last = len(T["phases"]) - 1
+        to = self.off[1 - a] + self.off_step * (min(n, last) - min(n - 1, last)) if n else 0.0
+        return (1.0 - e) * self.off[a] + e * to, to
+
+    def lands(self, i, a) -> bool:
+        """Whether foot a is the one that takes over her weight at row i of the course. It lands on its ball, and until its heel is down it
+        takes only heel_first_share of her weight. With the weight on the ball first, the ball sank in, the heel stayed 1 to 4 mm up for the
+        whole step, the floor pushed her back at the ball with 150 N, and she tipped over backwards: 6 of 24 imperfect bodies."""
+        share = self.path["share"]
+        return bool(share[min(i + 5, len(share) - 1), a] > share[i, a])
+
     def act(self, t, obs):
         c, r, p, me, T = self.c, self.c.robot, self.c.p, self.p, self.path
         r.update(*c._state_ahead(obs["qpos"], obs["qvel"]))
@@ -402,17 +446,26 @@ class Stairs:
         u, last = t - self.t0, len(T["t"]) - 1
         i = min(int(round(u * c.rate_hz)), last)
         moving = 1.0 if i < last else 0.0
+        rate = self.pace(i, com, Jcom[:2] @ qd)                         # how fast the course goes on; her weight's own speed stays as planned
+        self.t0 += (1.0 - rate) / c.rate_hz
+        run = moving * rate
         blend = float(ease(u / float(me["first_s"])) * (1.0 - ease((u - T["end"]) / (float(me["last_s"]) - 0.2))))      # from standing and back to it
         stand = self.hip0 + (self.rise if u > T["phases"][-1]["ss"] else 0.0)
         load, fz = T["load"][i].copy(), [float(np.asarray(obs["foot_force"][s])[2]) for s in SIDES]
+        aim, early = [self.off_next(u, a_) for a_ in (0, 1)], float(me["early_s"])
+        for a_ in (0, 1):                                            # a foot that touches its step a little before it is due carries from then on
+            if early and not load[a_] and T["load"][min(i + int(early * c.rate_hz), last)][a_] and (self.soon[a_] or fz[a_] > float(me["touch_n"])):
+                self.soon[a_] = load[a_] = self.down[a_] = True
+            elif T["load"][i][a_] or not T["load"][min(i + int(early * c.rate_hz), last)][a_]:
+                self.soon[a_] = False
         for a_ in (0, 1):                                            # a foot that is due carries only once it has touched its step
             if not load[a_]:
                 self.down[a_], self.late[a_] = False, 0
             elif not self.down[a_]:
                 f_ = [q for q in T["phases"] if q["swing"] == a_ and q["end"] <= u + 0.02]
                 c_, R_ = r.sole_frame(SIDES[a_])
-                over = float((c_ + R_[:, 0] * r.sole_half(SIDES[a_])[0])[2]) - self.floor - (f_[-1]["to"][1] if f_ else 0.0)
-                self.down[a_] = i == 0 or (fz[a_] > float(me["touch_n"]) and over < 0.003) or fz[a_] > 0.3 * r.mass * r.g
+                over = float((c_ + R_[:, 0] * r.sole_half(SIDES[a_])[0])[2]) - self.floor - (f_[-1]["to"][1] if f_ else 0.0) - aim[a_][1]
+                self.down[a_] = i == 0 or (fz[a_] > float(me["touch_n"]) and over < float(me["touch_over_m"])) or fz[a_] > 0.3 * r.mass * r.g
                 self.late[a_] += 1
                 load[a_] = self.down[a_]
         tasks, hold = [], np.zeros(r.nv)
@@ -432,8 +485,9 @@ class Stairs:
         Jh, _ = r.jac_point(r.root, mid)
         jd, _ = r.jacdot_point(r.root, mid)
         k = float(me["hip_omega_per_s"])
-        z = stand + blend * (T["hip"][i] - stand)
-        tasks.append((Jh[2:], np.array([moving * blend * T["a_hip"][i] + k * k * (self.floor + z - mid[2]) + 2 * k * (moving * blend * T["v_hip"][i] - Jh[2] @ qd) - (jd @ qd)[2]]), float(me["w_hip"])))
+        off = float(np.sum(T["share"][i] * self.off))                # her hips follow the step her weight is on
+        z = stand + blend * (T["hip"][i] - stand) + off
+        tasks.append((Jh[2:], np.array([run * run * blend * T["a_hip"][i] + k * k * (self.floor + z - mid[2]) + 2 * k * (run * blend * T["v_hip"][i] - Jh[2] @ qd) - (jd @ qd)[2]]), float(me["w_hip"])))
         # her weight
         k = float(me["com_omega_per_s"])
         a = moving * T["a_com"][i] + k * k * (T["com"][i] - com[:2]) + 2 * k * (moving * T["v_com"][i] - Jcom[:2] @ qd)
@@ -452,6 +506,8 @@ class Stairs:
             up_heel = 2 * hx * float(-R[2, 0]) if load[a_] else 0.0
             self.heel[a_] = abs(ph) < 0.02 and (self.heel[a_] or up_heel < float(me["heel_down_m"]))
             flat, inset = self.heel[a_], 0.004
+            if load[a_] and flat:
+                self.feel(u, a_, fz[a_], float(centre[2]))
             corner = lambda sx, sy, d: centre + R[:, 0] * sx * (hx - d) + R[:, 1] * sy * (hy - inset)  # noqa: E731
             if flat:
                 pts = [(r.foot[s], corner(sx, sy, inset)) for sx in (1, -1) for sy in (-1, 1)]
@@ -476,7 +532,7 @@ class Stairs:
                 Jt = Jc[3 * (4 * a_ + 2) + 2] * 0.5 + Jc[3 * (4 * a_ + 3) + 2] * 0.5
                 mid_tip = 0.5 * (pts[2][1] + pts[3][1])
                 tasks.append((Jt[None], np.array([-float(me["roll_kd"]) * float(Jt @ qd) - (r.jacdot_point(r.toe[s], mid_tip)[0] @ qd)[2]]), float(me["w_swing"])))
-            v, acc = T["v_foot"][i, a_] * moving, T["a_foot"][i, a_] * moving
+            v, acc = T["v_foot"][i, a_] * run, T["a_foot"][i, a_] * run * run
             if load[a_]:
                 sup[4 * a_:4 * a_ + 4] = True
                 pivot = centre + R[:, 0] * hx
@@ -490,7 +546,7 @@ class Stairs:
                     most[a_] = max(most[a_], 1.2 * abs(float(r.h[dof])) / (2 * tl) + 12.0)
             else:
                 J6, dr = np.vstack(r.jac_point(r.foot[s], ankle)), np.vstack(r.jacdot_point(r.foot[s], ankle)) @ qd
-                want = np.array([x, T["y"][a_], self.floor + zf - float(me["seek_mps"]) * self.late[a_] / c.rate_hz])
+                want = np.array([x, T["y"][a_], self.floor + zf + aim[a_][0] - float(me["seek_mps"]) * self.late[a_] / c.rate_hz])
                 lin = np.array([acc[0], 0, acc[1]]) + float(me["swing_kp"]) * (want - ankle) + float(me["swing_kd"]) * (np.array([v[0], 0, v[1]]) - J6[:3] @ qd)
             kp, kd = (float(me["roll_kp"]), float(me["roll_kd"]))
             if load[a_] and abs(ph) < 1e-6:
@@ -501,6 +557,10 @@ class Stairs:
                 j = int(r.hinge_dofs[r.hinge_names.index(f"ankle_pdflex_{s}")])
                 hold[j] = float(me["ankle_hold_nm_per_rad"]) * (math.atan2(-R[2, 0], R[2, 2]) - ph) + float(me["ankle_hold_nms_per_rad"]) * (float(J6[4] @ qd) - v[2])
                 hold[j] = float(np.clip(hold[j], -30.0, 30.0))
+            if load[a_] and not flat and self.lands(i, a_):             # its ankle puts the heel down; the plan's own torque left it 1 to 4 mm up
+                j = int(r.hinge_dofs[r.hinge_names.index(f"ankle_pdflex_{s}")])
+                push = float(me["heel_push_nm"]) * float(np.clip(1.0 - ph / 0.05, 0.0, 1.0))
+                hold[j] = push + float(np.clip(float(me["heel_down_nm_per_rad"]) * (math.atan2(-R[2, 0], R[2, 2]) - ph) + float(me["ankle_hold_nms_per_rad"]) * (float(J6[4] @ qd) - v[2]), -10.0, 10.0))
             if load[a_]:
                 foot_eq.append((J6, b))
             else:
@@ -514,6 +574,9 @@ class Stairs:
             n = list(r.act_dofs).index(int(r.hinge_dofs[j]))
             dn[n] = max(dn[n], min(2.0 * (math.radians(float(me["knee_keep_deg"])) - r.qpos[r.hinge_qadr[j]] - qd[r.hinge_dofs[j]] * H) / (H * H), float(p["joint_limit_acc_max"])))
             up[n] = max(up[n], dn[n])
+        for a_ in (0, 1):                                              # first the heel, then the weight: see lands
+            if load.all() and not self.heel[a_] and self.lands(i, a_):
+                most[a_], most[1 - a_] = min(most[a_], float(me["heel_first_share"]) * W + 12.0), np.inf
         arms = c.arm_limits.rows(c.hand_kg) if c.arm_limits is not None else None
         solve = lambda bounds, most: self.qp.solve(  # noqa: E731
             r.M, r.h, Jc, tasks, foot_eq, sup, qdd_bounds=bounds, passive_acc=toes, foot_max_load=most, fz_min_scale=np.zeros(8),

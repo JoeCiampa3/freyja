@@ -10,6 +10,7 @@ import json
 import math
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
 import pytest
@@ -159,6 +160,57 @@ def test_her_legs_give_no_more_than_in_the_fast_walk(run, scn):
     assert most["hip_fe"] == 138
     for joint, limit in most.items():
         assert run["loads"][joint]["torque_peak_nm"] <= limit + 0.5, joint
+
+
+@pytest.mark.parametrize("other", [{"hip_acc_max_mps2": 1.8}, {"hip_acc_max_mps2": 1.8, "knee_least_deg": 8.0}])
+def test_the_heel_is_down_before_her_weight_comes(monkeypatch, other):
+    """Two settings she fell with: with her weight on the ball of the landing foot first, the heel stayed 1.3 mm up, 0.3 mm too much to count
+    as down, for the whole step; the floor pushed her back at the ball and she tipped over backwards."""
+    def before():
+        s = SCENARIO()
+        s["params"]["stairs"]["down"].update(other)
+        return s
+    SCENARIO = ps.scenario
+    monkeypatch.setattr(ps, "scenario", before)
+    r = ps.run_one("ordinary", "down", 0)
+    assert r["outcome"] == "completed" and r["broken_rules"] == []
+
+
+@pytest.mark.parametrize("way, wrong_m", [("up", -0.005), ("up", 0.01), ("down", 0.005), ("down", -0.01)])
+def test_steps_a_little_higher_or_lower_than_told_do_not_bring_her_down(monkeypatch, way, wrong_m):
+    """She fell in all four: after four steps the floor was up to 40 mm from where she looked for it. Now each foot that carries her tells how
+    high its step is."""
+    told = ps.told
+    monkeypatch.setattr(ps, "told", lambda w, r, t: {**told(w, r, t), "riser_m": told(w, r + wrong_m, t)["riser_m"]})
+    r = ps.run_one("ordinary", way, 0)
+    assert r["outcome"] == "completed" and "fall" not in r["broken_rules"] and "reached" not in r["broken_rules"]
+
+
+def test_steep_stairs_up_stay_inside_her_joints_ranges():
+    r = ps.run_one("steep", "up", 0)
+    assert r["outcome"] == "completed" and r["broken_rules"] == []
+
+
+def test_the_course_waits_for_her_weight_only_with_both_feet_down(scn, plans):
+    """Going down: behind the course it waits, ahead of it it hurries, on one foot it does neither; going up never."""
+    P = plans["ordinary", "down"][2]
+    v = np.gradient(P["com"], wbc_stairs.DT, axis=0)
+    path = {"com": P["com"], "v_com": v, "phases": P["phases"]}
+    her = SimpleNamespace(path=path, p=block(scn, "down"), c=SimpleNamespace(rate_hz=1 / wbc_stairs.DT, robot=SimpleNamespace(g=9.81)))
+    pace = lambda i, behind: wbc_stairs.Stairs.pace(her, i, P["com"][i] - [behind, 0.0], v[i])  # noqa: E731
+    both, one = (int(round((P["phases"][2][k] + 0.1) / wbc_stairs.DT)) for k in ("ds", "ss"))
+    assert pace(both, 0.0) == pytest.approx(1.0) and pace(both, 0.01) < 0.95 and pace(both, -0.01) > 1.05
+    assert pace(both, 1.0) == her.p["pace_least"] and pace(both, -1.0) == her.p["pace_most"] and pace(one, 0.05) == 1.0
+    her.p = block(scn, "up")
+    assert pace(both, 0.05) == 1.0
+
+
+def test_at_the_bottom_her_weight_stays_where_she_will_stand(plans):
+    """The last single support of the way down took her weight to the ball of the foot, for a step that does not come."""
+    P = plans["ordinary", "down"][2]
+    before, last = P["phases"][-2:]
+    at = lambda f: P["cop"][int(round(f["end"] / wbc_stairs.DT)) - 1, 0] - f["stance"][0]  # noqa: E731
+    assert at(last) < at(before) - 0.04
 
 
 def test_the_published_result_is_of_this_code():
