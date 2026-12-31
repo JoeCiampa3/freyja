@@ -1,6 +1,7 @@
 """
 Self-measuring, the stage before any learning (approved by Joe on 2026-12-25): she stands, finds how far her tilt and leg sensors are off,
-how strong each leg motor really is and what her segments weigh, and corrects for all of it (sensors and weights since memo 129s). Then the bodies of protobodies.py run again. `fy proto selfmeasure`. Report
+how strong each leg motor and her lower back really are and what her segments weigh, and corrects for all of it (sensors and weights since
+memo 129s, the lower back since memo 129v). Then the bodies of protobodies.py run again. `fy proto selfmeasure`. Report
 only, never a gate.
 
 The routine (Routine), once per body and before any task, on the level floor she starts on. A first look: she stands and crouches once.
@@ -17,13 +18,13 @@ Two things follow from that, solved for together (solve), because the errors of 
     And at rest her centre of mass is over the centre of pressure.
   - The motors. Each leg joint's real torque follows from what the floor pushes up with and from the leg's own weight:
         share_j x asked_j + offset_j = (M a + h - J^T f)_j        for every joint j at every place
-    A forward hip carries little in standing, so she bows up to 10 deg to load it.
+    A forward hip carries little in standing, so she bows up to 10 deg to load it. The same bows load the lower back.
 
 The joint sensors, the masses, the load cells' gains and the sideways forces the cells do not feel are all a little unknown too, so they
 are unknowns of the same least squares, with PRIORS for how large each may be. Hip twist carries almost nothing in standing, so it stays
-near its prior. The lower back and the arms are not measured and stay as they are.
+near its prior. The lower back's sideways and twist motors and the arms are not measured and stay as they are.
 
-What is corrected (Measured, between the controller and her body): the tilt and leg readings are turned back; each leg joint is asked for
+What is corrected (Measured, between the controller and her body): the tilt and joint readings are turned back; each measured joint is asked for
 1 / share as much, which is right for a motor that gives a constant share of what it is asked for and still has the torque to give more;
 and the controller starts with a model of her that weighs what was measured. No one mass or leg sensor is known well, but together they
 put her centre of mass within 0.3 mm of where it is; without them it was 2 to 3 mm off sideways even with the true tilt (memo 129s).
@@ -54,6 +55,7 @@ import protobodies as pb
 import protoresult as pr
 
 LEGS = ("hip_fe", "hip_aa", "hip_ier", "knee", "ankle_pdflex", "ankle_ie")
+BACK = "lsj_fe"                        # the lower back, bending forward: the light pelvis sits between its torque and the hips' (memo 129v)
 CELL_GAIN = 0.01                       # each load cell's reading is off by up to this share (catalogue/foot.yaml: 0.5 to 1 % of full scale)
 CROUCH_DEG = (3.0, 35.0)               # the depths; the first is how she stands in every task
 # where her weight goes (m: forward, left of where she stands) and how far the trunk bows forward (deg); the bow is what loads the hips
@@ -85,12 +87,17 @@ PRIORS = {"share": 0.1, "offset_nm": 0.3, "side_n": 40.0, "twist_nm": 5.0, "bala
 
 
 class Found(NamedTuple):
-    """What the routine finds: the tilt sensor's error (rad about the pelvis's x and y axes), {leg joint: the share of the torque asked for
-    that it gives}, {leg joint: its sensor's error, rad}, {segment: how much heavier it is than her model says, relative}."""
+    """What the routine finds: the tilt sensor's error (rad about the pelvis's x and y axes), {measured joint: the share of the torque
+    asked for that it gives}, {measured joint: its sensor's error, rad}, {segment: how much heavier it is than her model says, relative}."""
     tilt: np.ndarray
     shares: dict
     sensors: dict
     masses: dict
+
+
+def measured(joint: str) -> bool:
+    """Whether the routine measures this actuated joint's strength and sensor."""
+    return joint == BACK or joint.rsplit("_", 1)[0] in LEGS
 
 
 def plan() -> list:
@@ -266,7 +273,7 @@ def _floor(robot, cells) -> dict:
 
 
 def _known(robot, x, q, cells, acc, legs, dof) -> tuple:
-    """In the posture qpos `q` seen with the tilt sensor off by x[:2] and the leg sensors by x[2:] (rad): (each leg joint's torque without
+    """In the posture qpos `q` seen with the tilt sensor off by x[:2] and the leg sensors by x[2:] (rad): (each measured joint's torque without
     the floor's sideways forces (N m), the soles' slope (rad, 4) and her centre of mass from the centre of pressure (m, 2); the floor;
     what pushes her at that acceleration)."""
     q = _turned(q, proto._root_qposadr(robot.m), x[:2])
@@ -293,7 +300,7 @@ def solve(robot, rows) -> Found:
     m, P = robot.m, PRIORS
     weighed = np.array([np.sum(r[2]) for r in rows])
     rows = [r for r, w in zip(rows, weighed) if abs(w - np.median(weighed)) < STEADY_N]
-    names = [n for n in robot.actuated if n.rsplit("_", 1)[0] in LEGS]
+    names = [n for n in robot.actuated if measured(n)]
     col = [robot.actuated.index(n) for n in names]
     dof = robot.act_dofs[col]
     legs = [int(m.jnt_qposadr[m.dof_jntid[d]]) for d in dof]
@@ -364,7 +371,7 @@ def solve(robot, rows) -> Found:
 
 
 class Corrected:
-    """The controller `module`, already reset for `model`, handed the tilt and the leg sensors turned back by what was measured, its leg
+    """The controller `module`, already reset for `model`, handed the tilt and the joint sensors turned back by what was measured, its
     torques divided by the measured shares."""
     CONTRACT = proto.CONTRACT
 
@@ -513,10 +520,11 @@ def measure_set(kinds, scale, bodies, *, jobs=4, store=None, say=None, one=measu
 
 
 def share_errors(found: dict, wrong: dict) -> dict:
-    """{leg joint kind: {mean, sd, worst} of measured minus true share, both sides of every body}; wrong: {body: what is wrong with it}."""
+    """{kind of joint: {mean, sd, worst} of measured minus true share, both sides of every body}; wrong: {body: what is wrong with it}."""
     out = {}
-    for kind in LEGS:
-        e = [f["shares"].get(j, 1.0) - (wrong[b].get("strength") or {}).get(j, 1.0) for b, f in found.items() for j in (f"{kind}_{s}" for s in proto.SIDES)]
+    for kind in (*LEGS, BACK):
+        both = [kind] if kind == BACK else [f"{kind}_{s}" for s in proto.SIDES]
+        e = [f["shares"].get(j, 1.0) - (wrong[b].get("strength") or {}).get(j, 1.0) for b, f in found.items() for j in both]
         out[kind] = {"mean": round(float(np.mean(e)), 4), "sd": round(float(np.std(e)), 4), "worst": round(float(np.max(np.abs(e))), 4)}
     return out
 
