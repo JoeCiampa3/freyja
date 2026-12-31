@@ -36,6 +36,8 @@ CONVENTIONS.md, so it works from any directory.
                                          (sim/scripts/protoselfmeasure.py); report only
     fy proto arms [--walking] [--moves a,b] [--speeds a,b] [--kg 0,1] [--replays DIR] [--dev]   arm movements at several speeds: shoulder and
                                          elbow torque, speed and acceleration (sim/scripts/protoarms.py); report only
+    fy proto chair [--seats a,b] [--seeds N] [--half] [--replays DIR] [--dev]   she stands up from a chair and sits down again: the joints'
+                                         loads (sim/scripts/protochair.py); report only
     fy runs list|show|compare|digest|envelope   read run records; digest and envelope write sim/runs/*.md
     fy roadmap validate|build|show|frontier|refs|open|fixture|notify|serve|install-hooks   the roadmap graph (tools/roadmap); serve starts the
                                          app below at its roadmap page
@@ -255,6 +257,9 @@ def run_proto(root: Path, args: list):
     if args[:1] == ["arms"]:
         import protoarms
         return protoarms.main(args[1:])
+    if args[:1] == ["chair"]:
+        import protochair
+        return protochair.main(args[1:])
     import protogate
     return protogate.main(args)
 
