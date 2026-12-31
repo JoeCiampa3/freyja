@@ -63,7 +63,33 @@ def test_the_tracked_table_is_the_one_the_tracked_results_give():
     if not path.is_file():
         pytest.skip("not written yet")
     try:
-        text = protoloads.build(REPO)
+        text = protoloads.build(REPO) + protoloads.more(REPO)
     except proto.ProtoError as e:
         pytest.skip(str(e))                                                  # a stale result is test_proto_results.py's to report
     assert path.read_text(encoding="utf-8") == text
+
+
+def _reports(tmp_path, complete=1):
+    from protostairs import FLIGHTS
+    one = {j: _load(5.0, 6.0) for j in protoloads.ORDER if j != "elbow"}
+    chair = {"worst": {"stand_up": {**one, "knee": _load(84.0, 94.0)}, "sit_down": one}}
+    stairs = {"worst": {w: {f: {**one, "knee": _load(158.0, 158.0)} for f in FLIGHTS} for w in ("up", "down")}}
+    for name, r in (("proto_chair", chair), ("proto_stairs", stairs)):
+        p = protogate.result_path("stand", False, tmp_path).with_name(f"{name}.json")
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps({"complete": complete, "inputs": {}, "runs": [{}, {}], **r}), encoding="utf-8")
+
+
+def test_chair_and_stairs_follow_in_a_table_of_their_own(tmp_path):
+    """Report only: they come from no gate, and a joint one of them does not name stays empty."""
+    assert protoloads.more(tmp_path) == ""                                   # none published: nothing said
+    _reports(tmp_path)
+    text = protoloads.more(tmp_path)
+    assert "No gate judges these" in text and "84.0 (94.0)" in text and text.count("158.0 (158.0*)") == 4
+    assert "| elbow | - |" in text
+
+
+def test_chair_and_stairs_are_refused_when_not_whole_or_stale(tmp_path):
+    _reports(tmp_path, complete=0)
+    with pytest.raises(proto.ProtoError, match="whole set"):
+        protoloads.more(tmp_path)

@@ -6,6 +6,7 @@ Reads the tracked results sim/benchmarks/proto_<milestone>.json of TASKS (their 
 gate's own cases) and writes sim/benchmarks/PROTO_LOADS.md: per joint, the larger of left and right, the torque held for 20 ms and
 the peak, the RMS torque, the peak speed and the peak positive power, per task. A number that stands at the limit the controller
 was given there (LIMIT_SHARE) is marked: the joint would have used more, so the number is the limit and not a need.
+Chair and stairs (`fy proto chair`, `fy proto stairs`, memo 129v) follow in tables of their own when they are published: no gate judges them.
 
 A failed or stale result, or one without the held torque, is an error: the table never mixes controllers. --dev reads the
 practice results under .fy-cache/proto/ and writes beside them.
@@ -102,12 +103,46 @@ def build(root=protogate.REPO, dev=False) -> str:
     return render(collect(results, params), cases)
 
 
+def more(root=protogate.REPO, dev=False) -> str:
+    """The tables of the tasks no gate judges, from their `worst` loads; "" when neither is published."""
+    at = protogate.result_path("stand", dev, root)
+    paths = [at.with_name(f"{n}.json") for n in ("proto_chair", "proto_stairs")]
+    if not all(p.is_file() for p in paths):
+        return ""
+    chair, stairs = (pr.read(p) for p in paths)
+    for p, r in zip(paths, (chair, stairs)):
+        if not r["complete"]:
+            raise proto.ProtoError(f"{p.name} is not the whole set")
+        old = [] if dev else pr.stale(r, root)
+        if old:
+            raise proto.ProtoError(f"{p.name} is stale ({', '.join(old[:3])}): rerun it first")
+    c, s = chair["worst"], stairs["worst"]
+    cols = [("standing up", c["stand_up"], 0), ("sitting down", c["sit_down"], 0)] + [(f"stairs {w}, {f}", s[w][f], 1) for f in ("ordinary", "steep") for w in ("up", "down")]
+    params = proto.load_scenario("stand")["params"]
+
+    def cell(loads, walks, joint, key, form):
+        if joint not in loads:
+            return "-"
+        v = loads[joint]
+        if key != "torque_held_20ms_nm":
+            return format(v[key], form)
+        capped = v["torque_peak_nm"] >= LIMIT_SHARE * limit(params, joint, "walk-1p4" if walks else "stand")
+        return f"{v[key]:.1f} ({v['torque_peak_nm']:.1f}{'*' if capped else ''})"
+    text = ["", "# Chair and stairs", "", f"No gate judges these: {len(chair['runs'])} runs of `fy proto chair` (seats of 40 to 46 cm) and {len(stairs['runs'])} of "
+            "`fy proto stairs` (four steps; ordinary 17 cm high and 29 cm deep, steep 19.6 and 25.4 cm). On stairs her legs have the limits of the walk at 1.4 m/s. "
+            "The larger of left and right, over all runs.", ""]
+    for title, key, form in (("Torque held for 20 ms, and in brackets the peak, N m", "torque_held_20ms_nm", ""), ("RMS torque, the rest at the end included, N m", "torque_rms_nm", ".1f"),
+                             ("Peak speed, rad/s", "speed_peak_rad_s", ".2f"), ("Peak positive power, W", "power_positive_peak_w", ".0f")):
+        text += [f"## {title}", ""] + _table(["joint"] + [n for n, _, _ in cols], [[j] + [cell(q, w, j, key, form) for _, q, w in cols] for j in ORDER])
+    return "\n".join(text).rstrip("\n") + "\n"
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="fy proto loads", description="The load table of the controller prototype, from the gate results.")
     ap.add_argument("--dev", action="store_true", help="from the practice results under .fy-cache/proto/")
     args = ap.parse_args(argv)
     try:
-        text = build(dev=args.dev)
+        text = build(dev=args.dev) + more(dev=args.dev)
     except proto.ProtoError as e:
         print(f"fy proto loads: {e}", file=sys.stderr)
         return 1
