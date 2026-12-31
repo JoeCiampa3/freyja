@@ -136,12 +136,11 @@
        "broken_rules": [
         "arm_speed",
         "cadence",
-        "mean_speed",
         "scuff"
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3224,
+       "mean_speed_mps": 1.3497,
        "outcome": "completed"
       }
      ]
@@ -371,7 +370,7 @@
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.325,
+       "mean_speed_mps": 1.3263,
        "outcome": "completed"
       }
      ]
@@ -584,7 +583,7 @@
        "broken_rules": [],
        "case": "walk-0p5",
        "ended_at_s": null,
-       "mean_speed_mps": 0.5022,
+       "mean_speed_mps": 0.5023,
        "outcome": "completed"
       }
      ]
@@ -600,7 +599,7 @@
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3396,
+       "mean_speed_mps": 1.3558,
        "outcome": "completed"
       }
      ]
@@ -765,9 +764,7 @@
      "handled": 1,
      "runs": [
       {
-       "broken_rules": [
-        "loaded_foot_roll"
-       ],
+       "broken_rules": [],
        "case": "circle-right",
        "ended_at_s": null,
        "mean_speed_mps": null,
@@ -817,7 +814,7 @@
        ],
        "case": "walk-0p5",
        "ended_at_s": null,
-       "mean_speed_mps": 0.5045,
+       "mean_speed_mps": 0.5043,
        "outcome": "completed"
       }
      ]
@@ -835,7 +832,7 @@
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3226,
+       "mean_speed_mps": 1.325,
        "outcome": "completed"
       }
      ]
@@ -1050,7 +1047,7 @@
        "broken_rules": [],
        "case": "walk-0p5",
        "ended_at_s": null,
-       "mean_speed_mps": 0.5049,
+       "mean_speed_mps": 0.5048,
        "outcome": "completed"
       }
      ]
@@ -1066,7 +1063,7 @@
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3386,
+       "mean_speed_mps": 1.3379,
        "outcome": "completed"
       }
      ]
@@ -1297,7 +1294,7 @@
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3229,
+       "mean_speed_mps": 1.3209,
        "outcome": "completed"
       }
      ]
@@ -1525,7 +1522,7 @@
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3437,
+       "mean_speed_mps": 1.3421,
        "outcome": "completed"
       }
      ]
@@ -1740,7 +1737,7 @@
        "broken_rules": [],
        "case": "walk-0p5",
        "ended_at_s": null,
-       "mean_speed_mps": 0.5022,
+       "mean_speed_mps": 0.5021,
        "outcome": "completed"
       }
      ]
@@ -1756,7 +1753,7 @@
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3182,
+       "mean_speed_mps": 1.3177,
        "outcome": "completed"
       }
      ]
@@ -1979,15 +1976,13 @@
      "runs": [
       {
        "broken_rules": [
-        "arm_speed",
         "cadence",
         "joint_range",
-        "mean_speed",
         "scuff"
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3273,
+       "mean_speed_mps": 1.332,
        "outcome": "completed"
       }
      ]
@@ -2222,7 +2217,7 @@
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3211,
+       "mean_speed_mps": 1.3204,
        "outcome": "completed"
       }
      ]
@@ -2449,7 +2444,7 @@
        "broken_rules": [],
        "case": "walk-0p5",
        "ended_at_s": null,
-       "mean_speed_mps": 0.5043,
+       "mean_speed_mps": 0.5045,
        "outcome": "completed"
       }
      ]
@@ -2461,12 +2456,13 @@
        "broken_rules": [
         "arm_speed",
         "cadence",
-        "mean_speed",
+        "flight",
+        "loaded_foot_roll",
         "scuff"
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3196,
+       "mean_speed_mps": 1.3421,
        "outcome": "completed"
       }
      ]
@@ -2685,7 +2681,7 @@
        "broken_rules": [],
        "case": "walk-0p5",
        "ended_at_s": null,
-       "mean_speed_mps": 0.5036,
+       "mean_speed_mps": 0.5037,
        "outcome": "completed"
       }
      ]
@@ -2696,12 +2692,11 @@
       {
        "broken_rules": [
         "cadence",
-        "joint_range",
         "scuff"
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.331,
+       "mean_speed_mps": 1.337,
        "outcome": "completed"
       }
      ]
@@ -2916,7 +2911,7 @@
        "broken_rules": [],
        "case": "walk-0p5",
        "ended_at_s": null,
-       "mean_speed_mps": 0.503,
+       "mean_speed_mps": 0.5031,
        "outcome": "completed"
       }
      ]
@@ -2932,7 +2927,7 @@
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3326,
+       "mean_speed_mps": 1.3339,
        "outcome": "completed"
       }
      ]
@@ -3161,7 +3156,7 @@
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3339,
+       "mean_speed_mps": 1.3351,
        "outcome": "completed"
       }
      ]
@@ -3376,7 +3371,7 @@
        ],
        "case": "walk-0p5",
        "ended_at_s": null,
-       "mean_speed_mps": 0.504,
+       "mean_speed_mps": 0.5041,
        "outcome": "completed"
       }
      ]
@@ -3392,7 +3387,7 @@
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3308,
+       "mean_speed_mps": 1.3317,
        "outcome": "completed"
       }
      ]
@@ -3630,13 +3625,13 @@
      "runs": [
       {
        "broken_rules": [
+        "arm_speed",
         "cadence",
-        "mean_speed",
         "scuff"
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.329,
+       "mean_speed_mps": 1.3553,
        "outcome": "completed"
       }
      ]
@@ -3851,7 +3846,7 @@
        ],
        "case": "walk-0p5",
        "ended_at_s": null,
-       "mean_speed_mps": 0.5031,
+       "mean_speed_mps": 0.5032,
        "outcome": "completed"
       }
      ]
@@ -3868,7 +3863,7 @@
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3261,
+       "mean_speed_mps": 1.3252,
        "outcome": "completed"
       }
      ]
@@ -4093,11 +4088,12 @@
        "broken_rules": [
         "arm_speed",
         "cadence",
+        "mean_speed",
         "scuff"
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3307,
+       "mean_speed_mps": 1.3294,
        "outcome": "completed"
       }
      ]
@@ -4335,12 +4331,11 @@
       {
        "broken_rules": [
         "cadence",
-        "mean_speed",
         "scuff"
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3211,
+       "mean_speed_mps": 1.3397,
        "outcome": "completed"
       }
      ]
@@ -4563,28 +4558,19 @@
      ]
     },
     "walk-1p4": {
-     "handled": 0,
+     "handled": 1,
      "runs": [
       {
        "broken_rules": [
-        "arm_axis_speed",
-        "arm_axis_torque",
         "arm_speed",
         "cadence",
-        "fall",
-        "final_heading",
-        "flight",
-        "foot_slip",
-        "foot_yaw_slip",
-        "joint_range",
-        "loaded_foot_roll",
         "mean_speed",
         "scuff"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 24.158,
-       "mean_speed_mps": 1.3169,
-       "outcome": "fell"
+       "ended_at_s": null,
+       "mean_speed_mps": 1.3215,
+       "outcome": "completed"
       }
      ]
     }
@@ -4798,7 +4784,7 @@
        ],
        "case": "walk-0p5",
        "ended_at_s": null,
-       "mean_speed_mps": 0.502,
+       "mean_speed_mps": 0.5019,
        "outcome": "completed"
       }
      ]
@@ -4808,7 +4794,6 @@
      "runs": [
       {
        "broken_rules": [
-        "arm_speed",
         "cadence",
         "mean_speed",
         "scuff"
@@ -5036,7 +5021,6 @@
         "final_heading",
         "flight",
         "foot_slip",
-        "foot_yaw_slip",
         "joint_range",
         "lateral_deviation",
         "leg_self_contact",
@@ -5044,8 +5028,8 @@
         "scuff"
        ],
        "case": "walk-0p5",
-       "ended_at_s": 28.956,
-       "mean_speed_mps": 0.5051,
+       "ended_at_s": 28.936,
+       "mean_speed_mps": 0.5052,
        "outcome": "fell"
       }
      ]
@@ -5055,15 +5039,13 @@
      "runs": [
       {
        "broken_rules": [
-        "arm_speed",
         "cadence",
         "loaded_foot_roll",
-        "mean_speed",
         "scuff"
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3265,
+       "mean_speed_mps": 1.3306,
        "outcome": "completed"
       }
      ]
@@ -5287,12 +5269,11 @@
       {
        "broken_rules": [
         "cadence",
-        "flight",
         "scuff"
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3412,
+       "mean_speed_mps": 1.3404,
        "outcome": "completed"
       }
      ]
@@ -5527,7 +5508,7 @@
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3298,
+       "mean_speed_mps": 1.3296,
        "outcome": "completed"
       }
      ]
@@ -5757,7 +5738,7 @@
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3094,
+       "mean_speed_mps": 1.3089,
        "outcome": "completed"
       }
      ]
@@ -5986,7 +5967,7 @@
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3486,
+       "mean_speed_mps": 1.363,
        "outcome": "completed"
       }
      ]
@@ -6211,7 +6192,7 @@
        "broken_rules": [],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3342,
+       "mean_speed_mps": 1.3359,
        "outcome": "completed"
       }
      ]
@@ -6424,7 +6405,7 @@
        "broken_rules": [],
        "case": "walk-0p5",
        "ended_at_s": null,
-       "mean_speed_mps": 0.5044,
+       "mean_speed_mps": 0.5043,
        "outcome": "completed"
       }
      ]
@@ -6439,7 +6420,7 @@
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3351,
+       "mean_speed_mps": 1.3353,
        "outcome": "completed"
       }
      ]
@@ -6604,9 +6585,7 @@
      "handled": 1,
      "runs": [
       {
-       "broken_rules": [
-        "loaded_foot_roll"
-       ],
+       "broken_rules": [],
        "case": "circle-left",
        "ended_at_s": null,
        "mean_speed_mps": null,
@@ -6673,7 +6652,7 @@
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3138,
+       "mean_speed_mps": 1.3158,
        "outcome": "completed"
       }
      ]
@@ -6888,7 +6867,7 @@
        ],
        "case": "walk-0p5",
        "ended_at_s": null,
-       "mean_speed_mps": 0.5049,
+       "mean_speed_mps": 0.505,
        "outcome": "completed"
       }
      ]
@@ -6900,14 +6879,12 @@
        "broken_rules": [
         "arm_speed",
         "cadence",
-        "lateral_deviation",
         "loaded_foot_roll",
-        "mean_speed",
         "scuff"
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3166,
+       "mean_speed_mps": 1.3321,
        "outcome": "completed"
       }
      ]
@@ -7147,7 +7124,7 @@
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.327,
+       "mean_speed_mps": 1.328,
        "outcome": "completed"
       }
      ]
@@ -7362,7 +7339,7 @@
        ],
        "case": "walk-0p5",
        "ended_at_s": null,
-       "mean_speed_mps": 0.5015,
+       "mean_speed_mps": 0.5013,
        "outcome": "completed"
       }
      ]
@@ -7379,7 +7356,7 @@
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3147,
+       "mean_speed_mps": 1.3246,
        "outcome": "completed"
       }
      ]
@@ -7609,7 +7586,7 @@
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3006,
+       "mean_speed_mps": 1.2998,
        "outcome": "completed"
       }
      ]
@@ -7822,7 +7799,7 @@
        "broken_rules": [],
        "case": "walk-0p5",
        "ended_at_s": null,
-       "mean_speed_mps": 0.5012,
+       "mean_speed_mps": 0.5011,
        "outcome": "completed"
       }
      ]
@@ -7839,7 +7816,7 @@
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3005,
+       "mean_speed_mps": 1.2998,
        "outcome": "completed"
       }
      ]
@@ -8058,30 +8035,19 @@
      ]
     },
     "walk-1p4": {
-     "handled": 0,
+     "handled": 1,
      "runs": [
       {
        "broken_rules": [
-        "arm_axis_speed",
-        "arm_axis_torque",
         "arm_speed",
         "cadence",
-        "fall",
-        "final_heading",
-        "flight",
-        "foot_slip",
-        "foot_yaw_slip",
-        "joint_range",
-        "leg_self_contact",
-        "loaded_foot_roll",
         "mean_speed",
-        "scuff",
-        "trunk_pitch_swing"
+        "scuff"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 18.904,
-       "mean_speed_mps": null,
-       "outcome": "fell"
+       "ended_at_s": null,
+       "mean_speed_mps": 1.3214,
+       "outcome": "completed"
       }
      ]
     }
@@ -8301,7 +8267,7 @@
        ],
        "case": "walk-0p5",
        "ended_at_s": null,
-       "mean_speed_mps": 0.505,
+       "mean_speed_mps": 0.5052,
        "outcome": "completed"
       }
      ]
@@ -8313,11 +8279,12 @@
        "broken_rules": [
         "arm_speed",
         "cadence",
+        "joint_range",
         "scuff"
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3317,
+       "mean_speed_mps": 1.3573,
        "outcome": "completed"
       }
      ]
@@ -8546,7 +8513,7 @@
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3092,
+       "mean_speed_mps": 1.31,
        "outcome": "completed"
       }
      ]
@@ -8775,7 +8742,7 @@
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3217,
+       "mean_speed_mps": 1.322,
        "outcome": "completed"
       }
      ]
@@ -9000,13 +8967,12 @@
      "runs": [
       {
        "broken_rules": [
-        "arm_speed",
         "cadence",
         "scuff"
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3343,
+       "mean_speed_mps": 1.334,
        "outcome": "completed"
       }
      ]
@@ -9238,29 +9204,19 @@
      ]
     },
     "walk-1p4": {
-     "handled": 0,
+     "handled": 1,
      "runs": [
       {
        "broken_rules": [
         "arm_axis_speed",
-        "arm_axis_torque",
         "arm_speed",
         "cadence",
-        "fall",
-        "final_heading",
-        "foot_slip",
-        "foot_yaw_slip",
-        "joint_range",
-        "leg_self_contact",
-        "loaded_foot_roll",
-        "mean_speed",
-        "scuff",
-        "trunk_pitch_swing"
+        "scuff"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 20.128,
-       "mean_speed_mps": null,
-       "outcome": "fell"
+       "ended_at_s": null,
+       "mean_speed_mps": 1.3583,
+       "outcome": "completed"
       }
      ]
     }
@@ -9484,7 +9440,7 @@
        ],
        "case": "walk-0p5",
        "ended_at_s": null,
-       "mean_speed_mps": 0.5051,
+       "mean_speed_mps": 0.505,
        "outcome": "completed"
       }
      ]
@@ -9496,11 +9452,13 @@
        "broken_rules": [
         "arm_speed",
         "cadence",
+        "flight",
+        "foot_slip",
         "scuff"
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3445,
+       "mean_speed_mps": 1.3648,
        "outcome": "completed"
       }
      ]
@@ -9715,7 +9673,7 @@
        "broken_rules": [],
        "case": "walk-0p5",
        "ended_at_s": null,
-       "mean_speed_mps": 0.5024,
+       "mean_speed_mps": 0.5022,
        "outcome": "completed"
       }
      ]
@@ -9727,13 +9685,12 @@
        "broken_rules": [
         "arm_speed",
         "cadence",
-        "loaded_foot_roll",
         "mean_speed",
         "scuff"
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3175,
+       "mean_speed_mps": 1.3215,
        "outcome": "completed"
       }
      ]
@@ -9952,7 +9909,7 @@
        "broken_rules": [],
        "case": "walk-0p5",
        "ended_at_s": null,
-       "mean_speed_mps": 0.5024,
+       "mean_speed_mps": 0.5023,
        "outcome": "completed"
       }
      ]
@@ -10134,7 +10091,9 @@
      "handled": 1,
      "runs": [
       {
-       "broken_rules": [],
+       "broken_rules": [
+        "loaded_foot_roll"
+       ],
        "case": "circle-right",
        "ended_at_s": null,
        "mean_speed_mps": null,
@@ -10192,12 +10151,13 @@
      "runs": [
       {
        "broken_rules": [
+        "arm_speed",
         "cadence",
         "scuff"
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3405,
+       "mean_speed_mps": 1.3524,
        "outcome": "completed"
       }
      ]
@@ -10426,7 +10386,7 @@
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3182,
+       "mean_speed_mps": 1.3189,
        "outcome": "completed"
       }
      ]
@@ -10639,7 +10599,7 @@
        "broken_rules": [],
        "case": "walk-0p5",
        "ended_at_s": null,
-       "mean_speed_mps": 0.5032,
+       "mean_speed_mps": 0.5031,
        "outcome": "completed"
       }
      ]
@@ -10655,7 +10615,7 @@
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3246,
+       "mean_speed_mps": 1.326,
        "outcome": "completed"
       }
      ]
@@ -10880,12 +10840,11 @@
        "broken_rules": [
         "arm_speed",
         "cadence",
-        "flight",
         "scuff"
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3395,
+       "mean_speed_mps": 1.3596,
        "outcome": "completed"
       }
      ]
@@ -11098,7 +11057,7 @@
        "broken_rules": [],
        "case": "walk-0p5",
        "ended_at_s": null,
-       "mean_speed_mps": 0.5042,
+       "mean_speed_mps": 0.5041,
        "outcome": "completed"
       }
      ]
@@ -11108,11 +11067,12 @@
      "runs": [
       {
        "broken_rules": [
-        "arm_speed"
+        "arm_speed",
+        "mean_speed"
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3301,
+       "mean_speed_mps": 1.3298,
        "outcome": "completed"
       }
      ]
@@ -11337,12 +11297,12 @@
        "broken_rules": [
         "arm_speed",
         "cadence",
-        "flight",
+        "mean_speed",
         "scuff"
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3318,
+       "mean_speed_mps": 1.3208,
        "outcome": "completed"
       }
      ]
@@ -11552,12 +11512,10 @@
      "handled": 1,
      "runs": [
       {
-       "broken_rules": [
-        "loaded_foot_roll"
-       ],
+       "broken_rules": [],
        "case": "walk-0p5",
        "ended_at_s": null,
-       "mean_speed_mps": 0.5041,
+       "mean_speed_mps": 0.504,
        "outcome": "completed"
       }
      ]
@@ -11575,7 +11533,7 @@
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3277,
+       "mean_speed_mps": 1.3287,
        "outcome": "completed"
       }
      ]
@@ -11805,7 +11763,7 @@
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3135,
+       "mean_speed_mps": 1.3141,
        "outcome": "completed"
       }
      ]
@@ -12027,7 +11985,7 @@
        "broken_rules": [],
        "case": "walk-0p5",
        "ended_at_s": null,
-       "mean_speed_mps": 0.5044,
+       "mean_speed_mps": 0.5043,
        "outcome": "completed"
       }
      ]
@@ -12042,7 +12000,7 @@
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3419,
+       "mean_speed_mps": 1.3572,
        "outcome": "completed"
       }
      ]
@@ -12257,7 +12215,7 @@
        ],
        "case": "walk-0p5",
        "ended_at_s": null,
-       "mean_speed_mps": 0.5021,
+       "mean_speed_mps": 0.5022,
        "outcome": "completed"
       }
      ]
@@ -12274,7 +12232,7 @@
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3204,
+       "mean_speed_mps": 1.3206,
        "outcome": "completed"
       }
      ]
@@ -12487,7 +12445,7 @@
        "broken_rules": [],
        "case": "walk-0p5",
        "ended_at_s": null,
-       "mean_speed_mps": 0.5046,
+       "mean_speed_mps": 0.5044,
        "outcome": "completed"
       }
      ]
@@ -12498,12 +12456,11 @@
       {
        "broken_rules": [
         "cadence",
-        "mean_speed",
         "scuff"
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3294,
+       "mean_speed_mps": 1.3304,
        "outcome": "completed"
       }
      ]
@@ -12651,7 +12608,7 @@
         "scuff"
        ],
        "case": "circle-left",
-       "ended_at_s": 3.641,
+       "ended_at_s": 3.638,
        "mean_speed_mps": null,
        "outcome": "fell"
       }
@@ -12992,12 +12949,12 @@
       {
        "broken_rules": [
         "cadence",
-        "mean_speed",
+        "flight",
         "scuff"
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3118,
+       "mean_speed_mps": 1.3336,
        "outcome": "completed"
       }
      ]
@@ -13226,7 +13183,7 @@
        "broken_rules": [],
        "case": "walk-0p5",
        "ended_at_s": null,
-       "mean_speed_mps": 0.5014,
+       "mean_speed_mps": 0.5013,
        "outcome": "completed"
       }
      ]
@@ -13242,7 +13199,7 @@
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3189,
+       "mean_speed_mps": 1.3129,
        "outcome": "completed"
       }
      ]
@@ -13455,7 +13412,7 @@
        "broken_rules": [],
        "case": "walk-0p5",
        "ended_at_s": null,
-       "mean_speed_mps": 0.5052,
+       "mean_speed_mps": 0.5053,
        "outcome": "completed"
       }
      ]
@@ -13466,12 +13423,13 @@
       {
        "broken_rules": [
         "cadence",
+        "flight",
         "loaded_foot_roll",
         "scuff"
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.342,
+       "mean_speed_mps": 1.3411,
        "outcome": "completed"
       }
      ]
@@ -13700,7 +13658,7 @@
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3359,
+       "mean_speed_mps": 1.3338,
        "outcome": "completed"
       }
      ]
@@ -13913,7 +13871,7 @@
        "broken_rules": [],
        "case": "walk-0p5",
        "ended_at_s": null,
-       "mean_speed_mps": 0.5033,
+       "mean_speed_mps": 0.5031,
        "outcome": "completed"
       }
      ]
@@ -13925,13 +13883,12 @@
        "broken_rules": [
         "arm_speed",
         "cadence",
-        "lateral_deviation",
         "mean_speed",
         "scuff"
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3257,
+       "mean_speed_mps": 1.3282,
        "outcome": "completed"
       }
      ]
@@ -14144,7 +14101,7 @@
        "broken_rules": [],
        "case": "walk-0p5",
        "ended_at_s": null,
-       "mean_speed_mps": 0.5011,
+       "mean_speed_mps": 0.501,
        "outcome": "completed"
       }
      ]
@@ -14154,11 +14111,11 @@
      "runs": [
       {
        "broken_rules": [
-        "mean_speed"
+        "arm_speed"
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3242,
+       "mean_speed_mps": 1.3408,
        "outcome": "completed"
       }
      ]
@@ -14600,7 +14557,7 @@
        "broken_rules": [],
        "case": "walk-0p5",
        "ended_at_s": null,
-       "mean_speed_mps": 0.5037,
+       "mean_speed_mps": 0.5036,
        "outcome": "completed"
       }
      ]
@@ -14616,7 +14573,7 @@
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3285,
+       "mean_speed_mps": 1.3274,
        "outcome": "completed"
       }
      ]
@@ -14829,7 +14786,7 @@
        "broken_rules": [],
        "case": "walk-0p5",
        "ended_at_s": null,
-       "mean_speed_mps": 0.5037,
+       "mean_speed_mps": 0.5036,
        "outcome": "completed"
       }
      ]
@@ -14844,7 +14801,7 @@
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3327,
+       "mean_speed_mps": 1.3336,
        "outcome": "completed"
       }
      ]
@@ -15080,7 +15037,7 @@
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3155,
+       "mean_speed_mps": 1.3159,
        "outcome": "completed"
       }
      ]
@@ -15293,7 +15250,7 @@
        "broken_rules": [],
        "case": "walk-0p5",
        "ended_at_s": null,
-       "mean_speed_mps": 0.5019,
+       "mean_speed_mps": 0.502,
        "outcome": "completed"
       }
      ]
@@ -15303,14 +15260,13 @@
      "runs": [
       {
        "broken_rules": [
-        "arm_speed",
         "cadence",
         "mean_speed",
         "scuff"
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3072,
+       "mean_speed_mps": 1.3077,
        "outcome": "completed"
       }
      ]
@@ -15523,7 +15479,7 @@
        "broken_rules": [],
        "case": "walk-0p5",
        "ended_at_s": null,
-       "mean_speed_mps": 0.5031,
+       "mean_speed_mps": 0.503,
        "outcome": "completed"
       }
      ]
@@ -15533,14 +15489,13 @@
      "runs": [
       {
        "broken_rules": [
-        "arm_speed",
         "cadence",
         "mean_speed",
         "scuff"
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3255,
+       "mean_speed_mps": 1.3257,
        "outcome": "completed"
       }
      ]
@@ -15759,7 +15714,7 @@
        "broken_rules": [],
        "case": "walk-0p5",
        "ended_at_s": null,
-       "mean_speed_mps": 0.5031,
+       "mean_speed_mps": 0.5032,
        "outcome": "completed"
       }
      ]
@@ -15770,12 +15725,11 @@
       {
        "broken_rules": [
         "cadence",
-        "mean_speed",
         "scuff"
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.316,
+       "mean_speed_mps": 1.3397,
        "outcome": "completed"
       }
      ]
@@ -16011,14 +15965,12 @@
      "runs": [
       {
        "broken_rules": [
-        "arm_speed",
         "cadence",
-        "mean_speed",
         "scuff"
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3255,
+       "mean_speed_mps": 1.3521,
        "outcome": "completed"
       }
      ]
@@ -16231,7 +16183,7 @@
        "broken_rules": [],
        "case": "walk-0p5",
        "ended_at_s": null,
-       "mean_speed_mps": 0.5009,
+       "mean_speed_mps": 0.5008,
        "outcome": "completed"
       }
      ]
@@ -16246,7 +16198,7 @@
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3332,
+       "mean_speed_mps": 1.334,
        "outcome": "completed"
       }
      ]
@@ -16476,7 +16428,7 @@
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3247,
+       "mean_speed_mps": 1.3271,
        "outcome": "completed"
       }
      ]
@@ -16638,26 +16590,16 @@
    },
    "tasks": {
     "circle": {
-     "handled": 0,
+     "handled": 1,
      "runs": [
       {
        "broken_rules": [
-        "arm_axis_speed",
-        "arm_axis_torque",
-        "arm_speed",
-        "fall",
-        "flight",
-        "foot_slip",
-        "foot_yaw_slip",
-        "heading_change",
-        "joint_range",
-        "loaded_foot_roll",
-        "scuff"
+        "loaded_foot_roll"
        ],
        "case": "circle-right",
-       "ended_at_s": 16.718,
+       "ended_at_s": null,
        "mean_speed_mps": null,
-       "outcome": "fell"
+       "outcome": "completed"
       }
      ]
     },
@@ -16713,11 +16655,12 @@
        "broken_rules": [
         "arm_speed",
         "cadence",
+        "flight",
         "scuff"
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3406,
+       "mean_speed_mps": 1.3633,
        "outcome": "completed"
       }
      ]
@@ -16930,7 +16873,7 @@
        "broken_rules": [],
        "case": "walk-0p5",
        "ended_at_s": null,
-       "mean_speed_mps": 0.5015,
+       "mean_speed_mps": 0.5016,
        "outcome": "completed"
       }
      ]
@@ -16946,7 +16889,7 @@
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3264,
+       "mean_speed_mps": 1.3282,
        "outcome": "completed"
       }
      ]
@@ -17167,19 +17110,29 @@
      ]
     },
     "walk-1p4": {
-     "handled": 1,
+     "handled": 0,
      "runs": [
       {
        "broken_rules": [
+        "arm_axis_speed",
+        "arm_axis_torque",
         "arm_speed",
         "cadence",
+        "fall",
+        "final_heading",
+        "flight",
+        "foot_slip",
+        "foot_yaw_slip",
+        "joint_range",
+        "lateral_deviation",
+        "loaded_foot_roll",
         "mean_speed",
         "scuff"
        ],
        "case": "walk-1p4",
-       "ended_at_s": null,
-       "mean_speed_mps": 1.3088,
-       "outcome": "completed"
+       "ended_at_s": 25.617,
+       "mean_speed_mps": 1.3099,
+       "outcome": "fell"
       }
      ]
     }
@@ -17401,7 +17354,7 @@
        "broken_rules": [],
        "case": "walk-0p5",
        "ended_at_s": null,
-       "mean_speed_mps": 0.5045,
+       "mean_speed_mps": 0.5044,
        "outcome": "completed"
       }
      ]
@@ -17411,12 +17364,13 @@
      "runs": [
       {
        "broken_rules": [
+        "arm_speed",
         "cadence",
         "scuff"
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3401,
+       "mean_speed_mps": 1.3586,
        "outcome": "completed"
       }
      ]
@@ -17629,7 +17583,7 @@
        "broken_rules": [],
        "case": "walk-0p5",
        "ended_at_s": null,
-       "mean_speed_mps": 0.5022,
+       "mean_speed_mps": 0.5021,
        "outcome": "completed"
       }
      ]
@@ -17644,7 +17598,7 @@
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3347,
+       "mean_speed_mps": 1.3369,
        "outcome": "completed"
       }
      ]
@@ -17857,7 +17811,7 @@
        "broken_rules": [],
        "case": "walk-0p5",
        "ended_at_s": null,
-       "mean_speed_mps": 0.5029,
+       "mean_speed_mps": 0.5027,
        "outcome": "completed"
       }
      ]
@@ -17873,7 +17827,7 @@
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3212,
+       "mean_speed_mps": 1.32,
        "outcome": "completed"
       }
      ]
@@ -18097,20 +18051,20 @@
       {
        "broken_rules": [
         "arm_axis_speed",
-        "arm_axis_torque",
         "arm_speed",
         "cadence",
         "fall",
         "foot_slip",
         "foot_yaw_slip",
         "joint_range",
+        "lateral_deviation",
         "loaded_foot_roll",
         "mean_speed",
         "scuff",
         "trunk_pitch_swing"
        ],
        "case": "walk-1p4",
-       "ended_at_s": 7.155,
+       "ended_at_s": 8.484,
        "mean_speed_mps": null,
        "outcome": "fell"
       }
@@ -18339,7 +18293,7 @@
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3378,
+       "mean_speed_mps": 1.3388,
        "outcome": "completed"
       }
      ]
@@ -18809,7 +18763,7 @@
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3174,
+       "mean_speed_mps": 1.3169,
        "outcome": "completed"
       }
      ]
@@ -19038,7 +18992,7 @@
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3179,
+       "mean_speed_mps": 1.3192,
        "outcome": "completed"
       }
      ]
@@ -19253,7 +19207,7 @@
        "broken_rules": [],
        "case": "walk-0p5",
        "ended_at_s": null,
-       "mean_speed_mps": 0.5019,
+       "mean_speed_mps": 0.5018,
        "outcome": "completed"
       }
      ]
@@ -19263,14 +19217,15 @@
      "runs": [
       {
        "broken_rules": [
+        "arm_speed",
         "cadence",
         "foot_slip",
-        "mean_speed",
+        "lateral_deviation",
         "scuff"
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3178,
+       "mean_speed_mps": 1.3321,
        "outcome": "completed"
       }
      ]
@@ -19511,7 +19466,7 @@
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3194,
+       "mean_speed_mps": 1.3192,
        "outcome": "completed"
       }
      ]
@@ -19734,13 +19689,12 @@
      "runs": [
       {
        "broken_rules": [
-        "arm_speed",
         "cadence",
         "scuff"
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3406,
+       "mean_speed_mps": 1.3395,
        "outcome": "completed"
       }
      ]
@@ -19953,7 +19907,7 @@
        "broken_rules": [],
        "case": "walk-0p5",
        "ended_at_s": null,
-       "mean_speed_mps": 0.5005,
+       "mean_speed_mps": 0.5004,
        "outcome": "completed"
       }
      ]
@@ -19968,7 +19922,7 @@
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3318,
+       "mean_speed_mps": 1.3326,
        "outcome": "completed"
       }
      ]
@@ -20193,12 +20147,11 @@
        "broken_rules": [
         "arm_speed",
         "cadence",
-        "mean_speed",
         "scuff"
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3297,
+       "mean_speed_mps": 1.3512,
        "outcome": "completed"
       }
      ]
@@ -20423,7 +20376,7 @@
        "broken_rules": [],
        "case": "walk-0p5",
        "ended_at_s": null,
-       "mean_speed_mps": 0.5012,
+       "mean_speed_mps": 0.5013,
        "outcome": "completed"
       }
      ]
@@ -20439,7 +20392,7 @@
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3305,
+       "mean_speed_mps": 1.3323,
        "outcome": "completed"
       }
      ]
@@ -20652,7 +20605,7 @@
        "broken_rules": [],
        "case": "walk-0p5",
        "ended_at_s": null,
-       "mean_speed_mps": 0.5019,
+       "mean_speed_mps": 0.502,
        "outcome": "completed"
       }
      ]
@@ -20663,13 +20616,11 @@
       {
        "broken_rules": [
         "cadence",
-        "joint_range",
-        "loaded_foot_roll",
         "scuff"
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3322,
+       "mean_speed_mps": 1.3312,
        "outcome": "completed"
       }
      ]
@@ -20899,11 +20850,12 @@
       {
        "broken_rules": [
         "cadence",
+        "loaded_foot_roll",
         "scuff"
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.341,
+       "mean_speed_mps": 1.3416,
        "outcome": "completed"
       }
      ]
@@ -21132,7 +21084,7 @@
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3156,
+       "mean_speed_mps": 1.3143,
        "outcome": "completed"
       }
      ]
@@ -21365,7 +21317,7 @@
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3244,
+       "mean_speed_mps": 1.3253,
        "outcome": "completed"
       }
      ]
@@ -21578,7 +21530,7 @@
        "broken_rules": [],
        "case": "walk-0p5",
        "ended_at_s": null,
-       "mean_speed_mps": 0.5027,
+       "mean_speed_mps": 0.5024,
        "outcome": "completed"
       }
      ]
@@ -21588,12 +21540,13 @@
      "runs": [
       {
        "broken_rules": [
+        "arm_speed",
         "cadence",
         "scuff"
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3326,
+       "mean_speed_mps": 1.3539,
        "outcome": "completed"
       }
      ]
@@ -21806,7 +21759,7 @@
        "broken_rules": [],
        "case": "walk-0p5",
        "ended_at_s": null,
-       "mean_speed_mps": 0.5018,
+       "mean_speed_mps": 0.5017,
        "outcome": "completed"
       }
      ]
@@ -21823,7 +21776,7 @@
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3446,
+       "mean_speed_mps": 1.3444,
        "outcome": "completed"
       }
      ]
@@ -22042,7 +21995,7 @@
        "broken_rules": [],
        "case": "walk-0p5",
        "ended_at_s": null,
-       "mean_speed_mps": 0.5046,
+       "mean_speed_mps": 0.5044,
        "outcome": "completed"
       }
      ]
@@ -22057,7 +22010,7 @@
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3366,
+       "mean_speed_mps": 1.336,
        "outcome": "completed"
       }
      ]
@@ -22301,7 +22254,7 @@
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3288,
+       "mean_speed_mps": 1.328,
        "outcome": "completed"
       }
      ]
@@ -22466,7 +22419,9 @@
      "handled": 1,
      "runs": [
       {
-       "broken_rules": [],
+       "broken_rules": [
+        "loaded_foot_roll"
+       ],
        "case": "circle-left",
        "ended_at_s": null,
        "mean_speed_mps": null,
@@ -22514,7 +22469,7 @@
        "broken_rules": [],
        "case": "walk-0p5",
        "ended_at_s": null,
-       "mean_speed_mps": 0.503,
+       "mean_speed_mps": 0.5031,
        "outcome": "completed"
       }
      ]
@@ -22526,13 +22481,12 @@
        "broken_rules": [
         "arm_speed",
         "cadence",
-        "loaded_foot_roll",
         "mean_speed",
         "scuff"
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3233,
+       "mean_speed_mps": 1.3277,
        "outcome": "completed"
       }
      ]
@@ -22974,7 +22928,7 @@
        "broken_rules": [],
        "case": "walk-0p5",
        "ended_at_s": null,
-       "mean_speed_mps": 0.504,
+       "mean_speed_mps": 0.5039,
        "outcome": "completed"
       }
      ]
@@ -22991,7 +22945,7 @@
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.3248,
+       "mean_speed_mps": 1.326,
        "outcome": "completed"
       }
      ]
@@ -23224,7 +23178,7 @@
        ],
        "case": "walk-1p4",
        "ended_at_s": null,
-       "mean_speed_mps": 1.319,
+       "mean_speed_mps": 1.3181,
        "outcome": "completed"
       }
      ]
@@ -23325,18 +23279,19 @@
  "dev": 0,
  "generated_by": "fy proto selfmeasure (all-self-measured)",
  "handled": {
-  "circle": 97,
+  "circle": 98,
   "shoves": 98,
   "walk-0p5": 97,
-  "walk-1p4": 94
+  "walk-1p4": 96
  },
- "handled_all_tasks": 92,
+ "handled_all_tasks": 95,
  "inputs": {
   "controllers": {
-   "sim/controllers/wbc.py": "995498ba0512feb6",
+   "sim/controllers/wbc.py": "5a18f0d48209ef03",
    "sim/controllers/wbc_arms.py": "45770ab60bc61ce5",
    "sim/controllers/wbc_balance.py": "3b71397f22fd6c7d",
    "sim/controllers/wbc_dual.py": "acc37d6cc34583c9",
+   "sim/controllers/wbc_ground.py": "e3a3dcf88628f34d",
    "sim/controllers/wbc_learn.py": "00e34a38eb7b1f01",
    "sim/controllers/wbc_model.py": "5e53520e4e024cc8",
    "sim/controllers/wbc_qp.py": "89b371bb749b3b82",
@@ -23368,10 +23323,10 @@
    "sim/scenarios/proto/arm_limits.yaml": "959e2a55fb0557a7",
    "sim/scenarios/proto/learned.yaml": "c608edd6dac947ed",
    "sim/scenarios/proto/options.yaml": "802c94615273931f",
-   "sim/scenarios/proto/stand.yaml": "44cd816bd2b28071",
-   "sim/scenarios/proto/turn.yaml": "8e6102df7b418982",
-   "sim/scenarios/proto/walk-0p5.yaml": "a0f9ac5262332d23",
-   "sim/scenarios/proto/walk-1p4.yaml": "fcac68511ae95070"
+   "sim/scenarios/proto/stand.yaml": "7ddb3791197f7f11",
+   "sim/scenarios/proto/turn.yaml": "7e055a50417b35a4",
+   "sim/scenarios/proto/walk-0p5.yaml": "e71a80bfa86031b7",
+   "sim/scenarios/proto/walk-1p4.yaml": "717f29ce11a422e3"
   }
  },
  "kinds": [
