@@ -1,0 +1,2332 @@
+{
+ "complete": 1,
+ "dev": 0,
+ "generated_by": "fy proto chair --half",
+ "half_timestep": 1,
+ "inputs": {
+  "controllers": {
+   "sim/controllers/wbc.py": "8ffbbab9add22862",
+   "sim/controllers/wbc_arms.py": "45770ab60bc61ce5",
+   "sim/controllers/wbc_balance.py": "3b71397f22fd6c7d",
+   "sim/controllers/wbc_dual.py": "acc37d6cc34583c9",
+   "sim/controllers/wbc_ground.py": "e3a3dcf88628f34d",
+   "sim/controllers/wbc_learn.py": "00e34a38eb7b1f01",
+   "sim/controllers/wbc_model.py": "5e53520e4e024cc8",
+   "sim/controllers/wbc_qp.py": "89b371bb749b3b82",
+   "sim/controllers/wbc_rise.py": "354de339a4298c73",
+   "sim/controllers/wbc_stairs.py": "f9f50cf2e749c09e",
+   "sim/controllers/wbc_step.py": "9d8713bc5b9876ae",
+   "sim/controllers/wbc_walk.py": "99a8d62fc463d88b"
+  },
+  "gates": {
+   "sim/scenarios/proto/gates.yaml": "8e5defeeba00460d"
+  },
+  "harness": {
+   "sim/scripts/leanpose.py": "e7c02ba733449509",
+   "sim/scripts/proto.py": "b62b6ec4bd534735",
+   "sim/scripts/protochair.py": "046c665bd4a52d17",
+   "sim/scripts/protogate.py": "655309d341723ce8",
+   "sim/scripts/protoresult.py": "a43fe4157520b910",
+   "sim/scripts/simrun.py": "c0e4129d8d379c06"
+  },
+  "metrics": {
+   "sim/scripts/protometrics.py": "949ad31b9ea90839",
+   "sim/scripts/protoplants.py": "99a0506474c06b83"
+  },
+  "model": {
+   "params/snapshot.csv": "08f442c49af1f9c0",
+   "sim/models/freyja.xml": "a13a1de34867fef2"
+  },
+  "scenarios": {
+   "sim/scenarios/proto/arm_limits.yaml": "959e2a55fb0557a7",
+   "sim/scenarios/proto/chair.yaml": "ec9f3da6a8aeac42",
+   "sim/scenarios/proto/learned.yaml": "c608edd6dac947ed",
+   "sim/scenarios/proto/options.yaml": "802c94615273931f",
+   "sim/scenarios/proto/stand.yaml": "7ddb3791197f7f11"
+  }
+ },
+ "runs": [
+  {
+   "arm_body_contact_steps": 0,
+   "broken_rules": [],
+   "outcome": "completed",
+   "resting_on_feet_n": 165.3382,
+   "resting_on_seat_n": 471.7102,
+   "seat_force_peak_n": 586.3334,
+   "seat_landing_speed_mps": 0.03386102,
+   "seat_m": 0.4,
+   "seed": 0,
+   "sit_down": {
+    "chest_lean_deg": 64.32488,
+    "hip_travel_m": -0.4144517,
+    "loads": {
+     "ankle_ie": {
+      "power_positive_peak_w": 0.003336216,
+      "speed_peak_rad_s": 0.01190212,
+      "torque_held_20ms_nm": 0.2701398,
+      "torque_peak_nm": 0.3255927,
+      "torque_rms_nm": 0.05580819
+     },
+     "ankle_pdflex": {
+      "power_positive_peak_w": 2.871113,
+      "speed_peak_rad_s": 0.4157842,
+      "torque_held_20ms_nm": 14.91882,
+      "torque_peak_nm": 14.95007,
+      "torque_rms_nm": 6.217545
+     },
+     "elbow": {
+      "power_positive_peak_w": 0.5759975,
+      "speed_peak_rad_s": 1.340739,
+      "torque_held_20ms_nm": 1.925587,
+      "torque_peak_nm": 1.926311,
+      "torque_rms_nm": 1.467451
+     },
+     "hip_aa": {
+      "power_positive_peak_w": 0.06706972,
+      "speed_peak_rad_s": 0.02019505,
+      "torque_held_20ms_nm": 3.247363,
+      "torque_peak_nm": 3.798044,
+      "torque_rms_nm": 0.6846907
+     },
+     "hip_fe": {
+      "power_positive_peak_w": 54.35461,
+      "speed_peak_rad_s": 3.792594,
+      "torque_held_20ms_nm": 84.68424,
+      "torque_peak_nm": 84.88799,
+      "torque_rms_nm": 28.11327
+     },
+     "hip_ier": {
+      "power_positive_peak_w": 0.03659014,
+      "speed_peak_rad_s": 0.02501771,
+      "torque_held_20ms_nm": 1.667076,
+      "torque_peak_nm": 1.667324,
+      "torque_rms_nm": 0.9650926
+     },
+     "knee": {
+      "power_positive_peak_w": 3.987463,
+      "speed_peak_rad_s": 2.61068,
+      "torque_held_20ms_nm": 71.16685,
+      "torque_peak_nm": 71.20579,
+      "torque_rms_nm": 24.20257
+     },
+     "lsj_ax": {
+      "power_positive_peak_w": 0.00118217,
+      "speed_peak_rad_s": 0.02174233,
+      "torque_held_20ms_nm": 0.1099248,
+      "torque_peak_nm": 0.1101053,
+      "torque_rms_nm": 0.04050626
+     },
+     "lsj_fe": {
+      "power_positive_peak_w": 50.5111,
+      "speed_peak_rad_s": 1.3362,
+      "torque_held_20ms_nm": 136.5066,
+      "torque_peak_nm": 136.8283,
+      "torque_rms_nm": 47.098
+     },
+     "lsj_lat": {
+      "power_positive_peak_w": 0.008124857,
+      "speed_peak_rad_s": 0.01819804,
+      "torque_held_20ms_nm": 0.4065398,
+      "torque_peak_nm": 0.6127581,
+      "torque_rms_nm": 0.1041232
+     },
+     "shoulder_aa": {
+      "power_positive_peak_w": 0.000522662,
+      "speed_peak_rad_s": 0.004731898,
+      "torque_held_20ms_nm": 0.1722375,
+      "torque_peak_nm": 0.1939888,
+      "torque_rms_nm": 0.09658482
+     },
+     "shoulder_fe": {
+      "power_positive_peak_w": 0.09479594,
+      "speed_peak_rad_s": 0.6068516,
+      "torque_held_20ms_nm": 3.903225,
+      "torque_peak_nm": 3.906362,
+      "torque_rms_nm": 3.092909
+     },
+     "shoulder_ier": {
+      "power_positive_peak_w": 0.000167489,
+      "speed_peak_rad_s": 0.004442673,
+      "torque_held_20ms_nm": 0.06590192,
+      "torque_peak_nm": 0.06592804,
+      "torque_rms_nm": 0.04395946
+     },
+     "toe": {
+      "power_positive_peak_w": 0.0,
+      "speed_peak_rad_s": 0.1139715,
+      "torque_held_20ms_nm": 0.0,
+      "torque_peak_nm": 0.0,
+      "torque_rms_nm": 0.0
+     }
+    },
+    "reached": true,
+    "rest_speed_mps": 0.01045927,
+    "seconds": 1.171,
+    "sole_lift_mm": 0.0,
+    "sole_move_mm": 5.938447
+   },
+   "solver_warnings": 0,
+   "stand_up": {
+    "chest_lean_deg": 64.96157,
+    "hip_travel_m": 0.4144423,
+    "loads": {
+     "ankle_ie": {
+      "power_positive_peak_w": 0.00192735,
+      "speed_peak_rad_s": 0.0175596,
+      "torque_held_20ms_nm": 0.1470581,
+      "torque_peak_nm": 0.183899,
+      "torque_rms_nm": 0.0635758
+     },
+     "ankle_pdflex": {
+      "power_positive_peak_w": 6.936612,
+      "speed_peak_rad_s": 0.4245249,
+      "torque_held_20ms_nm": 16.31785,
+      "torque_peak_nm": 16.38241,
+      "torque_rms_nm": 10.27553
+     },
+     "elbow": {
+      "power_positive_peak_w": 0.315526,
+      "speed_peak_rad_s": 1.344355,
+      "torque_held_20ms_nm": 1.958259,
+      "torque_peak_nm": 2.308425,
+      "torque_rms_nm": 0.7962153
+     },
+     "hip_aa": {
+      "power_positive_peak_w": 0.01917268,
+      "speed_peak_rad_s": 0.039642,
+      "torque_held_20ms_nm": 1.762199,
+      "torque_peak_nm": 1.762867,
+      "torque_rms_nm": 1.209782
+     },
+     "hip_fe": {
+      "power_positive_peak_w": 207.5182,
+      "speed_peak_rad_s": 3.806911,
+      "torque_held_20ms_nm": 84.94946,
+      "torque_peak_nm": 85.1439,
+      "torque_rms_nm": 26.12267
+     },
+     "hip_ier": {
+      "power_positive_peak_w": 0.04268721,
+      "speed_peak_rad_s": 0.02529457,
+      "torque_held_20ms_nm": 3.257547,
+      "torque_peak_nm": 3.77617,
+      "torque_rms_nm": 0.8752163
+     },
+     "knee": {
+      "power_positive_peak_w": 92.25999,
+      "speed_peak_rad_s": 2.605663,
+      "torque_held_20ms_nm": 83.03927,
+      "torque_peak_nm": 91.99092,
+      "torque_rms_nm": 24.21486
+     },
+     "lsj_ax": {
+      "power_positive_peak_w": 0.002384389,
+      "speed_peak_rad_s": 0.02847012,
+      "torque_held_20ms_nm": 0.1234257,
+      "torque_peak_nm": 0.1240412,
+      "torque_rms_nm": 0.03732248
+     },
+     "lsj_fe": {
+      "power_positive_peak_w": 88.37648,
+      "speed_peak_rad_s": 1.163482,
+      "torque_held_20ms_nm": 136.0687,
+      "torque_peak_nm": 136.406,
+      "torque_rms_nm": 45.29318
+     },
+     "lsj_lat": {
+      "power_positive_peak_w": 0.03357042,
+      "speed_peak_rad_s": 0.03725795,
+      "torque_held_20ms_nm": 0.3411054,
+      "torque_peak_nm": 0.9018945,
+      "torque_rms_nm": 0.1075776
+     },
+     "shoulder_aa": {
+      "power_positive_peak_w": 0.0004339338,
+      "speed_peak_rad_s": 0.004241969,
+      "torque_held_20ms_nm": 0.1769624,
+      "torque_peak_nm": 0.1993514,
+      "torque_rms_nm": 0.1113719
+     },
+     "shoulder_fe": {
+      "power_positive_peak_w": 2.242593,
+      "speed_peak_rad_s": 0.6061499,
+      "torque_held_20ms_nm": 4.084358,
+      "torque_peak_nm": 4.087534,
+      "torque_rms_nm": 2.010705
+     },
+     "shoulder_ier": {
+      "power_positive_peak_w": 0.0002654881,
+      "speed_peak_rad_s": 0.006207481,
+      "torque_held_20ms_nm": 0.0601678,
+      "torque_peak_nm": 0.06017713,
+      "torque_rms_nm": 0.02765625
+     },
+     "toe": {
+      "power_positive_peak_w": 0.0,
+      "speed_peak_rad_s": 0.1042575,
+      "torque_held_20ms_nm": 0.0,
+      "torque_peak_nm": 0.0,
+      "torque_rms_nm": 0.0
+     }
+    },
+    "reached": true,
+    "rest_speed_mps": 0.001757383,
+    "seconds": 1.71,
+    "sole_lift_mm": 0.0,
+    "sole_move_mm": 5.603831
+   },
+   "weight_n": 637.0124
+  },
+  {
+   "arm_body_contact_steps": 0,
+   "broken_rules": [],
+   "outcome": "completed",
+   "resting_on_feet_n": 165.3361,
+   "resting_on_seat_n": 471.7123,
+   "seat_force_peak_n": 586.3335,
+   "seat_landing_speed_mps": 0.03386636,
+   "seat_m": 0.4,
+   "seed": 1,
+   "sit_down": {
+    "chest_lean_deg": 64.32092,
+    "hip_travel_m": -0.4144036,
+    "loads": {
+     "ankle_ie": {
+      "power_positive_peak_w": 0.000622102,
+      "speed_peak_rad_s": 0.004440415,
+      "torque_held_20ms_nm": 0.1400942,
+      "torque_peak_nm": 0.1561749,
+      "torque_rms_nm": 0.05563951
+     },
+     "ankle_pdflex": {
+      "power_positive_peak_w": 2.866509,
+      "speed_peak_rad_s": 0.4168805,
+      "torque_held_20ms_nm": 14.92671,
+      "torque_peak_nm": 14.95843,
+      "torque_rms_nm": 6.231682
+     },
+     "elbow": {
+      "power_positive_peak_w": 0.5760856,
+      "speed_peak_rad_s": 1.340744,
+      "torque_held_20ms_nm": 1.925567,
+      "torque_peak_nm": 1.926289,
+      "torque_rms_nm": 1.467461
+     },
+     "hip_aa": {
+      "power_positive_peak_w": 0.01520483,
+      "speed_peak_rad_s": 0.01536453,
+      "torque_held_20ms_nm": 1.908628,
+      "torque_peak_nm": 2.104455,
+      "torque_rms_nm": 0.544449
+     },
+     "hip_fe": {
+      "power_positive_peak_w": 54.2549,
+      "speed_peak_rad_s": 3.793115,
+      "torque_held_20ms_nm": 84.45765,
+      "torque_peak_nm": 84.65927,
+      "torque_rms_nm": 28.04664
+     },
+     "hip_ier": {
+      "power_positive_peak_w": 0.04152108,
+      "speed_peak_rad_s": 0.03384819,
+      "torque_held_20ms_nm": 1.322991,
+      "torque_peak_nm": 1.323127,
+      "torque_rms_nm": 0.8395653
+     },
+     "knee": {
+      "power_positive_peak_w": 4.012291,
+      "speed_peak_rad_s": 2.611861,
+      "torque_held_20ms_nm": 71.57523,
+      "torque_peak_nm": 71.61435,
+      "torque_rms_nm": 24.41145
+     },
+     "lsj_ax": {
+      "power_positive_peak_w": 0.006495242,
+      "speed_peak_rad_s": 0.02946272,
+      "torque_held_20ms_nm": 0.1174261,
+      "torque_peak_nm": 0.2254681,
+      "torque_rms_nm": 0.04492406
+     },
+     "lsj_fe": {
+      "power_positive_peak_w": 50.44778,
+      "speed_peak_rad_s": 1.336024,
+      "torque_held_20ms_nm": 136.4951,
+      "torque_peak_nm": 136.8175,
+      "torque_rms_nm": 47.09541
+     },
+     "lsj_lat": {
+      "power_positive_peak_w": 0.001540849,
+      "speed_peak_rad_s": 0.02453989,
+      "torque_held_20ms_nm": 0.2086423,
+      "torque_peak_nm": 0.2345752,
+      "torque_rms_nm": 0.07917723
+     },
+     "shoulder_aa": {
+      "power_positive_peak_w": 0.0007047062,
+      "speed_peak_rad_s": 0.006394526,
+      "torque_held_20ms_nm": 0.1404199,
+      "torque_peak_nm": 0.1495556,
+      "torque_rms_nm": 0.09686933
+     },
+     "shoulder_fe": {
+      "power_positive_peak_w": 0.09453032,
+      "speed_peak_rad_s": 0.6068535,
+      "torque_held_20ms_nm": 3.902671,
+      "torque_peak_nm": 3.905783,
+      "torque_rms_nm": 3.092997
+     },
+     "shoulder_ier": {
+      "power_positive_peak_w": 0.0001704936,
+      "speed_peak_rad_s": 0.004523089,
+      "torque_held_20ms_nm": 0.0658553,
+      "torque_peak_nm": 0.06587986,
+      "torque_rms_nm": 0.04394951
+     },
+     "toe": {
+      "power_positive_peak_w": 0.0,
+      "speed_peak_rad_s": 0.1148896,
+      "torque_held_20ms_nm": 0.0,
+      "torque_peak_nm": 0.0,
+      "torque_rms_nm": 0.0
+     }
+    },
+    "reached": true,
+    "rest_speed_mps": 0.01045565,
+    "seconds": 1.171,
+    "sole_lift_mm": 0.0,
+    "sole_move_mm": 5.94631
+   },
+   "solver_warnings": 0,
+   "stand_up": {
+    "chest_lean_deg": 64.25478,
+    "hip_travel_m": 0.4143929,
+    "loads": {
+     "ankle_ie": {
+      "power_positive_peak_w": 0.00237462,
+      "speed_peak_rad_s": 0.0166512,
+      "torque_held_20ms_nm": 0.1529288,
+      "torque_peak_nm": 0.2062179,
+      "torque_rms_nm": 0.0663637
+     },
+     "ankle_pdflex": {
+      "power_positive_peak_w": 6.946952,
+      "speed_peak_rad_s": 0.4296972,
+      "torque_held_20ms_nm": 16.09756,
+      "torque_peak_nm": 16.16709,
+      "torque_rms_nm": 10.30093
+     },
+     "elbow": {
+      "power_positive_peak_w": 0.3042097,
+      "speed_peak_rad_s": 1.344069,
+      "torque_held_20ms_nm": 1.991949,
+      "torque_peak_nm": 2.358583,
+      "torque_rms_nm": 0.8008159
+     },
+     "hip_aa": {
+      "power_positive_peak_w": 0.01153552,
+      "speed_peak_rad_s": 0.03438489,
+      "torque_held_20ms_nm": 1.37635,
+      "torque_peak_nm": 1.376601,
+      "torque_rms_nm": 1.012643
+     },
+     "hip_fe": {
+      "power_positive_peak_w": 203.8897,
+      "speed_peak_rad_s": 3.784189,
+      "torque_held_20ms_nm": 83.63196,
+      "torque_peak_nm": 83.83447,
+      "torque_rms_nm": 25.94008
+     },
+     "hip_ier": {
+      "power_positive_peak_w": 0.06489715,
+      "speed_peak_rad_s": 0.03474205,
+      "torque_held_20ms_nm": 3.100205,
+      "torque_peak_nm": 3.65109,
+      "torque_rms_nm": 0.7589859
+     },
+     "knee": {
+      "power_positive_peak_w": 93.39901,
+      "speed_peak_rad_s": 2.609328,
+      "torque_held_20ms_nm": 85.15692,
+      "torque_peak_nm": 94.94882,
+      "torque_rms_nm": 24.63888
+     },
+     "lsj_ax": {
+      "power_positive_peak_w": 0.004035154,
+      "speed_peak_rad_s": 0.02089957,
+      "torque_held_20ms_nm": 0.141266,
+      "torque_peak_nm": 0.2065534,
+      "torque_rms_nm": 0.04622716
+     },
+     "lsj_fe": {
+      "power_positive_peak_w": 86.40493,
+      "speed_peak_rad_s": 1.140689,
+      "torque_held_20ms_nm": 134.3761,
+      "torque_peak_nm": 134.7233,
+      "torque_rms_nm": 44.92459
+     },
+     "lsj_lat": {
+      "power_positive_peak_w": 0.02900913,
+      "speed_peak_rad_s": 0.03906232,
+      "torque_held_20ms_nm": 0.7048313,
+      "torque_peak_nm": 1.082451,
+      "torque_rms_nm": 0.1318937
+     },
+     "shoulder_aa": {
+      "power_positive_peak_w": 0.0009375451,
+      "speed_peak_rad_s": 0.007342547,
+      "torque_held_20ms_nm": 0.1899455,
+      "torque_peak_nm": 0.2184216,
+      "torque_rms_nm": 0.1106822
+     },
+     "shoulder_fe": {
+      "power_positive_peak_w": 2.199752,
+      "speed_peak_rad_s": 0.6059355,
+      "torque_held_20ms_nm": 4.004279,
+      "torque_peak_nm": 4.007026,
+      "torque_rms_nm": 1.999629
+     },
+     "shoulder_ier": {
+      "power_positive_peak_w": 0.0002287913,
+      "speed_peak_rad_s": 0.007320241,
+      "torque_held_20ms_nm": 0.05989279,
+      "torque_peak_nm": 0.0599022,
+      "torque_rms_nm": 0.02755722
+     },
+     "toe": {
+      "power_positive_peak_w": 0.0,
+      "speed_peak_rad_s": 0.1231128,
+      "torque_held_20ms_nm": 0.0,
+      "torque_peak_nm": 0.0,
+      "torque_rms_nm": 0.0
+     }
+    },
+    "reached": true,
+    "rest_speed_mps": 0.001483839,
+    "seconds": 1.709,
+    "sole_lift_mm": 0.0,
+    "sole_move_mm": 5.612585
+   },
+   "weight_n": 637.0124
+  },
+  {
+   "arm_body_contact_steps": 0,
+   "broken_rules": [],
+   "outcome": "completed",
+   "resting_on_feet_n": 165.3256,
+   "resting_on_seat_n": 471.7229,
+   "seat_force_peak_n": 586.3334,
+   "seat_landing_speed_mps": 0.03388561,
+   "seat_m": 0.4,
+   "seed": 2,
+   "sit_down": {
+    "chest_lean_deg": 64.32771,
+    "hip_travel_m": -0.4144132,
+    "loads": {
+     "ankle_ie": {
+      "power_positive_peak_w": 0.0003530085,
+      "speed_peak_rad_s": 0.003439352,
+      "torque_held_20ms_nm": 0.09929497,
+      "torque_peak_nm": 0.1156161,
+      "torque_rms_nm": 0.04207471
+     },
+     "ankle_pdflex": {
+      "power_positive_peak_w": 2.867674,
+      "speed_peak_rad_s": 0.4160053,
+      "torque_held_20ms_nm": 14.92131,
+      "torque_peak_nm": 15.62245,
+      "torque_rms_nm": 6.254418
+     },
+     "elbow": {
+      "power_positive_peak_w": 0.5758725,
+      "speed_peak_rad_s": 1.340739,
+      "torque_held_20ms_nm": 1.925534,
+      "torque_peak_nm": 1.926257,
+      "torque_rms_nm": 1.467413
+     },
+     "hip_aa": {
+      "power_positive_peak_w": 0.006711166,
+      "speed_peak_rad_s": 0.005815901,
+      "torque_held_20ms_nm": 1.130344,
+      "torque_peak_nm": 1.289112,
+      "torque_rms_nm": 0.2873835
+     },
+     "hip_fe": {
+      "power_positive_peak_w": 54.09806,
+      "speed_peak_rad_s": 3.793268,
+      "torque_held_20ms_nm": 84.6281,
+      "torque_peak_nm": 84.83118,
+      "torque_rms_nm": 28.06415
+     },
+     "hip_ier": {
+      "power_positive_peak_w": 0.005212374,
+      "speed_peak_rad_s": 0.006581216,
+      "torque_held_20ms_nm": 0.8632623,
+      "torque_peak_nm": 0.8634124,
+      "torque_rms_nm": 0.691267
+     },
+     "knee": {
+      "power_positive_peak_w": 4.034361,
+      "speed_peak_rad_s": 2.611074,
+      "torque_held_20ms_nm": 71.31344,
+      "torque_peak_nm": 71.35282,
+      "torque_rms_nm": 24.28313
+     },
+     "lsj_ax": {
+      "power_positive_peak_w": 0.0004944212,
+      "speed_peak_rad_s": 0.005657622,
+      "torque_held_20ms_nm": 0.1139632,
+      "torque_peak_nm": 0.1141455,
+      "torque_rms_nm": 0.04227998
+     },
+     "lsj_fe": {
+      "power_positive_peak_w": 50.51488,
+      "speed_peak_rad_s": 1.336351,
+      "torque_held_20ms_nm": 136.5104,
+      "torque_peak_nm": 136.832,
+      "torque_rms_nm": 47.09871
+     },
+     "lsj_lat": {
+      "power_positive_peak_w": 0.0005941713,
+      "speed_peak_rad_s": 0.005179931,
+      "torque_held_20ms_nm": 0.08567671,
+      "torque_peak_nm": 0.1612444,
+      "torque_rms_nm": 0.07290234
+     },
+     "shoulder_aa": {
+      "power_positive_peak_w": 0.0001363983,
+      "speed_peak_rad_s": 0.001238824,
+      "torque_held_20ms_nm": 0.134864,
+      "torque_peak_nm": 0.1415144,
+      "torque_rms_nm": 0.09652707
+     },
+     "shoulder_fe": {
+      "power_positive_peak_w": 0.09476423,
+      "speed_peak_rad_s": 0.6068397,
+      "torque_held_20ms_nm": 3.90275,
+      "torque_peak_nm": 3.905872,
+      "torque_rms_nm": 3.092763
+     },
+     "shoulder_ier": {
+      "power_positive_peak_w": 0.00015983,
+      "speed_peak_rad_s": 0.004369435,
+      "torque_held_20ms_nm": 0.06584219,
+      "torque_peak_nm": 0.06586594,
+      "torque_rms_nm": 0.04393134
+     },
+     "toe": {
+      "power_positive_peak_w": 0.0,
+      "speed_peak_rad_s": 0.1137983,
+      "torque_held_20ms_nm": 0.0,
+      "torque_peak_nm": 0.0,
+      "torque_rms_nm": 0.0
+     }
+    },
+    "reached": true,
+    "rest_speed_mps": 0.01046586,
+    "seconds": 1.171,
+    "sole_lift_mm": 0.0,
+    "sole_move_mm": 5.940258
+   },
+   "solver_warnings": 0,
+   "stand_up": {
+    "chest_lean_deg": 65.71897,
+    "hip_travel_m": 0.4144028,
+    "loads": {
+     "ankle_ie": {
+      "power_positive_peak_w": 0.0007561952,
+      "speed_peak_rad_s": 0.009418391,
+      "torque_held_20ms_nm": 0.09256619,
+      "torque_peak_nm": 0.1105735,
+      "torque_rms_nm": 0.04471144
+     },
+     "ankle_pdflex": {
+      "power_positive_peak_w": 7.718475,
+      "speed_peak_rad_s": 0.4281075,
+      "torque_held_20ms_nm": 18.00663,
+      "torque_peak_nm": 18.08048,
+      "torque_rms_nm": 10.24478
+     },
+     "elbow": {
+      "power_positive_peak_w": 0.3298109,
+      "speed_peak_rad_s": 1.345056,
+      "torque_held_20ms_nm": 1.957219,
+      "torque_peak_nm": 2.288202,
+      "torque_rms_nm": 0.79879
+     },
+     "hip_aa": {
+      "power_positive_peak_w": 0.006793794,
+      "speed_peak_rad_s": 0.02534803,
+      "torque_held_20ms_nm": 0.7076826,
+      "torque_peak_nm": 0.7078854,
+      "torque_rms_nm": 0.5118773
+     },
+     "hip_fe": {
+      "power_positive_peak_w": 211.3336,
+      "speed_peak_rad_s": 3.827101,
+      "torque_held_20ms_nm": 86.43297,
+      "torque_peak_nm": 86.67813,
+      "torque_rms_nm": 26.40606
+     },
+     "hip_ier": {
+      "power_positive_peak_w": 0.01819957,
+      "speed_peak_rad_s": 0.02336651,
+      "torque_held_20ms_nm": 1.72169,
+      "torque_peak_nm": 1.970853,
+      "torque_rms_nm": 0.5454125
+     },
+     "knee": {
+      "power_positive_peak_w": 91.29831,
+      "speed_peak_rad_s": 2.610987,
+      "torque_held_20ms_nm": 79.61069,
+      "torque_peak_nm": 86.80791,
+      "torque_rms_nm": 23.57559
+     },
+     "lsj_ax": {
+      "power_positive_peak_w": 0.0005414784,
+      "speed_peak_rad_s": 0.01427291,
+      "torque_held_20ms_nm": 0.1065327,
+      "torque_peak_nm": 0.1067522,
+      "torque_rms_nm": 0.03890254
+     },
+     "lsj_fe": {
+      "power_positive_peak_w": 84.5635,
+      "speed_peak_rad_s": 1.216784,
+      "torque_held_20ms_nm": 138.4892,
+      "torque_peak_nm": 138.8272,
+      "torque_rms_nm": 45.52298
+     },
+     "lsj_lat": {
+      "power_positive_peak_w": 0.01896454,
+      "speed_peak_rad_s": 0.02989204,
+      "torque_held_20ms_nm": 0.1470801,
+      "torque_peak_nm": 0.6736457,
+      "torque_rms_nm": 0.07939373
+     },
+     "shoulder_aa": {
+      "power_positive_peak_w": 0.0004350805,
+      "speed_peak_rad_s": 0.003920274,
+      "torque_held_20ms_nm": 0.1654661,
+      "torque_peak_nm": 0.1879455,
+      "torque_rms_nm": 0.1104997
+     },
+     "shoulder_fe": {
+      "power_positive_peak_w": 2.291172,
+      "speed_peak_rad_s": 0.6064213,
+      "torque_held_20ms_nm": 4.175961,
+      "torque_peak_nm": 4.179136,
+      "torque_rms_nm": 2.048966
+     },
+     "shoulder_ier": {
+      "power_positive_peak_w": 0.0003313799,
+      "speed_peak_rad_s": 0.006878805,
+      "torque_held_20ms_nm": 0.06053281,
+      "torque_peak_nm": 0.06054816,
+      "torque_rms_nm": 0.02781607
+     },
+     "toe": {
+      "power_positive_peak_w": 0.0,
+      "speed_peak_rad_s": 0.1010902,
+      "torque_held_20ms_nm": 0.0,
+      "torque_peak_nm": 0.0,
+      "torque_rms_nm": 0.0
+     }
+    },
+    "reached": true,
+    "rest_speed_mps": 0.001255803,
+    "seconds": 1.71,
+    "sole_lift_mm": 0.0,
+    "sole_move_mm": 5.566375
+   },
+   "weight_n": 637.0124
+  },
+  {
+   "arm_body_contact_steps": 0,
+   "broken_rules": [],
+   "outcome": "completed",
+   "resting_on_feet_n": 162.2697,
+   "resting_on_seat_n": 474.7648,
+   "seat_force_peak_n": 588.738,
+   "seat_landing_speed_mps": 0.04546431,
+   "seat_m": 0.43,
+   "seed": 0,
+   "sit_down": {
+    "chest_lean_deg": 63.69394,
+    "hip_travel_m": -0.3844757,
+    "loads": {
+     "ankle_ie": {
+      "power_positive_peak_w": 0.004603125,
+      "speed_peak_rad_s": 0.01405571,
+      "torque_held_20ms_nm": 0.3144334,
+      "torque_peak_nm": 0.3820336,
+      "torque_rms_nm": 0.05481968
+     },
+     "ankle_pdflex": {
+      "power_positive_peak_w": 1.457734,
+      "speed_peak_rad_s": 0.4072846,
+      "torque_held_20ms_nm": 12.49124,
+      "torque_peak_nm": 13.27379,
+      "torque_rms_nm": 5.639198
+     },
+     "elbow": {
+      "power_positive_peak_w": 0.5729557,
+      "speed_peak_rad_s": 1.341078,
+      "torque_held_20ms_nm": 1.939815,
+      "torque_peak_nm": 1.941306,
+      "torque_rms_nm": 1.466198
+     },
+     "hip_aa": {
+      "power_positive_peak_w": 0.09223238,
+      "speed_peak_rad_s": 0.02360362,
+      "torque_held_20ms_nm": 3.816369,
+      "torque_peak_nm": 4.4663,
+      "torque_rms_nm": 0.8140954
+     },
+     "hip_fe": {
+      "power_positive_peak_w": 65.28798,
+      "speed_peak_rad_s": 3.621388,
+      "torque_held_20ms_nm": 81.92273,
+      "torque_peak_nm": 82.09517,
+      "torque_rms_nm": 28.29102
+     },
+     "hip_ier": {
+      "power_positive_peak_w": 0.02449978,
+      "speed_peak_rad_s": 0.01502665,
+      "torque_held_20ms_nm": 1.959456,
+      "torque_peak_nm": 1.959843,
+      "torque_rms_nm": 1.066504
+     },
+     "knee": {
+      "power_positive_peak_w": 5.113294,
+      "speed_peak_rad_s": 2.504169,
+      "torque_held_20ms_nm": 67.07432,
+      "torque_peak_nm": 67.11501,
+      "torque_rms_nm": 22.66664
+     },
+     "lsj_ax": {
+      "power_positive_peak_w": 0.0001677235,
+      "speed_peak_rad_s": 0.01369741,
+      "torque_held_20ms_nm": 0.108279,
+      "torque_peak_nm": 0.1084373,
+      "torque_rms_nm": 0.04095455
+     },
+     "lsj_fe": {
+      "power_positive_peak_w": 50.21208,
+      "speed_peak_rad_s": 1.419436,
+      "torque_held_20ms_nm": 132.4393,
+      "torque_peak_nm": 132.7035,
+      "torque_rms_nm": 47.16108
+     },
+     "lsj_lat": {
+      "power_positive_peak_w": 0.01156456,
+      "speed_peak_rad_s": 0.0200536,
+      "torque_held_20ms_nm": 0.4923399,
+      "torque_peak_nm": 0.7437529,
+      "torque_rms_nm": 0.1063183
+     },
+     "shoulder_aa": {
+      "power_positive_peak_w": 0.0004453331,
+      "speed_peak_rad_s": 0.004038028,
+      "torque_held_20ms_nm": 0.1810332,
+      "torque_peak_nm": 0.2060416,
+      "torque_rms_nm": 0.09669401
+     },
+     "shoulder_fe": {
+      "power_positive_peak_w": 0.1168112,
+      "speed_peak_rad_s": 0.6070661,
+      "torque_held_20ms_nm": 3.897637,
+      "torque_peak_nm": 3.898551,
+      "torque_rms_nm": 3.106572
+     },
+     "shoulder_ier": {
+      "power_positive_peak_w": 0.0002217058,
+      "speed_peak_rad_s": 0.005878713,
+      "torque_held_20ms_nm": 0.06911765,
+      "torque_peak_nm": 0.06914954,
+      "torque_rms_nm": 0.04404081
+     },
+     "toe": {
+      "power_positive_peak_w": 0.0,
+      "speed_peak_rad_s": 0.06131867,
+      "torque_held_20ms_nm": 0.0,
+      "torque_peak_nm": 0.0,
+      "torque_rms_nm": 0.0
+     }
+    },
+    "reached": true,
+    "rest_speed_mps": 0.01073011,
+    "seconds": 1.167,
+    "sole_lift_mm": 0.0,
+    "sole_move_mm": 5.136885
+   },
+   "solver_warnings": 0,
+   "stand_up": {
+    "chest_lean_deg": 66.65001,
+    "hip_travel_m": 0.384466,
+    "loads": {
+     "ankle_ie": {
+      "power_positive_peak_w": 0.002819122,
+      "speed_peak_rad_s": 0.02166277,
+      "torque_held_20ms_nm": 0.1953833,
+      "torque_peak_nm": 0.2494188,
+      "torque_rms_nm": 0.07023865
+     },
+     "ankle_pdflex": {
+      "power_positive_peak_w": 7.947903,
+      "speed_peak_rad_s": 0.4123944,
+      "torque_held_20ms_nm": 19.42231,
+      "torque_peak_nm": 19.49085,
+      "torque_rms_nm": 9.917779
+     },
+     "elbow": {
+      "power_positive_peak_w": 0.3311451,
+      "speed_peak_rad_s": 1.346196,
+      "torque_held_20ms_nm": 1.910334,
+      "torque_peak_nm": 2.205484,
+      "torque_rms_nm": 0.7912353
+     },
+     "hip_aa": {
+      "power_positive_peak_w": 0.04110878,
+      "speed_peak_rad_s": 0.03085334,
+      "torque_held_20ms_nm": 2.05912,
+      "torque_peak_nm": 2.059915,
+      "torque_rms_nm": 1.42382
+     },
+     "hip_fe": {
+      "power_positive_peak_w": 201.2528,
+      "speed_peak_rad_s": 3.699578,
+      "torque_held_20ms_nm": 86.00839,
+      "torque_peak_nm": 86.21358,
+      "torque_rms_nm": 27.12731
+     },
+     "hip_ier": {
+      "power_positive_peak_w": 0.05798895,
+      "speed_peak_rad_s": 0.02484195,
+      "torque_held_20ms_nm": 3.919784,
+      "torque_peak_nm": 4.521668,
+      "torque_rms_nm": 0.9890574
+     },
+     "knee": {
+      "power_positive_peak_w": 78.89318,
+      "speed_peak_rad_s": 2.501407,
+      "torque_held_20ms_nm": 75.37122,
+      "torque_peak_nm": 81.77221,
+      "torque_rms_nm": 21.95293
+     },
+     "lsj_ax": {
+      "power_positive_peak_w": 0.001355052,
+      "speed_peak_rad_s": 0.02697233,
+      "torque_held_20ms_nm": 0.1435805,
+      "torque_peak_nm": 0.1447709,
+      "torque_rms_nm": 0.03925625
+     },
+     "lsj_fe": {
+      "power_positive_peak_w": 88.01598,
+      "speed_peak_rad_s": 1.401245,
+      "torque_held_20ms_nm": 137.3812,
+      "torque_peak_nm": 137.6639,
+      "torque_rms_nm": 46.10707
+     },
+     "lsj_lat": {
+      "power_positive_peak_w": 0.00731478,
+      "speed_peak_rad_s": 0.01848497,
+      "torque_held_20ms_nm": 0.3786764,
+      "torque_peak_nm": 0.7791997,
+      "torque_rms_nm": 0.1053597
+     },
+     "shoulder_aa": {
+      "power_positive_peak_w": 0.0004457767,
+      "speed_peak_rad_s": 0.004971466,
+      "torque_held_20ms_nm": 0.1917395,
+      "torque_peak_nm": 0.2153308,
+      "torque_rms_nm": 0.1107121
+     },
+     "shoulder_fe": {
+      "power_positive_peak_w": 2.30552,
+      "speed_peak_rad_s": 0.6073103,
+      "torque_held_20ms_nm": 4.275552,
+      "torque_peak_nm": 4.27884,
+      "torque_rms_nm": 2.101312
+     },
+     "shoulder_ier": {
+      "power_positive_peak_w": 0.0004086848,
+      "speed_peak_rad_s": 0.008379023,
+      "torque_held_20ms_nm": 0.06458592,
+      "torque_peak_nm": 0.06461172,
+      "torque_rms_nm": 0.02872396
+     },
+     "toe": {
+      "power_positive_peak_w": 0.0,
+      "speed_peak_rad_s": 0.1052486,
+      "torque_held_20ms_nm": 0.0,
+      "torque_peak_nm": 0.0,
+      "torque_rms_nm": 0.0
+     }
+    },
+    "reached": true,
+    "rest_speed_mps": 0.001673192,
+    "seconds": 1.703,
+    "sole_lift_mm": 0.0,
+    "sole_move_mm": 4.827552
+   },
+   "weight_n": 637.0124
+  },
+  {
+   "arm_body_contact_steps": 0,
+   "broken_rules": [],
+   "outcome": "completed",
+   "resting_on_feet_n": 162.2621,
+   "resting_on_seat_n": 474.7724,
+   "seat_force_peak_n": 588.7385,
+   "seat_landing_speed_mps": 0.04548051,
+   "seat_m": 0.43,
+   "seed": 1,
+   "sit_down": {
+    "chest_lean_deg": 63.69094,
+    "hip_travel_m": -0.3844383,
+    "loads": {
+     "ankle_ie": {
+      "power_positive_peak_w": 0.0006414406,
+      "speed_peak_rad_s": 0.004522666,
+      "torque_held_20ms_nm": 0.1407134,
+      "torque_peak_nm": 0.1581145,
+      "torque_rms_nm": 0.05002117
+     },
+     "ankle_pdflex": {
+      "power_positive_peak_w": 1.455102,
+      "speed_peak_rad_s": 0.4081636,
+      "torque_held_20ms_nm": 12.57054,
+      "torque_peak_nm": 13.38511,
+      "torque_rms_nm": 5.657929
+     },
+     "elbow": {
+      "power_positive_peak_w": 0.5730321,
+      "speed_peak_rad_s": 1.341082,
+      "torque_held_20ms_nm": 1.939803,
+      "torque_peak_nm": 1.941293,
+      "torque_rms_nm": 1.466206
+     },
+     "hip_aa": {
+      "power_positive_peak_w": 0.01624303,
+      "speed_peak_rad_s": 0.01240143,
+      "torque_held_20ms_nm": 1.997119,
+      "torque_peak_nm": 2.200664,
+      "torque_rms_nm": 0.5827154
+     },
+     "hip_fe": {
+      "power_positive_peak_w": 65.27079,
+      "speed_peak_rad_s": 3.621925,
+      "torque_held_20ms_nm": 81.76781,
+      "torque_peak_nm": 81.93864,
+      "torque_rms_nm": 28.23318
+     },
+     "hip_ier": {
+      "power_positive_peak_w": 0.02688467,
+      "speed_peak_rad_s": 0.02194661,
+      "torque_held_20ms_nm": 1.395584,
+      "torque_peak_nm": 1.395752,
+      "torque_rms_nm": 0.8609618
+     },
+     "knee": {
+      "power_positive_peak_w": 5.158762,
+      "speed_peak_rad_s": 2.505177,
+      "torque_held_20ms_nm": 67.36789,
+      "torque_peak_nm": 67.40855,
+      "torque_rms_nm": 22.81985
+     },
+     "lsj_ax": {
+      "power_positive_peak_w": 0.003338123,
+      "speed_peak_rad_s": 0.02040161,
+      "torque_held_20ms_nm": 0.1137037,
+      "torque_peak_nm": 0.1766771,
+      "torque_rms_nm": 0.04414057
+     },
+     "lsj_fe": {
+      "power_positive_peak_w": 50.15883,
+      "speed_peak_rad_s": 1.419315,
+      "torque_held_20ms_nm": 132.4327,
+      "torque_peak_nm": 132.6962,
+      "torque_rms_nm": 47.15946
+     },
+     "lsj_lat": {
+      "power_positive_peak_w": 0.001468686,
+      "speed_peak_rad_s": 0.01620063,
+      "torque_held_20ms_nm": 0.2238777,
+      "torque_peak_nm": 0.2623644,
+      "torque_rms_nm": 0.07729513
+     },
+     "shoulder_aa": {
+      "power_positive_peak_w": 0.0005190713,
+      "speed_peak_rad_s": 0.004518634,
+      "torque_held_20ms_nm": 0.1408738,
+      "torque_peak_nm": 0.1501041,
+      "torque_rms_nm": 0.09662035
+     },
+     "shoulder_fe": {
+      "power_positive_peak_w": 0.1164614,
+      "speed_peak_rad_s": 0.6070712,
+      "torque_held_20ms_nm": 3.89775,
+      "torque_peak_nm": 3.898703,
+      "torque_rms_nm": 3.10664
+     },
+     "shoulder_ier": {
+      "power_positive_peak_w": 0.000226317,
+      "speed_peak_rad_s": 0.005217911,
+      "torque_held_20ms_nm": 0.06908555,
+      "torque_peak_nm": 0.0691192,
+      "torque_rms_nm": 0.04404285
+     },
+     "toe": {
+      "power_positive_peak_w": 0.0,
+      "speed_peak_rad_s": 0.06120585,
+      "torque_held_20ms_nm": 0.0,
+      "torque_peak_nm": 0.0,
+      "torque_rms_nm": 0.0
+     }
+    },
+    "reached": true,
+    "rest_speed_mps": 0.01072983,
+    "seconds": 1.167,
+    "sole_lift_mm": 0.0,
+    "sole_move_mm": 5.144255
+   },
+   "solver_warnings": 0,
+   "stand_up": {
+    "chest_lean_deg": 65.90123,
+    "hip_travel_m": 0.3844271,
+    "loads": {
+     "ankle_ie": {
+      "power_positive_peak_w": 0.002544659,
+      "speed_peak_rad_s": 0.01741541,
+      "torque_held_20ms_nm": 0.1985306,
+      "torque_peak_nm": 0.2493086,
+      "torque_rms_nm": 0.0686199
+     },
+     "ankle_pdflex": {
+      "power_positive_peak_w": 7.933729,
+      "speed_peak_rad_s": 0.4177042,
+      "torque_held_20ms_nm": 19.13379,
+      "torque_peak_nm": 19.20766,
+      "torque_rms_nm": 9.935251
+     },
+     "elbow": {
+      "power_positive_peak_w": 0.3173524,
+      "speed_peak_rad_s": 1.345906,
+      "torque_held_20ms_nm": 1.944205,
+      "torque_peak_nm": 2.257373,
+      "torque_rms_nm": 0.7955232
+     },
+     "hip_aa": {
+      "power_positive_peak_w": 0.02696272,
+      "speed_peak_rad_s": 0.02599013,
+      "torque_held_20ms_nm": 1.444349,
+      "torque_peak_nm": 1.444609,
+      "torque_rms_nm": 1.074878
+     },
+     "hip_fe": {
+      "power_positive_peak_w": 197.7441,
+      "speed_peak_rad_s": 3.677086,
+      "torque_held_20ms_nm": 84.66836,
+      "torque_peak_nm": 84.84603,
+      "torque_rms_nm": 26.92169
+     },
+     "hip_ier": {
+      "power_positive_peak_w": 0.03862523,
+      "speed_peak_rad_s": 0.02176595,
+      "torque_held_20ms_nm": 3.144583,
+      "torque_peak_nm": 3.671432,
+      "torque_rms_nm": 0.7590202
+     },
+     "knee": {
+      "power_positive_peak_w": 79.64217,
+      "speed_peak_rad_s": 2.505033,
+      "torque_held_20ms_nm": 76.44761,
+      "torque_peak_nm": 83.33183,
+      "torque_rms_nm": 22.29808
+     },
+     "lsj_ax": {
+      "power_positive_peak_w": 0.003157363,
+      "speed_peak_rad_s": 0.01734383,
+      "torque_held_20ms_nm": 0.1393819,
+      "torque_peak_nm": 0.1820453,
+      "torque_rms_nm": 0.0462108
+     },
+     "lsj_fe": {
+      "power_positive_peak_w": 85.76524,
+      "speed_peak_rad_s": 1.387619,
+      "torque_held_20ms_nm": 135.6598,
+      "torque_peak_nm": 135.9516,
+      "torque_rms_nm": 45.76716
+     },
+     "lsj_lat": {
+      "power_positive_peak_w": 0.007149499,
+      "speed_peak_rad_s": 0.02326053,
+      "torque_held_20ms_nm": 0.668442,
+      "torque_peak_nm": 1.043918,
+      "torque_rms_nm": 0.1249964
+     },
+     "shoulder_aa": {
+      "power_positive_peak_w": 0.000512499,
+      "speed_peak_rad_s": 0.004247513,
+      "torque_held_20ms_nm": 0.1958063,
+      "torque_peak_nm": 0.2205258,
+      "torque_rms_nm": 0.1102815
+     },
+     "shoulder_fe": {
+      "power_positive_peak_w": 2.261959,
+      "speed_peak_rad_s": 0.6070513,
+      "torque_held_20ms_nm": 4.192616,
+      "torque_peak_nm": 4.195279,
+      "torque_rms_nm": 2.089767
+     },
+     "shoulder_ier": {
+      "power_positive_peak_w": 0.0004381282,
+      "speed_peak_rad_s": 0.008201697,
+      "torque_held_20ms_nm": 0.06435679,
+      "torque_peak_nm": 0.06438641,
+      "torque_rms_nm": 0.02846427
+     },
+     "toe": {
+      "power_positive_peak_w": 0.0,
+      "speed_peak_rad_s": 0.1047565,
+      "torque_held_20ms_nm": 0.0,
+      "torque_peak_nm": 0.0,
+      "torque_rms_nm": 0.0
+     }
+    },
+    "reached": true,
+    "rest_speed_mps": 0.00137539,
+    "seconds": 1.703,
+    "sole_lift_mm": 0.0,
+    "sole_move_mm": 4.836429
+   },
+   "weight_n": 637.0124
+  },
+  {
+   "arm_body_contact_steps": 0,
+   "broken_rules": [],
+   "outcome": "completed",
+   "resting_on_feet_n": 162.2538,
+   "resting_on_seat_n": 474.7807,
+   "seat_force_peak_n": 588.7389,
+   "seat_landing_speed_mps": 0.04549753,
+   "seat_m": 0.43,
+   "seed": 2,
+   "sit_down": {
+    "chest_lean_deg": 63.6956,
+    "hip_travel_m": -0.3844397,
+    "loads": {
+     "ankle_ie": {
+      "power_positive_peak_w": 0.0003934769,
+      "speed_peak_rad_s": 0.003671446,
+      "torque_held_20ms_nm": 0.1033524,
+      "torque_peak_nm": 0.1210677,
+      "torque_rms_nm": 0.04183835
+     },
+     "ankle_pdflex": {
+      "power_positive_peak_w": 1.456485,
+      "speed_peak_rad_s": 0.4075493,
+      "torque_held_20ms_nm": 13.38213,
+      "torque_peak_nm": 14.4999,
+      "torque_rms_nm": 5.670546
+     },
+     "elbow": {
+      "power_positive_peak_w": 0.5728937,
+      "speed_peak_rad_s": 1.341079,
+      "torque_held_20ms_nm": 1.939791,
+      "torque_peak_nm": 1.941281,
+      "torque_rms_nm": 1.466174
+     },
+     "hip_aa": {
+      "power_positive_peak_w": 0.007358414,
+      "speed_peak_rad_s": 0.0061912,
+      "torque_held_20ms_nm": 1.160964,
+      "torque_peak_nm": 1.331939,
+      "torque_rms_nm": 0.2864491
+     },
+     "hip_fe": {
+      "power_positive_peak_w": 65.28904,
+      "speed_peak_rad_s": 3.622111,
+      "torque_held_20ms_nm": 81.86605,
+      "torque_peak_nm": 82.03847,
+      "torque_rms_nm": 28.24826
+     },
+     "hip_ier": {
+      "power_positive_peak_w": 0.005783718,
+      "speed_peak_rad_s": 0.007553428,
+      "torque_held_20ms_nm": 0.8331563,
+      "torque_peak_nm": 0.8333169,
+      "torque_rms_nm": 0.6831326
+     },
+     "knee": {
+      "power_positive_peak_w": 5.150831,
+      "speed_peak_rad_s": 2.504806,
+      "torque_held_20ms_nm": 67.2131,
+      "torque_peak_nm": 67.25408,
+      "torque_rms_nm": 22.74139
+     },
+     "lsj_ax": {
+      "power_positive_peak_w": 0.0006563632,
+      "speed_peak_rad_s": 0.006970941,
+      "torque_held_20ms_nm": 0.1114217,
+      "torque_peak_nm": 0.1116049,
+      "torque_rms_nm": 0.04250719
+     },
+     "lsj_fe": {
+      "power_positive_peak_w": 50.19792,
+      "speed_peak_rad_s": 1.419565,
+      "torque_held_20ms_nm": 132.4399,
+      "torque_peak_nm": 132.7043,
+      "torque_rms_nm": 47.16162
+     },
+     "lsj_lat": {
+      "power_positive_peak_w": 0.0007484548,
+      "speed_peak_rad_s": 0.005565617,
+      "torque_held_20ms_nm": 0.1022063,
+      "torque_peak_nm": 0.1874043,
+      "torque_rms_nm": 0.0726074
+     },
+     "shoulder_aa": {
+      "power_positive_peak_w": 0.0002972913,
+      "speed_peak_rad_s": 0.00250766,
+      "torque_held_20ms_nm": 0.1359385,
+      "torque_peak_nm": 0.1430018,
+      "torque_rms_nm": 0.09656
+     },
+     "shoulder_fe": {
+      "power_positive_peak_w": 0.1167228,
+      "speed_peak_rad_s": 0.607059,
+      "torque_held_20ms_nm": 3.89772,
+      "torque_peak_nm": 3.898669,
+      "torque_rms_nm": 3.106481
+     },
+     "shoulder_ier": {
+      "power_positive_peak_w": 0.0002176286,
+      "speed_peak_rad_s": 0.005129612,
+      "torque_held_20ms_nm": 0.06904614,
+      "torque_peak_nm": 0.0690814,
+      "torque_rms_nm": 0.04403543
+     },
+     "toe": {
+      "power_positive_peak_w": 0.0,
+      "speed_peak_rad_s": 0.06126004,
+      "torque_held_20ms_nm": 0.0,
+      "torque_peak_nm": 0.0,
+      "torque_rms_nm": 0.0
+     }
+    },
+    "reached": true,
+    "rest_speed_mps": 0.01073526,
+    "seconds": 1.167,
+    "sole_lift_mm": 0.0,
+    "sole_move_mm": 5.140756
+   },
+   "solver_warnings": 0,
+   "stand_up": {
+    "chest_lean_deg": 65.45863,
+    "hip_travel_m": 0.3844289,
+    "loads": {
+     "ankle_ie": {
+      "power_positive_peak_w": 0.0006867794,
+      "speed_peak_rad_s": 0.008957017,
+      "torque_held_20ms_nm": 0.09437521,
+      "torque_peak_nm": 0.108616,
+      "torque_rms_nm": 0.04485399
+     },
+     "ankle_pdflex": {
+      "power_positive_peak_w": 7.924309,
+      "speed_peak_rad_s": 0.4207642,
+      "torque_held_20ms_nm": 18.94363,
+      "torque_peak_nm": 19.01243,
+      "torque_rms_nm": 9.943181
+     },
+     "elbow": {
+      "power_positive_peak_w": 0.3080425,
+      "speed_peak_rad_s": 1.34613,
+      "torque_held_20ms_nm": 1.923926,
+      "torque_peak_nm": 2.206522,
+      "torque_rms_nm": 0.7971643
+     },
+     "hip_aa": {
+      "power_positive_peak_w": 0.004942734,
+      "speed_peak_rad_s": 0.01605199,
+      "torque_held_20ms_nm": 0.7045914,
+      "torque_peak_nm": 0.7048122,
+      "torque_rms_nm": 0.5111534
+     },
+     "hip_fe": {
+      "power_positive_peak_w": 194.3081,
+      "speed_peak_rad_s": 3.657449,
+      "torque_held_20ms_nm": 83.51365,
+      "torque_peak_nm": 83.69402,
+      "torque_rms_nm": 26.63609
+     },
+     "hip_ier": {
+      "power_positive_peak_w": 0.009743118,
+      "speed_peak_rad_s": 0.01216911,
+      "torque_held_20ms_nm": 1.651447,
+      "torque_peak_nm": 1.872741,
+      "torque_rms_nm": 0.5195998
+     },
+     "knee": {
+      "power_positive_peak_w": 80.52769,
+      "speed_peak_rad_s": 2.506989,
+      "torque_held_20ms_nm": 72.84493,
+      "torque_peak_nm": 78.00309,
+      "torque_rms_nm": 21.91423
+     },
+     "lsj_ax": {
+      "power_positive_peak_w": 0.000230101,
+      "speed_peak_rad_s": 0.01181338,
+      "torque_held_20ms_nm": 0.1045245,
+      "torque_peak_nm": 0.1047223,
+      "torque_rms_nm": 0.03919363
+     },
+     "lsj_fe": {
+      "power_positive_peak_w": 85.04896,
+      "speed_peak_rad_s": 1.39799,
+      "torque_held_20ms_nm": 134.171,
+      "torque_peak_nm": 134.4645,
+      "torque_rms_nm": 45.59356
+     },
+     "lsj_lat": {
+      "power_positive_peak_w": 0.004467977,
+      "speed_peak_rad_s": 0.0134362,
+      "torque_held_20ms_nm": 0.1604855,
+      "torque_peak_nm": 0.4703516,
+      "torque_rms_nm": 0.07868868
+     },
+     "shoulder_aa": {
+      "power_positive_peak_w": 0.0003959931,
+      "speed_peak_rad_s": 0.004211283,
+      "torque_held_20ms_nm": 0.1682517,
+      "torque_peak_nm": 0.1880255,
+      "torque_rms_nm": 0.1105112
+     },
+     "shoulder_fe": {
+      "power_positive_peak_w": 2.23744,
+      "speed_peak_rad_s": 0.6073949,
+      "torque_held_20ms_nm": 4.136336,
+      "torque_peak_nm": 4.139059,
+      "torque_rms_nm": 2.078165
+     },
+     "shoulder_ier": {
+      "power_positive_peak_w": 0.000437312,
+      "speed_peak_rad_s": 0.00880072,
+      "torque_held_20ms_nm": 0.06410165,
+      "torque_peak_nm": 0.06412805,
+      "torque_rms_nm": 0.02807059
+     },
+     "toe": {
+      "power_positive_peak_w": 0.0,
+      "speed_peak_rad_s": 0.1075068,
+      "torque_held_20ms_nm": 0.0,
+      "torque_peak_nm": 0.0,
+      "torque_rms_nm": 0.0
+     }
+    },
+    "reached": true,
+    "rest_speed_mps": 0.001182119,
+    "seconds": 1.703,
+    "sole_lift_mm": 0.0,
+    "sole_move_mm": 4.854241
+   },
+   "weight_n": 637.0124
+  },
+  {
+   "arm_body_contact_steps": 0,
+   "broken_rules": [],
+   "outcome": "completed",
+   "resting_on_feet_n": 160.5709,
+   "resting_on_seat_n": 476.4597,
+   "seat_force_peak_n": 590.082,
+   "seat_landing_speed_mps": 0.04722232,
+   "seat_m": 0.46,
+   "seed": 0,
+   "sit_down": {
+    "chest_lean_deg": 59.33033,
+    "hip_travel_m": -0.3544186,
+    "loads": {
+     "ankle_ie": {
+      "power_positive_peak_w": 0.003210612,
+      "speed_peak_rad_s": 0.01206836,
+      "torque_held_20ms_nm": 0.2713086,
+      "torque_peak_nm": 0.3222551,
+      "torque_rms_nm": 0.06338345
+     },
+     "ankle_pdflex": {
+      "power_positive_peak_w": 1.126884,
+      "speed_peak_rad_s": 0.4152056,
+      "torque_held_20ms_nm": 12.17883,
+      "torque_peak_nm": 12.72098,
+      "torque_rms_nm": 5.465291
+     },
+     "elbow": {
+      "power_positive_peak_w": 0.6585626,
+      "speed_peak_rad_s": 1.341426,
+      "torque_held_20ms_nm": 1.942533,
+      "torque_peak_nm": 1.943854,
+      "torque_rms_nm": 1.474728
+     },
+     "hip_aa": {
+      "power_positive_peak_w": 0.07978894,
+      "speed_peak_rad_s": 0.01975887,
+      "torque_held_20ms_nm": 3.99943,
+      "torque_peak_nm": 4.517923,
+      "torque_rms_nm": 1.065817
+     },
+     "hip_fe": {
+      "power_positive_peak_w": 64.17431,
+      "speed_peak_rad_s": 3.324994,
+      "torque_held_20ms_nm": 73.19083,
+      "torque_peak_nm": 73.29546,
+      "torque_rms_nm": 26.85159
+     },
+     "hip_ier": {
+      "power_positive_peak_w": 0.01367654,
+      "speed_peak_rad_s": 0.01509572,
+      "torque_held_20ms_nm": 2.594294,
+      "torque_peak_nm": 2.594947,
+      "torque_rms_nm": 1.28731
+     },
+     "knee": {
+      "power_positive_peak_w": 5.282606,
+      "speed_peak_rad_s": 2.399953,
+      "torque_held_20ms_nm": 65.94158,
+      "torque_peak_nm": 65.98291,
+      "torque_rms_nm": 22.51561
+     },
+     "lsj_ax": {
+      "power_positive_peak_w": 0.0002012687,
+      "speed_peak_rad_s": 0.006838156,
+      "torque_held_20ms_nm": 0.09787779,
+      "torque_peak_nm": 0.09798033,
+      "torque_rms_nm": 0.0388207
+     },
+     "lsj_fe": {
+      "power_positive_peak_w": 48.53034,
+      "speed_peak_rad_s": 1.399421,
+      "torque_held_20ms_nm": 119.5675,
+      "torque_peak_nm": 119.727,
+      "torque_rms_nm": 45.15351
+     },
+     "lsj_lat": {
+      "power_positive_peak_w": 0.00536771,
+      "speed_peak_rad_s": 0.0159016,
+      "torque_held_20ms_nm": 0.295435,
+      "torque_peak_nm": 0.4286207,
+      "torque_rms_nm": 0.0972342
+     },
+     "shoulder_aa": {
+      "power_positive_peak_w": 0.0003225333,
+      "speed_peak_rad_s": 0.002586694,
+      "torque_held_20ms_nm": 0.1711163,
+      "torque_peak_nm": 0.1920763,
+      "torque_rms_nm": 0.09685411
+     },
+     "shoulder_fe": {
+      "power_positive_peak_w": 0.1125361,
+      "speed_peak_rad_s": 0.6072439,
+      "torque_held_20ms_nm": 3.904438,
+      "torque_peak_nm": 3.905355,
+      "torque_rms_nm": 3.043361
+     },
+     "shoulder_ier": {
+      "power_positive_peak_w": 0.0002314451,
+      "speed_peak_rad_s": 0.005148649,
+      "torque_held_20ms_nm": 0.06921574,
+      "torque_peak_nm": 0.06921783,
+      "torque_rms_nm": 0.04351219
+     },
+     "toe": {
+      "power_positive_peak_w": 0.0,
+      "speed_peak_rad_s": 0.05738515,
+      "torque_held_20ms_nm": 0.0,
+      "torque_peak_nm": 0.0,
+      "torque_rms_nm": 0.0
+     }
+    },
+    "reached": true,
+    "rest_speed_mps": 0.0104279,
+    "seconds": 1.163,
+    "sole_lift_mm": 0.0,
+    "sole_move_mm": 4.534878
+   },
+   "solver_warnings": 0,
+   "stand_up": {
+    "chest_lean_deg": 62.16721,
+    "hip_travel_m": 0.3544093,
+    "loads": {
+     "ankle_ie": {
+      "power_positive_peak_w": 0.0005443265,
+      "speed_peak_rad_s": 0.01475227,
+      "torque_held_20ms_nm": 0.1049225,
+      "torque_peak_nm": 0.1826785,
+      "torque_rms_nm": 0.06379355
+     },
+     "ankle_pdflex": {
+      "power_positive_peak_w": 6.629958,
+      "speed_peak_rad_s": 0.4156899,
+      "torque_held_20ms_nm": 16.22668,
+      "torque_peak_nm": 16.27212,
+      "torque_rms_nm": 9.631203
+     },
+     "elbow": {
+      "power_positive_peak_w": 0.2306856,
+      "speed_peak_rad_s": 1.346066,
+      "torque_held_20ms_nm": 1.91751,
+      "torque_peak_nm": 2.167177,
+      "torque_rms_nm": 0.8033191
+     },
+     "hip_aa": {
+      "power_positive_peak_w": 0.03280359,
+      "speed_peak_rad_s": 0.0439092,
+      "torque_held_20ms_nm": 2.574761,
+      "torque_peak_nm": 2.575568,
+      "torque_rms_nm": 1.876279
+     },
+     "hip_fe": {
+      "power_positive_peak_w": 166.0345,
+      "speed_peak_rad_s": 3.397828,
+      "torque_held_20ms_nm": 75.98581,
+      "torque_peak_nm": 76.11827,
+      "torque_rms_nm": 25.65108
+     },
+     "hip_ier": {
+      "power_positive_peak_w": 0.1455502,
+      "speed_peak_rad_s": 0.06283742,
+      "torque_held_20ms_nm": 3.42784,
+      "torque_peak_nm": 3.693419,
+      "torque_rms_nm": 1.075368
+     },
+     "knee": {
+      "power_positive_peak_w": 74.41489,
+      "speed_peak_rad_s": 2.398631,
+      "torque_held_20ms_nm": 69.63931,
+      "torque_peak_nm": 73.64138,
+      "torque_rms_nm": 21.39735
+     },
+     "lsj_ax": {
+      "power_positive_peak_w": 0.003242807,
+      "speed_peak_rad_s": 0.02484922,
+      "torque_held_20ms_nm": 0.08722547,
+      "torque_peak_nm": 0.1514699,
+      "torque_rms_nm": 0.03450059
+     },
+     "lsj_fe": {
+      "power_positive_peak_w": 85.36167,
+      "speed_peak_rad_s": 1.397717,
+      "torque_held_20ms_nm": 122.8623,
+      "torque_peak_nm": 123.0355,
+      "torque_rms_nm": 44.27841
+     },
+     "lsj_lat": {
+      "power_positive_peak_w": 0.07244643,
+      "speed_peak_rad_s": 0.07073059,
+      "torque_held_20ms_nm": 0.3353126,
+      "torque_peak_nm": 1.024259,
+      "torque_rms_nm": 0.1288259
+     },
+     "shoulder_aa": {
+      "power_positive_peak_w": 0.001272728,
+      "speed_peak_rad_s": 0.007808089,
+      "torque_held_20ms_nm": 0.1533643,
+      "torque_peak_nm": 0.178998,
+      "torque_rms_nm": 0.1132207
+     },
+     "shoulder_fe": {
+      "power_positive_peak_w": 2.005967,
+      "speed_peak_rad_s": 0.607949,
+      "torque_held_20ms_nm": 3.758273,
+      "torque_peak_nm": 3.795886,
+      "torque_rms_nm": 2.001136
+     },
+     "shoulder_ier": {
+      "power_positive_peak_w": 0.0003495771,
+      "speed_peak_rad_s": 0.009089393,
+      "torque_held_20ms_nm": 0.0645979,
+      "torque_peak_nm": 0.06462298,
+      "torque_rms_nm": 0.02754344
+     },
+     "toe": {
+      "power_positive_peak_w": 0.0,
+      "speed_peak_rad_s": 0.1106121,
+      "torque_held_20ms_nm": 0.0,
+      "torque_peak_nm": 0.0,
+      "torque_rms_nm": 0.0
+     }
+    },
+    "reached": true,
+    "rest_speed_mps": 0.001460286,
+    "seconds": 1.695,
+    "sole_lift_mm": 0.0,
+    "sole_move_mm": 4.308392
+   },
+   "weight_n": 637.0124
+  },
+  {
+   "arm_body_contact_steps": 0,
+   "broken_rules": [],
+   "outcome": "completed",
+   "resting_on_feet_n": 160.5986,
+   "resting_on_seat_n": 476.4319,
+   "seat_force_peak_n": 590.081,
+   "seat_landing_speed_mps": 0.04849552,
+   "seat_m": 0.46,
+   "seed": 1,
+   "sit_down": {
+    "chest_lean_deg": 59.33479,
+    "hip_travel_m": -0.3544632,
+    "loads": {
+     "ankle_ie": {
+      "power_positive_peak_w": 0.000663209,
+      "speed_peak_rad_s": 0.004608942,
+      "torque_held_20ms_nm": 0.1419206,
+      "torque_peak_nm": 0.1602846,
+      "torque_rms_nm": 0.04722691
+     },
+     "ankle_pdflex": {
+      "power_positive_peak_w": 1.124988,
+      "speed_peak_rad_s": 0.4142479,
+      "torque_held_20ms_nm": 12.13099,
+      "torque_peak_nm": 12.69297,
+      "torque_rms_nm": 5.482341
+     },
+     "elbow": {
+      "power_positive_peak_w": 0.6585033,
+      "speed_peak_rad_s": 1.341428,
+      "torque_held_20ms_nm": 1.942546,
+      "torque_peak_nm": 1.943866,
+      "torque_rms_nm": 1.474726
+     },
+     "hip_aa": {
+      "power_positive_peak_w": 0.01690183,
+      "speed_peak_rad_s": 0.009550748,
+      "torque_held_20ms_nm": 2.045309,
+      "torque_peak_nm": 2.255117,
+      "torque_rms_nm": 0.6136309
+     },
+     "hip_fe": {
+      "power_positive_peak_w": 63.60829,
+      "speed_peak_rad_s": 3.324885,
+      "torque_held_20ms_nm": 72.65283,
+      "torque_peak_nm": 72.75269,
+      "torque_rms_nm": 26.62524
+     },
+     "hip_ier": {
+      "power_positive_peak_w": 0.01707694,
+      "speed_peak_rad_s": 0.01415294,
+      "torque_held_20ms_nm": 1.409503,
+      "torque_peak_nm": 1.40979,
+      "torque_rms_nm": 0.8605103
+     },
+     "knee": {
+      "power_positive_peak_w": 5.290598,
+      "speed_peak_rad_s": 2.399079,
+      "torque_held_20ms_nm": 65.89989,
+      "torque_peak_nm": 65.93761,
+      "torque_rms_nm": 22.49399
+     },
+     "lsj_ax": {
+      "power_positive_peak_w": 0.001766153,
+      "speed_peak_rad_s": 0.01369263,
+      "torque_held_20ms_nm": 0.1023653,
+      "torque_peak_nm": 0.1405065,
+      "torque_rms_nm": 0.04144177
+     },
+     "lsj_fe": {
+      "power_positive_peak_w": 48.52857,
+      "speed_peak_rad_s": 1.399563,
+      "torque_held_20ms_nm": 119.5742,
+      "torque_peak_nm": 119.7327,
+      "torque_rms_nm": 45.15656
+     },
+     "lsj_lat": {
+      "power_positive_peak_w": 0.001628953,
+      "speed_peak_rad_s": 0.01120412,
+      "torque_held_20ms_nm": 0.2371329,
+      "torque_peak_nm": 0.2864098,
+      "torque_rms_nm": 0.0778372
+     },
+     "shoulder_aa": {
+      "power_positive_peak_w": 0.0003951075,
+      "speed_peak_rad_s": 0.003326978,
+      "torque_held_20ms_nm": 0.1412329,
+      "torque_peak_nm": 0.1505221,
+      "torque_rms_nm": 0.09685873
+     },
+     "shoulder_fe": {
+      "power_positive_peak_w": 0.1122271,
+      "speed_peak_rad_s": 0.6072431,
+      "torque_held_20ms_nm": 3.904387,
+      "torque_peak_nm": 3.905262,
+      "torque_rms_nm": 3.043342
+     },
+     "shoulder_ier": {
+      "power_positive_peak_w": 0.0002334006,
+      "speed_peak_rad_s": 0.005170236,
+      "torque_held_20ms_nm": 0.06922062,
+      "torque_peak_nm": 0.06922465,
+      "torque_rms_nm": 0.04352096
+     },
+     "toe": {
+      "power_positive_peak_w": 0.0,
+      "speed_peak_rad_s": 0.05735666,
+      "torque_held_20ms_nm": 0.0,
+      "torque_peak_nm": 0.0,
+      "torque_rms_nm": 0.0
+     }
+    },
+    "reached": true,
+    "rest_speed_mps": 0.0104294,
+    "seconds": 1.163,
+    "sole_lift_mm": 0.0,
+    "sole_move_mm": 4.535559
+   },
+   "solver_warnings": 0,
+   "stand_up": {
+    "chest_lean_deg": 61.48391,
+    "hip_travel_m": 0.3544521,
+    "loads": {
+     "ankle_ie": {
+      "power_positive_peak_w": 0.00325891,
+      "speed_peak_rad_s": 0.0167506,
+      "torque_held_20ms_nm": 0.2259912,
+      "torque_peak_nm": 0.2777483,
+      "torque_rms_nm": 0.06926719
+     },
+     "ankle_pdflex": {
+      "power_positive_peak_w": 6.643509,
+      "speed_peak_rad_s": 0.4191453,
+      "torque_held_20ms_nm": 16.08368,
+      "torque_peak_nm": 16.12656,
+      "torque_rms_nm": 9.654155
+     },
+     "elbow": {
+      "power_positive_peak_w": 0.221647,
+      "speed_peak_rad_s": 1.345562,
+      "torque_held_20ms_nm": 1.955671,
+      "torque_peak_nm": 2.228122,
+      "torque_rms_nm": 0.8075589
+     },
+     "hip_aa": {
+      "power_positive_peak_w": 0.02302784,
+      "speed_peak_rad_s": 0.02462918,
+      "torque_held_20ms_nm": 1.47584,
+      "torque_peak_nm": 1.574177,
+      "torque_rms_nm": 1.112231
+     },
+     "hip_fe": {
+      "power_positive_peak_w": 162.7282,
+      "speed_peak_rad_s": 3.37839,
+      "torque_held_20ms_nm": 74.7537,
+      "torque_peak_nm": 74.87476,
+      "torque_rms_nm": 25.43259
+     },
+     "hip_ier": {
+      "power_positive_peak_w": 0.0361728,
+      "speed_peak_rad_s": 0.02591388,
+      "torque_held_20ms_nm": 3.174828,
+      "torque_peak_nm": 3.691421,
+      "torque_rms_nm": 0.7539249
+     },
+     "knee": {
+      "power_positive_peak_w": 74.80421,
+      "speed_peak_rad_s": 2.400571,
+      "torque_held_20ms_nm": 73.55128,
+      "torque_peak_nm": 79.31406,
+      "torque_rms_nm": 21.81848
+     },
+     "lsj_ax": {
+      "power_positive_peak_w": 0.002589703,
+      "speed_peak_rad_s": 0.01603837,
+      "torque_held_20ms_nm": 0.1266414,
+      "torque_peak_nm": 0.1679435,
+      "torque_rms_nm": 0.04350995
+     },
+     "lsj_fe": {
+      "power_positive_peak_w": 83.07389,
+      "speed_peak_rad_s": 1.38017,
+      "torque_held_20ms_nm": 121.7106,
+      "torque_peak_nm": 121.8626,
+      "torque_rms_nm": 43.9484
+     },
+     "lsj_lat": {
+      "power_positive_peak_w": 0.007233299,
+      "speed_peak_rad_s": 0.029348,
+      "torque_held_20ms_nm": 0.7413808,
+      "torque_peak_nm": 1.112908,
+      "torque_rms_nm": 0.1243377
+     },
+     "shoulder_aa": {
+      "power_positive_peak_w": 0.0004326835,
+      "speed_peak_rad_s": 0.00419237,
+      "torque_held_20ms_nm": 0.1978857,
+      "torque_peak_nm": 0.2234684,
+      "torque_rms_nm": 0.1107379
+     },
+     "shoulder_fe": {
+      "power_positive_peak_w": 1.969473,
+      "speed_peak_rad_s": 0.6075033,
+      "torque_held_20ms_nm": 3.766843,
+      "torque_peak_nm": 3.805338,
+      "torque_rms_nm": 1.993753
+     },
+     "shoulder_ier": {
+      "power_positive_peak_w": 0.0004447856,
+      "speed_peak_rad_s": 0.008582157,
+      "torque_held_20ms_nm": 0.06465369,
+      "torque_peak_nm": 0.06468302,
+      "torque_rms_nm": 0.02753187
+     },
+     "toe": {
+      "power_positive_peak_w": 0.0,
+      "speed_peak_rad_s": 0.1110941,
+      "torque_held_20ms_nm": 0.0,
+      "torque_peak_nm": 0.0,
+      "torque_rms_nm": 0.0
+     }
+    },
+    "reached": true,
+    "rest_speed_mps": 0.001296268,
+    "seconds": 1.695,
+    "sole_lift_mm": 0.0,
+    "sole_move_mm": 4.30289
+   },
+   "weight_n": 637.0124
+  },
+  {
+   "arm_body_contact_steps": 0,
+   "broken_rules": [],
+   "outcome": "completed",
+   "resting_on_feet_n": 160.608,
+   "resting_on_seat_n": 476.4225,
+   "seat_force_peak_n": 590.0792,
+   "seat_landing_speed_mps": 0.04850881,
+   "seat_m": 0.46,
+   "seed": 2,
+   "sit_down": {
+    "chest_lean_deg": 59.33775,
+    "hip_travel_m": -0.3544584,
+    "loads": {
+     "ankle_ie": {
+      "power_positive_peak_w": 0.0003803608,
+      "speed_peak_rad_s": 0.003596319,
+      "torque_held_20ms_nm": 0.1017817,
+      "torque_peak_nm": 0.1195499,
+      "torque_rms_nm": 0.04269022
+     },
+     "ankle_pdflex": {
+      "power_positive_peak_w": 1.125384,
+      "speed_peak_rad_s": 0.4140107,
+      "torque_held_20ms_nm": 12.82968,
+      "torque_peak_nm": 13.65255,
+      "torque_rms_nm": 5.492175
+     },
+     "elbow": {
+      "power_positive_peak_w": 0.6584238,
+      "speed_peak_rad_s": 1.341423,
+      "torque_held_20ms_nm": 1.942535,
+      "torque_peak_nm": 1.943852,
+      "torque_rms_nm": 1.47471
+     },
+     "hip_aa": {
+      "power_positive_peak_w": 0.00701037,
+      "speed_peak_rad_s": 0.00699735,
+      "torque_held_20ms_nm": 1.134413,
+      "torque_peak_nm": 1.302774,
+      "torque_rms_nm": 0.2873978
+     },
+     "hip_fe": {
+      "power_positive_peak_w": 63.61955,
+      "speed_peak_rad_s": 3.325102,
+      "torque_held_20ms_nm": 72.69019,
+      "torque_peak_nm": 72.79089,
+      "torque_rms_nm": 26.6366
+     },
+     "hip_ier": {
+      "power_positive_peak_w": 0.007721798,
+      "speed_peak_rad_s": 0.01060898,
+      "torque_held_20ms_nm": 0.7904984,
+      "torque_peak_nm": 0.7907185,
+      "torque_rms_nm": 0.6680218
+     },
+     "knee": {
+      "power_positive_peak_w": 5.309117,
+      "speed_peak_rad_s": 2.399004,
+      "torque_held_20ms_nm": 65.82892,
+      "torque_peak_nm": 65.8665,
+      "torque_rms_nm": 22.4608
+     },
+     "lsj_ax": {
+      "power_positive_peak_w": 0.001141843,
+      "speed_peak_rad_s": 0.01034459,
+      "torque_held_20ms_nm": 0.1011721,
+      "torque_peak_nm": 0.1209833,
+      "torque_rms_nm": 0.04048685
+     },
+     "lsj_fe": {
+      "power_positive_peak_w": 48.4802,
+      "speed_peak_rad_s": 1.399541,
+      "torque_held_20ms_nm": 119.5781,
+      "torque_peak_nm": 119.7361,
+      "torque_rms_nm": 45.15705
+     },
+     "lsj_lat": {
+      "power_positive_peak_w": 0.0007496505,
+      "speed_peak_rad_s": 0.008276834,
+      "torque_held_20ms_nm": 0.1034616,
+      "torque_peak_nm": 0.1909888,
+      "torque_rms_nm": 0.07309587
+     },
+     "shoulder_aa": {
+      "power_positive_peak_w": 0.0002792492,
+      "speed_peak_rad_s": 0.002382266,
+      "torque_held_20ms_nm": 0.1355902,
+      "torque_peak_nm": 0.1424762,
+      "torque_rms_nm": 0.0969771
+     },
+     "shoulder_fe": {
+      "power_positive_peak_w": 0.1122693,
+      "speed_peak_rad_s": 0.607233,
+      "torque_held_20ms_nm": 3.904227,
+      "torque_peak_nm": 3.905109,
+      "torque_rms_nm": 3.043283
+     },
+     "shoulder_ier": {
+      "power_positive_peak_w": 0.0002291661,
+      "speed_peak_rad_s": 0.005125241,
+      "torque_held_20ms_nm": 0.06918092,
+      "torque_peak_nm": 0.06918417,
+      "torque_rms_nm": 0.04351984
+     },
+     "toe": {
+      "power_positive_peak_w": 0.0,
+      "speed_peak_rad_s": 0.057314,
+      "torque_held_20ms_nm": 0.0,
+      "torque_peak_nm": 0.0,
+      "torque_rms_nm": 0.0
+     }
+    },
+    "reached": true,
+    "rest_speed_mps": 0.01042621,
+    "seconds": 1.163,
+    "sole_lift_mm": 0.0,
+    "sole_move_mm": 4.533704
+   },
+   "solver_warnings": 0,
+   "stand_up": {
+    "chest_lean_deg": 61.08104,
+    "hip_travel_m": 0.3544478,
+    "loads": {
+     "ankle_ie": {
+      "power_positive_peak_w": 0.0005680149,
+      "speed_peak_rad_s": 0.007837623,
+      "torque_held_20ms_nm": 0.09079614,
+      "torque_peak_nm": 0.1066716,
+      "torque_rms_nm": 0.04466724
+     },
+     "ankle_pdflex": {
+      "power_positive_peak_w": 6.666084,
+      "speed_peak_rad_s": 0.422817,
+      "torque_held_20ms_nm": 15.96048,
+      "torque_peak_nm": 16.00193,
+      "torque_rms_nm": 9.664377
+     },
+     "elbow": {
+      "power_positive_peak_w": 0.215238,
+      "speed_peak_rad_s": 1.345788,
+      "torque_held_20ms_nm": 1.93619,
+      "torque_peak_nm": 2.182038,
+      "torque_rms_nm": 0.80956
+     },
+     "hip_aa": {
+      "power_positive_peak_w": 0.006312485,
+      "speed_peak_rad_s": 0.0197166,
+      "torque_held_20ms_nm": 0.6853253,
+      "torque_peak_nm": 0.6855451,
+      "torque_rms_nm": 0.5029113
+     },
+     "hip_fe": {
+      "power_positive_peak_w": 159.9804,
+      "speed_peak_rad_s": 3.360634,
+      "torque_held_20ms_nm": 73.81668,
+      "torque_peak_nm": 73.92566,
+      "torque_rms_nm": 25.14421
+     },
+     "hip_ier": {
+      "power_positive_peak_w": 0.01490548,
+      "speed_peak_rad_s": 0.02750645,
+      "torque_held_20ms_nm": 1.513275,
+      "torque_peak_nm": 1.703745,
+      "torque_rms_nm": 0.4877166
+     },
+     "knee": {
+      "power_positive_peak_w": 75.85483,
+      "speed_peak_rad_s": 2.402956,
+      "torque_held_20ms_nm": 69.58355,
+      "torque_peak_nm": 73.54392,
+      "torque_rms_nm": 21.4451
+     },
+     "lsj_ax": {
+      "power_positive_peak_w": 0.000408696,
+      "speed_peak_rad_s": 0.009765262,
+      "torque_held_20ms_nm": 0.09640908,
+      "torque_peak_nm": 0.1020269,
+      "torque_rms_nm": 0.03778988
+     },
+     "lsj_fe": {
+      "power_positive_peak_w": 82.26918,
+      "speed_peak_rad_s": 1.390323,
+      "torque_held_20ms_nm": 120.5985,
+      "torque_peak_nm": 120.741,
+      "torque_rms_nm": 43.78531
+     },
+     "lsj_lat": {
+      "power_positive_peak_w": 0.01609141,
+      "speed_peak_rad_s": 0.03062246,
+      "torque_held_20ms_nm": 0.1677869,
+      "torque_peak_nm": 0.5886337,
+      "torque_rms_nm": 0.08158567
+     },
+     "shoulder_aa": {
+      "power_positive_peak_w": 0.0004348332,
+      "speed_peak_rad_s": 0.004261039,
+      "torque_held_20ms_nm": 0.1673845,
+      "torque_peak_nm": 0.185215,
+      "torque_rms_nm": 0.1108984
+     },
+     "shoulder_fe": {
+      "power_positive_peak_w": 1.947949,
+      "speed_peak_rad_s": 0.6077992,
+      "torque_held_20ms_nm": 3.75789,
+      "torque_peak_nm": 3.796583,
+      "torque_rms_nm": 1.983831
+     },
+     "shoulder_ier": {
+      "power_positive_peak_w": 0.0004250826,
+      "speed_peak_rad_s": 0.009085488,
+      "torque_held_20ms_nm": 0.06440307,
+      "torque_peak_nm": 0.06443251,
+      "torque_rms_nm": 0.02716661
+     },
+     "toe": {
+      "power_positive_peak_w": 0.0,
+      "speed_peak_rad_s": 0.1131756,
+      "torque_held_20ms_nm": 0.0,
+      "torque_peak_nm": 0.0,
+      "torque_rms_nm": 0.0
+     }
+    },
+    "reached": true,
+    "rest_speed_mps": 0.001116036,
+    "seconds": 1.695,
+    "sole_lift_mm": 0.0,
+    "sole_move_mm": 4.317624
+   },
+   "weight_n": 637.0124
+  }
+ ],
+ "schema": "proto-chair/1",
+ "worst": {
+  "sit_down": {
+   "ankle_ie": {
+    "power_positive_peak_w": 0.004603125,
+    "speed_peak_rad_s": 0.01405571,
+    "torque_held_20ms_nm": 0.3144334,
+    "torque_peak_nm": 0.3820336,
+    "torque_rms_nm": 0.06338345
+   },
+   "ankle_pdflex": {
+    "power_positive_peak_w": 2.871113,
+    "speed_peak_rad_s": 0.4168805,
+    "torque_held_20ms_nm": 14.92671,
+    "torque_peak_nm": 15.62245,
+    "torque_rms_nm": 6.254418
+   },
+   "elbow": {
+    "power_positive_peak_w": 0.6585626,
+    "speed_peak_rad_s": 1.341428,
+    "torque_held_20ms_nm": 1.942546,
+    "torque_peak_nm": 1.943866,
+    "torque_rms_nm": 1.474728
+   },
+   "hip_aa": {
+    "power_positive_peak_w": 0.09223238,
+    "speed_peak_rad_s": 0.02360362,
+    "torque_held_20ms_nm": 3.99943,
+    "torque_peak_nm": 4.517923,
+    "torque_rms_nm": 1.065817
+   },
+   "hip_fe": {
+    "power_positive_peak_w": 65.28904,
+    "speed_peak_rad_s": 3.793268,
+    "torque_held_20ms_nm": 84.68424,
+    "torque_peak_nm": 84.88799,
+    "torque_rms_nm": 28.29102
+   },
+   "hip_ier": {
+    "power_positive_peak_w": 0.04152108,
+    "speed_peak_rad_s": 0.03384819,
+    "torque_held_20ms_nm": 2.594294,
+    "torque_peak_nm": 2.594947,
+    "torque_rms_nm": 1.28731
+   },
+   "knee": {
+    "power_positive_peak_w": 5.309117,
+    "speed_peak_rad_s": 2.611861,
+    "torque_held_20ms_nm": 71.57523,
+    "torque_peak_nm": 71.61435,
+    "torque_rms_nm": 24.41145
+   },
+   "lsj_ax": {
+    "power_positive_peak_w": 0.006495242,
+    "speed_peak_rad_s": 0.02946272,
+    "torque_held_20ms_nm": 0.1174261,
+    "torque_peak_nm": 0.2254681,
+    "torque_rms_nm": 0.04492406
+   },
+   "lsj_fe": {
+    "power_positive_peak_w": 50.51488,
+    "speed_peak_rad_s": 1.419565,
+    "torque_held_20ms_nm": 136.5104,
+    "torque_peak_nm": 136.832,
+    "torque_rms_nm": 47.16162
+   },
+   "lsj_lat": {
+    "power_positive_peak_w": 0.01156456,
+    "speed_peak_rad_s": 0.02453989,
+    "torque_held_20ms_nm": 0.4923399,
+    "torque_peak_nm": 0.7437529,
+    "torque_rms_nm": 0.1063183
+   },
+   "shoulder_aa": {
+    "power_positive_peak_w": 0.0007047062,
+    "speed_peak_rad_s": 0.006394526,
+    "torque_held_20ms_nm": 0.1810332,
+    "torque_peak_nm": 0.2060416,
+    "torque_rms_nm": 0.0969771
+   },
+   "shoulder_fe": {
+    "power_positive_peak_w": 0.1168112,
+    "speed_peak_rad_s": 0.6072439,
+    "torque_held_20ms_nm": 3.904438,
+    "torque_peak_nm": 3.906362,
+    "torque_rms_nm": 3.10664
+   },
+   "shoulder_ier": {
+    "power_positive_peak_w": 0.0002334006,
+    "speed_peak_rad_s": 0.005878713,
+    "torque_held_20ms_nm": 0.06922062,
+    "torque_peak_nm": 0.06922465,
+    "torque_rms_nm": 0.04404285
+   },
+   "toe": {
+    "power_positive_peak_w": 0.0,
+    "speed_peak_rad_s": 0.1148896,
+    "torque_held_20ms_nm": 0.0,
+    "torque_peak_nm": 0.0,
+    "torque_rms_nm": 0.0
+   }
+  },
+  "stand_up": {
+   "ankle_ie": {
+    "power_positive_peak_w": 0.00325891,
+    "speed_peak_rad_s": 0.02166277,
+    "torque_held_20ms_nm": 0.2259912,
+    "torque_peak_nm": 0.2777483,
+    "torque_rms_nm": 0.07023865
+   },
+   "ankle_pdflex": {
+    "power_positive_peak_w": 7.947903,
+    "speed_peak_rad_s": 0.4296972,
+    "torque_held_20ms_nm": 19.42231,
+    "torque_peak_nm": 19.49085,
+    "torque_rms_nm": 10.30093
+   },
+   "elbow": {
+    "power_positive_peak_w": 0.3311451,
+    "speed_peak_rad_s": 1.346196,
+    "torque_held_20ms_nm": 1.991949,
+    "torque_peak_nm": 2.358583,
+    "torque_rms_nm": 0.80956
+   },
+   "hip_aa": {
+    "power_positive_peak_w": 0.04110878,
+    "speed_peak_rad_s": 0.0439092,
+    "torque_held_20ms_nm": 2.574761,
+    "torque_peak_nm": 2.575568,
+    "torque_rms_nm": 1.876279
+   },
+   "hip_fe": {
+    "power_positive_peak_w": 211.3336,
+    "speed_peak_rad_s": 3.827101,
+    "torque_held_20ms_nm": 86.43297,
+    "torque_peak_nm": 86.67813,
+    "torque_rms_nm": 27.12731
+   },
+   "hip_ier": {
+    "power_positive_peak_w": 0.1455502,
+    "speed_peak_rad_s": 0.06283742,
+    "torque_held_20ms_nm": 3.919784,
+    "torque_peak_nm": 4.521668,
+    "torque_rms_nm": 1.075368
+   },
+   "knee": {
+    "power_positive_peak_w": 93.39901,
+    "speed_peak_rad_s": 2.610987,
+    "torque_held_20ms_nm": 85.15692,
+    "torque_peak_nm": 94.94882,
+    "torque_rms_nm": 24.63888
+   },
+   "lsj_ax": {
+    "power_positive_peak_w": 0.004035154,
+    "speed_peak_rad_s": 0.02847012,
+    "torque_held_20ms_nm": 0.1435805,
+    "torque_peak_nm": 0.2065534,
+    "torque_rms_nm": 0.04622716
+   },
+   "lsj_fe": {
+    "power_positive_peak_w": 88.37648,
+    "speed_peak_rad_s": 1.401245,
+    "torque_held_20ms_nm": 138.4892,
+    "torque_peak_nm": 138.8272,
+    "torque_rms_nm": 46.10707
+   },
+   "lsj_lat": {
+    "power_positive_peak_w": 0.07244643,
+    "speed_peak_rad_s": 0.07073059,
+    "torque_held_20ms_nm": 0.7413808,
+    "torque_peak_nm": 1.112908,
+    "torque_rms_nm": 0.1318937
+   },
+   "shoulder_aa": {
+    "power_positive_peak_w": 0.001272728,
+    "speed_peak_rad_s": 0.007808089,
+    "torque_held_20ms_nm": 0.1978857,
+    "torque_peak_nm": 0.2234684,
+    "torque_rms_nm": 0.1132207
+   },
+   "shoulder_fe": {
+    "power_positive_peak_w": 2.30552,
+    "speed_peak_rad_s": 0.607949,
+    "torque_held_20ms_nm": 4.275552,
+    "torque_peak_nm": 4.27884,
+    "torque_rms_nm": 2.101312
+   },
+   "shoulder_ier": {
+    "power_positive_peak_w": 0.0004447856,
+    "speed_peak_rad_s": 0.009089393,
+    "torque_held_20ms_nm": 0.06465369,
+    "torque_peak_nm": 0.06468302,
+    "torque_rms_nm": 0.02872396
+   },
+   "toe": {
+    "power_positive_peak_w": 0.0,
+    "speed_peak_rad_s": 0.1231128,
+    "torque_held_20ms_nm": 0.0,
+    "torque_peak_nm": 0.0,
+    "torque_rms_nm": 0.0
+   }
+  }
+ }
+}

@@ -154,7 +154,7 @@
  },
  "inputs": {
   "controllers": {
-   "sim/controllers/wbc.py": "5a18f0d48209ef03",
+   "sim/controllers/wbc.py": "8ffbbab9add22862",
    "sim/controllers/wbc_arms.py": "45770ab60bc61ce5",
    "sim/controllers/wbc_balance.py": "3b71397f22fd6c7d",
    "sim/controllers/wbc_dual.py": "acc37d6cc34583c9",
@@ -162,6 +162,8 @@
    "sim/controllers/wbc_learn.py": "00e34a38eb7b1f01",
    "sim/controllers/wbc_model.py": "5e53520e4e024cc8",
    "sim/controllers/wbc_qp.py": "89b371bb749b3b82",
+   "sim/controllers/wbc_rise.py": "354de339a4298c73",
+   "sim/controllers/wbc_stairs.py": "f9f50cf2e749c09e",
    "sim/controllers/wbc_step.py": "9d8713bc5b9876ae",
    "sim/controllers/wbc_walk.py": "99a8d62fc463d88b"
   },
@@ -170,7 +172,7 @@
   },
   "harness": {
    "sim/scripts/leanpose.py": "e7c02ba733449509",
-   "sim/scripts/proto.py": "ed5f3e5c1645e666",
+   "sim/scripts/proto.py": "b62b6ec4bd534735",
    "sim/scripts/protogate.py": "655309d341723ce8",
    "sim/scripts/protoresult.py": "a43fe4157520b910",
    "sim/scripts/protoscore.py": "0735e58ebaa46ad2",

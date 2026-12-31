@@ -1,0 +1,53 @@
+{
+ "what": "memo 129v: torque held for 20 ms, N m, largest of all runs; people: peak moment per kg times 64.9 kg",
+ "tasks": [
+  "chair, up and down",
+  "stairs up",
+  "stairs down",
+  "walking at 1.4 m/s"
+ ],
+ "joints": {
+  "knee": [
+   85.50819,
+   102.0332,
+   150.1993,
+   128.7
+  ],
+  "hip_fe": [
+   86.56207,
+   101.9622,
+   138.0,
+   138
+  ],
+  "ankle_pdflex": [
+   19.41071,
+   102.9592,
+   93.62643,
+   120.8
+  ],
+  "lsj_fe": [
+   138.5999,
+   80.94957,
+   89.5536,
+   60.5
+  ]
+ },
+ "people_stairs_up_down": {
+  "knee": [
+   61,
+   45
+  ],
+  "hip_fe": [
+   47,
+   null
+  ],
+  "ankle_pdflex": [
+   78,
+   67
+  ],
+  "lsj_fe": [
+   null,
+   null
+  ]
+ }
+}

@@ -403,7 +403,7 @@ def test_fy_proto_selfmeasure_is_wired_and_touches_no_gate_or_part_a_input(capsy
 def test_a_committed_set_names_what_every_body_measured(path):
     r = json.loads(path.read_text(encoding="utf-8"))
     assert r["count"] == pb.COUNT and all(b["measured"]["rounds"] and len(b["measured"]["tilt_deg"]) == 2 for b in r["bodies"])
-    assert set(r["share_errors"]) >= set(sm.LEGS)
+    assert set(r["share_errors"]) == {*sm.LEGS, sm.BACK}
 
 
 @pytest.mark.parametrize("place, trimmed", [((3.0, (0.0, 0.0, 0.0)), False), ((35.0, (0.0, 0.055, 0.0)), False), ((3.0, sm.BOWS[0]), True)])
