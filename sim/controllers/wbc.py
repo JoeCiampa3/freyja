@@ -74,6 +74,7 @@ wbc_learn = _helper("wbc_learn")
 wbc_ground = _helper("wbc_ground")
 wbc_arms = _helper("wbc_arms")
 wbc_rise = _helper("wbc_rise")
+wbc_stairs = _helper("wbc_stairs")
 SIDES = wbc_model.SIDES
 LEG = ("hip_fe", "hip_aa", "hip_ier", "knee", "ankle_pdflex", "ankle_ie")
 ANKLE = ("ankle_pdflex", "ankle_ie")
@@ -182,6 +183,7 @@ class Controller:
         self.last = {}
         # memo 129v: standing up from a chair and sitting down on it, only where the task names one
         self.rise = wbc_rise.Rise(self, wbc_qp.WholeBodyQP, rotvec, foot_level_acc) if p.get("chair") else None
+        self.stairs = wbc_stairs.Stairs(self, wbc_qp.WholeBodyQP, rotvec) if p.get("stairs") else None
         self._unload_from = None                                  # ((unload start, side), that foot's planned load then)
         self.t0 = None                                            # the first observation's time (the stance ramp counts from it)
         self.t = 0.0
@@ -1080,6 +1082,9 @@ class Controller:
         seated = self.rise.turn(obs) if self.rise is not None else None
         if seated is not None:
             return seated
+        climbing = self.stairs.turn(obs) if self.stairs is not None else None
+        if climbing is not None:
+            return climbing
         if self.stepper.walking() != self._walk_set:
             self._walk_set = not self._walk_set
             self.p = self.stepper.p = self.p_walk if self._walk_set else self.p_stand

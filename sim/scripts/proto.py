@@ -22,7 +22,8 @@ uses. What it adds:
     re-seated so the lowest sole corner is simrun.SETTLE_M below the floor.
   - The controller contract (brief section 2): a module with CONTRACT = "proto/1", VERSION, reset(model, params) ->
     {"rate_hz": ...} and act(obs) -> one torque per actuated joint. obs holds copies of t, qpos, qvel, foot_force,
-    command and arms, nothing else. arms (M6; Joe, 2026-12-23): the operator's arm pose command, {joint: the angle wanted now, rad} of
+    command and arms, and in the runs that have them (memo 129v) chair, the word "sit" or "stand", and stairs, the stairs she
+    is to climb now; nothing else. arms (M6; Joe, 2026-12-23): the operator's arm pose command, {joint: the angle wanted now, rad} of
     the arm joints that are commanded, empty when none is. What the hands carry is not told.
     Legacy modules (reset(model, data, params), step(model, data, t)) run unchanged, every step.
   - Shoves through xfrc_applied (with the torque that moves the force to the pelvis body origin) and operator commands.
@@ -492,6 +493,7 @@ class TurnCommand:
 # M6. A held pose is measured from this long after the arms are up, as M1's quiet standing is from its reference window; and a
 # commanded arm joint counts as held within the turning gate's own angle tolerance: gates.yaml names none for the arms
 HOLD_REFERENCE_S = 5.0
+STEP = "step_"      # a scene's boxes named so are floor to stand on (stairs, memo 129v)
 ARM_JOINTS = ("shoulder_fe", "shoulder_aa", "shoulder_ier", "elbow")
 
 
@@ -547,7 +549,8 @@ class Recorder:
         gb = np.asarray(model.geom_bodyid).copy()
         self.geom_body = gb
         # per-geom lookup tables; side codes are 1 + the index in SIDES, 0 for none
-        self.is_floor = np.array([gb[g] == 0 and model.geom_type[g] == mj.mjtGeom.mjGEOM_PLANE for g in range(ng)])
+        self.is_floor = np.array([gb[g] == 0 and (model.geom_type[g] == mj.mjtGeom.mjGEOM_PLANE or (mj.mj_id2name(model, mj.mjtObj.mjOBJ_GEOM, g) or "").startswith(STEP))
+                                  for g in range(ng)])
         self.sole = {s: sole_geom(model, s) for s in SIDES}
         self.sole_rect = {s: sole_rect(model, s) for s in SIDES}
         self.foot_code = np.zeros(ng, dtype=int)
@@ -790,9 +793,10 @@ def step_count(duration_s: float, dt: float) -> int:
 
 
 def simulate(setup_: Setup, driver=None, *, duration_s: float, shove: Shove | None = None, command: Command | None = None, arms: ArmCommand | None = None,
-             chair=None, fall: dict | None = None, disturb=None, on_row=None, keep_qpos_every: int | None = None) -> Sim:
+             chair=None, stairs=None, fall: dict | None = None, disturb=None, on_row=None, keep_qpos_every: int | None = None) -> Sim:
     """Step the setup's model through simrun.step_loop. driver: a ContractDriver or LegacyDriver (None: no torque at all).
     chair(t): the operator's word "sit" or "stand", added to the observation as "chair" (memo 129v).
+    stairs(t): None or the stairs she is to go up or down now, added as "stairs" (wbc_stairs.py's docstring).
     fall: gates.yaml's common.fall (None: never stop for a fall). disturb(k, model, data): a test's extra xfrc_applied.
     on_row(k, model, data, recorder): after row k is complete (recordings)."""
     import mujoco as mj
@@ -813,7 +817,8 @@ def simulate(setup_: Setup, driver=None, *, duration_s: float, shove: Shove | No
     def obs():
         return {"t": float(data.time), "qpos": data.qpos.copy(), "qvel": data.qvel.copy(),
                 "foot_force": {s: rec.last_force[s].copy() for s in SIDES}, "command": tuple(float(c) for c in cmd[0]),
-                "arms": arms(float(data.time)) if arms is not None else {}, **({"chair": chair(float(data.time))} if chair is not None else {})}
+                "arms": arms(float(data.time)) if arms is not None else {}, **({"chair": chair(float(data.time))} if chair is not None else {}),
+                **({"stairs": stairs(float(data.time))} if stairs is not None else {})}
 
     def before(k):
         t = k * dt
