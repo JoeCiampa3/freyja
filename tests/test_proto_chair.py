@@ -19,6 +19,7 @@ sys.path.insert(0, str(REPO / "sim" / "scripts"))
 sys.path.insert(0, str(REPO / "sim" / "controllers"))
 
 import proto  # noqa: E402
+import protobodies as pb  # noqa: E402
 import protochair as pc  # noqa: E402
 import wbc_rise  # noqa: E402
 
@@ -138,6 +139,16 @@ def test_the_loads_are_there_for_both_ways(run):
         loads = run[way]["loads"]
         assert {"knee", "hip_fe", "ankle_pdflex", "lsj_fe"} <= set(loads)
         assert 30.0 < loads["knee"]["torque_held_20ms_nm"] <= loads["knee"]["torque_peak_nm"] < 138.0
+
+
+def test_her_feet_do_not_slide_away_on_a_slippery_floor(monkeypatch):
+    """Body 12's floor (friction 0.51): sitting down, her feet get light, and with the full 0.6 counted on they slid 15 cm and pulled her off
+    the seat."""
+    body, scenario, make = pb.Body(12, ("friction",)), pc.scenario, proto.make_driver
+    monkeypatch.setattr(pc, "scenario", lambda: body.scenario(scenario()))
+    monkeypatch.setattr(proto, "make_driver", lambda *a, **k: body(a[1], make(*a, **k)))
+    r = pc.run_one(0.43, 12)
+    assert body.drawn["friction"] < 0.52 and r["outcome"] == "completed" and r["broken_rules"] == []
 
 
 def test_the_published_result_is_of_this_code():

@@ -309,7 +309,7 @@ class Rise:
             tasks.append((Jcom[:2], way * way * A["com"][row][:2] + k * k * (T["com"][row][:2] - com[:2])
                           + 2.0 * k * (way * V["com"][row][:2] - vcom[:2]), float(me["w_com"])))
         mu = np.ones(12)
-        mu[8:] = float(me["seat_mu_share"])
+        mu[:8], mu[8:] = float(me["feet_mu_share"]), float(me["seat_mu_share"])
         res = self.qp.solve(r.M, r.h, Jc, tasks, foot_eq, sup, qdd_bounds=c._range_bounds(None), passive_acc=c._passive_acc(), mu_scale=mu,
                             foot_max_load=most, fz_min_scale=np.r_[np.ones(8), np.zeros(4)], reg_t=np.full(12, float(me["friction_reg"])),
                             extra=c.arm_limits.rows(c.hand_kg) if c.arm_limits is not None else None)

@@ -33,4 +33,6 @@ params:
     seat_settle_per_s: 2.0
     seat_unload_s: 0.15              # the seat gives her up over this long; at once made one knee jump to 126 N m instead of 81
     seat_mu_share: 0.5               # she counts on this share of the usual friction on the seat
+    feet_mu_share: 0.6               # ... and on this share under her feet: 0.36, about what she plans with after a slip in the walk. With all of
+                                     # it her feet, light once she sits, slid away on floors of 0.51 and 0.53 and pulled her off the seat
     friction_reg: 0.2                # evens out the forces along the floor
