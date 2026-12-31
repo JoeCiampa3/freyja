@@ -153,6 +153,14 @@ def test_the_loads_are_there(run):
     assert 1.0 < run["floor_force_peak_bw"] < 2.5 and math.isfinite(run["chest_lean_deg"])
 
 
+def test_her_legs_give_no_more_than_in_the_fast_walk(run, scn):
+    """Joe's limit for the forward hip while walking (138 N m, 2026-12-27) and the walk's other limits hold on stairs too."""
+    most = scn["params"]["walk_torque_max_fast_nm"]
+    assert most["hip_fe"] == 138
+    for joint, limit in most.items():
+        assert run["loads"][joint]["torque_peak_nm"] <= limit + 0.5, joint
+
+
 def test_the_published_result_is_of_this_code():
     if not ps.RESULT.is_file():
         pytest.skip("no published stairs result yet")

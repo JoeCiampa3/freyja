@@ -339,6 +339,9 @@ class Stairs:
         self.qp = qp_class(r.nv, 8, 2, r.act_dofs, ctrl.tau_max, mu=p["friction_mu"], fz_min=p["fz_min_n"], fz_max=p["fz_max_n"],
                            force_scale=r.mass * r.g / 8, reg_qdd=p["reg_qdd"], reg_f=p["reg_force"], osqp_settings=dict(p.get("osqp", {})),
                            passive_dofs=r.passive_dofs, n_extra=ctrl.arm_limits.n_rows if ctrl.arm_limits is not None else 0, dual=ctrl.qp.dual)
+        # the legs give no more than in the fast walk
+        most = p.get("walk_torque_max_fast_nm") or {}
+        self.tau_max = self.qp.tau_max = np.array([min(full, float(most.get(n.rsplit("_", 1)[0], full))) for n, full in zip(r.actuated, ctrl.tau_max)])
         self.trunk = np.array([not n.startswith(("hip_", "knee_", "ankle_", "toe_")) for n in r.hinge_names]) & ~np.isin(r.hinge_dofs, r.passive_dofs)
         self.t0, self.path, self.refused, self.told, self.last = None, None, None, None, {}
         self.failures, self.gave = 0, {}                                # steps without an answer; what gave way, how often
@@ -529,4 +532,4 @@ class Stairs:
         c.planned = [*c.planned, np.array(res["qdd"], dtype=float)][-c.n_ahead:] if c.n_ahead else []
         self.failures += not res["ok"]
         self.last = {"i": i, "res": res, "com": com, "load": load, "hip": mid[2] - self.floor, "want_hip": z}
-        return np.clip((res["tau"] + hold)[r.act_dofs], -c.tau_max, c.tau_max)
+        return np.clip((res["tau"] + hold)[r.act_dofs], -self.tau_max, self.tau_max)
