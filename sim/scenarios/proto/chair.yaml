@@ -1,0 +1,38 @@
+# Standing up from a chair and sitting down on it (memo 129v): read by the controller (sim/controllers/wbc_rise.py) through
+# params.param_file. Only `fy proto chair` names this file; a scenario without it is the controller without a chair.
+# BY TRIAL: tried in simulation on seats of 40 to 48 cm; the others follow from the reason given.
+params:
+  chair:
+    starts_seated: 1                 # she sits when she is switched on
+    seat_m: 0.43                     # the seat's height, the operator's word
+    hip_over_seat_m: 0.055           # her hip joints above it: the pelvis' own shape in the model
+    shank_deg: 22.0                  # how far her feet are drawn back; 16 deg falls short: her weight cannot get over them
+    sit_lean_deg: -10.0              # her pelvis sitting upright
+    back_deg: 20.0                   # how far the lower back bends forward on the way
+    arms_deg: 25.0                   # her arms while she sits and leans, hands over her thighs
+    elbows_deg: 55.0
+    com_m: -0.08                     # her weight this far behind the ankles when she leaves the seat
+    com_over_m: -0.01                # ... and on its way to here. BY TRIAL
+    com_over_min_m: -0.03            # a low seat may move that back to here (her hips bend too far otherwise)
+    com_height_m: 0.65               # the height her weight swings over her feet at
+    hip_margin_deg: 5.0              # the plan stays this far inside the hip's range (the controller itself keeps 1.5 deg)
+    lean_s: 0.8                      # leaning forward. Both times together 2.1 s; people take 1.6 s
+    rise_s: 1.3                      # from the seat to standing. BY TRIAL
+    leg_start: 2.0                   # how hard she starts to straighten her legs. BY TRIAL
+    settle_s: 0.3                    # sitting down again, she settles this long before she calls it done
+    # following the plan
+    joint_kp: 100.0                  # BY TRIAL, as the next ones
+    joint_kd: 20.0
+    com_omega_per_s: 8.0
+    w_joints: 1.0
+    w_pelvis: 5.0
+    w_com: 300.0
+    seat_kp: 400.0                   # where her hips rest on the seat
+    seat_kd: 40.0
+    seat_ki: 150.0                   # the trunk's lasting errors on the seat; without it she slumped 17 deg back
+    seat_settle_per_s: 2.0
+    seat_unload_s: 0.15              # the seat gives her up over this long; at once made one knee jump to 126 N m instead of 81
+    seat_mu_share: 0.5               # she counts on this share of the usual friction on the seat
+    feet_mu_share: 0.6               # ... and on this share under her feet: 0.36, about what she plans with after a slip in the walk. With all of
+                                     # it her feet, light once she sits, slid away on floors of 0.51 and 0.53 and pulled her off the seat
+    friction_reg: 0.2                # evens out the forces along the floor

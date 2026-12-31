@@ -114,7 +114,7 @@ def test_a_tilted_sensor_is_found_from_the_level_floor_and_her_weight(robot):
     seen = q.copy()
     seen[root + 3:root + 7] = proto._quat_mul(q[root + 3:root + 7], sm.tilt_quat(d))
     tilt, shares, *_ = sm.solve(r, [(0, q, cells, u, still)])
-    assert np.degrees(tilt) == pytest.approx([0.0, 0.0], abs=1e-3) and list(shares.values()) == pytest.approx([1.0] * 12, abs=1e-3)
+    assert np.degrees(tilt) == pytest.approx([0.0, 0.0], abs=1e-3) and list(shares.values()) == pytest.approx([1.0] * 13, abs=1e-3)
     tilt = sm.solve(r, [(0, seen, cells, u, still)]).tilt
     # one pose cannot tell a tilt from every leg sensor being off the same way; by the PRIORS most of it is the tilt
     assert np.degrees(tilt) == pytest.approx(np.degrees(d), rel=0.15)
@@ -140,7 +140,7 @@ def _poses(r, q0, rng, share, count=40, bend=lambda k, q: q, moving=0.05):
 
 
 def _shares(r, rng):
-    return {n: rng.uniform(0.8, 1.0) for n in r.actuated if n.rsplit("_", 1)[0] in sm.LEGS}
+    return {n: rng.uniform(0.8, 1.0) for n in r.actuated if sm.measured(n)}
 
 
 def test_the_shares_come_out_of_torques_floor_and_weight(robot):
@@ -169,6 +169,22 @@ def test_a_joint_sensor_that_is_off_does_not_pass_for_a_weak_hip(robot):
         rows.append((k, q, *rest))
     got = sm.solve(r, rows)[1]
     assert max(abs(got[n] - share[n]) for n in got if n.startswith(("hip_fe", "knee"))) < 0.02
+
+
+def test_a_weak_lower_back_comes_out_as_well(robot):
+    """Memo 129v: with her hips' strength known and her back's not, 6 of 6 bodies folded at the back as they left a chair: the light pelvis
+    sits between both torques. Her back's own sensor is off by 0.2 deg here, which must not pass for a weak back."""
+    r, q0 = robot
+    rng = np.random.default_rng(31)
+    share = {**_shares(r, rng), sm.BACK: 0.84}
+    back, rows = _adr(r, sm.BACK), []
+    for k, q, *rest in _poses(r, q0, rng, share):
+        q = q.copy()
+        q[back] += math.radians(0.2)
+        rows.append((k, q, *rest))
+    found = sm.solve(r, rows)
+    assert found.shares[sm.BACK] == pytest.approx(0.84, abs=0.02) and sm.BACK in found.sensors
+    assert _worst(found.shares, share, "hip_fe") < 0.02
 
 
 def _worst(got, share, *joints):
@@ -284,7 +300,7 @@ def test_the_right_correction_undoes_tilt_and_weak_legs_and_nothing_else():
         first = pb.Body(3, ("strength", "tilt"))
         proto.run_case(SHORT, 3, SCN, gates=GATES, options=OPTIONS, controller=_spy(), experiment=first.hook())
         deg, to = math.radians(first.drawn["tilt"]["deg"]), math.radians(first.drawn["tilt"]["towards_deg"])
-        legs = {n: x for n, x in first.drawn["strength"].items() if n.rsplit("_", 1)[0] in sm.LEGS}
+        legs = {n: x for n, x in first.drawn["strength"].items() if sm.measured(n)}
         body = sm.Measured(3, ("strength", "tilt"), 1.0, sm.Found(deg * np.array([-math.sin(to), math.cos(to)]), legs, {}, {}))
         proto.run_case(SHORT, 3, SCN, gates=GATES, options=OPTIONS, controller=spy, experiment=body.hook(), on_row=keep(applied))
     # `drawn` is rounded to 0.0001 deg, 0.1 deg of direction and 0.0001 of a share
@@ -341,7 +357,7 @@ def test_the_first_look_finds_most_of_a_tilt_error():
     deg, to = body.drawn["tilt"]["deg"], math.radians(body.drawn["tilt"]["towards_deg"])
     assert did == {"outcome": "completed", "steps": 0, "places": 2, "simulated_s": pytest.approx(sm.places(sm.plan()[:1])[-1][2], abs=0.01)}
     assert deg > 0.5 and np.degrees(tilt) == pytest.approx(deg * np.array([-math.sin(to), math.cos(to)]), abs=0.12)
-    assert len(shares) == 12
+    assert len(shares) == 13 and sm.BACK in shares
 
 
 def test_the_set_measures_each_body_once_and_counts(tmp_path):
@@ -350,12 +366,12 @@ def test_the_set_measures_each_body_once_and_counts(tmp_path):
     def one(b, kinds, scale):
         calls.append(b)
         return {"body": b, "missed": 0, "rounds": [{"outcome": "fell" if b == 2 else "completed", "steps": 0, "places": 12, "simulated_s": 32.0}],
-                "tilt": [math.radians(0.5), 0.0], "shares": {f"{k}_{s}": 0.9 for k in sm.LEGS for s in proto.SIDES},
+                "tilt": [math.radians(0.5), 0.0], "shares": {**{f"{k}_{s}": 0.9 for k in sm.LEGS for s in proto.SIDES}, sm.BACK: 0.9},
                 "sensors": {"knee_left": math.radians(0.1)}, "masses": {"pelvis": 0.05}}
     sm.measure_set(pb.KINDS, 1.0, [0, 1], jobs=1, store=store, one=one)
     found = sm.measure_set(pb.KINDS, 1.0, [0, 1, 2], jobs=1, store=store, one=one)
     assert calls == [0, 1, 2] and list(found) == [0, 1, 2]
-    true = {f"{k}_{s}": 0.9 if s == "left" else 0.8 for k in sm.LEGS for s in proto.SIDES}
+    true = {**{f"{k}_{s}": 0.9 if s == "left" else 0.8 for k in sm.LEGS for s in proto.SIDES}, sm.BACK: 0.87}
 
     def job(w):
         return {"task": w[1], "body": w[0], "case": w[2]["id"], "outcome": "completed", "handled": 1, "ended_at_s": None, "simulated_s": 9.0,
@@ -364,6 +380,7 @@ def test_the_set_measures_each_body_once_and_counts(tmp_path):
     res = sm.build_result(found, rows, pb.KINDS, 1.0, [0, 1, 2], list(pb.TASKS), {"harness": {}})
     assert res["set"] == "all-self-measured" and res["schema"] == pb.SCHEMA and res["handled"]["circle"] == 3
     assert res["share_errors"]["knee"] == {"mean": 0.05, "sd": 0.05, "worst": 0.1} and res["bodies_that_fell_measuring"] == 1
+    assert res["share_errors"][sm.BACK] == {"mean": 0.03, "sd": 0.0, "worst": 0.03}
     assert res["bodies"][1]["measured"]["tilt_deg"] == [0.5, 0.0] and res["bodies"][1]["measured"]["sensors_deg"] == {"knee_left": 0.1}
     assert res["bodies"][1]["measured"]["masses"] == {"pelvis": 0.05}
 
@@ -386,7 +403,7 @@ def test_fy_proto_selfmeasure_is_wired_and_touches_no_gate_or_part_a_input(capsy
 def test_a_committed_set_names_what_every_body_measured(path):
     r = json.loads(path.read_text(encoding="utf-8"))
     assert r["count"] == pb.COUNT and all(b["measured"]["rounds"] and len(b["measured"]["tilt_deg"]) == 2 for b in r["bodies"])
-    assert set(r["share_errors"]) == set(sm.LEGS)
+    assert set(r["share_errors"]) == {*sm.LEGS, sm.BACK}
 
 
 @pytest.mark.parametrize("place, trimmed", [((3.0, (0.0, 0.0, 0.0)), False), ((35.0, (0.0, 0.055, 0.0)), False), ((3.0, sm.BOWS[0]), True)])

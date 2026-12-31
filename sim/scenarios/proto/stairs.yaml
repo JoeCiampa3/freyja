@@ -1,0 +1,76 @@
+# Up and down stairs, one foot per step (memo 129v): read by the controller (sim/controllers/wbc_stairs.py) through params.param_file.
+# Only `fy proto stairs` names this file; a scenario without it is the controller without stairs.
+# BY TRIAL: tried in simulation on steps of 15 to 19.6 cm; the others follow from the reason given.
+params:
+  stairs:
+    double_s: 0.3                    # both feet on the stairs, per step
+    single_s: 0.75                   # one foot, per step. Together 1.05 s per step; people take about 0.6 s
+    first_s: 0.6                     # leaving her standing pose ...
+    last_s: 1.0                      # ... and back into it at the end
+    pace_least: 0.2                  # going down the course waits or hurries (pace_s), between these shares of its usual speed
+    pace_most: 1.8
+    toe_room_m: 0.025                # going up, her toes stay this far off the next riser
+    heel_room_m: 0.012               # going down, her heel stays this far off the riser behind it
+    flat_by: 0.6                     # a foot landing on its ball has its heel down after this part of the double support. BY TRIAL
+    heel_down_m: 0.001               # a landing heel carries once it is this near the step; counted 4 mm too early it threw her down the ordinary flight. BY TRIAL
+    heel_first_share: 0.1            # until then it carries no more than this share of her weight; 0.1 and 0.2 both held in all settings tried
+    heel_down_nm_per_rad: 100.0      # ... and its ankle pushes the heel down this hard, 10 N m at most. BY TRIAL
+    heel_push_nm: 6.0                # ... and this much more at the end, until it is down
+    swing_clear_m: 0.03              # a foot in the air passes the steps by this much
+    cop_side_share: 0.95             # how far over the standing foot her weight goes sideways
+    roll_s: 0.3                      # going down: how fast the heel of the standing foot may rise
+    heel_most_deg: 45.0              # ... and how far
+    ankle_most_deg: 16.0             # the plan bends the standing ankle this far; its stop is at 25 deg. At 19 deg she ran into it. BY TRIAL
+    knee_keep_deg: 6.0               # a straight knee cannot lower her: the controller keeps this bend. Without it one knee locked and she fell
+    # following the plan
+    joint_kp: 100.0                  # BY TRIAL, as the next ones
+    joint_kd: 20.0
+    com_omega_per_s: 8.0
+    hip_omega_per_s: 10.0
+    swing_kp: 400.0
+    swing_kd: 40.0
+    roll_kp: 400.0
+    roll_kd: 40.0
+    w_joints: 1.0
+    w_pelvis: 5.0
+    w_hip: 20.0
+    w_com: 100.0
+    w_swing: 100.0
+    load_room: 1.3                   # in double support a foot may carry this many times its planned share ...
+    take_room: 0.4                   # ... and the one that takes over this share of her weight more, to catch her
+    touch_n: 30.0                    # a landing foot carries once it feels this and its ball is on the step
+    touch_over_m: 0.003              # ... within this of where she expects it
+    feel_s: 0.03                     # a flat sole that carries her tells how high its step really is, with this time constant
+    early_s: 0.1                     # a foot that touches this long before it is due carries from then on
+    seek_mps: 0.15                   # a foot that is late goes on down this fast
+    ankle_hold_nm_per_rad: 60.0      # the light foot in the air: its ankle holds the angle itself; her bent toes push it off with 150 N
+    ankle_hold_nms_per_rad: 1.0
+    friction_reg: 2.0                # evens out the forces along the floor; without it her feet pushed against each other
+    up:
+      pace_s: 0.0                    # up it only bent the ankle further on steep stairs: 7.8 deg past its stop, 4.1 without
+      reach_early_s: 0.1             # a leg can reach its step this long before it lands
+      heel_up_deg: 50.0              # the leaving foot's heel at lift-off
+      toe_down_deg: 0.0
+      cop_first_m: 0.05              # where her weight acts on the standing foot, ahead of the ankle: first ...
+      cop_last_m: 0.09               # ... and before the next foot lands
+      knee_least_deg: 18.0           # the plan's straightest knee
+      hip_acc_max_mps2: 1.5          # how hard her hips go up and down. BY TRIAL
+      lean_deg: 36.0                 # her pelvis leans forward; on steep stairs the front ankle went 4 deg past its stop at 24 deg, 1.4 at 30, none
+                                     # from 34 on, and her knee's peak went from 158 to 134 N m. BY TRIAL
+      swing_hang_deg: 20.0           # the toes hang down on the way
+      swing_beside_m: 0.02           # room before and behind each edge; at 15 mm her toes brushed the next riser with 11 N. BY TRIAL
+      roll_from: 0.3
+    down:
+      pace_s: 0.2                    # with both feet down the course waits for her weight, or hurries after it, as fast as makes up a lag in
+                                     # about this time; 0.1, 0.2 and 0.3 did equally well on 8 imperfect bodies
+      reach_early_s: 0.03            # at 0.1 s her hips went down sooner and the standing knee stayed over 140 N m twice as long
+      heel_up_deg: 0.0               # going down the heel's rise comes from the ankle's range
+      toe_down_deg: 6.0              # she lands on the ball of the foot; at 12 deg her toes touched first and held the foot up. BY TRIAL
+      cop_first_m: 0.03
+      cop_last_m: 0.0                # not used: at the end she stands on the ball
+      knee_least_deg: 15.0
+      hip_acc_max_mps2: 1.5          # at 2.2 her knee needed 154 N m, at 1.5 it needs 140. BY TRIAL
+      lean_deg: 42.0                 # at 8 deg she landed with 1.9 times her weight; from 22 to 36 deg her knee went from 174 to 158 N m. BY TRIAL
+      swing_hang_deg: 20.0
+      swing_beside_m: 0.008          # 15 mm made the swing so hard that she fell. BY TRIAL
+      roll_from: 0.3                 # the heel rises from this share of the single support on. BY TRIAL
